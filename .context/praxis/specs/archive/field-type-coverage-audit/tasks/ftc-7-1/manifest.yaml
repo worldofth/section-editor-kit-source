@@ -1,0 +1,14 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/react-component.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator template adapted for non-JSX TypeScript hook + Vitest test changes (react-component.md's 'Selection guidance (non-JSX edge cases)' applicability). Stripped PortalContainerProvider, primitive-availability check, AccordionContent expand-before-assert, and wrapper-component bridging sections (no JSX edits). Retained vi.mock factory discipline, mock-referential-stability discipline, bundle-rebuild precondition, and agent-browser verification patterns."
+    - "Generator prompt includes an explicit Test Inversion Contract section because the existing tests at src/hooks/usePostSearch.test.ts:93-117 and src/hooks/useUserSearch.test.ts:93-116 currently codify the bug being fixed. They must be inverted (not deleted) to preserve coverage and prevent a silent test-count drop."
+    - "Generator prompt cites Assumption A1 (SearchCombobox loading-state render) as already satisfied by src/components/ui/search-combobox.tsx:130 (which includes `loading` in the showDropdown OR-chain) and lines 191-195 (which render the spinner). Runtime verification confirms no SearchCombobox edit needed; if a gap surfaces, fix in scope per discovery-first-scope-expansion-vs-phase-boundary-deferral."
+    - "Evaluator template adapted: kept type-check + lint + test + build mechanical checks; kept browser phase with agent-browser premium-site flow. Stripped Playwright-dispatch flavour-detection (no Playwright spec authored — that's ftc-9-1), cross-spec helper divergence audit (no new spec), PHP variants (no PHP touched), and orphan-reference sweep (not deletion-driven)."
+    - "Evaluator prompt includes a Test Inversion Audit step: confirm the two 'empty-search gate' tests at usePostSearch.test.ts:93-105 and useUserSearch.test.ts:93-104 were inverted (renamed and assertion direction flipped), not removed. Confirm new loading-state assertions exist."
+    - "Browser phase scoped to single-site (PREMIUM) — all three field types under test (post-object, user, link via page-search) are premium-tier. Free site adds no signal. Three scenarios within the single site (one per field type)."
+    - "{working-directory} placeholder substituted with literal /data/projects/wp-component-editor/ in generator, evaluator, and documentation prompts per the create-next-tasks skill's literal-substitution discipline."

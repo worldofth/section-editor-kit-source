@@ -1,0 +1,468 @@
+spec: frameworks-and-routes
+created: 2026-04-21T00:00:00Z
+current_phase: 999
+next_task: null
+
+meta:
+  total_tasks: 21
+  phases:
+    - phase: 1
+      title: Framework tree
+    - phase: 2
+      title: Routes migration
+    - phase: 3
+      title: routes.md authoring
+    - phase: 4
+      title: init route
+    - phase: 5
+      title: Validate init
+    - phase: 6
+      title: Populate context/praxis
+    - phase: 7
+      title: CLAUDE.md and frameworks/README.md
+    - phase: 8
+      title: End-to-end validation
+    - phase: 9
+      title: Backport spec-authored lessons and templates
+    - phase: 999
+      title: Spec closure
+  rules:
+    - Avoid deleting or editing tests without understanding their purpose
+    - Do not mark passes without actually running validation
+    - Update status immediately after completing task
+    - When reality pushes back, explore before correcting
+    - Tasks can be restructured if learning reveals better approach
+    - Nothing in .claude/ is deleted during this spec — migration is additive (copy not move)
+    - refactors-replace lesson does NOT apply to this spec (deliberate additive migration)
+    - Archive paths (.claude/specs/archive/...) are preserved unchanged in rewritten files
+    - .claude/parallel-worktrees/, .claude/settings.local.json, .claude/CLAUDE.md path stay in .claude/
+  deviation_tracking:
+    expected_per_10_tasks: 3
+    current_count: 0
+    tasks_with_deviations: []
+
+tasks:
+  - id: far-1-1
+    title: Build frameworks/praxis tree and copy framework-classified content with path rewrites
+    phase: 1
+    default_model: sonnet
+    folder: tasks/far-1-1/
+    status: passed
+    complexity: 4hr
+    dependencies: []
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams:
+      - praxis/task-execution-pipeline.md
+      - praxis/orchestrator-control-flow.md
+      - praxis/feedback-loop.md
+      - praxis/template-composition-flow.md
+    lessons:
+      - fix-all-errors
+      - sweep-table-in-handoff
+    deviations: []
+
+  - id: far-1-review
+    title: Phase 1 review — framework tree
+    phase: 1
+    default_model: opus
+    folder: tasks/far-1-review/
+    status: passed
+    complexity: 1hr
+    dependencies:
+      - far-1-1
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: far-2-1
+    title: Migrate 13 praxis skills to frameworks/praxis/routes/ with coordinated path-rewrite sweep
+    phase: 2
+    default_model: sonnet
+    folder: tasks/far-2-1/
+    status: passed
+    complexity: 4hr
+    dependencies:
+      - far-1-1
+    validations: []
+    advisory_template: generator/coordinated-fix.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons:
+      - sweep-table-in-handoff
+      - fix-all-errors
+      - handoff-runtime-read
+    deviations:
+      - Terminology updates in create-plan and create-tasks
+      - mermaid-diagram frontmatter description field rewrite
+      - pause route example path argument
+      - create-next-task line 244 preserved host-layer prose
+
+  - id: far-2-review
+    title: Phase 2 review — routes migration
+    phase: 2
+    default_model: opus
+    folder: tasks/far-2-review/
+    status: passed
+    complexity: 1hr
+    dependencies:
+      - far-2-1
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: far-3-1
+    title: Author frameworks/praxis/routes.md as grouped route index
+    phase: 3
+    default_model: sonnet
+    folder: tasks/far-3-1/
+    status: passed
+    complexity: 1hr
+    dependencies:
+      - far-2-1
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons:
+      - acceptance-criteria
+    deviations: []
+
+  - id: far-3-review
+    title: Phase 3 review — routes.md authoring
+    phase: 3
+    default_model: opus
+    folder: tasks/far-3-review/
+    status: passed
+    complexity: 1hr
+    dependencies:
+      - far-3-1
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: far-4-1
+    title: Author init route with polish (scaffolds context/praxis idempotently)
+    phase: 4
+    default_model: opus
+    folder: tasks/far-4-1/
+    status: passed
+    complexity: 2hr
+    dependencies:
+      - far-1-1
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons:
+      - acceptance-criteria
+    deviations: []
+
+  - id: far-4-2
+    title: Update frameworks/praxis/routes.md to insert init entry under Bootstrap group
+    phase: 4
+    default_model: sonnet
+    folder: tasks/far-4-2/
+    status: passed
+    complexity: 15min
+    dependencies:
+      - far-3-1
+      - far-4-1
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: far-4-review
+    title: Phase 4 review — init route
+    phase: 4
+    default_model: opus
+    folder: tasks/far-4-review/
+    status: passed
+    complexity: 1hr
+    dependencies:
+      - far-4-1
+      - far-4-2
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: far-5-1
+    title: Validate init against empty context/praxis target (evaluator-first pipeline)
+    phase: 5
+    default_model: sonnet
+    folder: tasks/far-5-1/
+    status: passed
+    complexity: 1hr
+    dependencies:
+      - far-4-1
+      - far-4-2
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons:
+      - out-of-scope-validation
+      - acceptance-criteria
+    deviations: []
+
+  - id: far-5-review
+    title: Phase 5 review — init validation
+    phase: 5
+    default_model: opus
+    folder: tasks/far-5-review/
+    status: passed
+    complexity: 1hr
+    dependencies:
+      - far-5-1
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons:
+      - out-of-scope-validation
+      - acceptance-criteria
+    deviations: []
+
+  - id: far-6-1
+    title: Populate context/praxis with lessons, diagrams, live indexes, scaffold templates, project-bleed templates, config
+    phase: 6
+    default_model: sonnet
+    folder: tasks/far-6-1/
+    status: passed
+    complexity: 2hr
+    dependencies:
+      - far-5-1
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams:
+      - architecture/overall-architecture.md
+      - architecture/crud-operations.md
+      - architecture/validation-flow.md
+      - architecture/reconciliation-flow.md
+      - architecture/recursive-nesting.md
+      - preview/initial-load-sequence.md
+      - preview/live-update-cycle.md
+    lessons:
+      - fix-all-errors
+      - sweep-table-in-handoff
+    deviations: []
+
+  - id: far-6-review
+    title: Phase 6 review — context population
+    phase: 6
+    default_model: opus
+    folder: tasks/far-6-review/
+    status: passed
+    complexity: 1hr
+    dependencies:
+      - far-6-1
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: far-7-1
+    title: Author frameworks/README.md and rewrite .claude/CLAUDE.md as thin delegating pointer
+    phase: 7
+    default_model: opus
+    folder: tasks/far-7-1/
+    status: passed
+    complexity: 1hr
+    dependencies:
+      - far-1-1
+      - far-3-1
+      - far-4-2
+      - far-6-1
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons:
+      - acceptance-criteria
+    deviations: []
+
+  - id: far-7-review
+    title: Phase 7 review — CLAUDE.md and frameworks/README.md
+    phase: 7
+    default_model: opus
+    folder: tasks/far-7-review/
+    status: passed
+    complexity: 1hr
+    dependencies:
+      - far-7-1
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: far-8-1
+    title: End-to-end validation — bootstrap cycle, routing exercise, grep sweep, slash-command decay audit
+    phase: 8
+    default_model: opus
+    folder: tasks/far-8-1/
+    status: passed
+    complexity: 2hr
+    dependencies:
+      - far-7-1
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons:
+      - out-of-scope-validation
+      - handoff-runtime-read
+    deviations: []
+
+  - id: far-8-review
+    title: Phase 8 review — end-to-end validation
+    phase: 8
+    default_model: opus
+    folder: tasks/far-8-review/
+    status: passed
+    complexity: 1hr
+    dependencies:
+      - far-8-1
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: far-9-1
+    title: Backport spec-authored lessons and templates from .claude/ into frameworks/praxis/ and context/praxis/
+    phase: 9
+    default_model: sonnet
+    folder: tasks/far-9-1/
+    status: passed
+    complexity: 2hr
+    dependencies:
+      - far-8-1
+    validations: []
+    advisory_template: generator/coordinated-fix.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons:
+      - sweep-table-in-handoff
+      - fix-all-errors
+      - handoff-runtime-read
+    deviations: []
+
+  - id: far-9-review
+    title: Phase 9 review — backport sweep
+    phase: 9
+    default_model: opus
+    folder: tasks/far-9-review/
+    status: passed
+    complexity: 1hr
+    dependencies:
+      - far-9-1
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: far-review-full
+    title: Full-spec review
+    phase: 999
+    default_model: opus
+    folder: tasks/far-review-full/
+    status: passed
+    complexity: 2hr
+    dependencies:
+      - far-1-review
+      - far-2-review
+      - far-3-review
+      - far-4-review
+      - far-5-review
+      - far-6-review
+      - far-7-review
+      - far-8-review
+      - far-9-review
+    validations: []
+    advisory_template: review/full-spec-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: far-final
+    title: Spec completion — remove from active, add to completed
+    phase: 999
+    default_model: sonnet
+    folder: tasks/far-final/
+    status: passed
+    complexity: 15min
+    dependencies:
+      - far-review-full
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []

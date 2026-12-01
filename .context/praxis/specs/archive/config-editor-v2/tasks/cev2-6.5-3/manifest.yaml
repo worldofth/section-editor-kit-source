@@ -1,0 +1,8 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Evaluator stripped to lint-config-field-types + php-test only — no TypeScript checks, no browser"

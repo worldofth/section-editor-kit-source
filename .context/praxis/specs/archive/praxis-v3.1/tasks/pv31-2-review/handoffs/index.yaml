@@ -1,0 +1,10 @@
+entries:
+  - step: review
+    file: phase-2-review.md
+    status: complete
+    timestamp: 2026-04-03T13:00:00Z
+  - step: human-decision
+    status: complete
+    decision: REQUEST_CHANGES
+    scope: "Fix M1, M2, M3, L1, L2, L4. Skip L3."
+    timestamp: 2026-04-03T13:05:00Z

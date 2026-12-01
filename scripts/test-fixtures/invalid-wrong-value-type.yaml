@@ -1,0 +1,9 @@
+label: Wrong Value Type Section
+handle: wrong_value_type
+category: general
+fields:
+  - label: Count
+    handle: count
+    type: number
+    options:
+      min: "abc"

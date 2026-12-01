@@ -1,0 +1,9 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    scout: templates/scout/default.md
+    coding: templates/coding/general.md
+    validation: templates/validation/lightweight.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Swapped validation from full-suite to lightweight — trivial change, no runtime code affected"

@@ -1,0 +1,10 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator uses the Mode-B shape (empty context[] + annotated runtime-read list in the prompt) rather than frozen context/ snapshots, per general.md's 'static context declined for canonical project files' guidance — the two plugin main files are canonical, stable, and have no predecessors iterating them."
+    - "Evaluator stripped to the PHP gate only: type-check/lint/test/build (TypeScript) removed; php-test (make test) retained with the mandatory Docker preflight; browser phase removed (no user-facing UI flow). Qualitative review retuned to WP plugin-header correctness, version/readme/constant three-way agreement, standard readme.txt format, and the core-vs-custom-header distinguishing comment."
+    - "Documentation uses standard.md (not deviation.md): the deliverable is a well-specified header/readme edit with fixed constraints and low divergence latitude."

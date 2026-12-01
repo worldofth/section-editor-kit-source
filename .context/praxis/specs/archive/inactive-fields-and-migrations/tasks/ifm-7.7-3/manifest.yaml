@@ -1,0 +1,10 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/react-component.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Static context generator/regression-target.md codifies the multi-instance triage discipline: the user tested the top-level InactiveFieldsPanel surface but ComponentBody also renders the component for per-section orphans; the fix and the regression test must cover both surfaces."
+    - "Diagnostic-first prompt: the generator confirms the regression at HEAD before drafting a fix (read InactiveFieldsPanel.tsx + the AccordionPrimitive at src/components/ui/accordion.tsx to identify whether [&]:border-b is still present, whether a primitive change overrode it, or whether the fix is in a different surface)."
+    - "No browser validation in the validations array — Vitest regression test pins the [&]:border-b class assertion; visual confirmation is the user's manual verification post-merge. This matches ifm-7.5-5's validation shape (the predecessor that introduced the [&]:border-b fix)."

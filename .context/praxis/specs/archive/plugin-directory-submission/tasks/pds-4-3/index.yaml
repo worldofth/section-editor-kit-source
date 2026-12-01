@@ -1,0 +1,81 @@
+task_id: pds-4-3
+title: "Produce the SVN /assets/ set (icon, banner, screenshots) with a rasteriser script and a maker visual-approval gate"
+phase: 4
+
+# Pipeline shape: standard generator/evaluator loop, then a main-thread maker
+# visual-approval gate (brand visuals are maker-owned), then documentation.
+# The gate opens only after the evaluator passes. `revise` routes back to the
+# generator with the maker's notes and is NOT a failure: the generator's
+# revise-round re-run is not counted; the evaluator's verdict after it counts
+# normally. The generator decides its pass from handoff order, first match
+# wins: capture-completion > revise round > retry after evaluator > fresh run.
+# Screenshot captures need agent-browser. The generator probes it before
+# touching the site. If it is denied, the generator writes the WHOLE state
+# bracket + captures to handoffs/capture-runbook-<n>.md and writes a result
+# whose FIRST LINE is `capture: pending-main-thread` (normal results start
+# `capture: complete`). ORCHESTRATOR: read first lines only. If the newest
+# generator result starts `pass: undetermined`, stop and show it to the human
+# (no evaluator, nothing counted). While the newest result that is not
+# undetermined starts `capture: pending-main-thread`, do NOT dispatch the
+# evaluator (an orchestration wait, not an iteration); run the runbook blocks on the main thread, paste their
+# output under `## Main-thread output`, and re-dispatch the generator for its
+# capture-completion pass. An evaluator dispatched by mistake returns an
+# uncounted `not-ready` with no next_step and a `## Routing` section.
+# GUARDRAIL: for this task the orchestrator's 3-evaluator-call cap is replaced
+# by a count of FAILURES: only `iterate`/`fail` verdicts count; `not-ready`
+# results and a `pass` that preceded a maker revise round do not.
+# Docs-site edits are committed in the NESTED docs-site repo, separately from
+# the monorepo commit.
+
+pipeline:
+  - step: generator
+    optional: false
+    model: opus   # raised from sonnet: brand artwork + rasteriser + live capture in one session
+    prompt: generator/prompt.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    optional: false
+    model: sonnet
+    prompt: evaluator/prompt.md
+    context: []
+    dynamic:
+      handoffs: from:generator   # after a revise round the orchestrator also passes the latest visual-approval-result
+    handoff: handoffs/evaluator-result.md
+
+  - step: visual-approval
+    optional: false
+    type: human
+    prompt: visual-approval/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+    handoff: handoffs/visual-approval-result.md
+    decisions:
+      approve:
+        next: documentation
+        description: The maker approves the icon, banner, screenshots and docs shot as they are. Documentation records the task as passed.
+      revise:
+        next: generator
+        description: The maker names concrete changes. The generator applies only those (SVG sources, retaken captures), regenerates, and the evaluator re-runs before this gate re-opens. Not counted as a failure.
+      abort:
+        next: documentation
+        description: The maker stops the task. Documentation records it as failed with failure_count 3 (blocked) and the maker's reason as last_failure_reason.
+
+  - step: documentation
+    optional: false
+    model: sonnet   # register work: closes [pds-2.5-1 → pds-4-3] across every copy; two-repo commit messages
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

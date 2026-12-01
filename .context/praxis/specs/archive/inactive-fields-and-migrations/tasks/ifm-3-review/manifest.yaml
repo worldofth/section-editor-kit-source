@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Review prompt adapted from templates/review/phase-review.md — Phase 3 focus areas: post-mount-async-reconciliation pattern application (the new useMigrationFailureDrain hook must mirror useGlobalSectionOrphanReconciliation's mountedRef shape and atomic drainFailures semantics), the synchronous reconcile-then-migrate invariant (migrate runs in main.tsx between reconcileValues and <App> mount, NOT inside reconcileValues), the StrictMode atomic drain (one toast per failure even under double-mount), the FR-6 verbatim toast message format ('Migration failed: target path `<to>` does not exist in the current config.'), the runner's purity discipline (no input mutation, single tolerated side effect is the explicit failures buffer write), the v1 'source-missing' reason being unused (defensive fall-through but never emitted), the Playwright spec's Layer-1+Layer-2+Layer-3 multi-layer assertion shape (Layer 3 is the sync invariant — no flash of pre-migration state), the Assumption Validation Log A7 row being primed to confirm at ifm-3-2."
+    - "Phase-specific appendix scoped to four Phase 3 verifications layered AFTER Section 3 (three-section spine preserved verbatim): runner purity audit (no input mutation across the eleven test cases), buffer atomicity trace (drainFailures empties + returns in one call), wiring trace (main.tsx call-site, App.tsx hook location, prop chain), and Playwright multi-layer audit including the Layer 3 synchronous invariant for ifm-3-2's spec."
+    - "Human-decision prompt is the canonical three-gate script — code findings, lesson recommendations, template catalogue recommendations. No adaptations beyond the spec-phase substitutions."
+    - "Review-fix prompt is the canonical template — minimal adaptation."
+    - "Documentation template is review.md (review-task variant), not standard.md or deviation.md."

@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator: adapted general.md by inlining the three concrete edits (eslint.config.js globalIgnores extension; top-level exclude key in tsconfig.app.json and tsconfig.node.json) instead of leaving the agent to discover them from the plan."
+    - "Generator: prompt cites vite.config.ts:128 as the bare-glob convention reference rather than carrying a separate context file — the reference is one line and inlined."
+    - "Evaluator: stripped Phase 2 (Browser Testing) entirely — browser not in validations array. Stripped Subprocess-Injection, Fixture Redaction, and Scope-Containment audits (no Node subprocess wrapper, no binary fixture, not an audit task). Mechanical checks reduced to type-check + lint matching the validations array — test/build/php-test stripped because they are not in validations."
+    - "Evaluator: tuned qualitative review toward config-file conventions (bare-glob pattern, single-key additions, no incidental edits) rather than React component or refactor concerns."
+    - "Documentation: standard.md variant chosen — three deterministic edits with no design latitude, no deviation expected."

@@ -1,0 +1,43 @@
+---
+// card (unified / abstracted, shared element). ONE card element with its variants
+// supplied as DATA, so the element mirrors production: a single card element
+// filled with data, not a family of near-duplicate elements.
+//
+// Lifted from playground/src/components/elements/Card.astro (E1) verbatim - same
+// markup, classes, and slots.
+//
+//   - FILL is data: the card reads `--sek-card-surface`; the composing band sets it
+//     via a `[--sek-card-surface:...]` utility - the light `surface` for cards on a
+//     tinted band, `surface-variant` for cards on a light band (default: the light
+//     surface). No props / {expr} - the variant is a cascading CSS custom property,
+//     so the static subset holds and the built HTML is fully static and deterministic.
+//   - BADGE is an optional slot: a numbered / marker chip at the top (the projected
+//     badge carries its own bottom spacing). LINK is an optional slot at the foot.
+//
+// THREE direct children - the badge+title band, the body band, and the link band - so a
+// parent grid can align each band across a row: this card is GRID-AGNOSTIC. In a plain
+// grid the three bands just stack and cards stretch to equal height per row. In a
+// subgrid parent, the parent's own CSS makes each card a subgrid spanning the grid's
+// [auto 1fr auto] rows, so titles top-align, bodies top-align, and links bottom-align
+// across the row - the 1fr body band absorbs the slack and pins the link band to the
+// foot. The subgrid mechanics live on the PARENT, not here, which is what lets this one
+// card serve every grid. A card with no link slot leaves the third band empty (0-height).
+// Content via `title`, `body`, and optional `link` slots. Static subset: plain class,
+// real <slot>, no className / class:list / {expr} / client:*.
+//
+// REDUCED MOTION: the hover lift (-translate-y-1 over 250ms) is decorative movement, so a
+// `prefers-reduced-motion: reduce` visitor gets neither the lift nor its transition
+// (`motion-reduce:transition-none motion-reduce:duration-0` plus
+// `motion-reduce:hover:translate-y-0`). The shadow cross-fade on ::before / ::after still
+// swaps on hover, but instantly (the same `transition-none` + `duration-0` pair on each
+// pseudo-element), so the hover state stays visible without any animation
+// (ms-review-full H1 / L6).
+---
+<div class="group relative isolate rounded-[4px] border border-[var(--sek-color-outline-variant)] bg-[var(--sek-card-surface,var(--sek-color-surface))] p-7 transition-transform duration-[250ms] ease-[var(--sek-ease-out)] hover:-translate-y-1 motion-reduce:transition-none motion-reduce:duration-0 motion-reduce:hover:translate-y-0 before:pointer-events-none before:absolute before:inset-0 before:z-[-1] before:rounded-[4px] before:shadow-sm before:transition-opacity before:duration-[250ms] before:ease-[var(--sek-ease-out)] before:content-[''] hover:before:opacity-0 after:pointer-events-none after:absolute after:inset-0 after:z-[-1] after:rounded-[4px] after:opacity-0 after:shadow-md after:transition-opacity after:duration-[250ms] after:ease-[var(--sek-ease-out)] after:content-[''] hover:after:opacity-100 motion-reduce:before:transition-none motion-reduce:after:transition-none motion-reduce:before:duration-0 motion-reduce:after:duration-0">
+  <div>
+    <slot name="badge" />
+    <p class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-lg)] font-semibold"><slot name="title" /></p>
+  </div>
+  <p class="mt-2 text-[length:var(--sek-font-size-sm)] leading-relaxed text-[color:var(--sek-color-on-surface-variant)]"><slot name="body" /></p>
+  <slot name="link" />
+</div>

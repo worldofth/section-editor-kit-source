@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/refactor.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts refactor.md: deletion-list-as-authorisation-contract over the dark-mode machinery (verified 20 lines / 12 files), App.css (verified unreferenced, git-tracked), the radius xl..4xl derivations (verified zero usages), and the old HSL @theme block; adds a pinned @theme-inline slot-mapping table (pinned cells + judgement cells) whose handoff documentation is a stability contract for sba-5-2 and sba-6-1; What Stays covers preview iframe, scope machinery, preview-progress keyframes (sba-5-3's surface), and component-level colour classes (sba-5-2's surface)."
+    - "Evaluator adapts evaluator/prompt.md: mechanical checks scoped to [type-check, lint, test, build:free, build:premium, php-test] (php-test added at phase-review REQUEST_CHANGES — the diff touches both AssetLoader.php files — with the mandatory Docker preflight); adds Phase R removal-completeness sweeps with self-signalling markers; Phase 2 uses the interactive agent-browser flow against the premium docker site (NOT the Playwright-Dispatch variant, per live-user-reproductions-belong-to-agent-browser-not-playwright) with the bundle-freshness precondition; Playwright/subprocess/fixture-redaction machinery stripped."
+    - "Documentation adapts documentation/deviation.md by runtime read with overlays: slot-mapping table reproduced in the session prose; Step 3a targets A2 (conservative, evidence partial) and A3 (positive check only; negative check is sba-6-2's); diagram step skipped (empty array); commit type refactor; next_task routes to sba-5-2."
+    - "Static context declined deliberately: self-contained prompt with annotated runtime-read list (sba-4-1 precedent); every source is a canonical, versioned file."

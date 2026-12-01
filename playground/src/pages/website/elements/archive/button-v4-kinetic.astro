@@ -1,0 +1,60 @@
+---
+// DIRECTION CONTRACT — website/button — element variant V4 (out-of-box, kinetic)
+// thesis: Maxed motion + delight on the surface brand already classifies expressive.
+//         The primary pill is a small orchestrated moment: a trailing arrow that is
+//         hidden at rest and REVEALS + travels on hover, a layered crossfade elevation
+//         (shadow-md resting → shadow-lg lifted), and a coupled lift+scale — several
+//         elements moving on token easings at once. Fundamentals stay fully intact:
+//         on-token green, AA contrast, pill on the radius grid, no bounce overshoot,
+//         reduced-motion respected via determinism. Out-of-box = maxed budget, floor held.
+// budget-profile:
+//   color-strategy:          considered
+//   typographic-expression:  considered
+//   depth-materiality:       maxed
+//   motion:                  maxed
+//   delight:                 maxed
+// variant-basis: out-of-box
+//
+// NOTE for the motion pass: the orchestration is hover-transition-driven, so a
+// getAnimations() manifest sampled at rest will read thin — the markup carries the spend,
+// which is exactly the manifest-vs-markup reconciliation the pre-read weighs. No infinite
+// animation is authored (floor bans them). Inline literal anchors; Icon = sanctioned {expr}
+// exception. Static subset: plain class="...", real markup, no className / class:list / {expr} / client:*.
+import '../../../../../playground.css'
+import Icon from '../../../../components/elements/Icon.astro'
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <style is:inline>@import url('https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap');</style>
+    <title>Button V4 — kinetic (out-of-box)</title>
+  </head>
+  <body class="bg-surface text-on-surface text-[length:var(--sek-font-size-md)]">
+    <div class="mx-auto max-w-4xl px-6 py-16">
+      <header class="mb-10">
+        <p class="text-[length:var(--sek-font-size-xs)] font-semibold uppercase tracking-[0.14em] text-[color:var(--sek-color-secondary)]">Button · Variant 4 · out-of-box</p>
+        <h1 class="mt-2 font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-3xl)] font-semibold">Kinetic</h1>
+        <p class="mt-2 max-w-2xl text-[length:var(--sek-font-size-sm)] leading-relaxed text-[color:var(--sek-color-on-surface-variant)]">The primary action as a small orchestrated moment — the arrow reveals and travels, the pill lifts and elevates. Hover it. Fundamentals stay intact; only the expressive budget is maxed.</p>
+      </header>
+
+      <section class="mb-8">
+        <p class="mb-4 text-[length:var(--sek-font-size-xs)] font-semibold uppercase tracking-[0.12em] text-[color:var(--sek-color-on-surface-variant)]">Primary · kinetic · on light</p>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="#" class="group relative isolate inline-flex items-center justify-center gap-1 rounded-full bg-[var(--sek-color-primary)] px-7 py-3 text-[length:var(--sek-font-size-md)] font-semibold text-[color:var(--sek-color-on-primary)] transition-all duration-[250ms] ease-[var(--sek-ease-out)] hover:scale-[1.02] hover:bg-[var(--sek-color-green-30)] active:scale-100 before:pointer-events-none before:absolute before:inset-0 before:z-[-1] before:rounded-full before:shadow-md before:transition-opacity before:duration-[250ms] before:ease-[var(--sek-ease-out)] before:content-[''] hover:before:opacity-0 after:pointer-events-none after:absolute after:inset-0 after:z-[-1] after:rounded-full after:opacity-0 after:shadow-lg after:transition-opacity after:duration-[250ms] after:ease-[var(--sek-ease-out)] after:content-[''] hover:after:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sek-color-primary)]">Get the starter kit<span class="inline-flex w-0 items-center overflow-hidden opacity-0 transition-all duration-[250ms] ease-[var(--sek-ease-out)] group-hover:w-[1.15em] group-hover:opacity-100"><Icon name="arrow-right" class="inline-block h-[1em] w-[1em] shrink-0" /></span></a>
+          <a href="#" class="group relative isolate inline-flex items-center justify-center gap-1 rounded-full bg-[var(--sek-color-secondary)] px-7 py-3 text-[length:var(--sek-font-size-md)] font-semibold text-[color:var(--sek-color-on-secondary)] transition-all duration-[250ms] ease-[var(--sek-ease-out)] hover:scale-[1.02] hover:bg-[var(--sek-color-lavender-30)] active:scale-100 before:pointer-events-none before:absolute before:inset-0 before:z-[-1] before:rounded-full before:shadow-md before:transition-opacity before:duration-[250ms] before:ease-[var(--sek-ease-out)] before:content-[''] hover:before:opacity-0 after:pointer-events-none after:absolute after:inset-0 after:z-[-1] after:rounded-full after:opacity-0 after:shadow-lg after:transition-opacity after:duration-[250ms] after:ease-[var(--sek-ease-out)] after:content-[''] hover:after:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sek-color-secondary)]">Preview a section<span class="inline-flex w-0 items-center overflow-hidden opacity-0 transition-all duration-[250ms] ease-[var(--sek-ease-out)] group-hover:w-[1.15em] group-hover:opacity-100"><Icon name="arrow-right" class="inline-block h-[1em] w-[1em] shrink-0" /></span></a>
+        </div>
+      </section>
+
+      <section class="rounded-[4px] bg-[var(--sek-color-brand-anchor)] px-8 py-12">
+        <p class="mb-4 text-[length:var(--sek-font-size-xs)] font-semibold uppercase tracking-[0.12em] text-[color:var(--sek-color-neutral-variant-60)]">Primary · kinetic · on dark</p>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="#" class="group relative isolate inline-flex items-center justify-center gap-1 rounded-full bg-[var(--sek-color-secondary)] px-7 py-3 text-[length:var(--sek-font-size-md)] font-semibold text-[color:var(--sek-color-on-secondary)] transition-all duration-[250ms] ease-[var(--sek-ease-out)] hover:scale-[1.02] hover:bg-[var(--sek-color-lavender-30)] active:scale-100 before:pointer-events-none before:absolute before:inset-0 before:z-[-1] before:rounded-full before:shadow-md before:transition-opacity before:duration-[250ms] before:ease-[var(--sek-ease-out)] before:content-[''] hover:before:opacity-0 after:pointer-events-none after:absolute after:inset-0 after:z-[-1] after:rounded-full after:opacity-0 after:shadow-lg after:transition-opacity after:duration-[250ms] after:ease-[var(--sek-ease-out)] after:content-[''] hover:after:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sek-color-lavender-80)]">Get the starter kit<span class="inline-flex w-0 items-center overflow-hidden opacity-0 transition-all duration-[250ms] ease-[var(--sek-ease-out)] group-hover:w-[1.15em] group-hover:opacity-100"><Icon name="arrow-right" class="inline-block h-[1em] w-[1em] shrink-0" /></span></a>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

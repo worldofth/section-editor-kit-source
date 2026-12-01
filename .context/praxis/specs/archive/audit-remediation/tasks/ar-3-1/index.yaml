@@ -1,0 +1,34 @@
+task_id: ar-3-1
+title: "Two distinctly-named sectionPath types + PreviewFailure fields + populated parity case (TS+PHP)"
+phase: 3
+
+pipeline:
+  - step: generator
+    prompt: generator/prompt.md
+    model: opus
+    context:
+      - generator/canonical-sources.md
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    prompt: evaluator/prompt.md
+    model: opus
+    context: []
+    dynamic:
+      handoffs: from:generator
+    handoff: handoffs/evaluator-result.md
+
+  - step: documentation
+    prompt: documentation/prompt.md
+    model: haiku
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

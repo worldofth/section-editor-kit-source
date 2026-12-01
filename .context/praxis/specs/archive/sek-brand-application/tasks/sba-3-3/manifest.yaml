@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/refactor.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts refactor.md's extraction form (removal spine retained) with a pre-pinned PHP store architecture settled at authoring time to avoid iter-1 burn: gettext calls live IN the store (per-plugin Strings class whose members return __('literal', 'domain') with literal strings inline, preserving the future-i18n seam), while escaping stays at output call sites (esc_html(Strings::x())) because escape choice is context-dependent."
+    - "Evaluator adapts evaluator/prompt.md (general template — lint is in validations, so php-evaluator's selection rule does not fire) with php-evaluator.md's WordPress review dimensions grafted in (output escaping, text-domain consistency, namespace conventions) and its mandatory Docker preflight mirrored before php-test. The CLI suite (cd cli && npm test) is an explicitly-documented task-specific mechanical check — commands.json has no cli-test key; flagged in the task-creation-result as a config recommendation for the phase review."
+    - "Schema parity axis: naming-convention parity with the TS stores via runtime read of sba-3-2's handoff plus one landed module (latest-predecessor-wins), while the SHAPE deliberately differs (PHP gettext-literal class vs TS flat consts — the spec's two-per-language-store architecture)."
+    - "Documentation uses deviation.md; diagram step vacuous (empty diagrams array); cross-language and write-strategy appendices stripped."
+    - "Empty context arrays by design: prompts carry annotated runtime-read lists."

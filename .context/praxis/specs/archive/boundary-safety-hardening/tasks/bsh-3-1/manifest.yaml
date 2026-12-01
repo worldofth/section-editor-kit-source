@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/react-component.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts react-component.md for a single-finding (H4) .tsx catch upgrade in the FREE-bundled admin surface (src/admin/mass-migration/MassMigrationPage.tsx) plus a Vitest test asserting console.error fires on the background-refresh rejection path, plus an agent-browser road-test. Self-contained prompt with an annotated runtime-read list (MassMigrationPage.tsx target + MassMigrationPage.test.tsx pattern + ground-truth §H4 + commands.json for the road-test login flow); context array left empty per the self-contained-prompt pattern (matches bsh-1-1 / bsh-2-1)."
+    - "Evaluator adapted to TypeScript: runs the full TS gate (type-check, lint, test scoped to MassMigrationPage.test.tsx, build via build:free + build:premium) and KEEPS the browser phase (the agent-browser road-test is the A2 resolution surface). php-test marked not-applicable. The build step doubles as the bundle-rebuild precondition for the road-test (lesson bundle-rebuild-precondition-for-typescript-regressions)."
+    - "Documentation uses the DEVIATION variant (not standard): the A2 signal/noise road-test outcome is a pre-planned branch — the deliverable may land as console.error (signal) OR as a documented type-c re-affirm (noise). Per the plan, 'remove the log' is a legitimate outcome, not a failure, so the deviation variant's branch-recording machinery is the correct fit. The variant's Step 3a AVL audit is also live this phase (A2 belongs to Phase 3)."
+    - "All {working-directory} placeholders substituted with the literal /data/projects/wp-component-editor/ in the evaluator prompt."

@@ -1,0 +1,10 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Review prompt adapted for single-task PHP phase — focus on PHP security, file I/O safety, Symfony YAML usage"
+    - "Human-decision prompt uses standard three-gate structure with no modifications"
+    - "Review-fix prompt uses standard template with minimal adaptation"

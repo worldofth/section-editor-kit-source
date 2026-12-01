@@ -1,0 +1,52 @@
+total_questions: 6
+weight_scale: "1-5 (1=emerging, 2=repeated, 3=established, 4=core, 5=fundamental)"
+
+framework_id: archetypes
+framework_category: identity
+coverage_lenses:
+  - primary-archetype
+  - secondary-archetype
+  - archetype-behaviour-in-practice
+
+questions:
+  - id: what-the-brand-promises-at-its-best
+    weight: 2
+    lens: primary-archetype
+    status: active
+    summary: "Surfaces the archetype by asking what promise the brand implicitly makes to its audience"
+    file: what-the-brand-promises-at-its-best.md
+
+  - id: which-archetype-the-brand-speaks-as
+    weight: 2
+    lens: primary-archetype
+    status: active
+    summary: "Presents the twelve archetypes and invites the subject to locate their primary through direct recognition"
+    file: which-archetype-the-brand-speaks-as.md
+
+  - id: secondary-archetype-that-adds-dimension
+    weight: 2
+    lens: secondary-archetype
+    status: active
+    summary: "Identifies the supporting archetype that prevents the primary from becoming a caricature"
+    file: secondary-archetype-that-adds-dimension.md
+
+  - id: how-the-archetype-speaks
+    weight: 2
+    lens: archetype-behaviour-in-practice
+    status: active
+    summary: "Surfaces the voice and language register that the archetype produces in practice"
+    file: how-the-archetype-speaks.md
+
+  - id: decisions-the-archetype-would-not-make
+    weight: 2
+    lens: archetype-behaviour-in-practice
+    status: active
+    summary: "Tests archetype coherence by examining what decisions or moves would be out of character"
+    file: decisions-the-archetype-would-not-make.md
+
+  - id: what-the-audience-feels-in-the-presence-of-this-brand
+    weight: 2
+    lens: archetype-behaviour-in-practice
+    status: active
+    summary: "Surfaces the archetype's relational register by asking what the audience feels rather than what the brand claims"
+    file: what-the-audience-feels-in-the-presence-of-this-brand.md

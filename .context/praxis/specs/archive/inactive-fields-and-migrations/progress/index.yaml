@@ -1,0 +1,462 @@
+spec: inactive-fields-and-migrations
+total_sessions: 45
+last_session: 45
+
+sessions:
+  - number: 1
+    timestamp: 2026-05-14T00:00:00Z
+    task_id: ifm-1-1
+    task_title: Add MigrationRule type + handle pattern constraint + schema regen + one-shot handle-pattern lint
+    status: passed
+    type: standard
+    file: session-001.md
+    lessons_applied: [data-layer-context-flow, schema-generation-invariant]
+  - number: 2
+    timestamp: 2026-05-14T00:00:00Z
+    task_id: ifm-1-2
+    task_title: Path ↔ dotted-string utility (TS + PHP)
+    status: passed
+    type: standard
+    file: session-002.md
+    lessons_applied: []
+  - number: 3
+    timestamp: 2026-05-14T00:00:00Z
+    task_id: ifm-1-3
+    task_title: Top-level lostValues persistence — close fields-based config gap
+    status: passed
+    type: standard
+    file: session-003.md
+    lessons_applied: [data-layer-context-flow]
+  - number: 4
+    timestamp: 2026-05-14T00:00:00Z
+    task_id: ifm-1-4
+    task_title: ConfigTransformer migrations round-trip + ConfigLoader conflict validation (PHP)
+    status: passed
+    type: standard
+    file: session-004.md
+    lessons_applied: []
+  - number: 5
+    timestamp: 2026-05-14T00:00:00Z
+    task_id: ifm-1-review
+    task_title: Phase 1 review
+    status: passed
+    type: review-fix
+    file: session-005.md
+    lessons_applied: []
+  - number: 6
+    timestamp: 2026-05-14T00:00:00Z
+    task_id: ifm-2-1
+    task_title: "InactiveFieldsPanel — per-section + top-level surface with copy + delete actions"
+    status: passed
+    type: deviation
+    file: session-006.md
+    lessons_applied: [data-layer-context-flow, fixture-isolation-for-round-trip-tests, bundle-rebuild-precondition-for-typescript-regressions, handoff-runtime-read, mock-referential-stability, playwright-spec-multi-layer-assertion-shape, test-failures-never-out-of-scope]
+  - number: 7
+    timestamp: 2026-05-14T00:00:00Z
+    task_id: ifm-2-review
+    task_title: "Phase 2 review"
+    status: passed
+    type: review-fix
+    file: session-007.md
+    lessons_applied: [data-layer-context-flow, playwright-spec-multi-layer-assertion-shape, userEvent-clipboard-polyfill-collision, dnd-kit-accessible-name-scope-hazard]
+  - number: 8
+    timestamp: 2026-05-14T19:45:00Z
+    task_id: ifm-3-1
+    task_title: "migrateAfterReconcile pure function + module-level failures buffer"
+    status: passed
+    type: standard
+    file: session-008.md
+    lessons_applied: [test-failures-never-out-of-scope]
+  - number: 9
+    timestamp: 2026-05-14T20:15:00Z
+    task_id: ifm-3-2
+    task_title: "Wire migrateAfterReconcile into main.tsx + post-mount toast drain in App.tsx"
+    status: passed
+    type: deviation
+    file: session-009.md
+    lessons_applied: [post-mount-async-reconciliation, test-failures-never-out-of-scope, bundle-rebuild-precondition-for-typescript-regressions, playwright-spec-multi-layer-assertion-shape, mock-referential-stability]
+  - number: 10
+    timestamp: 2026-05-14T21:30:00Z
+    task_id: ifm-3-review
+    task_title: "Phase 3 review"
+    status: passed
+    type: review-fix
+    file: session-010.md
+    lessons_applied: [module-store-subscribe-before-publish-effect-ordering]
+  - number: 11
+    timestamp: 2026-05-15T00:00:00Z
+    task_id: ifm-4-1
+    task_title: "usePathOptions hook + PathPickerDropdown component"
+    status: passed
+    type: standard
+    file: session-011.md
+    lessons_applied: [test-failures-never-out-of-scope]
+  - number: 12
+    timestamp: 2026-05-15T12:15:00Z
+    task_id: ifm-4-2
+    task_title: "Migrations editor surface in section + content-type config editors with browser round-trip test"
+    status: passed
+    type: deviation
+    file: session-012.md
+    lessons_applied: [test-failures-never-out-of-scope, bundle-rebuild-precondition-for-typescript-regressions, schema-generation-invariant, fixture-isolation-for-round-trip-tests, playwright-spec-multi-layer-assertion-shape, dnd-kit-accessible-name-scope-hazard]
+  - number: 13
+    timestamp: 2026-05-15T14:30:00Z
+    task_id: ifm-4-review
+    task_title: "Phase 4 review"
+    status: passed
+    type: review-fix
+    file: session-013.md
+    lessons_applied: []
+  - number: 14
+    timestamp: 2026-05-15T00:00:00Z
+    task_id: ifm-5-1
+    task_title: "Shared parity-cases.json fixture file + TS runner fixture-driven assertions"
+    status: passed
+    type: implementation
+    file: session-014.md
+    phase: 5
+    date: 2026-05-15
+    iterations: 2
+    lessons_applied: [cross-source-schema-parity]
+  - number: 15
+    timestamp: 2026-05-15T00:00:00Z
+    task_id: ifm-5-2
+    task_title: "WCEPro\\Migrations\\Runner PHP class + PHPUnit fixture-driven parity tests"
+    status: passed
+    type: implementation
+    file: session-015.md
+    phase: 5
+    date: 2026-05-15
+    iterations: 2
+    lessons_applied: [cross-source-schema-parity, premium-suite-default-test, host-vs-container-path-discipline, wp-cross-plugin-hook-contract, test-failures-never-out-of-scope]
+  - number: 16
+    timestamp: 2026-05-15T00:00:00Z
+    task_id: ifm-5-review
+    task_title: "Phase 5 review"
+    status: passed
+    type: review
+    file: session-016.md
+    phase: 5
+    date: 2026-05-15
+    verdict: REQUEST_CHANGES
+    lessons_applied: [cross-source-schema-parity, host-vs-container-path-discipline]
+  - number: 17
+    timestamp: 2026-05-15T00:00:00Z
+    task_id: ifm-6-1
+    task_title: "REST endpoints — preview / apply / apply-all with auth and PHPUnit coverage"
+    status: passed
+    type: implementation
+    file: session-017.md
+    phase: 6
+    date: 2026-05-15
+    iterations: 1
+    lessons_applied: [wp-cross-plugin-hook-contract, premium-suite-default-test, host-vs-container-path-discipline, test-failures-never-out-of-scope, handoff-runtime-read, out-of-scope-validation, agent-git-discipline]
+  - number: 18
+    timestamp: 2026-05-15T00:00:00Z
+    task_id: ifm-6-2
+    task_title: "Admin page registration + React island shell + last-indexed badge + rebuild button integration"
+    status: passed
+    type: implementation
+    file: session-018.md
+    phase: 6
+    date: 2026-05-15
+    iterations: 1
+    lessons_applied: [wp-cross-plugin-hook-contract, bundle-rebuild-precondition-for-typescript-regressions, playwright-spec-multi-layer-assertion-shape, portal-container-radix, mock-referential-stability]
+  - number: 19
+    timestamp: 2026-05-15T00:00:00Z
+    task_id: ifm-6-3
+    task_title: "Mass-migration write strategy — save_post bypass + per-post revision + explicit index refresh + scale test"
+    status: passed
+    type: implementation
+    file: session-019.md
+    phase: 6
+    date: 2026-05-15
+    iterations: 1
+    verdict: pass
+    lessons_applied: [handoff-runtime-read, mysql-temporary-table-reopen, premium-suite-default-test, host-vs-container-path-discipline, test-failures-never-out-of-scope]
+  - number: 20
+    timestamp: 2026-05-15T00:00:00Z
+    task_id: ifm-6-review
+    task_title: "Phase 6 review"
+    status: passed
+    type: review
+    file: session-020.md
+    phase: 6
+    date: 2026-05-15
+    verdict: APPROVED
+    lessons_applied: [refactors-replace, playwright-spec-multi-layer-assertion-shape, wp-cross-plugin-hook-contract, mysql-temporary-table-reopen, bundle-rebuild-precondition-for-typescript-regressions, premium-suite-default-test, host-vs-container-path-discipline, test-failures-never-out-of-scope]
+  - number: 21
+    timestamp: 2026-05-18T00:00:00Z
+    task_id: ifm-7-1
+    task_title: "PendingChange list UI — accept / delete-value / manually-edit per-row actions"
+    status: passed
+    type: deviation
+    file: session-021.md
+    phase: 7
+    date: 2026-05-18
+    iterations: 3
+    lessons_applied: [playwright-spec-multi-layer-assertion-shape, regression-net-layer-2-surfaces-real-production-bugs, bundle-rebuild-precondition-for-typescript-regressions, refactors-replace, predecessor-scaffolding-cleanup-at-contract-shift, test-failures-never-out-of-scope, out-of-scope-validation, handoff-runtime-read, agent-git-discipline]
+  - number: 22
+    timestamp: 2026-05-18T00:00:00Z
+    task_id: ifm-7-2
+    task_title: "Preview popup via existing fragment endpoint + iframe-in-dialog rendering"
+    status: passed
+    type: deviation
+    file: session-022.md
+    phase: 7
+    date: 2026-05-18
+    iterations: 3
+    lessons_applied: [bundle-rebuild-precondition-for-typescript-regressions, portal-container-radix, playwright-spec-multi-layer-assertion-shape, wp-cross-plugin-hook-contract, test-failures-never-out-of-scope, out-of-scope-validation, handoff-runtime-read, agent-git-discipline]
+  - number: 23
+    timestamp: 2026-05-18T00:00:00Z
+    task_id: ifm-7-review
+    task_title: "Phase 7 review"
+    status: passed
+    type: review-fix
+    file: session-023.md
+    phase: 7
+    date: 2026-05-18
+    lessons_applied: [pre-pinned-server-side-resolution-for-cross-boundary-fields, section-callsites-must-mirror-reconciliations-recursive-descent]
+  - number: 24
+    timestamp: 2026-05-18T00:00:00Z
+    task_id: ifm-7.5-1
+    task_title: "TS edit-time recursive migration application — section-level migrations via reconcileFields descent"
+    status: passed
+    type: documentation
+    file: session-024.md
+    phase: 7.5
+    date: 2026-05-18
+    iterations: 4
+    lessons_applied: [section-callsites-must-mirror-reconciliations-recursive-descent, data-layer-context-flow, test-failures-never-out-of-scope, playwright-spec-multi-layer-assertion-shape, fixture-isolation-for-round-trip-tests]
+  - number: 25
+    timestamp: 2026-05-19T00:00:00Z
+    task_id: ifm-7.5-2
+    task_title: "PHP mass-migration recursive descent — apply / apply-all section-scope handlers"
+    status: passed
+    type: documentation
+    file: session-025.md
+    phase: 7.5
+    date: 2026-05-19
+    iterations: 1
+    lessons_applied: [section-callsites-must-mirror-reconciliations-recursive-descent, cross-source-schema-parity, wp-cross-plugin-hook-contract, host-vs-container-path-discipline, handoff-runtime-read, test-failures-never-out-of-scope, premium-suite-default-test]
+  - number: 26
+    timestamp: 2026-05-19T00:00:00Z
+    task_id: ifm-7.5-3
+    task_title: "Mass-migration handle dropdown — replace free-text input with section-catalogue Select"
+    status: passed
+    type: documentation
+    file: session-026.md
+    phase: 7.5
+    date: 2026-05-19
+    iterations: 2
+    lessons_applied: [portal-container-radix, playwright-spec-multi-layer-assertion-shape, bundle-rebuild-precondition-for-typescript-regressions, mock-referential-stability]
+  - number: 27
+    timestamp: 2026-05-19T00:00:00Z
+    task_id: ifm-7.5-4
+    task_title: "Clipboard primitive fix — InactiveFieldsPanel raw string for string values, JSON for objects"
+    status: passed
+    type: documentation
+    file: session-027.md
+    phase: 7.5
+    date: 2026-05-19
+    iterations: 2
+    lessons_applied: [test-failures-never-out-of-scope]
+  - number: 28
+    timestamp: 2026-05-19T00:00:00Z
+    task_id: ifm-7.5-5
+    task_title: "Cosmetic + scope cleanup — accordion last:border-b-0 + remove usage button from content editor"
+    status: passed
+    type: documentation
+    file: session-028.md
+    phase: 7.5
+    date: 2026-05-19
+    iterations: 1
+    lessons_applied: [handoff-runtime-read, refactors-replace, test-failures-never-out-of-scope, out-of-scope-validation]
+  - number: 29
+    timestamp: 2026-05-19T00:00:00Z
+    task_id: ifm-7.5-e2e-1
+    task_title: "Playwright regression spec for recursive section-migration descent"
+    status: passed
+    type: documentation
+    file: session-029.md
+    phase: 7.5
+    date: 2026-05-19
+    iterations: 1
+    lessons_applied: [fixture-isolation-for-round-trip-tests, playwright-spec-multi-layer-assertion-shape]
+  - number: 30
+    timestamp: 2026-05-19T00:00:00Z
+    task_id: ifm-7.5-review
+    task_title: "Phase 7.5 review"
+    status: passed
+    type: review-fix
+    file: session-030.md
+    phase: 7.5
+    date: 2026-05-19
+    lessons_applied: [section-callsites-must-mirror-reconciliations-recursive-descent, live-user-reproductions-belong-to-agent-browser-not-playwright, shared-helper-vs-inline-decision-rationale-for-cross-callsite-descents]
+  - number: 31
+    timestamp: 2026-05-19T14:45:00Z
+    task_id: ifm-review-full
+    task_title: "Full-spec review"
+    status: passed
+    type: review-fix
+    file: session-031.md
+    phase: 999
+    date: 2026-05-19
+    lessons_applied: [section-callsites-must-mirror-reconciliations-recursive-descent, shared-helper-vs-inline-decision-rationale-for-cross-callsite-descents, cross-source-schema-parity, test-failures-never-out-of-scope, handoff-runtime-read]
+  - number: 32
+    timestamp: 2026-05-19T15:00:00Z
+    task_id: ifm-review-full
+    task_title: "Full-spec review (documentation closure)"
+    status: passed
+    type: documentation
+    file: session-032.md
+    phase: 999
+    date: 2026-05-19
+    lessons_applied: [live-user-reproductions-belong-to-agent-browser-not-playwright, shared-helper-vs-inline-decision-rationale-for-cross-callsite-descents, section-callsites-must-mirror-reconciliations-recursive-descent, test-failures-never-out-of-scope]
+  - number: 33
+    timestamp: 2026-05-19T15:30:00Z
+    task_id: ifm-final
+    task_title: "Spec completion — remove from active, add to completed"
+    status: passed
+    type: documentation
+    file: session-033.md
+    phase: 999
+    date: 2026-05-19
+    lessons_applied: [out-of-scope-validation]
+  - number: 34
+    timestamp: 2026-05-19T17:30:00Z
+    task_id: ifm-7.6-1
+    task_title: "Top-level post-type field migration — mass-migration REST coverage"
+    status: passed
+    type: documentation
+    file: session-034.md
+    phase: 7.6
+    date: 2026-05-19
+    iterations: 4
+    lessons_applied: [playwright-spec-multi-layer-assertion-shape, wp-cross-plugin-hook-contract, bundle-rebuild-precondition-for-typescript-regressions]
+
+  - number: 35
+    timestamp: 2026-05-19T18:00:00Z
+    task_id: ifm-7.6-2
+    task_title: "Section-level field migration — React reconcile coverage (top-of-page section, no tabs)"
+    status: passed
+    type: documentation
+    file: session-035.md
+    phase: 7.6
+    date: 2026-05-19
+    iterations: 1
+    lessons_applied: [playwright-spec-multi-layer-assertion-shape, section-callsites-must-mirror-reconciliations-recursive-descent, bundle-rebuild-precondition-for-typescript-regressions]
+
+  - number: 36
+    timestamp: 2026-05-19T18:30:00Z
+    task_id: ifm-7.6-3
+    task_title: "Content-type field inside a tab — both runners (canonical coverage gap; may surface architectural finding)"
+    status: passed
+    type: documentation
+    file: session-036.md
+    phase: 7.6
+    date: 2026-05-19
+    iterations: 2
+    lessons_applied: [cross-source-schema-parity, section-callsites-must-mirror-reconciliations-recursive-descent, playwright-spec-multi-layer-assertion-shape, bundle-rebuild-precondition-for-typescript-regressions]
+
+  - number: 37
+    timestamp: 2026-05-19T19:00:00Z
+    task_id: ifm-7.6-4
+    task_title: "Missing-source-field silent-skip behaviour — Vitest + PHPUnit parity case + Playwright assertion"
+    status: passed
+    type: standard
+    file: session-037.md
+    phase: 7.6
+    date: 2026-05-19
+    iterations: 1
+    lessons_applied: [cross-source-schema-parity, test-failures-never-out-of-scope]
+
+  - number: 38
+    timestamp: 2026-05-19T18:12:04Z
+    task_id: ifm-7.6-5
+    task_title: "Orphaned section instance — mass-migration preview enumeration robustness"
+    status: passed
+    type: documentation
+    file: session-038.md
+    phase: 7.6
+    date: 2026-05-19
+    lessons_applied: [wp-cross-plugin-hook-contract, playwright-spec-multi-layer-assertion-shape, host-vs-container-path-discipline, handoff-runtime-read, cross-source-schema-parity, test-failures-never-out-of-scope, agent-git-discipline]
+
+  - number: 39
+    timestamp: 2026-05-19T20:15:00Z
+    task_id: ifm-7.6-6
+    task_title: "Mass-migration preview popup — restore live-preview layout parity (regression fix)"
+    status: passed
+    type: standard
+    file: session-039.md
+    phase: 7.6
+    date: 2026-05-19
+    lessons_applied: [playwright-spec-multi-layer-assertion-shape, live-user-reproductions-belong-to-agent-browser-not-playwright, bundle-rebuild-precondition-for-typescript-regressions]
+
+  - number: 40
+    timestamp: 2026-05-19T20:45:00Z
+    task_id: ifm-7.6-review
+    task_title: "Phase 7.6 review (documentation step)"
+    status: passed
+    type: review-fix
+    file: session-040.md
+    phase: 7.6
+    date: 2026-05-19
+    verdict: APPROVE → REQUEST_CHANGES → clean remediation
+    lessons_applied: []
+
+  - number: 41
+    timestamp: 2026-05-20T10:00:00Z
+    task_id: ifm-7.7-1
+    task_title: "Mass-migration content-type handle dropdown — refactor SectionHandleSelect into generalised ScopeHandleSelect"
+    status: passed
+    type: standard
+    file: session-041.md
+    phase: 7.7
+    date: 2026-05-20
+    lessons_applied: [refactors-replace, portal-container-radix, playwright-spec-multi-layer-assertion-shape, bundle-rebuild-precondition-for-typescript-regressions]
+
+  - number: 42
+    timestamp: 2026-05-20T12:00:00Z
+    task_id: ifm-7.7-2
+    task_title: "Mass-migration content-type preview zero-results — diagnose and fix divergence with React reconcile path"
+    status: passed
+    type: standard
+    file: session-042.md
+    phase: 7.7
+    date: 2026-05-20
+    lessons_applied: [cross-source-schema-parity, section-callsites-must-mirror-reconciliations-recursive-descent, wp-cross-plugin-hook-contract, host-vs-container-path-discipline, live-user-reproductions-belong-to-agent-browser-not-playwright]
+
+  - number: 43
+    timestamp: 2026-05-20T13:30:00Z
+    task_id: ifm-7.7-3
+    task_title: "InactiveFieldsPanel accordion border-b-0 regression — restore and sweep multi-instance surfaces"
+    status: passed
+    type: standard
+    file: session-043.md
+    phase: 7.7
+    date: 2026-05-20
+    lessons_applied: []
+
+  - number: 44
+    timestamp: 2026-05-20T14:00:00Z
+    task_id: ifm-7.7-review
+    task_title: "Phase 7.7 review (documentation step)"
+    status: passed
+    type: review-fix
+    file: session-044.md
+    phase: 7.7
+    date: 2026-05-20
+    verdict: "APPROVE → REQUEST_CHANGES → clean remediation"
+    lessons_applied: [three-outcome-diagnostic-framework, regression-not-reproducible-is-a-valid-outcome, refactors-replace, live-user-reproductions-belong-to-agent-browser-not-playwright, playwright-spec-multi-layer-assertion-shape]
+
+  - number: 45
+    timestamp: 2026-05-20T00:00:00Z
+    task_id: ifm-final-2
+    task_title: "Spec re-completion — remove from active, add to completed (second closure)"
+    status: passed
+    type: documentation
+    file: session-045.md
+    phase: 999
+    date: 2026-05-20
+    lessons_applied: [out-of-scope-validation]

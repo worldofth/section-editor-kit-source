@@ -1,0 +1,60 @@
+total_questions: 7
+weight_scale: "1-5 (1=emerging, 2=repeated, 3=established, 4=core, 5=fundamental)"
+
+framework_id: naming
+framework_category: verbal
+coverage_lenses:
+  - positioning-brief
+  - taxonomy-grid
+  - sound-symbolism
+  - candidate-evaluation
+
+questions:
+  - id: connotation-invite-and-avoid
+    weight: 2
+    lens: positioning-brief
+    status: active
+    summary: "Surfaces the specific connotations the brand wants to attract and the ones it must not own"
+    file: connotation-invite-and-avoid.md
+
+  - id: category-naming-conventions-to-break
+    weight: 3
+    lens: positioning-brief
+    status: active
+    summary: "Identifies the naming conventions in the category that a distinctive name would need to violate"
+    file: category-naming-conventions-to-break.md
+
+  - id: descriptive-vs-coined-tradeoff
+    weight: 2
+    lens: taxonomy-grid
+    status: active
+    summary: "Surfaces how much acquisition investment the brand is prepared to make against naming defensibility"
+    file: descriptive-vs-coined-tradeoff.md
+
+  - id: name-candidate-taxonomy-placement
+    weight: 2
+    lens: taxonomy-grid
+    status: active
+    summary: "Places leading name candidates on the descriptive-to-abstract and real-to-coined axes"
+    file: name-candidate-taxonomy-placement.md
+
+  - id: sound-symbolism-feel-of-leading-candidates
+    weight: 2
+    lens: sound-symbolism
+    status: active
+    summary: "Surfaces how the phonetic quality of leading candidates carries or undermines the intended meaning"
+    file: sound-symbolism-feel-of-leading-candidates.md
+
+  - id: shortlist-clearance-and-resonance-tests
+    weight: 2
+    lens: candidate-evaluation
+    status: active
+    summary: "Evaluates shortlisted names against trademark direction, international pronunciation, and audience resonance"
+    file: shortlist-clearance-and-resonance-tests.md
+
+  - id: acronym-affinity-in-category
+    weight: 2
+    lens: positioning-brief
+    status: active
+    summary: "Determines whether the category runs on acronym affinity and whether the full name should be engineered to yield an ownable acronym handle"
+    file: acronym-affinity-in-category.md

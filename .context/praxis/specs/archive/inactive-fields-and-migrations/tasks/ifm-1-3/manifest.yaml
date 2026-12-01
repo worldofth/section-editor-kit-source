@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/react-component.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapted from generator/react-component.md — touches three .tsx files (main.tsx, EditorStateContext.tsx, HiddenInput.tsx). React-component template chosen over generator/general.md because the data flow crosses provider state shape, context value, and serialisation — all React-shaped surfaces — even though the deliverable itself is not a new component."
+    - "Validations exclude `browser` because Phase 1 explicitly defers UI/browser layers to Phase 2 (InactiveFieldsPanel) and Phase 3 (toast drain). Round-trip verification at Phase 1 is at the data-layer / serialiser level, asserted by Vitest, not by Playwright."
+    - "Lesson `data-layer-context-flow` (weight 5) is embedded heavily — top-level lostValues persistence is its canonical use case: every data-layer entry point (load reconcile, provider state, HiddenInput serialiser) must thread the new value through."
+    - "Predecessor-output section references ifm-1-1's types deliverables but the work itself does not consume MigrationRule directly — the dependency is logical (Phase 1 cohesion), not structural."

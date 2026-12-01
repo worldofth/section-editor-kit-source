@@ -1,0 +1,37 @@
+task_id: psl-4-1a
+title: "npm ci works from a clean clone: an overrides entry pins @wordpress/e2e-test-utils-playwright's @types/node peer to the root's, lockfile regenerated, free build output proven unchanged (unblocks psl-4-1 Step 5.7, psl-4-2's reproducibility gate, psl-4-3's clean-clone README)"
+phase: 4
+
+pipeline:
+  - step: generator
+    optional: false
+    model: sonnet
+    prompt: generator/prompt.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    optional: false
+    model: sonnet
+    prompt: evaluator/prompt.md
+    context: []
+    dynamic:
+      handoffs: from:generator
+    handoff: handoffs/evaluator-result.md
+
+  - step: documentation
+    optional: false
+    model: sonnet   # register work: emits [psl-4-1a → psl-4-1], [psl-4-1a → psl-4-2], [psl-4-1a → psl-4-3]
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

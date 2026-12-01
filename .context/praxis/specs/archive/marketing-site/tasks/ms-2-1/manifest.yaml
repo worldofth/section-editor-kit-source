@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapted from general.md in its Mode-B self-contained-astro shape (empty context[] + annotated runtime-read list; live playground/marketing-site trees authoritative over any excerpt). Predecessor Output section cites the real Phase-1 surface (BaseLayout Props, urls.ts, global.css @theme, self-hosted fonts)."
+    - "Icon sprite authored as a SELF-CONTAINED regenerable artefact: marketing-site gets its own scripts/build-icons.mjs + src/icons/manifest.json (12 icons) + @tabler/icons/svgstore devDeps + build:icons script, emitting the committed marketing-site/public/icons/sprite.svg. Honours the spec's self-containment-first rule ahead of Phase 8 extraction and schema-generation-invariant (sprite is script-emitted, not hand-assembled)."
+    - "Evaluator adapted to the Isolated Sub-Package profile (marketing-type-check + marketing-build; root type-check/lint/test/build not-applicable). Qualitative review tuned to element parity + sprite-emitted-and-referenced + sprite-is-generated-not-hand-written; no browser (elements have no interactive surface of their own)."
+    - "Documentation uses standard.md (mechanical lift with clear constraints)."

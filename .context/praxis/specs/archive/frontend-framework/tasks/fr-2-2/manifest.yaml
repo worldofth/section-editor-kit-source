@@ -1,0 +1,22 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts general.md for the nav-shell generator + generated playground/index.html +
+       determinism config, extending fr-2-1's serve. The context array is empty; the prompt carries a
+       Predecessor Output section that instructs a RUNTIME read of fr-2-1's actual playground/ output and
+       its generator-result handoff (handoff-runtime-read, prescribed) rather than assuming the config /
+       entry / target shape, because fr-2-1 executes first in the same phase and its output is the ground
+       truth. Plus a runtime-read of research §3 (agent-browser determinism / nav-as-render-registry)."
+    - "Evaluator adapts prompt.md. validations: [type-check, lint, build, build:free arm, browser].
+       Mechanical set matches fr-2-1 (the nav change must not perturb either build profile). Browser is
+       the agent-browser INTERACTIVE flow (NOT Playwright-Dispatch): from the generated nav index,
+       navigate target -> page -> variant deterministically and assert stable screenshot capture
+       (animations disabled). Qualitative review tuned to the dual-consumer nav contract (spec A3) and the
+       determinism config (fixed viewport, disabled animations, seeded content — research §3)."
+    - "Documentation is deviation.md: the nav-shell generator carries design latitude (the index shape,
+       the determinism mechanism) and A3 (one nav index, two consumers) is an assumption under
+       reality-test this phase — deviation-flavoured recording captures the resolution."

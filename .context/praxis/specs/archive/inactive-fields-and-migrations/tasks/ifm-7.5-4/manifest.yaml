@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Adapted templates/generator/general.md rather than react-component.md — the change is a single function (handleCopy) in an existing component plus its unit tests; the React-component template's hook/prop/render discipline does not add value"
+    - "Added generator/predecessor-output.md with verbatim slices of the current handleCopy implementation (InactiveFieldsPanel.tsx line 28-35) and the existing clipboard mock test pattern (InactiveFieldsPanel.test.tsx using applyClipboardMock per lesson userEvent-clipboard-polyfill-collision weight 2)"
+    - "Pre-pinned the clipboard contract decision: strings → raw; objects/arrays → JSON.stringify; primitives (number, boolean, null, undefined) → String(value) for human-readable clipboard output"
+    - "Evaluator adapted from templates/evaluator/prompt.md — Phase 1 keeps type-check/lint/test; Phase 2 skipped (no browser); Phase 3 audits the typeof discrimination + test coverage for each shape branch"
+    - "Documentation is standard variant — bounded fix with pre-pinned decisions, no runtime-discovery surface"

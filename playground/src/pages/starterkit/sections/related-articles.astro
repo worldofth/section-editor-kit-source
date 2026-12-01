@@ -1,0 +1,23 @@
+---
+// Isolation render surface for the S10 Related articles section pin
+// (showcase-section-10). Serves the shared component alone at
+// http://localhost:5173/starterkit/sections/related-articles.html — the
+// render-link target for the pin. Imports playground.css for the token +
+// determinism layer and loads Bitter/Manrope via @import. Static subset only.
+import '../../../../playground.css'
+import RelatedArticles from '../../../components/sections/starterkit/RelatedArticles.astro'
+---
+<!doctype html>
+<html lang="en" class="text-on-surface">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <style is:inline>@import url('https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap');</style>
+    <title>showcase — S10 related articles (showcase-section-10)</title>
+  </head>
+  <body class="bg-surface text-on-surface text-[length:var(--sek-font-size-md)]">
+    <RelatedArticles />
+  </body>
+</html>

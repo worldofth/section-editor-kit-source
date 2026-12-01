@@ -1,0 +1,34 @@
+task_id: ar-5-1
+title: "Dual-build findReferences sweep — per-finding export verdict table (audit, no edits)"
+phase: 5
+
+pipeline:
+  - step: generator
+    prompt: generator/prompt.md
+    model: opus
+    context:
+      - generator/audit-procedure.md
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    prompt: evaluator/prompt.md
+    model: sonnet
+    context: []
+    dynamic:
+      handoffs: from:generator
+    handoff: handoffs/evaluator-result.md
+
+  - step: documentation
+    prompt: documentation/prompt.md
+    model: haiku
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

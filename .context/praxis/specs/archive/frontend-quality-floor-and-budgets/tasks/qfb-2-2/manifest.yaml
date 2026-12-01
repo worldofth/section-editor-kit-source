@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/skill-implementation.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts skill-implementation.md for a surgical Phase-3 edit to the conversational design route SKILL. Context array is empty by design (skill-implementation.md content-authoring adaptation: empty context[] + annotated runtime-read list — a frozen snapshot of a live route + a just-authored predecessor script drifts by dispatch time). Runtime reads: the design SKILL Phase 3 section (located by ### heading, not line number), qfb-2-1's generator-result handoff (authoritative for the wrapper contract), the live scripts/design-floor.mjs, and the fr-6-1 behavioural-validation evaluator precedent."
+    - "Evaluator adapts evaluator/prompt-markdown-only.md (Phases S/P/Q + Phase Behavioural-S) and borrows Phase Br (browser road-test evidence VERIFICATION, not re-run) from the fr-6-1 evaluator precedent. Scoped lighter than fr-6-1: the edit inserts one step into an existing phase rather than authoring the whole route, so pattern-parity and contract checks are scoped to the Phase 3 edit. Phase 1 mechanical checks are not-applicable (markdown deliverable) except a single npm run test no-regression guard. Phase Po runs with the narrower token set; the design route legitimately drives playground/design:dev/agent-browser/design-floor.mjs — not flagged."
+    - "Documentation uses deviation.md — a conversational SKILL edit carries authoring latitude; the main-thread behavioural-validation shape may surface deviations."
+    - "The behavioural validation runs in the MAIN conversation thread (conversational-skill-validation-discipline, weight 4) — the generator records recording-vs-source, it does not dispatch a subagent. The [browser] validation is a live agent-browser road-test of the WIRED floor step, recorded by the generator and verified (not re-run) by the evaluator, mirroring the fr-6-1 shape."
+    - "{working-directory} substituted with the literal /data/projects/wp-component-editor/ where referenced."

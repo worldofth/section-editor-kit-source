@@ -1,0 +1,167 @@
+spec: frontend-quality-floor-and-budgets
+total_sessions: 19
+last_session: 19
+
+# Example session entry:
+#   - number: 1
+#     timestamp: 2026-01-01T00:00:00Z
+#     task_id: qfb-1-1
+#     task_title: "Task title"
+#     status: passed
+#     type: standard  # Valid types: standard, deviation, retry, review-fix
+#     file: session-001.md
+#     lessons_applied: [lesson-id-1]
+
+sessions:
+  - number: 1
+    timestamp: 2026-08-07T00:00:00Z
+    task_id: qfb-1-1
+    task_title: "Author generate:design-contract value-layer generator + freshness test"
+    status: passed
+    type: deviation
+    file: session-001.md
+    lessons_applied: [schema-generation-invariant, test-failures-never-out-of-scope]
+  - number: 2
+    timestamp: 2026-08-07T00:00:00Z
+    task_id: qfb-1-2
+    task_title: "Transclude prose craft-floor into the design-contract generator"
+    status: passed
+    type: standard
+    file: session-002.md
+    lessons_applied: [schema-generation-invariant, handoff-runtime-read, test-failures-never-out-of-scope]
+  - number: 3
+    timestamp: 2026-08-07T00:00:00Z
+    task_id: qfb-1-review
+    task_title: "Phase 1 review"
+    status: passed
+    type: review-fix
+    file: session-003.md
+    lessons_applied: []
+  - number: 4
+    timestamp: 2026-08-07T00:00:00Z
+    task_id: qfb-2-1
+    task_title: "Pin Impeccable detector + build the flatten-and-invoke floor wrapper"
+    status: passed
+    type: deviation
+    file: session-004.md
+    lessons_applied: [subprocess-injection-via-args-array, inline-embedded-infra-copy-drifts-without-a-seed-directory, test-failures-never-out-of-scope]
+  - number: 5
+    timestamp: 2026-08-07T00:00:00Z
+    task_id: qfb-2-2
+    task_title: "Wire the detector floor into the design-route Phase 3 gate"
+    status: passed
+    type: standard
+    file: session-005.md
+    lessons_applied: [conversational-skill-validation-discipline, handoff-runtime-read, test-failures-never-out-of-scope, agent-git-discipline]
+  - number: 6
+    timestamp: 2026-08-07T00:00:00Z
+    task_id: qfb-2-review
+    task_title: "Phase 2 review"
+    status: passed
+    type: review-fix
+    file: session-006.md
+    lessons_applied: []
+  - number: 7
+    timestamp: 2026-08-07T00:00:00Z
+    task_id: qfb-3-1
+    task_title: "Add the five-axis budget vocabulary to the design-contract generator"
+    status: passed
+    type: deviation
+    file: session-007.md
+    lessons_applied: [schema-generation-invariant, handoff-runtime-read, test-failures-never-out-of-scope]
+  - number: 8
+    timestamp: 2026-08-07T00:00:00Z
+    task_id: qfb-3-2
+    task_title: "Add per-variant budget declaration + direction-contract comment at fan-out"
+    status: passed
+    type: deviation
+    file: session-008.md
+    lessons_applied: [conversational-skill-validation-discipline, spec-assumption-verification, test-failures-never-out-of-scope, handoff-runtime-read]
+  - number: 9
+    timestamp: 2026-08-07T00:00:00Z
+    task_id: qfb-3-3
+    task_title: "Evolve the pin schema with an additive budget-profile key (four-source parity)"
+    status: passed
+    type: deviation
+    file: session-009.md
+    lessons_applied: [cross-source-schema-parity, test-failures-never-out-of-scope]
+  - number: 10
+    timestamp: 2026-08-07T00:00:00Z
+    task_id: qfb-3-review
+    task_title: "Phase 3 review"
+    status: passed
+    type: review-fix
+    file: session-010.md
+    lessons_applied: []
+  - number: 11
+    timestamp: 2026-08-08T00:00:00Z
+    task_id: qfb-4-1
+    task_title: "Build the getAnimations motion-manifest script"
+    status: passed
+    type: deviation
+    file: session-011.md
+    lessons_applied: [subprocess-injection-via-args-array, test-failures-never-out-of-scope, handoff-runtime-read, agent-git-discipline]
+  - number: 12
+    timestamp: 2026-08-08T00:00:00Z
+    task_id: qfb-4-2
+    task_title: "Wire the motion pass into the route outside the determinism envelope"
+    status: passed
+    type: deviation
+    file: session-012.md
+    lessons_applied: [conversational-skill-validation-discipline, handoff-runtime-read, spec-assumption-verification, test-failures-never-out-of-scope, agent-git-discipline]
+  - number: 13
+    timestamp: 2026-08-08T00:00:00Z
+    task_id: qfb-4-review
+    task_title: "Phase 4 review"
+    status: passed
+    type: review-fix
+    file: session-013.md
+    lessons_applied: []
+  - number: 14
+    timestamp: 2026-08-09T00:00:00Z
+    task_id: qfb-5-1
+    task_title: "Author the fresh-context adversarial pre-read subagent + gate wiring"
+    status: passed
+    type: standard
+    file: session-014.md
+    lessons_applied: [conversational-skill-validation-discipline, conversational-vs-autonomous, handoff-runtime-read, test-failures-never-out-of-scope]
+  - number: 15
+    timestamp: 2026-08-09T00:00:00Z
+    task_id: qfb-5-review
+    task_title: "Phase 5 review"
+    status: passed
+    type: review-fix
+    file: session-015.md
+    lessons_applied: [conversational-skill-validation-discipline, conversational-vs-autonomous, handoff-runtime-read, test-failures-never-out-of-scope]
+  - number: 16
+    timestamp: 2026-08-09T00:00:00Z
+    task_id: qfb-6-1
+    task_title: "Formalize the frontend-to-brand feedback-loop proposal mechanism"
+    status: passed
+    type: standard
+    file: session-016.md
+    lessons_applied: [conversational-skill-validation-discipline, handoff-runtime-read, test-failures-never-out-of-scope, spec-assumption-verification]
+  - number: 17
+    timestamp: 2026-08-09T00:00:00Z
+    task_id: qfb-6-review
+    task_title: "Phase 6 review"
+    status: passed
+    type: review-fix
+    file: session-017.md
+    lessons_applied: []
+  - number: 18
+    timestamp: 2026-08-09T00:00:00Z
+    task_id: qfb-review-full
+    task_title: "Full-spec review"
+    status: passed
+    type: review-fix
+    file: session-018.md
+    lessons_applied: []
+  - number: 19
+    timestamp: 2026-08-09T00:00:00Z
+    task_id: qfb-final
+    task_title: "Spec completion — remove from active, add to completed"
+    status: passed
+    type: standard
+    file: session-019.md
+    lessons_applied: []

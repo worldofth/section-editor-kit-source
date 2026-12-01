@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Phase 7.7-specific appendices appended AFTER Section 3 (NOT folded into the three-section spine): Appendix A — Refactor cleanup verdict for ifm-7.7-1 (sweep SectionHandleSelect removal); Appendix B — Three-outcome diagnostic audit for ifm-7.7-2 (verify outcome decision is evidence-supported and the fix shape matches)."
+    - "Review prompt re-emphasises the three-section spine non-negotiability per the phase-review template, with explicit reminder that all three sections (Code Findings, Lesson Recommendations, Template Catalogue Recommendations) must appear even when one is empty."
+    - "review-fix template used as-is (the canonical template handles inline scoping; the human-decision handoff drives the scoping decisions per the recent semantic-drift documentation)."

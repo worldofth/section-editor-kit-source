@@ -1,0 +1,42 @@
+task_id: fr-4-1
+title: "Author .frameworks/frontend/routes/sitemap/SKILL.md — conversational whole-site IA authoring from sibling context"
+phase: 4
+
+pipeline:
+  # MAIN-THREAD EXECUTION — do NOT dispatch this step as a subagent. This generator
+  # both authors the conversational sitemap SKILL AND behaviourally validates it: it
+  # IS the SKILL's runtime for the fresh-target scenario, and a subagent has no access
+  # to the conversation surface the SKILL targets, so a subagent dispatch collapses the
+  # validation into a static-prose audit and voids it (conversational-skill-validation-
+  # discipline, w4; mf-8-1 / bcf-7-1 / df2-6-1 precedent). work-next MUST run this step
+  # in the main conversation thread. The `model: opus` field records intent; the
+  # orchestrator executes it inline rather than dispatching.
+  - step: generator
+    prompt: generator/prompt.md
+    model: opus
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    prompt: evaluator/prompt.md
+    model: sonnet
+    context: []
+    dynamic:
+      handoffs: from:generator
+    handoff: handoffs/evaluator-result.md
+
+  - step: documentation
+    prompt: documentation/prompt.md
+    model: sonnet
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

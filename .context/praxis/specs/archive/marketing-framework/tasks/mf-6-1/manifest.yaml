@@ -1,0 +1,16 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/skill-implementation.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts skill-implementation.md for a conversational bootstrap route on the NON-phase-gated branch (one horizon question, then deterministic scaffold + rollover; init-subject is the nearest landed archetype, bcf-6-2 the catalogue precedent) — session-skill.md rejected because phase gates would break the one-question-then-mechanical contract"
+    - "Pre-seed mechanism human-ratified at task creation (pointer-plus-surface): new-cycle reads the closing cycle's filled quarterly reviews' Decisions lines, surfaces the aggregate in-conversation, and records seeded-from in the new cycle.yaml; NO dedicated seed file is written (a situation-input artefact class would be a schema orphan — init's 14 File blocks are the closed canonical set). Generator finding this unworkable must stop and flag, not invent an artefact class"
+    - "Producer-consumer parity (the seam mf-5-review left 'reasoned, not exercised'): the Decisions line grammar is quoted verbatim from review/SKILL.md Element 4 with init File 12 as the init-template canonical; em-dash byte-match; underscored-variant anti-greps on both sides"
+    - "seeded-from semantics pinned: prior cycle-id only when at least one FILLED quarterly review (non-empty completed:) contributed; seeded-from: none when a prior cycle closed without one"
+    - "Five refusal gates: the settled foundation/tree/subject ordering plus two route-specific gates (corrupted state: two active cycles; cycle-id collision); closing sentence 'No cycle was created.'; no 'no active cycle' gate — absence of an active cycle is this route's normal cycle-one path"
+    - "Early-close confirmation pinned: rolling over an active cycle whose end-date is in the future requires one explicit in-exchange confirmation (a confirmation, not a phase gate)"
+    - "kpis.yaml stub adaptation pinned: empty register (kpis: []) plus File 8's header comment — File 8's placeholder entry is illustrative, not stub content; the kpi-definition workshop writes entries"
+    - "Evaluator Phase P byte-checks the Decisions grammar via rg -F including the em-dash; greps situation-input expecting 0 hits (design-decision enforcement); Phase Po ACTIVE per spec convention"
+    - "Documentation adapts deviation.md with standard-variant fallback; Step 3a expects 'no row closes' with A6 gaining its first structural realisation (cycle-scoped skeleton writer) and A5 accumulating"

@@ -1,0 +1,15 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/audit.md
+    evaluator: templates/evaluator/prompt.md
+    human-decision: templates/review/human-decision.md
+    write-back: templates/generator/general.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Combining adaptation: standard pipeline extended with an in-task human-decision maker gate plus a post-gate write-back step (five steps: generator, evaluator, human-decision, write-back, documentation). The audit produces brand-verification.md and PROPOSES brand-file write-backs but does NOT apply them; the maker gate approves the write-back set; the write-back step applies only the approved edits. This encodes the plan's 'HUMAN DECISION GATE then brand-file write-backs' inside a single task while keeping the write-back out of the generator/evaluator retry loop."
+    - "generator/audit.md adapted: the no-fix discipline is extended to 'propose write-backs, do not apply' — the audit's only writes are brand-verification.md plus screenshots under handoffs/screenshots/. agent-browser is the screenshot instrument (live-user-reproductions-belong-to-agent-browser-not-playwright); browser-crash-fallback-via-analysis prescribed for crashed surfaces."
+    - "evaluator/prompt.md adapted: browser validation phase active (validations: [browser]); Phase 3 runs a two-pass audit of brand-verification.md (four verdict sections present + grounded in screenshots + proposed write-backs well-formed) plus a git-scope gate (working tree clean except the deliverable and task-folder screenshots). The evaluator validates the PRE-write audit deliverable; the small maker-approved brand-file edits are verified by the write-back step's own record and re-checked at sba-8-review."
+    - "human-decision/prompt.md adapted from templates/review/human-decision.md: the three review-decision gates are re-cast as a single maker gate over the proposed brand-file write-backs (temperature-coordinate reading, amber-by-absence note, field-edge verdict) — per-write-back APPROVE/MODIFY/DECLINE — routing always to the write-back step with the approved set. Runs in the main conversation thread; work-next stops here."
+    - "write-back/prompt.md adapted from templates/generator/general.md as a brand-file-edit brief: applies ONLY the maker-approved edits to .context/brand/.../syntheses/system.md and system/index.md per the human-decision handoff; no code, no re-derivation, no unapproved edits."
+    - "documentation/deviation.md variant: design-judgement task with Step 3a closing A6 (temperature coordinate) and A7 (amber-by-absence) in the spec.md Assumption Validation Log from the recorded verdicts and the maker's decision."

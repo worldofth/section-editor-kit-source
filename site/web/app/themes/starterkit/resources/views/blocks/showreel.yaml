@@ -1,0 +1,34 @@
+label: Showreel
+handle: showreel
+templatePath: blocks.showreel
+category: content
+icon: video
+description: Full-bleed dark band — embedded studio reel, 2x2 project gallery, downloadable capabilities deck.
+
+fields:
+  - label: Eyebrow
+    handle: eyebrow
+    type: text
+    description: Uppercase label above the reel
+
+  - label: Studio Reel
+    handle: reel
+    type: oembed
+    description: Embed URL for the studio reel (YouTube, Vimeo, etc.)
+
+  - label: Project Gallery
+    handle: gallery
+    type: gallery
+    description: Project shots shown in a 2x2 grid beside the reel
+    options:
+      max: 6
+
+  - label: Capabilities Deck
+    handle: deckFile
+    type: file
+    description: Downloadable capabilities deck (PDF)
+
+  - label: Poster Image
+    handle: posterImage
+    type: image
+    description: Reel poster/thumbnail image, used before playback

@@ -1,0 +1,44 @@
+# Task Creation Result — mwpr-1-1
+
+## Task overview
+
+mwpr-1-1 is the only implementation task in Phase 1 of the `manual-worktrees-and-parallel-mode-removal` spec. It adds `.claude/parallel-worktrees/**` to ESLint's `globalIgnores` call in `eslint.config.js` and introduces a top-level `"exclude"` key naming the same glob in both `tsconfig.app.json` and `tsconfig.node.json`. The task closes a tool-leak observed empirically — running `npm run lint` from the main worktree currently surfaces two errors and one warning from files inside `.claude/parallel-worktrees/wt-discovery/` — and adds defence-in-depth to tsc, which today avoids the leak by `include`-whitelist luck rather than explicit exclusion. The acceptance gate is concrete: after the edits, `npm run lint` and `npm run type-check` must both exit zero with no output mentioning the excluded path, and `rg -n '\.claude/parallel-worktrees' eslint.config.js tsconfig.app.json tsconfig.node.json` must return exactly three matches.
+
+This task exists in the broader phase because the leak is already biting and would worsen as the manual-worktree pattern is adopted more widely (Phases 2-3 land the project-owned `./scripts/worktrees/` flow that will create more such directories). Phase 1 is the smallest, fastest, highest-confidence change in the spec; it lands as a quick confidence-builder before the larger script-reshape work begins.
+
+## Template catalogue patterns referenced
+
+The generator prompt adapts `templates/generator/general.md` as the structural backbone. `general.md` was chosen because the work is config-file editing (a `.js` flat config and two JSON configs), not React component work, not a refactor with old code to remove, and not praxis skill authoring. The general-template backbone supplied the boilerplate around search-tool discipline (the `grep`-aliased-to-`rp` warning, the bare-glob conventions, the no-comment defaults) and the output-format pointer; the body of the prompt then inlines the three concrete edits with exact `old_string` / `new_string` shapes plus a self-check `rg` command list. No combining with other templates was needed — this is a single-concern task and the general backbone fits cleanly.
+
+The evaluator prompt adapts `templates/evaluator/prompt.md`. The full template prescribes type-check, lint, test, build, optional browser, and several specialised qualitative audits (subprocess-injection, fixture-redaction, scope-containment). For this task only type-check and lint are in the validations array, so the evaluator's Phase 1 was trimmed to those two checks; tests, build, php-test, and browser were stripped entirely (not "skip if not applicable" stubs — gone, to keep the prompt short and unambiguous). The subprocess-injection, fixture-redaction, and scope-containment audits were stripped because none apply (no Node subprocess wrapper, no binary fixture, not an audit task). A bespoke "Structural Verification" phase was inserted between Phase 1 (Mechanical Checks) and Phase 3 (Qualitative Review) because the deliverable is enumerable enough that a structural sweep is the right vehicle for catching off-by-one shapes (leading `./`, duplicate entries, incidental edits). Phase 3 was retuned to config-file dimensions (bare-glob form, JSON validity, surface containment) rather than React or refactor concerns.
+
+The documentation prompt adapts `templates/documentation/standard.md`. The standard variant was chosen because the three edits are deterministic and no design latitude is expected; the deviation variant would invite a deviation narrative the task does not need. The `### Lessons Applied` section was explicitly noted as "omit — empty `lessons` array". The Assumption Validation Log audit and deviation meta-counter step were retained verbatim from the template; the diagram-evaluation step was stripped because the task's `diagrams` array is empty.
+
+## Validations rationale
+
+The task's `validations` array is `[type-check, lint]`. Both commands exist in `.context/praxis/config/commands.json`: `validation.type-check` maps to `npm run type-check` and `validation.lint` maps to `npm run lint`. Both are directly relevant to this task — `lint` is the leak being closed, and `type-check` is the defence-in-depth gate being added. `test` was excluded because the edits do not touch TypeScript source or React components — there is no business logic to unit-test. `build` was excluded because the project's build pipeline does not consume `tsconfig.*.json` `exclude` keys at runtime (vite/esbuild use their own pattern set; vitest already excludes the path at `vite.config.ts:128`). `php-test` was excluded — no PHP files are touched. `browser` was excluded — there is no user-facing UI change. The two-command array gives full coverage of the acceptance gate without burning evaluator cycles on irrelevant suites.
+
+## Prompt design choices
+
+The generator prompt is optimised for **deterministic execution with auditable self-checks**. Three observations drove the design:
+
+1. The edits are small and exact — the prompt names the literal `old_string` and `new_string` shapes for each file rather than asking the agent to discover them. This eliminates a class of off-by-one outcomes (leading `./` slip-up, double-quote in `eslint.config.js`, trailing-comma artifact in JSON).
+2. The bare-glob convention is project-specific — `vite.config.ts:128` already establishes the pattern, and the prompt cites that line as the reference rather than carrying a context file. One-line references inlined into the prompt are cheaper than separate context files and harder to lose.
+3. The acceptance gate is a `rg` sweep plus `npm run lint | rg parallel-worktrees` and `npm run type-check | rg parallel-worktrees` — both must produce no output. The prompt instructs the agent to run these before declaring done, which prevents an iteration burn on a leaked match.
+
+No static context files were placed in the task folder. The three target files (`eslint.config.js`, `tsconfig.app.json`, `tsconfig.node.json`) are small and the agent reads them directly via the Read tool; the bare-glob convention is a one-line cite. A context file restating these would be padding. The vite.config.ts:128 pattern reference was considered as a context file and rejected for the same reason — the cite is shorter than the file path.
+
+The evaluator prompt is optimised for **fast, structured verification with a no-baseline-pass guard**. It carries the working-directory `cd` discipline verbatim from the source template (literal absolute path substituted in), inserts a dedicated Phase 2 (Structural Verification) that does the `rg` sweep + per-file shape checks, and rebinds Phase 3 (Qualitative Review) to config-file dimensions. The no-baseline-pass rule from `test-failures-never-out-of-scope.md` is restated explicitly in the verdict-rules table so the evaluator cannot rationalise a `pass` on a failed mechanical check.
+
+The documentation prompt is optimised for **straight-through bookkeeping**. The task is small enough that the session file is a few sentences, the index updates are mechanical, and the `next_task` recomputation has a likely deterministic outcome (`mwpr-1-review`). The prompt names that expected outcome inline rather than leaving the agent to derive it (and instructs verification by inspection rather than assumption).
+
+## Concerns and risks
+
+No major risks. The task is small, the acceptance gate is mechanical, and Phase 1 is independent of every other phase in the spec.
+
+Two minor concerns worth flagging for the evaluator and orchestrator:
+
+- **JSON-key-order conventions** — the prompt instructs the agent to add `"exclude"` after `"include"` in both tsconfig files. Both files currently end on the `"include"` line with the closing brace immediately after. The agent must add a comma to the `"include"` line and a new line with the `"exclude"` key before the closing brace. A trailing-comma artifact (`"exclude": [...] ,` or `"exclude": [...],` followed by `}`) is a common slip-up; the evaluator's JSON-validity check (`node -e "JSON.parse(...)"`) is the safety net.
+- **ESLint flat-config string-quote consistency** — `eslint.config.js` uses single quotes for the existing `'dist'` and `'site'` entries. The agent must use single quotes for the new entry too. The prompt states this explicitly, but the evaluator's qualitative-review dimension also checks it.
+
+The validation suite is intentionally thin (type-check + lint only). This is correct for the scope — there is no logic to test, no build artifact to verify, no UI to render — but a reader scanning the task index might expect a fatter array. The task-creation-result documents the deliberate exclusion of `test`, `build`, `php-test`, and `browser` so future readers (and Phase 1 reviewer) can see the reasoning.

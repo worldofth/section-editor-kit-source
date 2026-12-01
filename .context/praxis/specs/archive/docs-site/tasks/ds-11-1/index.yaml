@@ -1,0 +1,37 @@
+task_id: ds-11-1
+title: "handles-and-blade — remove the redundant second frontend-render image (both plain-PHP and Sage/Blade themes produce identical frontend output; the difference is the code, not the render), reword the surrounding prose to make the identical-output point in words, and reconcile the manifest consumedBy for the dropped embed. Keep frontend-render-free-hero; remove the frontend-render-premium-cta embed on this page only (the PNG survives — it is still consumed by render-pipeline.mdx). Do NOT delete the PNG."
+phase: 11
+
+pipeline:
+  - step: generator
+    optional: false
+    model: sonnet
+    prompt: generator/prompt.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    optional: false
+    model: sonnet
+    prompt: evaluator/prompt.md
+    context: []
+    dynamic:
+      handoffs: from:generator
+    handoff: handoffs/evaluator-result.md
+
+  - step: documentation
+    optional: false
+    model: haiku
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

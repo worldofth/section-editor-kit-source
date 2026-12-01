@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md for Phase 2 (runtime Google Maps key): the three-section spine is preserved verbatim; Phase-2-specific focus areas (no key shipped in the free bundle; key/map-id read from the runtime global fed by the editable setting; map/location degrade to a placeholder when unset; the bundle-rebuild discipline was actually applied before browser evidence; all three import.meta.env build-time reads fully removed; A7 closure evidence) are layered as Section 1 subsections, not spine peers. No phase-specific appendix required."
+    - "human-decision and review-fix adapt the canonical templates with minimal change; the three-gate structure is intact."
+    - "documentation uses documentation/review.md (review-pipeline documentation variant)."

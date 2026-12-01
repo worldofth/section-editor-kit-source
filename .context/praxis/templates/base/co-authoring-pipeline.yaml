@@ -1,0 +1,93 @@
+# Co-Authoring Pipeline
+#
+# Defines the base pipeline template for task folders that need the opt-in
+# co-authoring/pause step primitive -- the main-thread, human-in-the-loop
+# drafting flow that autonomous generator/evaluator dispatch cannot express.
+# This is the shape content-generation tasks compose from (translate-to-angle,
+# the draft-de-AI loop, derivative generation) but the template itself is
+# generic: any future consumer of the reusable co-authoring core (docs,
+# technical requirement documents, design writeups) composes from this same
+# base.
+#
+# This file is authored in the richer `type:`/`decisions:` dialect -- see
+# review-pipeline.yaml's `type: human` step and audit-pipeline.yaml's
+# `type: orchestrator` / `type: human` steps -- rather than the flat
+# `pipeline:`-array dialect used by standard-pipeline.yaml and
+# evaluator-first-pipeline.yaml, because the flat dialect cannot express step
+# types at all (every entry is implicitly an autonomous subagent dispatch).
+#
+# The `type: co-authoring` step below is a richer sibling of the `type: human`
+# step documented in review-pipeline.yaml: where a human-decision step is a
+# single accept/reject gate, a co-authoring step is a longer-running
+# collaborative loop. The orchestrator runs it main-thread with the human
+# present -- drafting, offering a read-only critique, letting the human choose
+# a hand-edit or a surgical AI-delegated fix -- and loops on the `continue`
+# branch below for as many turns as the human wants, re-entering the SAME step
+# id each turn, only advancing past the step on the `satisfied` branch. This
+# differs from `type: human`, which is a one-shot gate that never re-enters
+# itself. Each turn's output can use the standard `handoff:` iteration
+# mechanism (`handoffs/{step}-result-{iteration}.md`) already documented in
+# `task-folder-schema.md` -- the per-turn loop needs no special-cased handoff
+# scheme, it is simply another consumer of the existing iteration numbering.
+#
+# `type: co-authoring` is defined canonically in
+# `.frameworks/praxis/references/task-folder-schema.md` (Step Object Fields ->
+# `type`); this file is that field's realisation in the richer dialect. Any
+# drift in the field name or value spelling between the two is a finding.
+#
+# Inert-by-default guarantee: this dialect and the `type` field are entirely
+# additive. A step object that omits `type` -- every step in every pipeline
+# that exists today, including standard-pipeline.yaml and
+# evaluator-first-pipeline.yaml -- means exactly what it means now: an
+# autonomous, fire-and-forget dispatch to a subagent. Nothing about this file
+# changes that default; work-next's main-thread execution branch for
+# `type: co-authoring` steps (the part that actually makes this pipeline
+# runnable) is a separate, downstream task.
+
+pipeline:
+  - step: generator
+    optional: false
+    model: sonnet
+    prompt: generator/general.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: co-author
+    type: co-authoring
+    optional: false
+    prompt: co-author/prompt.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+      handoffs: from:generator
+    handoff: handoffs/co-author-result.md
+    note: |
+      Main-thread step, not dispatched to a subagent -- the same execution
+      shape as a `type: human` step, but looping rather than one-shot. The
+      orchestrator presents the current draft/artefact plus (when the task
+      calls for it) a read-only reviewer's critique, then waits for the
+      human's turn: hand-edit, delegate a surgical fix, ask the lighter
+      inline highlight-and-ask mode a targeted question, or declare
+      satisfaction. The stopping condition is the human's judgement -- there
+      is no auto-evaluator verdict for this step.
+    decisions:
+      satisfied:
+        next: documentation
+        description: The human is satisfied with the current state of the artefact. Exit the pause-loop and continue the pipeline.
+      continue:
+        next: co-author
+        description: The human wants another turn of the loop. The orchestrator re-enters this same step for one more turn rather than dispatching a new step instance; the change-rationale trail accretes across turns.
+
+  - step: documentation
+    optional: false
+    model: haiku
+    prompt: documentation/standard.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md

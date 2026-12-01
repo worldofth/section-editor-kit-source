@@ -1,0 +1,10 @@
+task_id: cef-7-6
+pipeline_base: base/standard-pipeline.yaml
+templates:
+  generator: generator/react-component.md
+  evaluator: evaluator/prompt.md
+  documentation: documentation/standard.md
+customisations:
+  - Generator: adapted react-component.md. Primary edits are in the React data layer (sectionsDataLayer.ts createEmptyValues + reconcileFields), not JSX — the react-component template's hook/prop guidance is secondary. Concrete file:line pointers embedded.
+  - Evaluator: full TS suite + browser. Qualitative review focused on createEmptyValues/reconcileFields symmetry (reconciliation-awareness) and mutation-context-wiring (every section-add call site reaches the updated createEmptyValues).
+  - Documentation: standard variant. The fix has a clear insertion point and well-bounded scope; no design latitude expected.

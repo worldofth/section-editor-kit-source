@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/skill-implementation.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator combines skill-implementation.md's surgical-route-SKILL-edit + boundary-reconciliation discipline with a from-scratch reviewer-prompt authored against the external Impeccable impeccable-finish-reviewer.md archetype (fresh eyes, no browser, disposition derived-not-felt, parent surfaces verdict verbatim, human owns the commit)."
+    - "Two deliverables: a NEW reviewer-prompt file at .frameworks/frontend/routes/design/adversarial-pre-read.md (dispatched as a first-level Task by the design SKILL) + a surgical edit to .frameworks/frontend/routes/design/SKILL.md wiring the dispatch into Phase 3 after the motion pass and reconciling the route's no-sub-agent-dispatch statements (two literal 'does not spawn sub-agents' sentences in Philosophy + Boundaries, plus a no-sibling-route-dispatch line in What This Route Does NOT Do) into a single sanctioned first-level carve-out."
+    - "Evaluator adapts prompt-markdown-only.md (Phases S / P / Q + Phase Behavioural-S), NOT the [browser]-road-test variant: validations is [] and the pre-read is a data-driven fresh read, not a browser flow — there is NO Phase Br. Adds a first-level-dispatch check (conversational-vs-autonomous), a Runtime-Re-verification-Embedding check, and an embedded `npm run test` + `git status` no-source-regression guard (the deliverable is markdown, so a source regression is structurally impossible). Phase Po RUNS with fr-6-1's infra-driving-route narrower token set (frontend framework content is portable)."
+    - "context: [] on all steps; the generator's reads are carried as an annotated runtime-read list in the prompt (live design SKILL by ### heading, the Impeccable archetype at its absolute path, qfb-2-1/qfb-4-1 handoffs for the findings/manifest shapes the pre-read consumes, live design-contract.md, fr-6-1 evaluator precedent) — a frozen context/ snapshot of live-drifting sources would stale."
+    - "Documentation uses deviation.md (not standard.md) because the task carries genuine authoring latitude: reviewer-prompt home, boundary reconciliation, and what the pre-read consumes are design decisions, mirroring qfb-4-2's choice for its conversational SKILL edit."

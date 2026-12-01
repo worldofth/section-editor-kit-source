@@ -1,0 +1,53 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md for a single-phase (Phase 6, design route) review of the one
+       task fr-6-1. The three-section spine (Section 1 Code Findings / Section 2 Lesson Recommendations /
+       Section 3 Template Catalogue Recommendations) is preserved verbatim. Like fr-4-review / fr-5-review,
+       Phase 6 authors a CONVERSATIONAL route plus a behavioural-validation record, so the review weighs
+       conversational-archetype conformance (verbatim phase gates, main-thread operation, no subagent dispatch)
+       and the load-bearing conversational-skill-validation-discipline three-layer reconciliation. Phase-6-
+       specific additions beyond the fr-5-review shape: (a) the behavioural evidence now includes a LIVE
+       agent-browser render->screenshot->pin road-test, so Appendix A reconciles the browser evidence too
+       (screenshots present, determinism md5sum equality, a recorded diff-and-fix loop, and the three-surface
+       cleanup — target tree + playground/{throwaway}/ + pin); (b) the TWO authoring guardrails (complete-
+       literal-Tailwind-class-strings; interactivity-flagged-in-meta) are first-class conformance checks; (c)
+       the load-bearing PIN-SCHEMA cross-source-schema-parity (weight 5) is checked across the THREE sources
+       present now (design SKILL + both pin templates + spec Data Models) as the pre-audit for the Phase 7
+       four-way audit (library SKILL is the 4th, added by fr-7-1); (d) the portability sweep uses the NARROWER
+       token set (bans subject/project-identity tokens + baked literals, PERMITS playground/design:dev/agent-
+       browser as framework infra). Phase-specific concerns are layered as a '## Phase 6-Specific Analyses'
+       appendix AFTER Section 3: (A) Conversational-Archetype Conformance (incl. the human-selects-the-reference
+       gate + the two guardrails) + Behavioural-Evidence & Browser-Road-Test Reconciliation; (B) Portability
+       Residue Sweep (narrower) + three-source Pin-Schema Parity + runtime-re-read embedding."
+    - "review/human-decision.md adapts human-decision.md; the three decision gates are intact, plus a Phase-6
+       sidebar (modelled on fr-5-review's sidebar shape) requiring the human to resolve, as part of Decision 1:
+       conversational-archetype conformance (incl. the human-selects-the-reference gate and the two authoring
+       guardrails), the behavioural + browser-road-test evidence reconciliation, the narrower portability sweep,
+       and the three-source pin-schema parity before APPROVE."
+    - "review/review-fix.md adapts review-fix.md (minimal — the template is already generic); notes that the
+       human-decision step owns scoping, that this is a portable conversational-SKILL + behavioural/browser-
+       evidence deliverable (re-verify by re-reading the SKILL + re-running the NARROWER portability grep +
+       re-checking behavioural + browser evidence against live sources / screenshots, NOT by re-running code
+       gates), that any pin-schema fix must stay byte-symmetric with BOTH fr-1-3 pin templates + spec Data
+       Models (fix the SKILL, never the templates/Data Models), that a missing human-selects-the-reference gate
+       or a diluted authoring guardrail must be restored, and that any SKILL prose change bearing on recorded
+       behaviour requires re-running the affected scenario main-thread (including the agent-browser leg if the
+       change touches the visual-gate/pin path)."
+    - "documentation/prompt.md adapts documentation/review.md (the review-pipeline context contract:
+       review_handoff, human_decision_handoff, review_fix_handoff, task_status_intent) with an injected AVL
+       audit: Phase 6 is the FIRST exercise of A4 (model-judged visual diff suffices for v1), A6's authoring-
+       under-guardrails half (the port hypothesis; the port itself stays downstream/partial), and A7
+       (interactivity judged statically + flagged); A1 (route decomposition) gets its design-seam data point.
+       All get partial support (one page's design loop on a throwaway fixture), not a full close; A2/A3/A5
+       remain as-is. Plus a next_task recompute to fr-7-1 (Phase 7's fr-7-1 depends on fr-6-1 — complete once
+       Phase 6 closes), advancing current_phase to 7. This review task's diagrams array is empty — the
+       architecture flow diagram is fr-6-1's / fr-7-1's and its status is updated at Phase 7 close; do not touch
+       it here unless review-fix materially changed a flow it depicts. Documentation step model overridden from
+       the review-pipeline default (haiku) to sonnet, matching fr-5-review: this step runs the injected
+       A4/A6/A7/A1 AVL audit against spec.md, which warrants the stronger model."

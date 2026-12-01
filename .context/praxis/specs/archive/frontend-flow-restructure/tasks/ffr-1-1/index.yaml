@@ -1,0 +1,37 @@
+task_id: ffr-1-1
+title: "Install Astro and scaffold the playground in build-then-serve mode; preserve token + determinism layers; prove byte-identical captures via agent-browser"
+phase: 1
+
+pipeline:
+  - step: generator
+    optional: false
+    model: opus
+    prompt: generator/prompt.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    optional: false
+    model: opus
+    prompt: evaluator/prompt.md
+    context: []
+    dynamic:
+      handoffs: from:generator
+    handoff: handoffs/evaluator-result.md
+
+  - step: documentation
+    optional: false
+    model: haiku
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

@@ -1,0 +1,13 @@
+entries:
+  - step: review
+    file: review-result-1.md
+    status: complete
+    timestamp: 2026-04-04T00:05:00Z
+  - step: human-decision
+    file: review-result-1.md
+    status: complete
+    timestamp: 2026-04-04T00:06:00Z
+  - step: review-fix
+    file: review-fix-result-1.md
+    status: complete
+    timestamp: 2026-04-04T00:07:00Z

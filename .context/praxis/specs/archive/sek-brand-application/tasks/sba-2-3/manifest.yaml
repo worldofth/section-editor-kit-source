@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/refactor.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Refactor template applied as a final removal pass: 3 assigned ledger rows (console-log prefixes, docs-prose product name) plus the phase's zero-grep closure duty"
+    - "Closure sweep embedded: per-form zero-grep (wce, wpce, cf-section-editor, wp-component-editor, colon-inclusive wce[:.]) with the ledger's canonical exclusion globs; per-form sweep table in the handoff per sweep-table-in-handoff; stragglers surfaced by the sweep are in-scope to fix by design"
+    - "Ledger closure duty: flip remaining rows to done, record the final sweep command + exclusions of record in the ledger's Sweep Record, changelog entry"
+    - "Evaluator independently re-runs the full closure sweep and verifies ledger closure + sweep-table shape"
+    - "Documentation uses standard variant: absorbing sweep-surfaced stragglers is the task's plan, not a deviation"
+    - "No static context files: empty context array + annotated runtime-read list"

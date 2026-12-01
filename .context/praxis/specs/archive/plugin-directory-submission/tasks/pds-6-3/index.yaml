@@ -1,0 +1,65 @@
+task_id: pds-6-3
+title: "Human-executed submission and review loop (account, slug, ZIP upload, review emails, first SVN release)"
+phase: 6
+
+# Pipeline shape: a single main-thread `type: human` step, then documentation.
+# The maker executes RELEASING-WPORG.md (blocks A-J plus commit sub-blocks H2 and I2, cited by letter + name);
+# the orchestrator presents the stage, runs `maker or orchestrator (local)`
+# blocks on request, makes the readme Contributors correction, and records.
+# It never handles wp.org credentials or writes to wp.org or its SVN repo.
+#
+# `next: stop` is NOT a step id. It means: record and commit as the prompt's
+# § 4 narrow exception says, then SKIP the documentation step and SKIP the
+# Continuation Logic (do not re-select a task even though next_task may name
+# this one). End the turn. The task stays pending; failure_count unchanged.
+#
+# The gate is re-presented each time work-next reaches this task (the review
+# loop lasts weeks). Each presentation is one turn, one decision:
+# - progress: record submission-result-<n>.md and commit it; stop. Also
+#   used for reply-only review rounds. Not a failure.
+# - review-fix-needed: record the email (or a Block E gate failure) verbatim,
+#   register an inserted sibling task pds-6-3a (b, c, …) in tasks/index.yaml
+#   IMMEDIATELY AFTER the last pds-6-3* entry with an empty folder, add it to
+#   THIS task's dependencies and to pds-6-review's, set next_task to it,
+#   commit the record; stop. The maker authors the sibling with
+#   /praxis create-next-tasks. Not a failure.
+# - listed: verified read-only (listing 200, API version via curl -g, public
+#   SVN listing, trunk readme Stable tag), then documentation, status passed.
+# - abandon: documentation, status failed, failure_count 3.
+
+pipeline:
+  - step: submission
+    optional: false
+    type: human
+    prompt: submission/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+    handoff: handoffs/submission-result.md
+    decisions:
+      progress:
+        next: stop
+        description: The maker reports progress (blocks done, submitted, awaiting a reply). Recorded and committed; the run ends with the task pending.
+      review-fix-needed:
+        next: stop
+        description: A reviewer email asks for code or packaging changes. Recorded verbatim; an inserted sibling task is registered as a dependency of this task and of pds-6-review; the run ends so the maker can author it with create-next-tasks.
+      listed:
+        next: documentation
+        description: Approved, first SVN release committed, listing shows 1.2.0. Verified read-only, then documentation records the task as passed and flips A1, A3, A7.
+      abandon:
+        next: documentation
+        description: The maker stops the submission. Documentation records the task as failed with failure_count 3 and the maker's reason.
+
+  - step: documentation
+    optional: false
+    model: sonnet   # register work: flips A1/A3/A7 from the review thread, closes the three -> pds-6-3 notes, ledger re-carry
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

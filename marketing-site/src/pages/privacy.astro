@@ -1,0 +1,125 @@
+---
+// Privacy notice (/privacy/) - rewritten at gl-4-2 for the launch configuration.
+// A public, indexable page under the shared BaseLayout: SiteHeader, the legal
+// prose in page-owned section bands, and Footer.
+//
+// Scope: www.sectioneditorkit.com and docs.sectioneditorkit.com. Every sentence
+// is meant to be true of the configuration the sites go live with: no cookies
+// (Netlify sets none, PostHog runs cookieless, Cloudflare is DNS only), Netlify
+// as host, PostHog Cloud EU (Frankfurt) cookieless analytics on both sites, and
+// the Netlify Forms contact form with Akismet spam screening and delivery to a
+// Fastmail mailbox. Submissions in Netlify and form mail in Fastmail are deleted
+// after 180 days (spec D13); PostHog keeps events for 1 year, the retention of its free plan.
+//
+// Each sentence is traced to a research file, a code line or a spec decision in
+// the gl-4-2 generator handoff (the sentence trace table), together with the live
+// setting that gl-8-3 confirms. Cited here, verified live there. The notice
+// names no email address and no postal address (spec D12); requests go through
+// the /contact/ form. Four sentences (log retention, form mail, transfer bases,
+// event properties) were corrected at gl-8-3a from the gl-8-3 trace. Five optional
+// sentences (S1 to S5: mail carrier, PostHog transfers, Trash and restore, Fastmail's
+// country, GitHub cookies) were added at gl-8.5-1 from the same trace.
+//
+// The prose is page-owned (not a shared section element), matching the house
+// pattern for a one-off reading page. No external URL is authored here, so no
+// src/config/urls.ts import is needed; the ICO is named in plain text, not
+// linked, so nothing reaches the site's external-URL surface.
+import BaseLayout from '../layouts/BaseLayout.astro'
+import SiteHeader from '../components/sections/SiteHeader.astro'
+import Footer from '../components/sections/Footer.astro'
+---
+
+<BaseLayout
+  title="Privacy notice - Section Editor Kit"
+  description="How Section Editor Kit's two sites handle your data: no cookies, cookieless analytics, the contact form and who processes it, how long data is kept, and how to raise a concern with the ICO."
+  ogImage="/og/default.png"
+>
+  <SiteHeader />
+
+  <main id="main">
+
+  <!-- 1. INTRO - page opener (carries the page's one <h1>) -->
+  <section class="section">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="max-w-3xl">
+        <p class="text-[length:var(--sek-font-size-sm)] font-semibold uppercase tracking-[0.18em] text-primary">Privacy</p>
+        <h1 class="mt-6 font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-5xl)] font-semibold leading-[1.05] tracking-tight">Privacy notice</h1>
+        <p class="mt-7 text-[length:var(--sek-font-size-lg)] leading-relaxed text-[color:var(--sek-color-on-surface-variant)]">This notice covers www.sectioneditorkit.com and docs.sectioneditorkit.com. It sets out what the two sites record, who processes it, why that is lawful, and how long it is kept. The sites have no accounts and set no cookies, so the data in play is what loading a page produces, a cookieless count of page views, and the message you send if you use the contact form.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. BODY - page-owned legal prose in a reading column -->
+  <section class="section">
+    <div class="mx-auto max-w-3xl px-6 space-y-12 text-[color:var(--sek-color-on-surface-variant)]">
+
+      <div>
+        <h2 class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-2xl)] font-semibold text-on-surface">Cookies</h2>
+        <p class="mt-4 leading-relaxed">Neither site sets any cookie.</p>
+        <p class="mt-4 leading-relaxed">Following the plugin's download link takes you to github.com, which sets its own cookies under GitHub's own privacy statement.</p>
+        <p class="mt-4 leading-relaxed">DNS for the domain is provided by Cloudflare, and no website traffic passes through Cloudflare.</p>
+        <p class="mt-4 leading-relaxed">The docs site keeps a few display choices in your browser: your light or dark theme and your pick in synced tab groups are kept in local storage, and the open or closed state of the sidebar is kept in session storage until you close the tab. These stay in your browser and are not sent anywhere.</p>
+      </div>
+
+      <div>
+        <h2 class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-2xl)] font-semibold text-on-surface">Analytics, without cookies</h2>
+        <p class="mt-4 leading-relaxed">Both sites use PostHog Cloud EU, hosted in Frankfurt, to count page views. Your browser sends each event directly to PostHog's EU servers.</p>
+        <p class="mt-4 leading-relaxed">PostHog runs in cookieless mode: it writes nothing to your browser and reads nothing from it.</p>
+        <p class="mt-4 leading-relaxed">To tell one visit from another, PostHog computes a hash on its server from your IP address, your browser's user agent, the site's hostname, and a salt that changes every day. It deletes each day's salt once that day's events have been processed.</p>
+        <p class="mt-4 leading-relaxed">Because the hostname is part of the hash, visits to the two sites are not linked, and a returning visitor counts as new each day.</p>
+        <p class="mt-4 leading-relaxed">Your IP address is used for that hash and is not kept with the event.</p>
+        <p class="mt-4 leading-relaxed">Each event records the page address and title, the referrer, the time of the event, your screen size, the size of your browser window, your time zone, your browser's language, and browser, operating system, and device details taken from your user agent. Each event also carries three identifiers: a page-view ID that your browser makes up in memory; a device ID that PostHog derives on its own servers from that same hash, so it changes every day; and a session ID that PostHog assigns on its servers to visits from that hash, which starts again after 30 minutes without activity and each day. None of them is written to your browser. On both sites, an event records a click on a link to GitHub, where the plugin is downloaded; on the marketing site, an event also records a click on the starter-kit download.</p>
+        <p class="mt-4 leading-relaxed">There is no session recording, no automatic capture of clicks or form input, and no profile of any individual person.</p>
+        <p class="mt-4 leading-relaxed">PostHog keeps events for 1 year, the retention of its free plan.</p>
+      </div>
+
+      <div>
+        <h2 class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-2xl)] font-semibold text-on-surface">Hosting and logs</h2>
+        <p class="mt-4 leading-relaxed">Netlify, Inc., in the United States, hosts both sites, and its request logs include IP addresses.</p>
+        <p class="mt-4 leading-relaxed">Netlify keeps server and security logs containing IP addresses for limited periods. Its data processing agreement describes CDN traffic and access logs kept online for 30 days and archived for up to 13 months, and security and abuse logs kept online for 365 days and archived for up to 6 years.</p>
+      </div>
+
+      <div>
+        <h2 class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-2xl)] font-semibold text-on-surface">The contact form</h2>
+        <p class="mt-4 leading-relaxed">If you use the contact form, the sites collect your name, your email address, and your message. Netlify also records technical data about the request, including your IP address and your browser's user agent.</p>
+        <p class="mt-4 leading-relaxed">Netlify stores each submission, and screens every submission for spam with Akismet. Akismet is run by Automattic, Inc. in the United States and is one of Netlify's listed sub-processors. Netlify documents no way to opt out of that screening.</p>
+        <p class="mt-4 leading-relaxed">Netlify emails each submission that passes its spam screening to the site's mailbox, which is hosted by Fastmail Pty Ltd, and keeps submissions it flags as spam in its own store, where the 180-day deletion also applies. Netlify sends the notification email through Amazon SES, an email service that Amazon Web Services runs. Netlify lists Amazon Web Services as a sub-processor in the United States, for hosting, compute, storage, and backup, and does not list Amazon SES by name. Replies are sent from that mailbox to the email address you gave.</p>
+        <p class="mt-4 leading-relaxed">Fastmail Pty Ltd is an Australian company. The mailbox uses Fastmail's EU data residency, with its primary copy in Amsterdam. Fastmail also holds a replica of the mailbox in the United States, and its backups and logs are in the United States.</p>
+        <p class="mt-4 leading-relaxed">Submissions are deleted from Netlify after 180 days, and the form's notification emails and the replies to them are deleted from the mailbox after 180 days. Mail that the 180-day deletion removes is permanently deleted, and Fastmail can restore it for about 7 days after that. Mail deleted by hand goes to the Trash folder, where it stays for 31 days; after that, Fastmail can restore it for about 7 days. This notice makes no promise about backup copies held inside Netlify, Akismet, or Fastmail.</p>
+      </div>
+
+      <div>
+        <h2 class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-2xl)] font-semibold text-on-surface">Transfers outside the UK</h2>
+        <p class="mt-4 leading-relaxed">Netlify has said it stores form submissions in the United States. Netlify's data processing agreement names the EU-US Data Privacy Framework as the basis for such transfers of European data and, for data protected by UK law, the UK international data transfer addendum (IDTA) together with the EU standard contractual clauses.</p>
+        <p class="mt-4 leading-relaxed">Akismet screens submissions in the United States, and Fastmail's replica, backups, and logs are in the United States.</p>
+        <p class="mt-4 leading-relaxed">PostHog's data processing agreement says PostHog takes part in the EU-US Data Privacy Framework and its extension to the UK, and incorporates the EU standard contractual clauses and the IDTA.</p>
+      </div>
+
+      <div>
+        <h2 class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-2xl)] font-semibold text-on-surface">Why this processing is lawful</h2>
+        <p class="mt-4 leading-relaxed">For analytics, the lawful basis is legitimate interests: understanding which pages are read, without building a profile of you. For hosting logs, it is legitimate interests in keeping the sites available and secure.</p>
+        <p class="mt-4 leading-relaxed">For the contact form, it is legitimate interests in replying to the person who wrote.</p>
+      </div>
+
+      <div>
+        <h2 class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-2xl)] font-semibold text-on-surface">Your rights, and the ICO</h2>
+        <p class="mt-4 leading-relaxed">Under UK data protection law you can ask what is held about you, ask for it to be corrected or erased, and object to processing that relies on legitimate interests. To make a request, send a message through the <a href="/contact/" class="underline decoration-[var(--sek-color-outline)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:text-on-surface">contact page</a>.</p>
+        <p class="mt-4 leading-relaxed">Because the analytics keep no persistent identifier for your device, only a hash that changes every day, there is usually nothing in them that can be tied back to you individually, but the request route is open regardless.</p>
+        <p class="mt-4 leading-relaxed">If you are not satisfied with how a request is handled, you can raise a complaint with the Information Commissioner's Office (the ICO), the UK's data protection regulator, at ico.org.uk.</p>
+      </div>
+
+      <div>
+        <h2 class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-2xl)] font-semibold text-on-surface">Changes</h2>
+        <p class="mt-4 leading-relaxed">If this notice changes, the updated version replaces this one at this address.</p>
+        <p class="mt-6 text-[length:var(--sek-font-size-sm)]">Last reviewed in November 2026.</p>
+      </div>
+
+    </div>
+  </section>
+
+  </main>
+
+  <!-- FOOTER - F1 shared base; the identity line and /privacy + /terms links are
+       default footer content (ms-5-1), so this page projects no extra exit links. -->
+  <Footer />
+</BaseLayout>

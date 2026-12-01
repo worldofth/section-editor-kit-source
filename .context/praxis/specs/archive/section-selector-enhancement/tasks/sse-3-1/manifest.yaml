@@ -1,0 +1,8 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    coding: templates/coding/react-component.md
+    validation: templates/validation/full-suite.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Scout step skipped — 4 context files, all directly relevant"

@@ -1,0 +1,39 @@
+task_id: audit-1-2
+title: "Author deterministic-pre-filter categories (subprocess-injection, barrel-files, dead-code, premature-abstraction, inconsistent-patterns)"
+phase: 1
+
+pipeline:
+  - step: generator
+    optional: false
+    model: sonnet
+    prompt: generator/prompt.md
+    context:
+      - generator/predecessor-briefing.md
+      - generator/canonical-sources.md
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    optional: false
+    model: sonnet
+    prompt: evaluator/prompt.md
+    context: []
+    dynamic:
+      handoffs: from:generator
+    handoff: handoffs/evaluator-result.md
+
+  - step: documentation
+    optional: false
+    model: haiku
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

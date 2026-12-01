@@ -1,0 +1,10 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/skill-implementation.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "No static context files — the deliverable is a single Edit against routes.md and the predecessor SKILL.md files; runtime reads handle the trigger-phrase parity check."
+    - "Adapted markdown-only evaluator with three task-specific Phase Q checks: Status paragraph accuracy (only 'discovery' orchestrator remains target-only), trigger-phrase parity between routes.md entries and each SKILL.md frontmatter description, predecessor-artefact existence (all three Phase 6/7 SKILLs exist on disk before routes.md claims they do)."
+    - "No acceptance-criteria lesson prescribed; Phase A does NOT fire. The deliverable is a mechanical Edit with verifiable structural changes (Status paragraph wording + three route-entry trigger-phrase confirmations) — single-pass evaluation is sufficient."

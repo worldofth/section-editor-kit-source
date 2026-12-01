@@ -1,0 +1,38 @@
+task_id: wpi-5-3
+title: "Migrate UserField, MenuField, LinkField to typed hooks; delete useContentSearch"
+phase: 5
+
+pipeline:
+  - step: generator
+    optional: false
+    model: sonnet
+    prompt: generator/prompt.md
+    context:
+      - generator/predecessor-output.md
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    optional: false
+    model: sonnet
+    prompt: evaluator/prompt.md
+    context: []
+    dynamic:
+      handoffs: from:generator
+    handoff: handoffs/evaluator-result.md
+
+  - step: documentation
+    optional: false
+    model: haiku
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

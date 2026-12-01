@@ -1,0 +1,897 @@
+spec: public-source-launch
+created: 2026-11-24T00:00:00Z
+current_phase: 4
+next_task: psl-4-4
+
+meta:
+  total_tasks: 44   # 36 implementation + 6 phase reviews + psl-review-full + psl-final (psl-3-4a inserted at Phase 3 task creation, 2026-11-26, maker-approved: the [psl-2-review → psl-3 task creation] Yoast bridge note; psl-4-1a inserted during psl-4-1's pipeline, 2026-12-01, maker-approved: npm ci ERESOLVE on HEAD, option 1 overrides; psl-4-2a and psl-4-2b inserted during psl-4-2's pipeline, 2026-12-01, maker-approved: decision items 3(b) agent-browser change notices and 2(b) gallery-03 replacement; psl-4-2c inserted during psl-4-2b's pipeline, 2026-12-01, under the maker's test-failures-never-out-of-scope rule: Yoast bridge test leaks its readiness poll)
+  phases:
+    - phase: 1
+      title: "Source split"
+    - phase: 2
+      title: "Prefix rename"
+    - phase: 3
+      title: "Channel builds, updater, free 1.0.1"
+    - phase: 4
+      title: "Public source snapshot"
+    - phase: 5
+      title: "Sites ready for launch"
+    - phase: 6
+      title: "Launch"
+    - phase: 999
+      title: "Spec closure"
+  rules:
+    - Avoid deleting or editing tests without understanding their purpose
+    - Do not mark passes without actually running validation
+    - Update status immediately after completing task
+    - When reality pushes back, explore before correcting
+    - Tasks can be restructured if learning reveals better approach
+  notes:
+    - "Task detail (files, anchors with file:line, validation commands, gotchas, delegate contract reads) lives in project-plan.md under each task id; create-next-tasks reads it from there."
+    - "Maker decisions: spec D1-D17 (spec.md Decisions Register) and planning decisions P1-P8 (project-plan.md Maker Decisions, confirmed 2026-11-24)."
+    - "New validation tokens are added to commands.json by the tasks that create them: test-pro and type-check-pro (psl-1-5), check-free-source (psl-1-6), check-prefix (psl-2-1), export-source (psl-4-1). A task lists only tokens that exist by the time its evaluator runs. `browser` covers agent-browser checks and the sequential Playwright dispatch (lesson playwright-concurrent-dispatch-shared-docker-race)."
+    - "Build-profile parity checked at create-tasks: the only gated surface is global-section (__FEATURE_FIELD_GLOBAL_SECTION__), off in build-profiles/free.yaml:40 and on in premium.yaml:39; matches the spec. psl-1-5 collapses the profiles per P1."
+    - "Irreversible-operation pipeline tasks (psl-3-6, psl-4-4, psl-6-5) carry an execute/abort maker gate: announce it before dispatch (irreversible-operation-pipeline.yaml rule (i)). Gate-only runbook tasks (psl-5-3, psl-6-1, psl-6-2, psl-6-3) use human-gate-pipeline.yaml rule (i): runbook, read-only verifier, documentation."
+    - "Each phase's first task depends on the previous phase review, so a REQUEST_CHANGES verdict blocks the next phase."
+    - "Phase 2 sweep domain excludes docs-site/; psl-5-1 closes that stratum with `npm run check:prefix -- --include-docs`."
+    - "Nested repos: commit site changes with git -C marketing-site / git -C docs-site; search them with explicit paths (lesson nested-repo-extraction-inheritance-breaks)."
+  deviation_tracking:
+    expected_per_10_tasks: 3     # per 10 IMPLEMENTATION tasks (32 here since psl-3-4a -> healthy band 6-13)
+    current_count: 12            # budget_counted: true entries only
+    sanctioned_count: 9          # pre_approved: true entries (never budget-counted)
+    tasks_with_deviations: [psl-1-1, psl-1-4, psl-1-5, psl-1-6, psl-2-1, psl-2-2, psl-2-4, psl-2-5, psl-2-7, psl-3-1, psl-3-2, psl-3-4, psl-3-6, psl-4-1, psl-4-2c, psl-4-2, psl-4-3]    # every task with any recorded deviation, pre-approved or not
+
+tasks:
+  # ---------------- Phase 1: Source split ----------------
+  - id: psl-1-1
+    title: "Baseline the global-sections flow in the browser and diagnose the suspected InsertionPoint syntheticConfig bug (three-outcome diagnostic; section-picker tab behaviour recorded)"
+    phase: 1
+    default_model: sonnet
+    folder: tasks/psl-1-1/
+    status: passed
+    complexity: 2hr
+    dependencies: []
+    validations: [type-check, lint, test, build:premium, browser]
+    advisory_template: "generator/react-component.md"
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [three-outcome-diagnostic-framework, regression-not-reproducible-is-a-valid-outcome, data-layer-context-flow, bundle-rebuild-precondition-for-typescript-regressions, live-user-reproductions-belong-to-agent-browser-not-playwright]
+    deviations:
+      - description: "D1, Outcome A selected: InsertionPoint.handleSelect omitted the syntheticConfig fifth argument that AddComponentButton passes, so inserting a global section between sections threw 'Section config not found for handle: __global_wrapper__'. Fixed by passing the config when absent from availableSections."
+        pre_approved: true
+        budget_counted: false
+        notes: "Sanctioned by static-context section 5: D1, the outcome decision, is always present. Tallied in meta.deviation_tracking.sanctioned_count, not current_count."
+
+  - id: psl-1-2
+    title: "Fix Pro's sek/register_extensions registration timing (listener before priority 5) and move Pro's field-type directory behind the PHP extension registry"
+    phase: 1
+    default_model: sonnet
+    folder: tasks/psl-1-2/
+    status: passed
+    complexity: 4hr
+    dependencies: [psl-1-1]
+    validations: [php-test, test, release-free, browser]
+    advisory_template: "generator/general.md"
+    requires_human_review: true   # cross-plugin contract change in packages/sek-core
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/field-type-addition-surface.md]
+    lessons: [wp-cross-plugin-hook-contract, premium-suite-default-test, one-mutant-per-asserted-attribute, test-failures-never-out-of-scope]
+    deviations: []
+
+  - id: psl-1-3
+    title: "Replace free's Pro detection with the editor-extensions filter and a CMS-context extensions record (PHP producer + TS consumer); move getGlobalContentTypeConfig to Pro; delete FeatureFlagsProvider"
+    phase: 1
+    default_model: sonnet
+    folder: tasks/psl-1-3/
+    status: passed
+    complexity: 4hr
+    dependencies: [psl-1-2]
+    validations: [php-test, type-check, lint, test, build:free, build:premium, release-free, browser]
+    advisory_template: "generator/refactor.md"
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/overall-architecture.md]
+    lessons: [refactors-replace, cross-source-schema-parity, premium-suite-default-test, bundle-rebuild-precondition-for-typescript-regressions, data-layer-context-flow]
+    deviations: []
+
+  - id: psl-1-4
+    title: "Free editor registries (field components, selector tabs, section lists, editor effects) and the bootstrap split; global sections converted to register, still in src/"
+    phase: 1
+    default_model: opus
+    folder: tasks/psl-1-4/
+    status: passed
+    complexity: 8hr
+    dependencies: [psl-1-3]
+    validations: [type-check, lint, test, build:free, build:premium, browser]
+    advisory_template: "generator/refactor.md"
+    requires_human_review: true   # 8hr; data-layer ordering
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/overall-architecture.md, architecture/reconciliation-flow.md, architecture/recursive-nesting.md, architecture/field-type-addition-surface.md, architecture/field-type-coverage.md, architecture/validation-flow.md]
+    lessons: [section-callsites-must-mirror-reconciliations-recursive-descent, data-layer-context-flow, refactors-replace, predecessor-scaffolding-cleanup-at-contract-shift, post-mount-async-reconciliation, module-store-subscribe-before-publish-effect-ordering, barrel-files, bundle-rebuild-precondition-for-typescript-regressions]
+    deviations:
+      - description: "D1: behaviour change on the free build. A saved __global_wrapper__ section now reconciles to a preserved lost-value stub (lostValues.reference.unique_id kept) instead of reconciling against a wrapper config the free build no longer ships. The spec's wording states the degradation, but it is a change for the free build. Proven safe by the src/editor/bootstrap.test.tsx round trip through HiddenInput (the sek_data save path), including recovery once the list is registered again."
+        pre_approved: true
+        budget_counted: false
+        notes: "Maker-approved at task creation (task prompt: record as a deviation from the spec's wording, pre_approved true, budget_counted false). Tallied in meta.deviation_tracking.sanctioned_count, not current_count."
+      - description: "D2: the orphan-reconciliation effect raises no toast, today or after this task, although the task prompt assumed one. Not added (new user-facing behaviour inside a refactor). Toast ordering is proven with a registered test effect through the real App and sonner Toaster (a Toaster-last mutant fails); the real orphan effect is proven by its data-layer result (orphaned: true with unique_id intact) in the browser and in src/globalSections/orphanEffect.test.tsx."
+        pre_approved: false
+        budget_counted: true
+        notes: "Accepted by the evaluator as advisory A2; behaviour unchanged from HEAD."
+
+  - id: psl-1-5
+    title: "Move Pro TypeScript to pro/src/ with its own entry, Vite config, tsconfig, Vitest and CSS; free build defaults to free; collapse to one build profile (P1); delete the upsell (P2); Pro manifest keys"
+    phase: 1
+    default_model: opus
+    folder: tasks/psl-1-5/
+    status: passed
+    complexity: 8hr
+    dependencies: [psl-1-4]
+    validations: [type-check, lint, test, build:free, build:premium, test-pro, type-check-pro, php-test, release-free, release-pro, browser]
+    advisory_template: "generator/refactor.md"
+    requires_human_review: true   # 8hr; build split
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/overall-architecture.md, architecture/field-type-addition-surface.md, architecture/field-type-coverage.md, architecture/release-pipeline.md]
+    lessons: [refactors-replace, predecessor-scaffolding-cleanup-at-contract-shift, build-input-set-is-what-the-toolchain-reads, feature-flag-constants-live-in-two-places, bundle-rebuild-precondition-for-typescript-regressions, ts-export-visibility-discipline, handoff-runtime-read, test-failures-never-out-of-scope]
+    deviations:
+      - description: "D1: free's three JSON schemas (section, post-type, field-type) were regenerated with npm run generate:schema so the global-section variant is gone from each; removing 'global-section' from free's unions failed the schema-freshness test (scripts/lint-config.test.ts) and the generator could not process the mapped extension member until ExtensionFieldConfig was tagged @hidden. ConfigTransformerTest's schema-derived form-less list shrank to ['auto-uuid','migration-path','section-picker'] (free PHP assertions 8295 to 8280). User-visible effect: a theme YAML using type: global-section no longer validates against free's shipped schema (VS Code, sek CLI add-section); docs-site's copied field-reference schema still lists it. The plan did not anticipate this."
+        pre_approved: false
+        budget_counted: true
+        notes: "Copied from the generator handoff flags. Evaluator verdict pass with D1 as a non-blocking finding. Decision (Pro-side schema extension or accept the loss, plus the docs-site copy refresh) carried by a COORDINATION-NOTE to psl-1-review in session-005."
+
+  - id: psl-1-6
+    title: "Free toolchain tolerates an absent Pro (e2e setup, Playwright projects, Makefile, export-docs-links, lint:config), scratch-copy free-only proof, check:free-source gate; flip A1"
+    phase: 1
+    default_model: sonnet
+    folder: tasks/psl-1-6/
+    status: passed
+    complexity: 4hr
+    dependencies: [psl-1-5]
+    validations: [type-check, lint, test, test-pro, php-test, check-free-source, check-docs-links, lint-config-field-types, browser]
+    advisory_template: "generator/general.md"
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [playwright-globalsetup-failure-skips-globalteardown, playwright-concurrent-dispatch-shared-docker-race, premium-suite-default-test, nested-repo-extraction-inheritance-breaks, detector-must-not-contain-its-own-token, flip-avl-row-at-validating-phase-not-closure, test-failures-never-out-of-scope, verify-framework-specifics-against-installed-source, one-mutant-per-asserted-attribute]
+    deviations:
+      - description: "D1: the prompt's A1 check named an orphan-reconciliation toast raised from a Pro-registered effect, but useGlobalSectionOrphanReconciliation raises none (it sets orphaned: true and the card reads 'This global section was deleted.'). The generator ran the prompt's flow to prove the Pro effect renders in free's tree and proved the Pro-toast-reaches-free's-Toaster half with Pro's own GlobalSectionsTab toast.error under a forced fetch failure; no behaviour was added."
+        pre_approved: false
+        budget_counted: true
+        notes: "Copied from the generator handoff flags. Same fact as psl-1-4 D2; the evaluator independently confirmed it (rg -i toast pro/src) and raised no finding. The limit is stated in the A1 Outcome cell."
+
+  - id: psl-1-review
+    title: "Phase 1 review — Source split (reality-tests A1)"
+    phase: 1
+    default_model: opus
+    folder: tasks/psl-1-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [psl-1-1, psl-1-2, psl-1-3, psl-1-4, psl-1-5, psl-1-6]
+    validations: []
+    advisory_template: "review/phase-review.md"
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [wp-cross-plugin-hook-contract, spec-assumption-verification, detector-must-not-contain-its-own-token, schema-generation-invariant, one-mutant-per-asserted-attribute]
+    deviations: []
+
+  # ---------------- Phase 2: Prefix rename ----------------
+  - id: psl-2-1
+    title: "Commit the rename mapping, allowlist and reconciliation (inventory-independent enumeration) and the check:prefix sweep gate"
+    phase: 2
+    default_model: opus
+    folder: tasks/psl-2-1/
+    status: passed
+    complexity: 4hr
+    dependencies: [psl-1-review]
+    validations: [type-check, lint, test, check-prefix]
+    advisory_template: "generator/node-build-script.md"
+    requires_human_review: false
+    failure_count: 1   # one counted evaluator iterate (iteration 1)
+    last_failure_reason:
+    diagrams: []
+    lessons: [enumerate-then-reconcile-for-completeness-contracts, detector-must-not-contain-its-own-token, one-mutant-per-asserted-attribute, subprocess-injection-via-args-array]
+    deviations:
+      - description: "D1: share-split dispositions per form. Where the same exact spelling has occurrences with different dispositions (e.g., `sek` as `fn-sek` before `(`, `dom-events` in `sek:*`, or CLI/prose), the reconciliation writes one line per disposition with a share `(n of total)`, not forcing one disposition onto every occurrence. About 130 forms split only because the text occurs in an unread tree (a different stratum). Six forms split inside the domain: `SEK`, `sek`, `sek_`, `SEK\\\\`, `sek-mass-migration`, `sek-section-usage-list`. Every line carries exactly one disposition; per-form shares sum to the total. Accepted by evaluator iteration 2 and by the maker post-hoc (2026-11-25); the `sek/starterkit` decision the same handoff raised was answered \"rename\" and routed to psl-2-5."
+        pre_approved: false
+        budget_counted: true
+
+  - id: psl-2-2
+    title: "Rename slice 1: namespaces (SEK\\ -> SEKEditor\\, SEKPro\\ -> SEKEditorPro\\) and Composer autoload, across both plugins, sek-core, themes, tests and scripts"
+    phase: 2
+    default_model: sonnet
+    folder: tasks/psl-2-2/
+    status: passed
+    complexity: 4hr
+    dependencies: [psl-2-1]
+    validations: [check-prefix, php-test, test, test-pro, check-pot, check-schema, lint-config, lint-config-field-types, release-free, release-pro, plugin-check, browser]
+    advisory_template: "generator/refactor.md"
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [composer-path-repo-install-follows-the-lock, host-vs-container-path-discipline, sequential-single-file-reshape, handoff-runtime-read, test-failures-never-out-of-scope]
+    deviations:
+      - description: "D1: Theme switch for Global Sections testing. The plan required Global Sections admin page to load on the premium site. The active starterkit theme has no global.yaml, so Pro's AdminPages.php gate does not register the page. The generator temporarily activated the sage theme, captured the page, then restored starterkit. The dev database (not the repo) was left with the theme switched for a few minutes during browser testing. The gate itself is unchanged."
+        pre_approved: false
+        budget_counted: true
+
+  - id: psl-2-3
+    title: "Rename slice 2: functions, constants, $GLOBALS slots, starter globals, theme-owned helpers (P8), hard-coded tooling regexes and runbook seds"
+    phase: 2
+    default_model: sonnet
+    folder: tasks/psl-2-3/
+    status: passed
+    complexity: 8hr
+    dependencies: [psl-2-2]
+    validations: [check-prefix, php-test, test, test-pro, check-pot, check-schema, lint-config, lint-config-field-types, check-docs-links, release-free, plugin-check, browser]
+    advisory_template: "generator/refactor.md"
+    requires_human_review: true   # 8hr; version-gate edit order
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/first-run-install-flow.md]
+    lessons: [wp-cross-plugin-hook-contract, plugin-main-file-is-not-global-scope, sequential-single-file-reshape, handoff-runtime-read, flip-avl-row-at-validating-phase-not-closure]
+    deviations: []
+
+  - id: psl-2-4
+    title: "Rename slice 3: hooks, post meta, options, transients, tables, nonces, form fields, shortcode, Blade-shared data; dev-only DB rename on both Docker sites"
+    phase: 2
+    default_model: sonnet
+    folder: tasks/psl-2-4/
+    status: passed
+    complexity: 8hr
+    dependencies: [psl-2-3]
+    validations: [check-prefix, php-test, test, test-pro, check-pot, check-schema, lint-config, lint-config-field-types, release-free, plugin-check, browser]
+    advisory_template: "generator/refactor.md"
+    requires_human_review: true   # 8hr; stored-data names and table renames
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/first-run-install-flow.md]
+    lessons: [string-rename-breaks-value-asserting-e2e-specs, playwright-spec-multi-layer-assertion-shape, mysql-temporary-table-reopen, fixture-isolation-for-round-trip-tests, handoff-runtime-read, sequential-single-file-reshape]
+    deviations:
+      - description: "D1: Pre-rename backup of live database missing. The prompt's backup form dumps $MYSQL_DATABASE (`wordpress_free`/`wordpress_premium`), but the sites actually use `wordpress_free_showcase`/`wordpress_premium_showcase` from docker/<site>-site/.env. Discovery came after the rename. Resolution: after-rename dumps taken, before-counts printed by script's first run, rename is invertible with counts verified exact. The unused DBs still carry old names."
+        pre_approved: false
+        budget_counted: true
+        notes: "Runtime discovery: developer assumed $MYSQL_DATABASE was the active database. After-dumps and printed before-counts provide audit trail. Tallied in meta.deviation_tracking.current_count. Prompt should be fixed to dump \"${MYSQL_DATABASE}_showcase\" or read DB_NAME from site .env."
+      - description: "D2: Stray -sek forms not added to mapping. Temp-dir prefixes (`sek_metabox_test_`, `sek_descent_test`) and JS locals (`sekWrapper`, `sekData`) are not stored data or WordPress storage, so no row was added. Scope discipline: the mapping is for stored identifiers only."
+        pre_approved: false
+        budget_counted: false
+        notes: "Disposition of scope, not a mutation. No row added; not counted against budget."
+      - description: "D3: Throwaway classic theme created for starter flow tests. Dev site's themes are all SEK-configured or block themes; a classic theme was needed to test starter install and remove. Created gitignored and untracked, deleted after tests. Verifies install/remove flow on non-SEK theme."
+        pre_approved: true
+        budget_counted: false
+        notes: "Pre-approved per the prompt's \"free starter install and remove\" test flow requirement. Tallied in meta.deviation_tracking.sanctioned_count."
+
+  - id: psl-2-5
+    title: "Rename slice 4: REST namespaces (sekeditor/v1, Pro split to sekeditorp/v1), script/style handles, admin page slugs and screen ids, preview route and query vars, window globals (wcp* dropped or renamed)"
+    phase: 2
+    default_model: sonnet
+    folder: tasks/psl-2-5/
+    status: passed
+    complexity: 8hr
+    dependencies: [psl-2-4]
+    validations: [check-prefix, type-check, type-check-pro, lint, test, test-pro, build:free, build:premium, php-test, check-pot, check-schema, lint-config, lint-config-field-types, check-free-source, release-free, release-pro, browser]
+    advisory_template: "generator/refactor.md"
+    requires_human_review: true   # 8hr; cross-language wire contract
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/overall-architecture.md, architecture/crud-operations.md, architecture/wordpress-integration-bridge.md, preview/initial-load-sequence.md, preview/live-update-cycle.md]
+    lessons: [string-rename-breaks-value-asserting-e2e-specs, bundle-rebuild-precondition-for-typescript-regressions, negative-enqueue-assertion-discipline, cross-source-schema-parity, handoff-runtime-read, sequential-single-file-reshape]
+    deviations:
+      - description: "D1: reconciliation.md hand-edited (reconcile.mjs not run) for the added mapping row theme-starterkit-composer-name (sek/starterkit to sekeditor/starterkit, psl-2-5, class tooling): the sek/starterkit line now row:theme-starterkit-composer-name, Disposition summary allow 467 and row 470, one dated sentence; the starterkit-composer-name allowlist rule deleted. psl-2-5 now carries 74 rows."
+        pre_approved: true
+        budget_counted: false
+        notes: "Maker decision 2026-11-25 and the prompt's instruction not to run reconcile.mjs. Tallied in meta.deviation_tracking.sanctioned_count, not current_count."
+      - description: "D2: composer update --lock --no-install (Composer 2.9.5) also moved vlucas/phpdotenv v5.7.0's source.url and dist.url to github.com/phpdotenv/phpdotenv (Packagist metadata drift, no version moved), so the lock was restored with git checkout -- composer.lock and only the composer-computed content-hash (f7e05e7109b32ca9f10b733e29962140) was hand-applied; composer validate --no-check-publish exits 0."
+        pre_approved: false
+        budget_counted: true
+      - description: "D3: Pro RestController docblock rewritten by hand because the mechanical substitution produced 'does NOT introduce a sekeditorp/v1 parallel namespace', which is false after the split; it now says Pro's routes live in their own sekeditorp/v1 namespace, split from free's sekeditor/v1 (spec decision D6)."
+        pre_approved: true
+        budget_counted: false
+        notes: "Sanctioned by the rest-sek-pro-v1 mapping row's note. Tallied in meta.deviation_tracking.sanctioned_count, not current_count."
+      - description: "D4: docs-site pages other than the screenshot manifest left at old names (RECIPE.md:166, render-pipeline.mdx:27, mass-migration.mdx:35,67,82; five --include-docs hits), owned by psl-5-1."
+        pre_approved: true
+        budget_counted: false
+        notes: "Sanctioned by the task prompt (docs-site pages other than the manifest are psl-5-1's). Tallied in meta.deviation_tracking.sanctioned_count, not current_count."
+
+  - id: psl-2-6
+    title: "Rename slice 5: readmes, plugin docs, root docs, diagrams and commands.json prose; regenerate both .pot files; rebuild and commit the starter-kit ZIP"
+    phase: 2
+    default_model: sonnet
+    folder: tasks/psl-2-6/
+    status: passed
+    complexity: 2hr
+    dependencies: [psl-2-5]
+    validations: [check-prefix, check-pot, check-schema, marketing-test]
+    advisory_template: "generator/mechanical-sweep.md"
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/release-pipeline.md, architecture/first-run-install-flow.md, preview/initial-load-sequence.md, preview/live-update-cycle.md]
+    lessons: [schema-generation-invariant, git-listed-packagers-ship-only-tracked-files, cross-source-schema-parity, handoff-runtime-read]
+    deviations: []
+
+  - id: psl-2-7
+    title: "Rename completeness gate: fresh enumeration, zero-hit check:prefix, Plugin Check with prefixes enforced (planted control), full suites; flip A3 and A8"
+    phase: 2
+    default_model: opus
+    folder: tasks/psl-2-7/
+    status: passed
+    complexity: 2hr
+    dependencies: [psl-2-6]
+    validations: [check-prefix, php-test, test, test-pro, check-pot, check-schema, lint-config, lint-config-field-types, release-free, release-pro, plugin-check, browser]
+    advisory_template: "generator/general.md"   # on base/evaluator-first-pipeline.yaml
+    requires_human_review: false
+    failure_count: 0   # the only iterate was the uncounted assessment (rule (a)); the maker-decision round is an orchestration wait (rule (d))
+    last_failure_reason:
+    diagrams: []
+    lessons: [enumerate-then-reconcile-for-completeness-contracts, verify-framework-specifics-against-installed-source, scanner-default-ignores-hide-first-party-code, flip-avl-row-at-validating-phase-not-closure, test-failures-never-out-of-scope]
+    deviations:
+      - description: "D1: scripts/prefix-rename/reconciliation.md was hand-edited (twelve form lines moved from out-of-scope to allow, summary counts, a psl-2-7 note) instead of regenerated with reconcile.mjs, whose header says 'Do not edit by hand'. A rerun would rebuild the file from the post-rename tree and discard the psl-2-1 baseline; psl-2-5 hand-edited it for the same reason (its D1)."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The task prompt sanctioned it under 'How to fix each finding': 'Then add the disposition to reconciliation.md'. The twelve changed lines are exactly the forms where the new allowlist rules add a span, computed with the checker's allowSpans. Tallied in sanctioned_count, not current_count. Origin: generator-result-1.md Deviations (iteration 2 reads None and does not withdraw it)."
+
+  - id: psl-2-review
+    title: "Phase 2 review — Prefix rename"
+    phase: 2
+    default_model: opus
+    folder: tasks/psl-2-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [psl-2-1, psl-2-2, psl-2-3, psl-2-4, psl-2-5, psl-2-6, psl-2-7]
+    validations: []
+    advisory_template: "review/phase-review.md"
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [enumerate-then-reconcile-for-completeness-contracts, detector-must-not-contain-its-own-token, scanner-default-ignores-hide-first-party-code, wp-cross-plugin-hook-contract]
+    deviations: []
+
+  # ---------------- Phase 3: Channel builds, updater, free 1.0.1 ----------------
+  - id: psl-3-1
+    title: "Channel-aware free packager and check gate (github: Update URI + updater dir; wporg: neither, no updater code patterns); build/<channel>/ outputs (P4)"
+    phase: 3
+    default_model: opus
+    folder: tasks/psl-3-1/
+    status: passed
+    complexity: 8hr
+    dependencies: [psl-2-review]
+    validations: [type-check, lint, test, release-free, release-pro, plugin-check]   # release-pro added at create-next-tasks: Pro's scripts import the changed modules
+    advisory_template: "generator/node-build-script.md"
+    requires_human_review: true   # 8hr; release gate
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/release-pipeline.md]
+    lessons: [enumerate-then-reconcile-for-completeness-contracts, one-mutant-per-asserted-attribute, subprocess-injection-via-args-array, schema-generation-invariant, verify-framework-specifics-against-installed-source]
+    deviations:
+      - description: "D1: one line outside the prompt's file list changed. scripts/prefix-rename/allowlist.yaml:71, the sek-core-tooling-names rule's example: pointer, went from scripts/check-package.mjs:90 to scripts/check-package.mjs:174 because the checker's new header moved `const SEK_CORE_SRC_DIR` from line 90 to line 174 and check-prefix-sweep.test.ts ('every allowlist example is a real tracked line its pattern matches') failed in the full-suite run. Value, pattern and reason are unchanged; check:prefix stays at 0 hits and the sweep test is 54/54. The only alternative was to keep the constant on line 90 by not writing the header the prompt requires."
+        pre_approved: false
+        budget_counted: true
+        notes: "Copied from the generator handoff flags. Evaluator accepted it as a one-line pointer follow-up forced by the header edit, not a blocking finding. The line-number anchoring scheme is routed to psl-3-review by a COORDINATION-NOTE in session-016."
+
+  - id: psl-3-2
+    title: "Go-live W-4: free vendor-tree rule and includes/ inclusion rule in check-package, per channel"
+    phase: 3
+    default_model: sonnet
+    folder: tasks/psl-3-2/
+    status: passed
+    complexity: 2hr
+    dependencies: [psl-3-1]
+    validations: [type-check, lint, test, release-free]
+    advisory_template: "generator/node-build-script.md"
+    requires_human_review: false
+    failure_count: 0   # unchanged on pass: the orchestrator sent the task back once for evaluator finding F1 (a test failure, maker policy), but the evaluator never signalled iterate, so no counted iterate
+    last_failure_reason:
+    diagrams: [architecture/release-pipeline.md]
+    lessons: [git-listed-packagers-ship-only-tracked-files, enumerate-then-reconcile-for-completeness-contracts, one-mutant-per-asserted-attribute]
+    deviations:
+      - description: "D1 (iteration 1): one line outside the prompt's file list changed. scripts/prefix-rename/allowlist.yaml:71, the sek-core-tooling-names rule's example: pointer, went from scripts/check-package.mjs:174 to :295 because the checker's new header and the two new rules moved `const SEK_CORE_SRC_DIR` from line 174 to line 295 and check-prefix-sweep.test.ts reads the working-tree line. Pattern, reason and value are unchanged. Same trap as psl-3-1's D1."
+        pre_approved: false
+        budget_counted: true
+        notes: "Copied from the generator handoff flags. Evaluator accepted it (allowlist pointer correct, needed to keep check-prefix-sweep.test.ts green). The line-number anchoring scheme stays routed to psl-3-review by the psl-3-1 COORDINATION-NOTE; a psl-3-2 note to psl-3-4 keeps the next checker editor from rediscovering it."
+      - description: "D2 (iteration 2): changed src/editor/bootstrap.test.tsx, outside the prompt's file list, to fix evaluator finding F1 (intermittent unhandled `window is not defined` errors from React providers' timers outliving jsdom teardown, because initSectionEditors() returns no root handle and the test never unmounted). The fix is test-only: createRoot is wrapped through vi.mock and vi.hoisted, each root recorded, and afterEach unmounts them inside act. No shipped byte changed (both ZIP shas equal psl-3-1's)."
+        pre_approved: false
+        budget_counted: true
+        notes: "Copied from the generator handoff flags. In scope by the maker's standing rule test-failures-never-out-of-scope and the orchestrator's direction to retry; the evaluator passed iteration 2 and judged the root cause and fix sound, with the caveat that absence of an intermittent error is supporting evidence only (no negative control, since a stash or new file was barred)."
+
+  - id: psl-3-3
+    title: "The GitHub updater: update_plugins_github.com (basename guard, transient cache, force-check, fail-soft, package/version validation) and plugins_api View details"
+    phase: 3
+    default_model: sonnet
+    folder: tasks/psl-3-3/
+    status: passed
+    complexity: 4hr
+    dependencies: [psl-3-2]
+    validations: [php-test, release-free, plugin-check]
+    advisory_template: "generator/general.md"
+    requires_human_review: true   # external HTTP and package-URL validation
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/release-pipeline.md]
+    lessons: [one-mutant-per-asserted-attribute, verify-framework-specifics-against-installed-source, prefer-escaping-fix-over-annotation, cross-source-schema-parity]
+    deviations: []
+
+  - id: psl-3-4
+    title: "update.json generation chained into release:free (shared fixture with the updater's PHPUnit) and the release-free runbook update for channels and update.json"
+    phase: 3
+    default_model: sonnet
+    folder: tasks/psl-3-4/
+    status: passed   # passed at the maker-approved retry (session-020) after the guardrail fail recorded in session-019
+    complexity: 4hr
+    dependencies: [psl-3-3]
+    validations: [type-check, lint, test, php-test, release-free]
+    advisory_template: "generator/node-build-script.md"
+    requires_human_review: false
+    failure_count: 0   # maker-approved reset 2026-11-26 from 3 (iterate, iterate, fail on the PHP/JS reason-code parity finding; session-019); the retry passed first time, so it stays 0
+    last_failure_reason: ""
+    diagrams: [architecture/release-pipeline.md]
+    lessons: [cross-source-schema-parity, subprocess-injection-via-args-array, runbook-corrections-follow-the-record, pipefail-early-exit-reader]
+    deviations:
+      - description: "Changed scripts/prefix-rename/allowlist.yaml:111 (example: operations/release-free.md:162 to :164), a file outside the prompt's file list, because the release-free.md placeholder-table edits moved the pointed line and check-prefix-sweep.test.ts went red in the full suite; value, pattern and reason unchanged, only the pointer follows the moved line."
+        pre_approved: false
+        budget_counted: true
+
+  - id: psl-3-4a
+    title: "Yoast bridge registers when YoastSEO.app becomes available (the bootstrap no longer bails before Yoast is ready), with Vitest cases and a live Yoast-active check (closes [psl-2-review → psl-3 task creation])"
+    phase: 3
+    default_model: sonnet
+    folder: tasks/psl-3-4a/
+    status: passed
+    complexity: 2hr
+    dependencies: [psl-2-review]
+    validations: [type-check, lint, test, build:free, browser]
+    advisory_template: "generator/general.md"
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/wordpress-integration-bridge.md]
+    lessons: [bundle-rebuild-precondition-for-typescript-regressions, module-store-subscribe-before-publish-effect-ordering, one-mutant-per-asserted-attribute, verify-framework-specifics-against-installed-source]
+    deviations: []
+
+  - id: psl-3-5
+    title: "Version 1.0.1 (free header, constant, readme, changelog, docs changelog), Pro minimum to 1.0.1, Tested up to checked against WordPress 7.2, .pot regenerated"
+    phase: 3
+    default_model: sonnet
+    folder: tasks/psl-3-5/
+    status: passed
+    complexity: 1hr
+    dependencies: [psl-3-4, psl-3-4a]
+    validations: [php-test, check-pot, release-free, plugin-check, docs-build, docs-test]   # docs-build, docs-test added at create-next-tasks: the task edits docs-site changelog.mdx
+    advisory_template: "generator/general.md"
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [wp-cross-plugin-hook-contract, schema-generation-invariant, premium-suite-default-test]
+    deviations: []
+
+  - id: psl-3-6
+    title: "Publish free 1.0.1 on the mirror with section-editor-kit.zip and update.json (irreversible-operation pipeline; live updater check on an installed GitHub-channel copy; flip A4, A7)"
+    phase: 3
+    default_model: sonnet
+    folder: tasks/psl-3-6/
+    status: passed
+    complexity: 4hr
+    dependencies: [psl-3-5]
+    validations: [release-free]
+    advisory_template: "generator/node-build-script.md"   # on base/irreversible-operation-pipeline.yaml
+    requires_human_review: true   # irreversible public release
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/release-pipeline.md]
+    lessons: [rehearse-by-identity-independent-values, agent-git-discipline, live-checks-read-served-bytes, server-process-discovery-is-port-keyed, maker-run-fences-keep-their-guards, flip-avl-row-at-validating-phase-not-closure, pipefail-early-exit-reader]
+    deviations:
+      - description: "D1: Block D step 4 told the run to raise only the two Tier A length assertions, but after the maker's Tier A decision (64 to 95 names) step 5 failed on one existing premium-denylist test whose premise was false once psl-1-5 had moved GlobalSectionsTab and GlobalSectionField to pro/src/globalSections/. The orchestrator inverted it in scripts/check-package.test.ts (to 'denylists the global-section tab/field names (Pro-only since psl-1-5)', expecting ['premium-denylist']), committed in Block E (f3e071fb); step 5 then exited 0. Recorded from the execute record; the chapter now says to update any test whose premise the refresh changes (type: technical_constraint)."
+        pre_approved: false
+        budget_counted: true
+
+  - id: psl-3-review
+    title: "Phase 3 review — Channel builds, updater, free 1.0.1"
+    phase: 3
+    default_model: opus
+    folder: tasks/psl-3-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [psl-3-1, psl-3-2, psl-3-3, psl-3-4, psl-3-4a, psl-3-5, psl-3-6]
+    validations: []
+    advisory_template: "review/phase-review.md"
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [line-number-anchors-couple-every-edit-above-them, runbook-corrections-follow-the-record, rehearse-by-identity-independent-values, cross-source-schema-parity, defer-to-a-successor-owner-not-the-closure-task]
+    deviations: []
+
+  # ---------------- Phase 4: Public source snapshot ----------------
+  - id: psl-4-1a
+    title: "npm ci works from a clean clone: an overrides entry pins @wordpress/e2e-test-utils-playwright's @types/node peer to the root's, lockfile regenerated, free build output proven unchanged (unblocks psl-4-1 Step 5.7, psl-4-2's reproducibility gate, psl-4-3's clean-clone README)"
+    phase: 4
+    default_model: sonnet
+    folder: tasks/psl-4-1a/
+    status: passed
+    complexity: 1hr
+    dependencies: [psl-3-review]
+    validations: [type-check, lint, test, build:free, check-prefix]
+    advisory_template: "generator/general.md"
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [verify-framework-specifics-against-installed-source, build-input-set-is-what-the-toolchain-reads, out-of-scope-validation, agent-git-discipline]
+    deviations: []
+
+  - id: psl-4-1
+    title: "Export manifest and script: fail-closed classification over git ls-files (monorepo + nested sites), index-only staging outside the repo, D12 derived-file transforms, dangling-link report"
+    phase: 4
+    default_model: opus
+    folder: tasks/psl-4-1/
+    status: passed
+    complexity: 8hr
+    dependencies: [psl-3-review, psl-4-1a]   # psl-4-1a inserted 2026-12-01 at generator iteration 1's npm ci decision; generator iteration 2 resumes after it passes
+    validations: [type-check, lint, test, check-prefix]
+    advisory_template: "generator/node-build-script.md"
+    requires_human_review: true   # 8hr; privacy-sensitive classification
+    failure_count: 0   # generator iteration 1 stopped at a maker decision (npm ci ERESOLVE), not an evaluator iterate; no counted iterate
+    last_failure_reason:
+    diagrams: []
+    lessons: [nested-repo-extraction-inheritance-breaks, subprocess-injection-via-args-array, fixture-isolation-for-round-trip-tests, enumerate-then-reconcile-for-completeness-contracts]
+    deviations:
+      - description: "D1: the exported .gitignore keeps the jobs ignore lines (plans/jobs/untracked/*, .context/jobs/subjects/) and drops only the two nested-site rules and their comment block; the plan's transform line also dropped the jobs lines, but the spec requirement that the export keeps every root rule hiding secrets and personal files wins."
+        pre_approved: true
+        budget_counted: false
+        notes: "Sanctioned by the task prompt: 'Record it as a pre-approved deviation from the plan in your Deviations section (pre_approved: true, budget_counted: false)'. Tallied in meta.deviation_tracking.sanctioned_count, not current_count."
+      - description: "D2 (generator iteration 1, withdrawn at iteration 2): Step 5.7's npm ci in the free-only clone failed with ERESOLVE (pre-existing at HEAD, outside the task's boundaries), was recorded FAILED and escalated, and the rest of Step 5.7 ran on a diagnostic npm ci --legacy-peer-deps install. Iteration 1 recorded it pre_approved: false, budget_counted: true."
+        pre_approved: false
+        budget_counted: false
+        notes: "Withdrawn by generator iteration 2 (generator-result-2.md, 'Iteration-1 deviation D2, revisited'): the maker chose option 1, psl-4-1a (commit 2a03a11d) landed the overrides fix, and the prescribed plain npm ci then exited 0, so the delivered work contains no substitution and no gate rests on --legacy-peer-deps. Recorded here for the audit trail and not budget-counted, following the orchestrator's note that D2 was withdrawn; the generator's view is that iteration 1's count should not stand because the blocker was a pre-existing defect it escalated rather than worked around."
+
+  - id: psl-4-2a
+    title: "Apache-2.0 §4(b) change notices in the locally modified files of .claude/skills/agent-browser/ (maker decision item 3 at psl-4-2 generator iteration 1, option b)"
+    phase: 4
+    default_model: sonnet
+    folder: tasks/psl-4-2a/
+    status: passed
+    complexity: 1hr
+    dependencies: [psl-4-1]
+    validations: [check-prefix]
+    advisory_template: "generator/general.md"
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: psl-4-2b
+    title: "Replace demo image gallery-03.jpg (Picsum 1024, no Unsplash record) with an Unsplash-linked Picsum photo in the free plugin and its archive copy, manifests updated (maker decision item 2 at psl-4-2 generator iteration 1, option b)"
+    phase: 4
+    default_model: sonnet
+    folder: tasks/psl-4-2b/
+    status: passed
+    complexity: 1hr
+    dependencies: [psl-4-1, psl-4-2c]   # psl-4-2c inserted 2026-12-01 at generator iteration 2's flaky suite run; the evaluator resumes after it passes
+    validations: [test, check-prefix, php-test]   # php-test added after generator iteration 1 (DemoImporter source URL)
+    advisory_template: "generator/general.md"
+    requires_human_review: true   # maker sees the replacement photo at psl-4-2's resumed decision gate
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [verify-framework-specifics-against-installed-source]
+    deviations: []
+
+  - id: psl-4-2c
+    title: "Yoast bridge test leaks a real readiness-poll setInterval past environment teardown (intermittent `window is not defined`, exit 1): fix by test isolation only, so the free bundle stays byte-identical to 1.0.1"
+    phase: 4
+    default_model: sonnet
+    folder: tasks/psl-4-2c/
+    status: passed
+    complexity: 1hr
+    dependencies: [psl-4-1]
+    validations: [type-check, lint, test, build:free]
+    advisory_template: "generator/general.md"
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations:
+      - description: "D1: the 'before' dist tree hash was computed after the test edit, because the generator reached the build gate only after editing and held no pre-edit hash; the before and after hashes are two clean builds of the same tree. The test file is not part of any bundle and no other src/ file changed, so the trees cannot differ by construction; the evaluator's own two builds hash identically but with a different line format, so psl-4-2's reproducibility gate against 1.0.1 is the binding check."
+        pre_approved: false
+        budget_counted: false
+        notes: "Copied from generator-result-1.md D1 (pre_approved: false, budget_counted: false). Uncounted: no approach or deliverable changed, and the evaluator accepted the substitute evidence (check 2). The dist-identity caveat is carried to psl-4-2 by the [psl-4-2c → psl-4-2] token at session-028.md:89."
+
+  - id: psl-4-2
+    title: "Export gates: in-process privacy scan (P6), ignore-rule parity, reproducibility vs the 1.0.1 github release; asset-licence audit; flip A2, A6"
+    phase: 4
+    default_model: opus
+    folder: tasks/psl-4-2/
+    status: passed
+    complexity: 8hr
+    dependencies: [psl-4-1, psl-4-2a, psl-4-2b, psl-4-2c]   # psl-4-2a, psl-4-2b inserted 2026-12-01 at generator iteration 1's decision items 3 and 2; generator iteration 2 resumes after both pass
+    validations: [type-check, lint, test, check-prefix, export-source]
+    advisory_template: "generator/node-build-script.md"
+    requires_human_review: true   # secret handling; 8hr
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [secret-value-checks-run-in-process, nested-repo-extraction-inheritance-breaks, build-input-set-is-what-the-toolchain-reads, one-mutant-per-asserted-attribute, flip-avl-row-at-validating-phase-not-closure]
+    deviations:
+      - description: "D1 (generator iteration 3; iteration 1 D2 and iteration 2 D2 superseded): after each prescribed decision: needed stop (iteration 1: EXPORT_PRIVACY_VALUES absent; iteration 2: site/.env key DB_HOST unclassified) the generator ran diagnostic gates (privacy-off runs of gates 2 to 4 through the gates test seam, a scratch-manifest privacy run, an in-memory readPrivacySources probe, the Step 5b suites on a diagnostic clone) so every open item reached the maker at once; iteration 3 superseded all of them with real runs, and no claim rests on a diagnostic."
+        pre_approved: false
+        budget_counted: false
+        notes: "Copied from generator-result-3.md D1 (pre_approved: false, budget_counted: false). Uncounted: additive evidence in earlier iterations, superseded by the real Step 8 runs; the orchestrator may judge otherwise. The two stops themselves (iteration 1 D1 and iteration 2 D1) were resolved by the maker on 2026-12-01 and are not recorded as deviations: EXPORT_PRIVACY_VALUES added; DB_HOST and DB_PASSWORD moved to privacy.site_env.not_scanned; the second privacy item removed from the root .env by the maker."
+      - description: "D2 (generator iteration 3; iteration 1 D3 and iteration 2 D3 are the same item): the reference asset's section-editor-kit/dist/ is read in memory from the sha-verified ZIP by the script's own ZIP reader, not unzipped into a scratch directory as Step 3.4 words it; the file set and bytes compared are the same and nothing extra is written."
+        pre_approved: false
+        budget_counted: false
+        notes: "Copied from generator-result-3.md D2 (pre_approved: false, budget_counted: false). Uncounted: no approach or deliverable changed; the evaluator's own unzip-and-diff -rq agrees (dist_equal yes, 36 files each side), and accepted D1 and D2."
+
+  - id: psl-4-3
+    title: "Public README (story-led, live-preview-lifecycle tour, links THIRD-PARTY.md), operations/publish-source.md and accounts.md Block J2; free-only Docker proof at a maker gate"
+    phase: 4
+    default_model: sonnet
+    folder: tasks/psl-4-3/
+    status: passed
+    complexity: 2hr
+    dependencies: [psl-4-2]
+    validations: [check-prefix]
+    advisory_template: "generator/markdown-content-authoring.md"
+    requires_human_review: true   # maker-review gate: README copy approval and the free-only Docker proof
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [two-pass-acceptance-audit, detector-must-not-contain-its-own-token, spec-assumption-verification, trace-docs-claims-per-execution-path]
+    deviations:
+      - description: "D1 (maker-review gate, iteration 1): the orchestrator ran free-stack.sh on the export clone instead of handing the one-line fence to the maker, under the maker's standing instruction to run maker-run scripts first and hand off only when a permission check blocks it (memory feedback-maker-run-scripts-as-files); no check blocked it, the fence ran exactly as written and the maker was told before it ran."
+        pre_approved: true
+        budget_counted: false
+        notes: "Copied from maker-review-result-1.md D1 (pre_approved: true, budget_counted: false). The generator-result-1.md and evaluator-result-1.md hold no D{n}. Tallied in meta.deviation_tracking.sanctioned_count, not current_count."
+
+  - id: psl-4-4
+    title: "Create worldofth/section-editor-kit-source and push the first snapshot (irreversible-operation pipeline; verifier re-scans the pushed clone; flip A5)"
+    phase: 4
+    default_model: sonnet
+    folder: tasks/psl-4-4/
+    status: pending
+    complexity: 4hr
+    dependencies: [psl-4-3]
+    validations: [export-source]
+    advisory_template: "generator/node-build-script.md"   # on base/irreversible-operation-pipeline.yaml
+    requires_human_review: true   # irreversible public push
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/release-pipeline.md]
+    lessons: [rehearse-by-identity-independent-values, agent-git-discipline, live-checks-read-served-bytes, maker-run-fences-keep-their-guards, flip-avl-row-at-validating-phase-not-closure, pipefail-early-exit-reader, runbook-corrections-follow-the-record]
+    deviations: []
+
+  - id: psl-4-review
+    title: "Phase 4 review — Public source snapshot (settles A2, A5, A6)"
+    phase: 4
+    default_model: opus
+    folder: tasks/psl-4-review/
+    status: pending
+    complexity: 1hr
+    dependencies: [psl-4-1a, psl-4-1, psl-4-2a, psl-4-2b, psl-4-2c, psl-4-2, psl-4-3, psl-4-4]
+    validations: []
+    advisory_template: "review/phase-review.md"
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # ---------------- Phase 5: Sites ready for launch ----------------
+  - id: psl-5-1
+    title: "Docs-site pages updated for the rename (traced to shipped code), slug-change check with redirects if needed, docs stratum of check:prefix closed"
+    phase: 5
+    default_model: sonnet
+    folder:
+    status: pending
+    complexity: 4hr
+    dependencies: [psl-4-review]
+    validations: [docs-type-check, docs-test, docs-build, check-docs-links, check-prefix]
+    advisory_template: "generator/product-docs-content.md"
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [trace-docs-claims-per-execution-path, nested-repo-extraction-inheritance-breaks, detector-must-not-contain-its-own-token]
+    deviations: []
+
+  - id: psl-5-2
+    title: "Source on GitHub links on both sites, go-live L-1 (*.netlify.app 301 redirects, purge workflow actions @v5)"
+    phase: 5
+    default_model: sonnet
+    folder:
+    status: pending
+    complexity: 2hr
+    dependencies: [psl-5-1]
+    validations: [marketing-type-check, marketing-test, marketing-build, docs-type-check, docs-test, docs-build]
+    advisory_template: "generator/general.md"
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [verify-framework-specifics-against-installed-source, one-mutant-per-asserted-attribute, nested-repo-extraction-inheritance-breaks]
+    deviations: []
+
+  - id: psl-5-3
+    title: "Deploy both sites through site-deploys Blocks A-D (gate-only runbook plus read-only verifier of served bytes)"
+    phase: 5
+    default_model: sonnet
+    folder:
+    status: pending
+    complexity: 2hr
+    dependencies: [psl-5-2]
+    validations: []
+    advisory_template: "none (human-gate-pipeline.yaml rule (i): runbook -> verify -> documentation)"
+    requires_human_review: true   # maker-run production deploys
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [live-checks-read-served-bytes, deployed-html-is-the-hosts-rewrite, maker-run-fences-keep-their-guards, runbook-corrections-follow-the-record]
+    deviations: []
+
+  - id: psl-5-review
+    title: "Phase 5 review — Sites ready for launch"
+    phase: 5
+    default_model: opus
+    folder:
+    status: pending
+    complexity: 1hr
+    dependencies: [psl-5-1, psl-5-2, psl-5-3]
+    validations: []
+    advisory_template: "review/phase-review.md"
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # ---------------- Phase 6: Launch ----------------
+  - id: psl-6-1
+    title: "launch.md Block B: noindex off on both sites (precondition script first)"
+    phase: 6
+    default_model: sonnet
+    folder:
+    status: pending
+    complexity: 1hr
+    dependencies: [psl-5-review]
+    validations: []
+    advisory_template: "none (human-gate-pipeline.yaml rule (i))"
+    requires_human_review: true   # maker-run live change
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [live-checks-read-served-bytes, maker-run-fences-keep-their-guards, runbook-corrections-follow-the-record]
+    deviations: []
+
+  - id: psl-6-2
+    title: "launch.md Block C: Search Console Domain property and both sitemaps (acceptance routed to follow-up if pending)"
+    phase: 6
+    default_model: sonnet
+    folder:
+    status: pending
+    complexity: 1hr
+    dependencies: [psl-6-1]
+    validations: []
+    advisory_template: "none (human-gate-pipeline.yaml rule (i))"
+    requires_human_review: true   # maker-run external service
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [live-checks-read-served-bytes, maker-run-fences-keep-their-guards, flip-avl-row-at-validating-phase-not-closure]
+    deviations: []
+
+  - id: psl-6-3
+    title: "launch.md Block D share previews re-run; Block E DMARC quarantine only if 2-4 weeks of clean reports exist (decision and dates recorded)"
+    phase: 6
+    default_model: sonnet
+    folder:
+    status: pending
+    complexity: 1hr
+    dependencies: [psl-6-2]
+    validations: []
+    advisory_template: "none (human-gate-pipeline.yaml rule (i))"
+    requires_human_review: true   # maker-run DNS decision
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [headless-browser-is-not-a-visitor, live-checks-read-served-bytes, maker-run-fences-keep-their-guards]
+    deviations: []
+
+  - id: psl-6-4
+    title: "Write follow-up.md: DMARC watch list with dates, A4 long-run watch, re-export rule (D15, P7), hand-offs to database-config-mode"
+    phase: 6
+    default_model: sonnet
+    folder:
+    status: pending
+    complexity: 1hr
+    dependencies: [psl-6-3]
+    validations: []
+    advisory_template: "generator/markdown-content-authoring.md"
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [defer-to-a-successor-owner-not-the-closure-task, enumerate-then-reconcile-for-completeness-contracts, spec-trajectory-decisions-in-spec-durable-records]
+    deviations: []
+
+  - id: psl-6-5
+    title: "Closure re-export of the source snapshot (irreversible-operation pipeline; publish-source chapter marked proven)"
+    phase: 6
+    default_model: sonnet
+    folder:
+    status: pending
+    complexity: 2hr
+    dependencies: [psl-6-4]
+    validations: [export-source]
+    advisory_template: "generator/node-build-script.md"   # on base/irreversible-operation-pipeline.yaml
+    requires_human_review: true   # irreversible public push
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/release-pipeline.md]
+    lessons: [rehearse-by-identity-independent-values, agent-git-discipline, runbook-corrections-follow-the-record, live-checks-read-served-bytes]
+    deviations: []
+
+  - id: psl-6-review
+    title: "Phase 6 review — Launch"
+    phase: 6
+    default_model: opus
+    folder:
+    status: pending
+    complexity: 1hr
+    dependencies: [psl-6-1, psl-6-2, psl-6-3, psl-6-4, psl-6-5]
+    validations: []
+    advisory_template: "review/phase-review.md"
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # ---------------- Phase 999: Spec closure ----------------
+  - id: psl-review-full
+    title: "Full-spec review"
+    phase: 999
+    default_model: opus
+    folder:
+    status: pending
+    complexity: 2hr
+    dependencies: [psl-1-review, psl-2-review, psl-3-review, psl-4-review, psl-5-review, psl-6-review]
+    validations: []
+    advisory_template: "review/full-spec-review.md"
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: psl-final
+    title: "Spec completion — remove from active, add to completed"
+    phase: 999
+    default_model: sonnet
+    folder:
+    status: pending
+    complexity: 15min
+    dependencies: [psl-review-full]
+    validations: []
+    advisory_template: "generator/general.md"
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []

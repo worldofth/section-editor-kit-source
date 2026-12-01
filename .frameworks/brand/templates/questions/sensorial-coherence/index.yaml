@@ -1,0 +1,45 @@
+total_questions: 5
+weight_scale: "1-5 (1=emerging, 2=repeated, 3=established, 4=core, 5=fundamental)"
+
+framework_id: sensorial-coherence
+framework_category: visual
+coverage_lenses:
+  - visual-to-motion-check
+  - motion-register
+  - coherence-gaps
+
+questions:
+  - id: visual-principle-motion-analogue
+    weight: 2
+    lens: visual-to-motion-check
+    status: active
+    summary: "For each established visual principle, surfaces the motion quality that maintains coherence with the principle — timing, easing, and duration register"
+    file: visual-principle-motion-analogue.md
+
+  - id: motion-character-from-spectra
+    weight: 2
+    lens: motion-register
+    status: active
+    summary: "Derives the brand's overall motion character from the visual-spectra axis positions — measured vs dynamic, linear vs expressive, short vs sustained"
+    file: motion-character-from-spectra.md
+
+  - id: restraint-expressiveness-in-motion
+    weight: 2
+    lens: motion-register
+    status: active
+    summary: "Translates the restrained-to-expressive axis position into a motion expressiveness register — how much personality motion is allowed to carry beyond functional purpose"
+    file: restraint-expressiveness-in-motion.md
+
+  - id: coherence-gap-identification
+    weight: 2
+    lens: coherence-gaps
+    status: active
+    summary: "Identifies visual decisions that do not yet have a motion analogue — the cross-check items the System category's spacing-shape-motion framework must resolve at token level"
+    file: coherence-gap-identification.md
+
+  - id: incoherence-signal-check
+    weight: 2
+    lens: coherence-gaps
+    status: active
+    summary: "Surfaces existing motion choices in the brand's digital work that contradict the visual principles — incoherence signals rather than gaps"
+    file: incoherence-signal-check.md

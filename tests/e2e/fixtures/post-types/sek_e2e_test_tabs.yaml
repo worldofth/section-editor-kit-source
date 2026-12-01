@@ -1,0 +1,36 @@
+preview: true
+fields:
+  - label: Page Tabs
+    handle: tabs
+    type: tabs
+    fields:
+      - label: SEO Tab
+        handle: seo
+        type: tab
+        fields:
+          - label: Meta Description
+            handle: meta_desc
+            type: text
+            description: Old field to be migrated away (ifm-7.6-3)
+          - label: Description
+            handle: description
+            type: text
+            description: Migration destination for meta_desc (ifm-7.6-3)
+          - label: Meta Title
+            handle: meta_title
+            type: text
+      - label: Content Tab
+        handle: content
+        type: tab
+        fields:
+          - label: Headline
+            handle: headline
+            type: text
+            description: Cross-tab migration destination (ifm-7.6-3)
+  - label: Summary
+    handle: summary
+    type: text
+    description: Top-level destination for asymmetric cross-tab migration (ifm-7.6-3)
+migrations:
+  - from: tabs.seo.meta_desc
+    to: tabs.seo.description

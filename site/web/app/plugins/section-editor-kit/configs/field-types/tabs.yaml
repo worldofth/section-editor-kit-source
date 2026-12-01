@@ -1,0 +1,58 @@
+label: Tabs
+handle: tabs
+icon: columns
+description: Tab group that organises sub-fields into named tabs.
+category: Layout
+fields:
+  # ── Base properties ───────────────────────────────────────────────
+  - label: Label
+    handle: label
+    type: text
+    validation:
+      - type: required
+        message: Label is required
+
+  - label: Handle
+    handle: handle
+    type: text
+    validation:
+      - type: required
+        message: Handle is required
+
+  # ── Type-specific options ─────────────────────────────────────────
+  - label: Show Title
+    handle: showTitle
+    type: switch
+
+  - label: Fields
+    handle: fields
+    type: children
+    multiple: true
+    description: "Sub-fields for this tabs group. Use the picker to add any field type."
+    sections:
+      - label: Tab
+        handle: tab
+        icon: layout-panel-left
+        description: Individual tab within a Tabs group. Contains its own list of sub-fields.
+        category: Layout
+        fields:
+          - label: Label
+            handle: label
+            type: text
+            validation:
+              - type: required
+                message: Label is required
+
+          - label: Handle
+            handle: handle
+            type: text
+            validation:
+              - type: required
+                message: Handle is required
+
+          - label: Fields
+            handle: fields
+            type: children
+            multiple: true
+            description: "Sub-fields for this tab. Use the picker to add any field type."
+            sections: "fieldTypes"

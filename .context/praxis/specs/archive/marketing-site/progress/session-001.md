@@ -1,0 +1,56 @@
+# Session 1 — 2026-09-30T00:00:00Z
+
+## Task: ms-1-1 — Scaffold the standalone Astro project shell
+**Status**: passed
+**Complexity**: 2hr
+
+## What was done
+
+Scaffolded a new, self-contained Astro 7 project at `marketing-site/`, mirroring the proven shape of the sibling `docs-site/` project exactly. Before writing anything, the generator read the live docs-site files (`package.json`, `astro.config.mjs`, `tsconfig.json`, `vitest.config.ts`, `.gitignore`) and the research documentation (§6/§7 of `.context/praxis/research/marketing-site-research.md`) to confirm settled stack decisions rather than deriving them from memory.
+
+The generator verified all version-critical identifiers against the live npm registry: ran `npm view astro version --json` (→ `7.3.5`, confirming the published patch on the `^7.3.2` line), `npm view astro peerDependencies --json` (no conflicts), and checked `@astrojs/sitemap` (`3.7.4`), `@tailwindcss/vite` (`4.3.3`), and `@astrojs/check`'s declared `typescript` peer range (`^5.0.0 || ^6.0.0`, satisfied cleanly by docs-site's `typescript: ^5.6.0`) before pinning anything.
+
+`marketing-site/package.json` mirrors docs-site's `scripts` block verbatim (`build`, `dev`, `preview`, `test` = `vitest run`, `type-check` = `astro check`), pins `astro` to `^7.3.2` (the docs-site line), adds `@astrojs/sitemap` (`^3.7.4`) and `@tailwindcss/vite` (`^4.3.3`) to `dependencies` per the task's forward-wiring instruction, and mirrors docs-site's `devDependencies` set (`@astrojs/check`, `typescript`, `vitest`) at the same version ranges.
+
+`astro.config.mjs` is intentionally minimal: only `site` is set, derived from `process.env.SITE_URL` with the `https://example.invalid` placeholder default. Per the task's explicit boundaries, the Fonts block, sitemap integration, and Tailwind wiring were deferred (to ms-1-3/ms-1-4/ms-7-2).
+
+`src/pages/index.astro` is a bare, brand-neutral placeholder page (`<html>` wrapper, one `<h1>Marketing Site</h1>`) — enough for `astro build` to emit `dist/` output and for the future ms-1-5 brand-conformance gate to have a non-vacuous file-discovery target.
+
+Three marketing-scoped validation command tokens were registered in `.context/praxis/config/commands.json` (read live before editing) alongside existing `docs-*` entries: `marketing-build: "cd marketing-site && npm run build"`, `marketing-type-check: "cd marketing-site && npm run type-check"`, `marketing-test: "cd marketing-site && npm run test"`. No other change to the file.
+
+All validation gates were confirmed green before declaring the task complete: `npm run build` (static output emitted to `dist/`, 1 page built) and `npm run type-check` (`astro check` → 0 errors, 0 warnings, 0 hints across 4 files).
+
+## Decisions Made
+
+- Used docs-site as the exact skeleton to mirror, not a generic Astro starter, because it is the proven shape within this repo and carries the inherited build patterns (`__smoke__` + no-emdash gate, dependency-free lightbox, strict tsconfig).
+- Pinned astro to `^7.3.2` (docs-site's line), not the repo-root playground's `6.4.8`, because the spec explicitly settles on 7.x for the production Astro stack.
+- Added both `@astrojs/sitemap` and `@tailwindcss/vite` to `dependencies` at the outset (not devDependencies), as the task's forward-wiring instruction intended, even though neither is wired in astro.config.mjs yet. This prevents later build-order surprises.
+- Kept `astro.config.mjs` intentionally minimal (8 lines, only `site` setting) because adding integrations now would violate the task boundaries; those are separate tasks (ms-1-3 for Fonts, ms-1-4 for BaseLayout, ms-7-2 for sitemap/Tailwind).
+- Verified all version-critical identifiers against the live npm registry before committing them to package.json, rather than trusting training data or the docs-site snapshot for currently-published patches.
+
+## Files Changed
+
+- `/data/projects/wp-component-editor/marketing-site/package.json` — new: mirrors docs-site; scripts, astro `^7.3.2`, @astrojs/sitemap and @tailwindcss/vite in dependencies, devDependencies.
+- `/data/projects/wp-component-editor/marketing-site/tsconfig.json` — new: extends `astro/tsconfigs/strict`, identical to docs-site.
+- `/data/projects/wp-component-editor/marketing-site/vitest.config.ts` — new: Vitest `node` environment config, identical to docs-site.
+- `/data/projects/wp-component-editor/marketing-site/.gitignore` — new: mirrors docs-site's ~10-line ignore set (`dist/`, `.astro/`, `node_modules/`, log globs, `.env*`, `.DS_Store`).
+- `/data/projects/wp-component-editor/marketing-site/astro.config.mjs` — new: minimal config setting only `site` from `SITE_URL` env var with placeholder default; no integrations.
+- `/data/projects/wp-component-editor/marketing-site/src/pages/index.astro` — new: bare placeholder page (brand-neutral copy, no U+2014) so `astro build` emits output.
+- `/data/projects/wp-component-editor/marketing-site/package-lock.json` — new: generated by `npm install`.
+- `/data/projects/wp-component-editor/.context/praxis/config/commands.json` — added three keys under `validation`: `marketing-build`, `marketing-type-check`, `marketing-test`, each shaped `cd marketing-site && npm run <script>`. No other change.
+
+## Validations
+
+- Type-check: PASS (`astro check`: Result (4 files): 0 errors, 0 warnings, 0 hints)
+- Build: PASS (`astro build`: static output emitted to dist/, 1 page built)
+
+## Lessons Applied
+
+- `verify-framework-specifics-against-installed-source` — Applied directly: ran `npm view astro version --json`, `npm view astro peerDependencies --json`, `npm view @astrojs/sitemap version`, `npm view @tailwindcss/vite version`, and `npm view @astrojs/check peerDependencies --json` before pinning anything, rather than trusting training data or docs-site snapshot for currently-published patches.
+- `test-failures-never-out-of-scope` — Both validation gates (`npm run build`, `npm run type-check`) were run to green before declaring the task complete; neither was passed through red.
+- `handoff-runtime-read` — Read the live docs-site files and the live `commands.json` at the start of the session rather than trusting stale snapshots.
+- `spec-assumption-verification` — Did not assume the `commands.json` file lives at a root-level `config/` directory; located it via grep and confirmed the correct nested path before editing.
+
+## Next action
+
+Proceed to ms-1-2 (Internalize design tokens + build the Tailwind v4 global layer), which depends only on ms-1-1 being complete.

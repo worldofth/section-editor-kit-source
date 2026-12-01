@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Review prompt adds Phase-7.5-specific Analyses appendix AFTER Section 3 (Template Catalogue Recommendations) and BEFORE the Recommendation, per phase-review.md's 'Phase-specific output requirements layer on top of the spine, never under it' guidance. Appendix sections: Chain-coverage closure verification (C1/C2/H1/H2/M2 → Phase 7.5 closure task tracing), A10 validation outcome (audit re-run verdict + spec.md edit consistency), Cross-task coordination audit (dependency assumption verification), Kitchen-sink growth analysis (Phase 7 vs Phase 7.5 counts/wall-clock)."
+    - "The three-section spine (Section 1: Code Findings / Section 2: Lesson Recommendations / Section 3: Template Catalogue Recommendations) is preserved verbatim per phase-review.md's non-negotiable rule. Phase-specific content layers as the appendix; it does NOT subordinate the spine or flatten it into a numbered peer list."
+    - "Human-decision and review-fix prompts adapted minimally from their templates. Documentation prompt uses documentation/review.md as the standard variant for review tasks."

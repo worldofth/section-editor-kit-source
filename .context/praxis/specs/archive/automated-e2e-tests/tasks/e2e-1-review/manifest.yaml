@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Review prompt preserves the three-section spine verbatim (Section 1: Code Findings, Section 2: Lesson Recommendations, Section 3: Template Catalogue Recommendations) and adds a Phase 1-Specific Analyses appendix between Section 3 and the Recommendation"
+    - "Phase 1-Specific Analyses appendix has five named dimensions: Vitest+Playwright exclude verification (lesson parallel-mode-debt-vitest-globs), filter default-preserves-behaviour invariant (acceptance criterion A3), filter-name canonical-source pin (lesson cross-source-schema-parity), build-artefact / browser-binary verification (npx playwright --version + ~/.cache/ms-playwright/), planner-divergence audit (@playwright/test vs literal playwright per project-plan.md Approach > Alternatives Considered)"
+    - "Human-decision prompt's three sequential decision gates are preserved verbatim from the template; phase-specific framing only in the introductory prose"
+    - "Review-fix prompt is a near-verbatim adoption of the template — Phase 1's small surface area means any remediation will most likely be inline (≤5 files, no architectural change), so the template's complexity-assessment section is left intact"
+    - "Documentation prompt adapts templates/documentation/review.md (review-pipeline-shape) with task identity injection and the task_status_intent mapping (APPROVE → passed, REQUEST_CHANGES with successful review-fix → passed, REQUEST_CHANGES unresolved → failed, BLOCK → failed)"

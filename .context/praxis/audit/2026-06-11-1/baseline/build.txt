@@ -1,0 +1,55 @@
+
+> wp-component-editor@0.0.0 build
+> tsc -b && vite build
+
+vite v7.3.1 building client environment for production...
+transforming...
+✓ 3042 modules transformed.
+rendering chunks...
+computing gzip size...
+site/web/app/plugins/wp-component-editor-pro/dist/.vite/manifest.json                          15.36 kB │ gzip:   1.67 kB
+site/web/app/plugins/wp-component-editor-pro/dist/assets/massMigrationAdmin-D66sF1tz.css        1.40 kB │ gzip:   0.66 kB
+site/web/app/plugins/wp-component-editor-pro/dist/assets/main-s7n6Up0z.css                    105.22 kB │ gzip:  14.10 kB
+site/web/app/plugins/wp-component-editor-pro/dist/assets/useQuery-DdlLxUSd.js                   0.25 kB │ gzip:   0.19 kB │ map:     0.59 kB
+site/web/app/plugins/wp-component-editor-pro/dist/assets/loader-circle-C4XQTTEh.js              0.30 kB │ gzip:   0.24 kB │ map:     0.81 kB
+site/web/app/plugins/wp-component-editor-pro/dist/assets/sectionsListUsageButton-D-xF65fW.js    1.93 kB │ gzip:   0.83 kB │ map:     6.17 kB
+site/web/app/plugins/wp-component-editor-pro/dist/assets/usePostSearch-BUJsO9Qm.js              2.36 kB │ gzip:   1.06 kB │ map:     5.24 kB
+site/web/app/plugins/wp-component-editor-pro/dist/assets/yoastIntegration-D1H6EM3D.js           2.55 kB │ gzip:   1.00 kB │ map:    14.19 kB
+site/web/app/plugins/wp-component-editor-pro/dist/assets/WysiwygField-B9mK5mFh.js               3.09 kB │ gzip:   1.10 kB │ map:     4.88 kB
+site/web/app/plugins/wp-component-editor-pro/dist/assets/UsageListPopup-COzOKD77.js             3.21 kB │ gzip:   1.12 kB │ map:     8.09 kB
+site/web/app/plugins/wp-component-editor-pro/dist/assets/CalendarField-Jv-s0H21.js              3.37 kB │ gzip:   1.22 kB │ map:     4.88 kB
+site/web/app/plugins/wp-component-editor-pro/dist/assets/DateRangeField-TrlOiqTJ.js             3.73 kB │ gzip:   1.38 kB │ map:     5.74 kB
+site/web/app/plugins/wp-component-editor-pro/dist/assets/ImageField-BXj1aHwk.js                 3.74 kB │ gzip:   1.27 kB │ map:     6.23 kB
+site/web/app/plugins/wp-component-editor-pro/dist/assets/FileField-Bmt0FVvs.js                  4.21 kB │ gzip:   1.36 kB │ map:     6.95 kB
+site/web/app/plugins/wp-component-editor-pro/dist/assets/PostObjectField-B7qJ3vxF.js            4.65 kB │ gzip:   1.56 kB │ map:     7.87 kB
+site/web/app/plugins/wp-component-editor-pro/dist/assets/DatetimeField-DmbfiZGf.js              4.86 kB │ gzip:   1.61 kB │ map:     7.62 kB
+site/web/app/plugins/wp-component-editor-pro/dist/assets/GlobalSectionsTab-CNQC5a7q.js          4.96 kB │ gzip:   1.60 kB │ map:     8.26 kB
+site/web/app/plugins/wp-component-editor-pro/dist/assets/MenuField-D-aVOo0d.js                  5.21 kB │ gzip:   1.83 kB │ map:    10.18 kB
+site/web/app/plugins/wp-component-editor-pro/dist/assets/MapField-CKhl-GIx.js                   5.31 kB │ gzip:   1.68 kB │ map:     9.42 kB
+site/web/app/plugins/wp-component-editor-pro/dist/assets/sectionUsageList-SIiRLYup.js           5.34 kB │ gzip:   1.56 kB │ map:    12.01 kB
+site/web/app/plugins/wp-component-editor-pro/dist/assets/IconField-5nAdTZuK.js                  5.70 kB │ gzip:   1.73 kB │ map:     8.39 kB
+site/web/app/plugins/wp-component-editor-pro/dist/assets/OEmbedField-lIz-k9Y0.js                5.73 kB │ gzip:   1.76 kB │ map:    10.12 kB
+site/web/app/plugins/wp-component-editor-pro/dist/assets/preview-CnRiATW4.js                    6.07 kB │ gzip:   1.92 kB │ map:    12.21 kB
+site/web/app/plugins/wp-component-editor-pro/dist/assets/select-CS8kSya1.js                     6.27 kB │ gzip:   1.78 kB │ map:    11.33 kB
+site/web/app/plugins/wp-component-editor-pro/dist/assets/GalleryField-DXPrft9o.js               6.36 kB │ gzip:   2.10 kB │ map:    11.54 kB
+site/web/app/plugins/wp-component-editor-pro/dist/assets/UserField-Ce4VLxVO.js                  6.37 kB │ gzip:   2.25 kB │ map:    12.51 kB
+site/web/app/plugins/wp-component-editor-pro/dist/assets/GlobalSectionField-D1bJ8ups.js         6.79 kB │ gzip:   1.91 kB │ map:    12.65 kB
+site/web/app/plugins/wp-component-editor-pro/dist/assets/globalSectionsList-C-hHqLrQ.js         6.92 kB │ gzip:   1.93 kB │ map:    15.61 kB
+site/web/app/plugins/wp-component-editor-pro/dist/assets/BlockPaddingField-D86sJpkK.js          8.29 kB │ gzip:   2.03 kB │ map:    13.51 kB
+site/web/app/plugins/wp-component-editor-pro/dist/assets/TaxonomyField-Cc0I3g72.js              8.59 kB │ gzip:   2.79 kB │ map:    16.86 kB
+site/web/app/plugins/wp-component-editor-pro/dist/assets/ShortcodeField-paZ-DEcu.js             8.63 kB │ gzip:   2.41 kB │ map:    18.89 kB
+site/web/app/plugins/wp-component-editor-pro/dist/assets/LinkField-Bbvmw2UM.js                  8.94 kB │ gzip:   2.11 kB │ map:    14.28 kB
+site/web/app/plugins/wp-component-editor-pro/dist/assets/AddressField-CBRVTrjV.js               9.75 kB │ gzip:   2.49 kB │ map:    15.89 kB
+site/web/app/plugins/wp-component-editor-pro/dist/assets/search-combobox-CmCJ_OO9.js           10.21 kB │ gzip:   2.80 kB │ map:    17.51 kB
+site/web/app/plugins/wp-component-editor-pro/dist/assets/RepeaterField-BMM9Hguu.js             10.86 kB │ gzip:   2.93 kB │ map:    19.65 kB
+site/web/app/plugins/wp-component-editor-pro/dist/assets/LocationField-ftxI8aQf.js             14.17 kB │ gzip:   3.26 kB │ map:    23.61 kB
+site/web/app/plugins/wp-component-editor-pro/dist/assets/ColorField-DdzKU1CC.js                17.59 kB │ gzip:   5.69 kB │ map:    33.63 kB
+site/web/app/plugins/wp-component-editor-pro/dist/assets/useBaseQuery-P0lNkmnb.js              21.65 kB │ gzip:   4.98 kB │ map:    38.63 kB
+site/web/app/plugins/wp-component-editor-pro/dist/assets/massMigrationAdmin-Yy5cHByw.js        36.64 kB │ gzip:   6.99 kB │ map:    91.74 kB
+site/web/app/plugins/wp-component-editor-pro/dist/assets/GoogleMapsProvider-I2RS1FHM.js        42.03 kB │ gzip:  10.96 kB │ map:   117.97 kB
+site/web/app/plugins/wp-component-editor-pro/dist/assets/dialog-DBA7zuz6.js                   102.78 kB │ gzip:  17.91 kB │ map:   171.56 kB
+site/web/app/plugins/wp-component-editor-pro/dist/assets/calendar-Cu5eoXOq.js                 159.03 kB │ gzip:  31.35 kB │ map:   441.72 kB
+site/web/app/plugins/wp-component-editor-pro/dist/assets/vendor-radix-DuVbADgg.js             267.56 kB │ gzip:  52.20 kB │ map:   513.51 kB
+site/web/app/plugins/wp-component-editor-pro/dist/assets/main-PyUhYlke.js                     604.48 kB │ gzip: 126.96 kB │ map: 1,243.75 kB
+site/web/app/plugins/wp-component-editor-pro/dist/assets/vendor-react-Bx4iE92f.js             616.77 kB │ gzip: 110.92 kB │ map: 1,007.08 kB
+✓ built in 3.18s

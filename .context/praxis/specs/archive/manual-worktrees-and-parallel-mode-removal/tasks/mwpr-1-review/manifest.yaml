@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Review: phase-review.md adapted with Phase 1-specific focus areas (ESLint globalIgnores extension, tsc explicit exclude additive vs include whitelist, bare-glob convention consistency with vite.config.ts:128). The three-section spine (Code Findings / Lesson Recommendations / Template Catalogue Recommendations) is preserved verbatim — no flat-list reformulation, no phase-specific appendix (the phase is too small to warrant one)."
+    - "Review: validation-running step kept (Phase 1 commands type-check + lint match this task's relevant scope) but build/tests/php-test explicitly noted as 'not applicable for Phase 1' rather than left ambiguous."
+    - "Human-decision: human-decision.md adapted with no structural changes — the three-gate structure (code findings / lessons / template catalogue) is preserved as-is; the placeholder fields for findings, lessons, and template recommendations will be filled by the orchestrator from the review report at run time."
+    - "Review-fix: review-fix.md adapted with minimal changes — the generic template already handles the inline-vs-task-creation branching this small phase will need (likely inline only if any fix is needed)."
+    - "Documentation: documentation/review.md variant chosen because this is a review task; standard.md/deviation.md context fields would not match the review handoffs."

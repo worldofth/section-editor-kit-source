@@ -1,0 +1,7 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    coding: templates/coding/skill-implementation.md
+    validation: templates/validation/lightweight.md
+    documentation: templates/documentation/standard.md
+  customisations: []

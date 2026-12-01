@@ -1,0 +1,37 @@
+task_id: psl-1-4
+title: "Free editor registries (field components, selector tabs, section lists, editor effects) and the bootstrap split; global sections converted to register, still in src/"
+phase: 1
+
+pipeline:
+  - step: generator
+    optional: false
+    model: opus   # task default_model opus: 8hr refactor of the editor entry and data-layer ordering
+    prompt: generator/prompt.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    optional: false
+    model: sonnet
+    prompt: evaluator/prompt.md
+    context: []
+    dynamic:
+      handoffs: from:generator
+    handoff: handoffs/evaluator-result.md
+
+  - step: documentation
+    optional: false
+    model: sonnet   # six diagrams to judge; may flip psl-1-1's note to psl-1-4 closed
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

@@ -1,0 +1,10 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Adapted generator/general.md for a small, mechanical YAML registry move. The prompt's role is bookkeeping — remove the discovery-framework entry from .context/praxis/specs/active.yaml and append it to .context/praxis/specs/completed.yaml — with explicit pattern-parity discipline (read existing completed.yaml entries to match shape: name, path, status: completed, completed: <ISO date>, summary). The generator does NOT modify spec.md, the framework's portable content under .frameworks/discovery/, or any other registry / index file."
+    - "Adapted evaluator/prompt-markdown-only.md for YAML registry editing. validations is empty (YAML edits only). Phase Po (Portability Grep) does NOT fire — the deliverable is the praxis spec registry, which is project-local by definition; portability discipline applies to .frameworks/ content, not .context/praxis/. Phase C (Source-Citation Spot-Check) does NOT fire — no spec-assumption-verification is prescribed. Phase A (Two-Pass Acceptance Audit) does NOT fire — no enumerable acceptance contract amenable to a two-pass spot-check. Phase S, P, and Q are tuned to YAML registry parity: Phase S verifies both files parse, the entry is removed from active.yaml and present in completed.yaml; Phase P verifies the completed.yaml entry shape matches existing entries' shape (name, path, status, completed, summary); Phase Q reads git diff to confirm no out-of-scope edits — edits are bounded to active.yaml + completed.yaml only; the entry's name / path / summary are preserved verbatim from active.yaml's source row."
+    - "Documentation template is documentation/standard.md (no deviation surface for this mechanical task). Standard variant is the right fit — the generator's work is well-specified and bounded; deviation is unlikely. The session captures which entry moved, the completion metadata added (completed date), and the spec's terminal state."

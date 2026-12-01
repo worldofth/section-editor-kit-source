@@ -1,0 +1,55 @@
+task_id: cef-review-full
+title: "Full-spec review"
+phase: 999
+
+base_pipeline: templates/base/review-pipeline.yaml
+
+review_template:
+  source: templates/review/full-spec-review.md
+  approach: adapting
+  customisations:
+    - "Spec-specific End-to-End Data Flow focus: trace post_type/taxonomy (Phase 1), children.sections (Phase 4/5), and the full YAML → transformer → editor state → transformer → YAML fidelity loop across Phases 1, 4, 5. These are the three data structures the spec was primarily about"
+    - "Deviation-budget analysis: spec's Deviation Budget section projected 3-5 deviations across 22 tasks. Actual count is 2 (cef-4-5 serialisation-level flag choice; cef-5-3 transformer scope expansion). Review must assess both deviations for permanent value vs technical debt and judge the under-deviation rate against the spec's reasoning"
+    - "Assumption Validation Log completeness check: spec.md has 6 assumptions (A1-A6) with explicit Initial/Current/Validated/Outcome columns. Verify every row has a final status (Confirmed/Invalidated/Refined), none stale or Pending. Flag any assumption not actually tested by the work"
+    - "Spec fidelity to the four acceptance criteria: (1) showcase.yaml round-trips without 500 and without structural data loss; (2) content-22.yaml round-trips preserving `multiple` and the inline sections tree; (3) field editor shows Content+Options tabs for any common-options field type and single view for tab/tabs/sections; (4) common-options list is a single source of truth co-located with the field component registry. Each criterion must be verified in the final code state"
+    - "Transformer contract preservation: spec's Architecture Overview mandates the transformer become 'honest about array-shaped keys' (no scalar coercion via setStringOpt for post_type/taxonomy/children.sections). Verify Phase 1's and Phase 4's fixes preserved this intent without introducing new drift, and verify Phase 5's child-section _inline marker additions are coherent with the documented asymmetry"
+    - "Phase 5 → Phase 6 coherence: cef-5-3's scope expansion into ConfigTransformer.php (wrap inline child sections as child-section instances with values._inline marker; unwrap on save) is a storage-layer mechanism. Verify Phase 6's render-layer partition does NOT touch this mechanism and does NOT accidentally break the _inline detection path in ChildrenField.tsx. This is the one cross-phase integration risk worth specific focus"
+    - "Dev harness removal verification: Phase 2's cef-2-2 removed src/dev/, dev.html, dev:harness script, lint-config-dev command. Grep the post-Phase-6 tree for any lingering references — project-plan.md, spec.md, task prompts, CLAUDE.md memory references — and flag any stale pointer. CLAUDE.md's memory has explicit notes about the harness being obsolete; verify those notes remain accurate"
+    - "Lesson prescription cross-phase aggregation: nine distinct lessons were prescribed across the 22 tasks (refactors-replace, reconciliation-awareness, out-of-scope-validation, fix-all-errors, spec-category-assumption-verification, schema-generation-invariant, mutation-context-wiring, portal-container-radix, premature-abstraction). Aggregate: were any patterns observed that should have triggered a lesson but didn't? Were any prescribed lessons uniformly applied as no-ops (suggesting over-prescription)? Were any lessons newly surfaced by this spec that deserve cataloguing?"
+    - "Template catalogue usage across the spec: templates used were generator/general.md, generator/refactor.md, generator/add-field-type-yaml.md, generator/react-component.md, generator/skill-implementation.md, evaluator/prompt.md, documentation/standard.md, documentation/deviation.md, review/phase-review.md, review/full-spec-review.md. Identify any template that was customised with the same addition in 3+ tasks (candidate for formalisation). Phase 5 already surfaced an add-field-type-yaml.md update recommendation — verify whether it was captured"
+    - "Showcase as informal regression canary: spec's Architecture Overview chose this deliberately over an automated round-trip test harness. Verify the post-Phase-6 state of showcase.yaml is clean (no mid-audit mutation state accidentally left committed), that the 'save showcase, expect identical shape' invariant currently holds, and that the canary discipline is sustainable for future maintenance"
+
+human_decision_template:
+  source: templates/review/human-decision.md
+  approach: adapting
+  customisations:
+    - "Three-gate structure preserved (Code findings / Lessons / Templates) but calibrated to full-spec scope"
+    - "Decision 1 severity calibration: Critical findings tend to be architectural (broken data-flow invariants across multiple phases, assumption-log inconsistencies that invalidate a core design decision) or security regressions. High findings are cross-phase inconsistencies and completeness gaps. Medium findings are pattern drift. Low findings are documentation improvements. Full-spec review deliberately promotes issues that single-phase reviews missed"
+    - "Decision 2 scope: lesson catalogue changes informed by the cross-phase aggregation, not just per-task application. If a pattern recurred across 3+ phases without a corresponding lesson, that is high-signal for a new lesson"
+    - "Decision 3 scope: template catalogue changes are likely thicker than in a phase review. Full-spec evidence often surfaces 'customisation that repeated in 3+ tasks → formalise as template addition'. The human may choose to SPAWN STANDALONE TASKS for thicker catalogue updates rather than scoping them into review-fix"
+    - "Fourth informal gate: spec closure readiness. The review's final Recommendation section must explicitly state whether the spec is ready to transition to completed.yaml. The documentation step that follows human-decision reads this and, if any concern was BLOCKING, refuses to advance"
+
+review_fix_template:
+  source: templates/review/review-fix.md
+  approach: as-is
+  notes: >-
+    Generic remediation template. Full-spec remediation is typically a mix of inline fixes
+    (stale references, completeness gaps, assumption-log updates) and spawning standalone
+    tasks for larger cross-phase concerns (new lessons, template additions requiring review).
+    The template's inline-vs-task-creation routing logic handles this split natively.
+
+documentation_template:
+  source: templates/documentation/review.md
+  approach: as-is
+  notes: >-
+    Review variant handles review/human-decision/review-fix handoff inputs natively.
+    The final full-spec review's documentation step is also the step that marks the
+    cef-review-full task `passed` and unblocks cef-final (the spec-closure task).
+
+context_files: []  # review reads all spec artifacts (handoffs, progress sessions, phase reviews, manifests) via dynamic context
+
+validations: []  # review tasks have no automated validation
+
+lessons_applied: []
+
+diagrams: []

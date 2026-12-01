@@ -1,0 +1,73 @@
+label: Job Listing
+handle: job-listing
+templatePath: blocks.job-listing
+category: content
+icon: briefcase
+description: Role heading, salary band, contract type, skills tags, and an apply CTA.
+
+fields:
+  - label: Role
+    handle: role
+    type: text
+    description: Role heading
+    validation:
+      - type: required
+        message: Role is required
+
+  - label: Salary Band
+    handle: salaryBand
+    type: range
+    description: Salary band (dual-handle slider, stored as "min,max")
+    options:
+      min: 0
+      max: 100000
+      step: 1000
+      dual: true
+      defaultMin: 40000
+      defaultMax: 55000
+
+  - label: Contract Type
+    handle: contractType
+    type: radio
+    description: Full-time or part-time
+    options:
+      options:
+        - label: Full-time
+          value: full-time
+        - label: Part-time
+          value: part-time
+
+  - label: Skills
+    handle: skills
+    type: select
+    description: Skills tag row
+    options:
+      multiple: true
+      options:
+        - label: Sage
+          value: sage
+        - label: Blade
+          value: blade
+        - label: TypeScript
+          value: typescript
+        - label: WordPress
+          value: wordpress
+        - label: PHP
+          value: php
+        - label: React
+          value: react
+
+  - label: Apply Link
+    handle: applyLink
+    type: link
+    description: Apply CTA pill (label + destination)
+    options:
+      types:
+        - url
+        - page
+        - anchor
+      anchors:
+        - label: Top
+          value: "#top"
+        - label: Footer
+          value: "#footer"

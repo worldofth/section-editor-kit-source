@@ -1,0 +1,31 @@
+# Task Creation Result: ipd-1-1
+
+## Task overview
+
+`ipd-1-1` is the first task of the `in-plugin-docs` spec and the sole implementation task of Phase 1 (Doc-link substrate). It builds the reusable doc-link infrastructure that every later phase depends on: a `SEK_DOCS_BASE_URL` constant (the single changeable base URL), a `function_exists`-wrapped `sek_docs_url($path)` helper that joins the base URL with a registry path and passes the result through a `sek_docs_url` filter, and a namespaced `\SEK\DocsLinks` static class whose methods each return one docs-site path string. It also bumps `SEK_VERSION` and `SEK_PRO_REQUIRES_SEK_VERSION` from `1.0.0` to `1.1.0` in lockstep, which turns the premium plugin's existing priority-10/20 `version_compare` gate into the existence guard for the helper — so no new premium guard code is written. The whole task is PHP-only; the React bundle is untouched and `dist/` must stay byte-identical. It fills the gap that makes the content phases (admin Help tabs, inline links, the hub) able to deep-link out to the completed Astro/Starlight docs-site through one place that changes when the domain is purchased and one method per slug that changes when a page is renamed.
+
+## Template catalogue patterns referenced
+
+The generator prompt adapts `generator/general.md` — the correct backbone for PHP utility/registry/config work that is neither React nor a refactor. Its structural spine (role statement, explicit boundaries, runtime-read list, surgical-edit discipline) is used directly; the React/JSX framing in some of its examples is illustrative and does not apply. The prompt leans on general.md's "static context declined for canonical project files" pattern: rather than staging frozen snapshots, it carries an annotated runtime-read list of the five source files plus `docs-site/astro.config.mjs`, each tagged with the structural marker to locate and why it is read. It also applies general.md's "verifying framework specifics" discipline (read ground truth, not memory or WebFetch summaries) to the docs-slug and anchor-scheme verification.
+
+The evaluator adapts `evaluator/prompt.md`, reduced to the PHP-only surface: the mandatory Docker preflight + `php-test` (`make test`) gate, the PHPUnit `--testdox` named-test-discovery discipline, and the collect-all/error-capture/verdict structure are kept; type-check / lint / test(JS) / build / browser are marked `not-applicable`; a bespoke `dist/`-unchanged gate and a no-hardcoded-URL sweep are added as first-class checks.
+
+The documentation step uses `documentation/deviation.md` rather than `standard.md`, because the plan flags a genuine verification-driven divergence for this task (the `fieldTypeAnchor` anchor scheme).
+
+## Validations rationale
+
+`validations: [php-test]`. `php-test` maps to `make test` in `config/commands.json` (confirmed present) and runs both PHPUnit suites. It is the only automated gate this task needs: the deliverable is PHP with unit-testable behaviour (URL joining, filter override, registry return values, version constants). `type-check`, `lint`, `test`, and `build` are omitted because no TypeScript or bundled asset is touched (their configs exist but are irrelevant here). `browser` is omitted because the substrate renders no UI. No voice grep is configured because the substrate adds no user-facing strings — `DocsLinks` returns path strings and the helper returns a URL, so the brand voice bans have no surface here (they apply to the content phases). The `dist/`-unchanged acceptance criterion is enforced as a bespoke evaluator gate (`git diff --stat -- '**/dist'` empty) rather than a `validations` token, since no standard command expresses it.
+
+## Prompt design choices
+
+The generator prompt is optimised for precision against the *current* code and for the verify-against-live-source discipline the substrate demands. Every edit site is named with its structural marker (the `SEK_VERSION` define, the `sek_text` function, the duplicate-`version_compare` block) and the file:line references were checked against the live source at authoring time, but the prompt tells the generator to treat the live file as authoritative and re-locate by marker. The `sek_docs_url` helper body and the `DocsLinks` class skeleton are given as literal shapes so the generator mirrors `sek_text` exactly and does not re-derive the filter/guard pattern. The 13-slug set is listed verbatim (all pre-verified against `astro.config.mjs`) but paired with a runtime re-verification instruction ("the live file wins") so the frozen list cannot go stale silently — the two-level `spec-assumption-verification` discipline. The `fieldTypeAnchor` gotcha is called out at length with an explicit "record your disposition" instruction, because it is the task's most likely deviation and the spec's named review trigger.
+
+Context files: none staged. Every edit target and the slug-verification source are canonical, stable, versioned project files; a runtime read is strictly safer than a frozen snapshot (which would go stale if anything touched these files). This is a deliberate application of the general.md canonical-file runtime-read pattern, recorded in the manifest.
+
+## Concerns and risks
+
+The `fieldTypeAnchor` anchor scheme is the one genuine unknown: the catalogue page currently exposes category headings, and whether per-type `#{type}` anchors exist depends on how the `_generated/*.mdx` partials render — the generator may have to build the docs-site or read the partials to decide, and the honest outcome may be "keep the scheme, record that anchors don't resolve yet, defer to the post-rewrite review trigger." That is expected and is why the documentation step uses the deviation variant.
+
+A second, smaller risk is the placement of the `SEK_PRO_REQUIRES_SEK_VERSION === '1.1.0'` assertion: the constant is only defined when the premium plugin loads, so the test must run under the premium suite (or guard with `defined()`) to avoid a fatal in a free-only context. The prompt names this explicitly, and the `premium-suite-default-test` lesson ensures `make test` exercises both suites.
+
+Otherwise the task is low-risk: the spec is unusually prescriptive, the surface is small and well-isolated PHP, all patterns have live file:line references, and the whole deliverable is unit-testable.

@@ -1,0 +1,402 @@
+4845b438 [audit-3-2]: feat - Implement Phase 0 (deterministic baseline) procedure
+dd3fe2ae [audit-3-1]: feat - Author audit-route SKILL.md and registry entry
+416b86b8 [audit]: chore - Create task folders for audit-route phase 3
+ca759938 [audit-2-review]: chore - Close Phase 2 review, apply remediation, advance to Phase 3
+81af3564 update praxis plans
+795c1e5f [audit-2-3]: feat - Author overview/handoff/decision templates and complete composition-diagram for audit-route
+c0496d34 [audit-2-2]: feat - Author five audit-agent generator templates
+b851ad7b [audit-2-1]: feat - Author audit-pipeline base YAML and composition-diagram entry
+8edaa814 [audit-route]: chore - Create task folders for audit-route phase 2
+b85bb614 [audit-1-review]: chore - Mark Phase 1 review passed, record session-004
+4ec6e952 [audit-1-2,audit-1-3]: fix - Commit missing category deliverables and handoffs
+2a982653 [audit-1-3]: feat - Author read-checkable + boundary-focused audit categories
+bfcd22b8 [audit-1-2]: feat - Author deterministic-pre-filter audit categories
+ccff2d81 [audit-1-1]: feat - Author audit-categories catalogue index + project-aware categories
+0de7e03b [audit]: chore - Create task folders for audit-route phase 1
+ca1cd249 audit: chore - Create task index for audit-route spec
+aca609f6 Compact lessons: 53 -> 48 lessons
+aa590d51 [e2e-final]: chore - Spec automated-e2e-tests closed
+41f62113 [e2e-review-full]: chore - Full-spec review APPROVED (REQUEST_CHANGES applied)
+33149e35 [e2e]: chore - Create task folders for automated-e2e-tests phase 999
+b7290693 [e2e-8-review]: chore - Phase 8 review APPROVED
+5c2dad8e [e2e-8-1]: feat - Capture phase 1–7.6 lessons + audit Assumption Validation Log A2/A8/A10
+1e15af7d [e2e-8]: chore - Create task folders for automated-e2e-tests phase 8
+c334356c [e2e-7.6-review]: chore - Mark Phase 7.6 review passed (REQUEST_CHANGES); A10 remains Invalidated
+bb34133e [e2e-7.6-3]: chore - Re-run pa-8.5-2 audit (third attempt) [MISSED]; A10 remains Invalidated
+347d3df8 [e2e-7.6-2]: feat - Author Chain 4.4 (regression-net for pa-8.5-2 else branch)
+e215eb43 [e2e-7.6-1]: chore - Add bundle-rebuild precondition + clear --output sweep
+8524894a [e2e-7.6]: chore - Author Phase 7.6 task folders (4 tasks: 3 standard + 1 review)
+b0e58bbb [e2e-7.6]: chore - Scaffold Phase 7.6 task index entries (close C3+C4 from Phase 7.5 review)
+f3ade5a8 [e2e-7.5-review]: fix - Apply Phase 7.5 review-fix remediations (H1/H2/L4/M3/--output)
+14c9b1e2 [e2e-7.5-review]: chore - Mark Phase 7.5 review passed (after review-fix), record session-026
+1aa6c884 [e2e-7.5-6]: chore - Re-run pa-8.5-2 audit; A10 stays Invalidated, route to Phase 7.6
+6f2110a8 [e2e-7.5-5]: fix - Audit SectionEditor missing-elements warning (M2)
+e2dc463c [e2e-7.5-4]: feat - Author Chain 4.3 React reconciliation regression-net
+90769e89 [e2e-7.5-3]: feat - Add globals fixture + Chain 5.1; fix repository no-op update bug
+f98d411a [e2e-7.5-2]: fix - Bind view.finder as singleton; un-skip Chain 4.2 Layer 3
+0160ef07 [e2e-7.5-1]: chore - Activate Sage theme on free Docker site
+8d47a6a8 [e2e]: chore - Create task folders for automated-e2e-tests phase 7.5
+6732fc26 [e2e]: chore - Insert Phase 7.5 task index for chain-coverage gap closure
+4707327a [e2e-7-review]: chore - Register documentation handoff index entry
+c2ced24b [e2e-7-review]: chore - Phase 7 review closed; Phase 7.5 to address coverage gaps
+4f91203e [e2e-7-2]: chore - Audit surfaces kitchen-sink regression-net gap
+a820068c [e2e-7-1]: feat - Author kitchen-sink scenario across six describe.serial chains
+6e72b548 [ce]: chore - Create task folders for automated-e2e-tests phase 7
+fa0bfe81 [e2e-6-review]: chore - Mark Phase 6 review passed (post-review-fix), record session-016
+b5fadbf7 [e2e-6-1]: feat - Author 6 Playwright spot-checks for save round-trip, live preview, clipboard
+23da9580 [ce]: chore - Create task folders for automated-e2e-tests phase 6
+2e821d25 [e2e-5-review]: chore - Mark Phase 5 review passed (post-review-fix), record session-014
+785b030c [e2e-5-2]: feat - Wire triage-summariser into run-e2e route + heuristic examples
+e6ac5ef2 [e2e-5-1]: feat - Add triage-summariser pwtrace wrapper + Vitest test + failing-trace fixtures
+c64d5e67 [ce]: chore - Create task folders for automated-e2e-tests phase 5
+efce0581 [e2e-4-review]: chore - Mark Phase 4 review passed (post-review-fix), record session-011
+bdae0a7f [e2e-4-1]: feat - Author run-e2e praxis route and register in routes index
+eee7d114 [ce]: chore - Create task folders for automated-e2e-tests phase 4
+c453e4fd [e2e-3-review]: chore - Mark Phase 3 review passed (post-review-fix), record session-009
+1b504d95 [ce]: feat - Wire E2E setup/teardown lifecycle hooks (e2e-3-3)
+7f1f37b2 [e2e-3-2]: feat - Seed test fixtures for E2E suite
+04d0f31b [ce]: feat - Add test-only mu-plugin for fixture isolation (e2e-3-1)
+6fca3274 [ce]: chore - Create task folders for automated-e2e-tests phase 3
+1b70f126 [e2e-2-review]: chore - Mark Phase 2 review passed (post-review-fix), record session-005
+8ec03d9c [ce]: fix - Restore validation gates by installing missing @testing-library/dom peer dep
+30720327 [e2e-2-1]: feat - Auth setup specs and per-environment storageState wiring
+2a67f708 [ce]: chore - Create task folders for automated-e2e-tests phase 2
+d06e37fb [e2e-1-review]: chore - Phase 1 review APPROVE (post-review-fix) + close-out
+e8911d37 [e2e-1-2]: feat - Introduce wpce/theme_directory filter on free plugin entry
+1e17562c [e2e-1-1]: chore - Install Playwright deps and scaffold tests/e2e infrastructure
+37cf861d [ce]: chore - Create task folders for automated-e2e-tests phase 1
+52c9ec16 [e2e]: chore - Create task index for automated-e2e-tests spec
+1ae2d36a update future plans
+b11f85a8 [pa-final]: chore - Close premium-architecture-and-section-tools spec
+c87c2f9b [pa-review-full]: chore - Full-spec review APPROVE + review-fix complete
+1e246614 [ce]: chore - Create task folder for premium-architecture-and-section-tools phase 999 (pa-final)
+c6d8ef1e [ce]: chore - Create task folder for premium-architecture-and-section-tools phase 999
+772a4843 [pa-9.5-review]: chore - Phase 9.5 review REQUEST_CHANGES → all fixes landed
+42e39c54 [pa-9.5-5]: feat - Section Usage admin page ranked list with per-row Usage popup
+72e49d48 [pa-9.5-4]: feat - Generalise UsageListPopup + add Usage button to ComponentCard (regular sections)
+37af7049 [pa-9.5-3]: feat - GET /wce/v1/sections/{handle}/usage REST endpoint (regular sections)
+a4878738 [pa-9.5-2]: chore - Verify rebuild endpoint repopulates wp_wce_section_usage end-to-end
+cbc27585 [pa-9.5-1]: fix - UsageIndexer ValuesRecord/Section[] mismatch + isGlobalSectionReference orphaned-sibling shape
+851b835b [pa-9.5]: chore - Create task folders for premium-architecture-and-section-tools phase 9.5
+38b80ad6 [pa-9.5]: chore - Author Phase 9.5 task index (indexer fix + per-section Usage actions + ranked admin list)
+8680480b [pa-9-review]: chore - Phase 9 review APPROVE; L1 diagram updates, R1+R2 lessons, T1+T3 templates
+a7eec19e [pa-9-5]: feat - Editor-side orphan detection for global-section fields with string-ref sections walk fix
+c9490518 [pa-9-4]: docs - Pin template-side reconciliation paths and document as-shipped behaviour
+7d51ae68 [pa-9-3]: feat - UsageListPopup wired to per-row Usage button on admin list view
+86d14dde [pa-9-2.5]: fix - Add ESM type=module filter for wcepro-global-sections-list
+5bfdc1d7 [pa-9-2.5]: chore - Scaffold pa-9-2.5 hotfix task for ESM type=module fix
+9b17dd52 [pa-9-2]: feat - DeleteWithUsageDialogue React island (failed — ESM type=module missing)
+f1c617c6 [pa-9-1]: fix - Correct UUID fixture and surface blocked_by_usage notice (iter-2)
+031e6c66 [pa]: chore - Create task folders for premium-architecture-and-section-tools phase 9
+86927b0b hotfix: demote section_handle to derived column
+99e62cb1 hotfix: phase 8.5 manual-testing fallout — multi-section globals, blade wrapper, adminUrl, media enqueue, dropdown removal
+90c94944 [pa-8.5-review]: chore - Mark Phase 8.5 review passed, record session-058
+926c4256 [pa-8.5-8]: fix - Emit data-cms script in wce-config-edit admin page
+6d70dba2 [pa-8.5-7]: feat - Template-side global-section rendering + Call-to-Action E2E
+5a651c6d [pa-8.5-8]: chore - Insert and author task folder for config-editor data-cms hotfix
+a23fcc3b [pa-8.5-6]: feat - Hide Global Sections modal tab in global-section editor
+daa63f5d [pa-8.5-6]: docs - Record documentation session for global-sections modal tab hiding
+13515983 [pa-8.5-5]: feat - Gate Global Sections on global.yaml existence + wire create flow
+5216e78d update future plans
+4dfda18e [pa-8.5-4]: refactor - Remove "Copy as regular section" button on GlobalSectionField
+b8cd08b5 [pa-8.5-3]: refactor - Remove Globe "Copy to global" button + CopyToGlobalDialogue
+cac305a1 [pa-8.5-2]: fix - Global section content no longer lost on edit→save round-trip
+e2fa6b03 [pa-8.5-1]: fix - Restore pretty permalinks and handle both URL formats in buildPreviewUrl
+ae7ab0ff [pa-8.5-0]: docs - Amend spec.md and project-plan.md for phase 8.5 course correction
+3b91a0d3 [pa-8.5]: chore - Create task folders for phase 8.5 (course correction)
+e641fa2f [pa-8.5]: chore - Insert Phase 8.5 hotfix tasks into spec index
+03e719e0 [pa-8-review]: chore - Mark Phase 8 review passed, record session-48
+14ac0d3e [pa-8-5]: feat - ConfigLoader recognises global.yaml as global-sections content type
+02bbf3a8 [pa-8-4]: feat - Copy global to page flow (strips wrapper)
+78deea6a [pa-8-3]: feat - Copy page-section to global section flow
+1a23f32a [pa-8-2]: docs - Document Global Sections modal tab implementation completion
+b587acd4 [pa-8-1]: feat - Premium admin page list and edit views
+693ed3b3 [pa-8]: chore - Create task folders for premium-architecture-and-section-tools phase 8
+dedcacec [pa-7-review]: review - APPROVE Phase 7 after review-fix
+526bfafa [pa-7-7]: feat - Extend SectionWalker for global-section field type
+8cde8cc1 [pa-7-6]: feat - Register global-section and auto-uuid field types
+bbb3128f [pa-7-5]: feat - Add global-section lazy React field type
+67c6ce15 [pa-7-4]: feat - Add auto-uuid eager React field type
+4a0a4bee [pa-7-3]: feat - Add REST endpoints under wce/v1/global-sections
+72852247 [pa-7-2]: feat - Add GlobalSectionsRepository data-access class
+83f6bf54 [pa-7-1]: feat - Add wp_wce_global_sections table via dbDelta on premium activation
+83e8dbbf [pa]: chore - Create task folders for premium-architecture-and-section-tools phase 7
+b04c25f1 [pa-6-review]: review - APPROVE Phase 6 section usage indexer after review-fix
+4e40b254 [pa-6-5]: feat - Add Section Usage admin page with rebuild button
+1cc40541 [pa-6-4]: feat - Add chunked rebuild REST endpoint at POST wce/v1/usage/rebuild
+a95281e6 [pa-6-3]: feat - Hook save_post to UsageIndexer for delete-then-insert per published post
+42f612a6 [pa-6-2]: feat - Add recursive SectionWalker producing usage tuples for the indexer
+1d973fc7 [pa-6-1]: feat - Add wp_wce_section_usage table and register it via the extension contract
+99ad23b8 [pa]: chore - Create task folders for premium-architecture-and-section-tools phase 6
+4b5d57dc chore: remove dev harness — WordPress is the only runtime
+d99b1639 [pa-5-review]: review - Phase 5 APPROVE clipboard UI end-to-end
+7ee58668 [pa-5-5]: feat - Add soft-cap tooltip when clipboard nears 50 entries
+6a224f26 [pa-5-4]: feat - Grey disallowed clipboard cards with explanatory tooltip
+967b61e5 [discovery]: chore - bootstrap framework and ikigai-v1 session
+d6980167 [pa-5-3]: feat - Add Clipboard tab + Tabs primitive to section-select modal
+e86e9564 [pa-5-2]: feat - Add Copy section button + clipboardApi client
+a4055d5f [pa-5-1]: feat - Add Sonner toast notification system to React app
+b5d20715 [ce]: chore - Create task folders for premium-architecture-and-section-tools phase 5
+8072b72c [pa-4-review]: review - Phase 4 APPROVE with ENDORSE_WITH_EVOLUTION on REST shape
+9738e9e8 [pa-4-3]: feat - Add wce/v1/clipboard REST endpoints (GET, POST, DELETE)
+7926688b [pa-4-2]: feat - Add ClipboardRepository with FIFO eviction at 50
+7d7e2d8b [pa-4-1]: feat - Add wp_wce_clipboard table via dbDelta on free plugin activation
+091ba991 [ce]: chore - Create task folders for premium-architecture-and-section-tools phase 4
+6cb77b72 [review-spec]: chore - Validate spec after Phase 3 framing concern (no changes)
+89f29283 [pa-3-review]: review - Phase 3 REQUEST_CHANGES + premium-as-trunk remediation
+71505c14 [pa-3-5]: feat - Add FeatureFlagsContext provider loading dist/feature-flags.json
+9e26e0dc [pa-3-4]: feat - Surface isPremiumActive through data-cms JSON
+a916a103 [pa-3-3]: feat - Add premium plugin AssetLoader with cross-plugin enqueue coordination
+858fcd10 [pa-3-2]: feat - Make vite.config.ts outDir profile-driven
+33dd0038 [pa-3-1]: feat - Extend feature-flags Vite plugin to emit dist/feature-flags.json
+5baf669d [pa]: chore - Create task folders for premium-architecture-and-section-tools phase 3
+3653ace5 [pa-2-review]: review - Phase 2 review REQUEST_CHANGES with fixes applied
+a04ead5f [pa-2-3]: chore - Add per-site commands.json entries + docker/README.md
+f6714659 [pa-2-2]: chore - Update handoffs/index.yaml with documentation step entry
+30a07e0b [pa-2-2]: refactor - Parameterise Makefile on SITE=free|premium
+b04d2c96 [pa-2-1]: feat - Split docker/ into per-site free + premium compose stacks
+f6b33bf8 [ce]: chore - Create task folders for premium-architecture-and-section-tools phase 2
+808bd2d4 [pa-1-review]: chore - Sync tasks/index.yaml to closed Phase 1 state
+39b709ee Broaden generator-auto-commit lesson into agent-git-discipline
+235b1003 [pa-1-review]: chore - Mark Phase 1 review passed, record session-007
+73914072 [pa-1-6]: feat - Premium hooks wpce/register_extensions; cross-plugin contract end-to-end
+1b77b663 [pa-1-5]: feat - Implement ExtensionRegistryImpl + fire wpce/register_extensions hook
+fd8c39cb [pa-1-4]: feat - Define WPCE\Core\Contracts interfaces (ExtensionRegistry, FieldType, ModalTab, Table)
+77d918f7 Capture parallel-mode debt as lessons; mount packages/ into PHP containers
+1efd1029 Update progress index for parallel batch (pa-1-2, pa-1-3)
+5a674ad2 [pa-1-3]: chore - Wire wpce-core path-repository into free plugin composer.json
+02af8aa2 [pa-1-3]: Add path-repository for wpce-core to free plugin composer.json
+f0a58c66 [pa-1-2]: chore - Scaffold premium plugin entry with version-compat guard
+bfc22fb8 fix(praxis-scripts): correct relative path depth for project root
+6a56af34 [pa-1-1]: chore - Scaffold packages/wpce-core/ Composer package
+f3fe3b9e [pa]: chore - Create task folders for premium-architecture-and-section-tools phase 1
+16d5ccac pa: chore - Create task index for premium-architecture-and-section-tools spec
+498bb005 re-order future plans
+3e6a2f10 [disc-final]: chore - Move discovery-framework spec from active to completed
+44bd9675 [disc-review-full]: chore - Apply full-spec review-fix, record session-030
+f1747f7b [disc]: chore - Create task folders for discovery-framework phase 999
+2ea2c982 [disc-8-review]: chore - Mark Phase 8 review passed, record session-029
+843fc806 [disc-8-2]: chore - End-to-end audit and routes.md finalisation
+4831f14d [disc-8-1]: feat - Author discovery orchestrator SKILL.md
+8f89533d [disc]: chore - Create task folders for discovery-framework phase 8
+86f57292 [disc-7-review]: chore - Mark Phase 7 review passed, record session-026
+b6d01686 [disc-7-2]: chore - Update routes.md for Phase 6 and Phase 7 authoring
+f5f8703e [disc-7-1]: feat - Author synthesise-foundation SKILL.md
+bd7c72b2 [disc]: chore - Create task folders for discovery-framework phase 7
+30d6adba [disc-6-review]: chore - Mark Phase 6 review passed, record session-023
+1fbf095e [disc-6-2]: feat - Author review-questions SKILL.md
+852090d2 [disc-6-1]: feat - Author category-retrospective SKILL.md
+e240a9e0 [disc]: chore - Create task folders for discovery-framework phase 6
+c7e3ecd8 [disc-5-review]: chore - Mark Phase 5 review passed, record session-020
+ecf05606 [disc-5-4]: chore - Mark four category skills authored in routes.md
+2f9a834b [disc-5-3]: feat - Author discovery-messaging SKILL.md
+9fb63cac [disc-5-2]: feat - Author discovery-audience SKILL.md
+e6b09bef [disc-5-1]: feat - Author discovery-positioning SKILL.md
+efc3c379 [disc-5]: chore - Create task folders for discovery-framework phase 5
+463e9c5d [disc-4-review]: chore - Mark Phase 4 review passed, record session-015
+d3da42c1 [disc-4-2]: chore - Audit discovery-identity end-to-end
+e65654a4 [disc-4-1]: feat - Author discovery-identity session skill
+b0dc50e6 [disc-4]: chore - Create task folders for discovery-framework phase 4
+b510ff2b [disc-3-review]: chore - Mark Phase 3 review passed, record session-012
+4629a848 [disc-3-3]: chore - Update discovery routes.md for init availability
+7295cfc1 [disc-3-2]: chore - Audit init route end-to-end against fresh tree
+fa583284 [disc-3-1]: feat - Author discovery init SKILL.md with 5-step scaffold
+6907b5cb [disc-3]: chore - Create task folders for discovery-framework phase 3
+98cfa9dd [disc-2-review]: chore - Mark Phase 2 review passed, record session-008
+dc182515 [praxis]: chore - Tighten work-next continuation rule 5 against arbitrary stops
+7fc89937 [disc-2-4]: chore - Seed Category 4 corpus + framework-count evidence
+3dbba4a6 [disc-2-3]: chore - Seed Category 3 question corpus for discovery framework
+bcbcb840 [disc-2-2]: chore - Seed Category 2 question corpus for discovery framework
+93383221 [disc-2-1]: chore - Seed Category 1 question corpus for discovery framework
+d5177de9 [disc]: chore - Create task folders for discovery-framework phase 2
+b4755fc5 update future plans
+4134219c praxis plans update
+074a2f8d [disc-1-review]: chore - Mark Phase 1 review passed, record session-003
+23922c07 [disc-1-2]: chore - Register discovery framework in .frameworks/README.md
+fcf3a854 [disc-1-1]: chore - Scaffold .frameworks/discovery/ shell and routes index
+cc78a490 [disc]: chore - Create task folders for discovery-framework phase 1
+5f06e6b7 disc: chore - Create spec, plan, and task index for discovery-framework
+e721810f fix routing
+b6616a13 Lower compact-lessons threshold 50 -> 25
+84fc709c Compact lessons: 31 -> 25 lessons
+09c1552e fix paths
+9208b469 final clear up of .claude move all templates to .content
+81e56195 move to . folder name move old specs over to context
+28f62660 [far-final]: chore - Close frameworks-and-routes spec
+360c2c49 [far-review-full]: chore - Mark full-spec review passed (clean)
+81d0bda3 [far]: chore - Create task folders for frameworks-and-routes phase 999
+39b80199 [far-9-review]: chore - Mark Phase 9 review passed (clean)
+de1a214f [far-9-1]: chore - Backport spec-authored lessons and templates into new trees
+1d52cfc6 [far]: chore - Create task folders for frameworks-and-routes phase 9
+47cbdcca [far-8-review]: chore - Mark Phase 8 review passed (clean), record session-019
+c5c24676 [far-8-1]: chore - Pass Phase 8 end-to-end validation (bootstrap cycle, routing exercise, grep sweep, decay audit)
+16831078 [far]: chore - Create task folders for frameworks-and-routes phase 8
+30e95680 [far]: chore - Add Phase 9 for backporting spec-authored lessons and templates
+bbc0b8bc [far-7-1]: fix - Remove circular routing-protocol framing in frameworks/README.md
+52a2059b [far-7-review]: chore - Mark Phase 7 review passed (clean), record session-016
+ab040319 [far-7-1]: chore - Author frameworks/README.md and rewrite CLAUDE.md as delegating pointer
+e18456b2 [far]: chore - Create task folders for frameworks-and-routes phase 7
+df066d74 [far-6-review]: chore - Close Phase 6 review with M1 fix, lesson weight, template additions
+7ab20a38 [far-6-1]: chore - Populate context/praxis with lessons, diagrams, indexes, templates, config
+5dc208a9 [far]: chore - Create task folders for frameworks-and-routes phase 6
+98a51f45 [far-5-review]: chore - Close Phase 5 review with M1 fix, lesson weights, template polish
+b0b358e3 [far-5-1]: chore - Validate init, scaffold context/praxis/ (Phase 5)
+201067a0 [far]: chore - Create task folders for frameworks-and-routes phase 5
+be92e267 [far-4-review]: chore - Close Phase 4 review with M1 fix and template refinements
+5a65698a [far-4-2]: chore - Insert init entry under Bootstrap in routes.md
+e848e02c [far-4-1]: feat - Author init route scaffolding context/praxis
+8ffe917b [far]: chore - Create task folders for frameworks-and-routes phase 4
+49d8ebd5 [chore]: Mirror subagent-delegated step 6 to migrated create-next-task route
+99274894 delete phase 4 to be rebuilt
+af7f0277 [chore]: Delegate dependency-handoff reads to research subagent
+db520b05 [far]: chore - Author Phase 4 task folders (init route)
+f40dcb99 [far-3-review]: review - Phase 3 review approved as-is
+06472b50 [far-3-1]: feat - Author frameworks/praxis/routes.md grouped route index
+4233337d [far]: chore - Create task folders for frameworks-and-routes phase 3
+21a23cb7 [far-2-review]: chore - Phase 2 review passed with remediation
+d4e34cf4 [far-2-1]: chore - Migrate 13 praxis routes with path-rewrite sweep
+11e8e6b8 [far]: chore - Create task folders for frameworks-and-routes phase 2
+76dfea75 [far-1-review]: chore - Phase 1 review passed with remediation
+ce1fa6d0 [far-1-1]: chore - Build frameworks/praxis tree with path rewrites
+90cbaf6e [far]: chore - Create task folders for frameworks-and-routes phase 1
+13be1e69 [far]: chore - Create task index for frameworks-and-routes spec
+6c5a60b7 [cef-final]: chore - Close config-editor-fixes spec
+26dac671 [cef-8-review]: chore - Mark Phase 8 review passed (clean), record session-041
+76f1a750 [cef-8-5]: fix - Close Arc-B blockers + carry-over UX bugs
+1f920cff [cef]: chore - Create task folder for config-editor-fixes phase 8
+8e7b126b [cef]: chore - Author cef-8-5 task for Arc-B round-trip fixes
+59692514 [cef-8-4]: chore - Verify Arc-B round-trip; record spec-closure readiness
+53ea091d [cef-8-3]: feat - Author kitchen-sink-arc-b via config-editor UI
+17e3e32d [cef-8-2]: chore - Mark cef-8-2 passed, record session-037, advance next_task to cef-8-3
+f603c37e [cef-8-2]: fix - Close F-1/F-2, inline child/tab sections, remove pickerFieldTypes
+1e738b3f [cef-8-1]: chore - Audit config-editor field-type config-edit forms, record session-036
+c9def154 [ce]: chore - Create task folders for config-editor-fixes phase 8
+caa86797 [cef]: chore - Advance next_task to cef-8-1 and current_phase to 8 after cef-7-review closure
+c110f1a5 [cef-7-review]: chore - Mark Phase 7 review passed, record session-035
+dc0ac877 [cef-7-9]: fix - Stabilize prop references and add memo guard to prevent oembed field re-renders on unrelated edits
+a283df78 [cef-7-8]: fix - Live-preview XHR empty sections[] on initial add-section / add-child
+b9d52f7f [cef-7-7]: chore - Record RF-1 impromptu fix + author cef-7-8/cef-7-9 for late-Arc-A findings
+49d53b78 [cef-7-7]: chore - Record verification-pass.md: all Arc A criteria pass, Phase 7 ready for review
+e4b17dbd [cef-7-6]: fix - Propagate hidden field YAML value to stored section values on creation + load
+55d8c9e9 [cef-7-5]: fix - Store multi-value select/checkbox as arrays end-to-end
+e046557d [cef-7-4]: fix - Fix kitchen-sink.blade.php to handle array-shape ksFile / ksGallery / ksRepeater values
+8a451f84 [cef]: chore - Add Phase 8 Arc B tasks (cef-8-1..4 + review) to task index
+c2f383c0 [cef]: chore - Document Phase 7 + Phase 8 (Arc B) in spec and plan
+4702ecaf [ce]: chore - Create task folders for config-editor-fixes phase 7
+97deee3a [cef]: chore - Add Phase 7 Arc A fix tasks (cef-7-4..7) from render-fidelity-findings
+ffd6a158 [cef-7-3]: chore - Record session-027 + findings for kitchen-sink render-fidelity validation (20 pass / 6 fail-render / 2 fail-save / 3 partial / 4 blocked / 4 not-tested)
+4632cb23 [ce]: fix - recursively resolve nested section handle refs in ConfigLoader
+851a3e2b [ce]: fix - validateConfig crash on string-handle sections inside resolved sections
+a393b114 [ce]: chore - Create task folders for config-editor-fixes phase 7 (cef-7-3, cef-7-review)
+9a2317b4 [cef-7-2]: feat - Add kitchen-sink section + Blade template for e2e render-fidelity validation
+66044a51 [ce]: chore - Create task folder for config-editor-fixes phase 7 (cef-7-2)
+383db846 Update progress index for parallel batch (sessions 023, 024)
+fe1f10a4 [cef-7-1]: chore - Document field-type inventory audit; record session-024
+7c9cd89e [cef-7-0]: chore - Apply lesson + template catalogue housekeeping from cef-review-full
+17b44503 [ce]: chore - Create task folders for config-editor-fixes phase 7
+25f65448 [ce]: chore - Add Phase 7 (e2e render-fidelity validation) task index entries
+f114ed56 [cef-review-full]: review - Full-spec review APPROVE; Phase 7 e2e validation queued before closure
+bd357cca [cef-6-review]: review - Mark Phase 6 passed, record session-021
+8a62da1a [cef-6-2]: feat - Add Content/Options tabs to field editor
+f842e9a1 [cef-6-1]: feat - Add COMMON_OPTION_HANDLES constant to FieldRenderer
+d14acfda [ce]: chore - Create task folders for config-editor-fixes phase 999
+dd8628a9 [ce]: chore - Create task folders for config-editor-fixes phase 6
+759f57f7 [cef-5-review]: review - Mark Phase 5 passed, record session-018
+c8cdbb9c [cef-5-3]: fix - Distinguish inline vs handle-ref child sections in editor
+bfb6a565 [cef-5-review]: review - Remediate Phase 5 review findings + spawn cef-5-3 for H1
+bec686da [cef-5-2]: feat - Add child-section field-type with picker exclusion and EditorStateContext wiring
+9eee6f80 [cef-5-1]: chore - Phase 5 integration spike notes
+6ee86330 [ce]: chore - Create task folders for config-editor-fixes phase 5
+72df3ebe [cef-4-review]: review - Mark Phase 4 passed, record session-014
+1535ef77 [cef-4-5]: fix - Eliminate {} from empty-array YAML serialisation (SD-2b)
+a95efc3c [cef-4-4]: fix - Stabilise select.options key ordering on save
+7d829bff [cef-4-3]: feat - Add hidden field-type with config-edit invisibility
+fdcaa2f4 [cef-4-2]: fix - Align childrenMultiple storage key with form handle
+b324dbef [cef-4-1]: fix - Preserve children.sections inline objects + repeater nested fields
+d789c1c1 [ce]: chore - Create task folders for config-editor-fixes phase 4
+42c8bded future plans update
+0ebd03a9 [cef]: chore - Expand Phase 4 with 5 concrete fix tasks per findings.md
+ade7d7de [cef-3-review]: chore - Mark Phase 3 review passed, record session-008
+4e9529e7 [cef-3-1]: chore - Produce Phase 3 round-trip audit findings
+50f44c6b [ce]: chore - Create task folders for config-editor-fixes phase 3
+d222b968 [cef-2-2]: refactor - Remove dev harness entirely
+c461196b [ce]: chore - Create task folder for config-editor-fixes cef-2-2
+8cc898f2 [cef]: chore - Insert cef-2-2 dev harness removal task in Phase 2
+b2c7d92a [cef-2-review]: chore - Mark Phase 2 review passed, record session-005
+4c283f37 [cef-2-1]: chore - Extend showcase fixture with children, hidden, triggersPreviewRefresh
+95dedc38 [ce]: chore - Create task folders for config-editor-fixes phase 2
+47f7c26e [cef-1-review]: chore - Mark Phase 1 review passed, record session-003
+757effda [cef-1-2]: fix - Round-trip post_type as array in ConfigTransformer
+773800e0 [cef-1-1]: refactor - Model post_type as repeater of strings
+ee5ca862 [ce]: chore - Create task folders for config-editor-fixes phase 1
+e3a64c5b [cef]: chore - Create task index for config-editor-fixes spec
+0afd94b7 update future plans
+1f72c6c7 [cev2-final]: chore - Complete config-editor-v2 spec, move to completed tracking
+b2f73fe0 [cev2-review-full]: chore - Mark full-spec review passed, record session-036
+91bcc7a9 [ce]: chore - Create task folders for config-editor-v2 phase 999
+12d5cb20 [cev2-8-review]: chore - Phase 8 review — Cleanup and Removal
+86c1dc3f [cev2-8-1]: refactor - Remove old meta-config YAMLs and clean up stale references
+6a2de9ef [ce]: chore - Create task folders for config-editor-v2 phase 8
+281e50e6 [cev2-7-review]: chore - Mark Phase 7 review passed, record session-033
+deae44f5 [cev2-7-1]: chore - Update handoff index with pipeline step entries
+7ae69bd2 [cev2-7-1]: feat - Interactive .wce.yml creation form with admin UI
+3e18fca0 [ce]: chore - Create task folders for config-editor-v2 phase 7
+7d2e99b0 [cev2-6.5-fix-1]: fix - Wire section picker to theme sections and use card list UI
+7b4e38bb [cev2-6.5-fix-1]: feat - Add section-picker field type for sections.yaml sections handle
+84943dca [cev2-6.5-review]: chore - Add complete documentation result handoff
+dbf87da6 [cev2-6.5-review]: chore - Mark Phase 6.5 review passed, record session-029
+0ace55c5 [cev2-6.5-7]: fix - Replace injectChildrenSections with named section references
+b6e37686 [ce]: chore - Refine cev2-6.5-7 prompt with per-field-type section refs
+09106220 [ce]: chore - Rewrite cev2-6.5-7 prompts for named section references approach
+95881202 [ce]: chore - Rewrite cev2-6.5-7 task prompts for static config approach
+ace2eefe [ce]: chore - Create task folder for config-editor-v2 cev2-6.5-7
+5374ccb8 [ce]: chore - Add cev2-6.5-7 task for injectChildrenSections fix
+95135466 [cev2-6.5-4]: wip - Content-type editor rewrite (failed — save round-trip bug)
+92e37715 [ce]: chore - Update next_task to cev2-6.5-4 after parallel batch
+b334af75 [cev2-6.5-6]: fix - Add padding to prevent ring border clipping in modal
+cc5d90c0 [cev2-6.5-5]: fix - WordPress sidebar navigation highlighting for edit pages
+12b89c61 [cev2-6.5-3]: feat - Add children field-type YAML definition
+e5ce8a94 [cev2-6.5-2]: feat - Filename/path editing for sections and content types
+58c1b590 [cev2-6.5-1]: feat - Add editable metadata fields to section editor
+3c330b3d [ce]: chore - Create task folders for config-editor-v2 phase 6.5
+715f8bca [ce]: chore - Create Phase 6.5 tasks for config editor fixes
+b627e342 [cev2-6-review]: chore - Add missing documentation handoff artifacts
+3c0cbe7e [cev2-6-review]: chore - Phase 6 review passed with inline fixes
+9a32c1d8 [cev2-6-2]: feat - Removable section card list with confirmation
+208ff13b [cev2-6-1]: feat - Content-type section picker with multi-select modal
+f3ff1136 [ce]: chore - Create task folders for config-editor-v2 phase 6
+77fac086 [cev2-5-review]: chore - Phase 5 review handoff bookkeeping
+79329b09 [cev2-5-review]: chore - Mark Phase 5 review passed, record session-017
+01128bf8 [cev2-5-2]: chore - Update handoff index with all pipeline entries
+bc3d64ac [cev2-5-2]: chore - Record documentation step completion and validate test coverage
+d7982d35 [cev2-5-1]: feat - Update ConfigTransformer for new field-type form shapes
+04c4561a [ce]: chore - Create task folders for config-editor-v2 phase 5
+e76c4449 [cev2-4-review]: chore - Phase 4 review passed with M1, L1, template fixes
+cb9889da [cev2-4-review]: chore - Mark Phase 4 review passed, record session-014
+7fa0f942 [cev2-4-2]: feat - Recursive nesting for tabs and repeater field types
+596171f0 [cev2-4-1]: feat - Verify section config editing pipeline with field-type loading
+ae01dbae [ce]: chore - Create task folders for config-editor-v2 phase 4
+d98584e3 [cev2-3-review]: chore - Phase 3 review passed with M1, M2, L1, L2, L3 fixes
+f0e85b1a [cev2-3-1]: feat - add multi-select toggle mode to ComponentSelectorModal
+4270a095 [ce]: chore - Create task folders for config-editor-v2 phase 3
+6a56da30 [cev2-2-review]: chore - Phase 2 review passed with M1 and L1/L2 fixes
+9c474e44 [cev2-2-1]: feat - Add field-type loading and update AdminPages
+6f89edc1 [ce]: chore - Create task folders for config-editor-v2 phase 2
+6fffe3d9 [cev2-1-review]: chore - Phase 1 review passed with M1 and L2 fixes
+de85acf0 Update progress index for parallel batch (cev2-1-2, cev2-1-3, cev2-1-4)
+7d15fbe6 [cev2-1-4]: feat - Create Layout, Compound, and WordPress field-type YAMLs
+8b049a47 [cev2-1-3]: feat - Create Date/Time, Color, and Icon field-type YAMLs
+e314304d [cev2-1-2]: feat - Create Selection and Range category field-type YAMLs
+eca80b68 [cev2-1-1]: feat - Create Text category field-type YAMLs and common fields pattern
+6addc849 [ce]: chore - Create task folders for config-editor-v2 phase 1
+7d2d4bbf cev2: chore - Create task index for config-editor-v2 spec
+95a8b768 update future plans
+2b25c1ed feat: Add predecessor-aware context loading to create-next-task skill
+7883165a chore: Archive completed specs (config-editor, praxis-v2/v3/v3.1, section-selector-enhancement)
+c7105bca [ce-final]: chore - Complete config-editor spec
+94bc02cb [ce-review-full]: chore - Update handoff index with all pipeline entries
+a0be068f [ce-review-full]: chore - Mark full-spec review passed, record session-014
+6317c766 [ce-5-review]: chore - Mark Phase 5 review passed, record session-013
+af819134 [ce-5-1]: feat - Implement JSON-YAML transformation with round-trip tests
+0dd1a587 [ce-4-review]: chore - Phase 4 re-review passed, record session-011
+a784a3e4 future plans update

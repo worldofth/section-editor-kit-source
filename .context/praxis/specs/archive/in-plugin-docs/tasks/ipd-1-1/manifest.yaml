@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator template general.md adapted for PHP utility/registry work (constant + function_exists-wrapped helper + namespaced static class + version-constant bumps); no JSX, not a refactor. The advisory_template cited coding/general.md, which is a stale alias for generator/general.md."
+    - "Static context declined: all edit targets (section-editor-kit.php, includes/helpers.php, includes/Strings.php, section-editor-kit-pro.php) and the slug-verification source (docs-site/astro.config.mjs) are canonical stable project files; the prompt carries an annotated runtime-read list instead of frozen snapshots, per the general.md 'static context declined for canonical project files' pattern."
+    - "Evaluator adapted to PHP-only: keeps php-test (make test) with the mandatory Docker preflight (make up SITE=free + SITE=premium + make isAccessible); strips type-check / lint / test(JS) / build (no TypeScript touched); no browser phase (substrate has no UI); no voice grep (substrate is string-free — DocsLinks returns path strings, no __()). Adds a bespoke dist-unchanged gate (git diff --stat -- '**/dist' must be empty)."
+    - "Documentation template deviation.md chosen over standard.md: the fieldTypeAnchor #{type} anchor scheme is provisional (the catalogue page currently exposes category headings, not per-field-type anchors), so a verification-driven disposition is the likely deviation the plan flags for this task."

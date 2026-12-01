@@ -1,0 +1,89 @@
+# Framework registry — enumerates the 13 v1 discovery frameworks across the four
+# closed categories (identity, positioning, audience, messaging). The workshop
+# skills read this file to discover which frameworks are in scope for their
+# category and to locate each framework's definition file.
+#
+# status values:
+#   active              — the framework is in the v1 set and eligible for deployment
+#   skipped-with-reason — the subject has chosen to skip this framework; reason is
+#                         recorded in the relevant session artefact
+#   retired             — the framework has been retired from v1+ of this corpus;
+#                         kept here for historical traceability
+#
+# file pointer: each entry names the framework's definition markdown file under
+#   .context/discovery/frameworks/{file}. Coverage maps, facilitator notes, and
+#   primary sources live in those detail files, not in this registry.
+
+total_frameworks: 13
+
+categories:
+  - identity       # ikigai, dharma, golden-circle, archetypes
+  - positioning    # dunford-positioning, three-word-brief, jobs-to-be-done
+  - audience       # ideal-client, empathy-map, cx-journey
+  - messaging      # storybrand, value-proposition, three-word-brief-voice
+
+frameworks:
+  - id: ikigai
+    category: identity
+    status: active
+    file: ikigai.md
+
+  - id: dharma
+    category: identity
+    status: active
+    file: dharma.md
+
+  - id: golden-circle
+    category: identity
+    status: active
+    file: golden-circle.md
+
+  - id: archetypes
+    category: identity
+    status: active
+    file: archetypes.md
+
+  - id: dunford-positioning
+    category: positioning
+    status: active
+    file: dunford-positioning.md
+
+  - id: three-word-brief
+    category: positioning
+    status: active
+    file: three-word-brief.md
+
+  - id: jobs-to-be-done
+    category: positioning
+    status: active
+    file: jobs-to-be-done.md
+
+  - id: ideal-client
+    category: audience
+    status: active
+    file: ideal-client.md
+
+  - id: empathy-map
+    category: audience
+    status: active
+    file: empathy-map.md
+
+  - id: cx-journey
+    category: audience
+    status: active
+    file: cx-journey.md
+
+  - id: storybrand
+    category: messaging
+    status: active
+    file: storybrand.md
+
+  - id: value-proposition
+    category: messaging
+    status: active
+    file: value-proposition.md
+
+  - id: three-word-brief-voice
+    category: messaging
+    status: active
+    file: three-word-brief-voice.md

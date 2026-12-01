@@ -1,0 +1,175 @@
+task_id: ifm-final-2
+created: 2026-05-20T00:00:00Z
+
+base_pipeline_template: templates/base/standard-pipeline.yaml
+
+steps:
+  generator: templates/generator/general.md
+  evaluator: templates/evaluator/prompt-markdown-only.md
+  documentation: templates/documentation/standard.md
+
+template_approach: adapting
+
+customisations:
+  - section: generator
+    notes: |
+      Adapted templates/generator/general.md with surgical-edit framing — three localised YAML
+      edits paralleling the ifm-final precedent extended for the post-reopen shape:
+
+      (1) Remove the inactive-fields-and-migrations entry from .context/praxis/specs/active.yaml
+          (the REOPENED entry with the multi-paragraph reopen_reason for Phases 7.6 and 7.7);
+      (2) Remove the NOTE comment from .context/praxis/specs/completed.yaml (currently at the
+          end of the file, lines ~198–201, marking the spec as removed-pending-reclose);
+      (3) Append a new modern-shape entry to .context/praxis/specs/completed.yaml at the end of
+          the file matching the recent precedents (config-editor-v2, frameworks-and-routes,
+          discovery-framework, premium-architecture-and-section-tools, automated-e2e-tests,
+          audit-route, manual-worktrees-and-parallel-mode-removal).
+
+      Critical distinction from the original ifm-final: dependency is ifm-7.7-review, NOT
+      ifm-review-full. The full-spec review was run once (at original ifm-final closure time)
+      and is not re-dispatched for the reopened Phases 7.6/7.7. The closure record reflects
+      the eight-phase final shape (1, 2, 3, 4, 5, 6, 7, 7.5, 7.6, 7.7) — actually ten implementation
+      phases counting 7.5/7.6/7.7 as first-class — with the post-reopen carve-outs distilled into
+      the summary without verbose reopen narrative.
+
+      Sequencing pre-check (LOAD-BEARING):
+      - ifm-7.7-review status in tasks/index.yaml must read `passed`;
+      - reviews/phase-7.7-review.md must exist;
+      - completed.yaml NOTE comment at lines ~198–201 must still be present (its absence means
+        a prior ifm-final-2 attempt partially succeeded; halt and report rather than re-append).
+
+      Halt cases surface as out-of-scope blockers per the out-of-scope-validation lesson —
+      surfaced via halt with verbatim evidence, never worked around.
+
+      Predecessor-handoff runtime-read: the prompt directs reading ifm-7.7-review's
+      review-result-1.md, human-decision-result-1.md, and review-fix-result-1.md handoffs at
+      runtime to confirm the M1/L1/L2 review-fix landed cleanly and to align the closure
+      summary's phrasing with how Phase 7.7 characterised the spec's final state.
+
+      Summary content guidance — the three load-bearing claims AS THEY STAND AT POST-REOPEN
+      CLOSURE TIME (an additional capability-coverage claim from Phases 7.6 + 7.7 is folded
+      into the framing without breaking the 3–4 sentence target):
+
+      (1) Inactive Fields visibility + control surface + foundation schema work (per-section
+          + top-level fields-based content type; copy + delete actions; top-level lostValues
+          persistence fix; dotted-path migration YAML schema {from, to} / {from, delete};
+          handle pattern constraint reserving `.` as delimiter);
+      (2) Per-page automatic migrations + config-editor migrations UI (migrateAfterReconcile
+          external wrapper preserving pre-mount synchronous invariant + module-level failure
+          buffer + post-mount sonner toast drain + config-editor v2 migrations editor surface
+          with usePathOptions + PathPickerDropdown + ConfigTransformer round-trip + ConfigLoader
+          conflict validation);
+      (3) Premium mass-migration admin + per-row interactive surface + recursive-descent
+          architectural anchor (REST endpoints preview/apply/apply-all; per-row Accept /
+          Delete Value / Manually Edit / Preview-via-fragment-endpoint actions; save_post bypass
+          + per-post revision + explicit index refresh write strategy; TS↔PHP runner parity
+          via shared parity-cases.json fixture; section-callsites-must-mirror-reconciliations-
+          recursive-descent weight-5 lesson authored at Phase 7.5).
+
+      Post-reopen extension to fold into the summary (concise, one clause or partial sentence):
+      cross-shape × cross-runner e2e coverage matrix added in Phase 7.6 (top-level post-type
+      mass-migration, section-level React reconcile, content-type-field-inside-tab dual-runner,
+      missing-source-field silent-skip, orphaned-section-instance preview enumeration; live
+      preview popup layout parity regression fix); UI-parity content-type handle dropdown
+      generalisation (SectionHandleSelect → ScopeHandleSelect) and post-enumeration gap fix
+      for content-type mass-migration preview added in Phase 7.7.
+
+      Calibrate length against recent completed entries: premium-architecture-and-section-tools
+      is ~6 sentences; automated-e2e-tests is ~5; audit-route is ~6; manual-worktrees is ~5;
+      this spec ships ten implementation phases (1, 2, 3, 4, 5, 6, 7, 7.5, 7.6, 7.7) plus three
+      load-bearing capability claims plus the architectural-anchor lesson plus two post-reopen
+      carve-outs, so 4–5 sentences is appropriate. The active.yaml summary (lines 28–43) at
+      ~16 lines is a strong source for distillation/expansion to the modern-shape entry.
+
+      The NOTE comment removal is load-bearing: completed.yaml currently carries a 4-line NOTE
+      at the end ("# NOTE: inactive-fields-and-migrations entry removed 2026-05-19 ...") flagging
+      the reopen state. Once the new entry lands, the NOTE is resolved and must be removed —
+      leaving a stale resolved NOTE in a historical record breaks the file's audit-trail clarity.
+
+      Stale-path discipline: confirmatory rg post-edit verifies (a) zero hits in active.yaml,
+      (b) exactly one inactive-fields-and-migrations entry in completed.yaml (the new one), and
+      (c) the NOTE comment is gone (zero hits for "inactive-fields-and-migrations entry removed
+      2026-05-19" or the equivalent comment-marker text).
+
+  - section: evaluator
+    notes: |
+      Adapted templates/evaluator/prompt-markdown-only.md (the markdown-only variant) with all
+      mechanical checks stripped — task touches only one YAML file at deliverable level (the
+      reopened active.yaml entry is being removed; the completed.yaml gets both an edit and an
+      append). Substitute YAML-parse checks via python yaml.safe_load. Browser testing phase
+      removed (no UI surface).
+
+      Phase A — Two-Pass Acceptance Audit enabled per the acceptance-criteria pattern (the task
+      has 7 acceptance criteria in manifest.yaml; one more than ifm-final to cover the NOTE
+      comment removal). Pass 1 reads the generator handoff Acceptance Reasoning section
+      verifying substantive evidence per criterion; Pass 2 independently re-verifies each
+      criterion against the file system.
+
+      Qualitative review focuses on:
+      (a) schema consistency between the new completed.yaml entry and the modern-shape
+          precedents (config-editor-v2, frameworks-and-routes, discovery-framework, premium-
+          architecture-and-section-tools, automated-e2e-tests, audit-route, manual-worktrees);
+      (b) summary faithfulness against the three load-bearing claims plus the Phase 7.6/7.7
+          post-reopen carve-outs (cross-shape e2e coverage + UI parity refactor + content-type
+          preview gap fix);
+      (c) summary length calibration against the recent completed entries (4–5 sentences
+          appropriate for this spec's extended post-reopen scale);
+      (d) scope-containment (exactly two modified files: active.yaml + completed.yaml);
+      (e) predecessor-handoff coherence (summary aligns with ifm-7.7-review review-result-1.md
+          Recommendation and human-decision-result-1.md M1/L1/L2 resolution);
+      (f) sequencing pre-check honoured (generator halted-and-reported if ifm-7.7-review was
+          not passed OR reviews/phase-7.7-review.md was missing OR the completed.yaml NOTE
+          comment had already been removed);
+      (g) NOTE comment removed from completed.yaml (the resolved placeholder must be gone).
+
+      Phase Po — Skipped per the markdown-only template's per-section skip rationale: the
+      closure summary is project-local context (names this project's spec by name); a
+      portability grep would flood findings with the project's own identifiers.
+
+      Working directory substituted with the literal /data/projects/wp-component-editor.
+
+  - section: documentation
+    notes: |
+      Adapted templates/documentation/standard.md for spec re-closure:
+      - Records the final session of the reopened spec (the re-closure session)
+      - Sets tasks/index.yaml's ifm-final-2 entry to passed
+      - Leaves current_phase at 999 (already there from ifm-7.7-review's documentation step)
+      - Sets next_task to null (spec re-complete)
+      - SKIPS Step 3a Assumption Validation Log audit (the audit was completed once at
+        ifm-review-full's documentation step before the spec was reopened; ifm-final-2 does
+        NOT re-audit A1–A7 — the original closure's audit trail is preserved as-is and the
+        post-reopen phases are tracked via tasks/index.yaml + progress sessions, not via
+        new A-rows in spec.md)
+      - SKIPS Step 3b deviation meta-counter update (ifm-final-2 is unlikely to produce
+        deviations; if any surface, the standard discipline applies)
+      - SKIPS diagram evaluation (task's diagrams array is empty)
+      - Type for progress index entry is `standard`
+      - Commit message follows [ifm-final-2]: chore - Re-close inactive-fields-and-migrations
+        spec pattern, with current_phase / next_task transitions documented (current_phase: 999
+        unchanged; next_task: ifm-final-2 → null)
+      - Final session's prose explicitly notes the spec is re-complete after Phase 7.6 + 7.7
+        carve-outs and the next step is no further action (the spec lives in completed.yaml
+        going forward; this is the second and final closure).
+
+context_files: []
+
+predecessor_tasks:
+  - ifm-7.7-review
+
+scope_boundaries:
+  - "MUST modify exactly two files: .context/praxis/specs/active.yaml (entry removed) AND .context/praxis/specs/completed.yaml (NOTE removed + new modern-shape entry appended)"
+  - "MUST NOT modify spec.md, project-plan.md, tasks/, progress/, reviews/, or any handoff under tasks/*/handoffs/ — closure bookkeeping only modifies the two index files at .context/praxis/specs/"
+  - "MUST NOT re-order or modify pre-existing entries in completed.yaml; preserve historical shape and chronological ordering (append at end)"
+  - "MUST NOT modify any source code under src/ or tests/"
+  - "MUST honour sequencing pre-check: halt if ifm-7.7-review status is not passed OR reviews/phase-7.7-review.md does not exist OR the completed.yaml NOTE comment has already been removed (a prior partial-success attempt)"
+  - "MUST remove the NOTE comment at the end of completed.yaml (lines ~198–201) — the placeholder is resolved once the new entry lands"
+  - "MUST NOT re-author or re-trigger the full-spec review (ifm-review-full); the original full-spec review remains authoritative for the spec's overall architectural verdict, and the reopened Phase 7.6/7.7 work is reviewed by its own phase-review (ifm-7.7-review). No new ifm-review-full-2 is scheduled."
+
+acceptance_criteria:
+  - "Sequencing pre-check completed before edits: ifm-7.7-review status verified as passed in tasks/index.yaml AND reviews/phase-7.7-review.md verified to exist AND the completed.yaml NOTE comment (lines ~198–201) verified to still be present at task start"
+  - "inactive-fields-and-migrations entry removed from .context/praxis/specs/active.yaml (verified by zero-hits rg confirmation)"
+  - "NOTE comment removed from .context/praxis/specs/completed.yaml (the resolved placeholder text 'inactive-fields-and-migrations entry removed 2026-05-19' must be gone; zero-hits rg confirmation)"
+  - "New entry appended to .context/praxis/specs/completed.yaml with the modern shape (name, path, status: completed, completed: YYYY-MM-DD, summary) matching the recent precedents (config-editor-v2, frameworks-and-routes, discovery-framework, premium-architecture-and-section-tools, automated-e2e-tests, audit-route, manual-worktrees-and-parallel-mode-removal)"
+  - "Completion date populated via runtime `date -I` (or equivalent) — NOT hardcoded; matches today's ISO date"
+  - "Summary text captures the three load-bearing claims (Inactive Fields surface + lostValues persistence + dotted-path migration schema + handle pattern constraint; per-page auto-migrations via migrateAfterReconcile + post-mount toast drain + config-editor migrations UI; premium mass-migration admin + per-row interactive surface + save_post bypass write strategy + recursive descent contract as architectural lesson) plus the Phase 7.6/7.7 post-reopen carve-outs (cross-shape e2e coverage matrix; UI parity content-type handle dropdown generalisation; content-type preview enumeration gap fix) in 4–5 sentences"
+  - "Scope-containment verified: exactly two files modified (.context/praxis/specs/active.yaml + .context/praxis/specs/completed.yaml); no other files touched"

@@ -1,0 +1,57 @@
+# Generator Result — df2-2-1: Rewrite discovery orchestrator SKILL
+
+## What was implemented
+
+The v1 `discovery` orchestrator SKILL at `.frameworks/discovery/routes/discovery/SKILL.md` was rewritten in place to replace the three-phase gated flow with a lazy-walk suggestion shape. The change is entirely structural — the frontmatter (`name: discovery`, `model: sonnet`, `effort: max`, `argument-hint: [subject-id]`, `user-invocable: true`) is preserved, and the description is adapted to reflect the v2 surface (state summary plus content-surface excerpt plus suggested-next-framework in a single response, dispatching to the unified `discovery-framework` SKILL on acceptance). The trigger phrase list is unchanged.
+
+The new H2 spine is: Philosophy and Lifecycle Role / Context Loading on Startup / Pre-init Refusal / Lazy-Walk Suggestion Flow / The Three-Element Contract / Boundaries / What This Route Does NOT Do — seven sections in the required order.
+
+The Three-Element Contract is entirely rewritten. Element 1 (formerly State Aggregation) is now Lazy-Walk Suggestion Priority, defining the six-step priority order (re-entry candidates, next-pending in current category, first of next category, category-retrospective at category-close, synthesise-foundation at all-syntheses-present, three-options shape at full corpus close). Element 2 (formerly Five Decision Options) is now Acceptance and Deviation Handling, defining acceptance (short affirmatives and explicit naming) versus deviation (naming a different framework, category, or sibling route) versus questions/refinement (stay-in-suggestion-state). Element 3 (formerly Surface Options, Dispatch on Explicit Choice) is now Between-Framework Handoff, defining the control-return shape that reads the just-written artefact's top paragraph and presents a one-line close summary plus the next suggestion in the same response.
+
+The Context Loading section preserves the pre-init probe and subject-id resolution logic from v1 but adds the content-surface extraction step (single most-recent artefact top-paragraph read, sentence-bound excerpt) and the registry-shape validator (refuse on malformed registry with a useful error message naming the specific shape violation). The question-ledger read from v1 step 7 is removed.
+
+The deliberate deletions applied: the Phase 2 acknowledge gate between state summary and suggestion, all `### Phase N` H3 headings, the Per-Option Surfacing Notes H2 section, the five-option menu enumeration, references to `question-ledger` (as a read target or state-vector field), references to `skip-log` / `skipped-frameworks` / `Skip-with-Reason` / `skipped-with-reason`, `multi-framework` references, and references to `discovery-identity`, `discovery-positioning`, `discovery-audience`, `discovery-messaging` as dispatch targets.
+
+## Files changed
+
+- `/data/projects/wp-component-editor/.frameworks/discovery/routes/discovery/SKILL.md` — In-place rewrite. Frontmatter preserved. Body rewritten from seven-phase gated flow with Five-Decision-Options three-element contract to lazy-walk suggestion flow with three-element contract (Lazy-Walk Suggestion Priority / Acceptance and Deviation Handling / Between-Framework Handoff). 162 lines.
+
+## Deviations
+
+None. The rewrite follows the prompt's required structure exactly. One minor note: the Context Loading step for `preferences.yaml` is retained at position 8 (matching the v1 step 8 position after the question-ledger step is deleted), consistent with the prompt's instruction to preserve optional preferences loading.
+
+## Coordination notes
+
+None. This task modifies only `.frameworks/discovery/routes/discovery/SKILL.md`. The `discovery-framework` SKILL at `.frameworks/discovery/routes/discovery-framework/SKILL.md` is read as a dispatch-target reference and is untouched. The slash-command dispatch layer at `.claude/skills/discovery.md` is explicitly untouched per the `deterministic-dispatch-vs-dynamic-execution` lesson.
+
+## Lessons applied
+
+**`conversational-vs-autonomous` (weight 4, platform).** Embedded through structure, not quoted verbatim. The Philosophy and Lifecycle Role section explicitly states the orchestrator is "a single-voice main-thread orchestrator dialoguing directly with the user" that "does not spawn sub-agents." The Boundaries section explicitly states "does not spawn sub-agents." The What This Route Does NOT Do section explicitly states "Does not spawn sub-agents. The orchestrator runs single-voice in the main conversation thread for all of its work." The dispatch target is named as `discovery-framework` dispatched via slash-command, not as an inline call or subagent spawn. The facilitation work is stated as living inside the dispatched SKILL, not inside this orchestrator.
+
+**`deterministic-dispatch-vs-dynamic-execution` (weight 3, platform).** Embedded through structure. The Boundaries section explicitly names `.claude/skills/discovery.md` as "the deterministic layer that resolves `/discovery <route> [args]` to the appropriate route SKILL file" and states "That layer is untouched by this spec and must not be modified." The same paragraph names "the route-execution logic in this SKILL" as "the dynamic layer." The dispatch form `/discovery discovery-framework {subject-id} {framework-id}` is used consistently throughout (Lazy-Walk Suggestion Flow dispatch-on-acceptance paragraph, Element 2 acceptance dispatch forms, Boundaries paragraph) to make clear the orchestrator dispatches via the slash-command surface rather than calling the framework SKILL inline. The Boundaries paragraph also explicitly states "the orchestrator does not import, extend, or inline-call the framework SKILL's logic."
+
+## Acceptance Reasoning
+
+The spec's Acceptance Criteria for the orchestrator clause state: "The `discovery` orchestrator SKILL is rewritten to: load registry, per-subject state surface, and single most-recently-modified-artefact content-surface in Context Loading; present state summary, content-surface excerpt, and suggested-next-framework in one response with no acknowledge-gate between them; dispatch on user short-affirmative or explicit naming of the suggested framework; route around the suggestion when the user names a different framework, category, or sibling route; present a one-line close summary plus next suggestion on control return from a framework SKILL run; suggest `category-retrospective` at category-close (not auto-dispatch); suggest `synthesise-foundation` when all four syntheses are present; surface three-options shape at full corpus close; refuse with a useful error message when the registry is structurally malformed."
+
+Each criterion is addressed:
+
+**Loads registry, per-subject state surface, and single most-recently-modified-artefact content-surface in Context Loading.** Context Loading on Startup steps 3–7 cover this: step 3 reads the registry; steps 4–6 build the per-subject state surface (sessions glob → per-category counts, syntheses listing, foundation existence check); step 7 identifies the most-recently-modified artefact and reads only its top prose paragraph for a sentence-bound content-surface excerpt. The registry-shape validator in the same section runs after step 3 before any further work proceeds.
+
+**Presents state summary, content-surface excerpt, and suggested-next-framework in one response with no acknowledge-gate between them.** The Lazy-Walk Suggestion Flow section's Single-response surfacing paragraph explicitly states all three arrive "in the same orchestrator response." The section opens with "There are no phase gates numbered 1, 2, or 3." The no-acknowledge-gate discipline is named explicitly in the Boundaries section: "State summary and suggestion arrive in the same orchestrator response. The v1 Phase 2 gate between state aggregation and option presentation is deleted."
+
+**Dispatches on user short-affirmative or explicit naming.** Element 2 defines acceptance as "short affirmatives (yes, ok, go, proceed, sure) and explicit naming of the suggested framework or its id." The Lazy-Walk Suggestion Flow dispatch-on-acceptance paragraph gives the concrete dispatch forms. Element 2 names the dispatcher anti-pattern (auto-dispatch on inferred intent) explicitly as a failure mode to avoid.
+
+**Routes around the suggestion when the user names a different framework, category, or sibling route.** Element 2 defines deviation as "the user naming a different framework, category, or sibling route (`category-retrospective`, `synthesise-foundation`, `review-questions`)" and states "the orchestrator refreshes the suggestion to honour the user's named deviation and waits again for acceptance." The concrete example (user names `cx-journey` when orchestrator suggested `ikigai`) makes the behaviour unambiguous.
+
+**Presents a one-line close summary plus next suggestion on control return from a framework SKILL run.** Element 3 (Between-Framework Handoff) defines this shape in full: read the just-written artefact's top prose paragraph, extract one sentence as the close summary, present it followed by the next suggestion from Element 1's lazy-walk against the updated state, both in the same orchestrator response. The Lazy-Walk Suggestion Flow's Between-framework handoff paragraph and the Boundaries paragraph both reinforce "no separate acknowledgement gate between them."
+
+**Suggests `category-retrospective` at category-close (not auto-dispatch).** Element 1 step 4 defines when `category-retrospective` is surfaced as the suggestion. Element 3's Category-close behaviour paragraph states "The orchestrator surfaces this suggestion; it does not auto-dispatch." Element 1's concluding paragraph states the lazy-walk "does not surface a menu of all candidate next steps."
+
+**Suggests `synthesise-foundation` when all four syntheses are present.** Element 1 step 5 defines this: "`synthesise-foundation` when all four syntheses are present and no foundation exists, or when the user wants to regenerate the foundation against updated syntheses."
+
+**Surfaces three-options shape at full corpus close.** Element 1 step 6 defines the three-options shape (regenerate foundation, deepen a framework, open new subject) and explicitly states "The orchestrator presents these three options but does NOT auto-dispatch any of them." Element 3's Full-corpus-close behaviour paragraph names the three-options shape and when it fires.
+
+**Refuses with a useful error message when the registry is structurally malformed.** The Registry-shape validator paragraph in Context Loading on Startup defines the five checks, the error message form (naming the specific shape violation), and states "Do not attempt to recover from a malformed registry by guessing." The concrete example error message ("Registry malformed — `total_frameworks` is 11 but the `frameworks` array contains 13 entries") illustrates the expected specificity.
+
+Numeric verification: `rg -n '^## '` returns 7 H2 sections (Philosophy and Lifecycle Role, Context Loading on Startup, Pre-init Refusal, Lazy-Walk Suggestion Flow, The Three-Element Contract, Boundaries, What This Route Does NOT Do) — the required seven in the required order. `rg -n '^### '` returns exactly 3 H3 sections (Element 1, Element 2, Element 3) with zero Phase N labels. All deliberate-deletion grep checks from Step 6 return zero hits. The required-reference greps (`discovery-framework`, `work-next`, `.claude/skills/discovery.md`) all return one or more hits confirming structural presence.

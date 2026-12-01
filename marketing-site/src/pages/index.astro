@@ -1,0 +1,181 @@
+---
+// Home (/) - design-c reproduction (ms-3-1). Composes the Phase-2 elements
+// library under the shared BaseLayout: SiteHeader, a page-owned asymmetric
+// hero, CtaBand, ProseBand ("the idea"), ProductShowcase, MechanismGrid,
+// ProseCardDark (the payoff), ArticlesTeaser, Footer.
+//
+// Lifted from
+// playground/src/pages/website/pages/home/designs/design-c.astro, dropping
+// the static-subset artefacts BaseLayout now owns: the `<!doctype>`/`<head>`
+// shell, the Google-Fonts `@import` (BaseLayout self-hosts Bitter/Manrope via
+// the Astro Fonts API), and the `playground.css` import (this page's body
+// chrome - bg-surface/text-on-surface/font-family/font-size - now lives on
+// BaseLayout's own <body>, see that file).
+//
+// HERO (page-owned, not extracted to a shared section - per the home design
+// session notes, the header and the hero are home's signature entry). Ported
+// verbatim from the source, including its own staggered-entrance motion
+// classes/<style> and prefers-reduced-motion handling, with one production
+// hardening: the source's checkbox-hack enlarger (a visually-hidden
+// checkbox input, keyed to a hero toggle, plus a `<label>` and a
+// public/-relative <img>) is replaced by a real `<button type="button">`
+// carrying the shared Lightbox's trigger
+// contract (`data-lightbox-full` / `data-lightbox-alt` - see
+// components/Lightbox.astro's header comment) wrapping an astro:assets
+// `<Image>`, mirroring ProductShowcase.astro's existing shape. BaseLayout
+// mounts the one shared `<Lightbox />` for the whole page (ms-2-review M1) -
+// this page emits only the trigger button. Its hover elevation uses the same
+// ::before / ::after opacity cross-fade as Card.astro and ProductShowcase.astro
+// rather than transitioning `box-shadow` (ms-review-full L6): the pseudo-element
+// shadows paint outside the button box, so the button drops `overflow-hidden`
+// and the screenshot's bottom-corner clip moves to an inner wrapper span. The
+// cross-fade has no transition under `prefers-reduced-motion: reduce`.
+import BaseLayout from '../layouts/BaseLayout.astro'
+import SiteHeader from '../components/sections/SiteHeader.astro'
+import ArrowLink from '../components/elements/ArrowLink.astro'
+import CtaBand from '../components/sections/CtaBand.astro'
+import ProseBand from '../components/sections/ProseBand.astro'
+import MechanismGrid from '../components/sections/MechanismGrid.astro'
+import ProseCardDark from '../components/sections/ProseCardDark.astro'
+import ArticlesTeaser from '../components/sections/ArticlesTeaser.astro'
+import Footer from '../components/sections/Footer.astro'
+import ProductShowcase from '../components/sections/ProductShowcase.astro'
+import { Image } from 'astro:assets'
+import heroShot from '../assets/screenshots/editor-live-preview-split-pane.png'
+import { SHOW_ARTICLES } from '../config/features'
+import { docsUrl } from '../config/urls'
+---
+
+<BaseLayout
+  title="Section Editor Kit - a section editor for WordPress"
+  description="Section Editor Kit keeps your WordPress sections in version-controlled config, so the meaning a section carries survives from design through to the client's site."
+  ogImage="/og/home.png"
+  softwareApplication
+>
+  <SiteHeader />
+
+  <main id="main">
+
+  <!-- 1. HERO: asymmetric - display copy left, product screenshot (click to enlarge) right -->
+  <section class="section">
+    <div class="mx-auto grid max-w-6xl gap-12 px-6 md:grid-cols-2 md:items-start">
+      <div>
+        <p class="sek-in text-[length:var(--sek-font-size-sm)] font-semibold uppercase tracking-[0.18em] text-primary">Section Editor Kit</p>
+        <div class="sek-in sek-d1 mt-5 h-px w-10 bg-primary"></div>
+        <h1 class="sek-in-slow sek-d1 mt-7 font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-4xl)] font-semibold leading-[1.08] tracking-tight">A section editor for WordPress</h1>
+        <p class="sek-in-slow sek-d2 mt-6 max-w-md text-[length:var(--sek-font-size-lg)] leading-relaxed text-[color:var(--sek-color-on-surface-variant)]">Build a section in one place, with the whole thing in view, so your focus stays on the work and its meaning carries through to the editor.</p>
+        <ArrowLink href="#idea" class="sek-in sek-d3 mt-8 text-[color:var(--sek-color-on-surface-variant)] [--sek-link-text:var(--sek-font-size-md)]">Learn more</ArrowLink>
+      </div>
+      <button
+        type="button"
+        class="sek-in-slow sek-d3 block cursor-zoom-in relative isolate rounded-[4px] border border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-surface-variant)] before:pointer-events-none before:absolute before:inset-0 before:z-[-1] before:rounded-[4px] before:shadow-sm before:transition-opacity before:duration-[250ms] before:ease-[var(--sek-ease-out)] before:content-[''] hover:before:opacity-0 after:pointer-events-none after:absolute after:inset-0 after:z-[-1] after:rounded-[4px] after:opacity-0 after:shadow-md after:transition-opacity after:duration-[250ms] after:ease-[var(--sek-ease-out)] after:content-[''] hover:after:opacity-100 motion-reduce:before:transition-none motion-reduce:after:transition-none motion-reduce:before:duration-0 motion-reduce:after:duration-0"
+        aria-label="Enlarge screenshot"
+        data-lightbox-full={heroShot.src}
+        data-lightbox-alt="The SEK editor, enlarged: a section's fields on the left, the page rendering live on the right."
+      >
+        <div class="flex items-center gap-1.5 border-b border-[var(--sek-color-outline-variant)] px-4 py-3">
+          <span class="h-2.5 w-2.5 rounded-full bg-[var(--sek-color-outline)]"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-[var(--sek-color-outline)]"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-[var(--sek-color-outline)]"></span>
+        </div>
+        <span class="grid overflow-hidden rounded-b-[3px]"><Image priority src={heroShot} alt="The SEK editor: a section's fields on the left, the page rendering live on the right." class="block h-auto w-full" /></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 2. PRIMARY CTA: F2 shared base (CtaBand.astro); home projects its framing/support copy -->
+  <section class="section">
+    <div class="mx-auto max-w-6xl px-6">
+      <CtaBand>
+        <Fragment slot="framing">Run it before you read a word of docs.</Fragment>
+        <Fragment slot="support">The starter kit is a real theme wired for SEK, so you can define a section and watch it work.</Fragment>
+      </CtaBand>
+    </div>
+  </section>
+
+  <!-- 3. THE IDEA: left-set signature statement - F3 prose band base (ProseBand.astro); home projects its copy -->
+  <section id="idea" class="section">
+    <div class="mx-auto max-w-6xl px-6">
+      <ProseBand>
+        <Fragment slot="eyebrow">The idea</Fragment>
+        <Fragment slot="statement">Meaning is the <strong>carrier of value</strong>. The more meaning a section holds, the more value it carries.</Fragment>
+        <Fragment slot="support">Keep that meaning in one place and it survives; let it scatter across templates, exports, and databases, and it fades.</Fragment>
+      </ProseBand>
+    </div>
+  </section>
+
+  <!-- 3b. PRODUCT SHOWCASE - large full-screen SEK-in-WordPress screenshot (click to enlarge) -->
+  <section class="section">
+    <ProductShowcase />
+  </section>
+
+  <!-- 4. HOW IT WORKS - F4 mechanism grid (MechanismGrid.astro), composing the Card + ArrowLink elements -->
+  <section class="section">
+    <MechanismGrid />
+  </section>
+
+  <!-- 5. VALUE PRESERVED UPWARD - F3 dark variant (ProseCardDark.astro); home projects the payoff copy -->
+  <section class="section">
+    <div class="mx-auto max-w-6xl px-6">
+      <ProseCardDark>
+        <Fragment slot="eyebrow">The payoff</Fragment>
+        <Fragment slot="heading">Value preserved upward</Fragment>
+        <Fragment slot="body">The value your discovery and design work created deserves to land with the client, not erode in the tooling. Sections that carry their meaning get used, understood, and maintained. The work the team put in survives into the site's daily life instead of fading across the next handover.</Fragment>
+        <Fragment slot="link"><ArrowLink href="/how-it-works/" class="mt-7 text-[color:var(--sek-color-outline-variant)]">How it works</ArrowLink></Fragment>
+      </ProseCardDark>
+    </div>
+  </section>
+
+  <!-- 6. WRITING - F4 variant articles teaser (ArticlesTeaser.astro), composing the ContentCard element.
+       Gated behind the single SHOW_ARTICLES flag (src/config/features.ts, ms-3-3): the whole
+       section is omitted from the built HTML while the flag is false, so there is no stray
+       outward-facing article surface pre-launch. Flipping that one flag reveals it with a
+       working /article destination already threaded (see ArticlesTeaser.astro). -->
+  {SHOW_ARTICLES && (
+    <section class="section">
+      <div class="mx-auto max-w-6xl px-6">
+        <ArticlesTeaser />
+      </div>
+    </section>
+  )}
+
+  </main>
+
+  <!-- 7. FOOTER - F1 shared base (Footer.astro); home projects its own link set -->
+  <Footer>
+    <Fragment slot="links">
+      <a href="/compare/" class="underline decoration-[var(--sek-color-outline)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:decoration-[var(--sek-color-surface)]">Compare free and paid</a>
+      <a href={docsUrl} class="underline decoration-[var(--sek-color-outline)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:decoration-[var(--sek-color-surface)]">Read the docs</a>
+    </Fragment>
+  </Footer>
+</BaseLayout>
+
+<style>
+  @keyframes sekFadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .sek-in {
+    animation-name: sekFadeUp;
+    animation-duration: var(--sek-duration-short);
+    animation-timing-function: var(--sek-ease-out-expo);
+    animation-fill-mode: both;
+  }
+  .sek-in-slow {
+    animation-name: sekFadeUp;
+    animation-duration: var(--sek-duration-mid);
+    animation-timing-function: var(--sek-ease-out-expo);
+    animation-fill-mode: both;
+  }
+  .sek-d1 { animation-delay: var(--sek-motion-stagger-sm); }
+  .sek-d2 { animation-delay: var(--sek-motion-stagger-md); }
+  .sek-d3 { animation-delay: var(--sek-motion-stagger-lg); }
+  .sek-d4 { animation-delay: calc(var(--sek-motion-stagger-lg) + var(--sek-motion-stagger-sm)); }
+  @media (prefers-reduced-motion: reduce) {
+    .sek-in,
+    .sek-in-slow {
+      animation-duration: 1ms;
+      animation-delay: 0ms;
+    }
+  }
+</style>

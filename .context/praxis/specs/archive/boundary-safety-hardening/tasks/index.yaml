@@ -1,0 +1,163 @@
+spec: boundary-safety-hardening
+created: 2026-06-29T00:00:00Z
+current_phase: 999
+next_task: null
+
+meta:
+  total_tasks: 8
+  phases:
+    - phase: 1
+      title: Pro-plugin REST boundary hardening
+    - phase: 2
+      title: Free-plugin config-load surfacing
+    - phase: 3
+      title: Admin error-classification (TS)
+    - phase: 999
+      title: Spec closure
+  rules:
+    - Avoid deleting or editing tests without understanding their purpose
+    - Do not mark passes without actually running validation
+    - Update status immediately after completing task
+    - When reality pushes back, explore before correcting
+    - Tasks can be restructured if learning reveals better approach
+  deviation_tracking:
+    expected_per_10_tasks: 3
+    current_count: 0
+    tasks_with_deviations: []
+
+tasks:
+  - id: bsh-1-1
+    title: "Coordinated boundary-honesty fix (H1 + H2 + H5 + XOR) in pro RestController.php"
+    phase: 1
+    default_model: sonnet
+    folder: tasks/bsh-1-1/
+    status: passed
+    complexity: 4hr
+    dependencies: []
+    validations: [php-test]
+    advisory_template: generator/coordinated-fix.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [handoff-runtime-read, premium-suite-default-test, test-failures-never-out-of-scope]
+    deviations: [xor-route-level-validate-callback]
+
+  - id: bsh-1-review
+    title: "Phase 1 review — Pro-plugin REST boundary hardening"
+    phase: 1
+    default_model: sonnet
+    folder: tasks/bsh-1-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [bsh-1-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: bsh-2-1
+    title: "Mirror addAdminNotice into ConfigFileManager (H3, three swallow sites)"
+    phase: 2
+    default_model: sonnet
+    folder: tasks/bsh-2-1/
+    status: passed
+    complexity: 2hr
+    dependencies: []
+    validations: [php-test]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [fixture-isolation-for-round-trip-tests, handoff-runtime-read, premium-suite-default-test, test-failures-never-out-of-scope]
+    deviations: []
+
+  - id: bsh-2-review
+    title: "Phase 2 review — Free-plugin config-load surfacing"
+    phase: 2
+    default_model: sonnet
+    folder: tasks/bsh-2-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [bsh-2-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: bsh-3-1
+    title: "Upgrade background re-fetch catch to console.error + agent-browser road-test (H4)"
+    phase: 3
+    default_model: sonnet
+    folder: tasks/bsh-3-1/
+    status: passed
+    complexity: 1hr
+    dependencies: []
+    validations: [type-check, lint, test, build, browser]
+    advisory_template: generator/react-component.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [bundle-rebuild-precondition-for-typescript-regressions, live-user-reproductions-belong-to-agent-browser-not-playwright, mock-referential-stability, test-failures-never-out-of-scope]
+    deviations: []
+
+  - id: bsh-3-review
+    title: "Phase 3 review — Admin error-classification (TS)"
+    phase: 3
+    default_model: sonnet
+    folder: tasks/bsh-3-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [bsh-3-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: bsh-review-full
+    title: "Full-spec review"
+    phase: 999
+    default_model: opus
+    folder: tasks/bsh-review-full/
+    status: passed
+    complexity: 2hr
+    dependencies: [bsh-1-review, bsh-2-review, bsh-3-review]
+    validations: []
+    advisory_template: review/full-spec-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: bsh-final
+    title: "Spec completion — remove from active, add to completed"
+    phase: 999
+    default_model: sonnet
+    folder: tasks/bsh-final/
+    status: passed
+    complexity: 15min
+    dependencies: [bsh-review-full]
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []

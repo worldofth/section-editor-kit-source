@@ -1,0 +1,179 @@
+audit: "2026-05-12-1"
+scope: "full codebase"
+sample_selection_rationale: >
+  Baseline file-inventory shows 521 source files (TS/TSX/PHP). The inventory was
+  filtered to exclude node_modules, vendor, dist, and site/web/wp. Sampled 9 files
+  spanning the five primary functional areas: (1) src/lib/sectionsDataLayer.ts —
+  the largest non-test lib file (1121 lines), high churn per git log (pa-8.5-2,
+  pa-9-5); (2) src/components/fields/LocationField.tsx — largest field component
+  (447 lines); (3) src/contexts/EditorStateContext.tsx — core context layer; (4)
+  src/hooks/useGlobalSectionOrphanReconciliation.ts — post-mount async reconciliation
+  (referenced in recent lessons); (5) site/web/app/plugins/wp-component-editor/includes/
+  ConfigTransformer.php — most-referenced PHP class across git log; (6)
+  site/web/app/plugins/wp-component-editor/includes/RestController.php — HTTP boundary;
+  (7) site/web/app/plugins/wp-component-editor-pro/includes/GlobalSectionsRepository.php
+  — cross-plugin contract; (8) src/App.tsx — application entry point; (9)
+  src/components/fields/FieldRenderer.test.tsx — largest test file, signals test
+  density in fields layer. Selection rationale: highest-churn files from git-log
+  combined with size outliers from file-inventory, covering both TypeScript and PHP
+  surfaces, both free and premium plugin stacks.
+
+areas:
+  - name: react-editor-fields
+    path: src/components/fields/
+    category_set:
+      - dead-code
+      - premature-abstraction-and-overengineering
+      - inconsistent-patterns
+      - error-handling-theater
+      - barrel-files
+    cross_cutting: true
+    effort: high
+    reasoning: >
+      168 TypeScript files in src/components/fields/, with FieldRenderer.test.tsx
+      at 1210 lines (highest test density in the project). The git-log shows multiple
+      data-layer fixes targeting field components (pa-8.5-2, pa-9-5). Inconsistent
+      patterns and premature abstraction are plausible signals: the fields directory
+      contains 32+ distinct field type components with shared structural patterns;
+      deviation from those patterns (error handling, prop drilling, component
+      decomposition) is a common source of debt at this scale. barrel-files is
+      relevant because past lessons named it as a risk for the field layer.
+      cross_cutting: true because FieldRenderer likely cross-cuts multiple areas.
+
+  - name: react-editor-core
+    path: src/
+    category_set:
+      - dead-code
+      - entry-point-audit
+      - comments
+      - inconsistent-patterns
+      - lessons-compliance
+    cross_cutting: true
+    effort: medium
+    reasoning: >
+      Covers src/ root (App.tsx, main.tsx) plus src/contexts/, src/hooks/, src/lib/,
+      src/types/, src/admin/, src/preview/ — approximately 80 TypeScript files
+      outside the fields subdirectory. sectionsDataLayer.ts at 1121 lines is the
+      project's data-layer core; its test file at 4301 lines signals high complexity.
+      EditorStateContext.tsx and ConfigContext.tsx together are the primary state-management
+      layer. entry-point-audit covers the module entry points (App.tsx, main.tsx,
+      admin entry) and the primary lib exports — ensuring the public surface is
+      intentional and that internal-only exports are not accidentally exposed. This
+      replaces the originally-drafted dependency-direction category, which is not in
+      the current 14-entry catalogue (flagged in out_of_scope_observations as a
+      future catalogue candidate). lessons-compliance covers the project's 48
+      codified lessons, several of which (handoff-runtime-read, cross-source-schema-parity,
+      data-layer-context-flow) directly govern this layer. cross_cutting: true because
+      patterns here (context API shape, hook naming, lib exports) ripple into the
+      fields layer.
+
+  - name: php-free-plugin
+    path: site/web/app/plugins/wp-component-editor/includes/
+    category_set:
+      - error-handling-theater
+      - inconsistent-patterns
+      - documentation-code-mismatch
+      - comments
+    cross_cutting: false
+    effort: medium
+    reasoning: >
+      33 PHP files in the free plugin, including the ConfigTransformer.php class
+      that appears frequently in recent git-log entries (pa-8.5, pa-9-2). The
+      free plugin implements the REST API boundary (RestController.php), config
+      file management, meta-box rendering, and section rendering. error-handling-theater
+      covers the PHP side of the HTTP contract — WP REST API error returns are a
+      frequent source of ambiguous handling (documented in wp-apifetch-parse-false-rejects
+      lesson). documentation-code-mismatch covers PHPDoc annotations, inline comments,
+      and wp-apifetch contract expectations that may have drifted from actual
+      RestController behaviour — a language-agnostic substitute for the contract-drift
+      signal (boundary-contract-drift is language: ts and therefore inapplicable here;
+      see out_of_scope_observations for the catalogue-revision suggestion).
+      cross_cutting: false — the free plugin is a bounded PHP layer; findings do
+      not directly cross to the pro plugin or to TS.
+
+  - name: php-pro-plugin
+    path: site/web/app/plugins/wp-component-editor-pro/includes/
+    category_set:
+      - error-handling-theater
+      - documentation-code-mismatch
+      - inconsistent-patterns
+      - comments
+    cross_cutting: false
+    effort: low
+    reasoning: >
+      23 PHP files in the pro plugin. Smaller surface than the free plugin; focused
+      on global sections (GlobalSectionsRepository, GlobalSectionsTable, SectionWalker)
+      and usage indexing (UsageIndexer, UsageTable). The GlobalSectionsRepository
+      was the site of a production bug fixed in e2e-7.5-3 (no-op classification).
+      documentation-code-mismatch covers PHPDoc annotations and inline expectations
+      on contract-implementing classes (GlobalSectionsTableContract, UsageTableContract)
+      that may have drifted from actual method implementations — a language-agnostic
+      substitute for the originally-drafted boundary-contract-drift and dead-code
+      categories, both of which are language: ts and therefore inapplicable to a pure
+      PHP area (see out_of_scope_observations for the catalogue-revision note).
+      comments covers explanatory comments in the global-sections data path that
+      may be stale relative to the e2e-7.5-3 bug fix. cross_cutting: false — the
+      pro plugin's PHP layer is bounded; findings are self-contained.
+
+  - name: project-aware
+    path: .
+    category_set:
+      - lessons-compliance
+      - diagram-drift
+    cross_cutting: false
+    effort: low
+    reasoning: >
+      Project-aware categories apply once to the full project, not per-area.
+      lessons-compliance: the project has 48 codified lessons; the audit checks
+      whether recently added code patterns violate high-weight lessons (e.g.,
+      barrel-files weight 3, handoff-runtime-read weight 5). The checkable subset
+      is lessons with deterministic checks (grep/read-checkable). diagram-drift:
+      seven diagrams in .context/praxis/diagrams/ are drift-checkable against source.
+      The audit route spec §Epistemic Humility confirmed both categories are viable
+      for this project. effort: low because both categories have bounded candidate
+      sets (lessons corpus + diagrams) and partial pre-filters. cross_cutting: false
+      — project-aware categories are singleton dispatches, not cross-area synthesis.
+
+out_of_scope_observations:
+  - >
+    Baseline type-check output is empty (no errors) — healthy TypeScript baseline.
+    Not an audit finding; confirms the TS surface is currently type-safe.
+  - >
+    Baseline lint output is empty (no errors) — ESLint passes cleanly. Not a finding;
+    confirms the linting baseline is green.
+  - >
+    Baseline build output shows two bundles (free + premium via wp-component-editor-pro)
+    both succeeding. The premium build produces a 489 kB main bundle; bundle size
+    is not in any current audit category but may warrant future catalogue addition.
+  - >
+    site/web/app/cache/ contains ~230 PHP view-cache files (Acorn framework). These
+    are generated artefacts excluded from the audit scope by the file-inventory's
+    implicit structure but appear in the inventory because the find command does not
+    exclude site/web/app/cache/. Future audits should add -not -path '*/cache/*'
+    to the exclusion set; flagged here as an infrastructure observation, not a code
+    finding.
+  - >
+    dependency-direction is not in the 14-entry category catalogue (categories/index.md).
+    It was drafted as a category for react-editor-core (import-graph enforcement:
+    lib → contexts → hooks → components). Removed from the recon plan; replaced with
+    entry-point-audit. Recommended future catalogue addition: dependency-direction
+    would cover TypeScript import-graph violations (circular imports, reversed-layer
+    imports); add via the overview Section 3 Template Catalogue Recommendations path.
+  - >
+    boundary-contract-drift (language: ts) is not applicable to PHP areas. The
+    TypeScript–PHP REST contract drift concern is real and was documented in the
+    wp-apifetch-parse-false-rejects lesson, but the current catalogue entry scopes
+    boundary-contract-drift to TypeScript surfaces only. Removed from php-free-plugin
+    and php-pro-plugin; the drift signal is partially captured by documentation-code-mismatch
+    (language-agnostic) in both areas and by error-handling-theater in php-free-plugin.
+    Recommended future catalogue revision: extend boundary-contract-drift applicability
+    to language-agnostic so PHP REST boundaries can be explicitly audited.
+  - >
+    dead-code (language: ts) is not applicable to PHP areas. The concern about
+    unused methods in contract-implementing classes (GlobalSectionsTableContract,
+    UsageTableContract) in php-pro-plugin is real, but the catalogue entry scopes
+    dead-code to TypeScript surfaces via TS compiler and ts-prune tooling. Removed
+    from php-pro-plugin; documentation-code-mismatch partially covers stale method
+    signatures. Recommended future catalogue addition: a PHP-specific or
+    language-agnostic dead-code category could cover unused PHP methods via static
+    analysis (e.g., Psalm, PHPStan dead-code detection).

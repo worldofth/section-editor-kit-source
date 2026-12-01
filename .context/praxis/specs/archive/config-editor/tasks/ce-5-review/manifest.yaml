@@ -1,0 +1,9 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - Retrofit 2026-04-10 — restructured task folder from misleading standard-task shape (generator/evaluator/documentation folders holding review content) to canonical review-task shape (review/ folder with prompt.md, human-decision.md, review-fix.md) matching ce-1-review through ce-4-review. Added new documentation step with prompt adapted from templates/documentation/review.md. See the session record for the infrastructure change that introduced the documentation step and the create-next-task skill fix that prevents this shape drift in future review tasks.

@@ -1,0 +1,74 @@
+---
+// Wireframe variant-c for website/how-it-works — "Numbered stepper".
+// GRAYSCALE LAYOUT ONLY: plain gray utilities, no --sek-* colour family in a
+// compositional role, single-weight adjacent-step type, smallest radius, flat
+// (no shadow), no motion. Structure only. Static subset: plain class="...",
+// no className/class:list/{expr}/client:*.
+import '../../../../../../playground.css'
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>how-it-works — wireframe variant-c (numbered stepper)</title>
+  </head>
+  <body class="bg-gray-50 text-gray-900">
+    <!-- 1. INTRO (block 1) -->
+    <section class="bg-white border-b border-gray-300">
+      <div class="mx-auto max-w-2xl px-6 py-20 text-center">
+        <h1 class="text-2xl font-semibold">How SEK works</h1>
+        <p class="mt-3 text-base text-gray-600">SEK borrows a discipline from frontend development: split your work by section, not by technology. A section is one articulable unit (its fields, its config, and its template) kept together instead of scattered across a template file, a JSON export, the database, and the editor UI. Four properties follow from that one decision, and each protects a section's meaning across a handover.</p>
+      </div>
+    </section>
+
+    <!-- 2-5. The four mechanisms as a numbered stepper on a connecting spine -->
+    <section class="bg-white">
+      <div class="mx-auto max-w-3xl px-6 py-16">
+        <ol class="space-y-10 border-l border-gray-300 pl-8">
+          <li class="relative">
+            <span class="absolute -left-12 top-0 h-8 w-8 border border-gray-400 bg-white text-sm text-gray-700 flex items-center justify-center rounded-sm">01</span>
+            <h2 class="text-lg font-semibold">Co-located config</h2>
+            <p class="mt-2 text-base text-gray-600">A section is a YAML file plus a Blade template, living side by side in your theme. The config declares the fields; the template renders them. Everything about what a section is and how it looks sits in one place you can open and reason about, instead of tracing it across four systems.</p>
+            <p class="mt-2 text-sm text-gray-500 underline">Read the article &rarr;</p>
+          </li>
+          <li class="relative">
+            <span class="absolute -left-12 top-0 h-8 w-8 border border-gray-400 bg-white text-sm text-gray-700 flex items-center justify-center rounded-sm">02</span>
+            <h2 class="text-lg font-semibold">Source of truth in version control</h2>
+            <p class="mt-2 text-base text-gray-600">Because the config is a file, it lives in git: reviewable in a pull request, diffable across changes, portable to another site by copying the files. The database holds the content an editor entered; the config holds the definition, and the definition is the source of truth, not a copy that drifts.</p>
+            <p class="mt-2 text-sm text-gray-500 underline">Read the article &rarr;</p>
+          </li>
+          <li class="relative">
+            <span class="absolute -left-12 top-0 h-8 w-8 border border-gray-400 bg-white text-sm text-gray-700 flex items-center justify-center rounded-sm">03</span>
+            <h2 class="text-lg font-semibold">Schema-evolution safety</h2>
+            <p class="mt-2 text-base text-gray-600">Configs change. When you rename a field, remove one, or add another, reconciliation re-shapes the saved data to match the new config the next time the editor opens the page: missing fields get defaults, removed fields move to Inactive Fields (lost values, recoverable), renamed sections run their migration rules. A config change never breaks a saved page.</p>
+            <p class="mt-2 text-sm text-gray-500 underline">Read the article &rarr;</p>
+          </li>
+          <li class="relative">
+            <span class="absolute -left-12 top-0 h-8 w-8 border border-gray-400 bg-white text-sm text-gray-700 flex items-center justify-center rounded-sm">04</span>
+            <h2 class="text-lg font-semibold">Data and frontend separation</h2>
+            <p class="mt-2 text-base text-gray-600">The data an editor enters and the template that renders it are separate concerns. Change the template and the content is untouched; change the content and the template is untouched. That separation lets a dev restyle a section without disturbing an editor's work, and an editor edit without risking the build.</p>
+            <p class="mt-2 text-sm text-gray-500 underline">Read the article &rarr;</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 6. Value preserved upward — the payoff (block 6) -->
+    <section class="bg-gray-100 border-t border-b border-gray-300">
+      <div class="mx-auto max-w-2xl px-6 py-16 text-center">
+        <h2 class="text-lg font-semibold">Value preserved upward</h2>
+        <p class="mt-3 text-base text-gray-600">Put the four together and a section carries its own meaning forward. The value your discovery and design work created (why this section exists, what it is for, how it behaves) survives the handover to the next dev, the editor, and the maintainer, instead of eroding across the chain. Meaning is the carrier of value, and structure is what keeps the meaning intact.</p>
+        <p class="mt-3 text-sm text-gray-500 underline">Read the article &rarr;</p>
+      </div>
+    </section>
+
+    <!-- 7. CTA — get the starter kit (block 7), at the foot -->
+    <footer class="bg-gray-800 text-gray-100">
+      <div class="mx-auto max-w-2xl px-6 py-14 text-center">
+        <p class="text-base">The fastest way to see all four working in a real theme.</p>
+        <a href="#" class="mt-4 inline-block rounded-sm border border-gray-400 px-6 py-3 text-base text-gray-100">Get the starter kit</a>
+      </div>
+    </footer>
+  </body>
+</html>

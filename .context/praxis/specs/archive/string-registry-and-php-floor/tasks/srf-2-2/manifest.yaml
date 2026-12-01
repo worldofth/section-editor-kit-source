@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator uses the Mode-B shape (empty context[] + annotated runtime-read list) — the Sage package.json make-pot precedent, the Makefile test target's in-container-exec pattern, and both plugins' composer.json are canonical files read live."
+    - "Lesson schema-generation-invariant embedded in the generator prompt: the committed .pot is a generator-produced artefact — produce it by RUNNING make-pot in-container, never hand-editing; idempotence (second run = byte-identical) is the proof; srf-6-1 will guard it with a freshness check."
+    - "Evaluator adapts evaluator/prompt.md: php-test gate (with Docker preflight) PLUS a structural verification phase over the generated .pot files (msgid counts ~108 free / ~28 pro, _n() plural pairs present as msgid/msgid_plural). Qualitative retuned to composer scripts-block placement, Makefile target parity with the in-container-exec pattern, per-plugin --domain correctness, and baseline-from-current-code. type-check/lint/build not-applicable (no TS); browser not-applicable."
+    - "Documentation uses deviation.md (not standard.md): the plan flags a real-codebase make-pot run as a likely deviation source (assumption A6 — audit warnings may surface that the synthetic spec-time probes could not reveal)."

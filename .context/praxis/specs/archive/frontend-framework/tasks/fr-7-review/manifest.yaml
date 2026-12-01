@@ -1,0 +1,43 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md for the single-phase (Phase 7, library route) review of the one
+       task fr-7-1. The three-section spine (Section 1 Code Findings / Section 2 Lesson Recommendations /
+       Section 3 Template Catalogue Recommendations) is preserved verbatim; the four pre-spine headers and the
+       Section 2/3 sub-headers are honoured. Phase-7-specific focus, layered into the spine (NOT as competing
+       top-level sections): (a) SUGGESTION-ARCHETYPE conformance — the INVERSE of fr-4/5/6-review: the library
+       route must be suggestion-driven and must NOT carry phase gates, so an actual 'Wait for user to
+       explicitly approve moving forward' gate sentence is a finding here; (b) the FOUR-WAY pin-schema
+       cross-source-schema-parity audit (weight 5) — design SKILL + library SKILL + pin templates + spec Data
+       Models, the culminating audit the whole spec pointed at, with the library SKILL now the fourth source;
+       (c) the producer-consumer contract (library reads what design writes); (d) portability with the STANDARD
+       token set (library drives no infra — no narrower carve-out). Phase-specific concerns are an appendix
+       '## Phase 7-Specific Analyses' AFTER Section 3, before the Recommendation: (A) Suggestion-Archetype
+       Conformance & light-behavioural reconciliation; (B) Portability Residue Sweep (standard) + the FOUR-WAY
+       Pin-Schema Parity Audit. The two-appendix schema-parity shape follows phase-review.md's documented
+       first-consumer / schema-anchor pattern."
+    - "review/human-decision.md adapts human-decision.md; the three decision gates are intact, plus a Phase-7
+       sidebar (modelled on the fr-6-review sidebar shape) requiring the human to resolve, as part of Decision
+       1: suggestion-archetype conformance (no phase gates), the four-way pin-schema parity, and the standard
+       portability sweep, before APPROVE."
+    - "review/review-fix.md adapts review-fix.md (minimal — the template is already generic); notes that the
+       human-decision step owns scoping, that this is a portable suggestion-driven SKILL (re-verify by
+       re-reading + re-grepping, NOT by re-running code gates), that a phase gate wrongly present must be
+       REMOVED (restore the suggestion-driven shape), and that any pin-schema fix must align the library SKILL
+       to the pin templates + design SKILL + spec Data Models (fix the SKILL, never the canonical sources)."
+    - "documentation/prompt.md adapts documentation/review.md (the review-pipeline context contract:
+       review_handoff, human_decision_handoff, review_fix_handoff, task_status_intent) with an injected AVL
+       audit: A1 (route decomposition) — Phase 7 authors the LAST route/init seam (library), so all five seams
+       are now exercised, but A1 stays partial/open (a real non-fixture dogfood run remains); do NOT flip A1 to
+       Confirmed. A2/A3/A4/A5/A6/A7 remain as-is. next_task recompute to fr-review-full (Phase 999 full-spec
+       review; depends on all seven phase reviews — with fr-7-review passed, all are complete, so fr-review-full
+       is next), advancing current_phase to 7. This review task's diagrams array is empty — the architecture
+       flow diagram's status flip to 'implemented' is the full-spec review's job at spec close; do not touch it
+       here unless review-fix materially changed a flow it depicts. Documentation model overridden from the
+       review-pipeline default (haiku) to sonnet, matching fr-6-review: this step runs the injected A1 AVL audit
+       against spec.md, which warrants the stronger model."

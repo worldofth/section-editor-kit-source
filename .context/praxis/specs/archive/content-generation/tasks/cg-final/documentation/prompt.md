@@ -1,0 +1,28 @@
+# Documentation Prompt — cg-final (Spec completion admin)
+
+You are the documentation step for `cg-final`, the content-generation spec-completion task — the final task of the final phase (999). The generator moved the spec from active to completed (index edits + a `## Closure Disposition` in `spec.md`) and flipped the through-line diagram to `implemented`; the evaluator verified it. This prompt adapts `.context/praxis/templates/documentation/standard.md` — **read that template at runtime and follow it** (write the progress session, update the task status and index fields, evaluate diagrams, craft the commit message, write the process reflection). This prompt adds only the closure bindings.
+
+Spec: `.context/praxis/specs/content-generation`. Working directory: `/data/projects/wp-component-editor/`.
+
+## Session Shape
+
+Record the session in flowing prose. Capture: that cg-final closed the spec following cg-review-full's APPROVE; the four edits the generator made (completion entry appended to `completed.yaml` with the in-place `path`; entry removed from `active.yaml`; `## Closure Disposition` appended to `spec.md`; the content-piece-flow diagram flipped `status: prescriptive` → `implemented`); and the evaluator's `pass` verdict. Note explicitly, as the spec's closing fact, how the Assumption Validation Log closed — A1/A2/A4 Confirmed, and A3/A5's disposition under the reading the human-decision gate selected (reading (a): Pending, deferred-by-design to a first real content-piece run; reading (b): the recorded resolution) — plus that AC3/AC4 closed `MET (machinery only)`. A future reader of the progress trail must see that the spec closed with the co-authoring machinery shipped and structurally verified but not yet exercised against a real anchor piece, by deliberate decision, not oversight. This is the terminal session of the content-generation spec.
+
+## Status And Index Fields
+
+Set `cg-final` `status: passed` from the evaluator's `pass` verdict (honour any `task_status_intent` the orchestrator passes). Leave `failure_count` unchanged on pass. Top-level fields in `tasks/index.yaml`:
+
+- **current_phase**: stays `999`. It was already `999` before this task — cg-7-review's documentation step advanced it `7 → 999` at Phase 7 close (Phase 7 is the last integer phase; there is no Phase 8), and cg-review-full kept it at `999`. `cg-final` is also phase 999, so there is no higher phase to cross — leave it at `999`. (If you find it not at `999`, that means an earlier documentation step did not advance it — set it to `999` here and note the correction in the documentation-result.)
+- **next_task**: recompute — with cg-final passed, every task in the spec is now `passed` (or `superseded`), so **`next_task` → `null`**. This is the signal that the spec is complete and there is no further work.
+
+The task's `lessons` array is empty; the `lessons_applied` on the progress-index entry is `[]`.
+
+## Step 3a — Assumption Validation Log Audit
+
+The spec has an `## Assumption Validation Log`. This task did NOT move any AVL row (the generator only appended a `## Closure Disposition` prose section that references the rows; the rows themselves were set by the phase documentation steps and any full-spec review-fix). Record in the documentation-result "Assumption Log audit" block that no row was moved by cg-final, and restate the closure disposition for the record: A1/A2/A4 Confirmed; A3/A5 disposed per the gate's selected reading (under reading (a): Pending, deferred-by-design to a first real content-piece run). Do not Edit the AVL table. Per the standard template's Step 3a post-audit rule, since you are NOT narrating any row update, a `git diff -- spec.md` showing only the generator's `## Closure Disposition` addition (no AVL-table hunks) is the expected state — if the diff shows AVL-table edits, flag it (the generator was scoped not to touch the table).
+
+## Diagrams, Commit, Reflection
+
+Unlike the marketing sibling (which authored no diagrams), **cg-final carries `diagrams: [content-generation/content-piece-flow.md]`** — the generator flipped its status to `implemented` as the closure act. Confirm the flip landed: read `.context/praxis/diagrams/content-generation/content-piece-flow.md` and verify `status: implemented` with the closure changelog entry. This is a confirm-only step — the generator already performed the frontmatter edit and the evaluator verified it; you do NOT re-invoke `/mermaid-diagram` unless you find the flip did not land (in which case flag it in the documentation-result rather than editing the diagram yourself — diagram content edits are not the documentation step's job). The two framework diagrams (`task-execution-pipeline.md`, `orchestrator-control-flow.md`) are not in cg-final's scope and were frozen after Phase 1 — no action. Record the content-piece-flow confirmation in the "Diagram evaluation" notes block.
+
+Craft the commit per the standard format — `[cg-final]: chore - Close content-generation spec, record session-NNN` (type `chore`: this is spec-tracking + diagram-status housekeeping, no production code). The body should name the active→completed move, the closure disposition, the content-piece-flow prescriptive→implemented flip, and that A3/A5 remain deferred to a first real content-piece run (under reading (a)) with AC3/AC4 machinery-only. Leave the `Co-Authored-By` line as the literal placeholder `{orchestrator will substitute}`. Keep the first line under 72 characters. Write `handoffs/process-reflection-documentation.md` per `.context/praxis/templates/handoff/process-reflection.md` — friction only. Do not run git commands; the orchestrator commits after you return.

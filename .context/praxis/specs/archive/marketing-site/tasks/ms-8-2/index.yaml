@@ -1,0 +1,69 @@
+task_id: ms-8-2
+title: "Extract docs-site + marketing-site into nested git repos"
+phase: 8
+
+# Pipeline shape: standard generator/evaluator loop, then a main-thread human
+# gate where the orchestrator executes the irreversible git extraction, then a
+# read-only post-extraction verifier, then documentation.
+#
+# The extraction step is NOT re-runnable. If post-extraction-verify fails, do
+# NOT loop back to the generator: surface the failure to the human. The
+# extraction step's prompt defines the task_status_intent for every path; both
+# failure paths (abort, verify fail) use failure_count: 3 so the task is blocked
+# rather than auto-retried.
+# Any fix inside docs-site/ or marketing-site/ after extraction is committed in
+# that NESTED repo, not in the monorepo.
+
+pipeline:
+  - step: generator
+    prompt: generator/prompt.md
+    model: sonnet
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    prompt: evaluator/prompt.md
+    model: sonnet
+    context: []
+    dynamic:
+      handoffs: from:generator
+    handoff: handoffs/evaluator-result.md
+
+  - step: extraction
+    prompt: extraction/prompt.md
+    type: human
+    context: []
+    dynamic:
+      handoffs: all
+    handoff: handoffs/extraction-result.md
+    decisions:
+      execute:
+        next: post-extraction-verify
+        description: Human approves. The orchestrator runs runbook blocks B, C, D1, D2 and (optional) E in the main thread, records outputs verbatim, then the pipeline continues to post-extraction-verify.
+      abort:
+        next: documentation
+        description: Human declines, the evaluator did not pass, or block A fails. The orchestrator runs abort block X, which reverts the prepared in-site edits; no extraction runs. Documentation records the task as failed with failure_count 3 (blocked), with the human's reason as last_failure_reason.
+
+  - step: post-extraction-verify
+    prompt: verify/prompt.md
+    model: sonnet
+    context: []
+    dynamic:
+      handoffs: all
+    handoff: handoffs/post-extraction-verify-result.md
+
+  - step: documentation
+    prompt: documentation/prompt.md
+    model: haiku
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

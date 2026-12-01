@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/refactor.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts refactor.md in its extraction form: the removal discipline (inline literals must not survive alongside the store) is the retained spine; the ledger-rename sub-variant, git-mv mechanics, docker audits, and deletion-list machinery are stripped as inapplicable. A Byte-Identity Contract section is task-specific (zero copy changes; the Phase-7-deferred 'Install WP Component Editor Pro' CTA preserved verbatim)."
+    - "Evaluator adapts evaluator/prompt.md: mechanical checks scoped to type-check + lint + test (no build, php-test, or browser); Phase 2 (browser) removed entirely; Phase 3 qualitative review centred on a byte-identity diff audit, a surviving-inline-literal sweep reconciled against the generator's sweep table, store module-shape review, and scope-creep checks (no copy changes, no src/admin edits)."
+    - "Documentation uses deviation.md because the generator has genuine design latitude (module key naming, templated-helper shapes, user-facing scoping dispositions); cross-language and write-strategy deviation-shape appendices stripped as inapplicable to a pure-TypeScript task."
+    - "Empty context arrays by design: prompts carry annotated runtime-read lists per the Self-Contained Prompt with Runtime-Read List convention (bsh-review-full T1)."

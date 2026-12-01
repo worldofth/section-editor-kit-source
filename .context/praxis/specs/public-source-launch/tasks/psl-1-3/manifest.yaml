@@ -1,0 +1,19 @@
+task_id: psl-1-3
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/refactor.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapted from refactor.md (replace the detection approach; delete isPremiumActive, globalSectionsEnabled, featureFlagsUrl and the FeatureFlags context chain), with a cross-source key table from lesson cross-source-schema-parity as the parity artefact."
+    - "Three data-cms producers, not two (fact found at authoring): free MetaBox::render(), free AdminPages::renderEditorPage(), and Pro's own global-section edit page $cmsData (Pro AdminPages.php ~398-416), which free's filter never reaches; Pro writes extensions into it directly."
+    - "editContext rule (maker decision at create-next-tasks, 2026-11-24): today postId === 0 hides the Global Sections tab in free's config editor as well as Pro's global-section page; Pro's filter returns editContext true for screen 'config-editor' and Pro's own page writes true, so behaviour is unchanged and the sentinel goes."
+    - "getGlobalContentTypeConfig moves to a Pro helper built on free's public API (getPostTypeConfig('global') for the null check, getConfigForPostType('global') for the assembled tree, a Pro copy of validateNoGlobalSectionTypes); free's ConfigLoaderTest cases for it move to Pro. An enumeration of free 'global' handling is dispositioned row by row in the handoff, including getPostTypeHandles()'s 'global' exclusion."
+    - "Generator self-runs gates under general.md's self-run exception (release-checker allowlist plus a cross-plugin producer); psl-1-5 still owns writeBundle and the packager's dist/feature-flags.json."
+    - "Predecessor runtime reads: psl-1-2's latest generator-result (the AdminPages seam, TIER_B_ALLOWLIST at three entries) and psl-1-1's outcome heading (a possible multi-select condition in ComponentSelectorModal)."
+    - "Evaluator adapted from evaluator/prompt.md: full mechanical set plus php-test with the Docker preflight and --testdox; a parity phase that re-derives the key table; browser data-cms reads on four screens (free post editor, premium post editor, premium config editor, Pro global-section edit page) with no feature-flags.json request, and a global-section save round trip with _sek_data readback."
+    - "Documentation: standard.md (runtime switch kept), haiku (no register work). Diagram overall-architecture.md evaluated."
+    - "Context delivery: Mode B (empty context[] plus an annotated runtime-read list)."
+    - "Round-1 fixes (task-creation-review-1.md): H4 the ConfigLoaderTest cases to move run to ~:1212 plus one assertion at ~:1317, and the global-validator-not-invoked test stays; H5 the boundary names the existing DocsLinks globalSections docs keys as out of scope; H6 both allowlist length assertions go to 1; H9c commit subject 66 characters; H9g CmsContextValue never had featureFlagsUrl; M10 git rm allowed and the evaluator checks git ls-files plus test -e; L1 full paths in commands; L3 data-layer-context-flow added to lessons."
+    - "Round-2 fixes (task-creation-review-2.md): R2-L1 the 19-hit count reworded, and comments in the kept tests naming the deleted method reworded."

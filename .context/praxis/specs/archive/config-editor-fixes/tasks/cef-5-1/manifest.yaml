@@ -1,0 +1,38 @@
+task_id: cef-5-1
+title: "Spike: verify child-section.yaml integration approach + locate picker exclusion"
+phase: 5
+
+base_pipeline: templates/base/standard-pipeline.yaml
+
+generator_template:
+  source: templates/generator/audit.md
+  approach: departing
+  customisations:
+    - "Advisory template in plan was generator/skill-implementation.md; departed to audit.md because the deliverable is a markdown notes document (phase5-integration-notes.md) with no-fix discipline, matching audit's deliverable-centric shape. skill-implementation.md targets writing a new skill under .claude/skills/ which is not this task's shape."
+    - "Scope fully constrained to investigation: agent produces phase5-integration-notes.md only; no .yaml, .php, .tsx, or test files may be modified"
+    - "Three investigation questions are pre-specified (section-ref injection, picker exclusion location, back-compat); agent returns evidence + recommendation, no implementation"
+    - "Embedded warning that add-field-type-yaml.md template currently states 'no filter, allow-list, or hiddenFromPicker flag exists' — this spike exists specifically to design one"
+    - "Pre-fills the investigation loci: AdminPages.php loadFieldTypes (PHP-side filter candidate), main.tsx field-types parse step, FieldTypesProvider, sectionLists.ts resolveSections, ChildrenField.tsx picker, AddComponentButton.tsx, ComponentList.tsx"
+    - "Embedded spec-category-assumption-verification reminder: 'child-section excluded from picker' is an assumption class — must be verified against all picker call sites, not just the primary one"
+
+evaluator_template:
+  source: templates/evaluator/prompt.md
+  approach: adapting
+  customisations:
+    - "Validations list is empty ([]) — no mechanical checks apply to a markdown notes document"
+    - "Stripped type-check/lint/test/build sections entirely; no code was modified"
+    - "Stripped browser testing section entirely"
+    - "Qualitative review focuses on: (a) deliverable completeness — does the notes file answer the three investigation questions with evidence; (b) scope containment — agent did NOT modify source files; (c) recommendation viability — is the chosen picker-exclusion location implementable in cef-5-2 without cross-cutting refactor"
+    - "Scope-Containment Check retained and emphasised (audit-task evaluator pattern)"
+
+documentation_template:
+  source: templates/documentation/standard.md
+  approach: as-is
+
+context_files: []
+
+validations: []
+
+lessons_applied: []
+
+diagrams: []

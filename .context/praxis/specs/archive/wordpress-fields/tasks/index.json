@@ -1,0 +1,1162 @@
+{
+  "spec": "wordpress-fields",
+  "created": "2026-02-26T12:00:00Z",
+  "meta": {
+    "spec_path": ".claude/specs/wordpress-fields",
+    "total_tasks": 45,
+    "completed_tasks": 22,
+    "phases": [
+      {
+        "phase": 1,
+        "title": "PHP Infrastructure"
+      },
+      {
+        "phase": 2,
+        "title": "CMS Provider"
+      },
+      {
+        "phase": 3,
+        "title": "Media Fields"
+      },
+      {
+        "phase": 4,
+        "title": "REST Search Infrastructure"
+      },
+      {
+        "phase": 5,
+        "title": "Relational Fields"
+      },
+      {
+        "phase": 5.5,
+        "title": "Provider Refactor"
+      },
+      {
+        "phase": 5.7,
+        "title": "WordPress Integration Fixes"
+      },
+      {
+        "phase": 6,
+        "title": "Content Fields"
+      },
+      {
+        "phase": 6.1,
+        "title": "Review Fixes"
+      },
+      {
+        "phase": 7,
+        "title": "Integration Testing & Validation"
+      }
+    ],
+    "rules": [
+      "Avoid deleting or editing tests without understanding their purpose and impact",
+      "Do not mark passes: true without actually running validation",
+      "Update status immediately after completing task",
+      "When reality pushes back, explore before correcting",
+      "Tasks can be restructured if learning reveals better approach",
+      "No field component may import wp.* globals — all WordPress calls go through the provider",
+      "All new fields implement TextFieldProps (string in, string out) and register in FIELD_COMPONENTS",
+      "Compound fields use JSON-stringified storage transparent to the data layer"
+    ],
+    "deviation_tracking": {
+      "expected_per_10_tasks": 3,
+      "current_count": 1,
+      "alert_threshold_exceeded": false,
+      "tasks_with_deviations": [
+        "wf-5-4",
+        "wf-5-6",
+        "wf-5.5-6",
+        "wf-5.7-2"
+      ]
+    }
+  },
+  "tasks": [
+    {
+      "id": "wf-1-1",
+      "title": "Extend admin_enqueue_scripts to load WordPress media, REST, and editor dependencies",
+      "phase": 1,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "wf-1-2",
+      "title": "Inject CMS runtime data as a data-cms script tag in MetaBox render",
+      "phase": 1,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "wf-1-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "wf-2-1",
+      "title": "Define TypeScript interfaces for the CMS provider contract",
+      "phase": 2,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "wf-1-2"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "wf-2-2",
+      "title": "Implement WordPressProvider with real wp.media, wp.apiFetch, and wp.editor integrations",
+      "phase": 2,
+      "status": "passed",
+      "complexity": "2hr",
+      "dependencies": [
+        "wf-2-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "wf-2-3",
+      "title": "Implement DevCmsProvider with disabled stubs for the dev harness",
+      "phase": 2,
+      "status": "passed",
+      "complexity": "15min",
+      "dependencies": [
+        "wf-2-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "wf-2-4",
+      "title": "Create TestCmsProvider for unit tests with controllable mock data",
+      "phase": 2,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "wf-2-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "wf-2-5",
+      "title": "Wire providers into main.tsx, App.tsx, DevApp.tsx and add Vite externals",
+      "phase": 2,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "wf-2-2",
+        "wf-2-3"
+      ],
+      "validations": [
+        "type-check",
+        "test",
+        "build"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "Phase 2 completion — verify provider contract, dev harness disabled state, Vite externals build",
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [
+        "architecture/overall-architecture.md"
+      ],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "wf-3-1",
+      "title": "Implement ImageField component with media library integration",
+      "phase": 3,
+      "status": "passed",
+      "complexity": "2hr",
+      "dependencies": [
+        "wf-2-5",
+        "wf-2-4"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "wf-3-2",
+      "title": "Implement FileField component for general file selection",
+      "phase": 3,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "wf-3-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "wf-3-3",
+      "title": "Implement GalleryField with multi-select and drag-to-reorder",
+      "phase": 3,
+      "status": "passed",
+      "complexity": "2hr",
+      "dependencies": [
+        "wf-3-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "wf-3-4",
+      "title": "Add dev harness showcase entries for media fields",
+      "phase": 3,
+      "status": "passed",
+      "complexity": "15min",
+      "dependencies": [
+        "wf-3-2",
+        "wf-3-3"
+      ],
+      "validations": [
+        "type-check",
+        "test",
+        "browser"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "Phase 3 completion — verify media fields work in dev harness disabled mode",
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "status": "passed",
+      "complexity": "2hr",
+      "dependencies": [
+        "wf-3-4"
+      ],
+      "validations": [
+        "type-check",
+        "test",
+        "browser"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "id": "wf-3-5",
+      "title": "Browser-test media fields in WordPress and fix CMS provider integration",
+      "phase": 3
+    },
+    {
+      "id": "wf-4-1",
+      "title": "Test useContentSearch hook behavior through TestCmsProvider",
+      "phase": 4,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "wf-2-5",
+        "wf-2-4"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "wf-4-2",
+      "title": "Build SearchCombobox async UI component for relational field search",
+      "phase": 4,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "wf-2-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "wf-4-2"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "id": "wf-4-3",
+      "title": "Fix SearchCombobox accessibility, keyboard nav, and minor cleanup",
+      "phase": 4
+    },
+    {
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "wf-4-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "id": "wf-4-4",
+      "title": "Add debounce test coverage for WordPressProvider contentSearch",
+      "phase": 4
+    },
+    {
+      "id": "wf-5-1",
+      "title": "Implement PostObjectField for searching posts and pages",
+      "phase": 5,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "wf-4-1",
+        "wf-4-2",
+        "wf-4-3"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "wf-5-2",
+      "title": "Implement TaxonomyField with hierarchical display and multi-select",
+      "phase": 5,
+      "status": "passed",
+      "complexity": "2hr",
+      "dependencies": [
+        "wf-4-1",
+        "wf-4-2",
+        "wf-4-3"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "wf-5-3",
+      "title": "Implement UserField with avatar display and capability fallback",
+      "phase": 5,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "wf-4-1",
+        "wf-4-2",
+        "wf-4-3"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "wf-5-4",
+      "title": "Implement MenuField with upfront load and permission-gating",
+      "phase": 5,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "wf-2-5",
+        "wf-2-4"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 1,
+        "details": [
+          {
+            "session_id": "session-022",
+            "timestamp": "2026-02-26T23:30:00Z",
+            "type": "technical_constraint",
+            "description": "Radix Select requires jsdom polyfills for hasPointerCapture, setPointerCapture, releasePointerCapture, and scrollIntoView that other Radix primitives do not need. Added generic guarded polyfills to src/test/setup.ts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "wf-5-5",
+      "title": "Add dev harness showcase entries for relational fields",
+      "phase": 5,
+      "status": "passed",
+      "complexity": "15min",
+      "dependencies": [
+        "wf-5-1",
+        "wf-5-2",
+        "wf-5-3",
+        "wf-5-4"
+      ],
+      "validations": [
+        "type-check",
+        "test",
+        "browser"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "Phase 5 completion — verify REST search, permission-gating, hierarchical taxonomy display in dev harness",
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "status": "superseded",
+      "complexity": "2hr",
+      "dependencies": [
+        "wf-5-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 1,
+        "details": [
+          {
+            "session_id": "session-025",
+            "timestamp": "2026-02-27T09:30:00Z",
+            "type": "implementation_approach",
+            "description": "Brief suggested cms.contentSearch in useEffect cleanup deps, but engine object recreates on every state change causing over-eager timer clearing. Fixed by storing engine in useRef and depending only on resolvedKey."
+          }
+        ]
+      },
+      "id": "wf-5-6",
+      "title": "Isolate useContentSearch state per consumer with keyed instances",
+      "phase": 5,
+      "notes": "Superseded by Phase 5.5 provider refactor. The keyed-instance approach added complexity to the provider when the root fix is to push all async state to field-level hooks."
+    },
+    {
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "wf-5.5-6"
+      ],
+      "validations": [
+        "browser"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "id": "wf-5.7-1",
+      "title": "Diagnose relational field failures via browser testing",
+      "phase": 5.7
+    },
+    {
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "wf-5.7-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 1,
+        "details": [
+          {
+            "session_id": "session-34",
+            "timestamp": "2026-02-27T15:00:00Z",
+            "type": "implementation_approach",
+            "description": "Added SearchCombobox onSearch-on-focus and dropdown visibility changes beyond the brief scope, necessary to complete the empty-query fix across the component boundary"
+          }
+        ]
+      },
+      "id": "wf-5.7-2",
+      "title": "Fix REST response mapping, endpoints, and display for all relational fields",
+      "phase": 5.7
+    },
+    {
+      "status": "superseded",
+      "complexity": "30min",
+      "dependencies": [
+        "wf-5.7-2"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": null,
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "id": "wf-5.7-3",
+      "title": "Add initial results on focus for SearchCombobox fields",
+      "phase": 5.7
+    },
+    {
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "wf-5.7-3"
+      ],
+      "validations": [
+        "browser"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "Phase 5.7 completion — verify all relational fields work correctly in live WordPress admin",
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "id": "wf-5.7-4",
+      "title": "Browser-verify all relational fields in WordPress admin",
+      "phase": 5.7
+    },
+    {
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "wf-5-5"
+      ],
+      "validations": [
+        "type-check"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "id": "wf-5.5-1",
+      "title": "Redefine CmsContextValue as a pure tools-only interface",
+      "phase": 5.5
+    },
+    {
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "wf-5.5-1"
+      ],
+      "validations": [
+        "type-check"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "id": "wf-5.5-2",
+      "title": "Simplify WordPressProvider to implement the tools-only interface",
+      "phase": 5.5
+    },
+    {
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "wf-5.5-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "id": "wf-5.5-3",
+      "title": "Simplify DevCmsProvider and TestCmsProvider for tools-only interface",
+      "phase": 5.5
+    },
+    {
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "wf-5.5-2",
+        "wf-5.5-3"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "id": "wf-5.5-4",
+      "title": "Extract useContentSearch as a standalone field-level hook",
+      "phase": 5.5
+    },
+    {
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "wf-5.5-2",
+        "wf-5.5-3"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "id": "wf-5.5-5",
+      "title": "Extract useOEmbedPreview as a standalone field-level hook",
+      "phase": 5.5
+    },
+    {
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "wf-5.5-4",
+        "wf-5.5-5"
+      ],
+      "validations": [
+        "type-check",
+        "test",
+        "build"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "Phase 5.5 completion — verify provider is pure service layer, field-level hooks work correctly, all tests pass",
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 1,
+        "details": [
+          {
+            "session_id": "session-032",
+            "timestamp": "2026-02-27T11:00:00Z",
+            "type": "implementation_approach",
+            "description": "Used vi.mock for useContentSearch in field tests instead of routing through apiFetch, to avoid coupling field tests to the hook debounce/async internals"
+          }
+        ]
+      },
+      "id": "wf-5.5-6",
+      "title": "Migrate relational fields and update all tests",
+      "phase": 5.5
+    },
+    {
+      "id": "wf-6-1",
+      "title": "Implement WysiwygField with TinyMCE lifecycle management",
+      "phase": 6,
+      "status": "passed",
+      "complexity": "2hr",
+      "dependencies": [
+        "wf-5.5-6"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "wf-6-2",
+      "title": "Implement OEmbedField with debounced URL preview",
+      "phase": 6,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "wf-5.5-6"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "wf-6-3",
+      "title": "Add dev harness showcase entries for content fields",
+      "phase": 6,
+      "status": "passed",
+      "complexity": "15min",
+      "dependencies": [
+        "wf-6-1",
+        "wf-6-2"
+      ],
+      "validations": [
+        "type-check",
+        "test",
+        "browser"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "Phase 6 completion — verify TinyMCE lifecycle stability, oEmbed preview rendering in dev harness",
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "status": "passed",
+      "complexity": "2hr",
+      "dependencies": [
+        "wf-6-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "id": "wf-6.1-1",
+      "title": "Fix WysiwygField CMS abstraction — move TinyMCE event wiring into provider",
+      "phase": 6.1
+    },
+    {
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "wf-6.1-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "id": "wf-6.1-2",
+      "title": "Fix WysiwygField lint, accessibility, and isDirty issues (H2, M1, M2)",
+      "phase": 6.1
+    },
+    {
+      "status": "passed",
+      "complexity": "15min",
+      "dependencies": [
+        "wf-6-2"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "id": "wf-6.1-3",
+      "title": "Fix OEmbedField — display error state from hook (M3)",
+      "phase": 6.1
+    },
+    {
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [],
+      "validations": [
+        "type-check",
+        "test",
+        "browser"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "id": "wf-6.1-4",
+      "title": "Fix media fields (image, file, gallery) not updating after selection",
+      "phase": 6.1
+    },
+    {
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "id": "wf-6.1-5",
+      "title": "Fix LocationField map panning blocked by controlled center prop",
+      "phase": 6.1
+    },
+    {
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "wf-6.1-4"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "id": "wf-6.1-6",
+      "title": "Replace LinkField page selector with PostObjectField search",
+      "phase": 6.1
+    },
+    {
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "wf-6.1-1",
+        "wf-6.1-2",
+        "wf-6.1-3",
+        "wf-6.1-4",
+        "wf-6.1-5",
+        "wf-6.1-6"
+      ],
+      "validations": [
+        "browser"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "Phase 6.1 completion — verify all review fixes work correctly in live WordPress admin",
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "id": "wf-6.1-7",
+      "title": "Browser-verify all Phase 6.1 fixes in WordPress admin",
+      "phase": 6.1
+    },
+    {
+      "id": "wf-7-1",
+      "title": "Write PHP tests for CMS infrastructure (enqueue, data-cms tag, capabilities)",
+      "phase": 7,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "wf-1-2"
+      ],
+      "validations": [
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "wf-7-2",
+      "title": "Run full JavaScript test suite and verify no regressions",
+      "phase": 7,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "wf-3-4",
+        "wf-5.5-6",
+        "wf-6-3"
+      ],
+      "validations": [
+        "type-check",
+        "lint",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "wf-7-3",
+      "title": "Browser test end-to-end flow in WordPress admin",
+      "phase": 7,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "wf-7-1",
+        "wf-7-2",
+        "wf-5.7-4"
+      ],
+      "validations": [
+        "browser"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "Final spec validation — end-to-end browser test of full WordPress integration flow",
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    }
+  ]
+}

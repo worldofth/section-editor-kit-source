@@ -1,0 +1,14 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md preserves the three-section spine, the four pre-spine headers, and the Section 2/3 sub-headers verbatim from phase-review.md (rebuilt against the canonical template, not inherited from lpl-2-review, per the phase-review format-drift lesson). Seven phase-specific focus areas layer on top: the client-rewrite reality test with iframe-realm lifecycle instrumentation and the A8 outcome verification render as the `## Phase 3-Specific Analyses` appendix; removal-completeness sweeps, tracked-id/lifecycle code verification, Vitest-rewrite audit, AVL per-row audit, and the e2e dispatch-evidence audit route as Section 1 subsections or the appendix."
+    - "Systemic corrections from the phase-2 review baked in: browser targets are DISCOVERED section-bearing pages (wp post list + _sek_data meta probe — no hardcoded post ids; 222/224 do not exist), and Docker CLI container names resolve via make ps SITE=<site>."
+    - "review/human-decision.md keeps the three gates intact and adds a conditional A8 scope-decision framing to Decision 1: when lpl-3-2 recorded Outcome C, the spec's Review Trigger (human scope decision on the global-wrapper fragment path) is presented explicitly with three resolution shapes (fix task now / defer with documented limitation / descope), because the spec reserves that call for the human at this gate."
+    - "review/review-fix.md carries the established pipeline compensation: scoping is already decided at the human-decision gate; the agent follows recorded verdicts and never re-asks. Phase 4 surfaces are walled off (app.js, the kitchen-sink widget, road-test scenarios escalate rather than expand), and the A8 no-fix boundary holds even under REQUEST_CHANGES unless the human's recorded decision explicitly authorises a global-wrapper fix."
+    - "documentation/prompt.md adapts documentation/review.md with the concrete orchestrator-context values and the phase-boundary computation (current_phase → 4, next_task → lpl-4-1 on a clean pass)."
+    - "Playwright re-dispatch deliberately NOT default: lpl-3-1's evaluator ran the postMessage spot-check sequentially against this tree; the review audits that evidence and re-dispatches only if the tree changed since or the evidence is thin."

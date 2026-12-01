@@ -1,0 +1,15 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md, preserving the three-section spine (Section 1 Code Findings / Section 2 Lesson Recommendations / Section 3 Template Catalogue Recommendations) + the four pre-spine headers verbatim (referenced via the 'adapts' pointer, not re-authored) and layering Phase-4 focus areas: gate genuineness (the headline concern — the gate must FAIL on a planted em dash, not vacuously pass), dual-tree coverage (the scope trap — content AND _generated), U+2014 specificity (no hyphen/en-dash/minus flagging), banned-term scope+allowlist soundness in both directions (A2), the \\u2014-escape self-trip guard, and auto-discovery (rides docs-test, no new token)."
+    - "Adds a single '## Phase 4-Specific Analyses' appendix header carrying the compact two-appendix shape (this phase's only phase-specific concerns are gate efficacy and A2 closure): Appendix A (Gate Efficacy Verdict — the reviewer independently mutation-tests the gate: plant a U+2014 in a throwaway src/content SUBDIRECTORY file, confirm red, remove, confirm green, rather than trusting the recorded pass) and Appendix B (Assumption Validation Log Closure Audit for A2: does the allowlist keep the four-term banned-term gate low-false-positive without over-suppressing?)."
+    - "Explicitly records that content-phase-review.md was correctly NOT used (its human-owned de-AI-loop premise never ran for docs-site); phase-review.md is the correct shape per the spec, consistent with dvr-1-review/dvr-2-review/dvr-3-review."
+    - "human-decision.md keeps the three sequential decision gates; surfaces the Appendix A gate-efficacy verdict and the Appendix B A2 closure recommendation to the human."
+    - "review-fix.md adapts the generic template with Phase-4 notes: gate fixes are test-module edits in src/lib/__checks__/no-emdash.test.ts (never hand-edit src/content or _generated to make the gate pass — a surviving em dash is a Phase 2/3 regression routed as its own task); re-run docs-test, docs-type-check, and docs-build and re-mutation-test after fixes; apply the A2 AVL closure edit inline; flip resolved coordination-note tokens. Honours the human-decision handoff's recorded scope rather than re-scoping (semantic-drift compensation)."
+    - "documentation uses documentation/review.md (review-task context contract); on a clean pass advances current_phase to 999 and next_task to dvr-review-full (the next pending task with satisfied dependencies is the full-spec review, which depends on all four phase reviews). Records the A2 closure and the gate-efficacy verdict."
+    - "review-fix step is optional (skipped on APPROVE/BLOCK). Model settings: review opus, human-decision no model (main-thread), review-fix opus, documentation haiku. Working-directory literal where commands appear: /data/projects/wp-component-editor/."

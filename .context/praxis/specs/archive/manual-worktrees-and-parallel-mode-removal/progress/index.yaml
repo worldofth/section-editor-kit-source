@@ -1,0 +1,109 @@
+spec: manual-worktrees-and-parallel-mode-removal
+total_sessions: 13
+last_session: 13
+
+sessions:
+  - number: 1
+    timestamp: 2026-05-13T15:22:00Z
+    task_id: mwpr-1-1
+    task_title: "Add .claude/parallel-worktrees/** to ESLint globalIgnores and tsconfig excludes"
+    status: passed
+    type: standard
+    file: session-001.md
+    lessons_applied: []
+  - number: 2
+    timestamp: 2026-05-13T16:00:00Z
+    task_id: mwpr-1-review
+    task_title: "Phase 1 review"
+    status: passed
+    type: review-fix
+    file: session-002.md
+    lessons_applied: []
+  - number: 3
+    timestamp: 2026-05-13T16:30:00Z
+    task_id: mwpr-2-1
+    task_title: "Move and reshape worktree scripts to ./scripts/worktrees/, delete three, add two composites"
+    status: passed
+    type: deviation
+    file: session-003.md
+    lessons_applied: [refactors-replace, sweep-table-in-handoff]
+  - number: 4
+    timestamp: 2026-05-13T17:30:00Z
+    task_id: mwpr-2-review
+    task_title: "Phase 2 review"
+    status: passed
+    type: review-fix
+    file: session-004.md
+    lessons_applied: []
+  - number: 5
+    timestamp: 2026-05-13T18:45:00Z
+    task_id: mwpr-3-1
+    task_title: "Add worktree Makefile targets (worktree, worktree-docker, worktree-merge, worktree-cleanup)"
+    status: passed
+    type: standard
+    file: session-005.md
+    lessons_applied: []
+  - number: 6
+    timestamp: 2026-05-13T19:30:00Z
+    task_id: mwpr-3-review
+    task_title: "Phase 3 review"
+    status: passed
+    type: review-fix
+    file: session-006.md
+    lessons_applied: []
+  - number: 7
+    timestamp: 2026-05-13T20:15:00Z
+    task_id: mwpr-4-1
+    task_title: "Excise parallel mode from work-next/SKILL.md and rewrite orchestrator-control-flow.md"
+    status: passed
+    type: deviation
+    file: session-007.md
+    lessons_applied: [handoff-runtime-read, sweep-table-in-handoff]
+  - number: 8
+    timestamp: 2026-05-13T21:00:00Z
+    task_id: mwpr-4-2
+    task_title: "Delete parallel-mode-debt + worktree-test-sync lessons, decrement total, fix lessons-compliance.md:31"
+    status: passed
+    type: standard
+    file: session-008.md
+    lessons_applied: [handoff-runtime-read]
+  - number: 9
+    timestamp: 2026-05-13T22:00:00Z
+    task_id: mwpr-4-review
+    task_title: "Phase 4 review"
+    status: passed
+    type: review-fix
+    file: session-009.md
+    lessons_applied: []
+  - number: 10
+    timestamp: 2026-05-13T22:30:00Z
+    task_id: mwpr-5-1
+    task_title: "Remove Parallel Worktree Execution Notes from MEMORY.md and associated detail files"
+    status: passed
+    type: standard
+    file: session-010.md
+    lessons_applied: []
+  - number: 11
+    timestamp: 2026-05-13T23:00:00Z
+    task_id: mwpr-5-review
+    task_title: "Phase 5 review"
+    status: passed
+    type: review-fix
+    file: session-011.md
+    lessons_applied: []
+  - number: 12
+    timestamp: 2026-05-13T23:45:00Z
+    task_id: mwpr-review-full
+    task_title: "Full-spec review"
+    status: passed
+    type: review
+    file: session-012.md
+    lessons_applied: []
+  - number: 13
+    timestamp: 2026-05-13T23:59:00Z
+    task_id: mwpr-final
+    task_title: "Spec completion — remove from active, add to completed"
+    status: passed
+    type: standard
+    file: session-013.md
+    lessons_applied: []

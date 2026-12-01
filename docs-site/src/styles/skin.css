@@ -1,0 +1,91 @@
+/*
+ * SEK brand skin for the Starlight docs shell.
+ *
+ * Imports the local copy of the generated SEK token file, then remaps Starlight's
+ * documented --sl-* theme custom properties onto --sek-* tokens. Starlight
+ * default layout, sidebar, Pagefind search, and asides/badges are kept as-is:
+ * this file only re-points theme variables, it does not restyle components.
+ *
+ * Verified against the live-installed Starlight 0.42.0 source
+ * (node_modules/@astrojs/starlight/dist / packages/starlight/src/style/
+ * props.css, reset.css, markdown.css: byte-identical to the
+ * @astrojs/starlight@0.42.0 tag on GitHub at authoring time).
+ *
+ * Light-scheme only: the committed tokens.generated.css ships the SEK
+ * light colour scheme only (no dark ramp exists in the token source).
+ * This skin therefore maps ONLY the `:root[data-theme='light']` scope.
+ * Starlight's own default dark theme (`:root, ::backdrop` in props.css) is
+ * left completely untouched, so dark mode still renders correctly with
+ * Starlight's stock colours instead of a fabricated SEK dark ramp. Font
+ * hooks (--sl-font / --sl-font-mono) and the heading font-family rule below
+ * are likewise scoped to light mode only, so dark mode stays 100% vanilla
+ * Starlight rather than a half-branded mix of SEK fonts on stock colours.
+ */
+
+/* ./tokens.generated.css is a byte-identical copy of the monorepo's
+   src/styles/tokens.generated.css, so docs-site builds standalone. To refresh:
+   re-run `npm run generate:tokens` in the monorepo and re-copy the file.
+   Never hand-edit this copy. */
+@import "./tokens.generated.css";
+
+:root[data-theme='light'] {
+  /* Accent ramp -> SEK primary (green). Starlight's accent role is a
+     three-step low/base/high ramp; derived from the primary Material-style
+     container pair since tokens.generated.css has no accent-specific ramp. */
+  --sl-color-accent-low: var(--sek-color-primary-container);
+  --sl-color-accent: var(--sek-color-primary);
+  --sl-color-accent-high: var(--sek-color-on-primary-container);
+
+  /* Page background / body text / accent text */
+  --sl-color-bg: var(--sek-color-surface);
+  --sl-color-text: var(--sek-color-on-surface);
+  --sl-color-text-accent: var(--sek-color-primary);
+
+  /* --sl-color-white / --sl-color-black are role-inverted per theme in
+     Starlight (in light mode "white" is the near-black ink role used by
+     markdown.css for headings, and "black" is the near-white bg role):
+     map them to the matching SEK ink/surface tokens rather than literal
+     white/black. */
+  --sl-color-white: var(--sek-color-on-surface);
+  --sl-color-black: var(--sek-color-surface);
+
+  /* Gray ramp: in Starlight's light-mode block gray-1 is darkest (ink-
+     adjacent) through gray-7 lightest (bg-adjacent), mapped light-to-dark
+     onto the SEK neutral/neutral-variant ramp using its 7 available stops. */
+  --sl-color-gray-1: var(--sek-color-neutral-10);
+  --sl-color-gray-2: var(--sek-color-neutral-variant-30);
+  --sl-color-gray-3: var(--sek-color-neutral-variant-50);
+  --sl-color-gray-4: var(--sek-color-neutral-variant-60);
+  --sl-color-gray-5: var(--sek-color-neutral-variant-80);
+  --sl-color-gray-6: var(--sek-color-neutral-variant-90);
+  --sl-color-gray-7: var(--sek-color-neutral-95);
+
+  /* Fonts. --sl-font / --sl-font-mono are Starlight's documented override
+     hooks: props.css defines --__sl-font: var(--sl-font, var(--sl-font-system))
+     (consumed by `body { font-family: var(--__sl-font) }` in reset.css) and
+     --__sl-font-mono the same way for `code { font-family: var(--__sl-font-mono) }`.
+     There is no separate heading-font hook: see the rule below. */
+  --sl-font: var(--sek-font-family-body);
+  --sl-font-mono: var(--sek-font-family-mono);
+
+  /* Self-hosted brand faces (Astro Fonts API, registered in astro.config.mjs and
+     emitted per page by src/components/Head.astro). Overrides the tokens'
+     never-loaded `Bitter, serif` / `Manrope, sans-serif` stacks for light mode
+     only; the `var(--font-*, Name, generic)` form keeps the named stack as a
+     fallback, as in marketing-site/src/styles/global.css. */
+  --sek-font-family-display: var(--font-bitter, Bitter, serif);
+  --sek-font-family-body: var(--font-manrope, Manrope, sans-serif);
+}
+
+/*
+ * Starlight has no native heading-font custom property: markdown.css sets
+ * only color/line-height/font-weight on content h1-h6 and lets font-family
+ * inherit from body. This minimal, font-family-only rule (mirroring
+ * markdown.css's own heading selector) applies the SEK Bitter/Manrope
+ * display+body pairing to doc headings without touching any other property
+ * or restyling the component. Scoped to light mode to match the rest of
+ * this file's light-only boundary.
+ */
+:root[data-theme='light'] .sl-markdown-content :is(h1, h2, h3, h4, h5, h6):not(:where(.not-content *)) {
+  font-family: var(--sek-font-family-display);
+}

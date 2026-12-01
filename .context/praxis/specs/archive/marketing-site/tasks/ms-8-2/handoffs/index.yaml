@@ -1,0 +1,27 @@
+entries:
+  - step: generator
+    file: generator-result-1.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-10-02T10:55:00Z
+  - step: evaluator
+    file: evaluator-result-1.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-10-02T11:05:00Z
+  - step: extraction
+    file: extraction-result-1.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-10-02T11:30:00Z
+    next_step: post-extraction-verify
+  - step: post-extraction-verify
+    file: post-extraction-verify-result-1.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-10-02T11:40:00Z
+  - step: documentation
+    file: documentation-result-1.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-10-02T11:50:00Z

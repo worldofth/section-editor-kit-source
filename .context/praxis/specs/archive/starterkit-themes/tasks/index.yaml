@@ -1,0 +1,1038 @@
+spec: starterkit-themes
+created: 2026-08-31T00:00:00Z
+current_phase: 999
+next_task: null
+
+meta:
+  total_tasks: 45
+  phases:
+    - phase: 1
+      title: Field re-tiering
+    - phase: 2
+      title: Runtime Google Maps key
+    - phase: 3
+      title: Theme-agnostic live preview
+    - phase: 4
+      title: Canonical vocabulary + shared assets
+    - phase: 5
+      title: Sage/Blade starter kit
+    - phase: 6
+      title: Classic PHP starter kit
+    - phase: 6.5
+      title: Teaching-voice header comments
+    - phase: 7
+      title: Demo-content importer (optional)
+    - phase: 8
+      title: Live starter-kit deployment + showcase
+    - phase: 999
+      title: Spec closure
+  rules:
+    - Avoid deleting or editing tests without understanding their purpose
+    - Do not mark passes without actually running validation
+    - Update status immediately after completing task
+    - When reality pushes back, explore before correcting
+    - Tasks can be restructured if learning reveals better approach
+  deviation_tracking:
+    expected_per_10_tasks: 3
+    # current_count tracks only budget_counted deviations; every recorded deviation
+    # across the spec is budget_counted:false (pre-approved design/infra or forced
+    # follow-on), so the count is 0 while the list below indexes all deviating tasks.
+    current_count: 0
+    tasks_with_deviations: [skt-1-3, skt-2-2, skt-3-3, skt-4-1, skt-5-1, skt-5-2, skt-6-1, skt-6.5-1, skt-6.5-2, skt-6.5-6, skt-7-1, skt-7-2, skt-8-1, skt-8-2, skt-8-3]
+
+tasks:
+  # ---------------- Phase 1: Field re-tiering ----------------
+  - id: skt-1-1
+    title: Flip free.yaml field-group booleans to free and sync feature-flags.d.ts
+    phase: 1
+    folder: tasks/skt-1-1/
+    default_model: sonnet
+    status: passed
+    complexity: 30min
+    dependencies: []
+    validations: [build:free, type-check, lint]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/field-type-coverage.md, architecture/wordpress-integration-bridge.md]
+    lessons: []
+    deviations: []
+
+  - id: skt-1-2
+    title: Relocate the nine gated picker YAMLs from the pro plugin into the free plugin
+    phase: 1
+    folder: tasks/skt-1-2/
+    default_model: sonnet
+    status: passed
+    complexity: 1hr
+    dependencies: [skt-1-1]
+    validations: [lint-config-field-types, php-test, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/field-type-coverage.md]
+    lessons: [premium-suite-default-test]
+    deviations: []
+
+  - id: skt-1-3
+    title: Port the /sek/v1/shortcodes/registered REST route into the free RestController
+    phase: 1
+    folder: tasks/skt-1-3/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: [skt-1-2]
+    validations: [php-test, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/wordpress-integration-bridge.md]
+    lessons: [premium-suite-default-test]
+    deviations:
+      - description: "De-duplication (pro removal) — the route was ported as a move (added to free, removed from pro) to avoid a premium `_doing_it_wrong` duplicate registration on installs where both plugins are active."
+        pre_approved: true
+        budget_counted: false
+        rationale: "This scope expansion was settled at task-creation time as the approved resolution of the duplicate-registration constraint. The generator implemented it correctly per the in-scope override note in the task brief; it is not a runtime deviation."
+
+  - id: skt-1-review
+    title: Phase 1 review — field re-tiering
+    phase: 1
+    folder: tasks/skt-1-review/
+    default_model: opus
+    status: passed
+    complexity: 1hr
+    dependencies: [skt-1-1, skt-1-2, skt-1-3]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [premium-suite-default-test, fixture-isolation-for-round-trip-tests]
+    deviations: []
+
+  # ---------------- Phase 2: Runtime Google Maps key ----------------
+  - id: skt-2-1
+    title: Add a Google Maps API key setting and emit it into the editor runtime config payload
+    phase: 2
+    folder: tasks/skt-2-1/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: []
+    validations: [php-test, browser]
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/wordpress-integration-bridge.md]
+    lessons: [premium-suite-default-test, test-failures-never-out-of-scope]
+    deviations: []
+
+  - id: skt-2-2
+    title: Read the Maps key and map-id from runtime CmsData instead of the build-time constant
+    phase: 2
+    folder: tasks/skt-2-2/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: [skt-2-1]
+    validations: [type-check, test, build, browser]
+    advisory_template: generator/react-component.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/wordpress-integration-bridge.md]
+    lessons: [bundle-rebuild-precondition-for-typescript-regressions, mock-referential-stability]
+    deviations:
+      - description: "Type-check fixes for interface extension — extending CmsData/CmsContextValue with two new required fields broke type-check in five test files that construct these objects as literals (ComponentSelectorModal.test.tsx, GlobalSectionField.test.tsx, CmsContext.test.tsx, WordPressProvider.test.tsx, useGlobalSectionOrphanReconciliation.test.tsx). Fixed in scope by adding googleMapsKey/googleMapsMapId fields with test-default string values."
+        pre_approved: false
+        budget_counted: false
+        rationale: "Forced follow-on fix for type-check breakage caused by the scope extension (required interface changes). Mechanical, same-shape fix matching TestCmsProvider defaults — no interface/behavior change beyond satisfying required fields."
+
+  - id: skt-2-review
+    title: Phase 2 review — runtime Google Maps key
+    phase: 2
+    folder: tasks/skt-2-review/
+    default_model: opus
+    status: passed
+    complexity: 1hr
+    dependencies: [skt-2-1, skt-2-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [bundle-rebuild-precondition-for-typescript-regressions]
+    deviations: []
+
+  # ---------------- Phase 3: Theme-agnostic live preview ----------------
+  - id: skt-3-1
+    title: Add the render-mode filter, the classic templatePath->PHP resolver, and traversal hardening
+    phase: 3
+    folder: tasks/skt-3-1/
+    default_model: sonnet
+    status: passed
+    complexity: 4hr
+    dependencies: []
+    validations: [php-test]
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: [architecture/wordpress-integration-bridge.md, preview/initial-load-sequence.md]
+    lessons: []
+    deviations: []
+
+  - id: skt-3-2
+    title: Branch SectionRenderService::callView to include a PHP file in classic mode
+    phase: 3
+    folder: tasks/skt-3-2/
+    default_model: sonnet
+    status: passed
+    complexity: 4hr
+    dependencies: [skt-3-1]
+    validations: [php-test]
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: [architecture/overall-architecture.md, preview/live-update-cycle.md]
+    lessons: [cross-source-schema-parity, premium-suite-default-test]
+    deviations: []
+
+  - id: skt-3-3
+    title: Branch PreviewController::renderTemplate full-page path to WP-native load_template
+    phase: 3
+    folder: tasks/skt-3-3/
+    default_model: sonnet
+    status: passed
+    complexity: 4hr
+    dependencies: [skt-3-2]
+    validations: [php-test]
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: [preview/initial-load-sequence.md, preview/live-update-cycle.md]
+    lessons: [cross-source-schema-parity, premium-suite-default-test]
+    deviations:
+      - description: "Added `locateClassicTemplateFile()` seam wrapping bare `locate_template()` call for testability — `locate_template()` resolves against WordPress's real active-theme globals (no plugin-owned equivalent filter), so the seam is the only reliable way to exercise the 'missing template returns empty string' negative path under PHPUnit. One-line passthrough in production, mirroring the existing `createAssetLoader()` overridable-seam precedent."
+        pre_approved: false
+        budget_counted: false
+        rationale: "The generator's deviation exercises MORE real production code (full `renderClassicTemplate()` body with `ob_start()`/`load_template()`/`''`-guard logic and page/single template-hierarchy branching) than the prompt's suggested workarounds (method override would stub the logic; throwaway-theme alternative would make 'missing template' unreliable to trigger). Evaluator judged the deviation acceptable — it is a sound, self-contained testability addition with no architectural drift, no design deviation from the branch shape or error-handling contract."
+
+  - id: skt-3-review
+    title: Phase 3 review — theme-agnostic live preview
+    phase: 3
+    folder: tasks/skt-3-review/
+    default_model: opus
+    status: passed
+    complexity: 1hr
+    dependencies: [skt-3-1, skt-3-2, skt-3-3]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # ---------------- Phase 4: Canonical vocabulary + shared assets ----------------
+  - id: skt-4-1
+    title: Formalize the twelve-section vocabulary + demo content (block 12 reworked, no global-section)
+    phase: 4
+    folder: tasks/skt-4-1/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: []
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations:
+      - description: "Block-12 `global-section` removal — the four-field set (global-section, sections, shortcode, link) was reworked to three fields (sections, shortcode, link) per task instruction and spec assumption A8. The exclusion is rationed explicitly in the vocabulary doc: global-section stays premium due to custom DB table, seven REST routes, repository infrastructure, and the free ConfigLoader's rejection of nested global-section."
+        pre_approved: true
+        budget_counted: false
+        rationale: "This design decision was settled at plan time and explicitly named in the task's title and brief as assumption A8 (low confidence, empirically tested in Phase 5). The generator implemented the documented three-field set correctly. Recording as pre-approved + uncounted deviation per deviation.md template Step 4: formalized on paper (Phase 4), tested live in Phase 5's browser render against Callout.astro."
+
+  - id: skt-4-2
+    title: Repoint build-icons.mjs to Tabler outline, fix the fill stamp, curate the ~12-icon manifest
+    phase: 4
+    folder: tasks/skt-4-2/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: []
+    validations: [lint]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [schema-generation-invariant]
+    deviations: []
+
+  - id: skt-4-3
+    title: Pin and bundle the Picsum demo image set into shared theme fixtures
+    phase: 4
+    folder: tasks/skt-4-3/
+    default_model: sonnet
+    status: passed
+    complexity: 1hr
+    dependencies: []
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: skt-4-4
+    title: Document the commented-template convention (config link + data-shape list + inline threading)
+    phase: 4
+    folder: tasks/skt-4-4/
+    default_model: sonnet
+    status: passed
+    complexity: 30min
+    dependencies: []
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: skt-4-review
+    title: Phase 4 review — vocabulary + shared assets
+    phase: 4
+    folder: tasks/skt-4-review/
+    default_model: opus
+    status: passed
+    complexity: 1hr
+    dependencies: [skt-4-1, skt-4-2, skt-4-3, skt-4-4]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # ---------------- Phase 5: Sage/Blade starter kit ----------------
+  - id: skt-5-1
+    title: Scaffold the Sage starter-kit theme (render loop, helpers, icon/image/static-map, enqueue)
+    phase: 5
+    folder: tasks/skt-5-1/
+    default_model: sonnet
+    status: passed
+    complexity: 4hr
+    dependencies: [skt-1-3, skt-4-1, skt-4-2, skt-4-4]
+    validations: [lint-config, php-test, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: [architecture/overall-architecture.md]
+    lessons: []
+    deviations:
+      - description: "`site/.gitignore` modified to add `!web/app/themes/fieldwork/` negation — minimum infrastructure wiring required for the new theme to be committable, following the exact precedent of `!web/app/themes/sage/`."
+        pre_approved: true
+        budget_counted: false
+        notes: "Infrastructure change outside theme scope; pre-approved as necessary precedent-following edit."
+      - description: "`app/View/Composers/Post.php` added despite not being explicitly named in deliverable-4. Discovered via browser smoke-test as scaffold-blocking: blog-index route fatal without it. Fixed in scope per in-scope override for latent activation bugs."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Self-contained logical addition; one composer file; directly required for 'activates + renders a page' acceptance criterion. Application of discovery-first-scope-expansion-vs-phase-boundary-deferral lesson."
+      - description: "`content-page.blade.php` adapted rather than byte-copied because Fieldwork config omits `settings_tab`/`bg_color` (prompt only required mirroring the `page_tabs.content_tab.content` shape, not settings tabs). `$bgColor` wrapper dropped; section-extraction and delegation logic preserved unchanged."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Legitimate design decision within task latitude. The prompt specified deliverable-2 scope narrowly; adaptation is scope-compliant."
+      - description: "Static-map helper (`sek_static_map()`) renders a deterministic, network-free inline card (address + lat/lng + map-pin icon) rather than a static tile-image URL or keyed-API iframe."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Chosen explicitly because it requires zero network calls at render time — critical for offline/CI/screenshot safety in Docker environments. No Google Maps JS or API key usage at render time."
+      - description: "Icon helper validation via manifest (`resources/icons/manifest.json`) rather than sprite parsing. Checks membership at request time; degrades gracefully (`returns ''` for unmapped names). Helper does not parse built SVG."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Cheaper approach; makes helper degrade gracefully regardless of sprite rebuild state. Manifest is authoritative 'what's curated' list regardless of sprite freshness."
+      - description: "Sprite build script anchors `@tabler/icons` resolution via `require.resolve('@tabler/icons/outline/arrow-right.svg')` (known glyph guaranteed present) rather than the package's `package.json` (which exports no `./*` for package.json subpath). Theme-local deviation from root script approach; fully self-contained."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Engineering choice unique to theme build context. Root script uses literal `ROOT`-relative path; theme must anchor on actual glyph to avoid export-map 404."
+      - description: "Base-view surface trimmed intentionally: no `search.blade.php`, `404.blade.php`, `single.blade.php`, `template-custom.blade.php`, components, or partials not required for 'theme activates + renders a page.' No preemptive scope creep."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Scope-compliant delivery. The twelve section tasks will never reference these omitted views. Prompt explicitly scoped deliverable-4 to 'minimal Blade layout so a page renders end-to-end.'"
+
+  - id: skt-5-2
+    title: Sage Hero block — establishes the commented-template convention
+    phase: 5
+    folder: tasks/skt-5-2/
+    default_model: sonnet
+    status: passed
+    complexity: 1hr
+    dependencies: [skt-5-1]
+    validations: [lint-config, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations:
+      - description: "Added theme-wide design tokens + webfont loading (`tokens.css`, `app.css` `@theme` block, `app.blade.php` font `<link>`/`<style>`), not named in deliverable list. Discovered prerequisite: skt-5-1 scaffold never wired `--sek-*` tokens or Bitter/Manrope fonts into the theme (verified against skt-5-1 handoff and live theme tree). Fixed in scope as bounded, mechanical, non-architectural infrastructure (file copy + six-line CSS mapping + two-line font include, each with proven precedent) rather than deferred or worked around with hardcoded values. Blocks all twelve Phase 5 sections identically. Flagged for skt-5-3…skt-5-6: do not re-add per-section; theme-wide state now exists."
+        pre_approved: false
+        budget_counted: false
+        notes: "Prerequisite infrastructure, not scope expansion within the block. Applied discovery-first-scope-expansion-vs-phase-boundary-deferral lesson: bounded, mechanical work fixing a real gap, not deferred."
+      - description: "eyebrowIcon reconciliation: chose option (c) — minimal/conditional threading via theme's `icon()` helper, which degrades gracefully for unmapped symbols. Vocabulary's demo value `compass` is not curated; Hero.astro does not draw it either. Empty render for demo state is correct, matching design intent."
+        pre_approved: false
+        budget_counted: false
+        notes: "Design decision within task latitude. Prompt named three options; generator selected option (c) based on semantic correctness (uncurated symbol should degrade, not remap or over-scope manifest). No sprite/manifest change required."
+
+  - id: skt-5-3
+    title: Sage sections 2-4 (feature-highlights, showreel, testimonial)
+    phase: 5
+    folder: tasks/skt-5-3/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: [skt-5-2]
+    validations: [lint-config, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [sweep-table-in-handoff]
+    deviations: []
+
+  - id: skt-5-4
+    title: Sage sections 5-7 (team, pricing, job-listing)
+    phase: 5
+    folder: tasks/skt-5-4/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: [skt-5-3]
+    validations: [lint-config, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [sweep-table-in-handoff]
+    deviations: []
+
+  - id: skt-5-5
+    title: Sage sections 8-10 (event, faq, related-articles)
+    phase: 5
+    folder: tasks/skt-5-5/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: [skt-5-4]
+    validations: [lint-config, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [sweep-table-in-handoff]
+    deviations: []
+
+  - id: skt-5-6
+    title: Sage sections 11-12 (find-us with static map, reworked callout)
+    phase: 5
+    folder: tasks/skt-5-6/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: [skt-5-5]
+    validations: [lint-config, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [sweep-table-in-handoff]
+    deviations: []
+
+  - id: skt-5-review
+    title: Phase 5 review — Sage/Blade starter kit
+    phase: 5
+    folder: tasks/skt-5-review/
+    default_model: opus
+    status: passed
+    complexity: 1hr
+    dependencies: [skt-5-1, skt-5-2, skt-5-3, skt-5-4, skt-5-5, skt-5-6]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [review-fix-all-scope]
+    deviations: []
+
+  # ---------------- Phase 6: Classic PHP starter kit ----------------
+  - id: skt-6-1
+    title: Scaffold the classic theme + plain-PHP render loop + helpers; live preview conformance test
+    phase: 6
+    folder: tasks/skt-6-1/
+    default_model: sonnet
+    status: passed
+    complexity: 8hr
+    dependencies: [skt-1-3, skt-3-3, skt-4-3, skt-5-6]
+    validations: [php-test, lint-config, browser]
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/overall-architecture.md, preview/live-update-cycle.md]
+    lessons: [section-callsites-must-mirror-reconciliations-recursive-descent, discovery-first-scope-expansion-vs-phase-boundary-deferral, bundle-rebuild-precondition-for-typescript-regressions, live-user-reproductions-belong-to-agent-browser-not-playwright]
+    deviations:
+      - description: "`site/.gitignore` negation for fieldwork-classic — infrastructure precedent following the existing `!web/app/themes/fieldwork/` line, required to make the new theme committable."
+        pre_approved: true
+        budget_counted: false
+        notes: "Infrastructure change outside theme scope; pre-approved as necessary precedent-following edit."
+      - description: "`package.json` lint:config glob extension — extended root config block-pass to add `site/web/app/themes/fieldwork-classic/blocks` as explicit positional directory, closing Phase 5's config-schema lint gap."
+        pre_approved: true
+        budget_counted: false
+        notes: "Infrastructure change; pre-approved per prompt instruction (preferred path over evaluator hand-validation fallback)."
+      - description: "`.gitignore` does NOT blanket-exclude `/public/*` — per A5 instruction, pre-compiled Tailwind/icon assets are shipped and committed (`public/css/app.css`, `public/js/app.js`, `public/icons/sprite.svg`); only `node_modules/` excluded."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Design decision per A5 (build-optional); shipped assets are sufficient to run the theme with no build step required."
+      - description: "Tailwind toolchain uses CLI (`@tailwindcss/cli`), not Vite plugin — classic theme has no Acorn/dev-server integration, so CLI producing committed static CSS is the natural fit for build-optional delivery."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Toolchain choice within A5 scope; produces identical class vocabulary to fieldwork's Vite-compiled CSS via same Relume preset."
+      - description: "Envelope split across `header.php`/`footer.php` rather than monolithic page.php — idiomatic classic WordPress pattern; PreviewController::renderClassicTemplate() buffers FULL output including pulled headers/footers, so literal `</body>` and `wp_head()`/`wp_footer()` anchors exist in combined output."
+        pre_approved: true
+        budget_counted: false
+        rationale: "WordPress idiom precedent; satisfies envelope contract identically; verified live (both injectors fired)."
+      - description: "`page.php` preview-context condition uses `isPreviewContext()` (not `isset($_sek_data)`) — classic render has no `view()->share()` equivalent, so plugin's `SectionRenderer::isPreviewContext()` is the classic-native analog."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Analog mapping per phase-3-preview-contract.md; verified live (preview context correctly fires section render, non-preview correctly falls through to the_content())."
+      - description: "Static-map and icon design choices mirror fieldwork exactly — inline deterministic card (zero network calls) + manifest-membership helper (graceful degradation for unmapped names)."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Design decision carried forward from skt-5-1 precedent; explicit parity goal ensures both themes render showcase identically."
+      - description: "No `single.php` — showcase is `page`-only; `main.yaml` registers as WordPress's catch-all `'main'` config per ConfigLoader fallback. Neither sage nor fieldwork ship a `single.php` (skt-5-1 precedent)."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Scope decision per trimmed-surface precedent; out-of-scope for showcase which uses page post type only."
+
+  - id: skt-6-2
+    title: Classic PHP templates for sections 1-3
+    phase: 6
+    folder: tasks/skt-6-2/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: [skt-6-1]
+    validations: [lint-config, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 1
+    last_failure_reason:
+    diagrams: []
+    lessons: [cross-source-schema-parity]
+    deviations: []
+
+  - id: skt-6-3
+    title: Classic PHP templates for sections 4-6
+    phase: 6
+    folder: tasks/skt-6-3/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: [skt-6-2]
+    validations: [lint-config, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [cross-source-schema-parity]
+    deviations: []
+
+  - id: skt-6-4
+    title: Classic PHP templates for sections 7-9
+    phase: 6
+    folder: tasks/skt-6-4/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: [skt-6-3]
+    validations: [lint-config, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [cross-source-schema-parity]
+    deviations: []
+
+  - id: skt-6-5
+    title: Classic PHP templates for sections 10-12
+    phase: 6
+    folder: tasks/skt-6-5/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: [skt-6-4]
+    validations: [lint-config, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [cross-source-schema-parity]
+    deviations: []
+
+  - id: skt-6-review
+    title: Phase 6 review — classic PHP starter kit + preview conformance
+    phase: 6
+    folder: tasks/skt-6-review/
+    default_model: opus
+    status: passed
+    complexity: 1hr
+    dependencies: [skt-6-1, skt-6-2, skt-6-3, skt-6-4, skt-6-5]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [review-fix-all-scope]
+    deviations: []
+
+  # ---------------- Phase 6.5: Teaching-voice header comments ----------------
+  - id: skt-6.5-1
+    title: Tighten the commented-template convention — add an explicit no-build/decision-narration rule + the current callout comment as the anti-example
+    phase: 6.5
+    folder: tasks/skt-6.5-1/
+    default_model: sonnet
+    status: passed
+    complexity: 30min
+    dependencies: [skt-6-review]
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations:
+      - description: "Wording latitude on razor and rule statements — generator used the prompt's own enumerated example phrases directly with minimal connective prose, rather than rewording them fresh. This is authoring latitude the prompt explicitly granted."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The prompt's notes section explicitly states: 'Record any wording departure from the prompt as a deviation (pre_approved: true, budget_counted: false — this is authoring latitude the prompt explicitly granted, not a runtime scope expansion).' No rewording of substance occurred; every forbidden form, KEEP item, and CUT item uses the prompt's own enumerated language."
+      - description: "Placement of the over-narrated contrast section before the pre-existing cta-1.blade.php contrast section (rather than after). The prompt did not mandate ordering; generator placed them so the document reads as one continuous argument (definition → Hero → terseness → no-narration → razor → over-narrated → undercommented)."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Section ordering grants phrasing latitude; placing the new rule followed immediately by its live demonstration reads more coherently than jumping back to the rule from a later section. Expected ordering latitude, not a substantive deviation."
+      - description: "Cross-template precedent citations bullet placed immediately after source-of-truth bullets (as closest conceptual neighbor), not appended at list end. Evaluator did not specify position."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Expected latitude; placing related bullets adjacent makes the distinction (Field.tsx vs. another template) legible by proximity. The nine-item list remains complete; only placement varies."
+      - description: "Lead-in sentence rewrite scope widened beyond the single bullet fix to ensure the section's opening claim stays true after correcting the misattribution."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Mechanical consequence of fixing the misattribution correctly — fixing only the bullet would have left a blanket claim false. Internal to iteration 2's required corrections, not a new scope expansion."
+
+  - id: skt-6.5-2
+    title: Rewrite sections 1-3 header comments (hero, feature-highlights, showreel) to the end-user teaching voice in both themes — worked exemplar cluster
+    phase: 6.5
+    folder: tasks/skt-6.5-2/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: [skt-6.5-1]
+    validations: [browser]
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [cross-source-schema-parity]
+    deviations:
+      - description: "Icon graceful-degradation phrasing — settled on 'renders nothing for a symbol name outside the curated icon manifest' and 'degrades to an empty glyph slot' as the teaching-voice standard, replacing all .astro/ksIcon/curated-list citations."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The worked-exemplar task was chartered to make exemplar voice decisions for downstream Phase 6.5 tasks to inherit. This phrasing decision becomes the canonical form for subsequent sections."
+      - description: "Values-nesting rule phrasing — phrased feature-highlights repeater row-access as a standing rule ('each row's fields are read flat... never nested under $row[values]...'), matching the convention's own KEEP example structure."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The worked-exemplar task establishes the canonical rule-form that downstream repeater-touched tasks should use, not a component-citation form."
+      - description: "Reel storage/resolution threading — tightened wording from paired clauses to one flowing clause ('stores only the raw embed URL, oembed HTML resolution happens theme-side via wp_oembed_get()'), a terseness call without content change."
+        pre_approved: true
+        budget_counted: false
+      - description: "DeckFile label phrasing — rephrased 'label is static copy (deckFile.filename is not the visible link text in the pinned design)' to 'label is static copy, not deckFile.filename', cutting implicit design-source reference while keeping the trap fact."
+        pre_approved: true
+        budget_counted: false
+      - description: "Classic PHP escaping content removal — cut the entire 'Parity source' paragraph from showreel.php including escaping-mechanics exposition; per convention's explicit forbidding of classic-twin parity paragraphs with no carve-out, the behavior remains inspectable in markup below the comment."
+        pre_approved: true
+        budget_counted: false
+
+  - id: skt-6.5-3
+    title: Rewrite sections 4-6 header comments (testimonial, team, pricing) to the end-user teaching voice in both themes
+    phase: 6.5
+    folder: tasks/skt-6.5-3/
+    default_model: sonnet
+    status: passed
+    complexity: 1hr
+    dependencies: [skt-6.5-2]
+    validations: [browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [cross-source-schema-parity]
+    deviations: []
+
+  - id: skt-6.5-4
+    title: Rewrite sections 7-9 header comments (job-listing, event, faq) to the end-user teaching voice in both themes
+    phase: 6.5
+    folder: tasks/skt-6.5-4/
+    default_model: sonnet
+    status: passed
+    complexity: 1hr
+    dependencies: [skt-6.5-3]
+    validations: [browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [cross-source-schema-parity]
+    deviations: []
+
+  - id: skt-6.5-5
+    title: Rewrite sections 10-12 + cta header comments (related-articles, find-us, callout, cta) to the end-user teaching voice in both themes
+    phase: 6.5
+    folder: tasks/skt-6.5-5/
+    default_model: sonnet
+    status: passed
+    complexity: 1hr
+    dependencies: [skt-6.5-4]
+    validations: [browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [cross-source-schema-parity]
+    deviations: []
+
+  - id: skt-6.5-6
+    title: Sweep both themes' non-section comment surfaces (render loop, helpers, functions, envelope, yaml/config) for residual build/decision narration and rewrite to end-user voice or remove
+    phase: 6.5
+    folder: tasks/skt-6.5-6/
+    default_model: sonnet
+    status: passed
+    complexity: 1hr
+    dependencies: [skt-6.5-5]
+    validations: [browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [cross-source-schema-parity]
+    deviations:
+      - description: "Two additional MILD archaeology hits discovered at runtime within files the map had already flagged, but whose sub-paragraphs the recon pass had not enumerated by line number. Generator's pre-flight grep and manual re-read against live files surfaced a second `spec A5` citation in fieldwork-classic/functions.php asset-enqueue docblock and a second cross-template precedent citation in fieldwork-classic/header.php fonts comment. Both swept by same razor."
+        pre_approved: false
+        budget_counted: false
+        notes: "Verify-and-sweep cleanup within an already-flagged surface, not a scope expansion. Task prompt explicitly requires verification against live files — this is exactly that verification catching sub-hits the line-number-only recon pass missed."
+      - description: "callout.yaml data-field narration discovered but deferred as out-of-scope. Both callout.yaml files carry a top-level `description:` YAML data field (editor-facing section-picker description) containing stale build narration 'Block 12 reworked per assumption A8 (global-section dropped, stays premium)'. This lives in YAML data, not a comment, and task boundary forbids YAML-data edits."
+        pre_approved: false
+        budget_counted: false
+        notes: "Named explicitly as discrepancy with concrete recommended fix for follow-up rather than silently fixing (violates boundary) or silently dropping (lets archaeology leak stand undocumented). Recommend follow-up task or review-fix note to strip the assumption A8 clause from both description: values."
+
+  - id: skt-6.5-review
+    title: Phase 6.5 review — teaching-voice header comments
+    phase: 6.5
+    folder: tasks/skt-6.5-review/
+    default_model: opus
+    status: passed
+    complexity: 1hr
+    dependencies: [skt-6.5-1, skt-6.5-2, skt-6.5-3, skt-6.5-4, skt-6.5-5, skt-6.5-6]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # ---------------- Phase 7: Demo-content importer (optional) ----------------
+  - id: skt-7-1
+    title: SEK_Demo_Importer service + token fixtures + media sideload + _sek_data ID remap
+    phase: 7
+    folder: tasks/skt-7-1/
+    default_model: sonnet
+    status: passed
+    complexity: 4hr
+    dependencies: [skt-4-3, skt-5-6, skt-6-5]
+    validations: [php-test, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/crud-operations.md]
+    lessons: [section-callsites-must-mirror-reconciliations-recursive-descent, handoff-runtime-read]
+    deviations:
+      - description: "Token scheme — whole-leaf tokens (e.g. `\"backdropImage\": \"@@att:hero\"`) instead of partial-object stubs. Fixture JSON is more readable and avoids hand-authored placeholder titles that would only be overwritten by the remap."
+        pre_approved: false
+        budget_counted: false
+        notes: "Design decision within task scope; keeps fixture maintainable and avoids drift."
+      - description: "`deckFile: null` for showreel instead of fabricated PDF. skt-4-3's bundled image manifest is images-only (12 files); no PDF asset exists. The template's guard (`@if($deckFile && !empty($deckFile['url']))`) is already present, confirmed by reading showreel.blade.php."
+        pre_approved: false
+        budget_counted: false
+        notes: "Honesty over fabrication; PDF generation would introduce ungoverned binary validation surface outside this task's scope."
+      - description: "`remove()` preserves the showcase page (clears meta only, does not delete). Design decision to leave the page in place because operators may already link to it or use it as the front page."
+        pre_approved: false
+        budget_counted: false
+        notes: "Safety-default for seeded content operators may already depend on; page reuse on re-import is idempotent by slug lookup."
+      - description: "`remapFields()` visits `repeater` as a discriminator beyond `descendFields()`'s own set. Documented as explicit superset: render walker leaves repeater opaque (block template emits loop), but token-remap must open it because `related-articles.articles` repeater has a `post-object` row sub-field carrying a token."
+        pre_approved: false
+        budget_counted: false
+        notes: "Load-bearing correctness extension; not a departure from sections/children/tabs parity (that parity is byte-for-byte exact). Documented in class docblock and Deviations section."
+      - description: "Resolved spec's open canonical-writer question: `PostMeta::save()` is `$_POST`-coupled and returns silently for a non-form caller, so importer mirrors the canonical write line directly (`update_post_meta($pageId, '_sek_data', wp_slash(wp_json_encode($remapped)))`) rather than calling `save()`. Contract pre-resolves this; recorded here per prompt's explicit request."
+        pre_approved: true
+        budget_counted: false
+        notes: "Research resolution (reading PostMeta source), not a planning failure. Frames as finding-resolves-open-question per the prompt."
+      - description: "Fixed pre-existing bug in `bin/install-wp-tests.sh` (`curl -sL` → `curl -sfL`) to unblock validation gate. Outside feature surface but blocked this task's tests and every subsequent task's tests in this environment."
+        pre_approved: false
+        budget_counted: false
+        notes: "Per test-failures-never-out-of-scope (weight 5), broken validation gates are not pass-eligible states to defer. One-line fix; verified full 522-test suite green after fix."
+
+  - id: skt-7-2
+    title: Importer admin button (capability + nonce), idempotency markers, and remove action
+    phase: 7
+    folder: tasks/skt-7-2/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: [skt-7-1]
+    validations: [php-test, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations:
+      - description: "Admin-page home — chose the sections list page (sek-config), the natural top-level SEK landing page operators see first, which already has the renderAdminNotices() pattern and needed no new menu registration."
+        pre_approved: false
+        budget_counted: false
+        notes: "Design decision within Boundaries-allowed latitude. Choice of page home is an implementation detail not prescribed by the task."
+      - description: "Capability choice — manage_options on both handlers, per the task's explicit recommendation, confirming deliberate choice rather than defaulting."
+        pre_approved: false
+        budget_counted: false
+        notes: "Design confirmation within scope; documenting the deliberate choice per task prompt."
+      - description: "Notice-payload transport — per-user transient (60s TTL) carrying structured data (created/removed counts, page links, error messages) rather than encoded query string. The task did not prescribe a transport mechanism; the existing single-string convention doesn't cleanly extend to structured payloads without URL-encoding gymnastics harder to audit than a transient."
+        pre_approved: false
+        budget_counted: false
+        notes: "Design decision within task latitude. No transport mechanism was prescribed; chosen for auditability and extensibility."
+      - description: "DemoContentHandler as a dedicated class — new admin handler class mirroring ConfigFormHandler's single-responsibility shape (nonce/capability/redirect wiring around one service), rather than folding handlers into AdminPages or section-editor-kit.php. The Boundaries section explicitly allowed 'a small dedicated admin class following the AdminPages pattern.'"
+        pre_approved: false
+        budget_counted: false
+        notes: "Design decision within Boundaries-allowed latitude. Chosen to avoid growing AdminPages (large, owns rendering) and mirrors proven ConfigFormHandler precedent."
+      - description: "'Re-import' button semantics — per skt-7-1's idempotency contract, DemoImporter::import() is safe to call while already seeded (returns already_imported: true, no re-creation). Button label reflects actual behavior (safe no-op, not genuine re-seed), preventing naked 'Import' that could silently double-seed. This is exactly the task's requirement."
+        pre_approved: false
+        budget_counted: false
+        notes: "Design decision within scope, informed by skt-7-1's service contract. Handoff-runtime-read was applied to read the actual return shapes and idempotency guarantee."
+
+  - id: skt-7-review
+    title: Phase 7 review — demo-content importer
+    phase: 7
+    folder: tasks/skt-7-review/
+    default_model: opus
+    status: passed
+    complexity: 1hr
+    dependencies: [skt-7-1, skt-7-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [section-callsites-must-mirror-reconciliations-recursive-descent, mirror-canonical-persistence-write-not-post-coupled-saver, review-fix-all-scope, live-user-reproductions-belong-to-agent-browser-not-playwright, premium-suite-default-test]
+    deviations: []
+
+  # ---------------- Phase 8: Live starter-kit deployment + showcase ----------------
+  - id: skt-8-1
+    title: Rename themes fieldwork->starterkit and fieldwork-classic->starterkit-classic (product code + fixture + config)
+    phase: 8
+    folder: tasks/skt-8-1/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: [skt-7-review]
+    validations: [php-test, lint-config]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [cross-source-schema-parity, enumerate-then-reconcile-for-completeness-contracts]
+    deviations:
+      - description: "Text-domain-sweep breadth (scope_expansion) — the catalogue item 4 named a translation-domain sweep; the inventory-independent sweep surfaced theme-self-referential identifiers (npm package names, vite build-output paths, PHP constants, asset handles, global-namespace functions, build scripts, comment prose) inside the renamed trees. Each was individually dispositioned as theme-identity and confirmed unreferenced elsewhere."
+        pre_approved: true
+        budget_counted: false
+        rationale: "This scope expansion was flagged at task creation as a foreseeable consequence of the enumerate-then-reconcile discipline and approved as part of the rename scope."
+      - description: "Vite build-output path (technical_constraint) — the Sage theme's base: path in vite.config.js points at the theme directory and would break asset URLs if unrenamed. Updated as required by the 'do not change behaviour' boundary constraint."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Pre-approved as a necessary inclusion in the rename scope to avoid silently breaking asset delivery."
+      - description: "Ambiguous occurrence: task-list before→after notation (reasoning_resolved) — the skt-8-1 task-list entry in project-plan.md documents the rename with `fieldwork-showcase`→`starterkit-showcase` before→after notation. Kept unchanged to preserve narrative coherence with the explicit Phase 8 naming-decision paragraph carve-out."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Not literally Class 2 (decision paragraph) but shares identical shape (needs both names for legibility). Flagged as ambiguous rather than silently resolved."
+      - description: "Ambiguous occurrence: vocabulary artifact naming (reasoning_resolved) — the 'canonical twelve-section Fieldwork vocabulary' phrase in project-plan.md names the concept the still-`fieldwork-`-named vocabulary artifact is named. Item 10 scopes the doc-prose sweep to spec.md/project-plan.md only (not the artifact). Left unchanged for consistency with the artifact filename."
+        pre_approved: true
+        budget_counted: false
+        rationale: "A reasoned carve-out rather than literal Class 1/2 disposition, keeping prose aligned with the artifact it names."
+      - description: "Spec-docs edit for item 10: zero edits required (research_finding) — enumerated every fieldwork occurrence in both spec.md and project-plan.md; none qualify as forward-looking theme-slug/theme-dir references outside the AVL table and Phase 8 decision paragraph. Both files remain untouched."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The expected doc edits were not needed because a careful enumeration of every occurrence showed all remaining instances map to Class 1, Class 2, or reasoned carve-outs."
+      - description: "PHPUnit + lint:config run as verification (validation_confidence) — ran both PHPUnit suites and npm run lint:config against the renamed trees via full make up → make test → make down cycle to verify the renames held end-to-end, not merely trust static grep. Both suites green."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Cross-runner verification via full test cycle confirms the rename is correct at the execution level, not only the static-grep level."
+
+  - id: skt-8-2
+    title: Provision the free site — fresh DB, starterkit-classic theme, run demo importer, verify live render
+    phase: 8
+    folder: tasks/skt-8-2/
+    default_model: sonnet
+    status: passed
+    complexity: 3hr
+    dependencies: [skt-8-1]
+    validations: [browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [live-user-reproductions-belong-to-agent-browser-not-playwright, handoff-runtime-read]
+    deviations:
+      - description: "Fixture-isolation inversion — deliberately leaving the site running rather than tearing it down after verification, inverting the discipline used in Phases 5-7."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The standing site IS the deliverable. Per the task prompt, this inversion is a settled design choice (contrasting with prior phases' ephemeral spin-up/verify/teardown), not an oversight. The prior wordpress_free DB, its volume data, and the site's pre-task state remain fully intact and recoverable."
+      - description: ".env repoint (docker/free-site/.env DB_NAME change) is a local, gitignored deployment change only, not part of the committed diff."
+        pre_approved: true
+        budget_counted: false
+        notes: "This is an infrastructure-level deployment mutation, not a source-code change. It is tracked for audit purposes (showing future git log readers the full deployment scope) but does not appear in git status."
+
+  - id: skt-8-3
+    title: Provision the premium site — fresh DB, starterkit (Sage) theme build + activate, run demo importer, verify live render
+    phase: 8
+    folder: tasks/skt-8-3/
+    default_model: sonnet
+    status: passed
+    complexity: 3hr
+    dependencies: [skt-8-1, skt-8-2]
+    validations: [browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [live-user-reproductions-belong-to-agent-browser-not-playwright, handoff-runtime-read]
+    deviations:
+      - description: "Makefile theme-build targets pinned to `themes/sage`, not `starterkit` — the `composer-theme` and `npm` targets at plan time were locked to `THEME_DIR = web/app/themes/sage`. Generator confirmed this at runtime and built against `themes/starterkit` directly instead of through the Makefile targets."
+        pre_approved: true
+        budget_counted: false
+        notes: "Task prompt explicitly flagged this as something to 'confirm at runtime'; pre-approved anticipation of this specifics discovery, not a runtime surprise."
+      - description: "`npm build` ran on the host instead of inside a container — the `php-cli` container has no `node`/`npm` binary. Generator ran the Vite build on the host (Node v24.9.0) and verified the output was visible identically in containers via the bind-mount."
+        pre_approved: true
+        budget_counted: false
+        notes: "Task prompt explicitly anticipated this discovery path ('confirm the mechanism at runtime'). The bind-mount (`../../site:/var/www/html`) makes host-side builds visible identically to container-side; verified via live asset-URL matching and HTTP 200 confirmation."
+      - description: "`package-lock.json` incidental regeneration during `npm install` — two `\"peer\": true` metadata lines added as an npm-11-vs-older-npm lockfile-normalization artifact. Generator reverted with `git checkout --` to keep the file clean."
+        pre_approved: true
+        budget_counted: false
+        notes: "Anticipated side-effect of running npm install; pre-approved cleanup pattern."
+      - description: "Fixture-isolation inversion — standing premium site delivery (no teardown) rather than spin-up/verify/teardown of Phases 5-7, mirroring skt-8-2's settled design choice."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The standing site IS the deliverable. No prior premium state existed; the fresh `wordpress_premium` auto-created database remains untouched alongside the showcase database."
+      - description: "Newsletter-form and vimeo-link raw-shortcode renders are documented fallback behavior — same unregistered-tag fallback observed and investigated in skt-8-2, re-confirmed here rather than re-investigated."
+        pre_approved: true
+        budget_counted: false
+        notes: "Fallback rendering is the correct expected behavior for unregistered shortcode tags in the fixture; documented in skt-8-2 evaluator handoff."
+
+  - id: skt-8-review
+    title: Phase 8 review — live starter-kit deployment + showcase
+    phase: 8
+    folder: tasks/skt-8-review/
+    default_model: opus
+    status: passed
+    complexity: 1hr
+    dependencies: [skt-8-1, skt-8-2, skt-8-3]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [cross-source-schema-parity, enumerate-then-reconcile-for-completeness-contracts, handoff-runtime-read, live-user-reproductions-belong-to-agent-browser-not-playwright, review-fix-all-scope]
+    deviations: []
+
+  # ---------------- Phase 999: Spec closure ----------------
+  - id: skt-review-full
+    title: Full-spec review
+    phase: 999
+    folder: tasks/skt-review-full/
+    default_model: opus
+    status: passed
+    complexity: 2hr
+    dependencies: [skt-1-review, skt-2-review, skt-3-review, skt-4-review, skt-5-review, skt-6-review, skt-6.5-review, skt-7-review, skt-8-review]
+    validations: []
+    advisory_template: review/full-spec-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: skt-final
+    title: Spec completion — remove from active, add to completed
+    phase: 999
+    folder: tasks/skt-final/
+    default_model: sonnet
+    status: passed
+    complexity: 15min
+    dependencies: [skt-review-full]
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []

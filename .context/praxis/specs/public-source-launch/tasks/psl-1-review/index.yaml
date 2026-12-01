@@ -1,0 +1,46 @@
+task_id: psl-1-review
+title: "Phase 1 review — Source split (reality-tests A1)"
+phase: 1
+
+pipeline:
+  - step: review
+    optional: false
+    model: opus
+    prompt: review/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/review-result.md
+
+  - step: human-decision
+    optional: false
+    type: human
+    prompt: review/human-decision.md
+    context: []
+    dynamic:
+      handoffs: from:review
+    handoff: handoffs/human-decision-result.md
+
+  - step: review-fix
+    optional: true
+    model: opus
+    prompt: review/review-fix.md
+    context: []
+    dynamic:
+      handoffs: from:review   # the orchestrator also passes the human-decision handoff at dispatch time (authoritative scope)
+    handoff: handoffs/review-fix-result.md
+
+  - step: documentation
+    optional: false
+    model: sonnet   # register work: confirms A1 terminal, dispositions every note, re-carries notes to later phases
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

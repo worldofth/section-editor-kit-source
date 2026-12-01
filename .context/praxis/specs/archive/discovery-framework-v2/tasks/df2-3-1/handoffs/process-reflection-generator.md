@@ -1,0 +1,16 @@
+agent_step: generator
+predecessor_reads: []
+tool_friction:
+  - pattern: "Registry-order vs v1-SKILL-order divergence requiring rationale rewrite"
+    detail: "The positioning SKILL's Phase 2 paragraph placed jobs-to-be-done first (empirical grounding before the positioning bet), but the registry lists dunford-positioning first. The extraction-targets.md discipline requires registry order to win, which meant rewriting the positioning Default ordering rationale from scratch rather than lifting v1 prose verbatim. The resulting paragraph preserves the same rationale style but constructs a dunford-opens-then-three-word-brief-compresses-then-jtbd-grounds chain rather than a jtbd-opens-then-dunford-structures-then-three-word-brief-closes chain. This was the only case where substantive new prose was required; the other three categories matched registry order exactly."
+    count: 1
+  - pattern: "Identity category-specific substance absent from Philosophy section"
+    detail: "The identity SKILL's Philosophy and Lifecycle Role section carries only the long-arc-accretion paragraph and the read-widely-write-narrowly paragraph, both of which are generic across all four categories. The extraction-targets.md briefing anticipated this and prescribed composing the Character paragraph from the substantive sentences in that section (framework-list sentence plus the two meta-paragraphs) rather than manufacturing new category-specific content. The result is a shorter Character paragraph than the other three categories, which is correct per the discipline ('if the v1 SKILL's Philosophy section has no category-specific substantive paragraph, the Character paragraph is shorter and acknowledges that per-category coaching value sits mostly in the framework choice and the Default ordering rationale')."
+    count: 1
+clean_runs:
+  - "Positioning, audience, and messaging Character extractions: each v1 SKILL's Philosophy section carried a clear category-specific coaching paragraph beginning with the category's characteristic session texture; these lifted with minimal naturalising edits (replacing 'this route'/'the skill' with 'the category'/'sessions in this category')."
+  - "All four Default ordering extractions for identity, audience, and messaging: the v1 Phase 2 paragraphs matched registry order exactly and lifted verbatim with only the 'this skill facilitates' → 'sessions in this category facilitate' naturalising edit class."
+  - "Byte-identity verification: all four diff checks returned zero output after cp-based copying of the template files to the context placement."
+  - "Pre-publish self-verification steps 3–6: all structural sweeps (H1, H2 headings, v1-SKILL-name absence, no bullets/lists) returned clean results on first attempt."
+suggestions:
+  - "For future per-category extraction tasks where registry order and v1 ordering diverge, the extraction-targets.md briefing could pre-note the specific divergence by category (e.g., 'positioning: registry order is dunford then three-word-brief then jtbd; v1 SKILL Phase 2 places jtbd first — rewrite the rationale to open with dunford'). This would remove the need for the generator to cross-check registry vs SKILL-prose ordering for each category independently and would make the divergence-handling decision explicit rather than requiring inference from the general discipline."

@@ -1,0 +1,6 @@
+# PHP mirror (EmulatesFieldEntryReconcile) vs real client reconcileValues() on the same rendered input
+SEC-flatmount trait done
+PT-flatmount trait done
+container tmp removed
+SEC-flatmount: client==trait True (entries=15, sectionHandle items=12) first_diff=None
+PT-flatmount: client==trait True (entries=12, sectionHandle items=12) first_diff=None

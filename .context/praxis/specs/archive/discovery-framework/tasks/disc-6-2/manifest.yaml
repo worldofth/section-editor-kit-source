@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/session-skill.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Adapted session-skill.md for the review-questions route — a conversational workshop skill whose runtime is deliberate corpus work outside the session rhythm, running one of three operations (add-new-question, update-existing-question, retire-or-merge-question) per invocation against the shared question corpus under a human-approval gate."
+    - "Primary pattern pointer: praxis compact-lessons (analysis → proposal → human review → execution structure). Secondary pointer: the sibling category-retrospective SKILL.md authored by disc-6-1 (runtime-read for write-scope convention and human-approval gate placement) since review-questions operates on the same shared corpus category-retrospective mutates."
+    - "Two static context files: generator/predecessor-output.md (init Files 6/7/8 schemas quoted verbatim as the mutation-target canonical sources, pointer at disc-6-1's category-retrospective SKILL.md for the runtime-read) and generator/operation-design.md (the three-operation decomposition, four-phase structure per operation, history-field entry shapes per mutation type, shared-vs-subject write-scope discipline)."
+    - "Evaluator adaptation: cross-source schema parity grep against init Files 6/7/8 (questions-index, question-detail, framework-detail key names); three-operation contract check (add/update/retire each documented as distinct flow); history-field mandate verification; shared-vs-subject-scope grep (writes against questions/ + frameworks/ only, never subjects/); human-approval gate placement check."
+    - "Documentation template: deviation.md because the review-questions route departs from the session-skill template's four-phase shape (one operation per invocation with per-operation phase sub-structure rather than a single flow) and introduces per-operation gating not present in any prior discovery skill."

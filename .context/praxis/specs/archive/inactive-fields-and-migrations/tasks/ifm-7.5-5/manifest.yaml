@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/react-component.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Adapted templates/generator/react-component.md — paired sub-task structure (MT-1 accordion border + MT-5 usage-button removal); stripped the five-touchpoint field-type checklist (not a new field type) and the wrapper-component bridging guidance (irrelevant). Kept JSX/className discipline and primitive-modification caution"
+    - "Added generator/predecessor-output.md with the shared accordion primitive class (src/components/ui/accordion.tsx:20), the InactiveFieldsPanel AccordionItem usage (line ~118), the ComponentCard usage-button block (lines 260-271 + 291-298), and the runtime-grep finding that ComponentCard is rendered ONLY in ComponentList.tsx (content editor) — there is no admin-list rendering home, so MT-5 is a clean delete not a context-discriminator addition"
+    - "Evaluator adapted from templates/evaluator/prompt.md — Phase 1 keeps type-check/lint/test; Phase 2 skipped (no browser); Phase 3 audits the two sub-tasks independently plus an out-of-scope containment check"
+    - "Documentation is standard variant — bounded fixes, no significant runtime-discovery surface"

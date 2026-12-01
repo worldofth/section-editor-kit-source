@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="bold" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M6 4h8a4 4 0 0 1 2.69 6.97A4.5 4.5 0 0 1 14.5 20H6V4zm2 2v4h6a2 2 0 1 0 0-4H8zm0 6v4h6.5a2.5 2.5 0 1 0 0-5H8z"/>
+  </symbol>
+
+  <symbol id="italic" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M10 4h8v2h-2.93l-3.64 12H14v2H6v-2h2.93l3.64-12H10V4z"/>
+  </symbol>
+
+  <symbol id="underline" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M7 5v6a5 5 0 0 0 10 0V5h2v6a7 7 0 0 1-14 0V5h2zM5 19h14v2H5v-2z"/>
+  </symbol>
+
+  <symbol id="strikethrough" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M3 12h18v2H3v-2zm5.17-2A3.07 3.07 0 0 1 8 9c0-1.66 1.57-3 3.5-3 1.13 0 2.15.5 2.82 1.27l1.53-1.29C14.87 4.75 13.28 4 11.5 4 8.46 4 6 6.02 6 9c0 .37.04.72.12 1H8.17zM16 14h-1.89c.09.33.14.68.14 1.05 0 2.76-2.46 4.95-5.75 4.95-1.53 0-2.93-.53-3.98-1.42l1.37-1.43c.73.62 1.64.98 2.61.98 2.08 0 3.75-1.39 3.75-3.08 0-.37-.06-.72-.17-1.05H16z"/>
+  </symbol>
+
+  <symbol id="align-left" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M3 3h18v2H3V3zm0 4h12v2H3V7zm0 4h18v2H3v-2zm0 4h12v2H3v-2zm0 4h18v2H3v-2z"/>
+  </symbol>
+
+  <symbol id="align-center" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M3 3h18v2H3V3zm3 4h12v2H6V7zm-3 4h18v2H3v-2zm3 4h12v2H6v-2zm-3 4h18v2H3v-2z"/>
+  </symbol>
+
+  <symbol id="align-right" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M3 3h18v2H3V3zm6 4h12v2H9V7zm-6 4h18v2H3v-2zm6 4h12v2H9v-2zm-6 4h18v2H3v-2z"/>
+  </symbol>
+</svg>

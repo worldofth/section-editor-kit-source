@@ -1,0 +1,19 @@
+# What philosophical bet does your anti-segment make differently from your best-fit — not commitment-level or budget, but underlying belief about how the work should be done?
+
+## Purpose
+
+This question deepens the `target-customers` lens by asking the subject to characterise the anti-segment at the philosophical-belief level rather than at the commitment-level or transactional level. The Dunford target-customers lens routinely surfaces anti-segment candidates that look like under-served versions of best-fit (smaller budgets, lower commitment, less sophisticated needs) — but those characterisations rarely sustain as marketable distinctions, because under-served segments either grow into best-fit or churn naturally without the brand having to position against them. The durable anti-segment is the one whose underlying belief about how the work should be done is genuinely different from best-fit's belief, not the one whose commitment is weaker. Naming the anti-segment philosophically forces the positioning to clarify what bet the brand is making and what bet competitors are making, rather than collapsing both into a single dimension where the brand is just "more committed" or "more serious."
+
+## Expectation
+
+A good answer names a specific philosophical commitment held by the anti-segment that is different from — not weaker than — the best-fit's commitment. The wp-component-editor positioning surfaced the canonical example: the anti-segment is Gutenberg-believers (who hold the block-editor philosophy: data coupled with frontend, options-revealed-on-explore, blocks as the primitive) and site-builder shops (Elementor, Bricks, Beaver Builder — who give editors dev-level controls deliberately because their philosophy is editor-empowerment-via-equal-controls). The best-fit's philosophy is the opposite at both points: data-separated-from-frontend, agency-distributed-architecturally-not-configurably, sections-as-primitive. These are not commitment-level distinctions; they are bets about how the work should be done. A subject who can only articulate the anti-segment as "people who don't take this seriously" has not yet found the philosophical bet, and the facilitator should push for "what do they believe that you don't?" as a discriminator.
+
+## Deployment hints
+
+This question works best as a follow-up after the best-fit segment has been characterised with reasonable specificity, because the contrast question requires having a defined best-fit to contrast against. It is often a corrective rather than a fresh deployment: when the subject's initial anti-segment characterisation is commitment-level (smaller budgets, less sophisticated, ship-and-forget agencies), the facilitator can deploy this question to redirect — "those commitment-level differences don't sustain past one or two projects. What do they believe differently about how the work should be done?" The question can also catch the subject pre-emptively if deployed during the target-customers lens before commitment-level framings have a chance to land. A useful sub-prompt when the subject is uncertain: "Name two of your competitors. What does each one believe is the right way to solve this problem? Where does their belief differ from yours?"
+
+## History
+
+- created: 2026-05-15
+- source: surfaced during retrospective for subject wp-component-editor, category positioning. The dunford-positioning-v1 session's initial anti-segment characterisation was commitment-level (agencies that ship-and-forget) and was corrected by the subject to philosophical-belief-based (Gutenberg-believers, site-builder shops — different philosophical bets about data coupling and editor-agency). The correction was methodologically significant: commitment-level anti-segments do not sustain as marketable distinctions, while philosophical-belief anti-segments do. This question is the corpus-side capture of that pattern.
+- weight history: [initial: 2 at 2026-05-15]

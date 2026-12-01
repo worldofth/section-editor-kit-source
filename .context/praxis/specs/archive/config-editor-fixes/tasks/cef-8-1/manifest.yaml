@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/audit.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator prompt adapts audit.md for a read-only config-editor UI audit (no fixture mutation). Paired with generator/audit-procedure.md stripped of snapshot→mutate→restore steps because this is pure UI inspection; kept read-and-categorise spine. Added a deliverable-structure.md static context file that names the required sections of cef-8-authoring-audit.md so the auditor does not re-discover them."
+    - "Evaluator adapts prompt.md for an empty-validations task: Phase 1 mechanical checks are skipped (validations: []), Phase 2 browser is skipped, and Phase 3 is restructured around scope containment + deliverable completeness + qualitative review of the audit's field-type coverage. Added browser Docker pre-check note for the UI inspection (the audit still drives agent-browser to walk the config-editor; scope-containment verifies no source file was modified despite the browser session)."
+    - "Documentation uses deviation.md because audit tasks routinely surface unanticipated discoveries that warrant explicit recording. Prompt notes the downgrade path if the generator reports no deviations."
+    - "No browser validation flag is set on the task (task.validations == []) because the browser is used as an inspection tool, not as part of the automated validation gate. The evaluator's Phase 2 Docker pre-check is still documented because the generator will start Docker to inspect the UI."

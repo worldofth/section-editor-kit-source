@@ -1,0 +1,58 @@
+framework-id: production-workflow
+framework-category: content-system
+coverage-lenses:
+  - idea-intake
+  - stage-progression
+  - capacity-paced-cadence
+  - log-and-calendar-handoff
+  - backlog-hygiene
+
+questions:
+  - id: where-ideas-land
+    weight: 3
+    lens: idea-intake
+    status: active
+    summary: "Names where an idea actually lands the moment it occurs and how long it waits before being worked"
+    file: where-ideas-land.md
+
+  - id: named-production-stages
+    weight: 3
+    lens: stage-progression
+    status: active
+    summary: "Names the stages a piece moves through from idea to published and what distinguishes each"
+    file: named-production-stages.md
+
+  - id: bottleneck-stage
+    weight: 3
+    lens: stage-progression
+    status: active
+    summary: "Locates which stage pieces most often get stuck in and what's true about it that makes it a bottleneck"
+    file: bottleneck-stage.md
+
+  - id: pace-against-envelope
+    weight: 3
+    lens: capacity-paced-cadence
+    status: active
+    summary: "Checks the proposed weekly production pace against what the capacity envelope can actually sustain"
+    file: pace-against-envelope.md
+
+  - id: slack-absorbing-stage
+    weight: 3
+    lens: capacity-paced-cadence
+    status: active
+    summary: "Identifies which stage absorbs the slack first when production pace has to slow down"
+    file: slack-absorbing-stage.md
+
+  - id: what-gets-recorded-on-publish
+    weight: 3
+    lens: log-and-calendar-handoff
+    status: active
+    summary: "Names what actually gets recorded when a piece moves from drafted to published and where"
+    file: what-gets-recorded-on-publish.md
+
+  - id: backlog-that-will-never-move
+    weight: 3
+    lens: backlog-hygiene
+    status: active
+    summary: "Names how many backlog ideas will honestly never get worked and what it would take to say so"
+    file: backlog-that-will-never-move.md

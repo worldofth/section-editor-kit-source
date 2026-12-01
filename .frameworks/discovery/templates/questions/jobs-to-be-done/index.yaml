@@ -1,0 +1,59 @@
+total_questions: 7
+weight_scale: "1-5 (1=emerging, 2=repeated, 3=established, 4=core, 5=fundamental)"
+
+framework_id: jobs-to-be-done
+framework_category: positioning
+coverage_lenses:
+  - situation
+  - motivation
+  - outcome
+
+questions:
+  - id: what-was-happening-when-the-customer-reached-for-you
+    weight: 2
+    lens: situation
+    status: active
+    summary: "Surfaces the triggering circumstance — the specific moment and context that caused the customer to look for a solution"
+    file: what-was-happening-when-the-customer-reached-for-you.md
+
+  - id: what-had-they-been-tolerating-before-they-acted
+    weight: 2
+    lens: situation
+    status: active
+    summary: "Probes the push of the situation — the threshold of dissatisfaction that finally tipped the customer from toleration to action"
+    file: what-had-they-been-tolerating-before-they-acted.md
+
+  - id: what-progress-was-the-customer-trying-to-make
+    weight: 2
+    lens: motivation
+    status: active
+    summary: "Identifies the job itself — the functional, emotional, or social progress the customer was trying to achieve in that situation"
+    file: what-progress-was-the-customer-trying-to-make.md
+
+  - id: what-did-they-want-to-feel-or-avoid-feeling
+    weight: 2
+    lens: motivation
+    status: active
+    summary: "Surfaces the emotional dimension of the job — how the customer wanted to feel about themselves or the situation after hiring a solution"
+    file: what-did-they-want-to-feel-or-avoid-feeling.md
+
+  - id: what-were-they-firing-when-they-hired-you
+    weight: 2
+    lens: motivation
+    status: active
+    summary: "Identifies what the customer stopped using when they hired the offering — revealing the real competitive set and the job the previous solution was doing"
+    file: what-were-they-firing-when-they-hired-you.md
+
+  - id: what-did-done-well-look-like-to-them
+    weight: 2
+    lens: outcome
+    status: active
+    summary: "Surfaces the customer's success criterion — what they wanted to be true after the job was done, stated in their own terms"
+    file: what-did-done-well-look-like-to-them.md
+
+  - id: draft-the-jtbd-statement
+    weight: 2
+    lens: outcome
+    status: active
+    summary: "Synthesises the situation, motivation, and outcome into a single JTBD statement that the organisation can use as a positioning anchor"
+    file: draft-the-jtbd-statement.md

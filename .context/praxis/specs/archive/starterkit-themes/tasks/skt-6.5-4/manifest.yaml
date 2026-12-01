@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapts general.md for the same six-file header-comment rewrite shape (job-listing, event, faq x two themes), applying the skt-6.5-1 razor and mirroring the skt-6.5-2 exemplar voice. Cluster-specific load-bearing traps to keep-as-teaching-fact while cutting the citation: faq `detailTabs` is a `tabs` value accessed at $data['detailTabs']['<tab>']['<handle>'] (keep the tabs-nesting rule, cut the 'TabsField.tsx line 34..73' citation); event `date-range` stored as a \"start,end\" string (keep the shape, cut the 'DateRangeField.tsx' citation); job-listing repeater/list row shape."
+    - "Blade and classic are NOT byte-parallel today (survey): classic twins carry an extra `Parity source:` paragraph, event classic adds a DateRangeField confirmation the Blade lacks, and faq classic embeds TabsField.tsx line numbers. Rewrite each of the six files independently and converge on identical field/shape/threading content."
+    - "Only the header comment changes — no markup, no YAML. Evaluator confirms via git diff."
+    - "Evaluator adapts prompt.md for [browser], scoped as in skt-6.5-2: Phase 1 = residual-narration grep gate + php -l parse-safety; Phase 2 = narrow agent-browser render-regression guard; Phase 3 = convention adherence + accuracy non-regression + Blade/classic content parity + only-comment-changed + load-bearing-notes preserved (esp. the faq tabs-nesting rule and event date-range string shape)."
+    - "Documentation uses standard.md: applies the settled exemplar voice; low deviation expected. Diagrams []; validations [browser]. AVL: A6 already Confirmed — record the 'no row closes; A6 stays Confirmed; voice refined without accuracy regression' disposition. Lessons: [cross-source-schema-parity]."
+    - "Validations [browser]: narrow render-regression guard + deterministic grep/php -l gate. No lint-config (YAMLs untouched); no php-test (no plugin/bundle surface)."

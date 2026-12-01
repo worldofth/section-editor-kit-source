@@ -1,0 +1,224 @@
+{
+  "spec": "undo-redo",
+  "total_sessions": 24,
+  "last_session": 24,
+  "task_references": {},
+  "sessions": [
+    {
+      "number": 1,
+      "timestamp": "2026-03-06T10:00:00Z",
+      "task_id": "ur-1-1",
+      "task_title": "Expand Field type and add TaggedTabsValue __kind discriminator",
+      "status": "passed",
+      "type": "deviation",
+      "file": "session-001.md"
+    },
+    {
+      "number": 2,
+      "timestamp": "2026-03-06T11:00:00Z",
+      "task_id": "ur-1-2",
+      "task_title": "Update reconciliation for compound objects and __kind migration",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-002.md"
+    },
+    {
+      "number": 3,
+      "timestamp": "2026-03-06T12:00:00Z",
+      "task_id": "ur-1-3",
+      "task_title": "Update HiddenInput serialization and verify PHP compatibility",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-003.md"
+    },
+    {
+      "number": 4,
+      "timestamp": "2026-03-06T13:00:00Z",
+      "task_id": "ur-2-1",
+      "task_title": "Convert LinkField and BlockPaddingField to object storage",
+      "status": "passed",
+      "type": "retry",
+      "file": "session-004.md"
+    },
+    {
+      "number": 5,
+      "timestamp": "2026-03-06T14:00:00Z",
+      "task_id": "ur-2-2",
+      "task_title": "Convert ImageField, FileField, and GalleryField to object storage",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-005.md"
+    },
+    {
+      "number": 6,
+      "timestamp": "2026-03-06T10:42:01.512Z",
+      "task_id": "pause",
+      "task_title": "",
+      "status": "passed",
+      "type": "pause",
+      "file": "session-006.md"
+    },
+    {
+      "number": 7,
+      "timestamp": "2026-03-06T15:30:00Z",
+      "task_id": "ur-2-3",
+      "task_title": "Convert AddressField, MapField, LocationField, and RepeaterField to object storage",
+      "status": "passed",
+      "type": "deviation",
+      "file": "session-007.md"
+    },
+    {
+      "number": 8,
+      "timestamp": "2026-03-06T16:00:00Z",
+      "task_id": "ur-2a-1",
+      "task_title": "Add compound field dispatch path in FieldRenderer and normalize empty defaults",
+      "status": "passed",
+      "type": "retry",
+      "file": "session-008.md"
+    },
+    {
+      "number": 9,
+      "timestamp": "2026-03-06T17:00:00Z",
+      "task_id": "ur-2a-2",
+      "task_title": "Guard mount-time onChange from generating history patches",
+      "status": "passed",
+      "type": "retry",
+      "file": "session-009.md"
+    },
+    {
+      "number": 10,
+      "timestamp": "2026-03-06T18:30:00Z",
+      "task_id": "ur-2a-3",
+      "task_title": "Convert relational fields (post-object, taxonomy, user, menu) to object storage",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-010.md"
+    },
+    {
+      "number": 11,
+      "timestamp": "2026-03-06T19:15:00Z",
+      "task_id": "ur-2a-4",
+      "task_title": "Fix stale test fixtures and sample data for object storage",
+      "status": "passed",
+      "type": "retry",
+      "file": "session-011.md"
+    },
+    {
+      "number": 12,
+      "timestamp": "2026-03-06T19:30:00Z",
+      "task_id": "ur-3-1",
+      "task_title": "Update Blade templates and helpers for compound values",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-012.md"
+    },
+    {
+      "number": 13,
+      "timestamp": "2026-03-06T20:00:00Z",
+      "task_id": "ur-3-2",
+      "task_title": "Update PHP tests for compound value handling",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-013.md"
+    },
+    {
+      "number": 14,
+      "timestamp": "2026-03-06T21:00:00Z",
+      "task_id": "ur-4-1",
+      "task_title": "Enable Immer patches and switch to produceWithPatches",
+      "status": "passed",
+      "type": "retry",
+      "file": "session-014.md"
+    },
+    {
+      "number": 15,
+      "timestamp": "2026-03-06T22:00:00Z",
+      "task_id": "ur-4-2",
+      "task_title": "Build history manager module",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-015.md"
+    },
+    {
+      "number": 16,
+      "timestamp": "2026-03-06T23:00:00Z",
+      "task_id": "ur-4-3",
+      "task_title": "Create HistoryProvider and wire into EditorStateProvider",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-016.md"
+    },
+    {
+      "number": 17,
+      "timestamp": "2026-03-06T23:30:00Z",
+      "task_id": "ur-5-1",
+      "task_title": "Implement undo/redo via applyPatches with branch discard",
+      "status": "passed",
+      "type": "deviation",
+      "file": "session-017.md"
+    },
+    {
+      "number": 18,
+      "timestamp": "2026-03-06T23:50:00Z",
+      "task_id": "ur-5-2",
+      "task_title": "Add configurable history limits and watermark API",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-018.md"
+    },
+    {
+      "number": 19,
+      "timestamp": "2026-03-06T23:55:00Z",
+      "task_id": "ur-6-1",
+      "task_title": "Add undo/redo toolbar buttons",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-019.md"
+    },
+    {
+      "number": 20,
+      "timestamp": "2026-03-07T00:15:00Z",
+      "task_id": "ur-6-2",
+      "task_title": "Implement keyboard shortcuts (Ctrl+Z, Ctrl+Shift+Z)",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-020.md"
+    },
+    {
+      "number": 21,
+      "timestamp": "2026-03-07T01:00:00Z",
+      "task_id": "ur-6-3",
+      "task_title": "Build history dropdown panel",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-021.md"
+    },
+    {
+      "number": 22,
+      "timestamp": "2026-03-06T15:40:00Z",
+      "task_id": "ur-7-1",
+      "task_title": "Cross-field undo/redo integration tests",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-022.md"
+    },
+    {
+      "number": 23,
+      "timestamp": "2026-03-06T16:00:00Z",
+      "task_id": "ur-7-2",
+      "task_title": "Dev harness validation and browser testing",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-023.md"
+    },
+    {
+      "number": 24,
+      "timestamp": "2026-03-06T17:00:00Z",
+      "task_id": "ur-7-3",
+      "task_title": "Edge case handling and final polish",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-024.md"
+    }
+  ]
+}

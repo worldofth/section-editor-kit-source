@@ -1,0 +1,114 @@
+label: Checkbox
+handle: checkbox
+icon: check-square
+description: Group of independently toggleable checkboxes, one per option.
+category: Selection
+fields:
+  # ── Base properties ───────────────────────────────────────────────
+  - label: Label
+    handle: label
+    type: text
+    validation:
+      - type: required
+        message: Label is required
+
+  - label: Handle
+    handle: handle
+    type: text
+    validation:
+      - type: required
+        message: Handle is required
+
+  - label: Description
+    handle: description
+    type: textarea
+
+  # ── Conditional visibility ────────────────────────────────────────
+  - label: Show When Field
+    handle: showWhenField
+    type: text
+
+  - label: Show When Value
+    handle: showWhenValue
+    type: text
+
+  # ── Validation rules ──────────────────────────────────────────────
+  - label: Validation
+    handle: validation
+    type: repeater
+    fields:
+      - label: Rule Type
+        handle: type
+        type: select
+        options:
+          display: dropdown
+          options:
+            - label: Required
+              value: required
+            - label: Email
+              value: email
+            - label: Min Length
+              value: minLength
+            - label: Max Length
+              value: maxLength
+
+      - label: Message
+        handle: message
+        type: text
+
+      - label: Min Length Value
+        handle: minLengthValue
+        type: number
+        showWhen:
+          field: type
+          value: minLength
+
+      - label: Max Length Value
+        handle: maxLengthValue
+        type: number
+        showWhen:
+          field: type
+          value: maxLength
+
+  # ── Adornment ─────────────────────────────────────────────────────
+  - label: Adornment
+    handle: adornment
+    type: tabs
+    fields:
+      - label: Pre
+        handle: pre
+        type: tab
+        fields:
+          - label: Icon
+            handle: adornmentPreIcon
+            type: text
+          - label: Text
+            handle: adornmentPreText
+            type: text
+      - label: Post
+        handle: post
+        type: tab
+        fields:
+          - label: Icon
+            handle: adornmentPostIcon
+            type: text
+          - label: Text
+            handle: adornmentPostText
+            type: text
+
+  # ── Misc ──────────────────────────────────────────────────────────
+  - label: Triggers Preview Refresh
+    handle: triggersPreviewRefresh
+    type: switch
+
+  # ── Type-specific options ─────────────────────────────────────────
+  - label: Options
+    handle: options
+    type: repeater
+    fields:
+      - label: Label
+        handle: label
+        type: text
+      - label: Value
+        handle: value
+        type: text

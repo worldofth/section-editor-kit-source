@@ -1,0 +1,13 @@
+entries:
+  - step: coding
+    file: coding-result.md
+    status: complete
+    context_stats:
+      tokens_used: 30000
+    timestamp: 2026-04-02T00:03:00Z
+  - step: validation
+    file: validation-result.md
+    status: complete
+    context_stats:
+      tokens_used: 15000
+    timestamp: 2026-04-02T00:04:00Z

@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md for a single-task phase (bsh-2-1); the three-section spine and pre-spine headers are preserved verbatim, with Phase 2-specific focus (addAdminNotice mirror-fidelity audit, basename/esc_html over-surfacing guardrail, three-site completeness, free-suite coverage confirmation, fixture isolation) layered as Section 1 subsections / a Phase 2-Specific Analyses appendix after Section 3 — not as top-level peers of the spine."
+    - "Phase 2 reality-tests NO spec assumption: A1 is Phase 1's error_log sink (Confirmed), A2 is Phase 3's H4 question, A3 is the carved-out cluster (Confirmed from authoring). So — unlike bsh-1-review — there is NO AVL-advance appendix and NO assumption-resolution gate; the review prompt and human-decision drop the A1-resolution machinery entirely."
+    - "review/human-decision.md keeps the three decision gates intact (mirror bsh-1-review) minus the A1-resolution note."
+    - "review/review-fix.md adapts review-fix.md with the human-decision-handoff-first scoping directive (the human-decision step owns scoping; review-fix honours the recorded verdicts rather than re-asking), defaulting to the inline path given Phase 2's single-file free-plugin scope; lists the likely Phase 2 fix shapes (missing basename, missed third site, notice not esc_html'd, fixture not isolated)."
+    - "documentation/prompt.md adapts documentation/review.md; the AVL audit step records that no assumption row applies to Phase 2 (A1/A2/A3 all out of scope)."

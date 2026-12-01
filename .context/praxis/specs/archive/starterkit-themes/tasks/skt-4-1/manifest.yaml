@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts general.md for markdown-authoring: the deliverable is a single canonical reference doc (.context/praxis/specs/starterkit-themes/vocabulary/fieldwork-vocabulary.md), not source code. It synthesises three inputs — content-hierarchy.md (field-to-section map + demo copy), the twelve playground/src/components/sections/starterkit/*.astro designs (pinned appearance), and kitchen-sink.blade.php (the authoritative stored _sek_data shape per field type) — into a per-section vocabulary with a fields table + stored-data-shape column + demo content."
+    - "Block-12 rework is the load-bearing design decision (spec A8, low confidence): the callout drops global-section (stays premium) and holds sections + shortcode + link. content-hierarchy.md's block 12 and its field-output coverage comment BOTH still name global-section; the doc must consciously diverge and record global-section as intentionally excluded, so the free kit showcases 35 non-password field types rather than 36. Because A8 was flagged at plan time as a possible-redesign assumption whose empirical test is Phase 5, a reasonable block-12 composition is pre_approved: true, budget_counted: false."
+    - "Evaluator uses prompt-markdown-only.md (validations: [] — markdown deliverable, no mechanical gate). Phases S/P/Q always-on; Phase Po skipped (spec-internal reference doc authored AT this project FOR this spec's Phase 5/6 template work — not a portable artefact); no Phase C/A (spec-assumption-verification / acceptance-criteria not prescribed). Qualitative dimensions tuned to data-shape fidelity against kitchen-sink.blade.php and the block-12 global-section-removal correctness."
+    - "Documentation uses deviation.md — the block-12 rework is a genuine design departure from the source content-hierarchy.md, advancing assumption A8; recorded pre_approved: true, budget_counted: false (settled at plan time, empirically tested in Phase 5)."
+    - "No lessons prescribed (lessons: [])."

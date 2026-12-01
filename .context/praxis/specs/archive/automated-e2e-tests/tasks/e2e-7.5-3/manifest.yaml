@@ -1,0 +1,10 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/playwright-spec-multi-layer.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator combines generator/playwright-spec-multi-layer.md (for Chain 5.1 premium body — Layer 1 + Layer 2 multi-layer assertion shape over the global save round-trip) with generator/general.md discipline for the global.yaml fixture YAML authoring; the catalogue has no fixture-authoring template and general.md covers the small additive YAML edit."
+    - "Evaluator runs both Phase 1 (php-test via make test — both free + premium PHPUnit suites) and Phase 2 (kitchen-sink dispatch with Chain 5.1 premium expected to pass; free Chain 5 remains scope-skipped). Cross-source-schema-parity probe verifies the fixture global.yaml structurally mirrors production's."
+    - "Added static context file generator/c1-finding-and-globals-fixture-shape.md quoting C1 finding, production global.yaml verbatim, existing wce_e2e_test.yaml shape, and the spec-file Chain 5 location markers."

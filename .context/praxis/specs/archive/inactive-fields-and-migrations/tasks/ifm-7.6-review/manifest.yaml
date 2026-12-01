@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Review prompt adapts phase-review.md for Phase 7.6 — five coverage-extension tasks closing post-closure audit gaps. Three-section spine preserved verbatim. Phase-specific focus areas added on top: coverage matrix completeness, cross-runner parity verification (ifm-7.6-3 + ifm-7.6-4), orphan-instance robustness symmetry (ifm-7.6-5 vs TS-side intentional-skip), architectural-finding integrity (any production fixes that landed)."
+    - "Human-decision adapted from template — three sequential decision gates (code findings, lessons, template catalogue) preserved verbatim. Phase-specific decision-context notes added for ifm-7.6-3's potential outcome-C escalation and ifm-7.6-5's potential robustness fix."
+    - "Review-fix adapted from template — generic discipline applies; phase-specific notes cover cross-source parity fixes (where they must be byte-symmetric), Playwright spec re-runs after fixes, and the closure handoff to ifm-final-2 (Phase 999 — spec re-completion task awaits creation post-Phase-7.6 in a subsequent create-next-task pass)."
+    - "Documentation adapted from review.md — captures the phase closure intent (current_phase advance from 7.6 to 999; next_task to ifm-final-2 once that task's folder is authored; or current_phase to 999 + next_task to whatever Phase 999 task is pending)."

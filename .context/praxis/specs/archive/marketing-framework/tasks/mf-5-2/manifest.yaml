@@ -1,0 +1,14 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/session-skill.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts session-skill.md: phase-gated conversational flow (Load & Pre-fill → Judgment Interview → Close & Commit) with the tier argument paralleling bcf-5-4's operation-scoping; the pre-fill-then-human-judges rhythm comes from the brand category-retrospective donor"
+    - "Multi-pin cross-source parity table (bcf-5-3 bi-directional pinning pattern) embedded in the prompt: init Files 11+12 (review templates), File 7 (cycle.yaml), File 10 (log schema as pre-fill read surface), calendar-piece frontmatter, orchestrator completed:-keyed stub discrimination, and the Decisions line grammar as the producer schema for mf-6-1"
+    - "Five refusal branches: runner's B1-B4 plus tier-argument validation; closing sentence adapted to 'No review file was written.'"
+    - "Gap recovery pre-pinned: single-period close with a three-line gap summary inside ## Facts; no backfilled review files; no missed-period enumeration (debt-ledger prohibition is a contract row, not tone garnish)"
+    - "Stub/re-entry semantics pre-pinned: Phase 1 creates the period file (a stub until close); re-invocation against an existing stub resumes; close sets completed: + rating: which is also what closes the month's log (single-writer clarity — the review route never edits the log file)"
+    - "Evaluator Phase P uses unanchored greps for section-name parity per the codified anchored-vs-unanchored rule; Phase Po ACTIVE per spec convention; Phase A maps the contract (≤5+1 cap, facts-only pre-fill, close semantics, Decisions schema, gap recovery, stub re-entry)"
+    - "Documentation adapts deviation.md with standard-variant fallback; Step 3a expects 'no row closes' with A4/A5 accumulating evidence"

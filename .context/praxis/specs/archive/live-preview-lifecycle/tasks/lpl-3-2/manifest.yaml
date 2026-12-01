@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/audit.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "generator/prompt.md combines audit.md's no-fix / deliverable-IS-the-work-product discipline with the three-outcome A/B/C framing instanced as generator/architectural-question.md (from templates/generator/three-outcome-categorisation-context.md — the established instance name). The browser-driving procedure is inlined in the prompt rather than a separate audit-procedure.md; it is short enough that a runbook file would restate the prompt."
+    - "One deliberate exception to the spec's empty-context-array convention: generator/architectural-question.md is listed in the generator step's context array because the three-outcome framework's static-context file IS the prescribed mechanism (lesson three-outcome-diagnostic-framework, weight 4)."
+    - "Setup pre-pinned at task creation (maker-approved 2026-07-16): the diagnostic CREATES a throwaway premium-site page carrying a __global_wrapper__ reference plus one sibling normal section, and deletes it in cleanup — never mutates an existing page, because site DB state is not git-restorable and creation+deletion is the only clean restore path. Fixture-discovery and container-name-resolution disciplines carried from the phase-2 review's systemic corrections."
+    - "The task's two permitted file changes are the deliverable (a8-global-wrapper-findings.md at the spec root) and spec.md's AVL row A8 — the generator edits the row itself per the plan; the documentation step VERIFIES the row edit matches the recorded outcome rather than editing it."
+    - "evaluator adapts prompt-markdown-only.md: Phases S/P/Q plus the outcome-decision structural verification (heading literal + dual-recording deviations[0] flags) plus a scoped evidence-reproducibility check that re-executes the single decisive probe (fragments POST capture for the wrapper section). Phase Po skipped with the codified abbreviated rationale; Phases C/A/E/R not prescribed."
+    - "documentation uses the deviation variant: the outcome decision is deviations[0] with pre_approved: true, budget_counted: false; outcome C additionally surfaces the spec Review Trigger (human scope decision) to the orchestrator via the handoff and session prose."

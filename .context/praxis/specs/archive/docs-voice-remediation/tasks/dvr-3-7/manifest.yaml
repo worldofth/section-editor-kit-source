@@ -1,0 +1,14 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/product-docs-content.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts product-docs-content.md as a construction-aware voice-remediation LINE-EDIT: keeps truthfulness pin, Discipline 5, prose-only conventions; drops screenshot-manifest + source-of-definition disciplines. Cites sba-7-1's glyph-vs-prose discriminator (composition-diagram.md:177)."
+    - "Empty context[] + Mode-B runtime-read list (the five reference/ pages + changelog.mdx, voice-rulebook.md, voice.yaml, research §3/§4, base template). Line numbers/counts are hypotheses located live."
+    - "Special sites: changelog.mdx:21 `component-based section editor` retired-term reword (required, not A5, since it reconstructs the old name); changelog.mdx `## 1.0.0` heading (whose "current" suffix is em-dash-joined) becomes `## 1.0.0 (current)`. field-types-catalogue.mdx imports _generated fragments whose em dashes are Phase 2's, so do NOT edit them (check:field-reference would fail); route a live fragment em dash as a coordination note."
+    - "Same-basename hazard flagged: reference/cli.mdx and reference/sek-yml.mdx share filenames with defining-sections/ copies (dvr-3-3/3-4's); the prompt and evaluator both scope edits to the reference/ copies only."
+    - "Heightened truthfulness pin: reference/ is the most fact-dense tree (config keys, CLI flags, JSON-schema fields, defaults); the evaluator's Phase Q scrutinises these more closely than a prose page."
+    - "Evaluator uses prompt-markdown-only.md with docs-build as Phase 0 (documented override; lpl-5-1 precedent). Phase E runs the inventory-independent per-page em-dash sweep (with the field-types-catalogue transclusion caveat). Phase Q carries the meaning-preservation read (A1) and the heightened fact-density truthfulness check. Phase Po skipped with rationale. Working-directory literal: /data/projects/wp-component-editor/."
+    - "Documentation uses deviation.md; AVL Step 3a appends the last batch's partial A1 evidence but defers A1/A4/A5 whole-phase closure to dvr-3-review. Coordination-Note register available for a field-types-catalogue generated-fragment em dash."

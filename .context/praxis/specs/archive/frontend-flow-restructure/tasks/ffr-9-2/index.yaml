@@ -1,0 +1,37 @@
+task_id: ffr-9-2
+title: "Cross-spec reconciliation — restate the quality-floor↔framework relationship, reconcile acceptance across both specs, write the closure disposition"
+phase: 9
+
+pipeline:
+  - step: generator
+    optional: false
+    model: opus
+    prompt: generator/prompt.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    optional: false
+    model: sonnet
+    prompt: evaluator/prompt.md
+    context: []
+    dynamic:
+      handoffs: from:generator
+    handoff: handoffs/evaluator-result.md
+
+  - step: documentation
+    optional: false
+    model: haiku
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

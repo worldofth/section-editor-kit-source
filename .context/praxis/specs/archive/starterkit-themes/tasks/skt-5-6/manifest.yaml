@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts general.md for the final two section templates (find-us, callout) in the Fieldwork theme, each with the three-part header comment. Runtime-reads skt-5-5's generator-result handoff for the running convention pattern + theme state. This cluster closes two assumptions live."
+    - "A4 closure (find-us): the `map` field ({lat,lng,address}) renders STATICALLY via skt-5-1's static-map helper — no Google Maps JS, no API key at render. This is the live empirical test of A4 (static map from stored coordinates satisfies the showcase). `address` renders the formatted address block; both share the same lat/lng but are distinct fields per the vocabulary's block-11 disambiguation."
+    - "A8 closure (callout): block 12 is the reworked three-field set `sections` (restricted to cta-1 instances) + `shortcode` + `link` — global-section stays premium and is excluded (skt-4-1 A8 pre-approval). `embeddedCta` embeds the existing theme cta-1 section, reading its heading/description; `newsletterForm` (shortcode {tag,atts,content?}) expands via sek_text() -> do_shortcode(); `primaryLink` is the primary CTA button. This is the live browser test of whether block 12 holds without global-section (A8) against Callout.astro — a redesign is an accepted outcome if it doesn't."
+    - "sweep-table-in-handoff (weight 3) is load-bearing: callout's `embeddedCta` is a `sections` field (array of section instances, {handle,values:{...}}, accessed $instance['values']['heading']) — confirm against SectionsField.tsx and the kitchen-sink ksSections pattern; find-us has no loops but the map/address compound shapes must be verified. Embed the sweep table."
+    - "Evaluator adapts prompt.md: TS checks stripped; keeps lint-config + browser (parity with FindUs.astro/Callout.astro). Adds: an A4 dimension (grep the find-us render path for any maps.googleapis.com / key usage — there must be none), an A8 dimension (block 12 renders believably with the three-field set + embedded cta-1 + expanded shortcode), the stored-shape-parity dimension, and convention-adherence. Working directory substituted literally."
+    - "Documentation uses deviation.md and CLOSES A4 + A8 in the AVL if the browser evidence supports it (find-us renders static-map with no key; block 12 holds — or records a challenged/redesign outcome honestly). Also disposition the shortcode-route dependency (skt-1-3) that makes newsletterForm populate. Lessons: [sweep-table-in-handoff]."

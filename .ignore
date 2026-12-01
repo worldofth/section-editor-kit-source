@@ -1,0 +1,11 @@
+# ripgrep / Grep-tool visibility for the nested repos.
+#
+# docs-site/ and marketing-site/ are independent nested git repos, gitignored
+# by this monorepo (see .gitignore). ripgrep honours .gitignore, so a root
+# search with no path argument would silently skip both sites. These negations
+# re-include them for ripgrep and tools built on it. Git does not read .ignore,
+# so the monorepo still tracks nothing under either site. The sites' own
+# node_modules/, dist/ and .astro/ stay excluded by their nested .gitignore
+# files and the root node_modules/dist rules.
+!/docs-site/
+!/marketing-site/

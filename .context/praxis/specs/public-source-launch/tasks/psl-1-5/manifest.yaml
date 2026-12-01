@@ -1,0 +1,18 @@
+task_id: psl-1-5
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/refactor.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapted from refactor.md, pointing at its git-tracking annotation, directory git-mv mechanics, deletion-list-as-authorisation and interface-extension pre-sweep sections; the deletion list is explicit (GreyedOutTab and its test, upsell.ts, premium.yaml, psl-1-4's temporary import, both global-section flag constants and the 'global-sections' group)."
+    - "Generator model opus (task default_model opus; 8hr build split), a deliberate departure from the route's sonnet default."
+    - "Facts added at authoring from the live tree, beyond the plan: package-pro.mjs also requires dist/feature-flags.json (required list ~:321) and its comments claim Pro reads it; check-package-pro.test.ts writes it into a fixture; PRO/tests/AssetLoaderTest.php asserts manifest keys; src/types/index.ts carries Pro-only types beyond SectionDescentPath (MassMigrationPage, section_path), so Pro-only types are enumerated by consumer; tsconfig.app.json includes only src, so pro/vite.config.ts needs a type-check home; eslint lints **/*.{ts,tsx} so pro/ is linted by root lint; root Vitest include is **/*.test.* so pro/** is excluded explicitly."
+    - "Creates validation tokens test-pro and type-check-pro in commands.json (per the task index meta notes) and rewrites notes.build-profiles."
+    - "Generator self-runs gates under general.md's self-run exception (both release packagers change), including a source sweep and a free-dist bundle sweep with a premium positive control, the single vendor-react chunk check and a Pro-only CSS class proof (lesson build-input-set-is-what-the-toolchain-reads)."
+    - "Evaluator adapted from evaluator/prompt.md: the full validations list (eleven tokens) run sequentially, with a note that after P1 a bare npm run build is the free build (the template's 'npm run build only rebuilds premium' note is false from here); a restructure-completeness phase (moves with history, deletion list, source and bundle sweeps, one React instance, flags declared in both places, profiles collapsed, CSS input set, manifest keys, tokens); browser on the editor, insertion with readback, the four islands with island-chunk freshness, and live preview."
+    - "Documentation: standard.md (runtime switch kept), model sonnet for four diagram judgements; records A1's psl-1-5 share under a named heading for psl-1-6's flip."
+    - "Context delivery: Mode B (empty context[] plus an annotated runtime-read list)."
+    - "Round-1 fixes (task-creation-review-1.md): H7 21 field flags remain; M1 remove global-sections from free.yaml (the plugin throws unknown group); M2 the shared Vite module lives in free's tree and names nothing Pro; M3 comments naming moved modules ship in the unminified free dist and are reworded; L1 full paths in commands; L4 psl-1-2/psl-1-3 Pro PHP edits named; L7 pro/src/main.tsx imports Pro's stylesheet first; L9 cross-task reference removed."
+    - "Round-2 fixes (task-creation-review-2.md): R2-H2(d) the manifest-key sweep uses the full Pro plugin path."

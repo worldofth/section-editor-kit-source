@@ -1,0 +1,24 @@
+# Netlify build config for the standalone docs-site deploy (SEK docs: Astro +
+# Starlight).
+#
+# Deploy model: docs-site deploys as its OWN repo (it was extracted from the
+# wp-component-editor monorepo). This file therefore sits at the Netlify repo
+# root, and [build] carries NO `base` (a `base = "docs-site"` would make
+# Netlify look for a nested docs-site/docs-site, which does not exist in the
+# standalone repo). The site is self-contained: its design tokens and the
+# field-reference schema are committed copies inside src/, so the build reads
+# nothing outside this repo.
+#
+# Deploy-ready with NO accounts wired: no site ID, no team/account ID, no
+# secrets. No Netlify adapter: the site is fully static (astro build emits
+# dist/ as plain HTML/CSS/JS/assets), so `publish = "dist"` is the complete
+# deploy artefact.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Node version for the Netlify build; matches this repo's .nvmrc (v24.9.0),
+# which is kept in step with the monorepo root .nvmrc, so local and Netlify
+# builds run on the same Node.
+[build.environment]
+  NODE_VERSION = "24.9.0"

@@ -1,0 +1,91 @@
+# pds-4.5-3 probe (after the fix): real AdminPages render -> real client pre-mount path (jiti) -> real handleSubmission(); columns: top | repeater | tabs>tab | children inline
+--- analyse
+## SEC-wrapped: PARSE-EQUAL=YES leaks=none
+  K                            ok | ok | ok | ok
+  F auto-uuid                  ok | ok | ok | ok
+  F migration-path             ok | ok | ok | ok
+  F section-picker             ok | ok | ok | ok
+  F global-section             ok | ok | ok | ok
+  L2 auto-uuid+editor keys     ok | ok | ok | ok
+  R handle-ref children        ok | ok | ok | ok
+  M mixed children             ok | ok | ok | ok
+## SEC-flatmount: PARSE-EQUAL=YES leaks=none
+  K                            ok | ok | ok | ok
+  F auto-uuid                  ok | ok | ok | ok
+  F migration-path             ok | ok | ok | ok
+  F section-picker             ok | ok | ok | ok
+  F global-section             ok | ok | ok | ok
+  L2 auto-uuid+editor keys     ok | ok | ok | ok
+  R handle-ref children        ok | ok | ok | ok
+  M mixed children             ok | ok | ok | ok
+## SEC-unmounted: PARSE-EQUAL=YES leaks=none
+  K                            ok | ok | ok | ok
+  F auto-uuid                  ok | ok | ok | ok
+  F migration-path             ok | ok | ok | ok
+  F section-picker             ok | ok | ok | ok
+  F global-section             ok | ok | ok | ok
+  L2 auto-uuid+editor keys     ok | ok | ok | ok
+  R handle-ref children        ok | ok | ok | ok
+  M mixed children             ok | ok | ok | ok
+## PT-wrapped: PARSE-EQUAL=YES leaks=none
+  K                            ok | ok | ok | ok
+  F auto-uuid                  ok | ok | ok | ok
+  F migration-path             ok | ok | ok | ok
+  F section-picker             ok | ok | ok | ok
+  F global-section             ok | ok | ok | ok
+  L2 auto-uuid+editor keys     ok | ok | ok | ok
+  R handle-ref children        ok | ok | ok | ok
+  M mixed children             ok | ok | ok | ok
+## PT-flatmount: PARSE-EQUAL=YES leaks=none
+  K                            ok | ok | ok | ok
+  F auto-uuid                  ok | ok | ok | ok
+  F migration-path             ok | ok | ok | ok
+  F section-picker             ok | ok | ok | ok
+  F global-section             ok | ok | ok | ok
+  L2 auto-uuid+editor keys     ok | ok | ok | ok
+  R handle-ref children        ok | ok | ok | ok
+  M mixed children             ok | ok | ok | ok
+## PT-unmounted: PARSE-EQUAL=YES leaks=none
+  K                            ok | ok | ok | ok
+  F auto-uuid                  ok | ok | ok | ok
+  F migration-path             ok | ok | ok | ok
+  F section-picker             ok | ok | ok | ok
+  F global-section             ok | ok | ok | ok
+  L2 auto-uuid+editor keys     ok | ok | ok | ok
+  R handle-ref children        ok | ok | ok | ok
+  M mixed children             ok | ok | ok | ok
+
+# client stages (reconcile, migrateAfterReconcile, migrateFieldsLevel)
+SEC-wrapped: migrateAfterReconcile unchanged=True migrateFieldsLevel unchanged=True
+   top content: ['text:eyebrow', 'text:heading', 'repeater:features', 'hidden:sectionId', 'text:k_top', 'STUB:auto-uuid(uid_top)', 'STUB:migration-path(mig_top)', 'STUB:section-picker(pick_top)', 'STUB:global-section(glob_top)', 'STUB:auto-uuid(uidx_top)', 'children:kids_top', 'children:mix_top', 'repeater:rows', 'tabs:panels', 'children:members']
+   kids_top.childrenSections: ['ref:sek-hero']
+   mix_top.childrenSections: ['ref:sek-hero', 'child-section:card', 'ref:sek-feature-highlights']
+   rows.fields: ['text:cell', 'text:k_rep', 'STUB:auto-uuid(uid_rep)', 'STUB:migration-path(mig_rep)', 'STUB:section-picker(pick_rep)', 'STUB:global-section(glob_rep)', 'STUB:auto-uuid(uidx_rep)', 'children:kids_rep', 'children:mix_rep']
+   panels.one.fields: ['text:k_tab', 'STUB:auto-uuid(uid_tab)', 'STUB:migration-path(mig_tab)', 'STUB:section-picker(pick_tab)', 'STUB:global-section(glob_tab)', 'STUB:auto-uuid(uidx_tab)', 'children:kids_tab', 'children:mix_tab']
+   members.member.fields: ['text:name', 'text:k_ch', 'STUB:auto-uuid(uid_ch)', 'STUB:migration-path(mig_ch)', 'STUB:section-picker(pick_ch)', 'STUB:global-section(glob_ch)', 'STUB:auto-uuid(uidx_ch)', 'children:kids_ch', 'children:mix_ch']
+SEC-flatmount: migrateAfterReconcile unchanged=True migrateFieldsLevel unchanged=True
+   top content: ['text:eyebrow', 'text:heading', 'repeater:features', 'hidden:sectionId', 'text:k_top', 'STUB:auto-uuid(uid_top)', 'STUB:migration-path(mig_top)', 'STUB:section-picker(pick_top)', 'STUB:global-section(glob_top)', 'STUB:auto-uuid(uidx_top)', 'children:kids_top', 'children:mix_top', 'repeater:rows', 'tabs:panels', 'children:members']
+   kids_top.childrenSections: ['ref:sek-hero']
+   mix_top.childrenSections: ['ref:sek-hero', 'child-section:card', 'ref:sek-feature-highlights']
+   rows.fields: ['text:cell', 'text:k_rep', 'STUB:auto-uuid(uid_rep)', 'STUB:migration-path(mig_rep)', 'STUB:section-picker(pick_rep)', 'STUB:global-section(glob_rep)', 'STUB:auto-uuid(uidx_rep)', 'children:kids_rep', 'children:mix_rep']
+   panels.one.fields: ['text:k_tab', 'STUB:auto-uuid(uid_tab)', 'STUB:migration-path(mig_tab)', 'STUB:section-picker(pick_tab)', 'STUB:global-section(glob_tab)', 'STUB:auto-uuid(uidx_tab)', 'children:kids_tab', 'children:mix_tab']
+   members.member.fields: ['text:name', 'text:k_ch', 'STUB:auto-uuid(uid_ch)', 'STUB:migration-path(mig_ch)', 'STUB:section-picker(pick_ch)', 'STUB:global-section(glob_ch)', 'STUB:auto-uuid(uidx_ch)', 'children:kids_ch', 'children:mix_ch']
+SEC-unmounted: unmounted (no client stages)
+PT-wrapped: migrateAfterReconcile unchanged=True migrateFieldsLevel unchanged=True
+   top content: ['sections:content', 'text:k_top', 'STUB:auto-uuid(uid_top)', 'STUB:migration-path(mig_top)', 'STUB:section-picker(pick_top)', 'STUB:global-section(glob_top)', 'STUB:auto-uuid(uidx_top)', 'children:kids_top', 'children:mix_top', 'repeater:rows', 'tabs:panels', 'children:members']
+   kids_top.childrenSections: ['ref:sek-hero']
+   mix_top.childrenSections: ['ref:sek-hero', 'child-section:card', 'ref:sek-feature-highlights']
+   rows.fields: ['text:cell', 'text:k_rep', 'STUB:auto-uuid(uid_rep)', 'STUB:migration-path(mig_rep)', 'STUB:section-picker(pick_rep)', 'STUB:global-section(glob_rep)', 'STUB:auto-uuid(uidx_rep)', 'children:kids_rep', 'children:mix_rep']
+   panels.one.fields: ['text:k_tab', 'STUB:auto-uuid(uid_tab)', 'STUB:migration-path(mig_tab)', 'STUB:section-picker(pick_tab)', 'STUB:global-section(glob_tab)', 'STUB:auto-uuid(uidx_tab)', 'children:kids_tab', 'children:mix_tab']
+   members.member.fields: ['text:name', 'text:k_ch', 'STUB:auto-uuid(uid_ch)', 'STUB:migration-path(mig_ch)', 'STUB:section-picker(pick_ch)', 'STUB:global-section(glob_ch)', 'STUB:auto-uuid(uidx_ch)', 'children:kids_ch', 'children:mix_ch']
+PT-flatmount: migrateAfterReconcile unchanged=True migrateFieldsLevel unchanged=True
+   top content: ['sections:content', 'text:k_top', 'STUB:auto-uuid(uid_top)', 'STUB:migration-path(mig_top)', 'STUB:section-picker(pick_top)', 'STUB:global-section(glob_top)', 'STUB:auto-uuid(uidx_top)', 'children:kids_top', 'children:mix_top', 'repeater:rows', 'tabs:panels', 'children:members']
+   kids_top.childrenSections: ['ref:sek-hero']
+   mix_top.childrenSections: ['ref:sek-hero', 'child-section:card', 'ref:sek-feature-highlights']
+   rows.fields: ['text:cell', 'text:k_rep', 'STUB:auto-uuid(uid_rep)', 'STUB:migration-path(mig_rep)', 'STUB:section-picker(pick_rep)', 'STUB:global-section(glob_rep)', 'STUB:auto-uuid(uidx_rep)', 'children:kids_rep', 'children:mix_rep']
+   panels.one.fields: ['text:k_tab', 'STUB:auto-uuid(uid_tab)', 'STUB:migration-path(mig_tab)', 'STUB:section-picker(pick_tab)', 'STUB:global-section(glob_tab)', 'STUB:auto-uuid(uidx_tab)', 'children:kids_tab', 'children:mix_tab']
+   members.member.fields: ['text:name', 'text:k_ch', 'STUB:auto-uuid(uid_ch)', 'STUB:migration-path(mig_ch)', 'STUB:section-picker(pick_ch)', 'STUB:global-section(glob_ch)', 'STUB:auto-uuid(uidx_ch)', 'children:kids_ch', 'children:mix_ch']
+PT-unmounted: unmounted (no client stages)
+
+# R1 corpus (configToEditor -> editorToConfig, 45 files)
+equal=45 differ=0

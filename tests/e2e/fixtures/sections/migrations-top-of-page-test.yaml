@@ -1,0 +1,16 @@
+label: Migrations Top-of-Page Test
+handle: migrations-top-of-page-test
+templatePath: blocks.migrations-top-of-page-test
+category: content
+fields:
+  - label: Title Text
+    handle: title_text
+    type: text
+    description: Destination of the rename migration (ifm-7.6-2)
+  - label: Body
+    handle: body
+    type: textarea
+    description: Untouched control field
+migrations:
+  - from: old_title
+    to: title_text

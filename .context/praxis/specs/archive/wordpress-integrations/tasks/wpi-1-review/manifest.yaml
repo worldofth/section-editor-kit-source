@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Review prompt adapts phase-review.md by layering two Phase 1-specific appendices after Section 3 and before the final Recommendation: Appendix A (Composer Install Verification — re-runs the composer.json and composer.lock greps for the two new wpackagist entries, re-runs make wp plugin list --status=active against both Docker sites, audits the resolved CF7 version stays within the 6.1.* range that avoids PHP 8.3+) and Appendix B (Documentation Verification — confirms the new docker/README.md subsection covers the six required points with runnable commands and runs through it once as a fresh-clone-developer simulation). The three-section spine (Code Findings / Lesson Recommendations / Template Catalogue Recommendations) is preserved verbatim and each is equally prominent."
+    - "human-decision.md omits the Closure-Phase Sidebar (Phase 1 is not a closure phase). The three decision gates (code findings, lessons, template catalogue) survive intact; the appendices feed Decision 1 with the load-bearing composer + docs verifications."
+    - "review-fix.md uses the template generically; the orchestrator passes the human-decision handoff at dispatch time per the semantic-drift compensation pattern documented in the create-next-task skill. Phase 1 review-fix scope is bounded: likely findings are (a) a version-pin drift in composer.json that needs tightening, (b) a missing point in the docs subsection, (c) an inaccurate command shape in the docs. Inline fixes are the default; no task creation expected."
+    - "documentation/prompt.md adapts documentation/review.md to advance current_phase from 1 to 2 on APPROVE (Phase 2 is SectionRenderService extraction) and to set next_task to wpi-2-1."
+    - "Working-directory placeholder substituted with literal /data/projects/wp-component-editor/."

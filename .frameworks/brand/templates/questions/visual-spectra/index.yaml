@@ -1,0 +1,52 @@
+total_questions: 6
+weight_scale: "1-5 (1=emerging, 2=repeated, 3=established, 4=core, 5=fundamental)"
+
+framework_id: visual-spectra
+framework_category: visual
+coverage_lenses:
+  - axis-positions
+  - directional-space
+  - tension-notes
+
+questions:
+  - id: warm-cool-axis-position
+    weight: 2
+    lens: axis-positions
+    status: active
+    summary: "Surfaces the brand's position on the warm-to-cool axis with anchoring rationale and a named percentage estimate"
+    file: warm-cool-axis-position.md
+
+  - id: geometric-organic-axis-position
+    weight: 2
+    lens: axis-positions
+    status: active
+    summary: "Surfaces the brand's form-vocabulary position on the geometric-to-organic axis with rationale"
+    file: geometric-organic-axis-position.md
+
+  - id: restrained-expressive-axis-position
+    weight: 2
+    lens: axis-positions
+    status: active
+    summary: "Surfaces the brand's position on the restrained-to-expressive axis, where aspiration and category context often diverge"
+    file: restrained-expressive-axis-position.md
+
+  - id: dense-open-axis-position
+    weight: 2
+    lens: axis-positions
+    status: active
+    summary: "Surfaces the brand's density-register position on the dense-to-open axis with rationale"
+    file: dense-open-axis-position.md
+
+  - id: axis-set-as-coordinate-reading
+    weight: 2
+    lens: directional-space
+    status: active
+    summary: "Reads the full axis-position set as a coherent visual character, surfacing what the coordinate set implies about the brand's design register"
+    file: axis-set-as-coordinate-reading.md
+
+  - id: opposing-dimension-tension-mapping
+    weight: 2
+    lens: tension-notes
+    status: active
+    summary: "Identifies axes where the primary and secondary Aaker dimensions pull in opposite directions and names the productive tension"
+    file: opposing-dimension-tension-mapping.md

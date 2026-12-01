@@ -1,0 +1,17 @@
+entries:
+  - step: generator
+    file: generator-result-1.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-04-27T13:53:24Z
+  - step: evaluator
+    file: evaluator-result-1.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-04-27T13:58:27Z
+    orchestrator_override: "Verdict iterate based on S5/Q4 false-positive: evaluator detected handoffs/index.yaml in diff but that file is written by orchestrator per work-next protocol step F, not by generator. Generator's two-file scope was respected. Override to pass; proceeding to documentation. Template refinement (evaluator prompt should exclude handoffs/index.yaml from diff scope) noted for future spec."
+  - step: documentation
+    file: documentation-result-1.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-04-27T14:00:09Z

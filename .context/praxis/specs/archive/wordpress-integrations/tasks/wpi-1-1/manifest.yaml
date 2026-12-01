@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapts general.md to a small surgical-edit-plus-CLI-invocation shape: edit site/composer.json's require block to add wpackagist-plugin/contact-form-7:^6.1 and wpackagist-plugin/wordpress-seo:^27.6, run composer install (which updates composer.lock), then invoke make wp SITE=free / SITE=premium plugin activate for both plugins on both Docker sites. The deliverable is the composer.json + composer.lock diff plus textual evidence of WP-CLI activation; plugin files themselves land under web/app/plugins/{name}/ and remain gitignored per the installer-paths block at composer.json lines 58-63."
+    - "Evaluator uses markdown-only variant (prompt-markdown-only.md) because the task's validations array is empty. The deliverable is configuration JSON plus a lockfile and CLI-invocation evidence; no automated check (type-check, lint, test, build) applies. Phase S verifies the two new require entries are present and the lockfile carries matching entries. Phase Po is skipped with documented rationale: composer.json is the Bedrock template's per-project manifest carrying this project's identity (name, description, repositories); portability is not a goal for this file."
+    - "Documentation uses standard.md; no deviation expected for a deterministic composer edit + CLI activation. The documentation step records the composer.json + composer.lock diff and the per-site plugin-list output as the validation surface."
+    - "Working-directory placeholder substituted with literal /data/projects/wp-component-editor/."
+    - "No static context files placed in the task folder: the live composer.json, the docker/README.md WP-CLI patterns, and .context/praxis/config/commands.json carry the canonical references the generator needs to read at runtime; duplicating any of them as static context would risk drift."

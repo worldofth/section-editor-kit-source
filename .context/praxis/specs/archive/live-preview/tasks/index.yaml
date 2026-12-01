@@ -1,0 +1,384 @@
+spec: live-preview
+created: 2026-03-09T00:00:00Z
+current_phase: 7
+
+meta:
+  total_tasks: 25
+  phases:
+    - phase: 1
+      title: Prerequisites
+    - phase: 2
+      title: Split Layout
+    - phase: 3
+      title: Preview Controller
+    - phase: 4
+      title: Preview JS
+    - phase: 5
+      title: Live Update Pipeline
+    - phase: 6
+      title: Scroll-to-Section
+    - phase: 7
+      title: Integration Testing and Polish
+  rules:
+    - Avoid deleting or editing tests without understanding their purpose
+    - Do not mark passes without actually running validation
+    - Update status immediately after completing task
+    - When reality pushes back, explore before correcting
+    - Tasks can be restructured if learning reveals better approach
+    - Phase 3 is a feasibility decision point — if full-page rendering fails, document what happened and escalate
+    - Browser testing must target WordPress admin, not the dev harness
+  deviation_tracking:
+    expected_per_10_tasks: 4
+    current_count: 6
+    tasks_with_deviations: [lp-1-3, lp-2-1, lp-5-3, lp-5-4, lp-5-5, lp-7-2]
+
+tasks:
+  # Phase 1: Prerequisites
+  - id: lp-1-1
+    title: Add preview and previewDebounce to TypeScript config types and JSON schema
+    phase: 1
+    status: passed
+    complexity: 1hr
+    dependencies: []
+    validations: [type-check, lint]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  - id: lp-1-2
+    title: Pass preview config through ConfigLoader and add unit tests
+    phase: 1
+    status: passed
+    complexity: 2hr
+    dependencies: [lp-1-1]
+    validations: [type-check, test, php-test]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  - id: lp-1-3
+    title: Style theme header with Tailwind nav bar
+    phase: 1
+    status: passed
+    complexity: 1hr
+    dependencies: []
+    validations: [browser]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations:
+      - session: session-002
+        type: implementation_approach
+        description: Added CSS @apply rules in app.css for wp_nav_menu-generated links and container=>false param, since WordPress-generated nav markup cannot receive Tailwind classes from the Blade template
+
+  # Phase 2: Split Layout
+  - id: lp-2-1
+    title: Create split layout container in AppContent
+    phase: 2
+    status: passed
+    complexity: 2hr
+    dependencies: [lp-1-1]
+    validations: [type-check, lint, build, browser]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/overall-architecture.md]
+    deviations:
+      - session: session-004
+        type: implementation_approach
+        description: Added preview:true and previewDebounce:500 to main.yaml because the YAML config did not already have the preview flag set, which was needed to trigger the split layout in WordPress admin
+
+  - id: lp-2-2
+    title: Create PreviewPanel component with iframe management
+    phase: 2
+    status: passed
+    complexity: 2hr
+    dependencies: [lp-2-1]
+    validations: [type-check, test]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  # Phase 3: Preview Controller
+  - id: lp-3-1
+    title: Register preview rewrite endpoint and route handler
+    phase: 3
+    status: passed
+    complexity: 2hr
+    dependencies: [lp-1-2]
+    validations: [php-test]
+    requires_human_review: true
+    failure_count: 1
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  - id: lp-3-2
+    title: Implement full-page rendering with substituted section data
+    phase: 3
+    status: passed
+    complexity: 4hr
+    dependencies: [lp-3-1]
+    validations: [php-test, browser]
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  - id: lp-3-3
+    title: Implement fragment rendering for incremental updates
+    phase: 3
+    status: passed
+    complexity: 2hr
+    dependencies: [lp-3-2]
+    validations: [php-test]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  - id: lp-3-4
+    title: Add PHP tests for preview controller
+    phase: 3
+    status: passed
+    complexity: 2hr
+    dependencies: [lp-3-3]
+    validations: [php-test]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  # Phase 4: Preview JS
+  - id: lp-4-1
+    title: Create preview JS entry point and postMessage listener
+    phase: 4
+    status: passed
+    complexity: 2hr
+    dependencies: [lp-3-1]
+    validations: [type-check, build, test]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  - id: lp-4-2
+    title: Add navigation prevention and scroll handling
+    phase: 4
+    status: passed
+    complexity: 1hr
+    dependencies: [lp-4-1]
+    validations: [test]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  - id: lp-4-3
+    title: Enqueue preview JS in controller response
+    phase: 4
+    status: passed
+    complexity: 1hr
+    dependencies: [lp-4-1, lp-3-2]
+    validations: [php-test, browser]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  # Phase 5: Live Update Pipeline
+  - id: lp-5-1
+    title: Extend getDirtySectionsSince for bidirectional watermark tracking
+    phase: 5
+    status: passed
+    complexity: 2hr
+    dependencies: []
+    validations: [type-check, test]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  - id: lp-5-2
+    title: Create usePreview hook for debounce and update orchestration
+    phase: 5
+    status: passed
+    complexity: 2hr
+    dependencies: [lp-5-1, lp-2-2]
+    validations: [type-check, test]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  - id: lp-5-3
+    title: Implement initial preview load via full-page POST
+    phase: 5
+    status: passed
+    complexity: 2hr
+    dependencies: [lp-5-2, lp-4-3]
+    validations: [type-check, browser]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations:
+      - session: session-015
+        type: implementation_approach
+        description: Used fetch() + document.write() instead of hidden form or blob URL because forms cannot send X-WP-Nonce header and blob URLs create opaque origins that break preview.ts fragment fetches
+
+  - id: lp-5-4
+    title: Wire debounce updates to fragment replacement
+    phase: 5
+    status: passed
+    complexity: 2hr
+    dependencies: [lp-5-3]
+    validations: [type-check, browser]
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/overall-architecture.md, architecture/crud-operations.md]
+    deviations:
+      - session: session-016
+        type: technical_constraint
+        description: Added enabled option to usePreview hook because React hooks cannot be conditional but the hook's effects must be inert when preview is disabled or there is no postId
+
+  - id: lp-5-5
+    title: Fix full-page preview rendering to use correct page template
+    phase: 5
+    status: passed
+    complexity: 2hr
+    dependencies: [lp-5-4]
+    validations: [php-test, browser]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations:
+      - session: session-017
+        type: implementation_approach
+        description: Used view()->share() to pass validated preview sections directly to Blade templates, bypassing fragile get_the_ID() override-key matching that failed in Sage/Acorn rendering context
+
+  - id: lp-5-6
+    title: Implement section topology management (add, remove, reorder) in live preview
+    phase: 5
+    status: passed
+    complexity: 4hr
+    dependencies: [lp-5-5]
+    validations: [type-check, test, php-test, browser]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  - id: lp-5-7
+    title: Fix navigation prevention in preview iframe
+    phase: 5
+    status: passed
+    complexity: 1hr
+    dependencies: [lp-5-5]
+    validations: [type-check, test]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  # Phase 6: Scroll-to-Section
+  - id: lp-6-1
+    title: Detect accordion open and send scroll message
+    phase: 6
+    status: passed
+    complexity: 1hr
+    dependencies: [lp-5-6]
+    validations: [type-check, test, browser]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  - id: lp-6-2
+    title: Handle scroll timing with in-flight renders
+    phase: 6
+    status: superseded
+    complexity: 1hr
+    dependencies: [lp-6-1, lp-4-2]
+    validations: [test]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: Already implemented in preview.ts during lp-4-2 (queuedScrollTarget + flushQueuedScroll pattern)
+    diagrams: []
+    deviations: []
+
+  # Phase 7: Integration Testing and Polish
+  - id: lp-7-1
+    title: End-to-end browser tests for the complete preview cycle
+    phase: 7
+    status: passed
+    complexity: 4hr
+    dependencies: [lp-6-1, lp-5-7]
+    validations: [browser]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  - id: lp-7-2
+    title: Edge case handling (empty state, missing templates, mixed structural ops)
+    phase: 7
+    status: passed
+    complexity: 2hr
+    dependencies: [lp-7-1]
+    validations: [type-check, test, browser]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations:
+      - session: session-022
+        type: implementation_approach
+        description: Improved error fragment output format (visible divs with CSS class) instead of adding redundant View::exists() check, since try/catch already handled missing template detection
+
+  - id: lp-7-3
+    title: Performance profiling and feasibility evaluation
+    phase: 7
+    status: passed
+    complexity: 2hr
+    dependencies: [lp-7-1]
+    validations: [browser]
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  - id: lp-7-4
+    title: Polish and cleanup
+    phase: 7
+    status: passed
+    complexity: 1hr
+    dependencies: [lp-7-2, lp-7-3]
+    validations: [type-check, lint, test, build, php-test]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []

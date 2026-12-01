@@ -1,0 +1,32 @@
+# Agent Git Discipline: Subagents Must Not Run `git commit`
+
+**What we learned**: Across the work-next SKILL pipeline — generator, evaluator, documentation, review-fix, in both sequential and parallel modes — the orchestrator owns every git operation: `add`, `commit`, `stash`, `rebase`, `merge`. Subagents do file edits and report via handoff. When a subagent runs `git commit` itself, the orchestrator's later commit either splits the task across multiple SHAs (parallel mode) or no-ops with "nothing to commit" because the agent already committed (sequential mode). Either way, the audit trail and commit-message authorship drift from the contract.
+
+**Origin story**: Three documented breaches inside the premium-architecture-and-section-tools spec, all on 2026-04-29:
+
+1. **pa-1-3 generator (sonnet, parallel mode)** — ran `git commit` in its worktree after `composer update` regenerated `composer.lock` and the vendor symlink. Worktree landed two commits instead of one (`641771d8` generator's checkpoint + `b4f45481` orchestrator's bookkeeping); commit messages don't match.
+
+2. **pa-1-review documentation (haiku, sequential mode)** — ran `git commit` after writing the session file + handoff index updates + everything that the review-fix step left in the working tree. The orchestrator's intended commit step was pre-empted; the recorded commit author is haiku 4.5 instead of the orchestrator's current model. Commit content (`235b1003`) was correct, but the agent had no business deciding what to include or what message to write.
+
+3. **(Earlier in the same session)** The pa-1-3 documentation handoff hard-coded `Co-Authored-By: Claude Haiku 4.5` even though the orchestrator was running opus and would have used the orchestrator's own footer. Same root cause: agents don't know their position in the pipeline and over-step.
+
+**When it applies**:
+- Any subagent role: generator, evaluator, documentation, review, review-fix, human-decision-result-writer.
+- Any agent model class: sonnet, haiku, opus. Opus is not better-disciplined here; haiku is the most frequent offender because it's used for documentation and reads "advance the task to passed" as licence to commit.
+- Both sequential and parallel modes.
+- Tasks where the agent has run a long-running command (composer install, npm install, schema generation) and feels an instinct to "checkpoint progress" before its time slot ends.
+
+**Operational fix** (apply when revising prompt templates):
+- **Generator/evaluator/review-fix prompt templates**: include the literal directive: "Do NOT run `git commit`, `git add`, `git stash`, `git rebase`, or `git merge`. The orchestrator owns all git operations. Leave your changes uncommitted in the working tree and report what you did via the handoff. If you feel an urge to checkpoint mid-task, write the rationale to your handoff or process-reflection file instead."
+- **Documentation prompt template**: same directive, plus an explicit example showing that the documentation agent's job is to write the session `.md`, update `progress/index.yaml` and `tasks/index.yaml`, and emit a handoff containing the recommended commit message — but **not** to run the commit itself.
+- **Orchestrator post-step check**: after every subagent returns, compare HEAD before/after the dispatch via `git rev-parse HEAD`. If HEAD advanced, that's a contract breach: decide whether to keep the agent-authored commit or `git reset --soft HEAD~1` and re-commit with the orchestrator's authorship/message. Right now this is detected ad-hoc by reading the agent's narration.
+- **Per-dispatch hardening**: the orchestrator was passing "Do NOT run `git commit` or `git stash`" in the dispatch prompt for some calls in this session. It worked for the pa-1-4 / pa-1-5 / pa-1-6 generators but not for the pa-1-3 generator (which received a more loosely-worded prompt) and not for the pa-1-review documentation agent (which was dispatched without that line at all). **Always include the directive on every dispatch.**
+
+**Counter-examples**:
+- Tasks that only edit files: harmless even without the directive — the agent has nothing to commit because it didn't run `git`.
+- Tasks where the agent legitimately has to inspect git state (`git -C <worktree> status`, `git log --oneline`): read-only operations are fine and sometimes necessary.
+- **Fenced rehearsal exception** (write-capable git in scratch only): a subagent MAY run write-capable git (`init`, `add`, `commit`, `clone`) when, and only when, every such call targets a throwaway `mktemp -d` directory that is asserted to lie OUTSIDE the project repo with `realpath` (abort if the resolved path is under the repo root), every call uses `git -C <scratch-path>` (never a bare `git` relying on cwd), and `git -C <scratch-path> rev-parse --show-toplevel` is asserted to equal the scratch path before any `add`/`commit`. The scratch directory is deleted afterwards. This lets a generator/evaluator/verifier rehearse an irreversible git operation (e.g. a repo extraction) or prove a standalone build from a fresh clone, without ever touching the project's own repos, which stay orchestrator-only. Origin: marketing-site ms-8-2, where the generator's rehearsal script, the evaluator's independent re-run and the post-extraction verifier all used this fence with zero breaches (nested reflogs showed exactly one orchestrator-made `commit (initial)` each; the monorepo reflog only orchestrator task commits); ms-8-review confirmed it (Section 2).
+
+**Validation**: 3 documented breaches in 1 session (production runs, not test fixtures). The fenced rehearsal exception was exercised by three agents in marketing-site ms-8-2 with zero breaches. It then carried an irreversible operation in go-live gl-7-2: the generator's and evaluator's release-mirror rehearsal ran inside the fence, HEAD stayed at `c8f19ea0` through both steps, and the reflog showed only the five orchestrator commits of the phase, while the maker ran every push, signature and tag (go-live phase-7-review Section 2, raised from weight 3 to 4). Severity per individual breach is low to medium (the work still ships), but the cumulative effect is audit-trail erosion — commit authorship and per-task atomicity are part of the praxis contract for a reason.
+
+**Status**: Documented 2026-04-29 across both modes. Replaces the narrower `parallel-mode-debt-generator-auto-commit` lesson originally written for parallel mode only.

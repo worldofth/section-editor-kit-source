@@ -1,0 +1,33 @@
+task_id: e2e-7.5-3
+title: "Author tests/e2e/fixtures/post-types/global.yaml + verify premium PHPUnit compatibility; un-skip Chain 5 globals (premium); resolve C1"
+phase: 7.5
+
+pipeline:
+  - step: generator
+    prompt: generator/prompt.md
+    model: sonnet
+    context:
+      - generator/c1-finding-and-globals-fixture-shape.md
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    prompt: evaluator/prompt.md
+    model: sonnet
+    dynamic:
+      handoffs: from:generator
+    handoff: handoffs/evaluator-result.md
+
+  - step: documentation
+    prompt: documentation/prompt.md
+    model: haiku
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

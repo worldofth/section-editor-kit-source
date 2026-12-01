@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/refactor.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapts refactor.md: adds explicit 'Scope Decision — compound-fields group narrowing' section (the load-bearing decision; group currently bundles 5 fields, only 2 are in-scope for free), adds cross-source synchronisation deliverables (coverage table, spec.md data-model table at lines 138-141, prevention diagram), adds predecessor-scaffolding-cleanup audit grep, adds feature-flag-constants-live-in-two-places verification, expands What Stays clause with 8 remaining premium YAMLs enumerated"
+    - "Evaluator adapts prompt.md: strips PHP test gate (no PHP edits), strips Playwright-dispatch flavour (agent-browser is the browser-gate per live-user-reproductions lesson), strips XSS / portal-container audits (no Radix overlays touched). Adds task-specific A.1-A.7 audits: group-narrowing verification, YAML migration completeness (git-history preservation), coverage table parity, spec data-model parity, predecessor-scaffolding cleanup, feature-flag constants parity, out-of-scope guard"
+    - "Evaluator adopts dual-site asymmetric browser scenario (free site → confirm 3 reclassified types APPEAR + 8 still-premium DO NOT appear; premium site → confirm all 14 appear). Same shape as ftc-5-1 but inverted direction for the 3 reclassified types"
+    - "Documentation adapts standard.md: no new A-rows expected (spec assumptions A1-A7 all resolved by prior phases); the spec.md data-model table update at lines 136-143 (Free/pro YAML topology subsection: heading line 136, table 138-141, prose 143) is treated as a documentation deliverable (Step 3aa clause), not an A-row update. Diagrams handling explicit for field-type-coverage.md and field-type-addition-surface.md per task index entry"
+    - "No static context files placed in the task folder — every file the generator touches (build-profiles/*.yaml, vite-plugins/feature-flags.ts, 3 YAMLs, coverage table, spec.md, prevention diagram) is a canonical project file at a stable path; runtime Read is safer than a static snapshot, matching the pattern established by ftc-5-1 and ftc-7-1"

@@ -1,0 +1,160 @@
+{
+  "spec": "yaml-schema",
+  "total_sessions": 16,
+  "last_session": 16,
+  "task_references": {
+    "ys-2-3": [
+      5,
+      7
+    ],
+    "ys-3-1": [
+      7
+    ]
+  },
+  "sessions": [
+    {
+      "number": 1,
+      "timestamp": "2026-03-02T12:00:00Z",
+      "task_id": "ys-1-1",
+      "task_title": "Add JSDoc to basic option interfaces (NumberFieldOptions through IconFieldOptions)",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-001.md"
+    },
+    {
+      "number": 2,
+      "timestamp": "2026-03-02T12:30:00Z",
+      "task_id": "ys-1-2",
+      "task_title": "Add JSDoc to compound field and layout option interfaces",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-002.md"
+    },
+    {
+      "number": 3,
+      "timestamp": "2026-03-02T13:00:00Z",
+      "task_id": "ys-1-3",
+      "task_title": "Add JSDoc to Google Maps and WordPress option interfaces",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-003.md"
+    },
+    {
+      "number": 4,
+      "timestamp": "2026-03-02T13:30:00Z",
+      "task_id": "ys-1-4",
+      "task_title": "Add PostTypeConfig type and enrich SectionConfig/BaseFieldConfig JSDoc with examples",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-004.md"
+    },
+    {
+      "number": 5,
+      "timestamp": "2026-03-02T10:30:00Z",
+      "task_id": "ys-2-1",
+      "task_title": "Install ts-json-schema-generator and generate initial component schema",
+      "status": "passed",
+      "type": "deviation",
+      "file": "session-005.md"
+    },
+    {
+      "number": 6,
+      "timestamp": "2026-03-02T10:33:07.592Z",
+      "task_id": "pause",
+      "task_title": "",
+      "status": "passed",
+      "type": "pause",
+      "file": "session-006.md"
+    },
+    {
+      "number": 7,
+      "timestamp": "2026-03-02T11:00:00Z",
+      "task_id": "ys-2-2",
+      "task_title": "Generate post-type schema and verify both schemas against existing configs",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-007.md"
+    },
+    {
+      "number": 8,
+      "timestamp": "2026-03-02T12:00:00Z",
+      "task_id": "ys-2-3",
+      "task_title": "Schema post-processing and freshness check script",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-008.md"
+    },
+    {
+      "number": 9,
+      "timestamp": "2026-03-02T13:00:00Z",
+      "task_id": "ys-3-1",
+      "task_title": "Create VS Code workspace settings and extension recommendations",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-009.md"
+    },
+    {
+      "number": 10,
+      "timestamp": "2026-03-02T15:00:00Z",
+      "task_id": "ys-3-2",
+      "task_title": "Verify and adjust schema for YAML extension autocomplete quality",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-010.md"
+    },
+    {
+      "number": 11,
+      "timestamp": "2026-03-02T16:00:00Z",
+      "task_id": "ys-4-1",
+      "task_title": "Install Ajv dependencies and create linter script structure",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-011.md"
+    },
+    {
+      "number": 12,
+      "timestamp": "2026-03-02T17:00:00Z",
+      "task_id": "ys-4-2",
+      "task_title": "Implement Ajv validation with better-ajv-errors formatting",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-012.md"
+    },
+    {
+      "number": 13,
+      "timestamp": "2026-03-02T18:30:00Z",
+      "task_id": "ys-4-3",
+      "task_title": "Add npm scripts and validate all existing configs",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-013.md"
+    },
+    {
+      "number": 14,
+      "timestamp": "2026-03-02T19:45:00Z",
+      "task_id": "ys-5-1",
+      "task_title": "Create test fixture configs (valid and invalid)",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-014.md"
+    },
+    {
+      "number": 15,
+      "timestamp": "2026-03-02T20:10:00Z",
+      "task_id": "ys-5-2",
+      "task_title": "Write linter unit tests",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-015.md"
+    },
+    {
+      "number": 16,
+      "timestamp": "2026-03-02T21:00:00Z",
+      "task_id": "ys-5-3",
+      "task_title": "Schema freshness test and final pipeline verification",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-016.md"
+    }
+  ]
+}

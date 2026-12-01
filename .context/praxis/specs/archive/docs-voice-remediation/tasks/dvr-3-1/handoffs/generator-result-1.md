@@ -1,0 +1,71 @@
+# Generator Result: dvr-3-1 (remediate index.mdx + getting-started, 3 pages)
+
+## What was implemented
+
+A construction-aware voice line-edit across the three named docs-site pages: `docs-site/src/content/docs/index.mdx`, `docs-site/src/content/docs/getting-started/install.mdx`, and `docs-site/src/content/docs/getting-started/your-first-section.mdx`. Every U+2014 em dash in body prose, headings, frontmatter `title`/`description`, JSX card `title=` attributes, and image alt text was resolved by construction (appositive/parenthetical → parentheses; explanatory/summarizing → colon or full stop; emphatic interruption → parentheses or recast), never by a blind comma swap. `your-first-section.mdx`'s five `## Step N — ...` headings converted to the `## Step N: ...` colon form. `index.mdx`'s meta `description` was reworded off the retired "WordPress component editor" phrasing onto the terminology bank's `section` primitive, modeled on the page's own hero tagline. No product code, config, or generated fragment was touched; this is a punctuation/word-choice line-edit under the truthfulness pin, not a rewrite.
+
+## Files changed
+
+- `/data/projects/wp-component-editor/docs-site/src/content/docs/index.mdx` — em-dash count 3 → 0; frontmatter `description` reworded to drop the retired "component editor" phrasing; two JSX `LinkCard` `title=` attributes (`3. Defining Sections`, `4. Editing`) converted from em-dash to colon form; one body-prose em dash split into two sentences.
+- `/data/projects/wp-component-editor/docs-site/src/content/docs/getting-started/install.mdx` — em-dash count 11 → 0; frontmatter `description` em dash converted to colon; five explanatory constructions converted to colons; three appositive/list constructions converted to parentheses.
+- `/data/projects/wp-component-editor/docs-site/src/content/docs/getting-started/your-first-section.mdx` — em-dash count 32 → 0 (largest batch, matching the task's worst-offender hypothesis); five `## Step N —` headings converted to `## Step N:`; the "config / template / registration" definition-list em dashes converted to parentheses (config, template) and a colon (registration); one embedded YAML `description:` field recast (not just punctuation-swapped, see Deviations); one image alt-text em dash converted to colon; the remaining explanatory/appositive body-prose em dashes converted construction-aware to colons or parentheses.
+
+## Deviations
+
+No deviations from the task's approach; five conversions forced a genuine sentence restructure rather than a clean punctuation swap (the A1 meaning-preservation evidence the task asked me to surface), and one judgment call on a WordPress product-name term:
+
+1. **`your-first-section.mdx:24`** — `"These are the only prerequisites — there are no hidden ones:"` had two trailing punctuation marks in play (the em dash, then the list-introducing colon at the very end of the same logical unit). A colon-for-dash swap would have produced two colons doing different jobs in one sentence. Restructured into two sentences: `"These are the only prerequisites. There are no hidden ones:"` — the first sentence states the claim, the second (short) sentence protects the "no hidden ones" reassurance and still ends in the colon that introduces the bullet list below it. Meaning fully preserved: both original claims (this is the complete list; nothing is held back) survive as two sentences instead of one dash-joined sentence.
+
+2. **`your-first-section.mdx:50`** (inside the fenced `blocks/promo.yaml` example, a `description:` field value — prose inside a code block, not code syntax, per the task's scope note that YAML `description:` string values are in-scope prose) — `"A small promo band — headline plus a short intro paragraph."` A colon-for-dash swap risked an ambiguous second colon inside an unquoted YAML plain scalar already introduced by `description:`. Recast as a prepositional phrase instead: `"A small promo band with a headline and a short intro paragraph."` This is wording-level, not a mechanical punctuation swap, but the fact described (a promo band composed of a headline and an intro paragraph) is unchanged, and it now mirrors the identical phrasing used earlier in the page's own prose ("a small \"promo\" band with a headline and an intro paragraph," line 17-18), which increases internal consistency rather than reducing it.
+
+3. **`your-first-section.mdx:107`** — `"The same template in a Sage theme — Blade's unescaped \`{!! !!}\` because ..."` (a fragment leading into a fenced code block, itself ending in a colon). Recast with a connecting verb rather than a bare punctuation swap: `"The same template in a Sage theme, using Blade's unescaped \`{!! !!}\` because ..."` Preserves the exact technical claim (the Blade form uses unescaped output because `$sekAttr` and `sek_text()` are pre-escaped) while avoiding a second colon crowding the one that already introduces the code block.
+
+4. **`install.mdx:11-12`** — the two-dash appositive (`"...already wired — section configs, templates, and post-type configs all present — so you can open..."`) converted to parentheses required inserting a comma before "so" (`"...already wired (section configs, templates, and post-type configs all present), so you can open..."`) to keep the resulting sentence grammatical after the parenthetical closes. No fact changed; this is a punctuation-mechanics addition, not a meaning change.
+
+5. **Judgment call — `install.mdx:31`, "the block editor."** The rulebook bans `block` because it is "Gutenberg-owned" when used to name SEK's own primitive (SEK's primitive is `section`, never `block`). This sentence does the opposite: it names WordPress's own real product, the Gutenberg block editor, to say which native WordPress surface SEK replaces ("SEK only replaces the block editor for a post type when a config resolves for it"). This is accurate, necessary, and not a leak of the banned frame onto SEK's own vocabulary, so it was left as-is. Flagging explicitly since a naive banned-term grep matches the string `block`.
+
+No em dash observed in any imported generated fragment for these three pages (none of the three import a `_generated/*.mdx` fragment — confirmed by grep below), so there is no coordination note to raise for Phase 2 scope.
+
+## Coordination notes
+
+None. Confirmed via `rg -n "_generated|import.*fragment" <each page>` — no matches in any of the three pages; none of them import a generated field-reference fragment, so Phase 2's remediation boundary was never in play for this batch.
+
+## Acceptance Reasoning
+
+**Per-page em-dash sweep (inventory-independent completeness check, per `enumerate-then-reconcile-for-completeness-contracts`).** Ran both an `rg` literal-em-dash search and an independent Python `str.count('—')` pass per page (not anchored to the task-creation-time per-page counts, which were used only to size effort) so the zero-hit claim does not rest on walking the research audit's enumerated sites alone:
+
+```
+index.mdx                    U+2014 count: 0   (task-creation hypothesis: 3;   confirmed 3 live)
+install.mdx                  U+2014 count: 0   (task-creation hypothesis: 10;  confirmed 11 live via -o count)
+your-first-section.mdx       U+2014 count: 0   (task-creation hypothesis: 32;  confirmed 32 live via -o count)
+```
+Double-hyphen sentence-break check (` -- `) also ran per page: 0 hits in all three, both before and after editing (none of the three pages used that construction).
+
+**Banned-term grep (zero-hit evidence, prose only).** Ran `rg -ni` against the terminology bank's 19-term list (`solution|page builder|block|custom|content type|seamless|frictionless|effortless|easy|simple|powerful|robust|disrupt|revolutionary|game-changing|innovative|smart|clever`) plus a separate `component` check across all three pages post-edit:
+- `component`: 0 hits (the one required fix, `index.mdx:3`'s frontmatter description, is resolved — see Terminology below).
+- The 19-term bank: 1 nominal hit, `install.mdx:31` "the block editor" — reasoned as non-violation above (Deviations item 5): it names WordPress's own Gutenberg product, not SEK's primitive, and the rulebook's `component`/`block` bans exist specifically to keep SEK's own vocabulary off the retired/Gutenberg-owned frame, which this sentence does not do.
+- No `content type` anywhere in the three pages; `post type` is used exclusively and consistently, including in fresh text I authored (e.g., `install.mdx:31-32`'s colon-converted sentence still reads "a config resolves for it: a file for that post type...").
+
+**Terminology dispositions.**
+- `index.mdx:3` frontmatter `description`: `"Documentation for the Section Editor Kit (SEK) WordPress component editor."` → `"Documentation for Section Editor Kit (SEK), a config-driven section editor for WordPress."` This was the required fix named in the task (research section 4, `index.mdx:3`): the retired "WordPress component editor" framing is gone, replaced by the terminology bank's actual primitive (`section`) and modeled directly on the same page's own hero tagline (`"A config-driven section editor for WordPress."`, line 7), so the description now agrees with the page's own marketing copy rather than contradicting it.
+- No other `component` uses were found in these three pages (the research doc's two other `component` hits, `changelog.mdx:21` and the React-code-identifier borderline cases, are in different files, out of this task's three-page scope).
+
+**Heading-policy decisions (A4).**
+- `your-first-section.mdx`'s five `## Step N — ...` headings converted to `## Step N: ...`, with step text already sentence-case (`Write the config`, `Write the template`, `Register the handle`, `Add it in the editor`, `See it render`) — no capitalization changes needed beyond the dash-to-colon swap.
+- Kept capitalized (genuine product/IA labels, not generic prose): `index.mdx`'s seven-part-spine `LinkCard` titles (`1. Getting Started`, `2. Core Concepts`, `3. Defining Sections: for developers`, `4. Editing: for content editors`, `5. Schema Evolution`, `6. Reference`, `7. Changelog`) and the two track cards (`For developers → Defining Sections`, `For content editors → Editing`) — these name the documentation's own top-level IA parts/tracks, the same class of genuine label the rulebook's H2 exception covers (`Mass Migration`, `Inactive Fields`), not prose that happens to be capitalized. `WordPress`, `SEK`, `Sage`, `Blade` proper-noun casing (H5) was preserved everywhere it already appeared, unchanged.
+- All other headings across the three pages (`## Prerequisites`, `## Starter-kit path`, `## Plugin-only path`, `## Find your track`, `## The seven-part spine`) were already sentence-case at read time; no change needed.
+
+**Meaning-preservation basis for the five restructured lines** (see Deviations 1-5 above for the line-level reasoning): each restructure preserves the exact technical claim or reassurance of the original — no fact, step, path, attribute, or behavior was dropped or altered, only how the clauses are joined. The `promo.yaml` description recast (Deviation 2) and the Blade-template lead-in recast (Deviation 3) are wording-level changes, not simple punctuation swaps, and are called out explicitly per the task's A1 evidence requirement.
+
+**Truthfulness pin — facts preserved verbatim through every conversion.** Every signature, path, config key, CLI invocation, and behavior claim in the three pages is byte-identical to before editing except where the conversion touched punctuation or the two terminology/wording recasts named above. Concretely preserved verbatim: `blocks/<handle>.yaml` / `blocks/<handle>.php` paths and the `templatePath` dotted-path resolution rule; the `.sek.yml` `postTypes`/`sections` keys and their example values; `$data` / `$sekAttr` semantics (live-preview marker vs. empty string on the front end); the `sek_text()` / `sek_image()` / `icon()` helper names; the `_sek_data` post-meta storage claim; the `main.yaml` fallback-for-`page` rule; PHP 8.2+ and the starter-kit vs. plugin-only path distinctions; every code block (YAML, PHP, Blade) is untouched.
+
+**`docs-build` result.** `cd docs-site && npm run build` — exit 0. Build log: `[build] 32 page(s) built in 1.34s` / `[build] Complete!`, including `/index.html`, `/getting-started/install/index.html`, and `/getting-started/your-first-section/index.html` all emitted cleanly. Two pre-existing, unrelated warnings surfaced (`[WARN] [content] Entry docs → 404 was not found.` and `[WARN] [@astrojs/sitemap] The Sitemap integration requires the \`site\` astro.config option.`) — both are baseline conditions unrelated to the three edited pages (a missing `docs` content-collection 404 entry and a missing `site` key in `astro.config.mjs`), neither blocks the build (exit 0) nor touches this task's scope, so per `test-failures-never-out-of-scope` they were confirmed non-blocking rather than silently ignored.
+
+## Lessons applied
+
+- **`enumerate-then-reconcile-for-completeness-contracts`**: the task-creation-time em-dash counts (index.mdx 3, install.mdx 10, your-first-section.mdx 32) were used only to size effort, per the prompt's own framing. The actual completeness check was an inventory-independent live sweep run twice, once via `rg -o` byte-count per page and once via an independent Python `str.count('—')` pass, both landing at exactly 0 for all three pages post-edit — that zero-hit dual evidence is reproduced verbatim in the Acceptance Reasoning section above, not just claimed in prose. This also caught that the task-creation hypothesis for `install.mdx` (10, a line-count) undercounted the true occurrence count (11, since one line — `starterkit-classic — plain PHP templates, no build step —` — carries two em dashes on one line), confirming the live per-page sweep is the discipline that matters, not the audit's line-based hypothesis.
+- **`test-failures-never-out-of-scope`**: ran `docs-build` after all edits and confirmed exit 0 with 32 pages built before considering the task done; the two pre-existing warnings were investigated and confirmed unrelated/non-blocking rather than waved through as "baseline, not our fault."
+
+## Process reflection
+
+Written separately to `handoffs/process-reflection-generator.md`.

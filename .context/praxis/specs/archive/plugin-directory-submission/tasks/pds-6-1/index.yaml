@@ -1,0 +1,118 @@
+task_id: pds-6-1
+title: "Swap in the production docs/marketing domains (BLOCKED until domains are bought and sites live)"
+phase: 6
+
+# Pipeline shape: a main-thread domains gate first, then the standard
+# generator/evaluator loop, then documentation.
+#
+# `next: stop` (used below) is NOT a step id. It means: do what the decision
+# prescribes, then SKIP Task Completion (no documentation step, no status
+# change, and no commit except the rule (e) record commit described below) and SKIP the Continuation Logic (do not re-select a task,
+# even though next_task still names this one). End the turn and tell the
+# maker how the task resumes. failure_count is unchanged; nothing is counted.
+#
+# The gate is the task's own block (maker decision D1: the domains were not
+# bought at task creation). The orchestrator asks the maker for the URLs.
+# - `proceed`: both URLs supplied (plus an optional author URL) and both
+#   sites curl-checked 200. Recorded in handoffs/domains-result-<n>.md; the
+#   generator reads the URLs from there.
+# - `not-yet`: write no handoff, change no file; `next: stop`. The next
+#   work-next presents the gate again. Nothing else in Phase 6 can run
+#   meanwhile (pds-6-3 depends on this task); that is the intended block.
+# - `abort`: the maker drops the swap. Documentation records the task as
+#   failed with failure_count 3 (blocked), which also blocks pds-6-3,
+#   pds-6-4 and the phase review. The gate warns the maker of this.
+#
+# The gate opens once per task. When a run RESUMES this task (a domains-result
+# already exists, for example after a rule (e) stop below), the gate's
+# preflight skips it and the pipeline continues at the generator, unless the
+# maker asks to change a URL (the orchestrator then writes the next
+# domains-result-<n>.md first).
+#
+# Escalation channel (base/evaluator-first-pipeline.yaml rules (d) and (e)):
+# - (d) A generator result whose FIRST LINE is `decision: needed` stops the
+#   loop. Do not dispatch the evaluator. Present its `## For the human` block
+#   on the main thread and record the answer verbatim in
+#   handoffs/decision-<n>.md. Not counted toward the guardrail.
+# - If the answer can be applied inside this task (for example a corrected
+#   path), re-dispatch the generator.
+# - A header-URI escalation (a non-200 Plugin URI or Author URI) is applied
+#   through the domains-result, not the decision file: curl-check the maker's
+#   new URL as the gate does, write the next domains-result-<n>.md carrying
+#   the unchanged URLs forward, register it, then re-dispatch the generator.
+# - (e) If the answer is work outside this task (typically: fix a page on the
+#   docs site, a separate repo), `next: stop` after recording it. The
+#   generator escalates BEFORE editing anything (its Step 1), so the tree is
+#   clean. The next work-next resumes at the generator, which reads the
+#   decision and re-checks the links.
+# - Rule (e) here deliberately OVERRIDES base/evaluator-first-pipeline.yaml (e)
+#   ("never back at the stopped task; re-author its prompts"): the outside
+#   work is a docs-site page, outside this spec, and pds-6-1's own inputs
+#   do not change, so resuming at the generator is correct.
+# - On an (e) stop, commit the task's handoff records now (handoffs/*.md and
+#   handoffs/index.yaml only, staged by explicit path), as
+#   `[pds-6-1]: chore - Record escalation <n>`, so a long wait cannot lose
+#   them or let another run's commit sweep them up. A Step 1 escalation
+#   leaves no source edit. If an escalation comes later (Step 5) with source
+#   edits in the tree, do NOT commit them: tell the maker that they stay
+#   uncommitted until pds-6-1 resumes, and that no other work-next run should
+#   be started meanwhile. The resumed generator re-verifies them.
+# - On resume (in this session or a later one), continue every step's
+#   iteration number from handoffs/index.yaml (the highest existing number
+#   plus one), never from 1, so no earlier result is overwritten.
+# - An evaluator result carrying a `## Routing` section (a live link that
+#   broke after the generator checked it, or a mis-dispatch) is NOT counted.
+#   Route it as (d) and (e) say.
+# - A generator result starting `blocked: no domains-result` means the gate
+#   was skipped: run the gate.
+
+pipeline:
+  - step: domains
+    optional: false
+    type: human
+    prompt: domains/prompt.md
+    context: []
+    handoff: handoffs/domains-result.md
+    decisions:
+      proceed:
+        next: generator
+        description: The maker supplies the docs base URL and the marketing home URL (and optionally an author URL) and both sites curl 200. Recorded verbatim; the generator reads them from the handoff.
+      not-yet:
+        next: stop
+        description: The domains are not bought or the sites are not live. No handoff, no file change, no commit; skip task completion and continuation; the gate is presented again on the next work-next.
+      abort:
+        next: documentation
+        description: The maker drops the swap. Documentation records the task as failed, failure_count 3, with the maker's reason as last_failure_reason.
+
+  - step: generator
+    optional: false
+    model: sonnet
+    prompt: generator/prompt.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    optional: false
+    model: sonnet
+    prompt: evaluator/prompt.md
+    context: []
+    dynamic:
+      handoffs: all   # the evaluator needs the domains-result as well as the generator result
+    handoff: handoffs/evaluator-result.md
+
+  - step: documentation
+    optional: false
+    model: sonnet   # register work: flips A5, closes [pds-4-2 → pds-6-1], [pds-3-2 → pds-6-1], [pds-3-review → pds-6-1] across every copy
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

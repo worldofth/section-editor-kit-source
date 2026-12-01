@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md for a single-phase authorization review; the three-section spine (Code Findings / Lesson Recommendations / Template Catalogue Recommendations) is preserved verbatim and the pre-spine headers are kept."
+    - "Phase-1-specific concern layered as ONE appendix after Section 3 and before the Recommendation: 'Phase 1-Specific Analyses → Authorization Surface Audit' — a per-route capability matrix over all seven global-sections routes (raised vs untouched) with the test that pins each half. This operationalises the acceptance-criteria concern (both halves verified) without subordinating the spine. No Trust-Model appendix — this phase RAISES a capability, it does not weaken a render-time gate."
+    - "review-fix.md adaptation is minimal — the template is already generic; the human-decision handoff carries the scope so review-fix honours the recorded decisions rather than re-asking."

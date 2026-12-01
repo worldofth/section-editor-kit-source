@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/php-evaluator.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapts general.md for a git-mv file relocation (nine picker YAMLs pro -> free): embeds the move-don't-copy discipline (a copy makes AdminPages::loadFieldTypes overlay emit a collision warning + error-envelope entry when pro is active) and the git mv history-preservation requirement. Static context declined; AdminPages.php overlay read at runtime."
+    - "Evaluator adapts php-evaluator.md and additionally runs the lint:config:field-types mechanical check (a node/JS lint that validates both field-types dirs) alongside php-test; adds a git-mv R100 rename-detection check and the free-site browser check that the picker lists all nine. Container names sek_free_php_cli / sek_premium_php_cli (the template's wce_php_cli is stale for this project)."
+    - "Documentation uses standard.md."
+    - "Lesson premium-suite-default-test prescribed: make test must run both free and premium PHPUnit suites (the AdminPages overlay + collision path touches the free/premium contract)."

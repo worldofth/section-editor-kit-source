@@ -1,0 +1,195 @@
+spec: section-selector-enhancement
+created: 2026-03-18T00:00:00Z
+current_phase: 3
+
+meta:
+  total_tasks: 11
+  phases:
+    - phase: 1
+      title: Data Layer
+    - phase: 2
+      title: Grid View Enhancement
+    - phase: 3
+      title: List View and Toggle
+    - phase: 4
+      title: Integration Testing and Polish
+  rules:
+    - Avoid deleting or editing tests without understanding their purpose
+    - Do not mark passes without actually running validation
+    - Update status immediately after completing task
+    - When reality pushes back, explore before correcting
+    - Tasks can be restructured if learning reveals better approach
+  deviation_tracking:
+    expected_per_10_tasks: 2
+    current_count: 0
+    tasks_with_deviations: []
+
+tasks:
+  # Phase 1: Data Layer
+  - id: sse-1-1
+    title: "Add image and description to SectionConfig, regenerate schema"
+    phase: 1
+    folder: tasks/sse-1-1/
+    status: passed
+    complexity: 30min
+    dependencies: []
+    validations: [type-check, lint, test, build]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: sse-1-2
+    title: "Add image URLs and descriptions to dev YAML configs"
+    phase: 1
+    folder: tasks/sse-1-2/
+    status: passed
+    complexity: 30min
+    dependencies: [sse-1-1]
+    validations: [type-check, lint]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: sse-1-review
+    title: "Phase 1 review: Data layer"
+    phase: 1
+    folder: tasks/sse-1-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [sse-1-1, sse-1-2]
+    validations: []
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # Phase 2: Grid View Enhancement
+  - id: sse-2-1
+    title: "Add image rendering to ComponentGridItem with icon fallback"
+    phase: 2
+    folder: tasks/sse-2-1/
+    status: passed
+    complexity: 30min
+    dependencies: [sse-1-1]
+    validations: [type-check, lint, test, build]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: sse-2-2
+    title: "Add shared image hover popover to ComponentSelectorModal"
+    phase: 2
+    folder: tasks/sse-2-2/
+    status: passed
+    complexity: 30min
+    dependencies: [sse-2-1]
+    validations: [type-check, lint, test, build, browser]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: sse-2-review
+    title: "Phase 2 review: Grid view enhancement"
+    phase: 2
+    folder: tasks/sse-2-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [sse-2-1, sse-2-2]
+    validations: []
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # Phase 3: List View and Toggle
+  - id: sse-3-1
+    title: "Create ComponentListItem component"
+    phase: 3
+    folder: tasks/sse-3-1/
+    status: passed
+    complexity: 45min
+    dependencies: [sse-2-1]
+    validations: [type-check, lint, test, build]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: sse-3-2
+    title: "Add view toggle and list layout to ComponentSelectorModal"
+    phase: 3
+    folder: tasks/sse-3-2/
+    status: passed
+    complexity: 45min
+    dependencies: [sse-3-1, sse-2-2]
+    validations: [type-check, lint, test, build, browser]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: sse-3-review
+    title: "Phase 3 review: List view and toggle"
+    phase: 3
+    folder: tasks/sse-3-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [sse-3-1, sse-3-2]
+    validations: []
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # Phase 4: Integration Testing and Polish
+  - id: sse-4-1
+    title: "Browser testing of grid view, list view, toggle, and popover"
+    phase: 4
+    folder: tasks/sse-4-1/
+    status: passed
+    complexity: 1hr
+    dependencies: [sse-2-2, sse-3-2]
+    validations: [type-check, lint, test, build, browser]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [config-enablement]
+    deviations: []
+
+  - id: sse-4-review
+    title: "Phase 4 review: Integration testing and polish"
+    phase: 4
+    folder: tasks/sse-4-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [sse-4-1]
+    validations: []
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []

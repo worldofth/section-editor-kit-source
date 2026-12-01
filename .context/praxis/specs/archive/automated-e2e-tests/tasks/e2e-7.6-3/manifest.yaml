@@ -1,0 +1,68 @@
+task_id: e2e-7.6-3
+created: 2026-05-09T22:45:00Z
+
+base_pipeline_template: standard-pipeline.yaml
+
+generator_template: playwright-deliberate-regression-audit.md
+evaluator_template: prompt.md
+documentation_template: standard.md
+
+template_approach: adapting
+
+customisations:
+  - section: generator
+    notes: |
+      Adapted playwright-deliberate-regression-audit.md (the same template that
+      e2e-7.6-1 just updated). This task is the FIRST consumer of the updated
+      procedure — Step 2.5 bundle rebuild is the new step that closes C4.
+      Static-context briefing (generator/audit-procedure-and-success-criterion.md)
+      carries the surgical Edit details from e2e-7.5-6 (so the generator doesn't
+      rediscover them), the expected CAUGHT-verdict assertion shape on Chain 4.4,
+      the spec.md A10 update template (CAUGHT vs MISSED branches), and the "third
+      MISSED → surface, don't auto-extend" rule from the Phase 7.5 review.
+
+  - section: evaluator
+    notes: |
+      Adapted evaluator/prompt.md (validations: type-check, lint, browser only —
+      no test/build since this is an audit task, not a source change). Phase 2
+      verifies RESTORED baseline (no orphan effects from the audit). Phase 3 verifies
+      the audit's procedural integrity (Edit restored byte-identical, bundle rebuilt
+      after restore, deliverable structure complete, verdict has discriminating
+      evidence, spec.md A10 update consistent, existing rerun.md preserved).
+      Critical: the evaluator does NOT re-run the audit; it verifies artefacts.
+
+  - section: documentation
+    notes: |
+      Standard documentation flow. Notes the audit verdict (CAUGHT or MISSED), the
+      A10 status change (Confirmed if CAUGHT; Invalidated with new finding if MISSED),
+      the predecessor enablers (e2e-7.6-1 procedure; e2e-7.6-2 Chain 4.4), and any
+      collateral chain catches. The TASK passes regardless of audit verdict — the
+      procedure was followed; the verdict is the deliverable's content.
+
+context_files:
+  - generator/audit-procedure-and-success-criterion.md
+
+predecessor_tasks:
+  - e2e-7.6-1   # audit-procedure now has bundle-rebuild step
+  - e2e-7.6-2   # Chain 4.4 exists and exercises the else branch
+  - e2e-7.5-6   # original audit attempt (surgical Edit details lifted)
+
+scope_boundaries:
+  - "MAY apply surgical Edit to src/lib/sectionsDataLayer.ts AND restore byte-identical"
+  - "MAY modify spec.md ONLY for row A10"
+  - "MAY create tests/e2e/shared/regression-test-evidence-rerun-2.md"
+  - "MUST NOT modify any other source file, fixture, Chain, template, or infrastructure"
+  - "MUST NOT modify the existing tests/e2e/shared/regression-test-evidence-rerun.md (preserve for audit-trail)"
+  - "MUST NOT auto-extend if MISSED — surface the verdict and recommend Phase 8 architectural review"
+
+acceptance_criteria:
+  - "Audit followed updated four-step procedure (Step 1 candidate / Step 2 surgical Edit / Step 2.5 bundle rebuild / Step 3 dispatch / Step 4 restore + rebuild + baseline)"
+  - "Surgical Edit byte-identical to e2e-7.5-6 attempt (revert else branch to bare [])"
+  - "Bundle rebuilt between Edit and Dispatch (Step 2.5 — the new step)"
+  - "Kitchen-sink dispatched on BOTH environments on regressed tree"
+  - "Restore byte-identical (git diff src/lib/sectionsDataLayer.ts returns empty)"
+  - "Bundle REBUILT after restore (so bundle reflects HEAD again)"
+  - "Baseline re-dispatch confirms expected counts (free 13+2; premium 15+0)"
+  - "Audit deliverable written to tests/e2e/shared/regression-test-evidence-rerun-2.md (NEW file; existing rerun.md preserved)"
+  - "spec.md A10 updated per verdict (Confirmed if CAUGHT; Invalidated with new finding if MISSED)"
+  - "No source code, fixtures, templates, Chain authoring, or other infrastructure modified outside surgical Edit + restore"

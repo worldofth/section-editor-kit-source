@@ -1,0 +1,45 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md for a single-phase (Phase 5, wireframe route) review of the one
+       task fr-5-1. The three-section spine (Section 1 Code Findings / Section 2 Lesson Recommendations /
+       Section 3 Template Catalogue Recommendations) is preserved verbatim. Like fr-4-review, Phase 5 authors
+       a CONVERSATIONAL route plus a behavioural-validation record, so the review weighs conversational-
+       archetype conformance (verbatim phase gates, main-thread operation, no subagent dispatch) and the
+       load-bearing conversational-skill-validation-discipline three-layer reconciliation (generator-record vs
+       evaluator-reread vs reviewer). Phase-5-specific additions beyond the fr-4-review shape: (a) the
+       TWO-STAGE content-before-layout gate is a first-class conformance check (the content gate must close
+       before the layout stage opens); (b) the taste-free content-first discipline is checked in both the
+       SKILL prose and the recorded content-stage response (no colour/type/layout in the content stage); (c)
+       Element-4 schema-parity spans TWO templates (priority-guide.md + page-scaffold.md), not one. Phase-
+       specific concerns are layered as a '## Phase 5-Specific Analyses' appendix AFTER Section 3: (A)
+       Conversational-Archetype Conformance (incl. content-before-layout gate + taste-free discipline) +
+       Behavioural-Evidence Appendix-A Reconciliation; (B) Portability Residue Sweep + two-template
+       wireframe schema-parity + runtime-re-read embedding (spec-assumption-verification two-level)."
+    - "review/human-decision.md adapts human-decision.md; the three decision gates are intact, plus a Phase-5
+       sidebar (modelled on fr-4-review's sidebar shape) requiring the human to resolve, as part of Decision
+       1: conversational-archetype conformance (incl. the content-before-layout gate and the taste-free
+       content-first discipline), the behavioural-evidence reconciliation, the portability sweep, and the
+       two-template wireframe schema-parity before APPROVE."
+    - "review/review-fix.md adapts review-fix.md (minimal — the template is already generic); notes that the
+       human-decision step owns scoping, that this is a portable conversational-SKILL + evidence deliverable
+       (re-verify by re-reading the SKILL + re-running the portability grep + re-checking behavioural
+       evidence against live sources, NOT by re-running code gates), that any wireframe schema fix must stay
+       byte-symmetric with BOTH fr-1-3 templates (priority-guide.md + page-scaffold.md) + spec Data Models,
+       that a missing content-before-layout gate or a diluted taste-free discipline must be restored, and
+       that any SKILL prose change bearing on recorded behaviour requires re-running the affected
+       behavioural-evidence scenario."
+    - "documentation/prompt.md adapts documentation/review.md (the review-pipeline context contract:
+       review_handoff, human_decision_handoff, review_fix_handoff, task_status_intent) with an injected AVL
+       audit: Phase 5 is the FIRST content stage, so A2 (content stage must derive per-page messaging because
+       marketing's pillar layer is thin) is first-exercised this phase and gets partial support (not a full
+       close); A1 (route decomposition) continues partial support (second conversational route); A3-A7 remain
+       as-is. Plus a next_task recompute to fr-6-1 (Phase 6's fr-6-1 depends on fr-2-2, fr-3-1, fr-5-1 — all
+       complete once Phase 5 closes), advancing current_phase to 6. Documentation step model overridden from
+       the review-pipeline default (haiku) to sonnet, matching fr-4-1/fr-4-review's haiku->sonnet rationale:
+       this step runs the injected A2/A1 AVL audit against spec.md, which warrants the stronger model."

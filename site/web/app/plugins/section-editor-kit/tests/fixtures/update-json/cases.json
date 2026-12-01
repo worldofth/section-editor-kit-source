@@ -1,0 +1,483 @@
+[
+  {
+    "name": "valid, every Data Models field",
+    "manifest": {
+      "version": "1.0.1",
+      "package": "https://github.com/worldofth/section-editor-kit/releases/download/1.0.1/section-editor-kit.zip",
+      "url": "https://github.com/worldofth/section-editor-kit/releases/tag/1.0.1",
+      "tested": "7.2",
+      "requires": "6.7",
+      "requires_php": "8.2",
+      "last_updated": "2026-11-26",
+      "sections": {
+        "description": "<p>Section Editor Kit.</p>",
+        "changelog": "<ul><li>First updater release.</li></ul>"
+      },
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "valid"
+  },
+  {
+    "name": "valid, optional fields absent",
+    "manifest": {
+      "version": "1.0.1",
+      "package": "https://github.com/worldofth/section-editor-kit/releases/download/1.0.1/section-editor-kit.zip"
+    },
+    "expect": "valid"
+  },
+  {
+    "name": "valid, pre-release and build parts",
+    "manifest": {
+      "version": "1.0.1-rc.1+build.5",
+      "package": "https://github.com/worldofth/section-editor-kit/releases/download/1.0.1-rc.1+build.5/section-editor-kit.zip"
+    },
+    "expect": "valid"
+  },
+  {
+    "name": "manifest is null (an undecodable body)",
+    "manifest": null,
+    "expect": "not-object"
+  },
+  {
+    "name": "manifest is a scalar",
+    "manifest": "not an object",
+    "expect": "not-object"
+  },
+  {
+    "name": "manifest is a list",
+    "manifest": [
+      "1.0.1"
+    ],
+    "expect": "not-object"
+  },
+  {
+    "name": "version missing",
+    "manifest": {
+      "package": "https://github.com/worldofth/section-editor-kit/releases/download/1.0.1/section-editor-kit.zip",
+      "url": "https://github.com/worldofth/section-editor-kit/releases/tag/1.0.1",
+      "tested": "7.2",
+      "requires": "6.7",
+      "requires_php": "8.2",
+      "last_updated": "2026-11-26",
+      "sections": {
+        "description": "<p>Section Editor Kit.</p>",
+        "changelog": "<ul><li>First updater release.</li></ul>"
+      },
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "missing-version"
+  },
+  {
+    "name": "version is not semver",
+    "manifest": {
+      "version": "1.0",
+      "package": "https://github.com/worldofth/section-editor-kit/releases/download/1.0.1/section-editor-kit.zip",
+      "url": "https://github.com/worldofth/section-editor-kit/releases/tag/1.0.1",
+      "tested": "7.2",
+      "requires": "6.7",
+      "requires_php": "8.2",
+      "last_updated": "2026-11-26",
+      "sections": {
+        "description": "<p>Section Editor Kit.</p>",
+        "changelog": "<ul><li>First updater release.</li></ul>"
+      },
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "bad-version"
+  },
+  {
+    "name": "version has a leading v",
+    "manifest": {
+      "version": "v1.0.1",
+      "package": "https://github.com/worldofth/section-editor-kit/releases/download/1.0.1/section-editor-kit.zip",
+      "url": "https://github.com/worldofth/section-editor-kit/releases/tag/1.0.1",
+      "tested": "7.2",
+      "requires": "6.7",
+      "requires_php": "8.2",
+      "last_updated": "2026-11-26",
+      "sections": {
+        "description": "<p>Section Editor Kit.</p>",
+        "changelog": "<ul><li>First updater release.</li></ul>"
+      },
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "bad-version"
+  },
+  {
+    "name": "version is not a string",
+    "manifest": {
+      "version": 101,
+      "package": "https://github.com/worldofth/section-editor-kit/releases/download/1.0.1/section-editor-kit.zip",
+      "url": "https://github.com/worldofth/section-editor-kit/releases/tag/1.0.1",
+      "tested": "7.2",
+      "requires": "6.7",
+      "requires_php": "8.2",
+      "last_updated": "2026-11-26",
+      "sections": {
+        "description": "<p>Section Editor Kit.</p>",
+        "changelog": "<ul><li>First updater release.</li></ul>"
+      },
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "bad-version"
+  },
+  {
+    "name": "version has a leading zero",
+    "manifest": {
+      "version": "01.0.1",
+      "package": "https://github.com/worldofth/section-editor-kit/releases/download/1.0.1/section-editor-kit.zip",
+      "url": "https://github.com/worldofth/section-editor-kit/releases/tag/1.0.1",
+      "tested": "7.2",
+      "requires": "6.7",
+      "requires_php": "8.2",
+      "last_updated": "2026-11-26",
+      "sections": {
+        "description": "<p>Section Editor Kit.</p>",
+        "changelog": "<ul><li>First updater release.</li></ul>"
+      },
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "bad-version"
+  },
+  {
+    "name": "package missing",
+    "manifest": {
+      "version": "1.0.1",
+      "url": "https://github.com/worldofth/section-editor-kit/releases/tag/1.0.1",
+      "tested": "7.2",
+      "requires": "6.7",
+      "requires_php": "8.2",
+      "last_updated": "2026-11-26",
+      "sections": {
+        "description": "<p>Section Editor Kit.</p>",
+        "changelog": "<ul><li>First updater release.</li></ul>"
+      },
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "missing-package"
+  },
+  {
+    "name": "package is not a string",
+    "manifest": {
+      "version": "1.0.1",
+      "package": 5,
+      "url": "https://github.com/worldofth/section-editor-kit/releases/tag/1.0.1",
+      "tested": "7.2",
+      "requires": "6.7",
+      "requires_php": "8.2",
+      "last_updated": "2026-11-26",
+      "sections": {
+        "description": "<p>Section Editor Kit.</p>",
+        "changelog": "<ul><li>First updater release.</li></ul>"
+      },
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "bad-package-scheme"
+  },
+  {
+    "name": "package is http",
+    "manifest": {
+      "version": "1.0.1",
+      "package": "http://github.com/worldofth/section-editor-kit/releases/download/1.0.1/section-editor-kit.zip",
+      "url": "https://github.com/worldofth/section-editor-kit/releases/tag/1.0.1",
+      "tested": "7.2",
+      "requires": "6.7",
+      "requires_php": "8.2",
+      "last_updated": "2026-11-26",
+      "sections": {
+        "description": "<p>Section Editor Kit.</p>",
+        "changelog": "<ul><li>First updater release.</li></ul>"
+      },
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "bad-package-scheme"
+  },
+  {
+    "name": "package has no scheme",
+    "manifest": {
+      "version": "1.0.1",
+      "package": "github.com/worldofth/section-editor-kit/releases/download/1.0.1/section-editor-kit.zip",
+      "url": "https://github.com/worldofth/section-editor-kit/releases/tag/1.0.1",
+      "tested": "7.2",
+      "requires": "6.7",
+      "requires_php": "8.2",
+      "last_updated": "2026-11-26",
+      "sections": {
+        "description": "<p>Section Editor Kit.</p>",
+        "changelog": "<ul><li>First updater release.</li></ul>"
+      },
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "bad-package-scheme"
+  },
+  {
+    "name": "package host is foreign",
+    "manifest": {
+      "version": "1.0.1",
+      "package": "https://evil.example/worldofth/section-editor-kit/releases/download/1.0.1/section-editor-kit.zip",
+      "url": "https://github.com/worldofth/section-editor-kit/releases/tag/1.0.1",
+      "tested": "7.2",
+      "requires": "6.7",
+      "requires_php": "8.2",
+      "last_updated": "2026-11-26",
+      "sections": {
+        "description": "<p>Section Editor Kit.</p>",
+        "changelog": "<ul><li>First updater release.</li></ul>"
+      },
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "bad-package-host"
+  },
+  {
+    "name": "package host is a look-alike",
+    "manifest": {
+      "version": "1.0.1",
+      "package": "https://github.com.evil.example/worldofth/section-editor-kit/releases/download/1.0.1/section-editor-kit.zip",
+      "url": "https://github.com/worldofth/section-editor-kit/releases/tag/1.0.1",
+      "tested": "7.2",
+      "requires": "6.7",
+      "requires_php": "8.2",
+      "last_updated": "2026-11-26",
+      "sections": {
+        "description": "<p>Section Editor Kit.</p>",
+        "changelog": "<ul><li>First updater release.</li></ul>"
+      },
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "bad-package-host"
+  },
+  {
+    "name": "package carries user-info that hides the host",
+    "manifest": {
+      "version": "1.0.1",
+      "package": "https://github.com@evil.example/worldofth/section-editor-kit/releases/download/1.0.1/section-editor-kit.zip",
+      "url": "https://github.com/worldofth/section-editor-kit/releases/tag/1.0.1",
+      "tested": "7.2",
+      "requires": "6.7",
+      "requires_php": "8.2",
+      "last_updated": "2026-11-26",
+      "sections": {
+        "description": "<p>Section Editor Kit.</p>",
+        "changelog": "<ul><li>First updater release.</li></ul>"
+      },
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "bad-package-host"
+  },
+  {
+    "name": "package names an explicit port",
+    "manifest": {
+      "version": "1.0.1",
+      "package": "https://github.com:8443/worldofth/section-editor-kit/releases/download/1.0.1/section-editor-kit.zip",
+      "url": "https://github.com/worldofth/section-editor-kit/releases/tag/1.0.1",
+      "tested": "7.2",
+      "requires": "6.7",
+      "requires_php": "8.2",
+      "last_updated": "2026-11-26",
+      "sections": {
+        "description": "<p>Section Editor Kit.</p>",
+        "changelog": "<ul><li>First updater release.</li></ul>"
+      },
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "bad-package-host"
+  },
+  {
+    "name": "package repo path is foreign",
+    "manifest": {
+      "version": "1.0.1",
+      "package": "https://github.com/worldofth/other/releases/download/1.0.1/section-editor-kit.zip",
+      "url": "https://github.com/worldofth/section-editor-kit/releases/tag/1.0.1",
+      "tested": "7.2",
+      "requires": "6.7",
+      "requires_php": "8.2",
+      "last_updated": "2026-11-26",
+      "sections": {
+        "description": "<p>Section Editor Kit.</p>",
+        "changelog": "<ul><li>First updater release.</li></ul>"
+      },
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "bad-package-path"
+  },
+  {
+    "name": "package path is not a release download",
+    "manifest": {
+      "version": "1.0.1",
+      "package": "https://github.com/worldofth/section-editor-kit/archive/refs/tags/1.0.1.zip",
+      "url": "https://github.com/worldofth/section-editor-kit/releases/tag/1.0.1",
+      "tested": "7.2",
+      "requires": "6.7",
+      "requires_php": "8.2",
+      "last_updated": "2026-11-26",
+      "sections": {
+        "description": "<p>Section Editor Kit.</p>",
+        "changelog": "<ul><li>First updater release.</li></ul>"
+      },
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "bad-package-path"
+  },
+  {
+    "name": "package tag differs from version",
+    "manifest": {
+      "version": "1.0.1",
+      "package": "https://github.com/worldofth/section-editor-kit/releases/download/1.0.0/section-editor-kit.zip",
+      "url": "https://github.com/worldofth/section-editor-kit/releases/tag/1.0.1",
+      "tested": "7.2",
+      "requires": "6.7",
+      "requires_php": "8.2",
+      "last_updated": "2026-11-26",
+      "sections": {
+        "description": "<p>Section Editor Kit.</p>",
+        "changelog": "<ul><li>First updater release.</li></ul>"
+      },
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "package-tag-mismatch"
+  },
+  {
+    "name": "package tag segment is a path traversal",
+    "manifest": {
+      "version": "1.0.1",
+      "package": "https://github.com/worldofth/section-editor-kit/releases/download/../../../evil/x.zip",
+      "url": "https://github.com/worldofth/section-editor-kit/releases/tag/1.0.1",
+      "tested": "7.2",
+      "requires": "6.7",
+      "requires_php": "8.2",
+      "last_updated": "2026-11-26",
+      "sections": {
+        "description": "<p>Section Editor Kit.</p>",
+        "changelog": "<ul><li>First updater release.</li></ul>"
+      },
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "package-tag-mismatch"
+  },
+  {
+    "name": "package path has dot-segments after the tag",
+    "manifest": {
+      "version": "1.0.1",
+      "package": "https://github.com/worldofth/section-editor-kit/releases/download/1.0.1/../../../../../attacker/repo/releases/download/1.0.1/evil.zip",
+      "url": "https://github.com/worldofth/section-editor-kit/releases/tag/1.0.1",
+      "tested": "7.2",
+      "requires": "6.7",
+      "requires_php": "8.2",
+      "last_updated": "2026-11-26",
+      "sections": {
+        "description": "<p>Section Editor Kit.</p>",
+        "changelog": "<ul><li>First updater release.</li></ul>"
+      },
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "bad-package-path"
+  },
+  {
+    "name": "package path has percent-encoded dot-segments after the tag",
+    "manifest": {
+      "version": "1.0.1",
+      "package": "https://github.com/worldofth/section-editor-kit/releases/download/1.0.1/%2e%2e/%2e%2e/%2e%2e/%2e%2e/%2e%2e/attacker/repo/releases/download/1.0.1/evil.zip",
+      "url": "https://github.com/worldofth/section-editor-kit/releases/tag/1.0.1",
+      "tested": "7.2",
+      "requires": "6.7",
+      "requires_php": "8.2",
+      "last_updated": "2026-11-26",
+      "sections": {
+        "description": "<p>Section Editor Kit.</p>",
+        "changelog": "<ul><li>First updater release.</li></ul>"
+      },
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "bad-package-path"
+  },
+  {
+    "name": "package asset is not section-editor-kit.zip",
+    "manifest": {
+      "version": "1.0.1",
+      "package": "https://github.com/worldofth/section-editor-kit/releases/download/1.0.1/other.zip",
+      "url": "https://github.com/worldofth/section-editor-kit/releases/tag/1.0.1",
+      "tested": "7.2",
+      "requires": "6.7",
+      "requires_php": "8.2",
+      "last_updated": "2026-11-26",
+      "sections": {
+        "description": "<p>Section Editor Kit.</p>",
+        "changelog": "<ul><li>First updater release.</li></ul>"
+      },
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "bad-package-path"
+  },
+  {
+    "name": "tested is not version-shaped",
+    "manifest": {
+      "version": "1.0.1",
+      "package": "https://github.com/worldofth/section-editor-kit/releases/download/1.0.1/section-editor-kit.zip",
+      "url": "https://github.com/worldofth/section-editor-kit/releases/tag/1.0.1",
+      "tested": "latest",
+      "requires": "6.7",
+      "requires_php": "8.2",
+      "last_updated": "2026-11-26",
+      "sections": {
+        "description": "<p>Section Editor Kit.</p>",
+        "changelog": "<ul><li>First updater release.</li></ul>"
+      },
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "bad-tested"
+  },
+  {
+    "name": "requires is not version-shaped",
+    "manifest": {
+      "version": "1.0.1",
+      "package": "https://github.com/worldofth/section-editor-kit/releases/download/1.0.1/section-editor-kit.zip",
+      "url": "https://github.com/worldofth/section-editor-kit/releases/tag/1.0.1",
+      "tested": "7.2",
+      "requires": "6.x",
+      "requires_php": "8.2",
+      "last_updated": "2026-11-26",
+      "sections": {
+        "description": "<p>Section Editor Kit.</p>",
+        "changelog": "<ul><li>First updater release.</li></ul>"
+      },
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "bad-requires"
+  },
+  {
+    "name": "requires_php is not version-shaped",
+    "manifest": {
+      "version": "1.0.1",
+      "package": "https://github.com/worldofth/section-editor-kit/releases/download/1.0.1/section-editor-kit.zip",
+      "url": "https://github.com/worldofth/section-editor-kit/releases/tag/1.0.1",
+      "tested": "7.2",
+      "requires": "6.7",
+      "requires_php": 8.2,
+      "last_updated": "2026-11-26",
+      "sections": {
+        "description": "<p>Section Editor Kit.</p>",
+        "changelog": "<ul><li>First updater release.</li></ul>"
+      },
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "bad-requires-php"
+  },
+  {
+    "name": "package port text longer than 5 characters (parse_url refuses it, so the scheme rule answers)",
+    "manifest": {
+      "version": "1.0.1",
+      "package": "https://github.com:000443/worldofth/section-editor-kit/releases/download/1.0.1/section-editor-kit.zip",
+      "url": "https://github.com/worldofth/section-editor-kit/releases/tag/1.0.1",
+      "tested": "7.2",
+      "requires": "6.7",
+      "requires_php": "8.2",
+      "last_updated": "2026-11-26",
+      "sections": {
+        "description": "<p>Section Editor Kit.</p>",
+        "changelog": "<ul><li>First updater release.</li></ul>"
+      },
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "bad-package-scheme"
+  }
+]

@@ -1,0 +1,41 @@
+task_id: psl-4-2
+title: "Export gates: in-process privacy scan (P6), ignore-rule parity, reproducibility vs the 1.0.1 github release; asset-licence audit; flip A2, A6"
+phase: 4
+
+# Maker pre-requisite (plan P6): the root .env holds EXPORT_PRIVACY_VALUES before the generator's
+# first real dry run. The script reports its absence by key name; the generator then stops with
+# decision: needed and the orchestrator asks the maker. No agent reads .env in a shell.
+
+pipeline:
+  - step: generator
+    optional: false
+    model: opus   # task default_model opus: secret handling, three gates, a reproducibility diagnosis if bytes differ
+    prompt: generator/prompt.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    optional: false
+    model: sonnet
+    prompt: evaluator/prompt.md
+    context: []
+    dynamic:
+      handoffs: from:generator
+    handoff: handoffs/evaluator-result.md
+
+  - step: documentation
+    optional: false
+    model: sonnet   # register work: confirms A2/A6 flips, closes four psl-4-2 notes, re-addresses the spot-check-free note to psl-4-3
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

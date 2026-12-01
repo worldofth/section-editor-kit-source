@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md for a markdown/YAML-only phase: the three-section spine is preserved verbatim; the Validation Results table is marked N/A (no code gate for Phase 1's deliverables); phase-specific focus injected (rulebook fidelity to voice.yaml per R6; prevention-wiring correctness + disclaimer resolution + truthfulness-pin preservation + no content-phase-review.md routing per R7; the two-level spec-assumption-verification present in product-docs-content.md)."
+    - "One Phase-1-Specific appendix ('Prevention-Wiring Verification') added AFTER Section 3 and BEFORE the Recommendation, per the template's appendices-not-competing-sections rule."
+    - "human-decision.md keeps the three-gate structure intact (code findings / lessons / template catalogue)."
+    - "review-fix.md adapted minimally; carries the semantic-drift compensation (honour the human-decision handoff's recorded scope rather than re-asking the human)."
+    - "documentation uses documentation/review.md (review pipeline shape: inputs are the review / human-decision / optional review-fix handoffs)."

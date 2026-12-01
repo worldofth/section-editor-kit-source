@@ -1,0 +1,403 @@
+{
+ "label": "Hero",
+ "handle": "sek-hero",
+ "templatePath": "sections.sek-hero",
+ "category": "content",
+ "icon": "layout",
+ "image": "",
+ "description": "Split hero with an eyebrow, a headline, an intro, one primary button and a backdrop image.",
+ "_filePath": "sek-hero.yaml",
+ "content": [
+  {
+   "id": "bfa5ee39-f630-4f91-a460-5a92027c4323",
+   "handle": "text",
+   "values": {
+    "label": "Eyebrow",
+    "handle": "eyebrow",
+    "description": "Uppercase label above the headline",
+    "showWhenField": "",
+    "showWhenValue": "",
+    "validation": [],
+    "adornment": {
+     "__kind": "tabs",
+     "pre": {
+      "adornmentPreIcon": "",
+      "adornmentPreText": ""
+     },
+     "post": {
+      "adornmentPostIcon": "",
+      "adornmentPostText": ""
+     }
+    },
+    "triggersPreviewRefresh": ""
+   }
+  },
+  {
+   "id": "7dcc82a5-af45-40e9-98e1-dfa245c8311f",
+   "handle": "text",
+   "values": {
+    "label": "Headline",
+    "handle": "headline",
+    "description": "H1 display headline",
+    "showWhenField": "",
+    "showWhenValue": "",
+    "validation": [
+     {
+      "_id": "4252ea23-05f8-4565-b6d5-3d82176799e8",
+      "type": "required",
+      "message": "Headline is required"
+     }
+    ],
+    "adornment": {
+     "__kind": "tabs",
+     "pre": {
+      "adornmentPreIcon": "",
+      "adornmentPreText": ""
+     },
+     "post": {
+      "adornmentPostIcon": "",
+      "adornmentPostText": ""
+     }
+    },
+    "triggersPreviewRefresh": ""
+   }
+  },
+  {
+   "id": "9104dfad-2daf-4527-8259-dd622c4f320b",
+   "handle": "wysiwyg",
+   "values": {
+    "label": "Intro",
+    "handle": "intro",
+    "description": "Intro paragraph beneath the headline",
+    "showWhenField": "",
+    "showWhenValue": "",
+    "validation": [],
+    "adornment": {
+     "__kind": "tabs",
+     "pre": {
+      "adornmentPreIcon": "",
+      "adornmentPreText": ""
+     },
+     "post": {
+      "adornmentPostIcon": "",
+      "adornmentPostText": ""
+     }
+    },
+    "triggersPreviewRefresh": "",
+    "toolbar": ""
+   }
+  },
+  {
+   "id": "55abe445-337e-421b-b4f4-946531d0d99f",
+   "handle": "image",
+   "values": {
+    "label": "Backdrop Image",
+    "handle": "backdropImage",
+    "description": "Image shown opposite the text column",
+    "showWhenField": "",
+    "showWhenValue": "",
+    "validation": [],
+    "adornment": {
+     "__kind": "tabs",
+     "pre": {
+      "adornmentPreIcon": "",
+      "adornmentPreText": ""
+     },
+     "post": {
+      "adornmentPostIcon": "",
+      "adornmentPostText": ""
+     }
+    },
+    "triggersPreviewRefresh": ""
+   }
+  },
+  {
+   "id": "e3089e69-b6bd-4d15-b670-92db961f62ea",
+   "handle": "link",
+   "values": {
+    "label": "Primary CTA",
+    "handle": "primaryCta",
+    "description": "Primary button (label + destination)",
+    "showWhenField": "",
+    "showWhenValue": "",
+    "validation": [],
+    "adornment": {
+     "__kind": "tabs",
+     "pre": {
+      "adornmentPreIcon": "",
+      "adornmentPreText": ""
+     },
+     "post": {
+      "adornmentPostIcon": "",
+      "adornmentPostText": ""
+     }
+    },
+    "triggersPreviewRefresh": "",
+    "types": [
+     {
+      "_id": "c39de1da-311e-482f-9d8a-91d5cdb3d334",
+      "value": "url"
+     },
+     {
+      "_id": "60b716e3-3f2e-4968-9b3a-6cc63161cc22",
+      "value": "page"
+     },
+     {
+      "_id": "e441ce65-f44a-49b6-a495-7cf522f1d86e",
+      "value": "anchor"
+     }
+    ],
+    "anchors": [
+     {
+      "_id": "ec18dccb-d1a3-4757-9b89-a06300ee91ed",
+      "label": "Top",
+      "value": "#top"
+     },
+     {
+      "_id": "eb3edc80-b6e1-40e5-983e-61661a6d1421",
+      "label": "Footer",
+      "value": "#footer"
+     }
+    ]
+   }
+  },
+  {
+   "id": "5c1ecb2d-a6f7-49d8-baef-cc5618994bd1",
+   "handle": "block-padding",
+   "values": {
+    "label": "Section Padding",
+    "handle": "sectionPadding",
+    "description": "Responsive vertical section spacing",
+    "showWhenField": "",
+    "showWhenValue": "",
+    "validation": [],
+    "adornment": {
+     "__kind": "tabs",
+     "pre": {
+      "adornmentPreIcon": "",
+      "adornmentPreText": ""
+     },
+     "post": {
+      "adornmentPostIcon": "",
+      "adornmentPostText": ""
+     }
+    },
+    "triggersPreviewRefresh": "",
+    "breakpoints": [
+     {
+      "_id": "9e3bd556-49d2-43dd-af39-5df973d3df39",
+      "label": "Mobile",
+      "value": "mobile"
+     },
+     {
+      "_id": "adfc9e65-82d9-4789-96bd-774b187640b9",
+      "label": "Tablet",
+      "value": "tablet"
+     },
+     {
+      "_id": "9b8dcad7-4c4a-4383-8c91-638c475b4065",
+      "label": "Desktop",
+      "value": "desktop"
+     }
+    ],
+    "presets": [
+     {
+      "_id": "aef1c017-2bd7-4dda-a3e9-c241b113b140",
+      "label": "None",
+      "value": "0"
+     },
+     {
+      "_id": "ae85f572-27e2-45f5-9130-9692bb1124bc",
+      "label": "SM",
+      "value": "48px"
+     },
+     {
+      "_id": "adc75cd4-b59e-4c52-90ba-5af33d15c5da",
+      "label": "MD",
+      "value": "80px"
+     },
+     {
+      "_id": "b7644807-a8ce-4a6b-b6bd-959b48808448",
+      "label": "LG",
+      "value": "112px"
+     }
+    ],
+    "defaults": [
+     {
+      "_id": "77a8cc7d-7fd4-4cd1-b253-fbd062ec2366",
+      "breakpoint": "mobile",
+      "start": "48px",
+      "end": "48px"
+     },
+     {
+      "_id": "355143d9-d1d3-4694-a02d-1346f588662e",
+      "breakpoint": "desktop",
+      "start": "80px",
+      "end": "80px"
+     }
+    ]
+   }
+  },
+  {
+   "id": "a083c25f-6810-4fde-af37-624278934ffe",
+   "handle": "hidden",
+   "values": {
+    "label": "Section ID",
+    "handle": "sectionId",
+    "description": "Config-set anchor id for this section instance.",
+    "value": "sek-hero"
+   }
+  },
+  {
+   "id": "78f0f209-1781-4fa0-a184-31593a69273f",
+   "handle": "auto-uuid",
+   "lostValues": {
+    "label": "Uid",
+    "handle": "uid"
+   }
+  },
+  {
+   "id": "e21f5809-f9ad-4cf7-8d1c-28de8c31683f",
+   "handle": "migration-path",
+   "lostValues": {
+    "label": "Mig",
+    "handle": "mig"
+   }
+  },
+  {
+   "id": "e4ae858c-0b84-48cd-bf8d-99dae9b74048",
+   "handle": "section-picker",
+   "lostValues": {
+    "label": "Pick",
+    "handle": "pick",
+    "sections": [
+     "sek-hero"
+    ]
+   }
+  },
+  {
+   "id": "34451578-5328-4f9a-afc2-5290365601f8",
+   "handle": "children",
+   "values": {
+    "label": "Kids",
+    "handle": "kids",
+    "description": "",
+    "showWhenField": "",
+    "showWhenValue": "",
+    "validation": [],
+    "adornment": {
+     "__kind": "tabs",
+     "pre": {
+      "adornmentPreIcon": "",
+      "adornmentPreText": ""
+     },
+     "post": {
+      "adornmentPostIcon": "",
+      "adornmentPostText": ""
+     }
+    },
+    "triggersPreviewRefresh": "",
+    "multiple": true,
+    "childrenSections": [
+     {
+      "_id": "537871b1-7e64-459d-9800-0d2e5b4f8a6a",
+      "sectionHandle": "sek-hero"
+     }
+    ]
+   }
+  },
+  {
+   "id": "dd29595d-e588-4680-bfaf-45464ff765ff",
+   "handle": "repeater",
+   "values": {
+    "label": "Rows",
+    "handle": "rows",
+    "description": "",
+    "showWhenField": "",
+    "showWhenValue": "",
+    "validation": [],
+    "adornment": {
+     "__kind": "tabs",
+     "pre": {
+      "adornmentPreIcon": "",
+      "adornmentPreText": ""
+     },
+     "post": {
+      "adornmentPostIcon": "",
+      "adornmentPostText": ""
+     }
+    },
+    "triggersPreviewRefresh": "",
+    "maxEntries": "",
+    "minEntries": "",
+    "collapsible": "",
+    "fields": [
+     {
+      "id": "455e1a7f-f92e-4720-a9e0-81c2a65b0de0",
+      "handle": "text",
+      "values": {
+       "label": "Cell",
+       "handle": "cell",
+       "description": "",
+       "showWhenField": "",
+       "showWhenValue": "",
+       "validation": [],
+       "adornment": {
+        "__kind": "tabs",
+        "pre": {
+         "adornmentPreIcon": "",
+         "adornmentPreText": ""
+        },
+        "post": {
+         "adornmentPostIcon": "",
+         "adornmentPostText": ""
+        }
+       },
+       "triggersPreviewRefresh": ""
+      }
+     },
+     {
+      "id": "5d480400-ef68-4643-841b-00e4f87362ed",
+      "handle": "auto-uuid",
+      "lostValues": {
+       "label": "Item Id",
+       "handle": "itemId"
+      }
+     },
+     {
+      "id": "47a2da6c-2402-489b-bfaa-e99c432dcf0a",
+      "handle": "children",
+      "values": {
+       "label": "Related",
+       "handle": "related",
+       "description": "",
+       "showWhenField": "",
+       "showWhenValue": "",
+       "validation": [],
+       "adornment": {
+        "__kind": "tabs",
+        "pre": {
+         "adornmentPreIcon": "",
+         "adornmentPreText": ""
+        },
+        "post": {
+         "adornmentPostIcon": "",
+         "adornmentPostText": ""
+        }
+       },
+       "triggersPreviewRefresh": "",
+       "multiple": true,
+       "childrenSections": [
+        {
+         "_id": "1815e02a-9ee9-4953-8d7e-4fc53d2a665c",
+         "sectionHandle": "sek-hero"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "migrations": []
+}

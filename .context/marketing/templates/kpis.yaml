@@ -1,0 +1,13 @@
+# KPI register. Written once by the KPI-definition workshop; referenced by the
+# measurement-setup framework and the review routes, never redefined. Each entry
+# carries a stable id — downstream reads cite the id, so it must not change once
+# assigned within a cycle.
+
+kpis:
+  - kpi-id: kpi-1
+    objective: "{the objective this KPI measures}"
+    race-stage: reach          # reach | act | convert | engage
+    type: engagement           # business-impact | engagement
+    source: "{where the number is read from — e.g. newsletter platform export}"
+    target: "{target value for the cycle}"
+    baseline: "{value at cycle start, or none if this is the first cycle}"

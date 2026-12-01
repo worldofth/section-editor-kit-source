@@ -1,0 +1,28 @@
+## What was implemented
+
+Wired the new `frontend` framework into the two host surfaces that make it dispatchable via `/frontend <route>`: the framework registry (`.frameworks/README.md`) and the host dispatch skill (`.claude/skills/frontend/SKILL.md`). This registers `frontend` as the fifth sibling framework alongside praxis, discovery, brand, and marketing.
+
+The registry edit appended a `### frontend` entry after the existing `### marketing` entry and before the `## Framework and Context Convention` block, following the exact shape of the four existing entries: an H3 heading, a `Routes index:` line linking to `frontend/routes.md`, and one description paragraph. The paragraph was drafted from spec.md's own Problem Statement and Architecture Overview language (design-only, human-in-the-loop, raw Tailwind HTML in an isolated playground, does not author Blade/SEK YAML/interactivity) rather than invented from scratch, and closes with the same "Read `<name>/routes.md` when the user has signalled..." sentence shape every sibling entry uses, naming frontend's four workshop stages (bootstrap, planning, design, support) as fr-1-1's `routes.md` catalogue actually groups them (confirmed by reading the live file — see Predecessor-artefact existence check below).
+
+The dispatch skill mirrors `.claude/skills/brand/SKILL.md` verbatim in structure: the same three sections (Dispatch, Empty Arg, Unknown Route), the same numbered steps, and the same three "Do not…" directives under Dispatch, with every occurrence of `brand` swapped to `frontend` (`.frameworks/frontend/routes/<arg1>/SKILL.md`, `.frameworks/frontend/routes.md`, `.frameworks/frontend/routes/`). The frontmatter `description` field states the same three dispatch behaviours (catalogue on empty-arg, fail-fast on unknown route, no fuzzy-match) verbatim to brand's phrasing, swapped to frontend's name and paths. A diff against a mechanically brand→frontend-substituted copy of brand's SKILL.md confirmed byte-for-byte structural parity (the only diff line was the frontmatter description's leading "Brand"/"Frontend" framework-name word, which is the intentional swap).
+
+## Files changed
+
+- `/data/projects/wp-component-editor/.frameworks/README.md` — appended a `### frontend` registry entry (heading, `Routes index:` line, one description paragraph) immediately after the existing `### marketing` entry and before the `## Framework and Context Convention` block. No other entry or the convention block was touched.
+- `/data/projects/wp-component-editor/.claude/skills/frontend/SKILL.md` — new file. Mirrors `.claude/skills/brand/SKILL.md`'s three-section dispatcher (Dispatch / Empty Arg / Unknown Route) with `brand` swapped to `frontend` throughout (frontmatter `name`/`description`, all `.frameworks/frontend/...` paths).
+
+## Deviations
+
+None. Both deliverables were authored exactly as scoped: the registry append and the dispatch skill. No route SKILL files under `.frameworks/frontend/routes/`, no `.frameworks/frontend/routes.md` edits, and no other README.md entries were touched — those remain owned by fr-1-1 (already landed) and Phases 3–7 respectively.
+
+## Predecessor-artefact existence check
+
+Ran `ls .frameworks/frontend/routes.md` before drafting the registry's `Routes index:` link. The file exists (5.6K, authored by fr-1-1, confirmed passed per `progress/index.yaml` session 1). Proceeded to write the link `frontend/routes.md` as directed — no dangling link, no path reconciliation needed. Also read the live `.frameworks/frontend/routes.md` to confirm its actual `##` stage-heading grouping (Bootstrap / Planning / Design / Support, five routes: init, sitemap, wireframe, design, library) before naming those four stages in the registry paragraph's closing sentence, rather than assuming the grouping from the task prompt's phase table alone.
+
+## Lessons applied
+
+**`deterministic-dispatch-vs-dynamic-execution`** (id, weight 3) — the dispatch skill at `.claude/skills/frontend/SKILL.md` is purely the deterministic layer: it resolves `.frameworks/frontend/routes/<arg1>/SKILL.md` from the slash argument, relays remaining args verbatim without parsing/validating/interpreting them ("per-route argument shapes are the route file's contract"), and executes the resolved route file in full. The three "Do not…" directives were carried verbatim in intent from brand's dispatcher: "Do not preload additional context," "Do not summarise the route file," "Do not insert clarifying questions between dispatch and route execution." The Empty Arg section's behaviour (present the catalogue, ask which route, "do not guess based on recent context or session history") and the Unknown Route section's behaviour (fail fast, present the catalogue, "do not autocomplete to the closest match," "do not silently fall back to any other route") are both framed as deterministic name-resolution/arg-parsing behaviours, not inference — the skill never describes itself as doing any part of a route's substantive work, keeping the dynamic execution boundary entirely inside the resolved route file.
+
+**`agent-git-discipline`** (id, weight 3) — no `git add`, `git commit`, or any state-changing git command was run. Only `git status --porcelain` (read-only) and `git diff` were used to confirm the diff footprint before and after the edits.
+
+`spec-assumption-verification` was informally present though not explicitly prescribed: rather than assuming the frontend `routes.md` catalogue's stage groupings from the task prompt's phase table, the live file was read to confirm the actual four `##` headings (Bootstrap, Planning, Design, Support) before naming them in the registry paragraph.

@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapted from general.md as a scaffold/config brief (non-React project skeleton); empty context[] with an annotated runtime-read list pointing at the docs-site skeleton files (Mode-B self-contained-prompt shape)."
+    - "Evaluator adapted to the Isolated Sub-Package Phase Profile: runs the marketing-* tokens (marketing-type-check, marketing-build) scoped to marketing-site/ and marks the four root tokens not-applicable."
+    - "Deliverable includes adding three marketing-* tokens (marketing-build/-type-check/-test) to the canonical config file at .context/praxis/config/commands.json (full path named in the prompt to avoid a stray repo-root config/commands.json), mirroring the docs-* entries; the evaluator reads the live commands.json because this task's generator creates those tokens."
+    - "Documentation uses standard.md (well-specified mirror-the-skeleton task, no significant latitude)."

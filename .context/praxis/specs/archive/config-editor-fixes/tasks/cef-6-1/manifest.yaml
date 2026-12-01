@@ -1,0 +1,39 @@
+task_id: cef-6-1
+title: "Define COMMON_OPTION_HANDLES constant in FieldRenderer"
+phase: 6
+
+base_pipeline: templates/base/standard-pipeline.yaml
+
+generator_template:
+  source: templates/generator/general.md
+  approach: adapting
+  customisations:
+    - "Single-source-of-truth intent embedded: the constant lives co-located with FIELD_COMPONENTS registries in src/components/fields/FieldRenderer.tsx as per the spec's architecture overview"
+    - "Runtime YAML verification step: the plan text says '4 handles' but text.yaml + post-object.yaml actually declare 5 (showWhenField and showWhenValue are split). The prompt directs the generator to read the YAML files and use the EXACT handles, not the plan's informal names"
+    - "Boundary clamp: no consumer wiring, no field-type YAML edits. Those are cef-6-2's job. cef-6-1 exports the constant only"
+    - "Predecessor Output section omitted in favour of a 'Current file state' note — Phase 5 did not touch FieldRenderer.tsx (Phase 5 work landed in ChildrenField / ComponentList / ComponentCard). Registry section and ALL_KNOWN_FIELD_TYPES are unchanged from the post-cef-4 state"
+
+evaluator_template:
+  source: templates/evaluator/prompt.md
+  approach: adapting
+  customisations:
+    - "Mechanical checks: type-check + lint only. No test (no runtime logic added), no build (no bundle-shape change), no browser (no render path)"
+    - "Qualitative review dimensions tuned to small-constant-export work: (a) handles are accurate — spell-check them against text.yaml and post-object.yaml, (b) placement is co-located with FIELD_COMPONENTS registries, (c) declared as a readonly tuple (as const) for type-level use, (d) no incidental refactoring of surrounding code, (e) no barrel-file export added (per CLAUDE.md no-barrel convention)"
+    - "Browser section stripped (not in validations array)"
+    - "Test/build sections stripped (not in validations array)"
+    - "PHP-specific review dimensions stripped (TypeScript task, no PHP change)"
+
+documentation_template:
+  source: templates/documentation/standard.md
+  approach: as-is
+  notes: "No deviation expected; no diagrams; straightforward status update + commit"
+
+context_files: []  # all references are files in the live repo, read at runtime
+
+validations:
+  - type-check
+  - lint
+
+lessons_applied: []
+
+diagrams: []

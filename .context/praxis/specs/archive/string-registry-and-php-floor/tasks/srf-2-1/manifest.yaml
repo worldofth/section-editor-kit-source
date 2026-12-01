@@ -1,0 +1,10 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator uses the Mode-B shape (empty context[] + annotated runtime-read list in the prompt) rather than frozen context/ snapshots, per general.md's 'static context declined for canonical project files' guidance — ExtensionRegistry.php, the sek-core/free composer.json files, and DocsLinksTest.php are canonical and read live so the trait mirrors the actual sek-core file-header convention and the test mirrors the actual free-plugin test convention."
+    - "Evaluator stripped to the PHP gate only: type-check/lint/build (TypeScript) removed; php-test (make test) retained with the mandatory Docker preflight; browser phase removed (no user-facing UI flow). Qualitative review retuned to trait get() correctness (constant verbatim / closure-with-args / loud-on-missing / no memoization), the strict_types+Allman sek-core style parity for the trait, and the free-plugin test convention (no strict_types, SEK\\Tests\\Support namespace, \\WP_UnitTestCase, assertSame expected-first) for ArrayRegistryTest."
+    - "Documentation uses standard.md (not deviation.md): get() behaviour is fully pinned by the plan (return-shape, loud-on-missing branch, closure resolution) with low divergence latitude."

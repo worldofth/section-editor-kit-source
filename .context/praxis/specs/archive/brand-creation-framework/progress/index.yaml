@@ -1,0 +1,204 @@
+spec: brand-creation-framework
+total_sessions: 26
+last_session: 26
+
+sessions:
+  - number: 26
+    timestamp: 2026-06-06T00:00:00Z
+    task_id: bcf-final
+    task_title: "Spec completion — remove from active, add to completed"
+    status: passed
+    type: standard
+    file: session-026.md
+    lessons_applied: []
+
+  - number: 25
+    timestamp: 2026-06-06T00:00:00Z
+    task_id: bcf-review-full
+    task_title: "Full-spec review"
+    status: passed
+    type: review
+    file: session-025.md
+    lessons_applied: []
+  - number: 24
+    timestamp: 2026-06-06T00:00:00Z
+    task_id: bcf-7-review
+    task_title: "Phase 7 review — behavioural validation outcomes"
+    status: passed
+    type: review-fix
+    file: session-024.md
+    lessons_applied:
+      - conversational-skill-validation-discipline
+  - number: 23
+    timestamp: 2026-06-06T00:00:00Z
+    task_id: bcf-7-1
+    task_title: "Three-scenario main-thread behavioural validation (fresh subject + populated subject + synthesis output)"
+    status: passed
+    type: deviation
+    file: session-023.md
+    lessons_applied:
+      - conversational-skill-validation-discipline
+      - test-failures-never-out-of-scope
+  - number: 22
+    timestamp: 2026-06-06T00:00:00Z
+    task_id: bcf-6-review
+    task_title: "Phase 6 review — synthesis + ad-hoc routes"
+    status: passed
+    type: review
+    file: session-022.md
+    lessons_applied: []
+  - number: 21
+    timestamp: 2026-06-06T00:00:00Z
+    task_id: bcf-6-3
+    task_title: "Author foundation-impact route SKILL (on-demand discovery-change analysis with cited-section comparison)"
+    status: passed
+    type: standard
+    file: session-021.md
+    lessons_applied:
+      - cross-source-schema-parity
+  - number: 20
+    timestamp: 2026-06-06T00:00:00Z
+    task_id: bcf-6-2
+    task_title: "Author check ad-hoc route SKILL (idea-vs-brand conversational test)"
+    status: passed
+    type: standard
+    file: session-020.md
+    lessons_applied:
+      - conversational-vs-autonomous
+  - number: 19
+    timestamp: 2026-06-06T00:00:00Z
+    task_id: bcf-6-1
+    task_title: "Author synthesise-system SKILL with multi-file bundle output (DESIGN.html/md + tokens.json + voice.yaml + rules.json + prompts/ + llms.txt)"
+    status: passed
+    type: deviation
+    file: session-019.md
+    lessons_applied:
+      - cross-source-schema-parity
+      - conversational-skill-validation-discipline
+  - task_id: bcf-5-review
+    task_title: "Phase 5 review — workshop machinery"
+    status: passed
+    type: review-fix
+    file: session-018.md
+    lessons_applied: []
+  - task_id: bcf-5-4
+    task_title: "Author review-questions SKILL"
+    status: passed
+    type: standard
+    file: session-017.md
+    lessons_applied:
+      - conversational-vs-autonomous
+      - cross-source-schema-parity
+  - task_id: bcf-1-1
+    task_title: "Author dispatch SKILL + routes catalogue + README + communication-style"
+    status: passed
+    type: standard
+    file: session-001.md
+    lessons_applied:
+      - conversational-vs-autonomous
+      - deterministic-dispatch-vs-dynamic-execution
+  - task_id: bcf-1-2
+    task_title: "Author 3 category template files (verbal/visual/system)"
+    status: passed
+    type: standard
+    file: session-002.md
+    lessons_applied: []
+  - task_id: bcf-1-3
+    task_title: "Author init route SKILL (scaffold + 3 copy operations + pre-init refusal on foundation)"
+    status: passed
+    type: standard
+    file: session-003.md
+    lessons_applied:
+      - conversational-vs-autonomous
+      - cross-source-schema-parity
+  - task_id: bcf-1-review
+    task_title: "Phase 1 review — bootstrap infrastructure"
+    status: passed
+    type: review-fix
+    file: session-004.md
+    lessons_applied: []
+  - task_id: bcf-2-1
+    task_title: "Author 9 Verbal framework definition files"
+    status: passed
+    type: standard
+    file: session-005.md
+    lessons_applied: []
+  - task_id: bcf-2-2
+    task_title: "Author 9 Verbal question corpora (index.yaml + per-question detail files)"
+    status: passed
+    type: standard
+    file: session-006.md
+    lessons_applied:
+      - cross-source-schema-parity
+  - task_id: bcf-2-review
+    task_title: "Phase 2 review — Verbal frameworks + corpus"
+    status: passed
+    type: review
+    file: session-007.md
+    lessons_applied: []
+  - task_id: bcf-3-1
+    task_title: "Author 9 Visual framework definition files"
+    status: passed
+    type: standard
+    file: session-008.md
+    lessons_applied: []
+  - task_id: bcf-3-2
+    task_title: "Author 9 Visual question corpora (index.yaml + per-question detail files)"
+    status: passed
+    type: standard
+    file: session-009.md
+    lessons_applied:
+      - cross-source-schema-parity
+  - task_id: bcf-3-review
+    task_title: "Phase 3 review — Visual frameworks + corpus"
+    status: passed
+    type: review
+    file: session-010.md
+    lessons_applied:
+      - cross-source-schema-parity
+  - task_id: bcf-4-1
+    task_title: "Author 6 System framework definition files"
+    status: passed
+    type: standard
+    file: session-011.md
+    lessons_applied: []
+  - task_id: bcf-4-2
+    task_title: "Author 6 System question corpora (index.yaml + per-question detail files)"
+    status: passed
+    type: standard
+    file: session-012.md
+    lessons_applied:
+      - cross-source-schema-parity
+  - task_id: bcf-4-review
+    task_title: "Phase 4 review — System frameworks + corpus"
+    status: passed
+    type: review
+    file: session-013.md
+    lessons_applied:
+      - cross-source-schema-parity
+  - task_id: bcf-5-1
+    task_title: "Author brand state-aware orchestrator SKILL"
+    status: passed
+    type: standard
+    file: session-014.md
+    lessons_applied:
+      - conversational-vs-autonomous
+  - task_id: bcf-5-2
+    task_title: "Author shared brand-framework per-framework runner SKILL (with Logic-Treatment tagging + provenance citations + visual artefact authoring)"
+    status: passed
+    type: deviation
+    file: session-015.md
+    lessons_applied:
+      - conversational-vs-autonomous
+      - conversational-skill-validation-discipline
+      - cross-source-schema-parity
+      - handoff-runtime-read
+      - agent-git-discipline
+  - task_id: bcf-5-3
+    task_title: "Author category-retrospective SKILL"
+    status: passed
+    type: standard
+    file: session-016.md
+    lessons_applied:
+      - conversational-vs-autonomous
+      - cross-source-schema-parity

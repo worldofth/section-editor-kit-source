@@ -1,0 +1,296 @@
+spec: audit-remediation
+created: 2026-06-30T00:00:00Z
+current_phase: 999
+next_task: null
+
+meta:
+  total_tasks: 13
+  phases:
+    - phase: 1
+      title: Test-suite subprocess hygiene
+    - phase: 2
+      title: Error-surfacing consistency
+    - phase: 3
+      title: sectionPath / PreviewFailure contract hygiene
+    - phase: 4
+      title: Dead-artefact removal
+    - phase: 5
+      title: Export-visibility narrowing (scope-optional)
+    - phase: 999
+      title: Spec closure (full-spec review + admin)
+  rules:
+    - Avoid deleting or editing tests without understanding their purpose
+    - Do not mark passes without actually running validation
+    - Update status immediately after completing task
+    - When reality pushes back, explore before correcting
+    - Tasks can be restructured if learning reveals better approach
+    - Verify-then-act — every audit finding gets a recorded verdict before any edit
+    - No edit lands on a declared non-goal; escalate rather than proceed
+    - Sequence the whole spec after boundary-safety-hardening (shared-file scheduling constraint, A4)
+  deviation_tracking:
+    expected_per_10_tasks: 2
+    current_count: 1
+    tasks_with_deviations:
+      - ar-5-2
+
+tasks:
+  - id: ar-1-1
+    title: Uniform execFileSync conversion across both premium specs + lesson folding
+    phase: 1
+    folder: tasks/ar-1-1/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: []
+    validations: [type-check, lint]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons:
+      - subprocess-injection-via-args-array
+      - docker-exec-container-name-hardcoding-coupling
+      - premium-suite-default-test
+      - test-failures-never-out-of-scope
+      - sweep-table-in-handoff
+    deviations: []
+
+  - id: ar-1-review
+    title: Phase 1 review — subprocess hygiene
+    phase: 1
+    folder: tasks/ar-1-review/
+    default_model: opus
+    status: passed
+    complexity: 1hr
+    dependencies: [ar-1-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: ar-2-1
+    title: Mirror IconField error/loading in ShortcodeField, ButtonGroupField, ColorField + per-field Vitest
+    phase: 2
+    folder: tasks/ar-2-1/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: []
+    validations: [type-check, lint, test]
+    advisory_template: generator/react-component.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons:
+      - mock-referential-stability
+      - acceptance-criteria
+    deviations: []
+
+  - id: ar-2-review
+    title: Phase 2 review — error-surfacing consistency
+    phase: 2
+    folder: tasks/ar-2-review/
+    default_model: opus
+    status: passed
+    complexity: 1hr
+    dependencies: [ar-2-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons:
+      - sibling-hook-error-shape-asymmetry
+    deviations: []
+
+  - id: ar-3-1
+    title: Two distinctly-named sectionPath types + PreviewFailure fields + populated parity case (TS+PHP)
+    phase: 3
+    folder: tasks/ar-3-1/
+    default_model: opus
+    status: passed
+    complexity: 4hr
+    dependencies: []
+    validations: [type-check, lint, test, build, php-test]
+    advisory_template: generator/refactor.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons:
+      - cross-source-schema-parity
+      - refactors-replace
+      - handoff-runtime-read
+      - fixture-isolation-for-round-trip-tests
+    deviations:
+      - description: "PHP-runner $sectionPath parameter addition (Runner.php) — pre-approved expected deviation. Not in plan's file list; required for populated parity case to round-trip through PHPUnit assertSame."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The plan explicitly predicted Phase 3 would surface 'a consumer the exploration did not surface' and named Runner.php as a likely deviation source in the Expected Deviation section. The populated case (case 15) exercises the [handle, id] path through both runners; the PHP runner's signature must accept $sectionPath to thread it to the failure-append sites. The parameter is structurally required for cross-runner parity, not a runtime discovery — it is a planner-anticipated scope item."
+
+  - id: ar-3-review
+    title: Phase 3 review — sectionPath / PreviewFailure contract hygiene
+    phase: 3
+    folder: tasks/ar-3-review/
+    default_model: opus
+    status: passed
+    complexity: 1hr
+    dependencies: [ar-3-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: ar-4-1
+    title: Remove four dead artefacts across all layers + correct stale AssetLoader comment
+    phase: 4
+    folder: tasks/ar-4-1/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: []
+    validations: [type-check, lint, test, build, php-test]
+    advisory_template: generator/refactor.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons:
+      - refactors-replace
+      - fix-all-errors
+      - handoff-runtime-read
+    deviations: []
+
+  - id: ar-4-review
+    title: Phase 4 review — dead-artefact removal
+    phase: 4
+    folder: tasks/ar-4-review/
+    default_model: opus
+    status: passed
+    complexity: 1hr
+    dependencies: [ar-4-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: ar-5-1
+    title: Dual-build findReferences sweep — per-finding export verdict table (audit, no edits)
+    phase: 5
+    folder: tasks/ar-5-1/
+    default_model: opus
+    status: passed
+    complexity: 2hr
+    dependencies: []
+    validations: []
+    advisory_template: generator/audit.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons:
+      - out-of-scope-validation
+      - review-fix-all-scope
+      - sweep-table-in-handoff
+      - handoff-runtime-read
+      - test-failures-never-out-of-scope
+      - agent-git-discipline
+    deviations:
+      - description: "A1 refinement: Full export sweep is 67% actionable (30/45 examinable), materially higher than assumed ~50%, driven by a large uniform cluster of 29 Props/Options/Return interfaces exported alongside owning components/hooks but never imported externally."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The plan explicitly anticipated 'a materially different split is the expected deviation shape here — A1/A2 refinement' and named the verdict table as the likely deviation source. The 67% actionable outcome is grounded in a single identifiable architectural pattern (type-only over-scope of exported interfaces), not a surprise — it validates the plan's expectation and confirms the sweep method's appropriateness. A2 is Confirmed/strengthened (zero feature-flag false-readings; the four Props candidates refined from false-reading to over-scoped-type-only based on evidence). Not a runtime discovery — a planner-anticipated validation outcome."
+
+  - id: ar-5-2
+    title: Narrow confirmed over-scoped type-only exports + author TS-export-discipline lesson
+    phase: 5
+    folder: tasks/ar-5-2/
+    default_model: sonnet
+    status: passed
+    complexity: 1hr
+    dependencies: [ar-5-1]
+    validations: [type-check, lint, build]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 1
+    last_failure_reason:
+    diagrams: []
+    lessons:
+      - out-of-scope-validation
+      - test-failures-never-out-of-scope
+      - premium-suite-default-test
+    deviations:
+      - description: "HistoryState interface deleted (6 lines including declaration and closing brace) rather than narrowed. The interface had 1 LSP reference (its own declaration) and zero uses within or outside its declaring file. Un-exporting it produced a private dead declaration that TypeScript flags with TS6196 error. Deletion is the only sound remediation short of re-exporting the dead interface (which would revert the narrowing)."
+        pre_approved: true
+        budget_counted: true
+        rationale: "The iter-1 evaluator explicitly pre-approved this path in their iteration-2 instructions, noting the edge case: when a symbol's only LSP reference is its own declaration, un-exporting it creates a private dead declaration that TS6196 flags. Deletion is consistent with the value-dead treatment applied to MULTI_VALUE_ARRAY_TYPES in iter-1 and is the only way to satisfy all three mechanical gates (type-check, lint, build). The deviation goes beyond the strict over-scoped-type-only scope (which prescribes keep symbol, drop export), but is a direct consequence of the export-visibility narrowing approach and is documented in the authored lesson's Edge case section."
+      - description: "editUrl dead field on RowActionsProps remains untouched (iter-1 carry-forward). Field is a data-shape change, not export narrowing; out-of-scope per the verdict table's explicit §B observation."
+        pre_approved: false
+        budget_counted: false
+        notes: "Observation recorded explicitly rather than silently overlooked. The verdict table flagged editUrl as out-of-scope for ar-5-2 (data-shape removal, not export-visibility narrowing); documented here for audit trail completeness."
+
+  - id: ar-5-review
+    title: Phase 5 review — export-visibility narrowing
+    phase: 5
+    folder: tasks/ar-5-review/
+    default_model: opus
+    status: passed
+    complexity: 1hr
+    dependencies: [ar-5-1, ar-5-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: ar-review-full
+    title: Full-spec review
+    phase: 999
+    folder: tasks/ar-review-full/
+    default_model: opus
+    status: passed
+    complexity: 2hr
+    dependencies: [ar-1-review, ar-2-review, ar-3-review, ar-4-review, ar-5-review]
+    validations: []
+    advisory_template: review/full-spec-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: ar-final
+    title: Spec completion — remove from active, add to completed
+    phase: 999
+    folder: tasks/ar-final/
+    default_model: sonnet
+    status: passed
+    complexity: 15min
+    dependencies: [ar-review-full]
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []

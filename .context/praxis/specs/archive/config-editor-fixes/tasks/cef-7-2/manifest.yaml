@@ -1,0 +1,31 @@
+task_id: cef-7-2
+base_pipeline: base/standard-pipeline.yaml
+generator_template: generator/general.md
+evaluator_template: evaluator/prompt.md
+documentation_template: documentation/standard.md
+
+customisations:
+  - generator: |
+      Adapted general.md as the structural backbone — kitchen-sink
+      authoring is concrete creation work (one section YAML, one Blade
+      template, one main.yaml edit). Added a coverage-checklist static
+      context file derived from cef-7-1's render-path-audit.md, giving
+      the agent an enumerated mapping of every audit-flagged field type
+      to a kitchen-sink field handle and Blade accessor pattern.
+      Embedded the hidden-field special case (must include `value:`
+      config-set value AND Blade reads it — the canonical gap from
+      cef-7-1's analysis). Embedded main.yaml registration as a
+      mandatory step (config-enablement lesson governs this).
+      handoff-runtime-read pattern is prescribed for re-reading the
+      audit deliverable.
+  - evaluator: |
+      validations is [lint-config, lint-config-field-types, build].
+      Phase 1 runs only those three; type-check/lint/test/php-test
+      skipped (no TypeScript or PHP touched). Phase 2 browser is
+      not-applicable (cef-7-3 owns browser validation). Phase 3
+      qualitative review focuses on field-type coverage completeness
+      against the audit's recommendations — the kitchen-sink should
+      consume every field type marked no-consumer or partial in the
+      audit (modulo deliberate exclusions documented in the handoff).
+  - documentation: |
+      Standard variant; no diagram impact, no novel reporting needs.

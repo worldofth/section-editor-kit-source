@@ -1,0 +1,22 @@
+entries:
+  - step: review
+    file: review-result-1.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-05-26T08:51:54Z
+  - step: human-decision
+    file: human-decision-result-1.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-05-26T08:57:00Z
+  - step: review-fix
+    file: null
+    iteration: 1
+    status: skipped
+    timestamp: 2026-05-26T08:57:00Z
+    note: "Optional step skipped — Decision 1 APPROVE, Decisions 2/3 all-Skip"
+  - step: documentation
+    file: documentation-result-1.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-05-26T08:59:08Z

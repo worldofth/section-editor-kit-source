@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md points the reviewer at templates/review/phase-review.md for the full methodology and the three-section spine (rather than re-stating it, which would compete with the base template), and layers Phase-1-specific focus areas on top."
+    - "Adds a Phase 1-Specific appendix — 'Astro Playground Go/No-Go Verdict' — after Section 3 and before the Recommendation, operationalising the spec's explicit go/no-go Review Trigger (if the gate scripts cannot survive Astro's served model at acceptable cost, stop and rethink before Phase 2)."
+    - "human-decision.md carries the go/no-go framing into Decision 1: APPROVE (proceed to Phase 2), REQUEST_CHANGES (remediate), or BLOCK (the Astro migration is not viable at acceptable cost — stop and rethink)."
+    - "documentation step uses templates/documentation/review.md (review-pipeline shape), model haiku."

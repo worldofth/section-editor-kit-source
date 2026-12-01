@@ -1,0 +1,63 @@
+---
+// DIRECTION CONTRACT — website/starter-kit — section "live-preview" — variant A (in-box split)
+// thesis: The quiet-system read. Reuse home's editorial asymmetry and browser-chrome frame motif —
+//         eyebrow + rule + display heading + body set left, the live-preview screenshot framed right
+//         in a soft-shadowed window — so the new product beat sits inside the settled system rather
+//         than announcing itself. The screenshot does the showing; the chrome stays out of its way.
+// budget-profile:
+//   color-strategy:          considered   (neutrals + one primary accent on the eyebrow/rule; no loud family play)
+//   typographic-expression:  considered   (two-tier Bitter display / Manrope body split, mid-ramp gap)
+//   depth-materiality:       considered   (4px radius, single soft shadow + outline-variant border on the frame)
+//   motion:                  considered   (entrance fade-up on the sek ladder, reduced-motion honoured)
+//   delight:                 considered   (the browser-chrome window motif carried from home's hero)
+// variant-basis: in-box
+// Section-isolation render for the starter-kit live-preview section fan-out. Sits after "What you get"
+// on plain surface. Static subset: plain class="...", real markup, no className/class:list/{expr}/client:*.
+import '../../../../../playground.css'
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <style is:inline>@import url('https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap');</style>
+    <title>starter-kit · live-preview — variant A (in-box split)</title>
+  </head>
+  <body class="bg-surface text-on-surface text-[length:var(--sek-font-size-md)]">
+    <section class="section py-24">
+      <div class="mx-auto grid max-w-6xl items-center gap-12 px-6 md:grid-cols-2">
+        <div>
+          <p class="sek-in text-[length:var(--sek-font-size-sm)] font-semibold uppercase tracking-[0.18em] text-primary">In the editor</p>
+          <div class="sek-in sek-d1 mt-5 h-px w-10 bg-primary"></div>
+          <h2 class="sek-in-slow sek-d1 mt-7 max-w-md font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-3xl)] font-semibold leading-[1.1] tracking-tight">Edit on the left, watch it render on the right.</h2>
+          <p class="sek-in-slow sek-d2 mt-6 max-w-md text-[length:var(--sek-font-size-md)] leading-relaxed text-[color:var(--sek-color-on-surface-variant)]">Activate the theme and the kit's example sections are already composed onto a page. Edit the content and it renders live beside it — you're seeing exactly what ships as you work, not a preview you reload.</p>
+        </div>
+        <figure class="sek-in-slow sek-d3 overflow-hidden rounded-[4px] border border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-surface-variant)] shadow-md">
+          <div class="flex items-center gap-1.5 border-b border-[var(--sek-color-outline-variant)] px-4 py-3">
+            <span class="h-2.5 w-2.5 rounded-full bg-[var(--sek-color-outline)]"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-[var(--sek-color-outline)]"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-[var(--sek-color-outline)]"></span>
+          </div>
+          <img src="/screenshots/editor-live-preview-split-pane.png" alt="The SEK editor: a section's fields on the left, the page rendering live on the right." class="block h-auto w-full" />
+        </figure>
+      </div>
+    </section>
+
+    <style>
+      @keyframes sekFadeUp {
+        from { opacity: 0; transform: translateY(18px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .sek-in { animation-name: sekFadeUp; animation-duration: var(--sek-duration-short); animation-timing-function: var(--sek-ease-out-expo); animation-fill-mode: both; }
+      .sek-in-slow { animation-name: sekFadeUp; animation-duration: var(--sek-duration-mid); animation-timing-function: var(--sek-ease-out-expo); animation-fill-mode: both; }
+      .sek-d1 { animation-delay: var(--sek-motion-stagger-sm); }
+      .sek-d2 { animation-delay: var(--sek-motion-stagger-md); }
+      .sek-d3 { animation-delay: var(--sek-motion-stagger-lg); }
+      @media (prefers-reduced-motion: reduce) {
+        .sek-in, .sek-in-slow { animation-duration: 1ms; animation-delay: 0ms; }
+      }
+    </style>
+  </body>
+</html>

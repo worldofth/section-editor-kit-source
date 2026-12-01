@@ -1,0 +1,8 @@
+label: Unknown Property Section
+handle: unknown_prop
+category: general
+foobar: true
+fields:
+  - label: Title
+    handle: title
+    type: text

@@ -1,0 +1,43 @@
+<svg width="1544" height="500" viewBox="0 0 1544 500" xmlns="http://www.w3.org/2000/svg">
+  <!-- SEK wp.org plugin banner (pds-4-3). Build input only: rasterised to
+       ../banner-1544x500.png and ../banner-772x250.png by
+       scripts/build-wporg-assets.mjs.
+       Field: token sek-color-surface #F4F0E9 (warmth from the warm neutrals).
+       Identity: the icon tile (token sek-color-primary #486455 ground,
+       token sek-color-on-primary #FFFFFF wordmark), the one green on the banner.
+       Title: "Section Editor Kit" in Bitter 600, token sek-color-on-surface #1C1C18.
+       Body line: Manrope 400, token sek-color-on-surface-variant #4C463B, a
+       shortened form of the readme short description.
+       Diagram (right): a page holding three stacked sections, drawn in warm
+       neutrals only (token sek-color-surface-variant #EBE1D2, token sek-color-outline-variant
+       #CEC5B6, token sek-color-outline #7D7669, token sek-color-surface #F4F0E9).
+       Radii use token sek-radius-sm (4px). No amber, no lavender, no gradients.
+       wp.org may overlay the plugin name at the lower left, so the lower-left
+       third (x < 515, y > 333) is left as empty field. -->
+  <rect width="1544" height="500" fill="#F4F0E9"/>
+
+  <!-- identity lockup, upper left -->
+  <rect x="96" y="80" width="168" height="168" rx="4" fill="#486455"/>
+  <text x="180" y="184" text-anchor="middle" font-family="Bitter" font-weight="600" font-size="60" letter-spacing="-1.5" fill="#FFFFFF">SEK</text>
+  <text x="304" y="146" font-family="Bitter" font-weight="600" font-size="64" letter-spacing="-1.6" fill="#1C1C18">Section Editor Kit</text>
+  <text x="306" y="200" font-family="Manrope" font-weight="400" font-size="29" fill="#4C463B">Define sections in your theme's config,</text>
+  <text x="306" y="240" font-family="Manrope" font-weight="400" font-size="29" fill="#4C463B">compose pages from them with a live preview.</text>
+
+  <!-- diagram: a page of stacked sections, right -->
+  <rect x="1064" y="56" width="384" height="388" rx="4" fill="#EBE1D2" stroke="#CEC5B6" stroke-width="2"/>
+  <!-- section 1: hero -->
+  <rect x="1088" y="80" width="336" height="128" rx="4" fill="#F4F0E9" stroke="#CEC5B6" stroke-width="2"/>
+  <rect x="1112" y="106" width="64" height="8" rx="2" fill="#7D7669"/>
+  <rect x="1112" y="128" width="236" height="18" rx="2" fill="#4C463B"/>
+  <rect x="1112" y="156" width="196" height="10" rx="2" fill="#CEC5B6"/>
+  <rect x="1112" y="176" width="88" height="14" rx="2" fill="#7D7669"/>
+  <!-- section 2: feature highlights -->
+  <rect x="1088" y="224" width="336" height="104" rx="4" fill="#F4F0E9" stroke="#CEC5B6" stroke-width="2"/>
+  <rect x="1112" y="248" width="88" height="56" rx="2" fill="#EBE1D2" stroke="#CEC5B6" stroke-width="2"/>
+  <rect x="1212" y="248" width="88" height="56" rx="2" fill="#EBE1D2" stroke="#CEC5B6" stroke-width="2"/>
+  <rect x="1312" y="248" width="88" height="56" rx="2" fill="#EBE1D2" stroke="#CEC5B6" stroke-width="2"/>
+  <!-- section 3 -->
+  <rect x="1088" y="344" width="336" height="76" rx="4" fill="#F4F0E9" stroke="#CEC5B6" stroke-width="2"/>
+  <rect x="1112" y="368" width="180" height="12" rx="2" fill="#7D7669"/>
+  <rect x="1112" y="390" width="252" height="10" rx="2" fill="#CEC5B6"/>
+</svg>

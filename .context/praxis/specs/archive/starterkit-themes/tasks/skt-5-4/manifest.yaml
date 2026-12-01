@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts general.md for three section templates (team, pricing, job-listing) in the Fieldwork theme, each with the three-part header comment. Runtime-reads skt-5-3's generator-result handoff for the running convention pattern + theme state."
+    - "sweep-table-in-handoff (weight 3) is load-bearing: this cluster has the trickiest nesting — team's `members` is `children` (team-member instances) accessed `$member['values']['fieldHandle']` (NEVER `$member['fieldHandle']`); pricing's `plans` is a repeater of {planName,price,popular,included,accentColor,cta} mixing switch/checkbox/color/number/link sub-fields. The generator must confirm each loop's stored shape against the React source (ChildrenField.tsx for children/values-nesting, RepeaterField/SwitchField/CheckboxField for the plan rows) and embed the candidate/decision/reason sweep table. The `values`-nesting for children is the highest-risk access-pattern error in the phase."
+    - "Cluster-specific concerns: pricing's `accentColor` (color) is held neutral per brand constraint; `price` may be empty on the custom row (template falls back to a static 'Custom' label); job-listing's `salaryBand` is range(dual) stored as 'min,max' string and `skills` is select(multiple) stored as an array of option-value strings."
+    - "Evaluator adapts prompt.md: TS checks stripped; keeps lint-config + browser (parity with Team.astro/Pricing.astro/JobListing.astro). Adds the stored-shape-parity dimension (special attention to the children `values`-nesting access) + convention-adherence. Working directory substituted literally."
+    - "Documentation uses deviation.md — any stored-shape correction (esp. children access), the neutral-accent decision, and empty-price fallback are recordable; partial evidence to A3/A6 (stay Pending). Lessons: [sweep-table-in-handoff]."

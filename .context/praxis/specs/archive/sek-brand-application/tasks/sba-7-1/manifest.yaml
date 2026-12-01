@@ -1,0 +1,15 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator combines general.md's shape with refactor.md's zero-residue sweep discipline: the four violation families (component vocabulary, Content Types, WCE survivors, em dashes) each get a live-derived candidate inventory reconciled to per-hit dispositions in a sweep table (sweep-table-in-handoff prescribed)."
+    - "Store-key/method renames approved at task creation (human decision): keys and PHP static-method names that encode the old vocabulary (addComponentLabel, contentTypesLabel, ...) rename in lockstep with their values; consumers updated mechanically under type-check / make test."
+    - "Wire-contract exemption pinned: internal 'content-type' scope discriminators, REST routes (/sek/v1/usage/content-types-ranked), query params (content-type=), CSS class fragments, menu slugs (sek-config-content-types), and React component names in comments are code surface — exempt from the vocabulary ban and MUST NOT change."
+    - "Glyph-vs-prose em-dash discriminator pinned: standalone data-separator glyphs (emptyValueGlyph, titleRuleSeparator, menuLocationsSuffix) may stay with a recorded per-hit rationale; em dashes inside prose sentences are rewritten with the three-beat punctuation (colons, full stops, parentheses)."
+    - "Post-type hyphenation pinned: unhyphenated 'Post Types' everywhere, normalising the pre-existing 'Post-Types Directory' setup string."
+    - "Evaluator adapts evaluator/prompt.md with a scoped Playwright dispatch (Playwright-Dispatch Variant) of the premium mass-migration/content-type specs whose assertions change, instead of deferring e2e breakage to sba-8-2; bundle rebuild + island-chunk freshness check precede the dispatch."
+    - "Validations expanded from the index entry's [test, php-test, lint]: type-check added (the diff edits .ts sources and key renames rely on it), cli-test added (CLI usage strings change; command confirmed in commands.json)."
+    - "Register containment pinned both ways: this task is terminology + punctuation compliance only; sentence-structure rewrites belong to sba-7-2 and are flagged as scope findings."

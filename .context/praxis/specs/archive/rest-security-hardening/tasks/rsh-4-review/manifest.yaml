@@ -1,0 +1,15 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md for the single-implementation-task Phase 4 (rsh-4-1 only). The three-section spine (Code Findings / Lesson Recommendations / Template Catalogue Recommendations) is preserved verbatim, with the four pre-spine headers (Summary / Changes Overview / Validation Results / What's Good) and the closing Recommendation."
+    - "ONE phase-specific appendix layered after Section 3 and before the Recommendation, under a single '## Phase 4-Specific Analyses' header (canonical appendix pattern, Phase-4 worked-example shape from the base template): a File-Path Hardening Coverage Matrix — one row per surface (Sage view() gate hardened / classic-branch resolveTemplateFile non-regression / ConfigFileManager write / duplicate / rename extension whitelist) with the mechanism, the rejection contract, and the pinning PHPUnit test."
+    - "Phase-4 focus areas layered onto the standard dimensions: the render fix lands on the SHARED isAllowedPath gate so BOTH Sage callers (renderSectionInstance walker + PreviewController::renderFragments) are covered (a single-caller fix is a finding); the classic branch (resolveTemplateFile/includeClassicTemplate) is NOT regressed; the callView seam is REUSED not rebuilt (protected-seam-for-untestable-global-helper counter-clause); the extension whitelist is case-insensitive and rejects nothing legitimate through validatePath's five callers; premium-suite-default-test + test-failures-never-out-of-scope."
+    - "A6 assumption-row focus: Phase 4 owns A6 (Blade view() traversal exposure real vs pure defense-in-depth). The review confirms rsh-4-1's documentation flipped/refined the A6 row per the generator's reachability observation, or recorded why it stays Pending — a stale A6 row where evidence bears on it is a Medium finding (small spec.md edit)."
+    - "review-fix.md adaptation minimal (template already generic); the human-decision handoff carries scope so review-fix honours recorded decisions rather than re-asking. Phase-4 likely fix shapes noted (single-caller render fix leaving the other Sage path open, a classic-branch regression, an over-tight extension whitelist rejecting a legitimate YAML path, a missing rejection test, a redundant second view() seam, a stale A6 row)."
+    - "documentation uses templates/documentation/review.md (review-task context contract: review_handoff / human_decision_handoff / review_fix_handoff / task_status_intent). This review passing is the Phase 4 boundary: it advances current_phase to 4 and recomputes next_task. rsh-5-1 depends on rsh-2-2 (passed) and rsh-5-2 depends on rsh-5-1; the next pending task whose deps are satisfied is rsh-5-1."
+    - "Models mirror rsh-1-review/rsh-2-review/rsh-3-review: review=opus, human-decision=(no model, runs in main thread), review-fix=opus, documentation=haiku. Matches the task's default_model=opus."

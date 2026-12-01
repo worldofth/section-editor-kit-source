@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/react-component.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapts react-component.md for a runtime-config refactor: add googleMapsKey/googleMapsMapId to the CmsData interface (CmsContext.tsx) and expose them on CmsContextValue populated in WordPressProvider's contextValue memo; GoogleMapsProvider reads useCms().googleMapsKey (keeping the empty-key placeholder branch); MapField + LocationField read useCms().googleMapsMapId inside their *Inner components; DELETE the three import.meta.env module consts (refactors-replace discipline); update src/strings/fields.ts googleMapsKeyMissing to point users at the new Settings page instead of .env."
+    - "Predecessor Output section: skt-2-1 runs first (intra-phase dependency) but is not yet executed at authoring time — the section states the data-cms contract (googleMapsKey/googleMapsMapId always-present strings) and instructs the generator to runtime-read skt-2-1's generator-result handoff for the exact key names/optionality before editing (handoff-runtime-read, weight 5)."
+    - "Evaluator uses templates/evaluator/prompt.md (full TS suite — type-check/test/build + browser). Includes the mandatory bundle-rebuild step (build:free + build:premium) before the browser check, with dist/assets/main-*.js hash-transition confirmation (bundle-rebuild-precondition-for-typescript-regressions, weight 5). Validations: [type-check, test, build, browser]."
+    - "Documentation uses standard.md — this is a well-specified refactor with clear constraints (replace build-time reads with runtime CmsData reads), not an open-ended design task."
+    - "Lessons prescribed: bundle-rebuild-precondition-for-typescript-regressions (w5) embedded in both generator (rebuild before self-checking browser-facing behaviour) and evaluator (rebuild-before-dispatch gate); mock-referential-stability (w3) embedded in the generator's test-update guidance (useMap/useMapsLibrary mocks module-level constants; MapField/LocationField tests need a CmsContext wrapper via src/test/TestCmsProvider.tsx)."

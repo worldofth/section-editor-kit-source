@@ -1,0 +1,27 @@
+task_id: cef-7-0
+base_pipeline: base/standard-pipeline.yaml
+generator_template: generator/skill-implementation.md
+evaluator_template: evaluator/prompt.md
+documentation_template: documentation/standard.md
+
+customisations:
+  - generator: |
+      Adapted skill-implementation.md as the structural backbone. Stripped
+      the YAML-frontmatter conventions section because none of the 8 edits
+      create new skills/agents (the lessons have a much simpler frontmatter
+      shape). Added an enumerated 8-edit work-list as a static context file
+      (generator/work-list.md) so the agent has a checkable inventory rather
+      than re-deriving it from the human-decision handoff. Embedded the
+      two-step lesson write pattern (Write detail .md first, then Edit
+      lessons/index.yaml) explicitly because forgetting the second step
+      orphans the file. Added refactors-replace and premature-abstraction
+      lesson application notes inline.
+  - evaluator: |
+      validations is empty; mechanical checks Phase 1 skipped entirely.
+      Browser Phase 2 not applicable. Phase 3 retains scope-containment
+      (only .claude/ files touched) and adds verification that lesson files
+      have correct frontmatter (name, description, type fields if used in
+      this repo's convention; check existing lessons for shape) and are
+      registered in lessons/index.yaml with total_lessons incremented.
+  - documentation: |
+      Standard variant; no diagram impact, no novel reporting needs.

@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapted for PHP data transformation — editorToConfig/configToEditor methods, type coercion, _id stripping, Yaml::dump() tuning"
+    - "Evaluator stripped to php-test only — no TS files modified, no browser testing"
+    - "Qualitative review tuned to round-trip fidelity, type coercion correctness, and Yaml::dump() parameter choices"
+    - "Acceptance-criteria lesson embedded as explicit round-trip identity assertion guidance"

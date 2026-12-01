@@ -1,0 +1,14 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/php-evaluator.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts general.md for PHP + enqueue + static-stylesheet work with a live-verified current-state map (all eight h1 sites, both plugins' gating shapes, sek-fonts contract from sba-5-1) and a screen-ID-inventory enumerate-then-reconcile contract as the enqueue authorisation surface."
+    - "Carry-forward from sba-5-2's evaluator baked in: the config-editor page chrome (PHP title + Save button) is named in scope as php-admin-pages territory."
+    - "Negative-enqueue discipline elevated to a first-class deliverable (plan gotcha: the premium AssetLoader once missed a screen-gate); DOM-asserted negative browser checkpoint on both sites plus PHPUnit positive+negative gating tests where the harness supports set_current_screen."
+    - "Token-consumption rule pinned for pages without the token layer: literal hexes copied from tokens.generated.css with provenance comments, not a full editor-CSS enqueue and not invented values."
+    - "Evaluator adapts php-evaluator.md with two corrections to known template drift: the baseline-pass verdict exception is overridden (no-baseline-pass per test-failures-never-out-of-scope, matching evaluator/prompt.md's reconciled table) and container/env names updated post-rename (sek_free_php_cli / sek_premium_php_cli, WP_TESTS_LOAD_SEK_PRO)."
+    - "Post-edit doorframe judgement pinned: fonts load there (editor), but WordPress's own h1 is the metabox arena's doorframe — Bitter does not apply; recorded as an inventory row."
+    - "Documentation uses deviation variant; A3 closure (the deferred negative check) delegated to it with confirm-or-partial routing."

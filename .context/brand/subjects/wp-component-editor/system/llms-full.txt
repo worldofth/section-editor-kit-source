@@ -1,0 +1,243 @@
+<!-- Provenance:
+  - .context/discovery/subjects/wp-component-editor/foundation.md
+  - .context/brand/subjects/wp-component-editor/syntheses/{verbal,visual,system}.md
+  - All 24 session artefacts under .context/brand/subjects/wp-component-editor/sessions/ (highest version each)
+  - Composed as the complete-context concatenation; the per-file bundle sources remain canonical
+-->
+
+SEK (SECTION EDITOR KIT) — COMPLETE BRAND CONTEXT
+==================================================
+
+This file gives an AI agent the full reasoning trail behind the SEK brand in one read.
+It concatenates the foundation, the three category syntheses' key content, per-framework
+summaries, the voice chart, the component rules, and the prompt constraints. For
+structured data use tokens.json, voice.yaml, and rules.json; this file is the "why"
+behind all of them.
+
+==================================================
+1. FOUNDATION (from discovery)
+==================================================
+
+PURPOSE: SEK exists to align the shared mental model of sections in a WordPress
+environment so that agency is distributed and flow is promoted across dev, editor, and
+customer. Meaning is the carrier of value: the standard WordPress stack erodes
+section-meaning across every handover, and SEK exists so the value a maker builds into
+their sections survives into the client's daily operation of the site. The ethical
+commitment: the value the agency or maker brings deserves to land with the client and
+not be eroded by tooling that fails to carry meaning.
+
+POSITIONING: SEK is a section system for WordPress, for Roots/Sage developers (and their
+agency teams) who care about agency-distribution-by-design. Against ACF + JSON-export and
+the fragmented stack, SEK differentiates on co-located config, source-of-truth in version
+control, schema-evolution safety, and data/frontend separation, unified by the shared
+mental model of sections that survives handovers.
+
+AUDIENCE: multi-tier. The Roots/Sage dev is the primary buyer and marketing surface; the
+engagement-bringer editor is the user the dev's stewardship serves; the business owner is
+the downstream beneficiary. The through-line is dev-as-Caregiver-via-architecture: the
+dev's design discipline IS the editor's experience, propagated through the toolkit's
+structure. Anti-fits: the rich-text-singular-prose editor (different belief about what
+editing is) and the substrate-conflater (rejects all WordPress unexamined).
+
+CORE MESSAGE, three layers: external (section concerns split across handovers and
+technologies; no single location carries full section-meaning), internal (the team has
+adapted; practiced acceptance; lost meaning produces lost value), philosophical (the
+maker's value deserves to land; better tooling structurally protects it). Empathy is the
+load-bearer; authority is the reader's inference from the empathy's specificity. The
+marketing register is idea-led, never pain-amplification.
+
+THE THREE WORDS. IS: flow + agency + grounded. SOUNDS: considered + grounded + precise.
+The two share "grounded" and specialise elsewhere.
+
+==================================================
+2. VERBAL CATEGORY (9 frameworks)
+==================================================
+
+BRAND-ARCHITECTURE: monolithic masterbrand; premium is a tier, not a sub-brand; naming
+brief set (foreground section, service over substrate, shared name family).
+
+NAMING: SEK / Section Editor Kit. Final (maker confirmation 2026-07-08). The ACF form
+kept (descriptive full name yielding an ownable acronym) with the referent broken: SEK
+names the new section primitive, not an existing WP feature. The W was dropped for
+phonetic drag; the hard K reads crisp and maker's-bench.
+
+AAKER-DIMENSIONS: Competence primary, Sincerity (down-to-earth) secondary; Sophistication
+and Excitement excluded. The KISS/anti-clever boundary: reliable-competence, never
+clever-competence.
+
+ARCHETYPE-EXPRESSION: Creator primary, Caregiver secondary. The shadow: self-indulgent
+making without care (same failure as clever-competence). The three-beat voice signature:
+here it is, then why it is built that way, then how that creates and protects meaning.
+Care is equipping toward action, never saccharine. Safe-to-fail: guardrails that catch
+you, not walls that stop you. The signature interaction is the handover moment: the
+section speaks the maker's care forward by structural necessity.
+
+VOICE-SYSTEM: spectra 80 serious / 55 casual / 80 respectful / 80 matter-of-fact
+(enthusiasm as undercurrent only). Claim first, reasoning second; concrete over abstract;
+cut throat-clearing; mixed deliberate sentence length. Sentence case, serial comma,
+monospace technical terms. NO EM DASHES (an AI-writing tell for this audience; a
+credibility rule, not a style preference). "Solution" is the never-word. Marketing
+principle: hype is the reader's reaction to comprehension, never brand-manufactured.
+
+TERMINOLOGY-BANK: preferred: section, section type, field, field type, config, post type,
+handle, lost values, reconciliation, global section. Verbs: dev builds/defines; editor
+composes/edits; author is the role. Banned: component (brand language; React code
+identifiers exempt), block (Gutenberg-owned), page builder (accurate but activates the
+category SEK inverts), custom/custom fields (ACF's frame), content type (say post type),
+plus the register bans (seamless, easy/simple as claims, powerful, clever, etc.).
+Disambiguations: a section is a first-class articulable unit (YAML config + Blade
+template); reconciliation is on-mount data re-shaping; a handle maps a section type to
+its template; lost values are PRESERVED, recoverable data; a global section is a reusable
+bundle.
+
+DO-DONT-PAIRS: 13 pairs (see voice.yaml, verbatim) across marketing x5, ui x2, docs x2,
+support x2, error x1, onboarding x1. The plausible-Don't discipline: the Don'ts are
+realistic failures, not cartoons. Two pairs are product-grounded truths: safe-to-fail =
+the real non-blocking validation; don't-lose-value = the real lost-values recovery.
+
+MESSAGING-HIERARCHY: umbrella "Sections, first-class in WordPress". Three key messages:
+(1, lead) one place to build a section with the whole thing in view; (2) config as source
+of truth in version control; (3) sections as a built-in primitive you don't assemble.
+Proof is architectural and real at launch; social proof must not be manufactured
+pre-launch. CTAs are parallel doors (read / watch / browse docs / install free), not a
+funnel. The Raskin arc is real: AI is a primary implementation audience, and SEK's
+externalisation discipline is AI-readiness by construction.
+
+AI-VOICE: compiled the category into the persona schema (mirrored by voice.yaml), the
+system prompt (mirrored by prompts/system-prompt.md), the content-type directives, and
+six eval fixtures. Highest-cost content type: error messages.
+
+==================================================
+3. VISUAL CATEGORY (9 frameworks)
+==================================================
+
+SEMIOTIC-POSITIONING: the square fixed disciplined+warm as the position; rejection
+corners: performative spectacle (not-A) and cold indifference / dead interface (not-B).
+
+AAKER-VISUAL-BRIDGE: field-and-moments emerged as the cross-channel engine: a quiet
+disciplined field with warmth and expression concentrated where the user acts. Warmth
+lives in the neutrals (creams over pure white, warm greys). Role-based palette: primary
+carries CTAs, secondary highlights information, tertiary in reserve; saturation spikes
+only at intentional moments. Shape: geometric-grounded, 2-4px eases, pills at interaction
+moments. Type: clarity over warmth. Density: comprehension-calibrated per surface.
+
+VISUAL-SPECTRA: seven axes as BIMODAL NETS, not middles (field lean + sanctioned break +
+budget): cool-warm 40-45, geometric-organic 40, restrained-expressive 45, dense-open 40
+editor / 67 marketing, soft-sharp ~60, minimal-maximal ~30, classical-contemporary ~65.
+Never design to the literal middle. Warmth ceiling: accents never reach amber/orange
+ambiently; cold accents explicitly permitted.
+
+REFERENCE-GATHERING: selection filter = ease and warmth in use. Adjacent domain: Japanese
+woodworking and domestic space (invisible joinery structure, hinoki warmth intrinsic to
+material, the tatami warm grid, kanna-planed surface honesty). Anti-references produced
+four constraints: the tool never competes with the user's work (Elementor), motion never
+obstructs content, the user always knows where they are (Atlassian inverse), warmth must
+survive dark mode (Piccalilli).
+
+PATTERN-SURFACING: the central principle (guide with many hands, whisper with each) and
+the five-word myth: we create to care for others.
+
+DISTILLED-PRINCIPLES: preamble: THE TOOL NEVER COMPETES WITH THE USER'S WORK. P1: the
+field is quiet; the moments earn their noise (test: is the loudest element the most
+important thing right now?). P2: guide with many hands, whisper with each (test: remove
+one channel; does guidance survive?). P3: warmth is the material, never the coating
+(test: strip accents; is the field still warm?). P4: leave tolerances; the content moves
+(test: double the label, add an item, translate; does composition survive?). All Logic.
+
+FIXED-VS-VARIABLE: seven invariants I1-I7 (I1 preamble; I2 loudest=most-important; I3 no
+single guidance channel; I4 warm field with accents stripped, both modes; I5 composition
+survives growth; I6 warmth ceiling with cold-accent permission; I7 motion may respond to
+scroll but never takes it or holds content hostage). Seven parameters V1-V7 (radius
+system with concentric-corner rule inner=outer-inset; break budget ~20%; field
+temperature band; density registers; motion composition >=2 braided properties;
+gradients-with-purpose; type register). Tests are invariants; numbers are parameters.
+
+SENSORIAL-COHERENCE: the motion register. Ease-out family; fast starts, slow settles;
+returns quick (250-300ms), arrivals get the ceremony. THE WARMTH DEVICE IS THE STAGGER,
+NOT THE SPRING (trailing group delays, smaller amplitudes). Never: linear-cold, bouncy
+springs, idle loops. Reduced-motion: durations to 1ms, events preserved.
+
+INCLUSIVE-INPUTS: WCAG 2.2 AA floor woven into the ramp; targets ~32px working / 24px
+floor with whitespace counted into the hit area; keyboard-first is power-user-first;
+focus-as-moment via :focus-visible; guidance survives motion removal.
+
+==================================================
+4. SYSTEM CATEGORY (6 frameworks)
+==================================================
+
+TOKEN-ARCHITECTURE: namespace sek. Curtis six-slot grammar
+(namespace.category.concept.property.variant.scale), used slots in grammar order,
+collision-by-specificity, synonyms banned, code-English spelling (color). Three tiers,
+alias-always (semantic tokens never hard-code values). ENFORCEMENT: only semantic and
+component tokens compile to Tailwind utilities; primitives are unreachable. Lifecycle:
+active -> deprecated (mandatory replacedBy) -> sunset, codemod-shaped. The alias-always
+discipline is contingent on Tailwind as the toolchain.
+
+COLOUR-SYSTEM: seed #1B3629 (HCT 165/19/20), calibrated live (173 too cold, 160 too
+warm). Triadic structure: green identity, amber warm reserve (#77592A tertiary, reserve
+fence), lavender cold highlight (#744D99 secondary: information, selection, focus; the
+palette's saturation peak under the moments licence). Warm neutral override both schemes:
+cream #F4F0E9 light surface, warm dark #1E1B16. Error red only at the moment of
+consequence (retired the ambient red trash icons). WCAG AA floor, ZERO exceptions, tones
+move instead; AA is the target, not AAA (the headroom is kept as flexibility). Values
+Lab-approximated; regenerate with CAM16 before code. Temperature drift (55-60 vs
+committed 40-45) named and corrected by the lavender; watched coordinate.
+
+TYPOGRAPHY-SYSTEM: Bitter (display slab serif, 500/600) + Manrope (body/UI, 400/600, 700
+for max clarity; 400/500 fails separation) + Roboto Mono (technical, 0.9em inline).
+Governing rule: uniform sturdy stroke width (Source Serif 4 and Fraunces rejected for
+thin elements). Scale: base 18px, minor third; ramp xs 12.5 / sm 15 (editor body) / md 18
+(body, lh 1.45) / lg 21.5 / xl 26 / 2xl 31 / 3xl 37.5 / 4xl 45 / 5xl 54. Bitter enters
+at xl (26px); below it Manrope holds everything. MANROPE-ONLY INSIDE THE REACT EDITOR;
+Bitter solely on PHP admin page titles. No italics; emphasis is weight-shift;
+faux-italic banned. Marketing scales fluidly; editor type never scales.
+
+SPACING-SHAPE-MOTION: NO custom spacing scale; Tailwind's native scale is the vocabulary
+(supersedes token-architecture's space-500 example). Control discipline: cluster band
+~1-6 utilities within components, layout band 8+ between; density registers select band
+ends; whitespace is semantic. Radius: 0 / 2px / 4px / pill, middle band deliberately
+absent; concentric corners (inner = outer - padding). Motion committed: ease-out
+(0.3,0.15,0.18,1) workhorse, ease-out-cubic (0.33,1,0.68,1) mid, ease-out-expo
+(0.16,1,0.3,1) long; circ/quint/overshoot tested and REJECTED; durations 250/400/1000/
+1500ms; staggers 25/50/100/150ms; reduced-motion 1ms with events preserved. "SEK moves
+like a well-made drawer closing."
+
+IMAGERY-ICONOGRAPHY: the screenshot is the hero, treated honestly (real UI, no
+doctoring). Illustration is diagrammatic, never decorative. Photography exists only as
+in-screenshot demo content, curated to the material-warmth register (demo content is
+brand surface). Icons: Lucide confirmed; 24-grid, 2px stroke, round caps, stroke-only,
+inherit text colour; registry-only entry; withheld unless they accelerate recognition.
+Test: if the image makes the tool look impressive rather than the work legible, it fails.
+
+COMPONENTS-AND-RULES: brandWeight vocabulary: substrate (must not flex) / functional
+(the quiet field) / expressive (conforms most tightly to the Logic set). SEK's expressive
+tier is THE CAREGIVER MOMENTS: SaveValidator, InactiveFieldsPanel, reconciliation
+surfaces, toasts, onboarding, the primary pill button. Code-vs-brand-surface boundary:
+"component" is banned as brand language, not React vocabulary; identifiers keep their
+names, user-facing strings comply. 23 component entries with 36 principle-cited rules
+(see rules.json). PHP admin work orders: "Content Types" -> "Post Types"; "WCE" -> SEK.
+
+==================================================
+5. HELD TENSIONS (deliberately open)
+==================================================
+
+- The spacing supersession: token-architecture-v1 still teaches the voided space-500
+  example; read spacing-shape-motion-v1 alongside it.
+- Amber vs the warmth ceiling: scoped (ceiling governs field/ambient; amber is a
+  contained reserve moment). Tripwire: ambient amber anywhere means the scoping was wrong.
+- The temperature coordinate: committed 40-45, drifted 55-60, corrected by the lavender;
+  unverified against a live render.
+- Verbal category: pre-launch forward-authoring (verbosity rhythm and pairs authored from
+  the foundation, not from real copy; re-enter post-launch).
+
+==================================================
+6. OPERATING RULES FOR AI AGENTS
+==================================================
+
+Producing copy: use prompts/system-prompt.md verbatim as the system prompt; per-type
+constraints in prompts/*.md; validate against voice.yaml's banned list and the eval
+fixtures in ai-voice-v1. Producing design artefacts: tokens.json is the only value
+source; the invariants I1-I7 are hard constraints with their tests as the evaluation
+procedure; the spectra are bimodal nets, never literal middles. When a needed token,
+example, or rule does not exist here, that is a workshop gap to surface, not a blank to
+fill with invention.

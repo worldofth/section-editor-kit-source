@@ -1,0 +1,648 @@
+label: Field Showcase
+handle: showcase
+templatePath: sections.showcase
+category: examples
+icon: layout
+fields:
+  # ── Text-like Fields ──────────────────────────────────────
+
+  - label: Page Title
+    handle: pageTitle
+    type: text
+    description: The main title displayed at the top of the page
+    validation:
+      - type: required
+        message: Page title is required
+
+  - label: Contact Email
+    handle: contactEmail
+    type: email
+    description: Public contact email shown in the footer
+    validation:
+      - type: required
+      - type: email
+        message: Please enter a valid email address
+
+  - label: Website URL
+    handle: websiteUrl
+    type: url
+    description: Link to the company homepage
+
+  - label: API Key
+    handle: apiKey
+    type: password
+    description: Secret key for third-party service integration
+
+  - label: Display Order
+    handle: displayOrder
+    type: number
+    description: Numeric position for sorting this section
+    options:
+      min: 1
+      max: 100
+      step: 1
+
+  - label: Price
+    handle: price
+    type: number
+    description: Product price with currency adornment
+    adornment:
+      pre:
+        icon: pound-sterling
+      post:
+        text: GBP
+
+  # ── Textarea ──────────────────────────────────────────────
+
+  - label: Description
+    handle: description
+    type: textarea
+    description: Detailed description (50–500 characters)
+    options:
+      minLength: 50
+      maxLength: 500
+
+  # ── Select ────────────────────────────────────────────────
+
+  - label: Layout Style
+    handle: layoutStyle
+    type: select
+    description: Single-select — choose how content is arranged
+    options:
+      options:
+        - label: Single Column
+          value: single
+        - label: Two Columns
+          value: two-col
+        - label: Three Columns
+          value: three-col
+        - label: Grid
+          value: grid
+
+  - label: Visible Regions
+    handle: visibleRegions
+    type: select
+    description: Multi-select — choose which regions to display
+    options:
+      multiple: true
+      options:
+        - label: Header
+          value: header
+        - label: Sidebar
+          value: sidebar
+        - label: Content
+          value: content
+        - label: Footer
+          value: footer
+
+  - label: Featured Items
+    handle: featuredItems
+    type: select
+    description: Transfer-list — pick items from the available list
+    options:
+      multiple: true
+      display: transfer
+      searchable: true
+      options:
+        - label: Hero Banner
+          value: hero-banner
+        - label: Call to Action
+          value: call-to-action
+        - label: Testimonials
+          value: testimonials
+        - label: Feature Grid
+          value: feature-grid
+        - label: Pricing Table
+          value: pricing-table
+        - label: FAQ Section
+          value: faq-section
+        - label: Contact Form
+          value: contact-form
+        - label: Newsletter Signup
+          value: newsletter-signup
+
+  - label: Font Size
+    handle: fontSize
+    type: select
+    description: Combobox — select a preset size or type a custom CSS value
+    options:
+      options:
+        - label: Small
+          value: 14px
+        - label: Medium
+          value: 16px
+        - label: Large
+          value: 20px
+      display: combobox
+
+  # ── Switch ────────────────────────────────────────────────
+
+  - label: Show Navigation
+    handle: showNavigation
+    type: switch
+    description: Display the navigation bar above this section
+
+  # ── Radio ─────────────────────────────────────────────────
+
+  - label: Content Alignment
+    handle: contentAlignment
+    type: radio
+    description: Horizontal alignment of the section content
+    options:
+      options:
+        - label: Left
+          value: left
+        - label: Center
+          value: center
+        - label: Right
+          value: right
+
+  # ── Checkbox ──────────────────────────────────────────────
+
+  - label: Features Enabled
+    handle: featuresEnabled
+    type: checkbox
+    description: Select which features are active for this section
+    options:
+      options:
+        - label: Animations
+          value: animations
+        - label: Lazy Loading
+          value: lazy-load
+        - label: Dark Mode
+          value: dark-mode
+        - label: Analytics
+          value: analytics
+
+  # ── Range ─────────────────────────────────────────────────
+
+  - label: Content Width
+    handle: contentWidth
+    type: range
+    description: Single-handle — percentage of viewport width
+    options:
+      min: 40
+      max: 100
+      step: 5
+
+  - label: Price Range
+    handle: priceRange
+    type: range
+    description: Dual-handle — min/max price filter
+    options:
+      min: 0
+      max: 1000
+      step: 10
+      dual: true
+      defaultMin: 100
+      defaultMax: 500
+
+  # ── Button Group ──────────────────────────────────────────
+
+  - label: Text Size
+    handle: textSize
+    type: button-group
+    description: Button group — text-only display mode
+    options:
+      display: text
+      options:
+        - label: S
+          value: small
+        - label: M
+          value: medium
+        - label: L
+          value: large
+        - label: XL
+          value: xlarge
+
+  - label: Content Position
+    handle: contentPosition
+    type: button-group
+    description: Button group — icon-only display mode
+    options:
+      display: icon
+      svgPath: icons/feature-icons.svg
+      options:
+        - label: Align Left
+          value: left
+          icon: arrow-left
+        - label: Align Center
+          value: center
+          icon: settings
+        - label: Align Right
+          value: right
+          icon: arrow-right
+
+  - label: Social Platforms
+    handle: socialPlatforms
+    type: button-group
+    description: Button group — icon+text, multi-select
+    options:
+      display: icon-text
+      multiple: true
+      svgPath: icons/feature-icons.svg
+      options:
+        - label: Email
+          value: email
+          icon: mail
+        - label: Search
+          value: search
+          icon: search
+        - label: Notifications
+          value: notifications
+          icon: bell
+        - label: Favorites
+          value: favorites
+          icon: heart
+
+  # ── Color ─────────────────────────────────────────────────
+
+  - label: Brand Color
+    handle: brandColor
+    type: color
+    description: Freeform hex color picker (no swatches)
+
+  - label: Background Color
+    handle: backgroundColor
+    type: color
+    description: Swatch-only — pick from predefined palette
+    options:
+      swatchesOnly: true
+      swatches:
+        - label: White
+          value: "#ffffff"
+        - label: Light Gray
+          value: "#f3f4f6"
+        - label: Warm Beige
+          value: "#fef3c7"
+        - label: Soft Blue
+          value: "#dbeafe"
+        - label: Pale Green
+          value: "#d1fae5"
+        - label: Light Purple
+          value: "#ede9fe"
+
+  - label: Accent Color
+    handle: accentColor
+    type: color
+    description: Swatches + freeform — pick from presets or choose any
+    options:
+      swatches:
+        - label: Red
+          value: "#ef4444"
+        - label: Orange
+          value: "#f97316"
+        - label: Amber
+          value: "#f59e0b"
+        - label: Emerald
+          value: "#10b981"
+        - label: Blue
+          value: "#3b82f6"
+        - label: Violet
+          value: "#8b5cf6"
+
+  # ── Calendar / Date ───────────────────────────────────────
+
+  - label: Publish Date
+    handle: publishDate
+    type: calendar
+    description: Date this section goes live on the site
+
+  - label: Promotion Period
+    handle: promotionPeriod
+    type: date-range
+    description: Start and end dates for the promotional campaign
+
+  # ── Time / Datetime ───────────────────────────────────────
+
+  - label: Daily Reminder
+    handle: dailyReminder
+    type: time
+    description: Time of day for the automated reminder
+
+  - label: Event Start
+    handle: eventStart
+    type: datetime
+    description: Combined date and time when the event begins
+
+  # ── Icon ──────────────────────────────────────────────────
+
+  - label: Section Icon
+    handle: sectionIcon
+    type: icon
+    description: Icon picker with search enabled
+    options:
+      svgPath: icons/feature-icons.svg
+      icons:
+        - label: Home
+          value: home
+        - label: Search
+          value: search
+        - label: Settings
+          value: settings
+        - label: User
+          value: user
+        - label: Mail
+          value: mail
+        - label: Bell
+          value: bell
+        - label: Star
+          value: star
+        - label: Heart
+          value: heart
+        - label: Check
+          value: check
+        - label: Arrow Right
+          value: arrow-right
+
+  - label: Quick Action Icon
+    handle: quickActionIcon
+    type: icon
+    description: Icon picker with search disabled
+    options:
+      svgPath: icons/feature-icons.svg
+      searchable: false
+      icons:
+        - label: Plus
+          value: plus
+        - label: Check
+          value: check
+        - label: Star
+          value: star
+        - label: Trash
+          value: trash
+
+  # ── Tabs Layout ─────────────────────────────────────────
+
+  - label: Tabs
+    handle: tabs
+    type: tabs
+    options:
+      showTitle: false
+    fields:
+      - label: Content
+        handle: content
+        type: tab
+        fields:
+          - label: Heading
+            handle: heading
+            type: text
+          - label: Description
+            handle: description
+            type: textarea
+      - label: Settings
+        handle: settings
+        type: tab
+        fields:
+          - label: Background Color
+            handle: bgColor
+            type: color
+          - label: Enable Animations
+            handle: enableAnimations
+            type: switch
+
+  # ── Conditional Fields (showWhen) ──────────────────────────
+
+  - label: Link Type
+    handle: linkType
+    type: select
+    description: Select link type to reveal matching field
+    options:
+      options:
+        - label: URL
+          value: url
+        - label: Page
+          value: page
+  - label: URL
+    handle: linkUrl
+    type: url
+    description: External link — visible when Link Type is "URL"
+    showWhen:
+      field: linkType
+      value: url
+  - label: Page
+    handle: linkPage
+    type: select
+    description: Internal page — visible when Link Type is "Page"
+    showWhen:
+      field: linkType
+      value: page
+    options:
+      options:
+        - label: Home
+          value: home
+        - label: About
+          value: about
+
+  # ── Repeater Field ──────────────────────────────────────
+
+  - label: Social Links
+    handle: socialLinks
+    type: repeater
+    options:
+      maxEntries: 5
+    fields:
+      - label: Platform
+        handle: platform
+        type: select
+        options:
+          options:
+            - label: Twitter
+              value: twitter
+            - label: GitHub
+              value: github
+            - label: LinkedIn
+              value: linkedin
+      - label: URL
+        handle: url
+        type: url
+        description: Full URL to your social profile
+
+  # ── Block Padding (Compound Field) ───────────────────────
+
+  - label: Block Padding
+    handle: blockPadding
+    type: block-padding
+    description: Responsive block padding with breakpoint-specific values
+    options:
+      breakpoints:
+        - label: Mobile
+          value: mobile
+        - label: Tablet
+          value: tablet
+        - label: Desktop
+          value: desktop
+      presets:
+        - label: None
+          value: "0"
+        - label: XS
+          value: 8px
+        - label: SM
+          value: 16px
+        - label: MD
+          value: 24px
+        - label: LG
+          value: 32px
+        - label: XL
+          value: 48px
+      defaults:
+        - breakpoint: mobile
+          start: 16px
+          end: 16px
+        - breakpoint: desktop
+          start: 32px
+          end: 32px
+
+  # ── Link (Compound Field) ──────────────────────────────────
+
+  - label: Call to Action
+    handle: callToAction
+    type: link
+    description: Compound link field with type switching, page/anchor pickers, and target control
+    options:
+      types:
+        - url
+        - page
+        - anchor
+      anchors:
+        - label: Header
+          value: "#header"
+        - label: Footer
+          value: "#footer"
+        - label: Section 1
+          value: "#section-1"
+
+  # ── Address (Compound Field) ─────────────────────────────
+
+  - label: Office Address
+    handle: officeAddress
+    type: address
+    description: Google Maps powered address lookup with autocomplete
+    options:
+      placeholder: Search for an address...
+
+  # ── Map (Compound Field) ─────────────────────────────────
+
+  - label: Pin Location
+    handle: pinLocation
+    type: map
+    description: Interactive map with click-to-place pin and reverse geocoding
+    options:
+      defaultCenter:
+        lat: 51.5074
+        lng: -0.1278
+      defaultZoom: 12
+      reverseGeocode: true
+      height: 350
+
+  # ── Location (Compound Field) ──────────────────────────────
+
+  - label: Store Location
+    handle: storeLocation
+    type: location
+    description: Combined address search and map — select an address or pin a location
+    options:
+      placeholder: Search for a location...
+      defaultCenter:
+        lat: 51.5074
+        lng: -0.1278
+      defaultZoom: 12
+      height: 350
+
+  # ── WordPress Media Fields ─────────────────────────────────
+
+  - label: Hero Image
+    handle: heroImage
+    type: image
+    description: Featured image selected via the WordPress media library
+
+  - label: Document
+    handle: document
+    type: file
+    description: Downloadable file attachment from the media library
+
+  - label: Photo Gallery
+    handle: photoGallery
+    type: gallery
+    description: Multi-image gallery with drag-to-reorder
+    options:
+      max: 6
+
+  # ── WordPress Relational Fields ─────────────────────────
+
+  - label: Related Post
+    handle: relatedPost
+    type: post-object
+    description: Search for posts and pages via the WordPress REST API
+    options:
+      post_type:
+        - posts
+        - pages
+
+  - label: Primary Category
+    handle: primaryCategory
+    type: taxonomy
+    description: Single category selection via REST API search
+    options:
+      taxonomy: category
+
+  - label: Tags
+    handle: tags
+    type: taxonomy
+    description: Multi-tag selection — search and select multiple tags
+    options:
+      taxonomy: post_tag
+      multiple: true
+
+  - label: Author
+    handle: author
+    type: user
+    description: Search users by name or email — requires list_users capability
+
+  - label: Navigation Menu
+    handle: navigationMenu
+    type: menu
+    description: Select a navigation menu — requires edit_theme_options capability
+
+  # ── WordPress Content Fields ──────────────────────────
+
+  - label: Rich Text Editor
+    handle: richTextEditor
+    type: wysiwyg
+    description: Rich text editor powered by TinyMCE — supports Visual and Code editing modes
+
+  - label: Rich Text Editor Two
+    handle: richTextEditorTwo
+    type: wysiwyg
+
+  - label: Embed Preview
+    handle: embedPreview
+    type: oembed
+    description: Paste a URL to see a live oEmbed preview via the WordPress proxy endpoint
+
+  # ── Structural Fields ─────────────────────────────────────
+
+  - label: Feature List
+    handle: featureList
+    type: children
+    multiple: true
+    triggersPreviewRefresh: true
+    description: Repeatable feature items — each with a title and description
+    sections:
+      - label: Feature
+        handle: feature
+        category: content
+        fields:
+          - label: Title
+            handle: title
+            type: text
+            description: Short name for this feature
+          - label: Description
+            handle: description
+            type: textarea
+            description: Brief explanation of what this feature does
+
+  - label: Section ID
+    handle: sectionId
+    type: hidden
+    description: Internal identifier passed to the template as a data attribute

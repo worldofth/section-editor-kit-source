@@ -1,0 +1,16 @@
+entries:
+  - step: review
+    file: review-result-1.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-04-17T19:03:32+01:00
+  - step: human-decision
+    file: human-decision-result-1.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-04-17T19:11:32+01:00
+  - step: documentation
+    file: documentation-result-1.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-04-17T19:15:34+01:00

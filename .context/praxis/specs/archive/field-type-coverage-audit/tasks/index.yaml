@@ -1,0 +1,545 @@
+spec: field-type-coverage-audit
+created: 2026-05-25T00:00:00Z
+current_phase: 999
+next_task: null
+
+meta:
+  total_tasks: 28
+  phases:
+    - phase: 1
+      title: Coverage Table
+    - phase: 2
+      title: Prevention Diagram + Template Update
+    - phase: 3
+      title: Field-Type JSON Schema
+    - phase: 4
+      title: Loader Error Surfacing
+    - phase: 5
+      title: Migrate Premium YAMLs Free → Pro
+    - phase: 6
+      title: Close Global-Section YAML Gap
+    - phase: 7
+      title: Fix Dropdown Open-Fetch Behaviour
+    - phase: 7.5
+      title: Reclassify block-padding, link, icon as Free-Tier (adhoc)
+    - phase: 8
+      title: Extend Kitchen-Sink
+    - phase: 9
+      title: Data-Refresh Dropdown Spot-Check
+    - phase: 10
+      title: Close the Audit
+    - phase: 999
+      title: Spec Closure
+  rules:
+    - Avoid deleting or editing tests without understanding their purpose
+    - Do not mark passes without actually running validation
+    - Update status immediately after completing task
+    - When reality pushes back, explore before correcting
+    - Tasks can be restructured if learning reveals better approach
+  deviation_tracking:
+    expected_per_10_tasks: 3
+    current_count: 1
+    tasks_with_deviations: [ftc-8-1]
+
+tasks:
+  - id: ftc-1-1
+    title: Author coverage table for all field types (43 in the FieldType union)
+    phase: 1
+    folder: tasks/ftc-1-1/
+    status: passed
+    complexity: 1.5hr
+    dependencies: []
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams:
+      - architecture/field-type-coverage.md
+    lessons:
+      - two-pass-acceptance-audit
+    deviations: []
+
+  - id: ftc-1-review
+    title: Phase 1 review
+    phase: 1
+    folder: tasks/ftc-1-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [ftc-1-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: ftc-2-1
+    title: Author field-type-addition-surface.md prevention diagram
+    phase: 2
+    folder: tasks/ftc-2-1/
+    status: passed
+    complexity: 1.5hr
+    dependencies: [ftc-1-1]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams:
+      - architecture/field-type-addition-surface.md
+    lessons:
+      - cross-source-schema-parity
+    deviations: []
+
+  - id: ftc-2-2
+    title: Update react-component.md template to point at new diagram
+    phase: 2
+    folder: tasks/ftc-2-2/
+    status: passed
+    complexity: 30min
+    dependencies: [ftc-2-1]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations:
+      - type: orchestrator_bookkeeping
+        description: "Phase E1 finding that handoffs/index.yaml appeared in git diff --stat alongside react-component.md. Per orchestrator note, this is pipeline-side bookkeeping (orchestrator updates index.yaml between steps per skill spec) and not a defect in the generator's deliverable. Recorded for audit trail."
+        budget_counted: false
+
+  - id: ftc-2-review
+    title: Phase 2 review
+    phase: 2
+    folder: tasks/ftc-2-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [ftc-2-1, ftc-2-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons:
+      - cross-source-schema-parity
+    deviations: []
+
+  - id: ftc-3-1
+    title: Author FieldTypeConfig type + extend schema pipeline + wire lint:config:field-types
+    phase: 3
+    folder: tasks/ftc-3-1/
+    status: passed
+    complexity: 2hr
+    dependencies: []
+    validations: [type-check, lint, test]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons:
+      - schema-generation-invariant
+      - cross-source-schema-parity
+      - discovery-first-scope-expansion-vs-phase-boundary-deferral
+    deviations:
+      - type: implementation_approach
+        description: "In-scope fix discovered during validation: scripts/post-process-schema.js did not include field-type.schema.json in its post-process list, causing npm run lint:config:field-types to report all 37 YAMLs as invalid (unknown field types). The fix (adding one array entry to post-process-schema.js) is latent infrastructure that was implicitly assumed but not implemented. Per discovery-first-scope-expansion-vs-phase-boundary-deferral lesson: fix is bounded, directly blocks primary verification target, introduces no architectural drift."
+        budget_counted: false
+        pre_approved: true
+
+  - id: ftc-3-review
+    title: Phase 3 review
+    phase: 3
+    folder: tasks/ftc-3-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [ftc-3-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons:
+      - schema-generation-invariant
+    deviations: []
+
+  - id: ftc-4-1
+    title: AdminPages capture-and-surface for field-type YAML load errors
+    phase: 4
+    folder: tasks/ftc-4-1/
+    status: passed
+    complexity: 3hr
+    dependencies: [ftc-3-1]
+    validations: [type-check, lint, test, php-test, browser]
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons:
+      - wp-cross-plugin-hook-contract
+      - discovery-first-scope-expansion-vs-phase-boundary-deferral
+    deviations:
+      - type: implementation_approach
+        description: "Plugin-level composer.json not listed in task prompt's scope statement, but required for PHPUnit bootstrap autoload. Adding opis to plugin-level composer.json and regenerating its lockfile is bounded, self-contained, and directly unblocks make test. Per discovery-first-scope-expansion-vs-phase-boundary-deferral and In-Scope Override clause, fixed in scope."
+        budget_counted: false
+        pre_approved: true
+      - type: implementation_approach
+        description: "Phase 3 generated field-type.schema.json with relative $id (\"./field-type.schema.json\"). Opis\\JsonSchema requires absolute URI per JSON-Schema spec. Fix: override $id to \"https://schemas.wce/field-type.schema.json\" on in-memory schema object before registering with resolver (documented inline in buildSchemaValidator()). Schema file on disk unchanged. Latent cross-phase dependency resolved at consumption boundary. Per discovery-first-scope-expansion-vs-phase-boundary-deferral, fixed in scope."
+        budget_counted: false
+        pre_approved: true
+
+  - id: ftc-4-review
+    title: Phase 4 review
+    phase: 4
+    folder: tasks/ftc-4-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [ftc-4-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons:
+      - wp-cross-plugin-hook-contract
+      - discovery-first-scope-expansion-vs-phase-boundary-deferral
+    deviations: []
+
+  - id: ftc-5-1
+    title: Migrate 11 premium field-type YAMLs from free to pro plugin directory
+    phase: 5
+    folder: tasks/ftc-5-1/
+    status: passed
+    complexity: 2.5hr
+    dependencies: [ftc-2-1, ftc-4-1]
+    validations: [type-check, lint, test, build, lint-config-field-types, browser]
+    advisory_template: generator/refactor.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons:
+      - refactors-replace
+      - discovery-first-scope-expansion-vs-phase-boundary-deferral
+      - predecessor-scaffolding-cleanup-at-contract-shift
+      - live-user-reproductions-belong-to-agent-browser-not-playwright
+    deviations: []
+
+  - id: ftc-5-review
+    title: Phase 5 review
+    phase: 5
+    folder: tasks/ftc-5-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [ftc-5-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: ftc-6-1
+    title: Author global-section.yaml in pro plugin
+    phase: 6
+    folder: tasks/ftc-6-1/
+    status: passed
+    complexity: 1hr
+    dependencies: [ftc-5-1]
+    validations: [lint, test, lint-config-field-types, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons:
+      - live-user-reproductions-belong-to-agent-browser-not-playwright
+    deviations: []
+
+  - id: ftc-6-review
+    title: Phase 6 review
+    phase: 6
+    folder: tasks/ftc-6-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [ftc-6-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: ftc-7-1
+    title: Remove enabled-gate from usePostSearch + useUserSearch; verify loading state
+    phase: 7
+    folder: tasks/ftc-7-1/
+    status: passed
+    complexity: 2hr
+    dependencies: []
+    validations: [type-check, lint, test, build, browser]
+    advisory_template: generator/react-component.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons:
+      - bundle-rebuild-precondition-for-typescript-regressions
+      - mock-referential-stability
+      - discovery-first-scope-expansion-vs-phase-boundary-deferral
+      - live-user-reproductions-belong-to-agent-browser-not-playwright
+    deviations: []
+
+  - id: ftc-7-review
+    title: Phase 7 review
+    phase: 7
+    folder: tasks/ftc-7-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [ftc-7-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: ftc-7.5-1
+    title: Reclassify block-padding, link, icon as free-tier in build profile and re-migrate YAMLs
+    phase: 7.5
+    folder: tasks/ftc-7.5-1/
+    status: passed
+    complexity: 1.5hr
+    dependencies: [ftc-5-1, ftc-7-1]
+    validations: [type-check, lint, test, build, lint-config-field-types, browser]
+    advisory_template: generator/refactor.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams:
+      - architecture/field-type-coverage.md
+      - architecture/field-type-addition-surface.md
+    lessons:
+      - refactors-replace
+      - discovery-first-scope-expansion-vs-phase-boundary-deferral
+      - predecessor-scaffolding-cleanup-at-contract-shift
+      - live-user-reproductions-belong-to-agent-browser-not-playwright
+      - feature-flag-constants-live-in-two-places
+      - cross-source-schema-parity
+    deviations: []
+
+  - id: ftc-7.5-review
+    title: Phase 7.5 review
+    phase: 7.5
+    folder: tasks/ftc-7.5-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [ftc-7.5-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons:
+      - cross-source-schema-parity
+    deviations: []
+
+  - id: ftc-8-1
+    title: Extend free-tier kitchen-sink with all currently-absent free-tier field types
+    phase: 8
+    folder: tasks/ftc-8-1/
+    status: passed
+    complexity: 3hr
+    dependencies: [ftc-5-1, ftc-6-1, ftc-7-1, ftc-7.5-1]
+    validations: [type-check, lint, test, build, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons:
+      - playwright-spec-multi-layer-assertion-shape
+      - bundle-rebuild-precondition-for-typescript-regressions
+      - regression-net-chain-pair-and-reachability
+      - cross-spec-test-helper-duplication-silent-drift
+    deviations:
+      - type: regression-net-layer-2-surfaces-real-production-bugs
+        description: "Evaluator dispatch surfaced two pre-existing failures in tests/e2e/free/migrations-per-page.spec.ts. (1) IFM-M2 fix: Added Shape-1 sentinel handling ($wceWrapper: true) before legacy Shape-2 check in readHiddenInputState discriminator; HiddenInput.tsx emits sentinel shape when top-level lostValues are non-empty. (2) IFM-M3 fix: Changed not.toHaveProperty('newHandle') to expect(values['newHandle']).toBe('') because newHandle is a configured text field that always reconciles to ''. Both are real production-observable behaviour corrections per test-failures-never-out-of-scope rule."
+        budget_counted: true
+        pre_approved: true
+
+  - id: ftc-8-2
+    title: Extend premium-tier kitchen-sink with all currently-absent premium-tier field types
+    phase: 8
+    folder: tasks/ftc-8-2/
+    status: passed
+    complexity: 3hr
+    dependencies: [ftc-8-1]
+    validations: [type-check, lint, test, build, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 1
+    last_failure_reason:
+    diagrams: []
+    lessons:
+      - playwright-spec-multi-layer-assertion-shape
+      - bundle-rebuild-precondition-for-typescript-regressions
+      - regression-net-chain-pair-and-reachability
+      - cross-spec-test-helper-duplication-silent-drift
+      - host-vs-container-path-discipline
+    deviations: []
+
+  - id: ftc-8-review
+    title: Phase 8 review
+    phase: 8
+    folder: tasks/ftc-8-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [ftc-8-1, ftc-8-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: ftc-9-1
+    title: Author spot-check-relational-dropdown-data-refresh.spec.ts
+    phase: 9
+    folder: tasks/ftc-9-1/
+    status: passed
+    complexity: 2hr
+    dependencies: [ftc-7-1]
+    validations: [type-check, lint, test, build, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 5
+    last_failure_reason:
+    diagrams: []
+    lessons:
+      - playwright-spec-multi-layer-assertion-shape
+      - live-user-reproductions-belong-to-agent-browser-not-playwright
+      - fixture-isolation-for-round-trip-tests
+      - bundle-rebuild-precondition-for-typescript-regressions
+      - regression-net-chain-pair-and-reachability
+    deviations:
+      - type: implementation_approach
+        description: "Mu-plugin precondition issues surfaced and resolved during evaluator iterations (iter-4 and iter-5): (1) wce_e2e_test post type registration lacked exclude_from_search flag (added for consistency with other test post types). (2) WordPress 6.9.1 REST /wp/v2/search handler only accepts public post types; created WCE_E2E_Post_Search_Handler subclass to append wce_e2e_test to valid-subtypes list via wp_rest_search_handlers filter. Both changes are latent infrastructure necessary for the spec's REST POST and REST GET calls to succeed. Per user guidance and discovery-first-scope-expansion lesson: 'the change needed to get this to work is always in scope.' Scope expansion was approved in-conversation and treated as in-scope."
+        budget_counted: false
+        pre_approved: true
+
+  - id: ftc-9-review
+    title: Phase 9 review
+    phase: 9
+    folder: tasks/ftc-9-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [ftc-9-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [playwright-spec-multi-layer-assertion-shape, regression-net-chain-pair-and-reachability, cross-spec-test-helper-duplication-silent-drift, handoff-runtime-read]
+    deviations: []
+
+  - id: ftc-10-1
+    title: Two-pass audit + update coverage table to final state
+    phase: 10
+    folder: tasks/ftc-10-1/
+    status: passed
+    complexity: 1hr
+    dependencies: [ftc-5-1, ftc-6-1, ftc-7-1, ftc-7.5-1, ftc-8-1, ftc-8-2]
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams:
+      - architecture/field-type-coverage.md
+      - architecture/field-type-addition-surface.md
+    lessons:
+      - two-pass-acceptance-audit
+      - audit-procedure-as-template-deliverable
+    deviations: []
+
+  - id: ftc-10-review
+    title: Phase 10 review
+    phase: 10
+    folder: tasks/ftc-10-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [ftc-10-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons:
+      - two-pass-acceptance-audit
+    deviations: []
+
+  - id: ftc-review-full
+    title: Full-spec review
+    phase: 999
+    folder: tasks/ftc-review-full/
+    status: passed
+    complexity: 2hr
+    dependencies:
+      - ftc-1-review
+      - ftc-2-review
+      - ftc-3-review
+      - ftc-4-review
+      - ftc-5-review
+      - ftc-6-review
+      - ftc-7-review
+      - ftc-7.5-review
+      - ftc-8-review
+      - ftc-9-review
+      - ftc-10-review
+    validations: []
+    advisory_template: review/full-spec-review.md
+    requires_human_review: true
+    default_model: opus
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: ftc-final
+    title: Spec completion — remove from active, add to completed
+    phase: 999
+    folder: tasks/ftc-final/
+    status: passed
+    complexity: 15min
+    dependencies: [ftc-review-full]
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    default_model: sonnet
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []

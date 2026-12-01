@@ -1,0 +1,15 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/skill-implementation.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator combines two flavours of skill-implementation: praxis-route-update.md's Sections-To-TOUCH / Sections-NOT-To-TOUCH discipline for surgical-edit scope-containment, and cross-source-schema-parity discipline for the lockstep edit across two parallel routes.md files."
+    - "Sections-To-TOUCH names line 3 (the opening paragraph) of each file. Sections-NOT-To-TOUCH names H1, line 5 (the Route files are lazily loaded sentence), and every H2/H3 catalogue section below; discovery's pre-existing ## Status H2 (which praxis lacks) is explicitly named as out-of-scope so the generator does not treat it as a parity violation."
+    - "Evaluator uses markdown-only variant (prompt-markdown-only.md). Phase P is upgraded from single-source frontmatter parity to cross-source byte-symmetric parity except for the named framework substitution (praxis vs discovery, /praxis vs /discovery)."
+    - "Phase Po skipped with documented rationale: both routes.md files are praxis-and-discovery framework infrastructure authored AT this project FOR this project's framework workflow."
+    - "Generator prompt applies cross-source-schema-parity lesson: the substitution table is enumerated; anything outside that table that diverges between the two files post-edit is a parity finding. The lesson's three-layer defence (prompt directive + canonical-source pin sentence + evaluator confirmatory diff) is in play."
+    - "Generator prompt explicitly requires the handoff's Lessons Applied section to include a 'Substitution Table Enumerated' subsection listing every position where the two rewritten paragraphs differ. Evaluator's Phase P0 reads this enumeration as the declared contract before running P2; missing enumeration is a Task Authoring Failure and blocks P2."
+    - "Working-directory placeholder substituted with literal /data/projects/wp-component-editor/."
+    - "Added generator/context-references.md as the runtime-reads list for the generator step."

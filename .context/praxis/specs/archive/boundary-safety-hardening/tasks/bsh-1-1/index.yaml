@@ -1,0 +1,32 @@
+task_id: bsh-1-1
+title: "Coordinated boundary-honesty fix (H1 + H2 + H5 + XOR) in pro RestController.php"
+phase: 1
+
+pipeline:
+  - step: generator
+    prompt: generator/prompt.md
+    model: sonnet
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    prompt: evaluator/prompt.md
+    model: sonnet
+    dynamic:
+      handoffs: from:generator
+    handoff: handoffs/evaluator-result.md
+
+  - step: documentation
+    prompt: documentation/prompt.md
+    model: haiku
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

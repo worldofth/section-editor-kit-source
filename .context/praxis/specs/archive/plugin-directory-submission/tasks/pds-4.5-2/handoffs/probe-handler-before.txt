@@ -1,0 +1,5 @@
+terminated=yes
+fields[0]={"label":"Eyebrow","handle":"eyebrow","type":"text","description":"Uppercase label above the heading"}
+fields[2].fields[0]={"label":"Title","handle":"title","type":"text"}
+parse_equal=no
+theme_dir_removed=yes

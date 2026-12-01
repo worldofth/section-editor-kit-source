@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/audit.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator uses audit.md because the task's deliverable is a single findings markdown document and the no-fix discipline applies: if the generator discovers init is broken, it must not patch disc-3-1's SKILL.md inline — findings must flow to the phase review for routing"
+    - "Paired runbook generator/audit-procedure.md describes the snapshot → simulate → verify → restore shape: because .context/discovery/ does not yet exist at task runtime, the restore step is rm -rf .context/discovery/ rather than git-checkout; working tree must be clean except for the findings deliverable before handoff"
+    - "Evaluator uses markdown-only variant because validations is empty and the deliverable is a single findings.md: Phases S/P/Po/Q always-on; no Phase C (spec-assumption-verification not prescribed); no Phase A (acceptance-criteria not prescribed for this task)"
+    - "Static context file generator/context-references.md names the runtime-read pointers: disc-3-1's latest generator-result handoff, the authored init SKILL.md, the Phase 2 template trees as the copy-source surface, and the praxis init SKILL.md as a comparison baseline for what a well-formed init produces"

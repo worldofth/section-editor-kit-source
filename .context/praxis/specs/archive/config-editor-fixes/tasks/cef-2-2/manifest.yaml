@@ -1,0 +1,54 @@
+task_id: cef-2-2
+title: "Remove dev harness (src/dev/, dev.html, dev:harness, lint-config-dev)"
+
+base_pipeline: templates/base/standard-pipeline.yaml
+
+templates:
+  generator: templates/generator/refactor.md
+  evaluator: templates/evaluator/prompt.md
+  documentation: templates/documentation/standard.md
+
+customisations:
+  - target: generator/prompt.md
+    change: |
+      Adapted refactor.md with a task-specific "Predecessor Output" section
+      pointing to cef-2-review's human-decision handoff (which scopes this
+      task), an explicit numbered deletion checklist, and an expanded
+      "What Stays" section that names every boundary the generator must
+      respect (site/ path, field components, memory files, skill-analysis/).
+      Added a pre-deletion import verification step (grep src/ for imports
+      of src/dev/) to honour the out-of-scope-validation lesson.
+  - target: generator/target-files.md
+    change: |
+      Static context file listing the exact files and npm scripts to remove,
+      plus the authoritative "what stays" boundaries. Separated from the
+      prompt so the list is scannable and the prompt can focus on the method.
+  - target: evaluator/prompt.md
+    change: |
+      Stripped browser testing phase (browser not in validations).
+      Stripped save-round-trip and byte-level-diff sections (not a save-path
+      task). Stripped PHP qualitative review dimensions. Added deletion-
+      completeness checks to the qualitative review section: no dangling
+      imports, no orphan npm script references, no commented-out code left
+      behind, build output unchanged (production build is from src/main.tsx
+      and src/preview/preview.ts, not from src/dev/).
+  - target: documentation/prompt.md
+    change: |
+      Used documentation/standard.md verbatim (no deviation expected from
+      a tightly-scoped deletion task).
+
+validations: [type-check, lint, test, build]
+
+lessons_prescribed:
+  - refactors-replace
+  - out-of-scope-validation
+
+rationale: |
+  cef-2-2 is a deletion-style refactor. refactor.md's core discipline
+  ("remove old approach, verify no references remain") is the best fit.
+  No browser validation because the harness has no WordPress-side flow;
+  its only user is the developer running `vite --open /dev.html`, which
+  will no longer exist. out-of-scope-validation is prescribed because
+  the generator may encounter references in files not on the target list
+  (e.g., ARCHITECTURE.md, docs, skill-analysis snapshots) — each must be
+  surfaced to the human rather than silently expanded-scope or skipped.

@@ -1,0 +1,53 @@
+total_questions: 6
+weight_scale: "1-5 (1=emerging, 2=repeated, 3=established, 4=core, 5=fundamental)"
+
+framework_id: aaker-visual-bridge
+framework_category: visual
+coverage_lenses:
+  - dimension-to-colour
+  - dimension-to-shape
+  - dimension-to-type
+  - dimension-to-density
+
+questions:
+  - id: primary-dimension-colour-translation
+    weight: 2
+    lens: dimension-to-colour
+    status: active
+    summary: "Translates the primary Aaker dimension into colour temperature, saturation register, and palette-role direction"
+    file: primary-dimension-colour-translation.md
+
+  - id: off-brand-visual-failure-analysis
+    weight: 2
+    lens: dimension-to-colour
+    status: active
+    summary: "Anchors the dimensional translation in a concrete rejected artefact to surface where colour decisions failed to express the dimension"
+    file: off-brand-visual-failure-analysis.md
+
+  - id: dimension-shape-vocabulary
+    weight: 2
+    lens: dimension-to-shape
+    status: active
+    summary: "Derives the shape vocabulary and form register from the primary and secondary Aaker dimensions"
+    file: dimension-shape-vocabulary.md
+
+  - id: typographic-register-from-dimension
+    weight: 2
+    lens: dimension-to-type
+    status: active
+    summary: "Translates the Aaker dimension into a typographic register — humanist vs geometric, weight range, and contrast discipline"
+    file: typographic-register-from-dimension.md
+
+  - id: layout-density-from-dimension
+    weight: 2
+    lens: dimension-to-density
+    status: active
+    summary: "Derives layout density and visual weight from the Aaker dimension, producing directional constraints for spacing decisions"
+    file: layout-density-from-dimension.md
+
+  - id: secondary-dimension-visual-tension
+    weight: 2
+    lens: dimension-to-density
+    status: active
+    summary: "Surfaces visual tension when the secondary Aaker dimension pulls toward a different density register than the primary"
+    file: secondary-dimension-visual-tension.md

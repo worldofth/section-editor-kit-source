@@ -1,0 +1,64 @@
+# Task Creation Result — bcf-5-2
+
+## Task overview
+
+`bcf-5-2` ("Author shared brand-framework per-framework runner SKILL (with Logic-Treatment tagging + provenance citations + visual artefact authoring)") is the **cornerstone Phase 5 task**, anchored on the discovery v1→v2 collapse lesson. It authors `.frameworks/brand/routes/brand-framework/SKILL.md` — the shared per-framework runner that handles all 24 brand frameworks via runtime reads of the dispatched framework's definition file. **NO category-conditional branching** lives in the SKILL body; facilitation variance is encoded in per-framework definition files at `.context/brand/frameworks/{framework-id}.md`, which the runner reads verbatim into context on dispatch.
+
+The runner mirrors discovery's `discovery-framework` runner SKILL.md (canonical reference at `.frameworks/discovery/routes/discovery-framework/SKILL.md`, 169 lines) with three documented brand-extensions and one new structural section:
+
+1. **Logic-vs-Treatment Option A tagging at Phase 3 close** — the user is prompted to tag each principle/asset/rule produced by the session as `logic` (invariant — AI-enforceable as hard constraint) or `treatment` (variable — AI-enforceable as soft preference) with rationale. Captured into the `logic-treatment-tags` YAML appendix array. The `## Future direction` H2 (new structural addition) names Option C (in-composition tagging during Phase 2) as the v2 upgrade target, gated on the `logic-treatment-prompt-style: in-composition` preference.
+2. **Provenance-citations recording at Phase 3 close** — the user names the foundation.md H2 section titles the session drew from. Captured into the `provenance-citations` YAML appendix array. This is the substrate the `foundation-impact` route (Phase 6) reads to scope its per-artefact analysis.
+3. **Visual-artefact authoring permission for Visual + System categories** — Phase 2's workshop loop may author mermaid blocks, inline HTML swatches, SVG, and image references in the session prose. Standalone working artefacts land at `.context/brand/subjects/{subject-id}/assets/working/{session-id}/`. **Critically**: this permission is authored as runtime-read-from-framework-definition guidance, NOT as `if category == visual` branching. The framework definitions for Visual+System carry per-framework embedding-affordance descriptions in their Facilitator notes; the runner reads them verbatim and surfaces them in Phase 2.
+
+The cornerstone discipline — **NO category-conditional branching** in the SKILL body — is the v1→v2 collapse lesson's first brand-spec runtime-asserted enforcement. The evaluator's Phase S7 audit runs three rg commands (`rg "if category"`, `rg "category =="`, `rg "switch.*category"`); all three MUST return 0 matches. Any hit is a Critical finding and produces Fail.
+
+The load-bearing cross-source schema parity discipline is **Element 3's YAML appendix mirrors bcf-1-3 File 2 byte-for-byte** on all six keys (`questions-deployed`, `lenses-touched`, `logic-treatment-tags`, `provenance-citations`, `session-retrospective-notes`, `re-entry-markers`) and the nested subfield shapes. This is bcf-5-2's fifth brand-spec application of the `cross-source-schema-parity` lesson (after bcf-1-3 init-template alignment, bcf-2-2 / bcf-3-2 / bcf-4-2 corpus parity audits). The three-layer defence is operational: prompt directive in `generator/prompt.md` Step 5 + verbatim-quote briefing in `generator/canonical-sources.md` + evaluator confirmatory grep in Phase S6.
+
+## Template catalogue patterns referenced
+
+The generator step adapts `templates/generator/session-skill.md` — the canonical session-skill template for conversational workshop SKILLs with phase gates and accumulated-state load. The runner IS a phase-gated workshop SKILL with three explicit phase gates (Phase 1 Subject Load + Re-entry / Phase 2 Conversational Workshop Loop / Phase 3 Artefact Close) and a Four-Element Contract (Re-entry Detection / Coverage-Map Tracking / Session-Artefact Format / Commit Discipline). The template inherits from `skill-implementation.md` and composes praxis `create-spec`'s phase-gating with `pause`'s accumulated-state read.
+
+The evaluator step adapts `templates/evaluator/prompt-markdown-only.md` with **eight structural sub-checks** specific to this task: S1 file presence + length; S2 frontmatter shape; S3 H2 section spine (nine sections including the new Future-direction H2); S4 three-phase shape with verbatim phase-gate sentences; S5 four-element H3 spine; **S6 cross-source schema parity audit (load-bearing)** — paired-grep verification of the six YAML appendix keys + underscored-variant absence + canonical-source pin sentence presence; **S7 NO-category-conditional-branching audit (load-bearing, cornerstone discipline)** — three rg commands returning 0 matches; S8 Future-direction H2 + Boundaries + What-Route-NOT-Do required statements. Phase Po is skipped with codified rationale.
+
+The documentation step adapts `templates/documentation/deviation.md` — the deviation variant. The generator was given significant latitude on three documented brand-extensions plus the cornerstone discipline; some authoring decisions may produce runtime deviations worth tracking explicitly (per-framework embedding-affordance prose framings, Future-direction prose depth, etc.). The Assumption Validation Log audit walks A2 / A3 / A10 explicitly (A2 advances to structurally-realised pending Phase 7 confirmation; A3 partially advances; A10 runner-side realisation noted).
+
+A new static-context file `generator/canonical-sources.md` is introduced for this task — the cross-source-schema-parity-briefing pattern. It carries the verbatim quote of bcf-1-3 File 2's YAML appendix AND the verbatim quote of spec.md Data Models / Session artefact section, plus a cross-source parity audit table. This is the load-bearing canonical-source-pin briefing that Element 3 mirrors.
+
+## Validations rationale
+
+The `validations` array is `[]`. The deliverable is one markdown SKILL.md file with no executable code. `type-check`, `lint`, `test`, `build`, and `php-test` do not apply. The evaluator's eight Phase S structural sub-checks (especially S6 cross-source schema parity and S7 NO-category-branching) + Phase P pattern-parity grep against discovery's canonical runner + Phase Q qualitative review serve as the verification surface.
+
+## Prompt design choices
+
+The generator prompt is optimised for:
+
+1. **Verbatim mirroring of discovery's runner shape** as the structural baseline (three phase gates + four-element contract + frontmatter / Philosophy / Context Loading / Pre-init Refusal / Boundaries / What-Route-NOT-Do), with three documented brand-extensions explicitly named and justified inline.
+2. **Cross-source schema parity (load-bearing)** — Step 5 of the generator prompt establishes the discipline; `generator/canonical-sources.md` carries the verbatim quote of bcf-1-3 File 2 as the static-context anchor; the evaluator's Phase S6 audit runs paired-grep verification. The six-key schema (questions-deployed, lenses-touched, logic-treatment-tags, provenance-citations, session-retrospective-notes, re-entry-markers) is enumerated in three places (prompt + briefing + evaluator) so drift cannot hide.
+3. **NO category-conditional branching (cornerstone)** — Step 6 of the generator prompt asserts the rg audit explicitly; the Phase 2 visual-artefact authoring permission is authored as runtime-read-from-framework-definition guidance with explicit anti-pattern naming; the evaluator's Phase S7 audit runs the three rg commands; any hit is Critical.
+4. **Logic-vs-Treatment Option A tagging discipline** — Phase 3's prompt is verbatim; the Future-direction H2 names Option C as the v2 upgrade target gated on the `logic-treatment-prompt-style: in-composition` preference; the Phase 7 behavioural validation will tell us whether Option A holds.
+5. **Provenance-citations recording** — Phase 3's prompt captures foundation.md H2 section titles into the YAML appendix; the `foundation-impact` route (bcf-6-3, downstream) is named as the consumer of this data.
+6. **Visual-artefact authoring permission for Visual + System** — Phase 2's prose names the permission with the framework-definition-Facilitator-notes source; standalone working artefacts land at `assets/working/{session-id}/` with the `{session-id}` convention named explicitly.
+7. **Per-framework commit discipline (Element 4)** — four steps with subject-line shape `{framework-id} session for {subject-id} (v{n})` (or `update` variant for continue-routing).
+8. **The three prescribed lessons embedded inline**: `conversational-vs-autonomous` (single-voice main-thread); `conversational-skill-validation-discipline` (the runner IS the SKILL's runtime; its prose detailedness enables Phase 7 verbatim recording); `cross-source-schema-parity` (Element 3 mirrors bcf-1-3 File 2 byte-for-byte; fifth brand-spec application).
+
+## Concerns and risks
+
+**Risk 1 (load-bearing)**: cross-source schema parity drift between Element 3 and bcf-1-3 File 2. If Element 3 carries underscored variants of the keys (e.g., `questions_deployed`), or extra keys, or missing keys, or different nested subfield shapes (e.g., `tag` enum `hard | soft` instead of `logic | treatment`), every downstream consumer (`category-retrospective`, `foundation-impact`, `synthesise-system`, the workshop runner's re-entry probe across sibling subjects) reads a divergent shape and the discipline collapses. **Mitigation**: three-layer defence — prompt directive (Step 5) + canonical-sources.md briefing with verbatim quote + evaluator Phase S6 paired-grep audit. Element 3 carries the pin sentence ("This schema mirrors bcf-1-3 File 2 ... any drift is a finding") as the in-source anchor.
+
+**Risk 2 (cornerstone)**: category-conditional branching introduced into the SKILL body. The natural way to author "Visual + System categories get visual-artefact authoring permission" is `if category == 'visual' || category == 'system' ...` branching — but this violates the cornerstone discipline. **Mitigation**: prompt directive explicitly names the anti-pattern; the Phase 2 prose is structured as runtime-read-from-framework-definition guidance ("the framework definition's Facilitator notes describe per-framework embedding affordances; the runner reads them verbatim and surfaces them in Phase 2"); evaluator Phase S7 runs three rg commands; any hit is Critical.
+
+**Risk 3**: the generator authors Element 3 with discovery's four-key schema (the canonical reference) instead of brand's six-key schema (the brand-extended canonical). **Mitigation**: prompt Step 5 explicitly enumerates the six keys; canonical-sources.md briefing carries the verbatim quote with six keys; evaluator Phase S6 audit table enumerates each of the six keys with required-present status.
+
+**Risk 4**: the generator omits the Future-direction H2 (treating it as optional rather than required). **Mitigation**: prompt Step 4 enumerates the section in the body H2 list; evaluator Phase S3 H2 spine check confirms it appears; evaluator Phase S8 confirms Option C is named in the prose.
+
+**Risk 5**: Phase 2's visual-artefact authoring permission collapses to a single category (Visual only, or System only) instead of both. **Mitigation**: prompt Phase 2 sub-section names "Visual + System" explicitly; evaluator Phase Q5 audits both categories' inclusion.
+
+**Risk 6**: Phase 3's Logic-Treatment tagging prompt fails to capture the `{artefact-name, tag, rationale}` subfield shape. **Mitigation**: prompt Phase 3 prose carries the verbatim user-prompt sentence; Element 3's YAML appendix block shows the nested subfield shape; evaluator Phase Q3 audits the capture.
+
+**Risk 7**: provenance-citations capture fails to anchor to foundation.md H2 section titles (e.g., captures arbitrary strings instead). **Mitigation**: prompt Phase 3 prose names "foundation.md H2 section titles" specifically; canonical-sources.md briefing's example entries name actual H2 titles ("Brand purpose", "Audience"); evaluator Phase Q4 audits the foundation-section anchoring.
+
+**Risk 8**: per-framework commit discipline drift — staging uses `git add .` instead of per-file `git add`, or subject-line shape diverges. **Mitigation**: Element 4 enumerates four steps explicitly with the subject-line shape verbatim; evaluator Phase Q6 audits.
+
+**Risk 9**: the generator authors a Phase 4 or beyond (extending discovery's three-phase shape). **Mitigation**: prompt Step 4 names exactly three phases; evaluator Phase S4 confirms exactly three Phase H3 sub-sections.
+
+The risks are concentrated at the two load-bearing surfaces (S6 cross-source schema parity, S7 NO-category-branching), each of which produces Fail on a single Critical finding. The three-layer defence + explicit anti-pattern naming + evaluator audit greps are the operational mitigations.

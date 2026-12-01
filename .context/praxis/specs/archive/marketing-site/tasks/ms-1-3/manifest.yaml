@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapted from general.md as an astro-config + CSS brief; empty context[] with a runtime-read list; verify-framework-specifics is load-bearing (first Fonts-API user in the repo — read installed node_modules/astro source, not memory)."
+    - "Pre-flagged fallback path documented in the prompt: install @fontsource-variable/{bitter,manrope} and import directly if the 7.x Fonts API differs from the research (spec A2 is medium-confidence)."
+    - "Evaluator adapted to the Isolated Sub-Package Phase Profile plus a mandatory dist/ self-hosting sweep (zero fonts.googleapis.com/gstatic.com hits AND positively-present self-hosted faces) as the load-bearing gate, even though browser is not in validations."
+    - "Documentation uses deviation.md because the Fontsource fallback is a likely pre-approved divergence and A2 is directly exercised."
+    - "Dependency ms-1-4 added at task-creation time (fix to a plan ordering defect): ms-1-3 edits BaseLayout.astro's <head>, which ms-1-4 creates, so ms-1-4 must run first."

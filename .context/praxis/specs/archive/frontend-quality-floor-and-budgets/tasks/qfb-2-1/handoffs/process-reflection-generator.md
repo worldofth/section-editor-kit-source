@@ -1,0 +1,36 @@
+agent_step: generator
+predecessor_reads:
+  - task_id: "qfb-1-1"
+    handoff: "handoffs/evaluator-result-1.md"
+    notes: "Not actually read in full — qfb-2-1's own task prompt and detector-api.md already transcluded the load-bearing fact (parseFrontmatter/normalizeDesignSystem round-trip against design-contract.md), and I independently re-verified that round-trip live against the current design-contract.md rather than trusting the citation. No new information would have come from re-reading it."
+  - task_id: "qfb-1-2"
+    handoff: "handoffs/generator-result-1.md"
+    notes: "Not read directly; design-contract.md's current on-disk frontmatter shape (colors/typography.scale/rounded) was read fresh instead, per the task prompt's own 'read the current state, do not assume its byte contents' instruction."
+tool_friction:
+  - pattern: "npm install ERESOLVE on a pre-existing, task-unrelated peer-dependency conflict"
+    detail: "npm i --save-exact impeccable@3.5.0 failed with ERESOLVE (@types/node peer conflict between @wordpress/e2e-test-utils-playwright and the installed @types/node). Confirmed via `npm install --dry-run` (no new package) that the conflict predates this task. Resolved with --legacy-peer-deps on the one install command."
+    count: 1
+  - pattern: "npm package subpath import blocked by package.json exports map"
+    detail: "detector-api.md's suggested `import { parseFrontmatter, normalizeDesignSystem } from '<detector>/cli/engine/design-system.mjs'` throws ERR_PACKAGE_PATH_NOT_EXPORTED against the published npm package (exports only defines '.' and './browser'). Had to import from the package root instead, which also meant discovering the `parseFrontmatter as parseDesignFrontmatter` re-export alias by reading detect-antipatterns.mjs's export list directly."
+    count: 1
+  - pattern: "Vitest jsdom-environment global window breaks the detector's own DOM-vs-static feature detection"
+    detail: "Running the detector against fixtures inside a vitest test file (default environment: jsdom) threw TypeError: The provided value is not of type 'Element' from inside the engine's resolveBackground, because a module-level DETECTOR_IS_BROWSER flag (computed once from typeof window !== 'undefined' at first import) took the real-DOM branch against the engine's own lightweight pseudo-elements. Fixed with a per-file `// @vitest-environment node` override, which then required guarding this repo's shared src/test/setup.ts (Element.prototype.* polyfills) behind `typeof Element !== 'undefined'` since setupFiles applies project-wide regardless of a file's own environment override. Diagnosed via full stack trace read (not trial-and-error) — the trace named the exact call chain (resolveBackground -> checkElementColors -> the static-html rule loop), which pointed straight at DOM-vs-static branching rather than a fixture-content bug."
+    count: 1
+  - pattern: "agent-browser eval double-JSON-encoding trap"
+    detail: "First attempt had the in-page flatten script call JSON.stringify(...) itself before returning, not realizing the agent-browser eval CLI already JSON.stringifies whatever the script returns. Caught this with a small isolated probe (agent-browser eval -b returning a plain string with embedded quotes/newlines) before wiring the real flatten script, so it never reached the actual wrapper code — no rework needed, just an extra probe step."
+    count: 1
+  - pattern: "iter-2: npm overrides boolean-removal form doesn't exist in npm 11.6.0"
+    detail: "Tried `\"overrides\": { \"puppeteer\": false }` expecting it to exclude the optional dependency entirely (this works in pnpm, not npm). Ran a real npm install and confirmed empirically the override was silently ignored and puppeteer still installed — no error, no warning, just a no-op. Cost one full install cycle (and, worse, a real 2.5 GB Chromium download during that same test since skipDownload wasn't configured yet) before pivoting to puppeteer's own package.json-read `skipDownload` config, which is the mechanism its getConfiguration.js actually implements."
+    count: 1
+  - pattern: "iter-2: reconstructing package-lock.json diff causality after the fact"
+    detail: "Correcting the evaluator's flagged `ws`-bump mis-attribution required walking the lockfile diff structurally rather than trusting either generator's or evaluator's prose: grep every changed-version package name for its dependents (`rg -n '\"<pkg>\":'`), then binary-search upward from each match line for the nearest enclosing `\"node_modules/...\":` block header to identify the actual requirer. This is a repeatable, mechanical technique but has no shortcut — took several rg passes per disputed entry (ws, get-east-asian-width, mdn-data, boolbase) to attribute each to its real cause with line citations."
+    count: 1
+clean_runs:
+  - "Live probes with node -e importing the detector module directly (before writing any wrapper code) correctly predicted every finding id, the finding-object shape, and the cream-palette page-background gotcha — zero surprises when the same logic was later wired into scripts/design-floor.mjs."
+  - "The execFile/promisify/array-args subprocess shape worked first try against the real agent-browser CLI (open / wait / set viewport / set media / eval -b) with no retries — the node-subprocess-wrapper.md template's reference shape mapped directly onto agent-browser's actual multi-word subcommand args."
+  - "The full live end-to-end CLI smoke (npm run design:dev in background, curl port-probe, node scripts/design-floor.mjs <url>) worked on the first invocation once the unit-test-level bugs above were fixed — no iteration needed at the live-browser layer."
+  - "iter-2: puppeteer's own `getConfiguration()` source (node_modules/puppeteer/lib/puppeteer/getConfiguration.js) was straightforward to read directly and named the exact package.json-key + lilconfig search-place mechanism needed — no trial-and-error once the source was read instead of guessed from memory of puppeteer's docs."
+suggestions:
+  - "generator/detector-api.md's suggested import path (`<detector>/cli/engine/design-system.mjs`) should be updated to the package-root form once this task's handoff confirms the exports-map restriction, so the next task that imports from the pinned npm package doesn't re-discover ERR_PACKAGE_PATH_NOT_EXPORTED from scratch."
+  - "If a future phase adds more Node-side unit tests against the detector engine (or any other library that feature-detects `typeof window`), flag upfront that this repo's default Vitest environment is jsdom and a per-file `// @vitest-environment node` override may be needed — would have saved the one debug cycle spent reading the jsdom stack trace to diagnose the DOM-vs-static branching."
+  - "iter-2: detector-api.md's pinning-facts section already names `optionalDependencies: puppeteer ^25.1.0 — NOT needed`, but doesn't warn that a plain `npm install` will still download it (optional-ness only means install failures don't block, not that the download attempt is skipped). Worth adding a one-line pointer to puppeteer's own skipDownload config so the next task pinning a package with a similar optional browser-automation dependency doesn't re-discover the 2.5 GB download the hard way."

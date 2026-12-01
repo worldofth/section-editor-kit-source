@@ -1,0 +1,798 @@
+spec: config-editor-fixes
+created: 2026-04-15T00:00:00Z
+current_phase: 999
+next_task: null
+
+meta:
+  total_tasks: 40
+  phases:
+    - phase: 1
+      title: Fix save crash on showcase.yaml
+    - phase: 2
+      title: Extend showcase.yaml fixture + remove dev harness
+    - phase: 3
+      title: Round-trip audit
+    - phase: 4
+      title: Fix drift (TBD scope)
+    - phase: 5
+      title: Inline nested-section editor UI
+    - phase: 6
+      title: Two-tab field editor UX
+    - phase: 7
+      title: End-to-end render-fidelity validation
+    - phase: 8
+      title: Full end-to-end through the config editor (Arc B)
+    - phase: 999
+      title: Spec closure
+  rules:
+    - Avoid deleting or editing tests without understanding their purpose
+    - Do not mark passes without actually running validation
+    - Update status immediately after completing task
+    - When reality pushes back, explore before correcting
+    - Tasks can be restructured if learning reveals better approach
+    - Phase 4 expects additional tasks after Phase 3 findings — re-run /create-tasks against findings.md
+    - Browser testing must use the WordPress app, NEVER the dev harness
+    - Phase 7 Arc A fix tasks (cef-7-4, cef-7-5, cef-7-6) authored against render-fidelity-findings.md + verification pass (cef-7-7) before cef-7-review
+    - Phase 7 late-Arc-A tasks cef-7-8 (live-preview XHR empty-sections bug) and cef-7-9 (oembed re-render) authored from user's manual render-pass findings after cef-7-7 — both must pass before cef-7-review
+    - Phase 8 Arc B authors the kitchen-sink section through the config-editor UI rather than by direct YAML edit — cef-8-1 audits the config-edit forms, cef-8-2 fixes any broken ones (placeholder 2hr; rescope post cef-8-1), cef-8-3 performs the authoring, cef-8-4 verifies round-trip.
+    - Phase 8 cef-8-5 authored post cef-8-4 verification findings — coordinated-fix task covering R-1 (ksRange handle mismatch, blocking), N-1 (main.yaml registration, blocking), B-1 (save validation UX), B-2 (child-section category field). cef-8-review depends on cef-8-5.
+  deviation_tracking:
+    expected_per_10_tasks: 3
+    current_count: 7
+    tasks_with_deviations: [cef-4-5, cef-5-3, cef-6-2, cef-7-2, cef-7-3, cef-7-5, cef-8-5]
+
+tasks:
+  - id: cef-1-1
+    title: "Update post-object.yaml: model post_type as repeater of strings"
+    phase: 1
+    folder: tasks/cef-1-1/
+    status: passed
+    complexity: 30min
+    dependencies: []
+    validations: [lint-config-field-types]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [refactors-replace]
+    deviations: []
+
+  - id: cef-1-2
+    title: "Update ConfigTransformer.php to round-trip post_type as array"
+    phase: 1
+    folder: tasks/cef-1-2/
+    status: passed
+    complexity: 1hr
+    dependencies: [cef-1-1]
+    validations: [php-test, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: [architecture/crud-operations.md]
+    lessons: [reconciliation-awareness]
+    deviations: []
+
+  - id: cef-1-review
+    title: "Phase 1 review — Fix save crash"
+    phase: 1
+    folder: tasks/cef-1-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [cef-1-1, cef-1-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [reconciliation-awareness]
+    deviations: []
+
+  - id: cef-2-1
+    title: "Extend showcase.yaml: add children with inline sections, hidden, triggersPreviewRefresh"
+    phase: 2
+    folder: tasks/cef-2-1/
+    status: passed
+    complexity: 30min
+    dependencies: [cef-1-review]
+    validations: [lint-config]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: cef-2-review
+    title: "Phase 2 review — Showcase fixture extension"
+    phase: 2
+    folder: tasks/cef-2-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [cef-2-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: cef-2-2
+    title: "Remove dev harness (src/dev/, dev.html, dev:harness, lint-config-dev)"
+    phase: 2
+    folder: tasks/cef-2-2/
+    status: passed
+    complexity: 2hr
+    dependencies: [cef-2-review]
+    validations: [type-check, lint, test, build]
+    advisory_template: generator/refactor.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [refactors-replace, out-of-scope-validation]
+    deviations: []
+
+  - id: cef-3-1
+    title: "Round-trip audit — save showcase, diff, produce findings.md categorised by severity"
+    phase: 3
+    folder: tasks/cef-3-1/
+    status: passed
+    complexity: 1hr
+    dependencies: [cef-2-2]
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [out-of-scope-validation]
+    deviations: []
+
+  - id: cef-3-review
+    title: "Phase 3 review — Audit findings"
+    phase: 3
+    folder: tasks/cef-3-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [cef-3-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: cef-4-1
+    title: "Fix children.sections + repeater nested fields preservation (DL-1 + DL-4)"
+    phase: 4
+    folder: tasks/cef-4-1/
+    status: passed
+    complexity: 2hr
+    dependencies: [cef-3-review]
+    validations: [type-check, lint, test, build, php-test, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: [architecture/crud-operations.md]
+    lessons: [fix-all-errors, reconciliation-awareness]
+    deviations: []
+
+  - id: cef-4-2
+    title: "Fix childrenMultiple storage-key mismatch (DL-2)"
+    phase: 4
+    folder: tasks/cef-4-2/
+    status: passed
+    complexity: 30min
+    dependencies: [cef-4-1]
+    validations: [php-test, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [reconciliation-awareness]
+    deviations: []
+
+  - id: cef-4-3
+    title: "Create hidden.yaml field-type with config-edit value control (DL-3)"
+    phase: 4
+    folder: tasks/cef-4-3/
+    status: passed
+    complexity: 2hr
+    dependencies: [cef-4-2]
+    validations: [type-check, lint, test, build, lint-config-field-types, php-test, browser]
+    advisory_template: generator/add-field-type-yaml.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [reconciliation-awareness]
+    deviations: []
+
+  - id: cef-4-4
+    title: "Stabilise select.options key ordering (SD-1)"
+    phase: 4
+    folder: tasks/cef-4-4/
+    status: passed
+    complexity: 30min
+    dependencies: [cef-4-3]
+    validations: [php-test, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [fix-all-errors, reconciliation-awareness]
+    deviations: []
+
+  - id: cef-4-5
+    title: "Resolve empty-array serialisation: choose [] / omit / guard (SD-2b)"
+    phase: 4
+    folder: tasks/cef-4-5/
+    status: passed
+    complexity: 1hr
+    dependencies: [cef-4-4]
+    validations: [php-test, browser]
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [fix-all-errors]
+    deviations:
+      - session: session-013
+        type: implementation_approach
+        description: "Generator chose remediation shape (a) — serialiser-level flag `Yaml::DUMP_EMPTY_ARRAY_AS_SEQUENCE` — after the prompt presented three shapes (a: emit [] via flag, b: omit empty key, c: call-site guard) without pre-specifying. Rationale: Schema comments explicitly state 'fields is required property'; shape (a) preserves intent while shape (b)/(c) omit the key. Additionally, shape (a) fixes all empty-array sites uniformly (tabs, repeater, and any future types) in a single change."
+
+  - id: cef-4-review
+    title: "Phase 4 review — Drift fixes"
+    phase: 4
+    folder: tasks/cef-4-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [cef-4-1, cef-4-2, cef-4-3, cef-4-4, cef-4-5]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: cef-5-1
+    title: "Spike: verify child-section.yaml integration approach + locate picker exclusion"
+    phase: 5
+    folder: tasks/cef-5-1/
+    status: passed
+    complexity: 30min
+    dependencies: [cef-4-review]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [spec-category-assumption-verification, out-of-scope-validation]
+    deviations: []
+
+  - id: cef-5-2
+    title: "Create child-section.yaml, update children.yaml, exclude child-section from picker"
+    phase: 5
+    folder: tasks/cef-5-2/
+    status: passed
+    complexity: 2hr
+    dependencies: [cef-5-1]
+    validations: [type-check, lint, test, build, lint-config-field-types, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: [architecture/recursive-nesting.md]
+    lessons: [spec-category-assumption-verification]
+    deviations: []
+
+  - id: cef-5-3
+    title: "Build visual distinction between handle-ref and inline child sections in children-field editor"
+    phase: 5
+    folder: tasks/cef-5-3/
+    status: passed
+    complexity: 2hr
+    dependencies: [cef-5-2]
+    validations: [type-check, lint, test, build, browser]
+    advisory_template: generator/react-component.md
+    requires_human_review: true
+    failure_count: 1
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations:
+      - session: session-017
+        type: scope_expansion
+        description: >-
+          Generator modified `ConfigTransformer.php` (both loading and saving
+          directions) despite the manifest fence stating "Explicit scope fence:
+          this is a RENDER/INTERACTION fix, not a STORAGE/TRANSFORMER fix".
+          The fence's predicate was wrong: without the transformer fix, inline
+          `SectionConfig` objects silently vanished during config-editor load
+          (React reconciliation dropped entries whose handle did not match a
+          registered section type), making the visual-distinction feature
+          unobservable in the config-editor surface. Loading direction now
+          wraps inline section objects as `child-section` instances with a
+          `values._inline = true` marker (relocated to `lostValues` by
+          reconciliation, which Path 2 detection in `ChildrenField.tsx`
+          reads); saving direction unwraps `child-section` instances back to
+          inline section objects, preserving `category`, `templatePath`,
+          `image`, `icon` via value + lostValues fallbacks. Backward
+          compatibility preserved via a legacy-shape branch
+          (`ConfigTransformer.php:667`). All 323 PHP tests pass; evaluator
+          iteration 2 explicitly classified this as "scope deviation,
+          accepted" because the task's core premise was unobservable without
+          it.
+
+  - id: cef-5-review
+    title: "Phase 5 review — Inline nested-section editor UI"
+    phase: 5
+    folder: tasks/cef-5-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [cef-5-1, cef-5-2, cef-5-3]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [schema-generation-invariant, mutation-context-wiring, spec-category-assumption-verification]
+    deviations: []
+
+  - id: cef-6-1
+    title: "Define COMMON_OPTION_HANDLES constant in FieldRenderer"
+    phase: 6
+    folder: tasks/cef-6-1/
+    status: passed
+    complexity: 15min
+    dependencies: [cef-5-review]
+    validations: [type-check, lint]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: cef-6-2
+    title: "Wrap field editor render in implicit Content/Options tabs"
+    phase: 6
+    folder: tasks/cef-6-2/
+    status: passed
+    complexity: 2hr
+    dependencies: [cef-6-1]
+    validations: [type-check, lint, test, build, browser]
+    advisory_template: generator/react-component.md
+    requires_human_review: false
+    failure_count: 1
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [portal-container-radix, premature-abstraction]
+    deviations:
+      - session: session-020
+        type: implementation_approach
+        description: >-
+          Iteration 1 placed the partition in TopLevelFields.tsx (wrong
+          integration site). Evaluator iteration 1 feedback identified that
+          TopLevelFields only renders section-level fields (none of which are
+          common-option handles), while the live field-type editing path uses
+          ComponentBody.tsx (which renders field-type config.fields with five
+          common-option handles). Iteration 2 added the partition to
+          ComponentBody.tsx (the live code path) while retaining TopLevelFields.tsx
+          from iteration 1 as future-proofing. The rationale: the PHP router
+          does not currently expose type=field-type, so TopLevelFields is
+          unreachable in practice. However, the code is correct at the
+          TypeScript level, and if the PHP router is extended to support
+          type=field-type editing in future, TopLevelFields will work without
+          changes. Two-site implementation ensures no duplicate logic extraction
+          is needed (each file has its own inline partition pattern per
+          premature-abstraction lesson) and aligns with the evaluator's
+          suggestion to keep TopLevelFields as correctness future-proofing.
+
+  - id: cef-6-review
+    title: "Phase 6 review — Two-tab field editor UX"
+    phase: 6
+    folder: tasks/cef-6-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [cef-6-1, cef-6-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: cef-review-full
+    title: "Full-spec review"
+    phase: 999
+    folder: tasks/cef-review-full/
+    status: passed
+    complexity: 2hr
+    dependencies: [cef-1-review, cef-2-review, cef-3-review, cef-4-review, cef-5-review, cef-6-review]
+    validations: []
+    advisory_template: review/full-spec-review.md
+    default_model: opus
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: cef-7-0
+    title: "Apply approved lesson + template catalogue housekeeping from cef-review-full Decisions 2 & 3"
+    phase: 7
+    folder: tasks/cef-7-0/
+    status: passed
+    complexity: 1hr
+    dependencies: [cef-6-review]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [refactors-replace, premature-abstraction]
+    deviations: []
+
+  - id: cef-7-1
+    title: "Spike — field-type inventory & render-path audit (produce render-path-audit.md)"
+    phase: 7
+    folder: tasks/cef-7-1/
+    status: passed
+    complexity: 1hr
+    dependencies: [cef-6-review]
+    validations: []
+    advisory_template: generator/audit.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [out-of-scope-validation, spec-category-assumption-verification]
+    deviations: []
+
+  - id: cef-7-2
+    title: "Author kitchen-sink section YAML + Blade template + register under main content-type"
+    phase: 7
+    folder: tasks/cef-7-2/
+    status: passed
+    complexity: 2hr
+    dependencies: [cef-7-1]
+    validations: [lint-config, lint-config-field-types, build]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [handoff-runtime-read, spec-category-assumption-verification, config-enablement]
+    deviations:
+      - session: session-025
+        type: scope_expansion
+        description: >-
+          Generator modified `src/types/index.ts` (added `value?: string` to the
+          hidden field union branch) and regenerated both JSON schemas
+          (`component.schema.json`, `post-type.schema.json`) to make
+          `lint:config` accept the new `value: kitchen-sink-section-id` key on
+          the hidden field. Evaluator iteration 1 flagged this as a scope
+          containment failure (src/types/index.ts is "React source"). Human
+          authorised the scope expansion: the schema-generation-invariant
+          lesson (already listed among cef-7-2's expected lessons) covers this
+          pattern exactly — cef-7-2 was the first fixture to exercise the
+          config-set `value:` path established by cef-4-3, so surfacing the
+          missing TypeScript contract here was expected. Change is minimal
+          (one optional string prop), technically correct, and required for
+          the headline hidden-field fixture test.
+
+  - id: cef-7-3
+    title: "Browser round-trip + render validation against kitchen-sink (produce render-fidelity-findings.md)"
+    phase: 7
+    folder: tasks/cef-7-3/
+    status: passed
+    complexity: 2hr
+    dependencies: [cef-7-2]
+    validations: [browser]
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [handoff-runtime-read, reconciliation-awareness, fixture-isolation-for-round-trip-tests, out-of-scope-validation, spec-assumed-URL-verification]
+    deviations:
+      - session: session-027
+        type: technical_constraint
+        description: "Iteration 1 page render crash (ksFile/ksGallery Blade type errors) blocked DOM verification. Iteration 2 temporarily commented problematic Blade blocks to unblock DOM inspection for all remaining 33 fields, capturing full-page screenshot and DOM evidence, then restored Blade file to byte-identical state (git diff empty). Two nested-handle fixes (commits 851a3e2b + 4632cb23) applied after generator iteration 1 unblocked editor-side bugs for ksSections (F-5) and ksChildren (F-6), verified via interactive re-test in iteration 2."
+
+  - id: cef-7-4
+    title: "Blade fixture fixes — ksFile + ksGallery + ksRepeater array/nesting handling"
+    phase: 7
+    folder: tasks/cef-7-4/
+    status: passed
+    complexity: 30min
+    dependencies: [cef-7-3]
+    validations: [browser]
+    advisory_template: generator/coordinated-fix.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [fix-all-errors, browser-crash-fallback-via-analysis]
+    deviations: []
+
+  - id: cef-7-5
+    title: "Multi-value field storage shape — fix ksSelectMultiple + ksCheckbox string/array mismatch"
+    phase: 7
+    folder: tasks/cef-7-5/
+    status: passed
+    complexity: 1hr
+    dependencies: [cef-7-3]
+    validations: [type-check, lint, test, build, php-test, browser]
+    advisory_template: generator/coordinated-fix.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [reconciliation-awareness, fix-all-errors, schema-generation-invariant, compound-field-storage]
+    deviations:
+      - session: session-029
+        type: implementation_approach
+        description: >-
+          Implementation chose Approach 1: React components store real arrays
+          (`string[]`), and PHP handles them natively without transformer
+          changes. Multi-value fields (`checkbox`, `select[multiple]`,
+          `button-group[multiple]`) previously stored as comma-separated strings,
+          causing the kitchen-sink Blade template to render them empty (due to
+          `is_array()` guards). The fix adds `isMultiValueField()` predicate,
+          `reconcileFields()` migration from comma-strings to arrays at load
+          time, and `MultiValueFieldProps` dispatch in FieldRenderer. All three
+          field types were fixed in one changeset (fix-all-errors lesson applied).
+          Backward-compatibility is authoritative at the data layer
+          (`reconcileFields`) with defensive belt-and-braces guards in
+          components. Evaluation passed iteration 1.
+
+  - id: cef-7-6
+    title: "Hidden field value propagation — pre-populate stored values from YAML config on section creation (HEADLINE)"
+    phase: 7
+    folder: tasks/cef-7-6/
+    status: passed
+    complexity: 1hr
+    dependencies: [cef-7-3]
+    validations: [type-check, lint, test, build, browser]
+    advisory_template: generator/react-component.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [reconciliation-awareness, mutation-context-wiring]
+    deviations: []
+
+  - id: cef-7-7
+    title: "Verification pass — re-run browser render-fidelity validation with no fixture workarounds (produce verification-pass.md)"
+    phase: 7
+    folder: tasks/cef-7-7/
+    status: passed
+    complexity: 1hr
+    dependencies: [cef-7-4, cef-7-5, cef-7-6]
+    validations: [browser]
+    advisory_template: generator/audit.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [browser-crash-fallback-via-analysis, fixture-isolation-for-round-trip-tests, spec-assumed-URL-verification]
+    deviations: []
+
+  - id: cef-7-8
+    title: "Fix live-preview XHR sending empty sections[] on initial add-section / add-child"
+    phase: 7
+    folder: tasks/cef-7-8/
+    status: passed
+    complexity: 1hr
+    dependencies: [cef-7-7]
+    validations: [type-check, lint, test, build, browser]
+    advisory_template: generator/react-component.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [mutation-context-wiring, reconciliation-awareness]
+    deviations: []
+
+  - id: cef-7-9
+    title: "Fix oembed field preview re-rendering on unrelated field changes (memoisation / reference stability)"
+    phase: 7
+    folder: tasks/cef-7-9/
+    status: passed
+    complexity: 1hr
+    dependencies: [cef-7-7]
+    validations: [type-check, lint, test, build, browser]
+    advisory_template: generator/react-component.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: cef-7-review
+    title: "Phase 7 review — End-to-end render-fidelity validation"
+    phase: 7
+    folder: tasks/cef-7-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [cef-7-0, cef-7-1, cef-7-2, cef-7-3, cef-7-4, cef-7-5, cef-7-6, cef-7-7, cef-7-8, cef-7-9]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: cef-8-1
+    title: "Audit spike — config-editor field-type config-edit form inventory (produce cef-8-authoring-audit.md)"
+    phase: 8
+    folder: tasks/cef-8-1/
+    status: passed
+    complexity: 1hr
+    dependencies: [cef-7-review]
+    validations: []
+    advisory_template: generator/audit.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [spec-category-assumption-verification, out-of-scope-validation]
+    deviations: []
+
+  - id: cef-8-2
+    title: "Pre-authoring fix batch — repair broken field-type config-edit forms (scope TBD per cef-8-1)"
+    phase: 8
+    folder: tasks/cef-8-2/
+    status: passed
+    complexity: 2hr
+    dependencies: [cef-8-1]
+    validations: [type-check, lint, test, build, browser]
+    advisory_template: generator/coordinated-fix.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [fix-all-errors, reconciliation-awareness, schema-generation-invariant]
+    deviations:
+      - session: session-037
+        type: scope_expansion
+        description: >-
+          Generator iteration 1 proposed a narrow fix (change repeater.yaml
+          sections: [] to "pickerFieldTypes"). Evaluator iteration 1 passed
+          that fix via browser testing (both F-1 and F-2 resolved). However,
+          human code review identified that pickerFieldTypes + hiddenFromPicker
+          exist solely to mask a design mistake: child-section.yaml and
+          tab.yaml should not be standalone field-type YAMLs. Ad-hoc scope
+          expansion executed a broader architectural cleanup: inline
+          child-section and tab schemas into their parent configs, delete both
+          YAML files, remove the pickerFieldTypes emission and hiddenFromPicker
+          flag, and regenerate JSON schemas. This cleanup exposed two latent
+          data-layer bugs (findSectionConfigByPath lost numeric-index context,
+          findSectionConfigByHandle had no cycle guard for inlined sections)
+          which were fixed via runtime rootValues threading (Fix A +
+          Sub-fix A.1) and a visited-set guard (Fix B). All validation gates
+          passed; human browser-verified both single-level and 4-deep nested
+          scenarios with fixed F-1 and F-2. The ad-hoc scope was substantially
+          larger than the 2-hour plan estimate but unblocked a critical
+          architectural opportunity and eliminated the foundation for downstream
+          bugs in cef-8-3+. Commit f603c37e shipped the architectural cleanup
+          + both fixes + session 037 + index updates as a single atomic change.
+
+  - id: cef-8-3
+    title: "Author kitchen-sink-arc-b section through the config-editor UI"
+    phase: 8
+    folder: tasks/cef-8-3/
+    status: passed
+    complexity: 2hr
+    dependencies: [cef-8-2]
+    validations: [browser]
+    advisory_template: generator/audit.md
+    requires_human_review: true
+    failure_count: 1
+    last_failure_reason: "Iteration-1 lint failures (4 errors): phantom field missing label (B-1), ksIcon/ksBlockPadding missing required options (authoring miss), ksChildren inline section missing category (UI schema gap B-2) — all resolved iteration-2 via direct YAML edits"
+    diagrams: []
+    lessons: [fixture-isolation-for-round-trip-tests, browser-crash-fallback-via-analysis, spec-assumed-URL-verification, reconciliation-awareness, handoff-runtime-read]
+    deviations: []
+
+  - id: cef-8-4
+    title: "Full round-trip verification on config-editor-authored fixture (produce arc-b-verification.md)"
+    phase: 8
+    folder: tasks/cef-8-4/
+    status: passed
+    complexity: 2hr
+    dependencies: [cef-8-3]
+    validations: [browser]
+    advisory_template: generator/audit.md
+    requires_human_review: true
+    failure_count: 1
+    last_failure_reason: "Iteration-1 deliverable-text issues: New Bugs section contradictory 'None' opening (fixed iter 2), ksIcon misclassified as FIXED instead of unblocked (test-procedure) (fixed iter 2)"
+    diagrams: []
+    lessons: [browser-crash-fallback-via-analysis, fixture-isolation-for-round-trip-tests, spec-assumed-URL-verification, handoff-runtime-read]
+    deviations: []
+
+  - id: cef-8-5
+    title: "Fix Arc-B round-trip blockers + carry-over UX bugs (R-1, N-1, B-1, B-2)"
+    phase: 8
+    folder: tasks/cef-8-5/
+    status: passed
+    complexity: 2hr
+    dependencies: [cef-8-4]
+    validations: [type-check, lint, test, build, lint-config, lint-config-field-types, browser]
+    advisory_template: generator/coordinated-fix.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [fix-all-errors, schema-generation-invariant, reconciliation-awareness, out-of-scope-validation]
+    deviations:
+      - session: session-040
+        type: scope_expansion
+        description: >-
+          B-1's Save validation required a new null-rendering component (SaveValidator.tsx)
+          rather than inlining logic in App.tsx. The config-editor's Save button is a PHP-rendered
+          HTML form submit, not a React button, so there is no existing React handler to extend.
+          The established pattern for DOM-bridging form integrations is a null-rendering component
+          (FilePathSync.tsx precedent), which encapsulates listener lifecycle and separates form-specific
+          validation from the app root's provider composition. The new file is narrow (18 lines of logic)
+          and follows existing conventions. This decision satisfies the fix-all-errors lesson by ensuring
+          form validation has proper lifecycle isolation, and is consistent with architectural patterns
+          discovered in cef-8-2 (session-037) for handling third-level design constraints in coordinated fixes.
+
+  - id: cef-8-review
+    title: "Phase 8 review — Full end-to-end through the config editor (Arc B)"
+    phase: 8
+    folder: tasks/cef-8-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [cef-8-1, cef-8-2, cef-8-3, cef-8-4, cef-8-5]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: cef-final
+    title: "Spec completion — remove from active, add to completed"
+    phase: 999
+    folder: tasks/cef-final/
+    status: passed
+    complexity: 15min
+    dependencies: [cef-review-full, cef-7-review, cef-8-review]
+    validations: []
+    advisory_template: generator/general.md
+    default_model: sonnet
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []

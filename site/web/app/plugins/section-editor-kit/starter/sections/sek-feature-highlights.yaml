@@ -1,0 +1,41 @@
+label: Feature Highlights
+handle: sek-feature-highlights
+templatePath: sections.sek-feature-highlights
+category: content
+icon: layout-grid
+description: Eyebrow + heading above a 3-column repeater grid of title + description cards.
+
+fields:
+  - label: Eyebrow
+    handle: eyebrow
+    type: text
+    description: Uppercase label above the heading
+
+  - label: Heading
+    handle: heading
+    type: text
+    description: Section heading
+    validation:
+      - type: required
+        message: Heading is required
+
+  - label: Features
+    handle: features
+    type: repeater
+    description: Feature cards (title + description), rendered as a 3-column grid
+    options:
+      maxEntries: 6
+    fields:
+      - label: Title
+        handle: title
+        type: text
+
+      - label: Description
+        handle: description
+        type: textarea
+
+  - label: Section ID
+    handle: sectionId
+    type: hidden
+    description: Config-set anchor id for this section instance (the hero CTA links to it).
+    value: sek-features

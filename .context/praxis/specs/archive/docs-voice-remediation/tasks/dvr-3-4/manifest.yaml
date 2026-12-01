@@ -1,0 +1,14 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/product-docs-content.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts product-docs-content.md as a construction-aware voice-remediation LINE-EDIT: keeps truthfulness pin, Discipline 5, prose-only conventions; drops screenshot-manifest + source-of-definition disciplines. Cites sba-7-1's glyph-vs-prose discriminator (composition-diagram.md:177)."
+    - "Empty context[] + Mode-B runtime-read list (the three batch-B pages, voice-rulebook.md, voice.yaml, research §3/§4, base template, AND dvr-3-3's latest generator-result handoff for batch-A convention parity)."
+    - "In-phase predecessor: dvr-3-3 (batch A). This batch mirrors batch A's em-dash conversion conventions so the whole defining-sections/ directory reads consistently."
+    - "Task-specific terminology contract: content type -> post type (global-sections-authoring L23/L35/L55/L59 per research §4, verified live). Adds a second completeness gate rg -c 'content type' = 0 alongside the em-dash sweep."
+    - "Concentrated A4 heading-policy judgment (config-editor.mdx): keep genuine UI labels (Config Editor, Post Types) capitalized, sentence-case the rest."
+    - "Evaluator uses prompt-markdown-only.md with docs-build as Phase 0 (documented override; lpl-5-1 precedent). Phase E runs TWO inventory-independent sweeps (em dash + content type). Phase Q carries the meaning-preservation read (A1), the terminology-integrity check, and the concentrated A4 check. Phase Po skipped with rationale. Working-directory literal: /data/projects/wp-component-editor/."
+    - "Documentation uses deviation.md; AVL Step 3a appends partial A1 evidence and records grounded A4 evidence (both stay Pending unless the reviewer confirms). Coordination-Note register available for a generated-fragment em dash."

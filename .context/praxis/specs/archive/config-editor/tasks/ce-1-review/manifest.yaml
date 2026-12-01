@@ -1,0 +1,8 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+  customisations:
+    - "Review prompt adds Phase 1-specific guidance: security focus areas, integration coexistence check for wp-component-editor.php, discovery pattern fidelity verification"

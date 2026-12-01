@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/skill-implementation.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator prompt adapts skill-implementation.md to sweep discipline (same shape as scd-3-1 and scd-3-2, but pointed at discovery refusal-message examples rather than praxis docs/routes). Confounder discipline is heavier here than for praxis because discovery refusal examples include both code-block and inline-prose forms — both must be swept."
+    - "Evaluator prompt uses markdown-only variant. Phase Po skipped (discovery-framework content authored AT this project FOR this project's discovery workflow). Phase Sw runs the discovery sweep verification grep."
+    - "Documentation prompt uses standard variant — mechanical sweep."
+    - "Static context: route-catalogue.md (the discovery route names) and sweep-targets.md (the in-scope discovery route SKILL.md files with current hit counts)."
+    - "Working-directory placeholder substituted with literal /data/projects/wp-component-editor/."

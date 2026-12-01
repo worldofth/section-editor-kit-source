@@ -1,0 +1,101 @@
+/* Starterkit theme — SEK design tokens. Theme-local, committed mirror of the
+   repo root's generated `src/styles/tokens.generated.css` (source of truth,
+   built by `npm run generate:tokens` from the brand token bundle). The
+   section templates read these `--sek-*` custom properties via `var(--sek-*)`
+   — this file is what makes those var() references resolve inside a real
+   WordPress theme, which cannot reach across the repo into `src/` at build
+   time (this is a standalone, deployable Acorn/Vite theme, not a monorepo
+   package).
+
+   RESYNC: if the project's brand tokens change, re-copy the `:root {...}`
+   block below verbatim from `src/styles/tokens.generated.css` after running
+   `npm run generate:tokens` at the repo root — do not hand-edit values here
+   independently of that source. */
+:root {
+  --sek-color-green-10: #042015;
+  --sek-color-green-20: #1B3629;
+  --sek-color-green-30: #314C3E;
+  --sek-color-green-40: #486455;
+  --sek-color-green-80: #AFCEBB;
+  --sek-color-green-90: #CBEAD7;
+  --sek-color-lavender-10: #2C0050;
+  --sek-color-lavender-20: #431C67;
+  --sek-color-lavender-30: #5B347F;
+  --sek-color-lavender-40: #744D99;
+  --sek-color-lavender-80: #DEB7FF;
+  --sek-color-lavender-90: #F0DBFF;
+  --sek-color-amber-10: #281800;
+  --sek-color-amber-20: #432C01;
+  --sek-color-amber-30: #5D4215;
+  --sek-color-amber-40: #77592A;
+  --sek-color-amber-80: #E8C087;
+  --sek-color-amber-90: #FFDDB0;
+  --sek-color-red-10: #410001;
+  --sek-color-red-20: #660605;
+  --sek-color-red-30: #872018;
+  --sek-color-red-40: #A7382D;
+  --sek-color-red-80: #FFB4A9;
+  --sek-color-red-90: #FFDAD5;
+  --sek-color-neutral-10: #1C1C18;
+  --sek-color-neutral-90: #E6E2DB;
+  --sek-color-neutral-95: #F4F0E9;
+  --sek-color-neutral-variant-30: #4C463B;
+  --sek-color-neutral-variant-50: #7D7669;
+  --sek-color-neutral-variant-60: #979082;
+  --sek-color-neutral-variant-80: #CEC5B6;
+  --sek-color-neutral-variant-90: #EBE1D2;
+  --sek-color-surface: #F4F0E9;
+  --sek-color-on-surface: #1C1C18;
+  --sek-color-surface-variant: #EBE1D2;
+  --sek-color-on-surface-variant: #4C463B;
+  --sek-color-outline: #7D7669;
+  --sek-color-outline-variant: #CEC5B6;
+  --sek-color-primary: #486455;
+  --sek-color-on-primary: #FFFFFF;
+  --sek-color-primary-container: #CBEAD7;
+  --sek-color-on-primary-container: #042015;
+  --sek-color-secondary: #744D99;
+  --sek-color-on-secondary: #FFFFFF;
+  --sek-color-secondary-container: #F0DBFF;
+  --sek-color-on-secondary-container: #2C0050;
+  --sek-color-tertiary: #77592A;
+  --sek-color-on-tertiary: #FFFFFF;
+  --sek-color-tertiary-container: #FFDDB0;
+  --sek-color-on-tertiary-container: #281800;
+  --sek-color-error: #A7382D;
+  --sek-color-on-error: #FFFFFF;
+  --sek-color-error-container: #FFDAD5;
+  --sek-color-on-error-container: #410001;
+  --sek-color-brand-anchor: #1B3629;
+  --sek-radius-none: 0px;
+  --sek-radius-xs: 2px;
+  --sek-radius-sm: 4px;
+  --sek-radius-pill: 9999px;
+  --sek-font-family-display: Bitter, serif;
+  --sek-font-family-body: Manrope, sans-serif;
+  --sek-font-family-mono: 'Roboto Mono', monospace;
+  --sek-font-size-xs: 12.5px;
+  --sek-font-size-sm: 15px;
+  --sek-font-size-md: 18px;
+  --sek-font-size-lg: 21.5px;
+  --sek-font-size-xl: 26px;
+  --sek-font-size-2xl: 31px;
+  --sek-font-size-3xl: 37.5px;
+  --sek-font-size-4xl: 45px;
+  --sek-font-size-5xl: 54px;
+  --sek-font-weight-body: 400;
+  --sek-font-weight-emphasis: 600;
+  --sek-font-weight-strong: 700;
+  --sek-font-weight-display: 500;
+  --sek-ease-out: cubic-bezier(0.3, 0.15, 0.18, 1);
+  --sek-ease-out-cubic: cubic-bezier(0.33, 1, 0.68, 1);
+  --sek-ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --sek-duration-return: 250ms;
+  --sek-duration-short: 400ms;
+  --sek-duration-mid: 1000ms;
+  --sek-duration-long: 1500ms;
+  --sek-motion-stagger-xs: 25ms;
+  --sek-motion-stagger-sm: 50ms;
+  --sek-motion-stagger-md: 100ms;
+  --sek-motion-stagger-lg: 150ms;
+}

@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapts generator/general.md as a deploy-config brief (no React/JSX). The project-plan cites the template as coding/general.md; the real catalogue file is generator/general.md. Static context declined: docs-site/package.json (from ds-1-1) and spec.md are read at runtime."
+    - "Generator prompt carries a Predecessor Output section for ds-1-1: netlify.toml's build command invokes the docs-site build script ds-1-1 created; the generator runtime-reads docs-site/package.json to confirm the build script name and dist output dir before writing the toml."
+    - "Generator prompt front-loads the Netlify topology decision (base directory = docs-site, build = npm run build, publish = dist relative to base) with a runtime-WebFetch instruction to confirm current Astro-on-Netlify deploy config; placeholder subdomain documented in the handoff; custom-domain binding explicitly deferred (A-note in spec)."
+    - "Evaluator adapts evaluator/prompt.md for a deploy-config task: runs ONLY docs-build (`cd docs-site && npm run build`) and confirms it produces docs-site/dist/; type-check/lint/test/php-test/browser stripped. Qualitative tuned to netlify.toml base/build/publish correctness and the deferred-domain note. A live Netlify deploy is not gate-able in-session — the evaluator Read-verifies the deploy config and the documented dry-run instead."
+    - "Documentation uses documentation/standard.md — deterministic config file, no design latitude."

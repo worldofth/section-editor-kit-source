@@ -1,0 +1,17 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/php-evaluator.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Maker decision at task creation (2026-10-05): the starter demo creates no nav menu (no starter section renders one); recorded by the generator in spec.md Planning Decisions without editing the Requirements text."
+    - "Maker-approved scoping at task creation (2026-10-05): demo entities are scoped by MARKER VALUE (showcase keeps '1' for back-compat; starter 'starter'); deleteMarked*() and findAttachmentBySourceUrl() filter key AND value; the starter never adopts an existing page by slug (it would later delete user content) and deletes only its own marked page on remove. Found at authoring: today's removal deletes by marker key only and attachment reuse is by _source_url alone, so two demos would cross-delete."
+    - "Plan corrections: page title/slug for the starter chosen at authoring; _wp_page_template set via update_post_meta because wp_insert_post's page_template arg validates against the active theme's template list; the class docblock's stale 'PostMeta::save() line 47' anchor is re-cited by identifier; import()/remove()/isImported() keep argument-free showcase defaults so AdminPages, DemoContentHandler and both existing test files stay byte-unchanged."
+    - "Evaluator: php-evaluator.md; php-test with per-file --testdox; bespoke regression-net-unchanged diff, single _sek_data write, remapFields byte-unchanged, scoping query read + isolation-test presence, showcase back-compat, Plugin Check Pass S, spec.md diff."
+    - "Documentation: deviation.md; closes pds-2-1's sek.yml note addressed to pds-2-4; emits [pds-2-4 → pds-2-5] wiring note; commit type chosen by the diff (refactor vs feat)."
+    - "Context delivery: Mode B (empty context[] + annotated runtime-read list)."
+    - "Post-review (fix all): mandatory pageId(), importer authoritative (L6/M2); code-line-anchored single-write count (M1); corrected showcase-survival expectation (L7)."
+    - "Second post-review (fix all): marker-based removal of every starter page so a partial import is reversible, with a test (N2)."
+    - "Third post-review (fix all): partial-import test triggered by a missing fixture, not a missing image (missing images are skipped)."
+    - "Fourth post-review (fix all): public DemoDescriptor constructor stated for test-built descriptors."

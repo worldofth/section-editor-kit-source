@@ -1,0 +1,50 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/session-skill.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Conversational-vs-autonomous departure in generator: MAIN-THREAD execution, no subagent dispatch.
+       fr-4-1 both AUTHORS the conversational sitemap SKILL and BEHAVIOURALLY VALIDATES it in one step; the
+       validation makes the generator the SKILL's runtime, and conversational-skill-validation-discipline
+       (w4) forbids a subagent dispatch (a subagent lacks the conversation surface the SKILL targets and
+       collapses the validation into a static-prose audit). The index.yaml generator step carries the
+       boundary as a prominent comment; the generator prompt's role statement carries it verbatim; work-next
+       runs the step in the main conversation thread. `model: opus` records intent since the orchestrator
+       executes inline (mf-8-1 / bcf-7-1 / df2-6-1 precedent)."
+    - "Generator COMBINES two templates. Structural backbone: templates/generator/session-skill.md — the
+       conversational phase-gated route archetype (frontmatter / Philosophy & Lifecycle / Context Loading /
+       Pre-init Refusal / Phase-Gated Session Flow with verbatim gates / a named multi-element contract /
+       Boundaries / What This Route Does NOT Do), mirroring .frameworks/brand/routes/brand-framework/SKILL.md.
+       Validation discipline grafted from templates/generator/general.md's Conversational-vs-Autonomous
+       Validation section (the three disciplines: main-thread execution / verbatim-recording-from-SKILL-prose
+       / simulated-input vocabulary), because fr-4-1 must produce behavioural-validation evidence, not only a
+       SKILL. The two deliverables are the SKILL and generator/validation-evidence.md (one fresh-target
+       scenario reaching the first sitemap gate, plus the paired pre-init refusal behaviour)."
+    - "Self-contained prompt with an annotated runtime-read list (empty context[]) per the session-skill /
+       general.md runtime-read-list pattern: the brand conversational archetype, context-consumption.md, the
+       fr-1-3 sitemap.md template, and the live sibling artefacts (discovery foundation.md, marketing
+       active-cycle conversion-hub-v1.md, brand voice.yaml) are runtime-read — no frozen snapshots staged,
+       because spec-assumption-verification's two-level sub-pattern requires the SKILL to embed a runtime
+       re-read (the live file wins) AND the behavioural recording to quote live sources verbatim."
+    - "Evaluator adapts templates/evaluator/prompt-markdown-only.md: Phase 1 (Mechanical Checks) dropped
+       (validations: []); always-on Phases S/P/Q retained; Phase Behavioural-S added as the load-bearing
+       phase (quote-source / routing-sort-and-no-auto-dispatch / cleanup of the throwaway target tree; S2/S4
+       run only if the evidence records a content-surface excerpt or proposes AVL transitions). Phase Po
+       RUNS — routes/sitemap/SKILL.md ships across projects, so subject/target must be {subject}/{target}
+       parameters with zero baked wp-component-editor; the validation-evidence.md deliverable and the
+       throwaway target tree are exempt as project-state records. In place of Phase C's history-source form
+       (no question-corpus detail files exist here), a Runtime-Re-verification-Embedding check confirms the
+       SKILL instructs its future runtime to re-read live sibling artefacts (spec-assumption-verification
+       two-level). Do-NOT-re-execute the scenario. Literal working-directory substituted for {working-directory}."
+    - "Documentation uses templates/documentation/deviation.md (not standard.md): the task carries genuine
+       planner-delegated latitude the session-skill template leaves to the author — the phase decomposition,
+       the shape of the named multi-element contract, and the self-commit-vs-defer-to-human decision for the
+       route's artefact. Model overridden haiku -> sonnet (matching fr-3-1): the deviation-format doc step
+       here also runs the AVL audit (A1 route-decomposition disposition) and synthesises the behavioural-
+       validation outcome, the phase's most procedurally-involved step."
+    - "validations: [] confirmed against config/commands.json — the deliverables are a markdown SKILL and a
+       markdown validation-evidence record; no type-check/lint/test/build/browser gate applies. The
+       verification surface is the evaluator's Phase Behavioural-S + Phase Po + Runtime-Re-verification check,
+       plus the reviewer's Appendix-A behavioural-evidence reconciliation at fr-4-review."

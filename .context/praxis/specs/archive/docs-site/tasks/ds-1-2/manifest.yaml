@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapts generator/general.md as a CSS/config brief (no React/JSX). The project-plan cites the template as coding/general.md; the real catalogue file is generator/general.md. Static context declined: src/styles/tokens.generated.css and the research doc are canonical/versioned and read at runtime; the astro.config.mjs the skin wires into is produced by ds-1-1 (same phase) and must be runtime-read, not assumed."
+    - "Generator prompt carries a Predecessor Output section for ds-1-1: ds-1-1 creates docs-site/astro.config.mjs and package.json; ds-1-2 runtime-reads the actual astro.config.mjs to locate the Starlight customCss wiring point rather than assuming its shape."
+    - "Generator prompt embeds the verified --sl-* -> --sek-* mapping table (accent->--sek-color-primary #486455, --sl-color-bg->--sek-color-surface, --sl-color-text->--sek-color-on-surface, grays->--sek-color-neutral-* ramp, --sl-font->--sek-font-family-body Manrope, headings->--sek-font-family-display Bitter, code->--sek-font-family-mono Roboto Mono) with a runtime-WebFetch instruction to confirm the exact --sl-* token names against Starlight's theming docs (names drift between versions), plus the light-scheme-only caveat and the explicit 'do NOT reuse playground.css / do NOT commit a token mirror' guards."
+    - "Evaluator adapts evaluator/prompt.md for a CSS/config task: runs ONLY docs-build (`cd docs-site && npm run build`); type-check/lint/test/php-test/browser stripped. Qualitative tuned to the relative-import correctness, the variable mapping, no-playground.css-reuse, no-committed-mirror, and light-scheme-only."
+    - "Documentation uses documentation/standard.md — the mapping is well-specified; the only latitude is confirming exact --sl-* names, which is discovery not design divergence."

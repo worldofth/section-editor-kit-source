@@ -1,0 +1,92 @@
+[
+  {
+    "elementSelector": "div.hero-cta",
+    "elementClassName": "hero-cta",
+    "elementWidthPx": 100,
+    "elementHeightPx": 40,
+    "borderRadius": "4px",
+    "inLandmark": false,
+    "kind": "animation",
+    "animationName": "bounce-in",
+    "durationMs": 300,
+    "delayMs": 0,
+    "easing": "ease",
+    "iterationCount": 1,
+    "keyframes": [
+      { "offset": 0, "transform": "translateY(-20px)", "opacity": null, "boxShadow": null },
+      { "offset": 1, "transform": "translateY(0px)", "opacity": null, "boxShadow": null }
+    ]
+  },
+  {
+    "elementSelector": "div.ticker",
+    "elementClassName": "ticker",
+    "elementWidthPx": 600,
+    "elementHeightPx": 40,
+    "borderRadius": "0px",
+    "inLandmark": false,
+    "kind": "animation",
+    "animationName": "scroll-left",
+    "durationMs": 8000,
+    "delayMs": 0,
+    "easing": "linear",
+    "iterationCount": "infinite",
+    "keyframes": [
+      { "offset": 0, "transform": "translateX(0%)", "opacity": null, "boxShadow": null },
+      { "offset": 1, "transform": "translateX(-100%)", "opacity": null, "boxShadow": null }
+    ]
+  },
+  {
+    "elementSelector": "span.live-dot",
+    "elementClassName": "live-dot",
+    "elementWidthPx": 8,
+    "elementHeightPx": 8,
+    "borderRadius": "9999px",
+    "inLandmark": true,
+    "kind": "animation",
+    "animationName": "pulse",
+    "durationMs": 1000,
+    "delayMs": 0,
+    "easing": "ease-out",
+    "iterationCount": "infinite",
+    "keyframes": [
+      { "offset": 0, "transform": null, "opacity": "1", "boxShadow": null },
+      { "offset": 1, "transform": null, "opacity": "0.2", "boxShadow": null }
+    ]
+  },
+  {
+    "elementSelector": "li.item-1",
+    "elementClassName": "item",
+    "elementWidthPx": 200,
+    "elementHeightPx": 40,
+    "borderRadius": "0px",
+    "inLandmark": false,
+    "kind": "animation",
+    "animationName": "fade-in",
+    "durationMs": 400,
+    "delayMs": 0,
+    "easing": "ease-out",
+    "iterationCount": 1,
+    "keyframes": [
+      { "offset": 0, "transform": null, "opacity": "0", "boxShadow": null },
+      { "offset": 1, "transform": null, "opacity": "1", "boxShadow": null }
+    ]
+  },
+  {
+    "elementSelector": "li.item-2",
+    "elementClassName": "item",
+    "elementWidthPx": 200,
+    "elementHeightPx": 40,
+    "borderRadius": "0px",
+    "inLandmark": false,
+    "kind": "animation",
+    "animationName": "fade-in",
+    "durationMs": 400,
+    "delayMs": 400,
+    "easing": "ease-out",
+    "iterationCount": 1,
+    "keyframes": [
+      { "offset": 0, "transform": null, "opacity": "0", "boxShadow": null },
+      { "offset": 1, "transform": null, "opacity": "1", "boxShadow": null }
+    ]
+  }
+]

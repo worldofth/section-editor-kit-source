@@ -1,0 +1,15 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Added generator/predecessor-output.md naming both runner contracts (TS migrateAfterReconcile, PHP WCEPro\\Migrations\\Runner) and the dotted-path traversal contract from FR-5 (paths can address values inside tabs branches)."
+    - "Added generator/coverage-target.md naming the matrix cell (content-type field inside a tab, cross-runner) and explicitly flagging this as the CANONICAL gap with potentially-architectural implications."
+    - "Added generator/architectural-question.md framing the open question: does the dotted-path traversal contract end-to-end work for tabs.<tab>.<field> migration rules, or is there a gap between FR-5's stated contract and actual runtime behaviour? The generator is instructed to verify by writing a parity-cases.json case PLUS a Playwright assertion BEFORE assuming the contract holds."
+    - "Added generator/integration-sites.md naming the files this task touches: parity-cases.json (new test cases), src/lib/migrations/runner.test.ts (consumes parity), wp-component-editor-pro/tests/Migrations/RunnerTest.php (consumes parity), new Playwright spec under tests/e2e/free/ or tests/e2e/premium/, and any fixture additions to wce_e2e_test or a new post-type yaml."
+    - "Evaluator Phase 1 keeps all six gates (type-check/lint/test/build/php-test/browser). Docker preflight before php-test."
+    - "Evaluator Phase 2 engages Playwright-Dispatch Variant with bundle-rebuild precondition; project depends on whether the spec lives in free or premium."
+    - "Evaluator qualitative review focuses on cross-source parity (FR-5 contract verified byte-identical), dotted-path traversal correctness, no special-casing of tabs in the test setup (the spec must use the runtime descent, not pre-flatten paths), and architectural-finding integrity (if the generator surfaces a runtime gap, the fix must close the cross-source parity hole AND the assertion stays)."
+    - "Documentation prompt is deviation-variant — requires_human_review: true per index.yaml; the task explicitly anticipates architectural deviations and the deviation flow captures the reasoning + cross-source parity implications."

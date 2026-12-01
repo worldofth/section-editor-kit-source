@@ -1,0 +1,31 @@
+---
+// Adds a quiet link row to the marketing site, its contact page and its privacy
+// notice (spec D15: the docs have no privacy notice of their own and link to the
+// marketing one). Both targets exist on the marketing site (contact page: gl-4-2).
+// <Default /> stays first so edit links, last-updated and pagination still render.
+import Default from '@astrojs/starlight/components/Footer.astro';
+---
+<Default />
+<nav aria-label="Section Editor Kit sites" class="sek-site-links">
+  <a href="https://www.sectioneditorkit.com/">sectioneditorkit.com</a>
+  <a href="https://www.sectioneditorkit.com/contact/">Contact</a>
+  <a href="https://www.sectioneditorkit.com/privacy/">Privacy</a>
+</nav>
+
+<style>
+  .sek-site-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin-top: 1.5rem;
+    font-size: var(--sl-text-sm);
+  }
+  .sek-site-links a {
+    color: var(--sl-color-gray-3);
+    text-decoration: none;
+  }
+  .sek-site-links a:hover {
+    color: var(--sl-color-text-accent);
+    text-decoration: underline;
+  }
+</style>

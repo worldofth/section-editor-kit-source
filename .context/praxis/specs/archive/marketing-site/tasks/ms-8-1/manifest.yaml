@@ -1,0 +1,14 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "self-contained-astro-subpackage sub-profile (generator/general.md): empty context[] + annotated runtime-read list + subpackage-scoped validations correction (docs-* tokens; there is no docs-lint token)."
+    - "Scope widened beyond the plan's literal wording (human-approved at create-next-tasks, Decision 1): the plan names only the skin.css token import, but the create-next-tasks predecessor sweep found a SECOND out-of-tree read that breaks a standalone build — docs-site/src/lib/field-reference/generate.mjs resolves SCHEMA_PATH to the monorepo's site/web/app/plugins/section-editor-kit/schemas/section.schema.json, and that path is read on EVERY astro build (integration.mjs astro:config:setup hook), by generate.test.ts, and by scripts/check-field-reference.mjs. The approved fix mirrors the token approach: copy the committed schema into docs-site/src/lib/field-reference/section.schema.json and repoint SCHEMA_PATH (the skip-when-unreachable alternative was rejected because it makes the freshness check and the generator test vacuous in the standalone repo)."
+    - "Byte-identical fragment regeneration is a hard requirement: SCHEMA_LABEL (the provenance string embedded in every _generated/*.mdx header) stays the upstream canonical path, so repointing SCHEMA_PATH changes zero committed fragments. A changed fragment is a finding, not an acceptable side effect."
+    - "Evaluator: Isolated Sub-Package profile (root tokens not-applicable) running the four docs-* tokens, plus an isolated-copy gate — rsync docs-site (minus node_modules/dist/.astro) into a mktemp dir OUTSIDE the monorepo, npm ci, re-run all four gates there — and two non-vacuity probes in the scratch copy only: re-plant the old ../../../ token import, and re-point SCHEMA_PATH at the monorepo; each must turn the isolated build red. Every scratch sequence runs as a single Bash call (fresh shell per call) behind a realpath guard. No browser: the deliverable is import plumbing, verifiable on gates and diffs."
+    - "Validations corrected from the create-tasks default [build, test] (root-scoped, which resolve not-applicable for docs-site) to [docs-build, docs-type-check, docs-test, docs-check-field-reference]."
+    - "Lesson schema-generation-invariant embedded as the copy discipline: both copied files are generated artefacts (generate-tokens.mjs / generate-schema), so they arrive by cp and are verified byte-identical by diff — never opened in an editor."
+    - "Documentation uses deviation.md because the schema internalization is a pre-approved departure from the plan's literal task description. Step models: generator sonnet, evaluator sonnet, documentation haiku."

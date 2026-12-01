@@ -1,0 +1,28 @@
+---
+// E2 — content-card (shared element). A clickable card with a lead image, a
+// title, an optional description, and a read-more affordance; the whole card is
+// the link (the affordance is a group-hover span, not a nested anchor). Used on
+// the home article teaser and the article page's keep-reading row. Content is
+// projected via named slots: `image` (the lead-image area's content — a
+// placeholder label now, a real <img> at port time), `title`, `description`, and
+// `cta` (the read-more label). Static subset: plain class, real <slot>, no props
+// / class:list / {expr} / client:*. Tokens resolve through the importing page's
+// playground.css. href is a placeholder — the real article destination is wired
+// per instance at production-port time.
+//
+// The read-more affordance matches the ArrowLink (E6) canonical: it bakes its own trailing
+// arrow (the `cta` slot is label-only), reveals a currentColor underline on hover
+// (decoration-transparent → group-hover:decoration-current, so no colour-shift), and slides
+// the arrow 4px right on a wrapper span (the Icon keeps its own optical translate-y nudge).
+// The hover is driven by the card's own group (the whole card is the single link), not a
+// nested anchor — that is the only structural difference from the standalone ArrowLink.
+import Icon from './Icon.astro'
+---
+<a href="#" class="group relative isolate grid gap-0 rounded-[4px] border border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-surface-variant)] md:grid-cols-2 before:pointer-events-none before:absolute before:inset-0 before:z-[-1] before:rounded-[4px] before:shadow-sm before:transition-opacity before:duration-[250ms] before:ease-[var(--sek-ease-out)] before:content-[''] hover:before:opacity-0 after:pointer-events-none after:absolute after:inset-0 after:z-[-1] after:rounded-[4px] after:opacity-0 after:shadow-md after:transition-opacity after:duration-[250ms] after:ease-[var(--sek-ease-out)] after:content-[''] hover:after:opacity-100">
+  <div class="flex min-h-44 items-center justify-center overflow-hidden rounded-t-[4px] bg-[var(--sek-color-outline-variant)] text-[length:var(--sek-font-size-xs)] text-[color:var(--sek-color-on-surface-variant)] md:rounded-l-[4px] md:rounded-tr-none"><slot name="image" /></div>
+  <div class="p-8">
+    <p class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-xl)] font-semibold leading-tight"><slot name="title" /></p>
+    <p class="mt-3 text-[length:var(--sek-font-size-sm)] leading-relaxed text-[color:var(--sek-color-on-surface-variant)]"><slot name="description" /></p>
+    <span class="mt-5 inline-flex items-center gap-1 text-[length:var(--sek-font-size-sm)] font-semibold text-[color:var(--sek-color-on-surface-variant)] underline decoration-transparent underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] group-hover:decoration-current"><span><slot name="cta" /></span><span class="inline-flex transition-transform duration-[250ms] ease-[var(--sek-ease-out)] group-hover:translate-x-1"><Icon name="arrow-right" /></span></span>
+  </div>
+</a>

@@ -1,0 +1,38 @@
+<?php
+// Real save path: ConfigFormHandler::handleSubmission() -> ConfigFileManager::writeFile() -> readFile().
+class Pds452Handler extends \SEK\ConfigFormHandler { public bool $t = false; protected function terminate(): void { $this->t = true; } }
+$dir = '/tmp/pds452-theme';
+@mkdir("$dir/sections", 0777, true);
+file_put_contents("$dir/.sek.yml", "sections: sections\npostTypes: post-types\n");
+@mkdir("$dir/post-types", 0777, true);
+$fm = new \SEK\ConfigFileManager($dir);
+$T = new \SEK\ConfigTransformer();
+$seed = \Symfony\Component\Yaml\Yaml::parseFile('/var/www/html/web/app/plugins/section-editor-kit/starter/sections/sek-feature-highlights.yaml');
+$seed['fields'][0]['x_note'] = 'keep me';
+$seed['fields'][2]['fields'][0]['x_inner'] = ['owner' => 'tom'];
+$fm->writeFile('fh.yaml', $seed, 'sections');
+$read = $fm->readFile('fh.yaml', 'sections');
+$editor = $T->configToEditor($read, 'section');
+$editor['_filePath'] = 'fh.yaml';
+// Wrapped as HiddenInput posts it when a top-level orphan exists; field entries as PHP produced them.
+$payload = ['$sekWrapper' => true, 'values' => $editor, 'lostValues' => ['x_top' => 'top']];
+$admins = get_users(['role' => 'administrator', 'number' => 1]);
+wp_set_current_user($admins[0]->ID);
+$_POST = [
+    'sek_config_nonce_field' => wp_create_nonce('sek_config_nonce'),
+    'sek_config_data' => wp_slash(wp_json_encode($payload)),
+    'sek_config_path' => 'fh.yaml', 'sek_config_type' => 'section', 'sek_config_action' => 'update',
+    'sek_config_original_path' => 'fh.yaml',
+];
+add_filter('wp_redirect', fn() => false);
+$h = new Pds452Handler($fm);
+$h->handleSubmission();
+$back = $fm->readFile('fh.yaml', 'sections');
+function sk($v) { if (!is_array($v)) return $v; $v = array_map('sk', $v); if (!array_is_list($v)) ksort($v); return $v; }
+$expect = $seed + ['x_top' => 'top'];
+echo "terminated=", $h->t ? 'yes' : 'no', "\n";
+echo "fields[0]=", json_encode($back['fields'][0]), "\n";
+echo "fields[2].fields[0]=", json_encode($back['fields'][2]['fields'][0]), "\n";
+echo "parse_equal=", sk($back) === sk($expect) ? 'yes' : 'no', "\n";
+exec('rm -rf ' . escapeshellarg($dir));
+echo "theme_dir_removed=", is_dir($dir) ? 'no' : 'yes', "\n";

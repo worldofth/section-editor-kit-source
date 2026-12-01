@@ -1,0 +1,30 @@
+---
+// F1 — Footer / exit band (shared base). The dark exit band used on all five
+// website pages: a wordmark, a per-page set of secondary route links, and a
+// repeat starter-kit CTA. Extracted from the settled home design (design-c) as
+// the first reuse-by-reference component — restyle here propagates to every
+// page that imports it.
+//
+// Per-page variation is the `links` named slot: the chrome (brand-anchor band,
+// wordmark, lavender CTA pill) is shared; each page projects its own secondary
+// links via <Fragment slot="links">. Static subset only: plain class="...",
+// real <slot>, no className / class:list / {expr} / client:*. Tokens resolve
+// through the importing page's playground.css layer — this component imports no
+// CSS itself, exactly as PlaceholderCard does.
+//
+// Composes the shared Button element (E3) as the starter-kit CTA — the on-dark
+// button treatment was lifted from this footer, so adopting the shared element
+// leaves the footer a visual no-op while making a button restyle propagate here
+// automatically. The "Get the starter kit" label is projected as the button's
+// content.
+import Button from '../elements/Button.astro'
+---
+<footer class="bg-[var(--sek-color-brand-anchor)] text-[color:var(--sek-color-surface)]">
+  <div class="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-14 md:flex-row md:items-center md:justify-between">
+    <p class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-lg)] font-semibold">Section Editor Kit</p>
+    <div class="flex flex-wrap items-center gap-6 text-[length:var(--sek-font-size-sm)] [--sek-btn-pad:0.5rem_1.25rem] [--sek-btn-text:var(--sek-font-size-sm)]">
+      <slot name="links" />
+      <Button>Get the starter kit</Button>
+    </div>
+  </div>
+</footer>

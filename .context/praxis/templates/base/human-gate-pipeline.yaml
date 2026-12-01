@@ -1,0 +1,291 @@
+# Human-Gate Pipeline
+#
+# The standard pipeline (generator -> evaluator -> documentation) with one
+# in-pipeline `type: human` gate step: a maker decision the task cannot make
+# for itself. The orchestrator runs the gate in the main conversation thread
+# (work-next § E.2 "Main-thread execution"), presents the step's surface,
+# waits for the typed answer, writes the result handoff from the transcript,
+# and routes by the step's `decisions:` map. `type: human` and `decisions:`
+# are defined in `.frameworks/praxis/references/task-folder-schema.md`.
+#
+# Origin: plugin-directory-submission pds-review-full Section 3 Rec 7. The
+# custom gate was hand-specified three times in that spec (pds-4-3 visual
+# approval, pds-6-1 domains, pds-6-3 submission) plus marketing-site ms-8-2
+# (execute/abort); specifying it from scratch cost pds-4-3 seven
+# create-next-tasks review rounds. Use this file as the base and record the
+# gate's name, position and decisions in the task manifest's customisations.
+#
+# Gate rules (the orchestrator applies these; a task's index.yaml need not
+# restate them):
+#   (a) Position. The default gate sits AFTER the evaluator, so the maker only
+#       sees mechanically verified work and every revise round is re-verified
+#       (pds-4-3 visual approval). Two variants move it:
+#         - pre-generator gate: the gate collects an input the generator needs
+#           (a URL, a credential-free choice) and runs first (pds-6-1);
+#         - gate-only: the human executes a runbook and the gate records each
+#           stage; there is no generator or evaluator step (pds-6-3).
+#       The irreversible-operation shape (marketing-site ms-8-2, go-live
+#       gl-7-2) has its own base, base/irreversible-operation-pipeline.yaml,
+#       whose `execute` gate uses this gate shape with execute | blocked | abort.
+#   (b) Revise rounds are not failures. A `revise` answer routes to the
+#       generator with the maker's notes only; the generator's revise-round
+#       run is not counted toward the three-failures guardrail, and the
+#       evaluator re-runs (and counts normally) before the gate re-opens.
+#   (c) The gate result carries `routing:` (the matched decision and its
+#       `next`), not `task_status_intent`, except on `abort`, which sets
+#       `task_status_intent` to failed with `failure_count: 3` (blocked) and
+#       the maker's reason as `last_failure_reason`.
+#   (d) `next: stop` is not a step id. It means: record the answer, commit the
+#       record, SKIP the documentation step and the continuation logic, and
+#       end the turn with the task `pending` and `failure_count` unchanged;
+#       the gate is presented again on the next work-next (pds-6-1
+#       `not-yet`, pds-6-3 `progress`).
+#   (e) A defect the maker finds at the gate that the task does not own is
+#       fixed by an inserted sibling task (`<id>a`), per work-next § E.2
+#       "Inserted sibling task"; the revise round waits for it.
+#   (f) Announce the gate before dispatch. When create-next-tasks or
+#       work-next presents a task built on this pipeline, tell the human up
+#       front that an in-pipeline gate is coming (auto mode does not answer
+#       it).
+#   (g) Multi-gate maker runbook variant (go-live gl-2-4, three gates:
+#       upload-1, licence, upload-2; gl-2-review Section 3 Rec 5). Use it when
+#       the maker must act several times in an external system (a vendor
+#       dashboard, a sandbox licence) in a fixed order. Its parts:
+#         - Several renamed `type: human` gates in sequence after the
+#           evaluator, each ONE turn (a `type: human` step is one turn, so a
+#           step that needs the maker twice is two gates).
+#         - Verification runs inside each gate on the main thread, from the
+#           gate prompt: work-next dispatches no `type: orchestrator` step,
+#           and agent-browser may be denied to subagents.
+#         - Proof rounds: every gate result carries a bare `round: <n>` line,
+#           a `fix-needed` result ends the round and registers an inserted
+#           sibling (rule (e)), and evidence goes to
+#           `evidence/round-<n>/`, which survives the harness's `down`.
+#         - Gate results carry bare, greppable header lines a reviewer can
+#           verify without re-running (`round`, `proof_versions`,
+#           `expected_upload_sha256`, `uploaded_sha256`).
+#         - The harness is committed narrowly (explicit paths) after the
+#           evaluator passes and before the first gate, so the gates can span
+#           sessions without uncommitted code.
+#         - External consumables (vendor version numbers, licences) are
+#           recorded at each gate, with whether they can be deleted or reused
+#           (`versions_deletable:`); gl-2-4 first assumed Freemius versions
+#           could not be reused, and the maker later proved a deleted number
+#           can be uploaded again.
+#       Specify it by reference to this rule plus the task's gate list; the
+#       first instance cost four task-creation review rounds to specify.
+#   (h) Copy-approval variant (go-live gl-4-1 and gl-4-2; Origin: go-live
+#       phase-4-review Section 3 Rec 1). The default position, renamed
+#       `copy-approval`, for a task whose deliverable is maker-voiced copy
+#       (product-state copy, legal pages) rather than a visual. It is the
+#       second named variant beside visual approval (pds-4-3). Its parts:
+#         - What the gate is shown: the copy table with every branch quoted
+#           IN FULL (no ellipsis: gl-4-1's "…" hid a kept "once they firm up"
+#           tail and cost an iteration), the generator's least-sure
+#           sentences, the screenshots of each rendered page, and every
+#           commitment the copy makes for a later phase (a purge, a setting,
+#           a listing), each with the task that makes it true.
+#         - When the change removes a framing (an audience, size or
+#           positioning axis), the shown surface also includes every
+#           unchanged line on the same page that sits on that axis or is
+#           paired with a changed line (a sibling card, the other column, the
+#           counterpart heading), each marked "unchanged, shown for
+#           consistency". The task creator's sweep adds the axis's antonyms to
+#           its patterns (team and solo, many sites and one site). A word ban
+#           cannot see framing by contrast; the maker can, if the line is
+#           shown (go-live gl-7.5-1: the free card "Solo, or a first project"
+#           survived beside the retitled paid card; phase-7.5-review M2,
+#           Section 3 Rec 2; lesson remove-a-framing-sweep-its-counterpart).
+#         - How it routes: `approve` → documentation; `revise` → generator
+#           with the maker's wording only (rule b); a question the maker
+#           does not rule on at the gate (gl-4-1: global sections in the Free
+#           row, wp.org "planned") → a `COORDINATION-NOTE (open)` to the
+#           phase review, emitted by the documentation step, never dropped.
+#       Specify it by reference to this rule; record the rename and the
+#       shown-surface list in the manifest's customisations.
+#   (i) Gate-only runbook plus read-only verifier variant (go-live gl-2-1
+#       and gl-6-1 to gl-6-5; Origin: go-live phase-6-review Section 3 Rec 1).
+#       The gate-only position of rule (a), for a task the maker executes from
+#       a handbook chapter in an external system (accounts, DNS, hosting), with
+#       a dispatched read-only check after it. Its parts:
+#         - Pipeline: `runbook` (`type: human`, main thread; the runbook is
+#           the handbook chapter, cited by block letter) -> `verify`
+#           (dispatched, read-only, adapted from `evaluator/prompt.md` with
+#           the mechanical and browser phases stripped, `validations: []`)
+#           -> `documentation`. There is no generator or evaluator step.
+#           The two steps may be renamed for the task (go-live gl-8-3:
+#           `capture` and `trace`) with the rule otherwise unchanged; record
+#           the rename in the manifest's customisations.
+#         - Chapter paths: the runbook and verify prompts name every chapter
+#           by its repo-root path (`/data/projects/<repo>/operations/<chapter>.md`
+#           in this repo), never a bare `operations/<chapter>.md`, which a
+#           dispatched step resolves under the spec folder first (go-live
+#           gl-8-2 and gl-8-3b verify reflections; phase-8-review Section 3
+#           Rec 5).
+#         - Maker-run fences: when the maker runs a chapter fence by hand
+#           (and always when the maker asks for something to paste), the
+#           orchestrator writes the placeholder-substituted fence verbatim
+#           to a scratch file and gives the maker one paste-ready line,
+#           `bash <file> > <file>.log 2>&1; echo "exit=$?"`, then reads the
+#           log (or the maker pastes it) and records the exit from it. The
+#           orchestrator never hand-rewrites a fence into an `&&` chain and
+#           never drops `set -euo pipefail` or a guard; running the file
+#           with `bash` keeps a failing `set -e` from closing the maker's
+#           own shell. A maker-requested change to a fence's commands (not
+#           its form) is a `D{n}` in the runbook-result. Origin: go-live
+#           gl-8.5-3 (`runbook-result-1.md:46`: "can i have something i can
+#           just copy into the command line?"; `:338`: the D2 guards dropped;
+#           `verify-result-1.md:42`: `docs_d2_exit` inferred from state);
+#           phase-8.5-review L3 and Section 3 Rec 1; lesson
+#           `maker-run-fences-keep-their-guards`.
+#         - Runbook decisions `done | deviated | blocked | abort`. The
+#           decision is derived from the record, not from the maker's closing
+#           word (`handoff/runbook-result.md` § Header lines): any `D{n}`
+#           makes it `deviated`. `done` and
+#           `deviated` -> verify; a `deviated` run's `D{n}` lines carry
+#           `pre_approved: true`, `budget_counted: false` (the plan sanctions
+#           the deviated path), and label or menu-path drift alone is a
+#           chapter correction that stays `done`. `blocked` -> `next: stop`
+#           (rule d), with a record-only commit of the runbook-result and
+#           `handoffs/index.yaml`. `abort` -> documentation, failed (rule c).
+#         - The runbook-result follows `templates/handoff/runbook-result.md`
+#           (bare `key: value` header lines, `## Chapter corrections`,
+#           `## Deviations` with flags, `For <task-id>:` carry-forwards).
+#         - Verifier output: line 1 is `verdict: <pass|iterate|fail>`, and
+#           line 2 is exactly `next_step: <documentation|runbook|stop-no-commit>`
+#           with no `routing:` prefix (gl-6-1 wrote the bare form, gl-6-2 to
+#           gl-6-5 `routing: next_step: …`; phase-6-review O2). The
+#           orchestrator routes by line 2. `pass` -> documentation. `iterate`
+#           -> the runbook step again with the verifier's findings; the maker
+#           corrects them, the next runbook-result is written and the
+#           verifier re-runs. Each iterate counts toward the three-failures
+#           guardrail (mis-dispatch and `fail` rounds do not), and on the
+#           third counted iterate the verifier writes `next_step:
+#           documentation` with a failed `task_status_intent`
+#           (`failure_count: 3`). `fail` is reserved for an exposed secret or
+#           the maker's personal address in a file that would be committed:
+#           `stop-no-commit` commits nothing, removes the exposure from the
+#           working tree, tells the maker to revoke or rotate the credential,
+#           and leaves the task pending.
+#         - Uncounted `iterate (fix-needed)`: for a finding the running task
+#           does not own (a false sentence on a live surface, a defect in
+#           another task's deliverable), the verifier writes
+#           `verdict: iterate (fix-needed)` with `next_step: runbook`. It is
+#           not counted toward the three-failures guardrail. At the runbook
+#           (or renamed capture) step the maker chooses the fix, and the
+#           orchestrator inserts a sibling pair under work-next § E.2
+#           "Inserted sibling task": `<id>a` for the change (with a rule (h)
+#           copy gate when the change is maker-voiced copy) and `<id>b` for
+#           its deploy (this rule). The running task gains `<id>b` in its
+#           dependencies and stays pending until both pass, then resumes at
+#           the runbook step and re-dispatches its verifier. Rule (g) has the
+#           gate-side `fix-needed`; this is the verifier-side form. Origin:
+#           go-live gl-8-3 (`trace-result-1.md` iterate (fix-needed), then
+#           gl-8-3a and gl-8-3b, then `trace-result-2.md` pass with
+#           `failure_count: 0`; the same pair shape as gl-7.5-1/gl-7.5-2);
+#           phase-8-review Section 3 Rec 1.
+#         - Threshold departures: a maker-accepted departure from a chapter
+#           Pass threshold is `pass` when a `D{n}` records it with the maker's
+#           reason, and the documentation step applies it to the chapter
+#           (gl-6-1 D2, which neither step had a rule for).
+#         - Skipped readings and unread Record items: any Record item the
+#           chapter's current text requires for this run that was not read
+#           (a reading the maker declines, a deploy log line not opened, a
+#           "whether" question left unchecked; a skip, not a substitute
+#           value) is recorded as a `D{n}` with `pre_approved: true`,
+#           `budget_counted: false`, the first time, in the runbook-result
+#           (`handoff/runbook-result.md` § Deviations). The verifier judges
+#           it `pass` with a note when the recorded "before" value is below
+#           every threshold and the item is carried to the task that owns
+#           it; otherwise `iterate`. The documentation step's chapter ledger
+#           records it as "applied: no edit needed (skip)". An item the
+#           chapter does not require for this run is not a skip and needs no
+#           `D{n}`: `operations/site-deploys.md` reads **Usage & billing**
+#           once around the middle of each month, and before a deploy only
+#           when the last recorded reading was at or over 50% of either
+#           meter, so a deploy below that line has no usage reading to skip
+#           and a verify prompt must not ask for `usage_before` or
+#           `usage_after` (maker's cadence decision at the gl-8-review gate,
+#           2026-11-20; phase-8-review Section 3 Rec 5, whose gl-8-3b
+#           evidence was one counted iterate for an unread deploy log line).
+#         - Field names: the verify prompt's Phase 1 field list uses the
+#           runbook-result's header field names verbatim, and the runbook
+#           prompt names each field the verifier will read, in the
+#           `handoff/runbook-result.md` per-block exit form (for example
+#           `d2_exit: 0`), so both records carry one name. Origin: go-live
+#           gl-7.55-2, whose verify prompt asked for `usage_after` and
+#           `d2_exit` against a skipped reading and a `d2:` line, and whose
+#           verifier and documentation step each settled the skip by
+#           judgement (phase-7.55-review Section 3 Rec 4).
+#         - Documentation applies every chapter correction and every `D{n}`
+#           to the chapter it names, in the same session
+#           (`documentation/standard.md` Step 3f): its `operations/` edit
+#           boundary is the set of chapters the record names, never a list
+#           fixed at task creation. Its runtime deviation switch reads the
+#           runbook-result's `## Deviations` section.
+#         - On resume, every step's iteration number continues from
+#           `handoffs/index.yaml` (highest existing plus one), never from 1.
+#       Specify it by reference to this rule plus the task's block list and
+#       preconditions; the task's index.yaml need not restate the decisions or
+#       the verifier routing (each Phase 6 index.yaml restated them in about 25
+#       comment lines, and all five manifests carried the same nine
+#       customisation lines).
+#
+# The gate's prompt file (`<gate>/prompt.md` in the task folder) names the
+# surface to present, the exact question, each decision's meaning, and the
+# result handoff's shape.
+
+pipeline:
+  - step: generator
+    optional: false
+    model: sonnet
+    prompt: generator/general.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    optional: false
+    model: sonnet
+    prompt: evaluator/prompt.md
+    context: []
+    dynamic:
+      handoffs: from:generator   # after a revise round, also the latest gate result
+    handoff: handoffs/evaluator-result.md
+
+  # Rename the step for the task (`visual-approval`, `copy-approval`, `domains`, `execute`);
+  # keep `type: human` and the decisions map shape.
+  - step: gate
+    optional: false
+    type: human
+    prompt: gate/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+    handoff: handoffs/gate-result.md
+    decisions:
+      approve:
+        next: documentation
+        description: The maker accepts the verified work as it is. Documentation records the task as passed.
+      revise:
+        next: generator
+        description: The maker names concrete changes. The generator applies only those, the evaluator re-runs, and the gate re-opens. Not counted as a failure (rule b).
+      abort:
+        next: documentation
+        description: The maker stops the task. Documentation records it as failed with failure_count 3 (blocked) and the maker's reason as last_failure_reason (rule c).
+
+  - step: documentation
+    optional: false
+    # Model rule: as in standard-pipeline.yaml (pds-2.5-review Rec 1): task
+    # creation raises this to `model: sonnet` whenever the task closes,
+    # re-addresses or emits COORDINATION-NOTE tokens, or edits the spec's
+    # Assumption Validation Log.
+    model: haiku
+    prompt: documentation/standard.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md

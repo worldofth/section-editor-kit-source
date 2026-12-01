@@ -1,0 +1,60 @@
+# Generator Result — bcf-5-1
+
+## What was implemented
+
+One new file was authored — `.frameworks/brand/routes/brand/SKILL.md` — the brand state-aware orchestrator SKILL, plus creation of the `.frameworks/brand/routes/brand/` directory. The SKILL mirrors the discovery orchestrator at `.frameworks/discovery/routes/discovery/SKILL.md` in shape, extended with the three documented brand-specific additions: (1) the multi-directory content-surface excerpt spanning `sessions/`, `syntheses/`, `check/`, and `foundation-impact/` rather than sessions-only; (2) a two-branch Pre-init Refusal (Branch 1 for missing discovery foundation, Branch 2 for missing brand tree) rather than discovery's single branch; and (3) explicit treatment of `check` and `foundation-impact` as user-initiated-only routes that are NOT surfaced by the lazy-walk priority.
+
+The SKILL opens with YAML frontmatter (`name: brand`, trigger phrases covering all four canonical invocation forms), then a one-paragraph opening role statement, then seven H2 sections in the order prescribed: Philosophy and Lifecycle Role, Context Loading on Startup (11 numbered loads), Pre-init Refusal (two branches with verbatim refusal messages), Lazy-Walk Suggestion Flow (four prose subsections), The Three-Element Contract (with three H3 sub-sections), Boundaries, and What This Route Does NOT Do.
+
+The registry-shape validator in Context Loading step 4 specifies the exact expected shape from bcf-1-3: `total_frameworks: 24`, `categories: [verbal, visual, system]`, 9 verbal + 9 visual + 6 system entries, and the per-entry `{id, category, status, weight, summary, file}` schema. Cross-reference discipline was applied throughout: the foundation path `.context/discovery/subjects/{subject-id}/foundation.md` matches bcf-1-3's foundation check verbatim; the category template paths `.context/brand/categories/{category}.md` match bcf-1-2's three files (`verbal.md`, `visual.md`, `system.md`) copied into place by bcf-1-3's third recursive copy. The dispatch surface `.claude/skills/brand/SKILL.md` matches bcf-1-1's recorded output path.
+
+At 205 lines, the file sits within the 200-300 line target range specified in the context references briefing.
+
+## Files changed
+
+- `/data/projects/wp-component-editor/.frameworks/brand/routes/brand/SKILL.md` — New file; YAML frontmatter + opening role-statement paragraph + seven H2 sections + three H3 sub-sections under The Three-Element Contract. 205 lines.
+- Directory created: `/data/projects/wp-component-editor/.frameworks/brand/routes/brand/`
+
+## Deviations
+
+None. All predecessor files confirmed present at the expected paths prior to authoring. The predecessor handoffs record one pre-existing deviation (bcf-1-1 used `.claude/skills/brand/SKILL.md` directory form rather than `.claude/skills/brand.md` flat form as named in project-plan.md); the orchestrator's dispatch-boundary prose references `.claude/skills/brand/SKILL.md` to match the actual path, consistent with bcf-1-1's recorded deviation.
+
+## Coordination notes
+
+The orchestrator's Element 3 between-framework handoff lists five sibling-SKILL artefact paths. Three of those sibling SKILLs — `brand-framework` (bcf-5-2), `category-retrospective` (bcf-5-3), and `review-questions` (bcf-5-4) — are parallel Phase 5 tasks. The artefact paths the orchestrator reads from are:
+
+- `brand-framework` → `.context/brand/subjects/{subject-id}/sessions/{framework-id}-v{n}.md`
+- `category-retrospective` → `.context/brand/subjects/{subject-id}/syntheses/{category}.md`
+- `synthesise-system` → `.context/brand/subjects/{subject-id}/system/index.md`
+- `check` → `.context/brand/subjects/{subject-id}/check/{date}-{slug}.md`
+- `foundation-impact` → `.context/brand/subjects/{subject-id}/foundation-impact/{date}.md`
+
+These paths must match exactly the artefact locations the sibling SKILLs write to. The bcf-5-2, bcf-5-3, bcf-5-4 generators should verify their write-to paths against this list as a cross-source parity check.
+
+## Lessons applied
+
+No lessons were formally prescribed for bcf-5-1 in the task index. The cross-source-schema-parity discipline (weight 5) was applied as standard practice: the registry-shape validator's expected values (`total_frameworks: 24`, `categories: [verbal, visual, system]`, 9/9/6 per-category counts) were verified against bcf-1-3's File 1 content; the category template path pattern `.context/brand/categories/{category}.md` was verified against bcf-1-2's output filenames; the foundation path was verified against bcf-1-3's Step 1 refusal path.
+
+## Acceptance Reasoning
+
+**Frontmatter** (lines 1–8): `name: brand` at line 2; `description:` with trigger phrases at line 3 (covers "run brand", "continue brand work", "what should I do next on brand", "open brand orchestrator"); `argument-hint: [subject-id]` at line 4; `user-invocable: true` at line 5; `model: sonnet` at line 6; `effort: max` at line 7. Fields match discovery's orchestrator frontmatter shape exactly — no additional or missing fields.
+
+**Lifecycle Role** (line 12 heading): Three required framings all present. Work-next analogue: "This is the praxis `work-next` analogue for brand: load cheap context once, present state summary plus content-surface excerpt plus suggested-next-framework in one response, dispatch on user acceptance with no ceremonial acknowledge gate between the summary and the suggestion." Single-voice no-subagent: "The orchestrator is a single-voice main-thread orchestrator dialoguing directly with the user. It does not spawn sub-agents, does not delegate facilitation to autonomous workers, and does not run sessions inline." Suggestion-then-dispatch: "The recommendation arrives in the same response as the state summary; the dispatch happens when the user accepts."
+
+**Context Loading** (line 22 heading): Eleven numbered loads enumerated. Foundation-existence check at step 3 (line ~30) fires before the registry read at step 4 (line ~35) — verified by sequential position. Load sequence: (1) subject id from positional arg or directory listing; (2) probe `.context/brand/` for existence → Branch 2 if absent; (3) probe `.context/discovery/subjects/{subject-id}/foundation.md` → Branch 1 if absent; (4) read registry + run shape validator (total_frameworks: 24, categories: [verbal, visual, system], 9/9/6 counts, per-entry `{id, category, status, weight, summary, file}`); (5) glob sessions for artefacted-vs-pending per-category counts; (6) list syntheses for has-synthesis flags; (7) list check/ for ad-hoc note count; (8) list foundation-impact/ for report count; (9) check system/ for has-bundle flag; (10) multi-directory content-surface extraction with mtime tie-breaking by priority order sessions > syntheses > check > foundation-impact; (11) optional preferences.yaml read.
+
+**Pre-init Refusal** (line 47 heading): Two branches present with verbatim messages. Branch 1 (foundation absent) carries: path-absence explanation (`.context/discovery/subjects/{subject-id}/foundation.md (absent)`), recovery path (`/discovery discovery {subject-id}` + `/discovery synthesise-foundation {subject-id}`), and no-write assertion. Branch 2 (brand tree absent) carries: path-absence explanation (`.context/brand/`, `.context/brand/frameworks/index.yaml`, `.context/brand/subjects/`), recovery path (`/brand init {subject-id}`), and no-write assertion. Branch 1 precedence over Branch 2 is stated explicitly: "Branch 1 takes precedence over Branch 2 — the foundation check fires before the brand-tree check."
+
+**The Three-Element Contract** (line 116 heading) with three H3 sub-sections:
+
+*Element 1 — Lazy-Walk Suggestion Priority* (line 120): Six priority steps enumerated — (1) re-entry candidates from re-entry-markers or session-retrospective-notes; (2) next-pending framework in current category by registry order; (3) first framework of next category with conditional category-guidance read from `.context/brand/categories/{category}.md`; (4) category-retrospective when category complete but synthesis absent; (5) synthesise-system when all three syntheses present; (6) three-options shape at full corpus close (24 artefacts + 3 syntheses + bundle). The explicit anti-clause for check/foundation-impact is present: "The two brand-specific ad-hoc routes (`check` and `foundation-impact`) are NOT surfaced by the lazy-walk priority. They are user-initiated only... The lazy-walk's six priority steps do not include them."
+
+*Element 2 — Acceptance and Deviation Handling* (line 135): Dispatcher anti-pattern named ("auto-dispatching on inferred intent — the orchestrator must not dispatch to `brand-framework` or any other route because the 'obvious' next step is clear from context"). Friction anti-pattern named ("refusing to dispatch after explicit acceptance — repeating the suggestion again, asking the user to 'run it themselves,' adding ceremony between acceptance and dispatch"). Both anti-patterns explicitly prohibited.
+
+*Element 3 — Between-Framework Handoff* (line 145): Five sibling-SKILL artefact paths enumerated: `brand-framework` (sessions/), `category-retrospective` (syntheses/), `synthesise-system` (system/index.md), `check` (check/{date}-{slug}.md), `foundation-impact` (foundation-impact/{date}.md). Sentence-bound extraction stated. Category-close behaviour (category-retrospective suggestion on category completion) and full-corpus-close behaviour (three-options shape when 24 artefacts + 3 syntheses + bundle present) both specified.
+
+**Boundaries** (line 163 heading): Required statements present. Zero-write: "The write-scope is zero. The orchestrator does not write any file under any path... It reads; it never writes." No acknowledge-gate: "The no-acknowledge-gate-between-state-summary-and-suggestion discipline is load-bearing. State summary and suggestion arrive in the same orchestrator response." Single-voice: "The orchestrator runs in the main conversation thread. It does not spawn sub-agents." Dispatch-boundary-is-slash-command: "The dispatch boundary is the slash-command surface at `.claude/skills/brand/SKILL.md`... The orchestrator does not import, extend, or inline-call the framework SKILL's logic." Lazy-context-loading-AC11: "AC11 lazy context loading compliance: ≤ 3 framework definition reads per invocation regardless of corpus size; the read scope is bounded by the registry plus state surface plus single content-surface excerpt." One-subject-per-invocation: "Scope is one subject per invocation. The orchestrator aggregates state for one subject at a time. Multi-subject orchestration is out of scope."
+
+**What This Route Does NOT Do** (line 179 heading): Negative-scope statements present and enumerated: does not run init; does not run workshop / retrospective / synthesis / check / foundation-impact on its own; does not write any file (zero-write asserted again); does not modify artefacts / registry / corpus / bundle; does not synthesise across subjects; does not run validation commands; does not guess subject id; does not assume sibling preconditions are met; does not surface a menu of all candidate next steps; does not read per-subject ledger beyond content-surface extraction; does not filter non-active registry status; does not spawn sub-agents; does not surface check or foundation-impact as default suggestions.
+
+**Cross-source discipline**: Foundation path in Context Loading step 3 is `.context/discovery/subjects/{subject-id}/foundation.md` — matches bcf-1-3's Step 1 refusal path verbatim (bcf-1-3 generator-result-1.md confirms "Step 1... checks whether `.context/discovery/subjects/{subject-id}/foundation.md` exists"). Categories array `[verbal, visual, system]` matches bcf-1-3 File 1 registry enumeration verbatim (confirmed by bcf-1-3 handoff: "9 verbal, 9 visual, 6 system"). Category template paths `.context/brand/categories/{category}.md` match bcf-1-2's three filenames `verbal.md`, `visual.md`, `system.md` — which bcf-1-3 copies into `.context/brand/categories/` via its third recursive copy operation. The 9/9/6 per-category counts are specified explicitly in the registry-shape validator.

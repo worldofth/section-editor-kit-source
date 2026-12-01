@@ -1,0 +1,10 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/add-field-type-yaml.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Adapted generator/add-field-type-yaml.md for an existing-file edit rather than a new YAML — stripped the new-file scaffolding (shape checklist for top-level SectionConfig authoring, category selection guidance), kept the shape/common-options discipline and picker-visibility invariant, injected refactors-replace guidance and explicit link.yaml / address.yaml pattern references."
+    - "Adapted evaluator/prompt.md to a single-check evaluation: only lint-config-field-types runs; TypeScript mechanical checks, browser phase, and full qualitative suite are either marked not-applicable or scoped down to YAML shape verification (repeater of value, comment removal, no parallel path)."
+    - "Documentation prompt includes an explicit instruction to verify lessons_applied reflects genuine removal of the old text-field modelling plus its justifying comment — the lesson is only meaningfully applied when both are gone."

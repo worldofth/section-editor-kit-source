@@ -1,0 +1,295 @@
+{
+  "spec": "wordpress-integration",
+  "total_sessions": 30,
+  "last_session": 30,
+  "task_references": {
+    "wi-3-2": [
+      8
+    ],
+    "wi-5-4": [
+      20,
+      21
+    ],
+    "wi-5-3a": [
+      21
+    ],
+    "wi-7-2": [
+      25
+    ],
+    "wi-7-3": [
+      25
+    ]
+  },
+  "sessions": [
+    {
+      "number": 1,
+      "timestamp": "2026-02-25T11:15:00Z",
+      "task_id": "wi-1-1",
+      "task_title": "Create Docker configuration files",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-001.md"
+    },
+    {
+      "number": 2,
+      "timestamp": "2026-02-25T11:30:00Z",
+      "task_id": "wi-1-2",
+      "task_title": "Create Makefile for container management",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-002.md"
+    },
+    {
+      "number": 3,
+      "timestamp": "2026-02-25T12:00:00Z",
+      "task_id": "wi-1-3",
+      "task_title": "Verify Docker environment starts correctly",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-003.md"
+    },
+    {
+      "number": 4,
+      "timestamp": "2026-02-25T13:00:00Z",
+      "task_id": "wi-2-1",
+      "task_title": "Install Bedrock and configure environment",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-004.md"
+    },
+    {
+      "number": 5,
+      "timestamp": "2026-02-25T14:00:00Z",
+      "task_id": "wi-2-2",
+      "task_title": "Initialize WordPress database and admin user",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-005.md"
+    },
+    {
+      "number": 6,
+      "timestamp": "2026-02-25T11:44:19.210Z",
+      "task_id": "pause",
+      "task_title": "",
+      "status": "passed",
+      "type": "pause",
+      "file": "session-006.md"
+    },
+    {
+      "number": 7,
+      "timestamp": "2026-02-25T12:00:00Z",
+      "task_id": "wi-2-3",
+      "task_title": "Configure gitignores for nested structure",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-007.md"
+    },
+    {
+      "number": 8,
+      "timestamp": "2026-02-25T14:00:00Z",
+      "task_id": "wi-3-1",
+      "task_title": "Install Sage theme",
+      "status": "passed",
+      "type": "deviation",
+      "file": "session-008.md"
+    },
+    {
+      "number": 9,
+      "timestamp": "2026-02-25T15:00:00Z",
+      "task_id": "wi-3-2",
+      "task_title": "Activate Sage and verify frontend",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-009.md"
+    },
+    {
+      "number": 10,
+      "timestamp": "2026-02-25T16:30:00Z",
+      "task_id": "wi-4-1",
+      "task_title": "Create plugin directory structure and main file",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-010.md"
+    },
+    {
+      "number": 11,
+      "timestamp": "2026-02-25T17:00:00Z",
+      "task_id": "wi-4-2",
+      "task_title": "Update Vite build to output to plugin directory",
+      "status": "passed",
+      "type": "retry",
+      "file": "session-011.md"
+    },
+    {
+      "number": 12,
+      "timestamp": "2026-02-25T12:46:45.321Z",
+      "task_id": "pause",
+      "task_title": "",
+      "status": "passed",
+      "type": "pause",
+      "file": "session-012.md"
+    },
+    {
+      "number": 13,
+      "timestamp": "2026-02-25T13:05:00Z",
+      "task_id": "wi-4-3",
+      "task_title": "Implement PHP asset enqueuing with Vite manifest",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-013.md"
+    },
+    {
+      "number": 14,
+      "timestamp": "2026-02-25T14:10:00Z",
+      "task_id": "wi-4-4",
+      "task_title": "Implement meta box with editor DOM structure",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-014.md"
+    },
+    {
+      "number": 15,
+      "timestamp": "2026-02-25T15:30:00Z",
+      "task_id": "wi-5-1",
+      "task_title": "Create ConfigLoader PHP class",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-015.md"
+    },
+    {
+      "number": 16,
+      "timestamp": "2026-02-25T16:00:00Z",
+      "task_id": "wi-5-2",
+      "task_title": "Copy existing YAML configs and create post-type files",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-016.md"
+    },
+    {
+      "number": 17,
+      "timestamp": "2026-02-25T17:00:00Z",
+      "task_id": "wi-5-3",
+      "task_title": "Wire ConfigLoader into MetaBox rendering",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-017.md"
+    },
+    {
+      "number": 18,
+      "timestamp": "2026-02-25T18:00:00Z",
+      "task_id": "wi-5-3a",
+      "task_title": "Create scoped preflight CSS for WordPress embedding",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-018.md"
+    },
+    {
+      "number": 19,
+      "timestamp": "2026-02-25T19:00:00Z",
+      "task_id": "wi-5-4",
+      "task_title": "Browser verification of editor rendering in WordPress",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-019.md"
+    },
+    {
+      "number": 20,
+      "timestamp": "2026-02-25T13:50:34.329Z",
+      "task_id": "wi-5-3a",
+      "task_title": "Fix scoped CSS leaking into WordPress admin layout",
+      "status": "passed",
+      "type": "deviation",
+      "file": "session-020.md"
+    },
+    {
+      "number": 21,
+      "timestamp": "2026-02-25T14:33:41.695Z",
+      "task_id": "wi-5-4-post",
+      "task_title": "WordPress embedding fixes: portals, bg-color, CSS cascade strategy",
+      "status": "passed",
+      "type": "deviation",
+      "file": "session-021.md"
+    },
+    {
+      "number": 22,
+      "timestamp": "2026-02-25T15:00:00Z",
+      "task_id": "wi-6-1",
+      "task_title": "Create PostMeta PHP class",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-022.md"
+    },
+    {
+      "number": 23,
+      "timestamp": "2026-02-25T15:30:00Z",
+      "task_id": "wi-6-2",
+      "task_title": "Wire saved data into MetaBox hidden input",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-023.md"
+    },
+    {
+      "number": 24,
+      "timestamp": "2026-02-25T16:00:00Z",
+      "task_id": "wi-6-3",
+      "task_title": "Verify full data persistence round-trip",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-024.md"
+    },
+    {
+      "number": 25,
+      "timestamp": "2026-02-25T17:00:00Z",
+      "task_id": "wi-7-1",
+      "task_title": "Set up PHPUnit with WordPress test suite",
+      "status": "passed",
+      "type": "deviation",
+      "file": "session-025.md"
+    },
+    {
+      "number": 26,
+      "timestamp": "2026-02-26T10:00:00Z",
+      "task_id": "wi-7-2",
+      "task_title": "Write ConfigLoader tests",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-026.md"
+    },
+    {
+      "number": 27,
+      "timestamp": "2026-02-26T12:00:00Z",
+      "task_id": "wi-7-3",
+      "task_title": "Write PostMeta and plugin integration tests",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-027.md"
+    },
+    {
+      "number": 28,
+      "timestamp": "2026-02-26T14:30:00Z",
+      "task_id": "wi-8-1",
+      "task_title": "Run full JavaScript test suite",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-028.md"
+    },
+    {
+      "number": 29,
+      "timestamp": "2026-02-26T15:00:00Z",
+      "task_id": "wi-8-2",
+      "task_title": "Run full PHP test suite",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-029.md"
+    },
+    {
+      "number": 30,
+      "timestamp": "2026-02-26T16:00:00Z",
+      "task_id": "wi-8-3",
+      "task_title": "End-to-end browser test of complete flow",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-030.md"
+    }
+  ]
+}

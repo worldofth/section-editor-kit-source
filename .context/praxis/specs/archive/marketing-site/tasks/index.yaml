@@ -1,0 +1,692 @@
+spec: marketing-site
+created: 2026-09-30T00:00:00Z
+current_phase: 999
+next_task: null
+
+meta:
+  total_tasks: 31
+  phases:
+    - phase: 1
+      title: Self-contained skeleton
+    - phase: 2
+      title: Component lift + hardening
+    - phase: 3
+      title: Page assembly + routing
+    - phase: 4
+      title: Copy conformance + editorial
+    - phase: 5
+      title: Legal / policy layer
+    - phase: 6
+      title: Starter-kit ZIP subsystem
+    - phase: 7
+      title: Instrumentation + deploy-readiness
+    - phase: 8
+      title: Repo extraction
+    - phase: 999
+      title: Spec closure
+  rules:
+    - Avoid deleting or editing tests without understanding their purpose
+    - Do not mark passes without actually running validation
+    - Update status immediately after completing task
+    - When reality pushes back, explore before correcting
+    - Tasks can be restructured if learning reveals better approach
+  deviation_tracking:
+    expected_per_10_tasks: 3
+    current_count: 19
+    tasks_with_deviations: [ms-2-4, ms-2-5, ms-3-1, ms-4-1, ms-5-1, ms-7-1, ms-7-2, ms-8-1, ms-8-2]
+
+tasks:
+  # ---------------- Phase 1: Self-contained skeleton ----------------
+  - id: ms-1-1
+    title: Scaffold the standalone Astro project shell (mirror docs-site; add marketing-* commands.json entries)
+    phase: 1
+    default_model: sonnet
+    folder: tasks/ms-1-1/
+    status: passed
+    complexity: 2hr
+    dependencies: []
+    validations: [marketing-type-check, marketing-build]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: ms-1-2
+    title: Internalize design tokens + build the Tailwind v4 global layer
+    phase: 1
+    default_model: sonnet
+    folder: tasks/ms-1-2/
+    status: passed
+    complexity: 1hr
+    dependencies: [ms-1-1]
+    validations: [marketing-build]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [schema-generation-invariant]
+    deviations: []
+
+  - id: ms-1-3
+    title: Self-host Bitter + Manrope via the Astro Fonts API
+    phase: 1
+    default_model: sonnet
+    folder: tasks/ms-1-3/
+    status: passed
+    complexity: 2hr
+    dependencies: [ms-1-2, ms-1-4]
+    validations: [marketing-build]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: ms-1-4
+    title: BaseLayout.astro + external-URL config module (single swap surface)
+    phase: 1
+    default_model: sonnet
+    folder: tasks/ms-1-4/
+    status: passed
+    complexity: 2hr
+    dependencies: [ms-1-2]
+    validations: [marketing-type-check, marketing-build]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: ms-1-5
+    title: Inherit smoke + em-dash gate; widen banned-word set to the full brand list with allowlist
+    phase: 1
+    default_model: sonnet
+    folder: tasks/ms-1-5/
+    status: passed
+    complexity: 2hr
+    dependencies: [ms-1-1]
+    validations: [marketing-test]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [test-failures-never-out-of-scope, enumerate-then-reconcile-for-completeness-contracts]
+    deviations:
+      - description: "Authoring mistake in em-dash matcher: literal U+2014 glyph accidentally pasted into regex and comments instead of JavaScript escape. Caught via literal-glyph grep and corrected by generator before handoff via Python script operating on chr(0x2014); final deliverable is clean."
+        pre_approved: false
+        budget_counted: false
+        notes: "Self-caught process error corrected before handoff; no impact on deliverable."
+
+  # ---------------- Phase 2: Component lift + hardening ----------------
+  - id: ms-2-1
+    title: Lift the 5 elements + wire the icon sprite
+    phase: 2
+    default_model: sonnet
+    folder: tasks/ms-2-1/
+    status: passed
+    complexity: 2hr
+    dependencies: [ms-1-4]
+    validations: [marketing-type-check, marketing-build]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [schema-generation-invariant]
+    deviations: []
+
+  - id: ms-2-2
+    title: Lift the shared simple sections + site-wide vertical rhythm
+    phase: 2
+    default_model: sonnet
+    folder: tasks/ms-2-2/
+    status: passed
+    complexity: 4hr
+    dependencies: [ms-2-1]
+    validations: [marketing-type-check, marketing-build]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: ms-2-3
+    title: Lift + harden SiteHeader (mobile nav a11y + server-rendered active-route)
+    phase: 2
+    default_model: sonnet
+    folder: tasks/ms-2-3/
+    status: passed
+    complexity: 2hr
+    dependencies: [ms-2-1, ms-2-2]
+    validations: [marketing-type-check, marketing-build, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: ms-2-4
+    title: Shared accessible dialog lightbox (replaces both checkbox hacks)
+    phase: 2
+    default_model: sonnet
+    folder: tasks/ms-2-4/
+    status: passed
+    complexity: 3hr
+    dependencies: [ms-2-1]
+    validations: [marketing-type-check, marketing-build, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations:
+      - description: "Voice-gate collisions in comments/CSS fixed in scope: 13 em-dash (U+2014) replacements, 'component' reworded to 'element' in header comment, CSS 'display: block' replaced with 'vertical-align: bottom' and boundary-description reworded to avoid banned term."
+        pre_approved: false
+        budget_counted: true
+
+  - id: ms-2-5
+    title: Lift signature/media sections; convert screenshots to astro:assets; port per-component motion
+    phase: 2
+    default_model: sonnet
+    folder: tasks/ms-2-5/
+    status: passed
+    complexity: 4hr
+    dependencies: [ms-2-1, ms-2-2, ms-2-4]
+    validations: [marketing-type-check, marketing-build, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [test-failures-never-out-of-scope, handoff-runtime-read, spec-assumption-verification, enumerate-then-reconcile-for-completeness-contracts, live-user-reproductions-belong-to-agent-browser-not-playwright]
+    deviations:
+      - description: "Voice-gate banned-term collision: the Tailwind `block` display utility (CSS `display: block`, used bare) appears on the two new lightbox trigger `<button>`/`<Image>` elements. Fixed by adding four `BANNED_TERM_ALLOWLIST` entries per the gate's own design-anticipated mechanism."
+        pre_approved: false
+        budget_counted: true
+      - description: "Residual-path sweep collision in two comment-prose lines describing the old mechanism being replaced + a pre-existing file (ms-2-4's `Lightbox.astro` header comment example). Reworded the two new comment lines; made a two-line, comment-only edit to `Lightbox.astro` (example paths `/screenshots/` → `/media/`). No logic/markup/styling touched."
+        pre_approved: false
+        budget_counted: true
+      - description: "One body-copy em-dash-delimited aside in `MechanismSpine.astro` mechanically substituted (ASCII ` - ` in place of HTML entity `&mdash;`) following established precedent from Phase 1/2 lifted components."
+        pre_approved: false
+        budget_counted: true
+
+  # ---------------- Phase 3: Page assembly + routing ----------------
+  - id: ms-3-1
+    title: Assemble Home at /
+    phase: 3
+    default_model: sonnet
+    folder: tasks/ms-3-1/
+    status: passed
+    complexity: 2hr
+    dependencies: [ms-2-2, ms-2-3, ms-2-4, ms-2-5]
+    validations: [marketing-type-check, marketing-test, marketing-build, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [test-failures-never-out-of-scope]
+    deviations:
+      - description: "In-scope prerequisite fix: BaseLayout's `<body>` tag lacked page-chrome styling (background, text-color, font-family, font-size). Discovered while porting the hero that no file in the tree set these at the document-body level. In the playground, every `design-c`-descended page carried per-page `<body class=\"bg-surface text-on-surface text-[length:var(--sek-font-size-md)]\">` plus a global `body { font-family: var(--sek-font-family-body); }` rule; neither survived the lift. Fixed by adding a single class string to `BaseLayout`'s `<body>` tag (the single shared shell every page inherits), per the 'lift once, every consumer inherits' discipline. Non-breaking, additive change; confirmed via browser road-test to render with warm surface background and Manrope body text site-wide."
+        pre_approved: false
+        budget_counted: true
+      - description: "In-scope fix: voice-gate collisions on new comment prose. Two lines in authored header comments tripped the mechanical gates: bare term 'component' (reworded to 'elements') and a literal `id=\"lb-hero\"` substring in prose describing the OLD checkbox-hack mechanism being replaced (reworded to avoid the literal substring). Both fixed by reword before handoff; `npm run test` and checkbox-hack sweep green on final tree."
+        pre_approved: false
+        budget_counted: true
+      - description: "Expected per-brief: split-pane screenshot re-copy and astro:assets conversion. Brief named this as the 'likely deviation surface' and explicitly scoped it as an adaptation point. Performed exactly as specified: byte-identical re-copy from playground source to marketing-site, astro:assets conversion (import + Image component), and lightbox-trigger-button adaptation (checkbox hack replaced with shared Lightbox button pattern). Build optimized screenshot from 306 KB to 56 KB WebP; zero absolute paths remain."
+        pre_approved: true
+        budget_counted: true
+
+  - id: ms-3-2
+    title: Assemble Starter kit, How it works, Compare
+    phase: 3
+    default_model: sonnet
+    folder: tasks/ms-3-2/
+    status: passed
+    complexity: 4hr
+    dependencies: [ms-2-2, ms-2-3, ms-2-4, ms-2-5]
+    validations: [marketing-type-check, marketing-test, marketing-build, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [test-failures-never-out-of-scope]
+    deviations: []
+
+  - id: ms-3-3
+    title: Build Article route + hide article surfaces (single flag) + thread all external URLs through config
+    phase: 3
+    default_model: sonnet
+    folder: tasks/ms-3-3/
+    status: passed
+    complexity: 3hr
+    dependencies: [ms-3-1, ms-3-2]
+    validations: [marketing-type-check, marketing-test, marketing-build, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [spec-assumption-verification, handoff-runtime-read, enumerate-then-reconcile-for-completeness-contracts, test-failures-never-out-of-scope]
+    deviations:
+      - description: "Spec-assumption correction: the prompt assumed how-it-works might carry no article links to gate. The live composed tree (MechanismSpine.astro) carries five such links. Gated them rather than reporting false 'none exist' — verified against the live composed tree, not just page source, per spec-assumption-verification lesson."
+        pre_approved: false
+        budget_counted: false
+      - description: "Two additional deliberate `#` exemptions beyond the prompt-authorized one: StarterKitHero.astro and ConvertBand.astro 'Download the starter kit' buttons are first-party, on-site downloads with no built endpoint yet (ZIP packaging is downstream deliverable ms-6-1), not external hosts, so they sit outside Deliverable 3's external-host bar. Documented exemption inline at both sites rather than silently leaving unexplained."
+        pre_approved: false
+        budget_counted: false
+      - description: "Updated stale header comment in starter-kit.astro: previously said full link-threading was 'ms-3-3, not this task' (written from ms-3-2's perspective). Clarified that ms-3-3 is exactly where threading happens, now done."
+        pre_approved: false
+        budget_counted: false
+      - description: "Voice-gate allowlist line-number maintenance: adding two frontmatter imports to index.astro shifted two pre-existing block-term allowlist entries in no-emdash.test.ts (60→62, 70→72). Updated line numbers to keep the voice gate's line-keyed contract, preventing the gate from failing on an unrelated line-shift."
+        pre_approved: false
+        budget_counted: false
+      - description: "Voice-gate self-trip reword: article.astro header comment used bare word 'block', legitimately caught by banned-term gate. Reworded to 'page-owned `<style>` tag' rather than allowlisting, since the collision was trivially avoidable — the sentence didn't need the word."
+        pre_approved: false
+        budget_counted: false
+
+  # ---------------- Phase 4: Copy conformance + editorial ----------------
+  - id: ms-4-1
+    title: Brand-conformance editorial pass across all pages (gate green + lead-message/CTA/voice)
+    phase: 4
+    default_model: opus
+    folder: tasks/ms-4-1/
+    status: passed
+    complexity: 4hr
+    dependencies: [ms-3-1, ms-3-2, ms-3-3]
+    validations: [marketing-type-check, marketing-test, marketing-build]
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [enumerate-then-reconcile-for-completeness-contracts]
+    deviations:
+      - description: "Home hero lead-message reshape: hero subcopy reordered/rewritten from source-of-truth lead to the concern-unification LEAD message. Confined to prose beat inside existing `<p>` (no markup structure, props, or href touched). Pre-approved by prompt's Deliverable 2 and Boundaries; budget-counted because it is a structural reshape of the prose content."
+        pre_approved: true
+        budget_counted: true
+        rationale: "The prompt flags this as the one sanctioned structural exception: the hero's lead-message must lead with concern-unification/co-location per the messaging hierarchy, not source-of-truth. The generator reshaped it to the canonical hierarchy lead-line without touching page structure, props, or layout. This is the expected deliverable for an editorial pass, not a divergence."
+      - description: "Italics→weight touched inline emphasis markup: two italics-for-emphasis instances converted (home `<em class=\"italic\">` → `<strong>`, article pull-quote `italic` utility removed). Routed to ms-4-review to gate the interpretation. If review prefers class-string immutability, both are one-line follow-ups."
+        pre_approved: true
+        budget_counted: true
+        rationale: "The editorial axis 'italics → weight' and the boundary rule 'do not alter class strings' were in direct tension for the only two italic instances in the tree. The generator resolved it in favour of the explicitly-named axis (italics→weight is a primary deliverable; word-swap was the assumption). Recorded here so ms-4-review can ratify the interpretation."
+
+  # ---------------- Phase 5: Legal / policy layer ----------------
+  - id: ms-5-1
+    title: Author Privacy Notice + Terms/Legal notice pages + footer identity (MIT kit license)
+    phase: 5
+    default_model: opus
+    folder: tasks/ms-5-1/
+    status: passed
+    complexity: 4hr
+    dependencies: [ms-3-3]
+    validations: [marketing-type-check, marketing-test, marketing-build]
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [enumerate-then-reconcile-for-completeness-contracts, test-failures-never-out-of-scope]
+    deviations:
+      - description: "No `urls.ts` export added for maker contact (sanctioned judgement call). Brief allowed optionally adding a config export for swappable maker-contact URL and noted a plain `mailto:` may be inlined but 'belongs behind a config export if it is a swap surface — use judgement and record the choice.' Decision: inlined `contact@sek.example.invalid` in both Footer and `/terms`, no config export."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Three reasons: (1) a `mailto:` is not an `https?://` URL, so the external-URL zero-sweep does not apply; (2) `Footer.astro` is a hard static-subset component (no `{expr}` allowed), structurally cannot consume a `urls.ts` export — threading contact through config would force a static-subset violation; (3) the disclosure must be byte-identical in both surfaces, so a config export only one consumer could read creates worse asymmetry than a single greppable literal in both. The literal is greppable for a one-time swap."
+      - description: "Footer shape restructured from single flex row to flex column of two rows (existing top row wrapped unchanged + new bottom row) to render default identity line + legal links without disturbing the wordmark/slot/button. Top row's markup preserved verbatim; original `div` became nested `div` with same classes; outer `div` carries `gap-10 flex-col`."
+        pre_approved: true
+        budget_counted: true
+        rationale: "Brief required default-rendered identity + legal links on every page, which cannot be added without a second row. This is the minimal structure that preserves the top row's existing contract."
+
+  # ---------------- Phase 6: Starter-kit ZIP subsystem ----------------
+  - id: ms-6-1
+    title: Build the git-ls-files-driven two-theme packaging script (lean; Sage pre-built, classic assets)
+    phase: 6
+    default_model: sonnet
+    folder: tasks/ms-6-1/
+    status: passed
+    complexity: 4hr
+    dependencies: [ms-3-2]
+    validations: [marketing-build, browser]
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [fixture-isolation-for-round-trip-tests, subprocess-injection-via-args-array, host-vs-container-path-discipline, schema-generation-invariant]
+    deviations:
+      - description: "Freshness guard (pre_approved: true, per task text): added `isZipFresh()` — skips regeneration when the emitted ZIP's mtime is newer than every tracked theme-source file (both themes) plus the placeholder README. CLI entry point (`build:kit`) always forces rebuild (bypasses freshness); astro hook always respects freshness so repeat `marketing-build` runs stay cheap in Phase 7/8. Both branches verified exercise correctly."
+        pre_approved: true
+        budget_counted: false
+        notes: "Freshness guard is explicitly sanctioned in the task prompt ('You MAY add a freshness guard... If you add it, record it as a `pre_approved: true` deviation'). Dual-path design (CLI forces, hook respects) balances interactive dev feedback with CI efficiency."
+
+  - id: ms-6-2
+    title: Author kit root README (choice + install + manual wp.org prerequisite + demo-importer pointer) + wire Download CTA
+    phase: 6
+    default_model: sonnet
+    folder: tasks/ms-6-2/
+    status: passed
+    complexity: 2hr
+    dependencies: [ms-6-1]
+    validations: [marketing-test, marketing-build, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [enumerate-then-reconcile-for-completeness-contracts, handoff-runtime-read, test-failures-never-out-of-scope, live-user-reproductions-belong-to-agent-browser-not-playwright]
+    deviations: []
+
+  # ---------------- Phase 7: Instrumentation + deploy-readiness ----------------
+  - id: ms-7-1
+    title: PostHog event hooks behind config (page-view, kit download, outbound wp.org click) - inert without key
+    phase: 7
+    default_model: sonnet
+    folder: tasks/ms-7-1/
+    status: passed
+    complexity: 2hr
+    dependencies: [ms-3-3, ms-6-1]
+    validations: [marketing-type-check, marketing-build, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [spec-assumption-verification, test-failures-never-out-of-scope, handoff-runtime-read]
+    deviations:
+      - description: "`cookieless_mode: 'always'` substituted as primary mechanism instead of `persistence: 'memory'`-only approach. PostHog's dedicated cookieless feature (server-side rotating-salt hashing, no client ID) directly implements the Privacy Notice's 'rotating hash on the server' language, which `persistence` storage-backend setting does not. Both are present in config (belt-and-braces); verified live via test key that `get_distinct_id()` returns PostHog's sentinel `$posthog_cookieless` and no cookies are written."
+        pre_approved: false
+        budget_counted: true
+        rationale: "Licensed by the task's own A5 instruction: 'If the code and the Privacy Notice disagree… fix the code to match the written posture.' The Privacy Notice explicitly describes server-side rotating-hash behaviour; `persistence: 'memory'`-only does not implement that posture. Verified against PostHog's documented feature set and live behaviour, not assumed."
+      - description: "IP-capture-off cannot be honored by code; flagged rather than faked. IP-capture is a PostHog project dashboard setting (Settings → Project → General → 'IP data capture configuration'), not a posthog-js init parameter. No fabricated init option was added; the reconciliation table in the handoff documents this as a dashboard-level control outside client code scope."
+        pre_approved: true
+        budget_counted: true
+        rationale: "The task brief explicitly anticipates this outcome: 'or flag the discrepancy prominently in the handoff'. Researched directly against PostHog's docs; the claim is unenforceable from an inert, keyless module. Recommend the live-key spec's checklist include setting this dashboard toggle."
+      - description: "`wpOrgHost` resolved server-side and passed via `data-wporg-host` attribute instead of direct client-side `import { wpOrgUrl }`."
+        pre_approved: false
+        budget_counted: true
+        rationale: "Astro/Vite only inlines `PUBLIC_`-prefixed env vars into client bundles (ground-truth: `node_modules/astro/dist/core/create-vite.js:193`, `envPrefix` setting). A client-bundled `import { wpOrgUrl }` would silently freeze at the placeholder forever, breaking the outbound-click detector at launch. Framework-correctness verification (via throwaway probe build) is required by the brief's own 'verify, do not trust memory' mandate. The brief's outcome (resolve with `new URL(...)`, do not match placeholder literal) is preserved; only the call site moved from client to server."
+      - description: "Loader choice: vendored official PostHog snippet (unminified, `// @ts-nocheck`-isolated) rather than `npm install posthog-js`."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The brief explicitly asks to 'record the choice' between lazy script load and minimal bundle, and to avoid a heavy dependency. This is the minimal bundle choice; no `package.json` change."
+      - description: "Click-listener closure-staleness fix: re-read `window.posthog` per click instead of caching at init time. PostHog's async library load replaces `window.posthog` with a new object; the cached closure reference went stale, silently swallowing click-triggered events."
+        pre_approved: true
+        budget_counted: true
+        rationale: "Correctness fix for the brief's own explicit requirement: 'delegated listeners on `document`… fires when…'. Found and verified via the browser verification step the brief itself mandates, not a scope deviation."
+
+  - id: ms-7-2
+    title: Hand-made OG images + @astrojs/sitemap + robots.txt + netlify.toml
+    phase: 7
+    default_model: sonnet
+    folder: tasks/ms-7-2/
+    status: passed
+    complexity: 3hr
+    dependencies: [ms-3-3, ms-6-1]
+    validations: [marketing-type-check, marketing-build]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations:
+      - description: "OG images production method: SVG-authored per-page sources rasterized via `scripts/build-og-images.mjs` one-shot script using `sharp`, with five committed static PNGs as the deploy artefact. Differs from the plan's literal 'hand-made static PNGs' phrasing by using deterministic SVG-source rendering rather than image-editor UI authoring."
+        pre_approved: true
+        budget_counted: true
+        rationale: "The task prompt's own Deliverable 2 section prescribes this exact shape — 'SVG-authored →  sharp-rasterized' — and distinguishes it from a build-time generator like satori/og-canvas. The task prompt clarifies what 'hand-made' operationally means in a sandbox context."
+      - description: "robots.txt as an Astro `APIRoute` endpoint (not a static `public/robots.txt` file): derives the `Sitemap:` directive's absolute URL from `Astro.site` live, ensuring the endpoint reflects env-var swaps without requiring a parallel static-file edit."
+        pre_approved: true
+        budget_counted: true
+        rationale: "The task prompt explicitly directs the endpoint form for the single-swap-point rationale. A static file would hardcode the Sitemap URL and drift from `SITE_URL`/`Astro.site` the moment the domain is bought. The endpoint form ensures exactly one place (the `SITE_URL` env var) to change when moving to a live domain."
+      - description: "Font installation as a one-time environment-setup step (not a repo change): Bitter and Manrope variable TTFs were downloaded from Google Fonts' OFL source and installed to `~/.local/share/fonts` with `fc-cache -f` to produce on-brand output in the committed PNGs. Re-running the build script in a font-less environment will silently substitute a generic serif/sans-serif fallback, documented inline in the script header."
+        pre_approved: false
+        budget_counted: false
+        notes: "Environment setup, not a repo-tracked change. The fallback contract (no error, generic substitution) is acceptable for a one-shot build-time artefact. The committed PNG artefacts are font-free and self-contained; the environment setup is a prerequisite for future SVG re-runs, documented inline for maintainers."
+
+  # ---------------- Phase 8: Repo extraction ----------------
+  - id: ms-8-1
+    title: Make docs-site self-contained (internalize its monorepo-root token and field-reference schema imports)
+    phase: 8
+    default_model: sonnet
+    folder: tasks/ms-8-1/
+    status: passed
+    complexity: 2hr
+    dependencies: [ms-1-2]
+    validations: [docs-build, docs-type-check, docs-test, docs-check-field-reference]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [schema-generation-invariant]
+    deviations:
+      - description: "Schema internalization scope expansion: plan named only token import; task also internalizes field-reference schema (section.schema.json) required by docs-site build integration, generator test, and freshness check."
+        pre_approved: true
+        budget_counted: true
+        rationale: "Plan's scope was incomplete — schema read was a real cross-tree dependency blocking isolated checkout. Pre-approved at task creation by human decision (Decision 1, create-next-tasks); budget-counted as scope expansion confirmed during planning."
+
+  - id: ms-8-2
+    title: Extract docs-site + marketing-site into nested git repos (subagent prepares; orchestrator/human runs git ops)
+    phase: 8
+    default_model: sonnet
+    folder: tasks/ms-8-2/
+    status: passed
+    complexity: 2hr
+    dependencies: [ms-8-1, ms-7-1, ms-7-2]
+    validations: [docs-build, docs-type-check, docs-test, docs-check-field-reference, marketing-build, marketing-type-check, marketing-test]
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [agent-git-discipline]
+    deviations:
+      - description: "Committed starter-kit ZIP into nested marketing-site repo; marketing-site/.gitignore no longer ignores public/downloads/, and comments describe committed-in-standalone model with regeneration procedure (run npm run build:kit in monorepo, commit in marketing-site repo)."
+        pre_approved: true
+        budget_counted: true
+      - description: "Netlify config move to docs-site/netlify.toml with standalone build config and NODE_VERSION; same NODE_VERSION block appended to marketing-site/netlify.toml; root netlify.toml removed at extraction (Block B)."
+        pre_approved: true
+        budget_counted: true
+      - description: "NODE_VERSION = 24.9.0 added to both nested site netlify.toml files for parity and Netlify build consistency."
+        pre_approved: true
+        budget_counted: false
+        notes: "Counted as part of Deviation 2 (netlify config move); bundled in same edit operation."
+      - description: "Remotes deferred: Block E (git remote add origin) not executed — no URLs supplied at extraction gate. Both nested repos have empty git remote -v output."
+        pre_approved: true
+        budget_counted: false
+      - description: "Extended extraction pipeline (rehearsal script, evaluator review, human EXECUTE/ABORT gate, post-extraction-verify) implemented to guard irreversibility and prove isolated-build readiness before live extraction."
+        pre_approved: true
+        budget_counted: false
+      - description: "Root .gitignore and netlify.toml mutations deferred to runbook blocks (Block B) executed at extraction time under orchestrator control, preserving abort capability during preparation phases."
+        pre_approved: true
+        budget_counted: false
+      - description: "No nested .gitignore additions made at extraction: the parity check compared only the tracked-file sets (monorepo pre-untrack tree vs each nested initial commit) and found no asymmetry. Corrected by ms-8-review (M1): nested repos inherit NOTHING from the monorepo root .gitignore, and a tracked-set comparison cannot detect lost ignore-rule coverage for files that do not exist yet (.env.*, *.local, *.log, logs/, .vscode/, .idea/, *.sw?, test-results/, dist-ssr/); ms-8-review review-fix added those rules to both nested .gitignore files."
+        pre_approved: false
+        budget_counted: false
+
+  # ---------------- Phase review tasks (auto-created) ----------------
+  - id: ms-1-review
+    title: Phase 1 review - self-contained skeleton
+    phase: 1
+    default_model: sonnet
+    folder: tasks/ms-1-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [ms-1-1, ms-1-2, ms-1-3, ms-1-4, ms-1-5]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: ms-2-review
+    title: Phase 2 review - component lift + hardening
+    phase: 2
+    default_model: sonnet
+    folder: tasks/ms-2-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [ms-2-1, ms-2-2, ms-2-3, ms-2-4, ms-2-5]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: ms-3-review
+    title: Phase 3 review - page assembly + routing
+    phase: 3
+    default_model: sonnet
+    folder: tasks/ms-3-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [ms-3-1, ms-3-2, ms-3-3]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: ms-4-review
+    title: Phase 4 review - copy conformance + editorial
+    phase: 4
+    default_model: sonnet
+    folder: tasks/ms-4-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [ms-4-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: ms-5-review
+    title: Phase 5 review - legal / policy layer
+    phase: 5
+    default_model: sonnet
+    folder: tasks/ms-5-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [ms-5-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [enumerate-then-reconcile-for-completeness-contracts, test-failures-never-out-of-scope, handoff-runtime-read]
+    deviations: []
+
+  - id: ms-6-review
+    title: Phase 6 review - starter-kit ZIP subsystem
+    phase: 6
+    default_model: sonnet
+    folder: tasks/ms-6-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [ms-6-1, ms-6-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: ms-7-review
+    title: Phase 7 review - instrumentation + deploy-readiness
+    phase: 7
+    default_model: sonnet
+    folder: tasks/ms-7-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [ms-7-1, ms-7-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: ms-8-review
+    title: Phase 8 review - repo extraction
+    phase: 8
+    default_model: sonnet
+    folder: tasks/ms-8-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [ms-8-1, ms-8-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [nested-repo-extraction-inheritance-breaks, agent-git-discipline, schema-generation-invariant, netlify-root-toml-base-relative-publish]
+    deviations: []
+
+  # ---------------- Final tasks (auto-created) ----------------
+  - id: ms-review-full
+    title: Full-spec review
+    phase: 999
+    default_model: opus
+    folder: tasks/ms-review-full/
+    status: passed
+    complexity: 2hr
+    dependencies: [ms-1-review, ms-2-review, ms-3-review, ms-4-review, ms-5-review, ms-6-review, ms-7-review, ms-8-review]
+    validations: []
+    advisory_template: review/full-spec-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [test-failures-never-out-of-scope, nested-repo-extraction-inheritance-breaks, flip-avl-row-at-validating-phase-not-closure, enumerate-then-reconcile-for-completeness-contracts, agent-git-discipline]
+    deviations: []
+
+  - id: ms-final
+    title: Spec completion - remove from active, add to completed
+    phase: 999
+    default_model: sonnet
+    folder: tasks/ms-final/
+    status: passed
+    complexity: 15min
+    dependencies: [ms-review-full]
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []

@@ -1,0 +1,16 @@
+task_id: psl-3-2
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/node-build-script.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapts node-build-script.md § Paired Release-Gate Checker Shape (checker-only task: no packager edit); the general.md release-gate exception applies (gates run by the generator, recorded in a Gates section)."
+    - "vendor-tree is a free-owned rule in check-package.mjs modelled on check-package-pro.mjs's ruleVendorTree, never imported from it (maker-approved, 2026-11-26): the Pro checker is a Pro script that spec D12 excludes from the export, and the free checker must run in a checkout with Pro deleted. Pro's checker is untouched. Free differences named in the prompt: vendor/bin/ (yaml-lint proxy), the first-party sek-core classes in the authoritative classmap, files autoloads; the package set is derived from composer.lock, never hard-coded."
+    - "inclusion is a CLI rule with an exported pure comparison; its domain is derived from the packager's KEEP_TOP_LEVEL plus the main file, counting every on-disk PHP file (tracked, ignored or untracked), minus channelRules exclusions and hard-excluded paths (W-4 named includes/, the plan added starter/; the prompt widens to the rule's purpose and requires a reason for any narrowing)."
+    - "Live controls: an untracked probe file under includes/ with a run-time suffix must fail inclusion alone (exit 1), then pass after removal with a clean plugin status; both ZIP sha256s must equal psl-3-1's (a checker change ships no byte)."
+    - "Evaluator adapts evaluator/prompt.md (type-check and lint present): browser phase stripped; a 15-row mutation table including the accepted eval() gap and the channel exclusion; an independent domain enumeration; a no-Pro-import sweep."
+    - "Models: generator sonnet, evaluator sonnet, documentation sonnet (register-work rule: it re-carries every open coordination note as line-start tokens)."
+    - "Context delivery: Mode B (empty context[]); psl-3-1's handoff is read live, because this task builds on what psl-3-1 actually built."
+    - "Round-1 fixes (task-creation-review-1.md, maker: fix all): L6 vendor-tree mutation rows judged through the pure API, CLI runs only for inclusion/source-parity rows (each CLI run rebuilds dist)."

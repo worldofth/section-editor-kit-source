@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/refactor.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator prompt adds Predecessor Output section with current codebase state from Phase 5/6.5 results"
+    - "Generator prompt adds explicit What Stays section to protect showWhen mechanism from removal"
+    - "Evaluator prompt adapted to include both TypeScript and PHP mechanical checks (full cross-stack validation)"
+    - "Evaluator qualitative review tuned toward removal completeness and orphaned reference detection"

@@ -1,0 +1,290 @@
+spec: live-preview-lifecycle
+created: 2026-07-15T00:00:00Z
+current_phase: 999
+next_task: null
+
+meta:
+  total_tasks: 14
+  phases:
+    - phase: 1
+      title: Free-tier enablement
+    - phase: 2
+      title: Server anchor contract
+    - phase: 3
+      title: Client rewrite + lifecycle
+    - phase: 4
+      title: Reference implementation + live validation
+    - phase: 5
+      title: "Documentation (complete)"
+    - phase: 999
+      title: Spec closure
+  rules:
+    - Avoid deleting or editing tests without understanding their purpose
+    - Do not mark passes without actually running validation
+    - Update status immediately after completing task
+    - When reality pushes back, explore before correcting
+    - Tasks can be restructured if learning reveals better approach
+  deviation_tracking:
+    expected_per_10_tasks: 3
+    current_count: 1
+    tasks_with_deviations: [lpl-3-1]
+
+tasks:
+  - id: lpl-1-1
+    title: "Flip live-preview flag in free build profile; update free-manifest assertion in vite-plugins/feature-flags.test.ts + Yoast debounce rider coverage (500ms when flag true)"
+    phase: 1
+    folder: tasks/lpl-1-1/
+    status: passed
+    default_model: sonnet
+    complexity: 30min
+    dependencies: []
+    validations: [type-check, lint, test, build:free, build:premium, php-test, lint-config, browser]
+    advisory_template: generator/config-file-edit.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [config-enablement]
+    deviations: []
+
+  - id: lpl-1-review
+    title: "Phase 1 review: free-tier enablement"
+    phase: 1
+    folder: tasks/lpl-1-review/
+    status: passed
+    default_model: opus
+    complexity: 1hr
+    dependencies: [lpl-1-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: lpl-2-1
+    title: "Invert anchor contract in both render engines: SectionRenderer::isPreviewContext() predicate, $sekAttr threading at all four entry points, wrapper-emission removal in renderFragments + sek-section.blade.php, per-id detection with legacy-wrapper fallback + console warning, renderEnvelope/include_envelope dead-code removal, PHPUnit updates incl. TestablePreviewController stub mirroring"
+    phase: 2
+    folder: tasks/lpl-2-1/
+    status: passed
+    default_model: sonnet
+    complexity: 4hr
+    dependencies: [lpl-1-1]
+    validations: [php-test, type-check, lint, test, build:free, build:premium, browser]
+    advisory_template: generator/refactor.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams:
+      - preview/live-update-cycle.md
+      - preview/initial-load-sequence.md
+    lessons: [refactors-replace, cross-source-schema-parity, section-callsites-must-mirror-reconciliations-recursive-descent]
+    deviations: []
+
+  - id: lpl-2-2
+    title: "Migrate every section blade under views/blocks/ + both e2e fixture blades to {!! $sekAttr !!} on each top-level element; replace kitchen-sink hardcoded data-section-id (double-emission fix); sequential re-run of the four value-asserting e2e fragment specs"
+    phase: 2
+    folder: tasks/lpl-2-2/
+    status: passed
+    default_model: sonnet
+    complexity: 2hr
+    dependencies: [lpl-2-1]
+    validations: [php-test, lint-config, browser]
+    advisory_template: generator/refactor.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [refactors-replace, string-rename-breaks-value-asserting-e2e-specs, playwright-concurrent-dispatch-shared-docker-race]
+    deviations: []
+
+  - id: lpl-2-review
+    title: "Phase 2 review: server anchor contract (spec Review Trigger — reality-test the anchor inversion before the client rewrite builds on it)"
+    phase: 2
+    folder: tasks/lpl-2-review/
+    status: passed
+    default_model: opus
+    complexity: 1hr
+    dependencies: [lpl-2-1, lpl-2-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [protected-seam-for-untestable-global-helper]
+    deviations: []
+
+  - id: lpl-3-1
+    title: "Rewrite preview.ts mutation paths as set-based operations (tracked-id-only removal, multi-root sections, position-preserving update, reorder without re-init) with full lifecycle contract (window.sekInit/sekDestroy, sek:init/sek:destroy CustomEvents, temp-wrapper insert/destroy, batch ordering, jQuery post-load rider); rewrite affected Vitest blocks + mass-migration dialog fixtures"
+    phase: 3
+    folder: tasks/lpl-3-1/
+    status: passed
+    default_model: sonnet
+    complexity: 4hr
+    dependencies: [lpl-2-1, lpl-2-2]
+    validations: [type-check, lint, test, build:free, build:premium, php-test, browser]
+    advisory_template: generator/refactor.md
+    requires_human_review: false
+    failure_count: 1
+    last_failure_reason: "Iteration-1 browser checkpoint: drag-reorder lifecycle hooks misfired due to upstream usePreview.ts index-based dirty-tracking (out of scope); iter-2 surface amendment authorized id-keyed dirty-tracking fix in usePreview.ts/usePreview.test.ts; iter-2 all gates green"
+    diagrams:
+      - preview/live-update-cycle.md
+    lessons: [refactors-replace, section-callsites-must-mirror-reconciliations-recursive-descent, handoff-runtime-read, string-rename-breaks-value-asserting-e2e-specs, playwright-concurrent-dispatch-shared-docker-race]
+    deviations:
+      - description: "Iteration-2 surface amendment: authorized usePreview.ts + usePreview.test.ts changes for id-keyed dirty-tracking fix (evaluator-result-1 root-cause finding attributed outside iter-1 scope; human approved amendment 2026-07-16)"
+        pre_approved: true
+        budget_counted: true
+        notes: "Remedied reorder-lifecycle finding from iter-1 browser checkpoint; id-keyed baseline compares per-section values against previous state held for same id instead of array-index-based selection; reorder-only batches now correctly produce empty sections array, allowing preview.ts's already-tested reorder-only path (zero hooks) to execute"
+
+  - id: lpl-3-2
+    title: "Exercise and record the global-wrapper fragment path (A8) — three-outcome diagnostic (works / degraded / broken), deliverable a8-global-wrapper-findings.md + spec AVL row update; no-fix discipline, outcome C triggers human scope decision"
+    phase: 3
+    folder: tasks/lpl-3-2/
+    status: passed
+    default_model: sonnet
+    complexity: 1hr
+    dependencies: [lpl-3-1]
+    validations: []
+    advisory_template: generator/audit.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [three-outcome-diagnostic-framework]
+    deviations:
+      - id: 1
+        description: "Outcome B selected: renderFragments silently drops the __global_wrapper__ fragment (empty templatePath → continue guard) with no error/warning; the client leaves the DOM untouched for that id; sibling edits and the rest of the preview surface remain fully functional across 3 repeated cycles, and a full reload recovers correct rendering — a contained, recoverable degradation rather than a working path (A) or a damaging break (C)."
+        pre_approved: true
+        budget_counted: false
+      - id: 2
+        description: "Probe 1's literal instruction ('change the wrapper's reference field') could not be executed as written — the GlobalSectionField UI exposes no in-place picker to swap reference.unique_id once set, only 'Edit in new tab' (navigates away) and 'Refresh' (re-sends the same value). Adapted by (a) exercising Refresh anyway, which surfaced a genuine, separate finding (Refresh is now a content-equality no-op under lpl-3-1's dirty-tracking, so it can never dirty the wrapper), and (b) using 'Duplicate Global Section' to insert a brand-new __global_wrapper__ instance as the crash-free, guaranteed-dirty equivalent that directly exercises the fragments endpoint's handling of the handle. Both are documented in the deliverable's §4.2 with full reasoning."
+        pre_approved: true
+        budget_counted: false
+      - id: 3
+        description: "A third, more severe finding surfaced while attempting the most literal reading of Probe 1 (adding a SECOND __global_wrapper__ reference via the standard 'Add a section' picker's Global Sections tab, rather than Duplicate): an uncaught client error ('Section config not found for handle: __global_wrapper__', thrown from addSectionWithPatches) unmounts the entire React editor root. This is a genuine, reproducible, severe bug, but it occurs in a different subsystem (client-side section-add config resolution) that never reaches PreviewController::renderFragments or any fragment POST — it does not decide this task's Outcome (which concerns the fragment/render path specifically) and per the no-fix discipline was left untouched. Recorded prominently as a critical out-of-scope observation (deliverable §6) rather than folded into the Outcome decision, since folding an unrelated-mechanism crash into the fragment-path verdict would misattribute causation."
+        pre_approved: true
+        budget_counted: false
+
+  - id: lpl-3-review
+    title: "Phase 3 review: client rewrite + lifecycle"
+    phase: 3
+    folder: tasks/lpl-3-review/
+    status: passed
+    default_model: opus
+    complexity: 1hr
+    dependencies: [lpl-3-1, lpl-3-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [review-fix-all-scope, refactors-replace, spec-trajectory-decisions-in-spec-durable-records, test-failures-never-out-of-scope, content-equality-dirty-tracking-neuters-force-refresh, handoff-runtime-read]
+    deviations: []
+
+  - id: lpl-4-1
+    title: "Reference sekInit/sekDestroy implementation in Sage app.js + interactive measuring kitchen-sink widget; agent-browser road test across all four mutation paths validating A1, A3, A6, A7 (incl. deliberate-unmark fallback check, restored byte-identical); sequential e2e spec re-runs"
+    phase: 4
+    folder: tasks/lpl-4-1/
+    status: passed
+    default_model: sonnet
+    complexity: 4hr
+    dependencies: [lpl-3-1]
+    validations: [type-check, lint, test, build:free, build:premium, php-test, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [live-user-reproductions-belong-to-agent-browser-not-playwright, bundle-rebuild-precondition-for-typescript-regressions, config-enablement]
+    deviations: []
+
+  - id: lpl-4-review
+    title: "Phase 4 review: reference implementation + live validation (spec Review Trigger — A3/A7 challenge must be resolved before Phase 5)"
+    phase: 4
+    folder: tasks/lpl-4-review/
+    status: passed
+    default_model: opus
+    complexity: 1hr
+    dependencies: [lpl-4-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [review-fix-all-scope, spec-trajectory-decisions-in-spec-durable-records, handoff-runtime-read, test-failures-never-out-of-scope]
+    deviations: []
+
+  - id: lpl-5-1
+    title: "Theme-author guide at site/web/app/plugins/section-editor-kit/docs/live-preview-theme-guide.md, README live-preview section + guide link, refresh both preview diagrams, final AVL sweep + spec closure disposition note"
+    phase: 5
+    folder: tasks/lpl-5-1/
+    status: passed
+    default_model: sonnet
+    complexity: 2hr
+    dependencies: [lpl-4-1]
+    validations: [lint]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 1
+    last_failure_reason: "Iteration 1: Phase 0 mermaid-cli parse gate failed on both diagrams (four punctuation defects — HTML-entity-escaped angle brackets in live-update-cycle.md lines 112/114, literal semicolons in initial-load-sequence.md lines 70/80). Evaluator issued `iterate` verdict with targeted fix specification. Iteration 2: all four defects fixed via string replacements; evaluator verified cleanly (mermaid parse exit=0, all other gates passed)."
+    diagrams:
+      - preview/live-update-cycle.md
+      - preview/initial-load-sequence.md
+    lessons: [two-pass-acceptance-audit, spec-trajectory-decisions-in-spec-durable-records]
+    deviations: []
+
+  - id: lpl-5-review
+    title: "Phase 5 review: documentation"
+    phase: 5
+    folder: tasks/lpl-5-review/
+    status: passed
+    default_model: opus
+    complexity: 1hr
+    dependencies: [lpl-5-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [review-fix-all-scope, test-failures-never-out-of-scope, handoff-runtime-read, agent-git-discipline]
+    deviations: []
+
+  - id: lpl-review-full
+    title: "Full-spec review"
+    phase: 999
+    folder: tasks/lpl-review-full/
+    status: passed
+    default_model: opus
+    complexity: 2hr
+    dependencies: [lpl-1-review, lpl-2-review, lpl-3-review, lpl-4-review, lpl-5-review]
+    validations: []
+    advisory_template: review/full-spec-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: lpl-final
+    title: "Spec completion — remove from active, add to completed"
+    phase: 999
+    folder: tasks/lpl-final/
+    status: passed
+    default_model: sonnet
+    complexity: 15min
+    dependencies: [lpl-review-full]
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []

@@ -1,0 +1,47 @@
+task_id: cef-5-2
+title: "Create child-section.yaml, update children.yaml, exclude child-section from picker"
+phase: 5
+
+base_pipeline: templates/base/standard-pipeline.yaml
+
+generator_template:
+  source: templates/generator/add-field-type-yaml.md
+  approach: combining
+  combined_with: templates/generator/general.md
+  customisations:
+    - "Structural backbone from add-field-type-yaml.md: YAML creation + React component binding + FIELD_COMPONENTS registry + optional transformer case"
+    - "Cross-cutting change + Predecessor Handoff Runtime Read subsections from general.md: this task modifies multiple files (child-section.yaml, children.yaml, ComponentList/AddComponentButton/AdminPages depending on cef-5-1 recommendation, optional ConfigTransformer.php) and must honour the predecessor handoff read pattern"
+    - "Picker-exclusion implementation is DIRECTED by cef-5-1's phase5-integration-notes.md recommendation — generator does not re-derive the location; it reads the notes at runtime and implements what's there"
+    - "Explicit warning that add-field-type-yaml.md's default rule ('all YAMLs appear in the picker') is being DEPARTED from by this task — cef-5-2 is the task that invalidates the rule, and the template-catalogue review in cef-5-review should propose updating the template"
+    - "childrenSections upgrade is NOT a fresh addition — the hidden entry already exists in children.yaml (from cef-2-1). Generator must upgrade it in place per Q3's classification, not add a duplicate"
+    - "Embedded spec-category-assumption-verification: verify the picker-exclusion works across ALL picker surfaces identified in cef-5-1's Q2 enumeration"
+    - "Browser validation must test in the WordPress app, NEVER the dev harness (per CLAUDE.md and the no-dev-harness-testing lesson, and per the spec's explicit rule)"
+
+evaluator_template:
+  source: templates/evaluator/prompt.md
+  approach: adapting
+  customisations:
+    - "Full mechanical suite applies: type-check, lint, test, build, lint-config-field-types, browser (no php-test — the transformer may or may not change depending on Q3 outcome; if it does, php-test is added to the per-run phases)"
+    - "Qualitative review dimensions: YAML shape of child-section.yaml matches the pattern cef-5-1 Q1 specified; children.yaml's childrenSections is upgraded in place (not duplicated); picker-exclusion implementation matches cef-5-1's recommended location; FIELD_COMPONENTS registry updated via one import+entry (per FieldRenderer architecture memory)"
+    - "Multi-picker-surface verification: evaluator must verify the exclusion holds across every surface cef-5-1 enumerated, not just the primary one"
+    - "Browser scenario: (a) create a children field, open the picker, confirm child-section does NOT appear; (b) create a children field with childrenSections populated, save, reload, confirm round-trip; (c) content-edit renders the inline nested form correctly"
+
+documentation_template:
+  source: templates/documentation/standard.md
+  approach: as-is
+
+context_files: []  # cef-5-1 deliverable is read at runtime from its canonical path
+
+validations:
+  - type-check
+  - lint
+  - test
+  - build
+  - lint-config-field-types
+  - browser
+
+lessons_applied:
+  - spec-category-assumption-verification
+
+diagrams:
+  - architecture/recursive-nesting.md

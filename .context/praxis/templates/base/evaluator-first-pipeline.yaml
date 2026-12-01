@@ -1,0 +1,111 @@
+# Evaluator-First Pipeline
+#
+# Defines the assessment-driven pipeline for review/fix phases. Unlike the
+# standard pipeline (generator leads), this pipeline leads with the evaluator
+# to assess current state before deciding whether generation is needed.
+#
+# Loop rules. The orchestrator applies these; a task's index.yaml need not
+# restate them, only add task-specific expectations (for example which
+# decision-class items the generator may escalate).
+#
+#   (a) Assessment mode. The first evaluator call (no generator result yet)
+#       may run in assessment mode: it inventories the current state and
+#       returns a verdict. `pass` skips the generator and goes to
+#       documentation; `iterate` or `fail` runs the generator with the
+#       evaluator's findings as context. An assessment-mode `iterate` is NOT
+#       counted toward the three-failures guardrail. The evaluator emits
+#       `counted_evaluation: true|false` in its result body and the guardrail
+#       keys on that field; handoff-index `iteration` stays the per-step
+#       execution count.
+#   (b) Verification first. Every generator result that changed work carries
+#       `next_step: evaluator`, and the orchestrator re-dispatches the
+#       evaluator (verification mode) before anything else, so the array
+#       order (generator -> documentation) is never followed directly after a
+#       change. Only a generator nothing-to-do exit carries
+#       `next_step: documentation`.
+#   (c) Documentation runs only after a verification-mode `pass`, or on the
+#       guardrail's failure intent. Only verification-mode `iterate`/`fail`
+#       verdicts count toward the guardrail.
+#   (d) Escalation channel. If the newest generator result's FIRST LINE is
+#       `decision: needed`, stop the loop: dispatch neither the evaluator nor
+#       documentation (the array order would, because that result carries no
+#       next_step). Show the result's human-facing section to the human in
+#       the main thread, write their answer verbatim to
+#       handoffs/decision-<n>.md, register it in handoffs/index.yaml with
+#       step: decision, file, iteration: <n>, status: complete and timestamp,
+#       then re-dispatch the generator. The round is an orchestration wait,
+#       not a failure; an evaluator dispatched by mistake returns an uncounted
+#       result.
+#   (e) Work outside the task. If the human's decision chooses work the task
+#       does not own, stop the pipeline instead of re-dispatching the
+#       generator (this overrides (d)), leave the task `pending`, set up the
+#       follow-up the human chose, and point tasks/index.yaml `next_task` at
+#       that follow-up, never back at the stopped task (work-next uses a
+#       non-null next_task without checking dependencies). Re-author the
+#       stopped task's prompts before it runs again.
+#   (f) Pre-evaluator maker readings gate. When the assessment needs
+#       readings only the maker can take (a host dashboard, a usage meter, a
+#       third-party debugger behind a login), a `type: human` `readings` step
+#       runs FIRST, on the main thread, before the evaluator. Its result
+#       (shape: templates/handoff/runbook-result.md) carries the readings as
+#       bare `key: value` header lines, with `decision:` and `routing:`, plus
+#       a `## Chapter corrections` section that the documentation step
+#       applies. The evaluator's assessment then VERIFIES each reading
+#       against served bytes where a served counterpart exists (a header, a
+#       tag, a downloaded image), never takes it on trust, and judges the
+#       rest as the maker's record. The gate is not counted toward the
+#       three-failures guardrail, and its `done`/`deviated` decisions route to
+#       the evaluator. It is human-gate-pipeline.yaml rule (a)'s
+#       pre-generator position moved one step earlier: there the gate feeds
+#       the generator, here it feeds the assessment. Add the step at the head
+#       of the task's pipeline array in its index.yaml; this base keeps the
+#       evaluator first. Origin: go-live phase-8-review Section 3 Rec 2:
+#       gl-8-1 ran `readings` (readings-result-1.md: SITE_NOINDEX, Usage &
+#       billing, the OG debugger) and its assessment evaluator then passed
+#       first time (evaluator-result-1.md `pass`, counted_evaluation: false)
+#       with no generator; gl-7.55-1's pre-generator checkout-sync gate is
+#       the same shape in front of a generator.
+#
+# Origin: plugin-directory-submission pds-5-2, whose index.yaml carried these
+# rules as five task-level comments refined over seven create-next-tasks
+# revision rounds; at run time they worked first time (pds-5-review Section 3
+# Rec 1). Rule (f) was added at go-live phase-8-review Section 3 Rec 2.
+#
+# This pipeline is suited for:
+#   - Review/fix phases that begin with assessment rather than implementation
+#   - Tasks where the work may already be complete (evaluator can confirm)
+#   - Phases that validate prior phase outputs before deciding what to fix
+
+pipeline:
+  - step: evaluator
+    optional: false
+    model: sonnet
+    prompt: evaluator/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/evaluator-result.md
+
+  # Loop rules (a)-(c) above decide whether this step runs: skipped after a
+  # `pass`; run after `iterate` or `fail`, and re-run after each decision
+  # round (d).
+  - step: generator
+    optional: true
+    model: sonnet
+    prompt: generator/general.md
+    context: []
+    dynamic:
+      lessons: path
+      handoffs: from:evaluator
+    handoff: handoffs/generator-result.md
+
+  - step: documentation
+    optional: false
+    model: haiku
+    prompt: documentation/standard.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md

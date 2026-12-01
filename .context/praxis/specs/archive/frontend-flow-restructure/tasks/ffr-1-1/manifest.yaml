@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator + evaluator model set to opus, matching the task's default_model (raised from sonnet to opus in the global tasks/index.yaml for this highest-unknown, requires_human_review: true Astro spike)."
+    - "Documentation variant is deviation.md (not standard.md): the exact Astro project layout and built-output path math are emergent, so the generator has latitude to depart from the plan's predicted shape."
+    - "Self-contained prompt with an annotated runtime-read list; context[] left empty. The playground infra + gate scripts are canonical, versioned files, so the generator reads them live rather than from frozen snapshots (static-context-declined-for-canonical-project-files discipline)."
+    - "Evaluator adapted: build validation runs npm run build as a plugin-build regression guard, plus a bespoke executable check for the new Astro playground build (the load-bearing gate), plus npm run lint over the new config/scripts, plus the agent-browser byte-identical determinism check. The determinism-rule survival check invokes design-motion.mjs's own stripDeterminismRule (anchored on animation-duration: 0s !important in a ::before/::after block) rather than a transition-duration substring grep, so it matches what DETERMINISM_RULE_RE actually strips downstream."
+    - "Validations widened from the plan's [build, browser] to [build, lint, browser]: ffr-1-1 introduces the most new config/JS of any Phase 1 task (astro.config.mjs, package.json edits), so lint is cheap insurance consistent with the sibling script tasks; type-check stays omitted (tsc -b does not meaningfully cover .astro, which astro build compile-checks)."

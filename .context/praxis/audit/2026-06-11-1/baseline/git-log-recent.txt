@@ -1,0 +1,272 @@
+53c8d399 add file indexing idea
+471a6640 update future plans
+83bfa132 [bcf-final]: chore - Close brand-creation-framework spec, record session-026
+4bf643b5 [bcf-review-full]: chore - Mark full-spec review passed (clean), record session-025
+580003b4 [bcf-999]: chore - Create task folders for brand-creation-framework phase 999
+e2c6e870 [bcf-7-review]: chore - Mark Phase 7 review passed (APPROVE; L1+L2 fixed)
+7015d663 [bcf-7-1]: chore - Three-scenario behavioural validation against brand framework
+b4a8a753 [bcf-7]: chore - Create task folders for brand-creation-framework phase 7
+fece62e7 [bcf-6-review]: chore - Mark Phase 6 review passed (all 8 routes shipped)
+08579a38 [bcf-6-3]: feat - Author foundation-impact route SKILL
+38417077 [bcf-6-2]: feat - Author check ad-hoc route SKILL
+1d965bed [bcf-6-1]: feat - Author synthesise-system SKILL with multi-file bundle output
+81dc5977 [bcf-6]: chore - Create task folders for brand-creation-framework phase 6
+7ea4c996 [bcf-5-review]: chore - Mark Phase 5 review passed (workshop machinery closed)
+1d45ec7d [bcf-5-4]: docs - Author brand review-questions SKILL
+bcd5088b [bcf-5-3]: docs - Author brand category-retrospective SKILL
+f89f5bfa [bcf-5-2]: docs - Author brand-framework per-framework runner SKILL
+9a09bbee [bcf-5-1]: docs - Author brand state-aware orchestrator SKILL
+2f7ffe98 [bcf]: chore - Create task folders for brand-creation-framework phase 5
+4d7032c1 [bcf-4-review]: chore - Mark Phase 4 review passed (clean), record session-013
+2c133db4 [bcf-4-2]: docs - Author 6 System question corpora
+f8dbef93 [bcf-4-1]: docs - Author 6 System framework definitions
+b14957b1 [bcf]: chore - Create task folders for brand-creation-framework phase 4
+0cd30667 [bcf-3-review]: chore - Mark Phase 3 review passed (clean), record session-010
+e61abb13 [bcf-3-2]: docs - Author 9 Visual question corpora
+159a1260 [bcf-3-1]: docs - Author 9 Visual framework definitions
+8c318f93 [bcf]: chore - Create task folders for brand-creation-framework phase 3
+db848e70 [bcf-2-review]: chore - Mark Phase 2 review passed (clean), record session-007
+023cb666 [bcf-2-2]: docs - Author 9 Verbal question corpora
+09398f9b [bcf-2-1]: docs - Author 9 Verbal framework definitions
+89408832 [bcf]: chore - Create task folders for brand-creation-framework phase 2
+ce26a6fc [bcf-1-review]: chore - Mark Phase 1 review passed, record session-004
+a7d67afc [bcf-1-3]: docs - Author brand framework init route SKILL
+d9ee4815 [bcf-1-2]: docs - Author brand category templates (verbal/visual/system)
+28d32112 [bcf-1-1]: docs - Author brand framework dispatch infrastructure
+ada0449d [bcf]: chore - Create task folders for brand-creation-framework phase 1
+9b2ffe77 bcf: chore - Create task index for brand-creation-framework spec
+2514573c [df2-final]: chore - Close discovery-framework-v2, record session-016
+f09bbe2a [df2-review-full]: chore - Mark full-spec review passed (review-fix), record session-015
+063fca95 [df2]: chore - Create task folders for discovery-framework-v2 phase 999
+e44db8b1 [df2-6-review]: chore - Mark Phase 6 review passed, record session-014
+eb7765c6 [df2-6-1]: chore - Behavioural validation against fresh and post-completion subjects
+cbee4895 [df2]: chore - Create task folders for discovery-framework-v2 phase 6
+eb733bcc [df2-5-review]: chore - Mark Phase 5 review passed (REQUEST_CHANGES remediated)
+4bb251ad [df2-5-3]: chore - Rewrite routes.md catalogue to reflect six surviving routes
+f3e9f4b8 [df2-5-2]: chore - Delete four v1 category SKILL directories
+a84fabca [df2-5-1]: chore - Update init SKILL to seed categories and skip question-ledger
+b37dbaa2 [df2]: chore - Create task folders for discovery-framework-v2 phase 5
+09443af1 [df2-4-review]: chore - Mark Phase 4 review passed (clean), record session-008
+b42c6ab1 [df2-4-1]: chore - Sweep dangling concept references across surviving discovery routes
+ae96b8f3 [df2]: chore - Create task folders for discovery-framework-v2 phase 4
+48d4e164 [df2-3-review]: chore - Mark Phase 3 review passed (REQUEST_CHANGES remediated), record session-006
+9c433d09 [df2-3-1]: docs - Author per-category discovery guidance files
+e5340178 [df2]: chore - Create task folders for discovery-framework-v2 phase 3
+6c84f8f7 [df2-2-review]: chore - Mark Phase 2 review passed, record session-004
+c461e928 [df2-2-1]: docs - Rewrite discovery orchestrator SKILL
+eaf1be85 [df2]: chore - Create task folders for discovery-framework-v2 phase 2
+576bb671 [df2-1-review]: chore - Mark Phase 1 review passed (clean), record session-002
+f783d0ed [df2-1-1]: docs - Author discovery-framework SKILL
+a0e91ffa [df2]: chore - Create task folders for discovery-framework-v2 phase 1
+be2ccd67 df2: chore - Create task index for discovery-framework-v2 spec
+7c13c7ce foundation for wp-component-editor
+f49f3968 add features summary
+2335bc29 messaging-category retrospective for wp-component-editor
+ac3d35de three-word-brief-voice session for wp-component-editor (v1)
+5246124d value-proposition session for wp-component-editor (v1)
+b1686458 update future plans
+2d53094f update plan locations add discovery future plans
+e0cc1bf1 storybrand session for wp-component-editor (v1)
+d199cfb1 discovery routes: add commit discipline as final contract element
+f7bf8040 discovery orchestrator: surface options, dispatch on explicit choice
+5c2e6313 audience-category retrospective for wp-component-editor
+5c14b318 cx-journey sessions for wp-component-editor (dev and editor tier passes)
+4923af5b empathy map and ideal client
+914c7c23 [discovery]: feat - Complete positioning workshop and retrospective for wp-component-editor
+797cd1cd update future plans
+01f12fdf [ftc-final]: chore - Close field-type-coverage-audit spec, record session-026
+5cb8952e [ftc-review-full]: chore - Mark full-spec review passed, record session-025
+98a51d16 [ftc]: chore - Create task folders for field-type-coverage-audit phase 999
+81ba0f35 [ftc-10-review]: chore - Mark Phase 10 review passed, record session-024
+51c5e96f [ftc-10-1]: docs - Close coverage table audit; record session-023
+11cf21d3 [ftc]: chore - Create task folders for field-type-coverage-audit phase 10
+43f9325e [ftc-9-review]: review - Mark Phase 9 review passed with remediation, record session-022
+d1aaf698 [ftc-9-1]: test - Author premium spot-check regression-pinning ftc-7-1 dropdown UX fix
+48bffb27 [ftc]: chore - Create task folders for field-type-coverage-audit phase 9
+ae69fc21 [ftc-8-review]: review - Mark Phase 8 review passed with remediation, record session-020
+ee376492 [ftc-8-2]: test - Extend premium-tier kitchen-sink with all absent premium-tier field types
+d8cf7c62 [ftc-8-1]: fix - Surface and fix HiddenInput sentinel shape + field-reconciliation bugs; extend free-tier kitchen-sink coverage
+ff3c0529 [ftc]: chore - Create task folders for field-type-coverage-audit phase 8
+0acb858c [ftc-7.5-review]: review - Mark Phase 7.5 review passed (remediation applied), record session-017
+e1775138 [ftc-7.5-1]: refactor - Reclassify block-padding/link/icon as free-tier
+30fe2eae [ftc]: chore - Create task folders for field-type-coverage-audit phase 7.5
+09a82266 [ftc]: chore - Rename Phase 8.5 to 7.5; clear Phase 8 folders for regeneration
+0b500056 [ftc]: fix - Reorder Phase 8.5 to run after Phase 8 in field-type-coverage-audit
+0e421d23 [ftc]: chore - Add adhoc Phase 8.5 to reclassify 3 fields as free-tier
+a29c4ca4 [ftc]: chore - Create task folders for field-type-coverage-audit phase 8
+ebe0e171 [ftc-7-review]: review - Apply Phase 7 review-fix remediation, record session-015
+c8af8782 [ftc-7-1]: fix - Remove length-gate from usePostSearch + useUserSearch
+499b00a7 [ftc]: chore - Create task folders for field-type-coverage-audit phase 7
+092f7c20 [ftc-6-review]: chore - Mark Phase 6 review passed, record session-013
+fb07ab18 [ftc-6-1]: feat - Add global-section field-type YAML to pro plugin
+7ed38995 [ftc]: chore - Create task folders for field-type-coverage-audit phase 6
+724d6678 [ftc-5-review]: chore - Mark Phase 5 review passed, record session-011
+714e61f6 [ftc-5-1]: refactor - Migrate 11 premium field-type YAMLs to pro plugin
+5784ae0e [ftc]: chore - Create task folders for field-type-coverage-audit phase 5
+f7d32569 [ftc-4-review]: chore - Mark Phase 4 review passed, record session-009
+3fbd101f [ftc-4-1]: feat - Surface field-type YAML load errors as admin notices
+c1a62380 [ftc]: chore - Create task folders for field-type-coverage-audit phase 4
+7e298429 [ftc-3-review]: chore - Mark Phase 3 review passed, record session-007
+f358a715 [ftc-3-1]: feat - Add FieldTypeConfig schema generation and lint:config validation
+57100e01 [ftc]: chore - Create task folders for field-type-coverage-audit phase 3
+2bc8624f [ftc-2-review]: chore - Mark Phase 2 review passed, record session-005
+9424eff7 [ftc-2-2]: docs - Update react-component template to point at prevention diagram
+0fbf6e20 [ftc-2-1]: docs - Author field-type-addition-surface prevention diagram
+13c66141 [ftc]: chore - Create task folders for field-type-coverage-audit phase 2
+3a9eebed [ftc-1-review]: chore - Mark Phase 1 review passed (clean), record session-002
+6aa1cf56 [ftc-1-1]: docs - Author field-type coverage audit table baseline (43 rows, 11 columns)
+da287091 [ftc]: chore - Create task folders for field-type-coverage-audit phase 1
+c367516e [ftc]: chore - Create task index for field-type-coverage-audit spec
+1642c8d8 update future plans
+dc6882cd [wpi-final]: chore - Close wordpress-integrations spec, record session-027
+3a1d6cc8 [wpi-review-full]: review - Mark full-spec review passed after remediation, record session-026
+bbc435a6 [wpi]: chore - Create task folders for wordpress-integrations phase 999
+ff4d2732 [wpi-6-review]: review - Phase 6 APPROVED with remediation
+ceb0777a update future plans
+44fcc33f [wpi-6-7]: test - Browser-test CF7 round-trip via ShortcodeField on premium
+9c770928 [wpi-6-6]: feat - Add ShortcodeField React component with 5-touchpoint integration
+166cef2f [wpi-6-5]: feat - Add useRegisteredShortcodes TanStack Query hook
+4a089b49 [wpi-6-4]: fix - Remove wp_kses_post from wce_text() render-time pipeline
+319e9b4c [wpi-6-3]: feat - Cross-plugin field-type discovery in AdminPages loader
+96d2ffb1 [wpi-6-2]: feat - Add GET /wce/v1/shortcodes/registered premium REST route
+f3a6f9d9 [wpi-6-1]: chore - Add wordpress-shortcodes feature group + SHORTCODE_FIELD flag
+9ae78a83 [wpi-6]: chore - Create task folders for wordpress-integrations phase 6
+5878056a chore - Add .claude/scheduled_tasks.lock to gitignore
+69a00549 [wpi-5-review]: review - Phase 5 APPROVED
+3952ecf5 [wpi-5-4]: chore - Remove temporary free-with-relational build profile
+35da9dec [wpi-5-4]: test - Browser-validate all 5 relational fields + stale-nonce recovery
+01c7ea58 [wpi-5-3]: refactor - Complete TanStack Query migration; delete useContentSearch
+93ba3ddd [wpi-5-2]: refactor - Migrate PostObjectField + TaxonomyField to typed TanStack Query hooks
+e5bf10ac [wpi-5-1]: feat - Add TanStack Query + apiFetch foundation with nonce-refresh middleware
+2854a458 [wpi]: chore - Create task folders for wordpress-integrations phase 5
+23acbbd1 [wpi-4-review]: review - Phase 4 review REQUEST_CHANGES + review-fix PASSED
+60e54999 [wpi-4-2]: feat - Implement Yoast bridge — registerPlugin + content modification + debounced fetch
+74651493 [wpi-4-1]: feat - Scaffold Yoast integration — Vite entry + AssetLoader gate + skeleton
+31fb67d3 [wpi]: chore - Create task folders for wordpress-integrations phase 4
+73a8574b [wpi-3-review]: chore - Mark Phase 3 review passed (post-remediation), record session-009
+a5a85ba2 [wpi-3-2]: feat - Sweep Sage block templates to wce_text() + CF7 browser-test
+1870629a [wpi-3-1]: feat - Add wce_text() helper with do_shortcode + wp_kses_post + filter
+69d5725b [wpi]: chore - Create task folders for wordpress-integrations phase 3
+4f47ce46 rename create next task to tasks
+7e27d600 [wpi-2-review]: chore - Phase 2 review approved (SectionRenderService extraction)
+6edc1bda [wpi-2-2]: feat - Add POST /wce/v1/render-content/{postId} REST route
+ecef3a96 [wpi-2-1]: refactor - Extract SectionRenderService from PreviewController inline render
+a0a4d91f [wpi]: chore - Create task folders for wordpress-integrations phase 2
+ccf9c40a [wpi-1-review]: chore - Mark Phase 1 review passed (post review-fix), record session-003
+0050dff4 [wpi-1-2]: docs - Document composer plugin install + WP-CLI activation for CF7/Yoast
+079f9cca [wpi-1-1]: chore - Install Contact Form 7 + Yoast SEO via composer; activate on both sites
+0e849946 [wpi]: chore - Create task folders for wordpress-integrations phase 1
+1459c8a8 wpi: chore - Create task index for wordpress-integrations spec
+023fd71f update future plans
+4d04e025 update praxis plans
+ae9641f8 [scd-final]: chore - Move slash-command-dispatch from active to completed
+7a3c15a8 [scd-review-full]: chore - Mark full-spec review passed, record session-012
+640ac23d [scd]: chore - Create task folders for slash-command-dispatch phase 999
+80030a63 [scd-3-review]: chore - Mark Phase 3 review passed (post review-fix), record session-011
+ea89df91 [scd-3-3]: chore - Sweep discovery refusal-message examples to namespaced form
+353c02ca [scd-3-2]: chore - Sweep praxis route SKILL.md files and author dispatch-vs-execution lesson
+15b9a0b2 [scd-3-1]: chore - Sweep praxis docs for stale slash-command references
+ab4d6d63 [scd]: chore - Create task folders for slash-command-dispatch phase 3
+7662d0b4 fix skills
+723c887b [scd-2-review]: chore - Mark Phase 2 review passed, record session-007
+1042a2a2 [scd-2-3]: refactor - Rewrite routes.md openings for slash-command dispatch
+e1f3d89b [scd-2-2]: refactor - Rewrite CLAUDE.md frameworks pointer to slash-command form
+508fe2ad [scd-2-1]: refactor - Remove routing protocol prose from .frameworks/README.md
+55c1ae92 [scd]: chore - Create task folders for slash-command-dispatch phase 2
+197b6cdb [scd-1-review]: chore - Mark Phase 1 review passed, record session-003
+93e3d385 [scd-1-2]: feat - Add /discovery dispatch skill
+35a29d7b [scd-1-1]: feat - Add /praxis dispatch skill
+265542d0 [scd]: chore - Create task folders for slash-command-dispatch phase 1
+a00e3224 [scd]: chore - Create task index for slash-command-dispatch spec
+2e957c0e update future plans
+5f6ed02f [ifm-final-2]: chore - Re-close inactive-fields-and-migrations spec
+1eeff4aa [ifm]: chore - Create task folders for inactive-fields-and-migrations phase 999
+1436ad58 [ifm-7.7-review]: review - Phase 7.7 review closure with M1/L1/L2 fixes and lesson/template updates
+090927be [ifm-7.7-3]: chore - Document InactiveFieldsPanel accordion regression as no-op at HEAD
+5c720920 [ifm-7.7-2]: fix - Resolve mass-migration content-type preview zero-results via post-enumeration gap
+856da8f5 praxis future plans update
+ab362e43 [ifm-7.7-1]: refactor - Generalise SectionHandleSelect into ScopeHandleSelect for content-type mass-migration
+bf6a0a76 [ifm-7.7]: chore - Create task folders for inactive-fields-and-migrations phase 7.7
+5850d41a [ifm-7.7]: chore - Author Phase 7.7 task index entries via lightweight create-tasks
+1db906e6 [ifm-7.6-review]: review - Phase 7.6 review closure with M1/M2 fixes and lesson/template updates
+10d20da1 [ifm-7.6-6]: fix - Restore live-preview layout parity in mass-migration preview popup
+d38028cc [ifm-7.6-5]: test - Pin orphan section instance silent-skip in mass-migration preview enumeration (Outcome A)
+b2912a11 [ifm-7.6-4]: test - Pin silent-skip behaviour for source-missing migration rules across Vitest, PHPUnit, and Playwright
+67469855 [ifm-7.6-3]: fix - Restore FR-5 tabs-nested migration descent through lostValues; pin canonical coverage on both runners
+f60b7543 [ifm-7.6-6]: chore - Author task folder for mass-migration preview popup regression fix
+497923d6 [ifm-7.6-2]: test - Pin section-level field migration via React reconcile (top-of-page, no tabs)
+473eb514 [ifm-7.6-1]: test - Pin top-level post-type field migration via mass-migration REST coverage
+a65468ee [ifm-7.6]: chore - Create task folders for inactive-fields-and-migrations phase 7.6
+21c7db80 [ifm-7.6]: chore - Reopen spec post-closure and author Phase 7.6 task index entries
+dc37ee5a [ifm-final]: chore - Close inactive-fields-and-migrations spec
+dc384151 [ifm-review-full]: chore - Mark full-spec review passed, record session-032
+8fc4fff0 [ifm]: chore - Create task folders for inactive-fields-and-migrations phase 999
+c16c2634 [ifm-7.5-review]: chore - Phase 7.5 review passed (6 findings addressed; 3 lessons + 3 templates updated)
+8ef6e1e5 [ifm-7.5-e2e-1]: feat - Playwright regression spec for recursive section-migration descent
+24d1da6d [ifm]: chore - Create task folder for inactive-fields-and-migrations ifm-7.5-e2e-1
+05f88dae [ifm-7.5-5]: chore - Restore Inactive Fields accordion border and drop ComponentCard Usage button
+580809ad [ifm-7.5-4]: fix - Clipboard primitive serialisation in InactiveFieldsPanel
+44a5d2c2 [ifm-7.5-3]: feat - Replace mass-migration handle input with section-catalogue dropdown
+92303657 [ifm-7.5-2]: feat - Implement recursive section-migration descent via shared PHP helper
+bd954bf0 [ifm-7.5-1]: feat - Implement recursive section-migration descent via migrateFieldsLevel
+458ab7a7 [ifm]: chore - Create task folders for inactive-fields-and-migrations phase 7.5
+235be5c1 [phase-7.5]: chore - Pin header-5.yaml as Phase 7.5 regression fixture
+b9a25941 [phase-7.5]: docs - Capture manual-test reproduction for Phase 7.5
+871b4b80 [phase-7.5]: chore - Author Phase 7.5 task index (6 tasks for MT-1..MT-5 fixes)
+7a091062 [ifm-7-review]: chore - Mark Phase 7 review passed, record session-023
+3952f1ba [ifm-7-2]: feat - Preview popup via fragment endpoint + PendingChange extension
+3c50a881 [ifm-7-1]: feat - PendingChange list UI with Accept/Delete/Edit/Preview per-row actions
+b4a55733 [ifm]: chore - Create task folders for inactive-fields-and-migrations phase 7
+efb69d91 [ifm-6-review]: chore - Close Phase 6 review (5 findings fixed)
+932a1649 [ifm-6-3]: feat - Add FR-13 write strategy + scale test (AC-8 closed)
+768b1cdf [ifm-6-2]: feat - Add Mass Migration admin page + React island
+d697f0e6 [ifm-6-1]: feat - Add /wce/v1/migrations/* REST endpoints (preview/apply/apply-all)
+6dd2d6ef [ifm]: chore - Create task folders for inactive-fields-and-migrations phase 6
+7f90f31e [ifm-5-review]: chore - Close Phase 5 review (4 findings fixed)
+a4f2a5a2 [ifm-5-2]: feat - Add WCEPro\Migrations\Runner PHP class + PHPUnit parity tests
+2314dcf3 [ifm-5-1]: feat - Add parity-cases fixture + TS fixture-driven assertions
+dfba4639 [ifm-5]: chore - Create task folders for inactive-fields-and-migrations phase 5
+95a23257 [ifm-4-review]: chore - Close Phase 4 review (4 findings fixed)
+00395de2 [ifm-4-2]: feat - Wire migrations editor surface into section + content-type editors
+d095ca02 [ifm-4-1]: feat - Add usePathOptions hook + PathPickerDropdown component
+8e074d44 [ifm-4]: chore - Create task folders for inactive-fields-and-migrations phase 4
+8918f2fe [ifm-3-review]: chore - Close Phase 3 review (5 lessons + 5 templates updated)
+12a03f5f [ifm-3-2]: feat - Wire migrateAfterReconcile + post-mount toast drain
+84bd2b58 [ifm-3-1]: feat - Add migrateAfterReconcile runner + module-level failures buffer
+df8d643b [ifm-3]: chore - Create task folders for inactive-fields-and-migrations phase 3
+74859393 [ifm-2-review]: chore - Close Phase 2 review (6 findings fixed, lessons + templates updated)
+e949747d [ifm-2-1]: feat - Add InactiveFieldsPanel + per-section delete mutation
+4f6f149f [ifm-2]: chore - Create task folders for inactive-fields-and-migrations phase 2
+f2606921 [ifm-1-review]: chore - Close Phase 1 review (M1/M2 fixed, template recs applied)
+18637199 [ifm-1-4]: feat - Add migrations round-trip + conflict validation (PHP)
+733fb434 [ifm-1-3]: fix - Persist top-level lostValues for fields-based config
+31a23515 [ifm-1-2]: feat - Add Path ↔ dotted-string utility (TS + PHP)
+74671df6 [ifm-1-1]: feat - Add MigrationRule type + handle pattern + regen schemas
+200f2ef8 [ifm]: chore - Create task folders for inactive-fields-and-migrations phase 1
+2d7064cd [ifm]: chore - Create task index for inactive-fields-and-migrations spec
+060ff425 update future plans
+ebc319c3 move old specs into archive
+6b9227da [mwpr-final]: chore - Close manual-worktrees-and-parallel-mode-removal spec
+fbf4a448 [mwpr-review-full]: chore - Mark full-spec review passed, record session-012
+4b83683e [mwpr]: chore - Create task folders for manual-worktrees-and-parallel-mode-removal phase 999
+e02a17b1 [mwpr-5-review]: chore - Mark Phase 5 review passed, record session-011
+6065cd33 [mwpr-5-1]: chore - Remove Parallel Worktree Execution Notes from auto-memory
+9c9fbdd3 [mwpr]: chore - Create task folders for manual-worktrees-and-parallel-mode-removal phase 5
+0a8bba88 [mwpr-4-review]: chore - Mark Phase 4 review passed, record session-009
+5da7b4ee [mwpr-4-2]: chore - Remove parallel-mode-debt and worktree-test-sync lessons
+279db482 [mwpr-4-1]: refactor - Excise parallel-mode content from work-next SKILL and orchestrator diagram
+3e73e309 future plans update
+e9640a91 [mwpr]: chore - Create task folders for manual-worktrees-and-parallel-mode-removal phase 4
+249fa990 [mwpr-3-review]: chore - Mark Phase 3 review passed, record session-006
+edefa244 [mwpr-3-1]: feat - Add worktree Makefile targets wrapping ./scripts/worktrees/ composites
+8c68db10 [mwpr]: chore - Create task folders for manual-worktrees-and-parallel-mode-removal phase 3
+04a8c104 [mwpr-2-review]: chore - Mark Phase 2 review passed, record session-004
+5892976b [mwpr-2-1]: refactor - Re-home and reshape worktree scripts to ./scripts/worktrees/
+8425fd06 [mwpr]: chore - Create task folders for manual-worktrees-and-parallel-mode-removal phase 2
+7225cc63 [mwpr-1-review]: chore - Mark Phase 1 review passed, record session-002
+a0b071f9 [mwpr-1-1]: chore - Add .claude/parallel-worktrees/** to lint/tsc ignores
+e185cde3 [mwpr]: chore - Create task folders for manual-worktrees-and-parallel-mode-removal phase 1
+30642dce mwpr: chore - Create task index for manual-worktrees-and-parallel-mode-removal spec
+b7038e85 [discovery]: feat - Complete identity workshop and retrospective for wp-component-editor
+1d61ad44 [audit-final]: chore - Spec completion (audit-route moved active → completed)
+b1ba8d1c [audit-review-full]: chore - Full-spec review (APPROVED; A9 closure + A1/A2 caveats applied)

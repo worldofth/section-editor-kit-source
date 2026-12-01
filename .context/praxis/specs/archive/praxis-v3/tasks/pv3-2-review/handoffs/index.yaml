@@ -1,0 +1,19 @@
+entries:
+  - step: review
+    file: review-result.md
+    status: complete
+    context_stats:
+      tokens_used: 85137
+    timestamp: 2026-04-02T00:05:00Z
+  - step: human-decision
+    file: human-decision-result.md
+    status: complete
+    context_stats:
+      tokens_used: 0
+    timestamp: 2026-04-02T00:06:00Z
+  - step: review-fix
+    file: review-fix-inline
+    status: complete
+    context_stats:
+      tokens_used: 0
+    timestamp: 2026-04-02T00:06:01Z

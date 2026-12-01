@@ -1,0 +1,198 @@
+{
+  "spec": "performance-and-flags",
+  "total_sessions": 20,
+  "last_session": 20,
+  "task_references": {
+    "pf-1-1": [
+      20
+    ],
+    "pf-1-2": [
+      20
+    ],
+    "pf-4-3": [
+      20
+    ]
+  },
+  "sessions": [
+    {
+      "number": 1,
+      "timestamp": "2026-03-02T00:00:00Z",
+      "task_id": "pf-1-1",
+      "task_title": "Switch Vite output format from IIFE to ESM",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-001.md"
+    },
+    {
+      "number": 2,
+      "timestamp": "2026-03-02T00:10:00Z",
+      "task_id": "pf-1-2",
+      "task_title": "Add script_loader_tag filter for type=\"module\"",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-002.md"
+    },
+    {
+      "number": 3,
+      "timestamp": "2026-03-02T00:20:00Z",
+      "task_id": "pf-1-3",
+      "task_title": "Configure Vite base path for chunk URL resolution",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-003.md"
+    },
+    {
+      "number": 4,
+      "timestamp": "2026-03-02T00:40:00Z",
+      "task_id": "pf-1-4",
+      "task_title": "Verify dev harness and WordPress still work after ESM switch",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-004.md"
+    },
+    {
+      "number": 5,
+      "timestamp": "2026-03-02T01:00:00Z",
+      "task_id": "pf-2-1",
+      "task_title": "Create FieldSkeleton component with shadcn Skeleton",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-005.md"
+    },
+    {
+      "number": 6,
+      "timestamp": "2026-03-02T01:30:00Z",
+      "task_id": "pf-2-2",
+      "task_title": "Split FIELD_COMPONENTS into eager and lazy maps",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-006.md"
+    },
+    {
+      "number": 7,
+      "timestamp": "2026-03-02T02:00:00Z",
+      "task_id": "pf-2-3",
+      "task_title": "Add Suspense boundary in FieldRenderer for lazy fields",
+      "status": "passed",
+      "type": "retry",
+      "file": "session-007.md"
+    },
+    {
+      "number": 8,
+      "timestamp": "2026-03-02T03:00:00Z",
+      "task_id": "pf-2-4",
+      "task_title": "Update FieldRenderer tests for lazy field behavior",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-008.md"
+    },
+    {
+      "number": 9,
+      "timestamp": "2026-03-02T03:30:00Z",
+      "task_id": "pf-2-5",
+      "task_title": "Verify full test suite and build produce correct chunks",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-009.md"
+    },
+    {
+      "number": 10,
+      "timestamp": "2026-03-02T04:00:00Z",
+      "task_id": "pf-3-1",
+      "task_title": "Define feature flag YAML config schema and create build profile files",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-010.md"
+    },
+    {
+      "number": 11,
+      "timestamp": "2026-03-02T17:45:00Z",
+      "task_id": "pf-3-2",
+      "task_title": "Create Vite plugin to read flag config and inject compile-time constants",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-011.md"
+    },
+    {
+      "number": 12,
+      "timestamp": "2026-03-02T18:10:00Z",
+      "task_id": "pf-3-3",
+      "task_title": "Wire feature flags into the lazy field registry",
+      "status": "passed",
+      "type": "deviation",
+      "file": "session-012.md"
+    },
+    {
+      "number": 13,
+      "timestamp": "2026-03-02T18:30:00Z",
+      "task_id": "pf-3-4",
+      "task_title": "Register Vite plugin and add npm build profile scripts",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-013.md"
+    },
+    {
+      "number": 14,
+      "timestamp": "2026-03-02T19:00:00Z",
+      "task_id": "pf-3-5",
+      "task_title": "Update commands.json with new build scripts",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-014.md"
+    },
+    {
+      "number": 15,
+      "timestamp": "2026-03-02T19:30:00Z",
+      "task_id": "pf-4-1",
+      "task_title": "PHP tests for module script tag filter",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-015.md"
+    },
+    {
+      "number": 16,
+      "timestamp": "2026-03-02T20:00:00Z",
+      "task_id": "pf-4-2",
+      "task_title": "Bundle size comparison and exclusion verification",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-016.md"
+    },
+    {
+      "number": 17,
+      "timestamp": "2026-03-02T21:00:00Z",
+      "task_id": "pf-4-3",
+      "task_title": "Browser test ESM loading in WordPress",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-017.md"
+    },
+    {
+      "number": 18,
+      "timestamp": "2026-03-03T10:00:00Z",
+      "task_id": "pf-5-1",
+      "task_title": "Move color, calendar, datetime, and date-range fields to lazy loading",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-018.md"
+    },
+    {
+      "number": 19,
+      "timestamp": "2026-03-03T11:00:00Z",
+      "task_id": "pf-5-2",
+      "task_title": "Add HiddenField component to eager registry",
+      "status": "passed",
+      "type": "retry",
+      "file": "session-019.md"
+    },
+    {
+      "number": 20,
+      "timestamp": "2026-03-03T14:31:17.814Z",
+      "task_id": "pf-post",
+      "task_title": "Fix ESM ?ver= dual-instance bug, restore vendor chunks & minification",
+      "status": "passed",
+      "type": "deviation",
+      "file": "session-020.md"
+    }
+  ]
+}

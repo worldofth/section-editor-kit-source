@@ -1,0 +1,10 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/skill-implementation.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Evaluator adapted for markdown-only deliverable: validations array is empty so mechanical checks (type-check, lint, test, build) are skipped; Phase 3 qualitative review is tuned to the three-layered portability discipline (confirmatory grep targeting wp-component-editor / WordPress / npm / Docker identifiers) and pattern-parity checks against .frameworks/praxis/"
+    - "Generator prompt embeds the three-layered-portability-discipline lesson as layer 1 (prompt directive) — concrete strip list plus canonical-source pointers at praxis files that are already project-agnostic"
+    - "Static context file generator/context-references.md supplies the canonical pattern-source paths the generator reads at runtime (routes.md shape, communication-style verbatim source, spec nine-route surface)"

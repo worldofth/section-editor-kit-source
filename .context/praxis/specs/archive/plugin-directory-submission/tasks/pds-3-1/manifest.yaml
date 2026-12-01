@@ -1,0 +1,18 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/node-build-script.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts node-build-script.md: disciplines 1-4 apply (git ls-files enumeration, args-array subprocess, isolation + byte-clean self-check, generated-artefact gitignore + determinism); discipline 5 (build hook) is dropped because package:free is a CLI only. The build:free step writes the gitignored FREE/dist in place (not a throwaway copy): it is the documented build output, and dist/ is deterministic (verified at authoring: two consecutive build:free runs gave identical content hashes)."
+    - "Maker decision 1 (task creation, 2026-10-05): composer.lock pins sek-core as a relative path dist with transport-options symlink:true, so the plan's composer.json-only rewrite is not enough. Rewrite BOTH staged composer.json and composer.lock to /var/www/packages/sek-core, set COMPOSER_MIRROR_PATH_REPOS=1 as a second guard, never run composer update, and prove no symlink + real sek-core/src."
+    - "Maker decision 2 (task creation): add 'build' to eslint.config.js globalIgnores. Verified at authoring with ESLint.isPathIgnored: build/section-editor-kit/dist/assets/*.js would otherwise be linted."
+    - "Added an autoload classmap smoke check (non-loading: reads vendor/composer/autoload_classmap.php) because --classmap-authoritative makes any class missing from the classmap a runtime fatal, and every includes/ file carries an ABSPATH guard that would make a loading check exit silently."
+    - "Clean-tree self-check compares git status --porcelain snapshots before and after the run (scoped to the plugin and packages trees) instead of requiring an empty status, so a pre-existing dirty tree is warned about rather than misattributed."
+    - "Evaluator adapts evaluator/prompt.md § Packaging/build-script adaptation (four-phase packaging audit) and borrows T1 (idempotence) from evaluator/generative-artefact-pipeline-verification.md as a ZIP-hash determinism check. Browser and PHP phases stripped (no PHP edits; activation smoke test is Phase 5's stock-WP harness)."
+    - "Documentation: deviation.md (the container step and lock handling leave latitude); model raised haiku → sonnet for register work (closes two open notes addressed to pds-3-1)."
+    - "Context delivery: Mode B (empty context[] + annotated runtime-read list)."
+    - "Post-review (fix all): see handoffs/task-creation-result.md § Post-review revision — rg -uu + positive controls over build/, root-scoped strip names, file-only hidden rule, co-firing pairs, 64-name Tier A, every-copy note flips, D1 consequence of release wiring, plus Lows."
+    - "Second post-review (fix all): see handoffs/task-creation-result.md § Second post-review revision."
+    - "Third post-review (fix all): see handoffs/task-creation-result.md § Third post-review revision."

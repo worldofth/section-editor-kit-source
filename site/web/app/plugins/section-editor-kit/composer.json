@@ -1,0 +1,40 @@
+{
+    "name": "section-editor-kit/section-editor-kit",
+    "description": "A section-based content editor for WordPress",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../../../../../packages/sek-core",
+            "options": {
+                "symlink": true
+            }
+        }
+    ],
+    "require": {
+        "php": ">=8.2",
+        "symfony/yaml": "^7.3",
+        "section-editor-kit/sek-core": "*",
+        "opis/json-schema": "^2.4"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^9.6",
+        "yoast/phpunit-polyfills": "^2.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "SEKEditor\\": "includes/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "SEKEditor\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "make-pot": "wp i18n make-pot . languages/section-editor-kit.pot --domain=section-editor-kit --ignore-domain --exclude=dist --skip-audit && sed -i 's/^\"POT-Creation-Date:.*/\"POT-Creation-Date: 1970-01-01T00:00:00+00:00\\\\n\"/' languages/section-editor-kit.pot"
+    }
+}

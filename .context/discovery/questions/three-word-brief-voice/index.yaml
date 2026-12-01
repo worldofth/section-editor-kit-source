@@ -1,0 +1,45 @@
+total_questions: 5
+weight_scale: "1-5 (1=emerging, 2=repeated, 3=established, 4=core, 5=fundamental)"
+
+framework_id: three-word-brief-voice
+framework_category: messaging
+coverage_lenses:
+  - tone-dimensions
+  - voice-words
+  - application-in-practice
+
+questions:
+  - id: where-does-your-brand-sit-on-the-four-tone-dimensions
+    weight: 2
+    lens: tone-dimensions
+    status: active
+    summary: "Locates the brand's natural voice on Moran's four tone axes (funny/serious, formal/casual, respectful/irreverent, enthusiastic/matter-of-fact) using observed communication rather than aspiration"
+    file: where-does-your-brand-sit-on-the-four-tone-dimensions.md
+
+  - id: what-three-words-describe-how-this-brand-sounds-in-writing
+    weight: 2
+    lens: voice-words
+    status: active
+    summary: "Surfaces the three editorial-character adjectives that describe how the brand sounds — writing-style words, not brand-identity words — specific enough to guide two different writers to recognisably similar output"
+    file: what-three-words-describe-how-this-brand-sounds-in-writing.md
+
+  - id: what-does-each-voice-word-mean-in-practice
+    weight: 2
+    lens: voice-words
+    status: active
+    summary: "Translates each voice adjective into operational editorial guidance — what it means in practice (and what it does not mean) for someone writing on behalf of the brand"
+    file: what-does-each-voice-word-mean-in-practice.md
+
+  - id: how-would-you-recognise-the-voice-in-a-piece-of-writing
+    weight: 2
+    lens: application-in-practice
+    status: active
+    summary: "Applies Handley's label-off consistency test — surfaces the specific, observable textual features that constitute the brand's voice fingerprint, independent of brand name"
+    file: how-would-you-recognise-the-voice-in-a-piece-of-writing.md
+
+  - id: where-does-the-voice-show-up-most-and-least-consistently
+    weight: 2
+    lens: application-in-practice
+    status: active
+    summary: "Maps voice consistency across communication surfaces — identifies where the voice is strongest and where it goes generic, locating where voice investment would most improve brand consistency"
+    file: where-does-the-voice-show-up-most-and-least-consistently.md

@@ -1,0 +1,191 @@
+spec: string-registry-and-php-floor
+total_sessions: 22
+last_session: 22
+
+# Example session entry:
+#   - number: 1
+#     timestamp: 2026-01-01T00:00:00Z
+#     task_id: srf-1-1
+#     task_title: "Task title"
+#     status: passed
+#     type: standard  # Valid types: standard, deviation, retry, review-fix
+#     file: session-001.md
+#     lessons_applied: [lesson-id-1]
+
+sessions:
+  - number: 1
+    timestamp: 2026-09-22T00:00:00Z
+    task_id: srf-1-1
+    task_title: "Version-floor headers + readme.txt (both plugins); reconcile stale free Version"
+    status: passed
+    type: standard
+    file: session-001.md
+    lessons_applied: []
+  - number: 2
+    timestamp: 2026-09-22T00:00:00Z
+    task_id: srf-1-review
+    task_title: "Review-fix: L1 pro-header column alignment + template verification-note advisory"
+    status: passed
+    type: review-fix
+    file: session-002.md
+    lessons_applied: []
+  - number: 3
+    timestamp: 2026-09-22T00:00:00Z
+    task_id: srf-1-review
+    task_title: "Phase 1 review — compatibility floor"
+    status: passed
+    type: review-fix
+    file: session-003.md
+    lessons_applied: []
+  - number: 4
+    timestamp: 2026-09-23T00:00:00Z
+    task_id: srf-2-1
+    task_title: "Shared ArrayRegistry strict-getter trait in sek-core + unit tests"
+    status: passed
+    type: standard
+    file: session-004.md
+    lessons_applied: []
+  - number: 5
+    timestamp: 2026-09-23T00:00:00Z
+    task_id: srf-2-2
+    task_title: "make-pot scripts + committed .pot baseline (both plugins)"
+    status: passed
+    type: deviation
+    file: session-005.md
+    lessons_applied: [schema-generation-invariant, spec-assumption-verification, test-failures-never-out-of-scope, out-of-scope-validation, handoff-runtime-read]
+  - number: 6
+    timestamp: 2026-09-23T00:00:00Z
+    task_id: srf-2-3
+    task_title: "String-key naming-convention doc"
+    status: passed
+    type: standard
+    file: session-006.md
+    lessons_applied: []
+  - number: 7
+    timestamp: 2026-09-23T00:00:00Z
+    task_id: srf-2-review
+    task_title: "Phase 2 review — safety-net + getter scaffolding"
+    status: passed
+    type: review-fix
+    file: session-007.md
+    lessons_applied: []
+  - number: 8
+    timestamp: 2026-09-23T00:00:00Z
+    task_id: srf-3-1
+    task_title: "Convert DocsLinks to array + trait; update call sites, docblocks, test"
+    status: passed
+    type: standard
+    file: session-008.md
+    lessons_applied: [refactors-replace, enumerate-then-reconcile-for-completeness-contracts]
+  - number: 9
+    timestamp: 2026-09-23T00:00:00Z
+    task_id: srf-3-review
+    task_title: "Phase 3 review — DocsLinks → keyed array"
+    status: passed
+    type: review-fix
+    file: session-009.md
+    lessons_applied: []
+  - number: 10
+    timestamp: 2026-09-23T00:00:00Z
+    task_id: srf-3-review
+    task_title: "Phase 3 review — DocsLinks pattern-setter"
+    status: passed
+    type: review-fix
+    file: session-010.md
+    lessons_applied: []
+  - number: 11
+    timestamp: 2026-09-23T00:00:00Z
+    task_id: srf-4-1
+    task_title: "Free Strings scaffold + AdminPages chrome clusters"
+    status: passed
+    type: standard
+    file: session-011.md
+    lessons_applied: [refactors-replace, handoff-runtime-read, enumerate-then-reconcile-for-completeness-contracts, sweep-table-in-handoff, test-failures-never-out-of-scope]
+  - number: 12
+    timestamp: 2026-09-23T00:00:00Z
+    task_id: srf-4-2
+    task_title: "Config/error-prefix family + ConfigFormHandler/AssetLoader/MetaBox"
+    status: passed
+    type: deviation
+    file: session-012.md
+    lessons_applied: [refactors-replace, handoff-runtime-read, enumerate-then-reconcile-for-completeness-contracts, sweep-table-in-handoff, test-failures-never-out-of-scope]
+  - number: 13
+    timestamp: 2026-09-23T00:00:00Z
+    task_id: srf-4-3
+    task_title: "Settings + demo-content (_n plurals) + DocsHelpTabs + hub"
+    status: passed
+    type: deviation
+    file: session-013.md
+    lessons_applied: [refactors-replace, handoff-runtime-read, enumerate-then-reconcile-for-completeness-contracts, sweep-table-in-handoff, test-failures-never-out-of-scope]
+  - number: 14
+    timestamp: 2026-09-23T00:00:00Z
+    task_id: srf-4-review
+    task_title: "Phase 4 review-fix — free Strings reshape (clean pass, non-code edits)"
+    status: passed
+    type: review-fix
+    file: session-014.md
+    lessons_applied: [sequential-single-file-reshape]
+  - number: 15
+    timestamp: 2026-09-23T00:00:00Z
+    task_id: srf-4-review
+    task_title: "Phase 4 review — free Strings reshape documentation"
+    status: passed
+    type: review
+    file: session-015.md
+    lessons_applied: [sequential-single-file-reshape]
+  - number: 16
+    timestamp: 2026-09-24T00:00:00Z
+    task_id: srf-5-1
+    task_title: "Convert pro Strings to array + trait, mirroring the free pattern"
+    status: passed
+    type: standard
+    file: session-016.md
+    lessons_applied: [cross-source-schema-parity, refactors-replace, handoff-runtime-read, enumerate-then-reconcile-for-completeness-contracts, sweep-table-in-handoff, test-failures-never-out-of-scope]
+  - number: 17
+    timestamp: 2026-09-24T00:00:00Z
+    task_id: srf-5-review
+    task_title: "Phase 5 review-fix (pro Strings reshape, template edits)"
+    status: passed
+    type: review-fix
+    file: session-017.md
+    lessons_applied: []
+  - number: 18
+    timestamp: 2026-09-24T00:00:00Z
+    task_id: srf-5-review
+    task_title: "Phase 5 review — pro Strings reshape documentation"
+    status: passed
+    type: review
+    file: session-018.md
+    lessons_applied: [sequential-single-file-reshape]
+  - number: 19
+    timestamp: 2026-09-24T00:00:00Z
+    task_id: srf-6-1
+    task_title: "pot freshness check (check-pot) + confirm both-suite gate"
+    status: passed
+    type: standard
+    file: session-019.md
+    lessons_applied: [schema-generation-invariant, premium-suite-default-test]
+  - number: 20
+    timestamp: 2026-09-24T00:00:00Z
+    task_id: srf-6-review
+    task_title: "Phase 6 review-fix — L1 coordination-note consolidation + catalogue edits"
+    status: passed
+    type: review-fix
+    file: session-020.md
+    lessons_applied: []
+  - number: 21
+    timestamp: 2026-09-24T00:00:00Z
+    task_id: srf-review-full
+    task_title: "Full-spec review-fix — L1/L2/L3 + Decision 2 lesson + Decision 3 catalogue"
+    status: passed
+    type: review-fix
+    file: session-021.md
+    lessons_applied: []
+  - number: 22
+    timestamp: 2026-09-24T00:00:00Z
+    task_id: srf-final
+    task_title: "Spec completion — remove from active, add to completed"
+    status: passed
+    type: standard
+    file: session-022.md
+    lessons_applied: []

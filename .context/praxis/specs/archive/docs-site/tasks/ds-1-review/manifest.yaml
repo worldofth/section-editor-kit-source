@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md for Phase 1 (scaffold + skin + deploy): the three-section spine (Section 1 Code Findings / Section 2 Lesson Recommendations / Section 3 Template Catalogue Recommendations) is preserved verbatim; Phase-1-specific focus areas (isolated sub-package mirrors cli/; Starlight/astro@6.4.8 peer-range resolved + A5 recorded; docs-build clean; skin maps --sl-*->--sek-* via the committed token source with no playground.css reuse and no committed mirror; netlify.toml base/build/publish topology + A3 relative-import-resolves-at-build; underscore-routing guardrail) are layered as Section 1 subsections/findings, not spine peers. No phase-specific appendix required."
+    - "human-decision and review-fix adapt the canonical templates with minimal change; the three-gate structure is intact and the human-decision step owns scoping (review-fix honours the recorded decisions, does not re-ask)."
+    - "documentation uses documentation/review.md (review-pipeline documentation variant); it is the single writer of the review task's status and progress session, and advances current_phase + next_task."

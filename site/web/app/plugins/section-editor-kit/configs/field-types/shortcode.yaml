@@ -1,0 +1,87 @@
+label: Shortcode
+handle: shortcode
+icon: code
+description: Embed a WordPress shortcode with a tag picker and freeform attribute editor.
+category: WordPress Content
+fields:
+  # ── Base properties ───────────────────────────────────────────────
+  - label: Label
+    handle: label
+    type: text
+    validation:
+      - type: required
+        message: Label is required
+
+  - label: Handle
+    handle: handle
+    type: text
+    validation:
+      - type: required
+        message: Handle is required
+
+  - label: Description
+    handle: description
+    type: textarea
+
+  # ── Conditional visibility ────────────────────────────────────────
+  - label: Show When Field
+    handle: showWhenField
+    type: text
+
+  - label: Show When Value
+    handle: showWhenValue
+    type: text
+
+  # ── Validation rules ──────────────────────────────────────────────
+  - label: Validation
+    handle: validation
+    type: repeater
+    fields:
+      - label: Rule Type
+        handle: type
+        type: select
+        options:
+          display: dropdown
+          options:
+            - label: Required
+              value: required
+
+      - label: Message
+        handle: message
+        type: text
+
+  # ── Adornment ─────────────────────────────────────────────────────
+  - label: Adornment
+    handle: adornment
+    type: tabs
+    fields:
+      - label: Pre
+        handle: pre
+        type: tab
+        fields:
+          - label: Icon
+            handle: adornmentPreIcon
+            type: text
+          - label: Text
+            handle: adornmentPreText
+            type: text
+      - label: Post
+        handle: post
+        type: tab
+        fields:
+          - label: Icon
+            handle: adornmentPostIcon
+            type: text
+          - label: Text
+            handle: adornmentPostText
+            type: text
+
+  # ── Misc ──────────────────────────────────────────────────────────
+  - label: Triggers Preview Refresh
+    handle: triggersPreviewRefresh
+    type: switch
+
+  # ── Type-specific options ─────────────────────────────────────────
+  - label: Placeholder
+    handle: placeholder
+    type: text

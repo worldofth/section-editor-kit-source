@@ -1,0 +1,285 @@
+spec: discovery-framework
+total_sessions: 31
+last_session: 31
+
+sessions:
+  - number: 1
+    timestamp: 2026-04-23T16:30:00Z
+    task_id: disc-1-1
+    task_title: Scaffold .frameworks/discovery/ directories and author routes.md + communication-style reference
+    status: passed
+    type: standard
+    file: session-001.md
+    lessons_applied: [three-layered-portability-discipline]
+
+  - number: 2
+    timestamp: 2026-04-23T16:45:00Z
+    task_id: disc-1-2
+    task_title: Register discovery framework in .frameworks/README.md
+    status: passed
+    type: standard
+    file: session-002.md
+    lessons_applied: [three-layered-portability-discipline]
+
+  - number: 3
+    timestamp: 2026-04-23T17:45:00Z
+    task_id: disc-1-review
+    task_title: Phase 1 review
+    status: passed
+    type: review-fix
+    file: session-003.md
+    lessons_applied: [three-layered-portability-discipline]
+
+  - number: 4
+    timestamp: 2026-04-23T18:00:00Z
+    task_id: disc-2-1
+    task_title: Research and author seed questions for Category 1 (Identity & Direction)
+    status: passed
+    type: standard
+    file: session-004.md
+    lessons_applied: [spec-assumption-verification, three-layered-portability-discipline, acceptance-criteria, two-pass-acceptance-audit]
+
+  - number: 5
+    timestamp: 2026-04-23T18:30:00Z
+    task_id: disc-2-2
+    task_title: Research and author seed questions for Category 2 (Positioning & Differentiation)
+    status: passed
+    type: standard
+    file: session-005.md
+    lessons_applied: [spec-assumption-verification, three-layered-portability-discipline, acceptance-criteria, two-pass-acceptance-audit]
+
+  - number: 6
+    timestamp: 2026-04-23T19:00:00Z
+    task_id: disc-2-3
+    task_title: Research and author seed questions for Category 3 (Audience & Customer)
+    status: passed
+    type: standard
+    file: session-006.md
+    lessons_applied: [spec-assumption-verification, three-layered-portability-discipline, acceptance-criteria, two-pass-acceptance-audit]
+
+  - number: 7
+    timestamp: 2026-04-23T20:15:00Z
+    task_id: disc-2-4
+    task_title: Research and author seed questions for Category 4 (Messaging & Communication) — confirms 12-vs-13 framework count
+    status: passed
+    type: standard
+    file: session-007.md
+    lessons_applied: [spec-assumption-verification, three-layered-portability-discipline, acceptance-criteria, two-pass-acceptance-audit]
+
+  - number: 8
+    timestamp: 2026-04-23T21:00:00Z
+    task_id: disc-2-review
+    task_title: Phase 2 review
+    status: passed
+    type: review-fix
+    file: session-008.md
+    lessons_applied: [cross-category-schema-parity-via-predecessor-read, spec-assumption-verification, three-layered-portability-discipline, two-pass-acceptance-audit]
+
+  - number: 9
+    timestamp: 2026-04-24T09:30:00Z
+    task_id: disc-3-1
+    task_title: Author .frameworks/discovery/routes/init/SKILL.md with 5-step scaffold pattern
+    status: passed
+    type: standard
+    file: session-009.md
+    lessons_applied: [three-layered-portability-discipline, acceptance-criteria, two-pass-acceptance-audit]
+
+  - number: 10
+    timestamp: 2026-04-24T09:45:00Z
+    task_id: disc-3-2
+    task_title: Validate init route end-to-end against a fresh context tree
+    status: passed
+    type: standard
+    file: session-010.md
+    lessons_applied: [out-of-scope-validation]
+
+  - number: 11
+    timestamp: 2026-04-24T10:15:00Z
+    task_id: disc-3-3
+    task_title: Update discovery routes.md status and description for init
+    status: passed
+    type: standard
+    file: session-011.md
+    lessons_applied: [three-layered-portability-discipline]
+
+  - number: 12
+    timestamp: 2026-04-24T10:30:00Z
+    task_id: disc-3-review
+    task_title: Phase 3 review
+    status: passed
+    type: review-fix
+    file: session-012.md
+    lessons_applied: []
+
+  - number: 13
+    timestamp: 2026-04-24T10:45:00Z
+    task_id: disc-4-1
+    task_title: Author .frameworks/discovery/routes/discovery-identity/SKILL.md (first category session skill)
+    status: passed
+    type: standard
+    file: session-013.md
+    lessons_applied: [acceptance-criteria, conversational-vs-autonomous, three-layered-portability-discipline]
+
+  - number: 14
+    timestamp: 2026-04-24T10:50:00Z
+    task_id: disc-4-2
+    task_title: End-to-end session dry-run audit against user's own brand
+    status: passed
+    type: standard
+    file: session-014.md
+    lessons_applied: []
+
+  - number: 15
+    timestamp: 2026-04-24T11:00:00Z
+    task_id: disc-4-review
+    task_title: Phase 4 review
+    status: passed
+    type: review-fix
+    file: session-015.md
+    lessons_applied: [cross-source-schema-parity]
+
+  - number: 16
+    timestamp: 2026-04-24T14:52:00Z
+    task_id: disc-5-1
+    task_title: Author discovery-positioning SKILL.md
+    status: passed
+    type: standard
+    file: session-016.md
+    lessons_applied: [acceptance-criteria, two-pass-acceptance-audit, three-layered-portability-discipline, cross-source-schema-parity]
+
+  - number: 17
+    timestamp: 2026-04-24T15:30:00Z
+    task_id: disc-5-2
+    task_title: Author discovery-audience SKILL.md
+    status: passed
+    type: standard
+    file: session-017.md
+    lessons_applied: [acceptance-criteria, two-pass-acceptance-audit, three-layered-portability-discipline, cross-source-schema-parity, cross-category-schema-parity-via-predecessor-read]
+
+  - number: 18
+    timestamp: 2026-04-24T14:24:42Z
+    task_id: disc-5-3
+    task_title: Author discovery-messaging SKILL.md
+    status: passed
+    type: standard
+    file: session-018.md
+    lessons_applied: [acceptance-criteria, two-pass-acceptance-audit, three-layered-portability-discipline, cross-source-schema-parity, cross-category-schema-parity-via-predecessor-read]
+
+  - number: 19
+    timestamp: 2026-04-24T16:00:00Z
+    task_id: disc-5-4
+    task_title: Update routes.md to mark four category skills as authored
+    status: passed
+    type: standard
+    file: session-019.md
+    lessons_applied: []
+
+  - number: 20
+    timestamp: 2026-04-24T16:15:00Z
+    task_id: disc-5-review
+    task_title: Phase 5 review
+    status: passed
+    type: review-fix
+    file: session-020.md
+    lessons_applied: [cross-source-schema-parity]
+
+  - number: 21
+    timestamp: 2026-04-24T16:45:00Z
+    task_id: disc-6-1
+    task_title: Author category-retrospective SKILL.md (evolution loop)
+    status: passed
+    type: deviation
+    file: session-021.md
+    lessons_applied: [acceptance-criteria, two-pass-acceptance-audit]
+
+  - number: 22
+    timestamp: 2026-04-24T16:30:00Z
+    task_id: disc-6-2
+    task_title: Author review-questions SKILL.md (deliberate corpus work)
+    status: passed
+    type: standard
+    file: session-022.md
+    lessons_applied: [acceptance-criteria, two-pass-acceptance-audit, conversational-vs-autonomous]
+
+  - number: 23
+    timestamp: 2026-04-24T16:45:00Z
+    task_id: disc-6-review
+    task_title: Phase 6 review
+    status: passed
+    type: review-fix
+    file: session-023.md
+    lessons_applied: [acceptance-criteria, two-pass-acceptance-audit, conversational-vs-autonomous, cross-source-schema-parity]
+
+  - number: 24
+    timestamp: 2026-04-27T00:00:00Z
+    task_id: disc-7-1
+    task_title: Author .frameworks/discovery/routes/synthesise-foundation/SKILL.md with regeneration-preservation
+    status: passed
+    type: standard
+    file: session-024.md
+    lessons_applied: [acceptance-criteria, three-layered-portability-discipline]
+
+  - number: 25
+    timestamp: 2026-04-27T00:00:00Z
+    task_id: disc-7-2
+    task_title: Update routes.md for evolution-loop and synthesis routes
+    status: passed
+    type: standard
+    file: session-025.md
+    lessons_applied: []
+
+  - number: 26
+    timestamp: 2026-04-27T00:00:00Z
+    task_id: disc-7-review
+    task_title: Phase 7 review
+    status: passed
+    type: review-fix
+    file: session-026.md
+    lessons_applied: [acceptance-criteria, three-layered-portability-discipline, cross-source-schema-parity]
+
+  - number: 27
+    timestamp: 2026-04-27T00:00:00Z
+    task_id: disc-8-1
+    task_title: "Author discovery orchestrator SKILL.md (guide not dispatcher)"
+    status: passed
+    type: standard
+    file: session-027.md
+    lessons_applied: [acceptance-criteria]
+
+  - number: 28
+    timestamp: 2026-04-27T23:00:00Z
+    task_id: disc-8-2
+    task_title: "End-to-end flow validation and routes.md finalisation"
+    status: passed
+    type: standard
+    file: session-028.md
+    lessons_applied: [out-of-scope-validation, fixture-isolation-for-round-trip-tests]
+
+  - number: 29
+    timestamp: 2026-04-27T10:15:00Z
+    task_id: disc-8-review
+    task_title: "Phase 8 review"
+    status: passed
+    type: review-fix
+    file: session-029.md
+    lessons_applied: [out-of-scope-validation, fixture-isolation-for-round-trip-tests]
+
+  - number: 30
+    timestamp: 2026-04-27T23:30:00Z
+    task_id: disc-review-full
+    task_title: "Full-spec review"
+    status: passed
+    type: review-with-fix
+    file: session-030.md
+    lessons_applied: []
+    lessons_modified: [two-pass-acceptance-audit, cross-source-schema-parity]
+    templates_modified: [evaluator/prompt-markdown-only.md, generator/audit-procedure-template.md, handoff/documentation-result.md, documentation/standard.md, documentation/deviation.md]
+
+  - number: 31
+    timestamp: 2026-04-27T23:45:00Z
+    task_id: disc-final
+    task_title: "Spec completion — remove from active, add to completed"
+    status: passed
+    type: spec-closure
+    file: session-031.md
+    summary: "Discovery-framework spec moved from active.yaml to completed.yaml; spec terminal."

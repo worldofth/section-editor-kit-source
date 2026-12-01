@@ -1,0 +1,295 @@
+spec: marketing-framework
+total_sessions: 35
+last_session: 35
+
+# Example session entry:
+#   - number: 1
+#     timestamp: 2026-01-01T00:00:00Z
+#     task_id: mf-1-1
+#     task_title: "Task title"
+#     status: passed
+#     type: standard  # Valid types: standard, deviation, retry, review-fix
+#     file: session-001.md
+#     lessons_applied: [lesson-id-1]
+
+sessions:
+  - number: 1
+    timestamp: 2026-07-20T12:20:09Z
+    task_id: mf-1-1
+    task_title: "Dispatch skill, routes catalogue, docs, communication-style, framework registration (+ brand registry backfill)"
+    status: passed
+    type: standard
+    file: session-001.md
+    lessons_applied: [deterministic-dispatch-vs-dynamic-execution, three-layered-portability-discipline]
+  - number: 2
+    timestamp: 2026-07-20T12:20:09Z
+    task_id: mf-1-2
+    task_title: "Six category guidance files (SOSTAC x RACE spine, Tactics boundary rules, terminology discipline)"
+    status: passed
+    type: standard
+    file: session-002.md
+    lessons_applied: [three-layered-portability-discipline]
+  - number: 3
+    timestamp: 2026-07-20T13:05:00Z
+    task_id: mf-1-3
+    task_title: "init route SKILL — scaffold .context/marketing/ with inline canonical schema templates + recursive copy ops"
+    status: passed
+    type: deviation
+    file: session-003.md
+    lessons_applied: [cross-source-schema-parity, three-layered-portability-discipline, two-pass-acceptance-audit]
+  - number: 4
+    timestamp: 2026-07-20T13:30:00Z
+    task_id: mf-1-4
+    task_title: "init-subject route SKILL — subject skeleton with discovery-foundation hard gate"
+    status: passed
+    type: standard
+    file: session-004.md
+    lessons_applied: [three-layered-portability-discipline, handoff-runtime-read]
+  - number: 5
+    timestamp: 2026-07-20T13:53:16Z
+    task_id: mf-1-review
+    task_title: "Phase 1 review remediation (review-fix) — M1/L1/L2 code fixes + T1/T2 template updates"
+    status: passed
+    type: review-fix
+    file: session-005.md
+    lessons_applied: []
+  - number: 6
+    timestamp: 2026-07-20T14:00:00Z
+    task_id: mf-1-review
+    task_title: "Phase 1 review documentation — review + human-decision + review-fix arc"
+    status: passed
+    type: review
+    file: session-006.md
+    lessons_applied: []
+  - number: 7
+    timestamp: 2026-07-20T14:30:00Z
+    task_id: mf-2-1
+    task_title: "Nine framework definitions — situation-objectives (5) + strategy (4)"
+    status: passed
+    type: standard
+    file: session-007.md
+    lessons_applied: [cross-category-schema-parity-via-predecessor-read, spec-assumption-verification, two-pass-acceptance-audit]
+  - number: 8
+    timestamp: 2026-07-20T14:45:00Z
+    task_id: mf-2-2
+    task_title: "Nine question corpora for Categories 1-2"
+    status: passed
+    type: standard
+    file: session-008.md
+    lessons_applied: [cross-category-schema-parity-via-predecessor-read, two-pass-acceptance-audit]
+  - number: 9
+    timestamp: 2026-07-20T16:15:00Z
+    task_id: mf-2-review
+    task_title: "Phase 2 review — Categories 1-2 definitions & corpora"
+    status: passed
+    type: review
+    file: session-009.md
+    lessons_applied: []
+  - number: 10
+    timestamp: 2026-07-21T00:00:00Z
+    task_id: mf-3-1
+    task_title: "Eight framework definitions — channel-plan + campaign-plan (repeatable), content-system (4), measurement (2) with RACE tagging rules"
+    status: passed
+    type: deviation
+    file: session-010.md
+    lessons_applied: [cross-category-schema-parity-via-predecessor-read, spec-assumption-verification, two-pass-acceptance-audit]
+  - number: 11
+    timestamp: 2026-07-21T00:00:00Z
+    task_id: mf-3-2
+    task_title: "Eight question corpora for Categories 3-6 (shared corpus per repeatable workshop)"
+    status: passed
+    type: standard
+    file: session-011.md
+    lessons_applied: [cross-category-schema-parity-via-predecessor-read, two-pass-acceptance-audit, three-layered-portability-discipline, handoff-runtime-read, agent-git-discipline]
+  - number: 12
+    timestamp: 2026-07-21T00:00:00Z
+    task_id: mf-3-review
+    task_title: "Phase 3 review — Categories 3-6 definitions & corpora (A2 review trigger: re-check 17-count and category boundaries)"
+    status: passed
+    type: review
+    file: session-012.md
+    lessons_applied: []
+  - number: 13
+    timestamp: 2026-07-21T00:00:00Z
+    task_id: mf-4-1
+    task_title: "marketing orchestrator SKILL — pull-based temporal awareness, overdue tier, per-instance completeness model"
+    status: passed
+    type: deviation
+    file: session-013.md
+    lessons_applied: [cross-source-schema-parity, conversational-vs-autonomous]
+  - number: 14
+    timestamp: 2026-07-21T00:00:00Z
+    task_id: mf-4-2
+    task_title: "marketing-framework shared runner SKILL — three gated phases with optional instance argument, zero conditional branching"
+    status: passed
+    type: standard
+    file: session-014.md
+    lessons_applied: [cross-source-schema-parity, conversational-vs-autonomous, handoff-runtime-read, agent-git-discipline, out-of-scope-validation]
+  - number: 15
+    timestamp: 2026-07-21T00:00:00Z
+    task_id: mf-4-review
+    task_title: "Phase 4 review remediation (review-fix) — L1-L4 code fixes on both SKILLs + T1/T2 template updates"
+    status: passed
+    type: review-fix
+    file: session-015.md
+    lessons_applied: []
+  - number: 16
+    timestamp: 2026-07-21T00:00:00Z
+    task_id: mf-4-review
+    task_title: "Phase 4 review documentation — A1 ratified Confirmed in spec.md AVL, standing L1 note confirmed closed, phase boundary advanced"
+    status: passed
+    type: review
+    file: session-016.md
+    lessons_applied: []
+  - number: 17
+    timestamp: 2026-07-22T00:00:00Z
+    task_id: mf-5-1
+    task_title: "Phase 5, Living-document routes, 1hr — author log route SKILL (living-document append)"
+    status: passed
+    type: standard
+    file: session-017.md
+    lessons_applied: [conversational-vs-autonomous]
+  - number: 18
+    timestamp: 2026-07-22T00:00:00Z
+    task_id: mf-5-2
+    task_title: "Phase 5, Living-document routes, 4hr — author review route SKILL (tiered cadenced reviews)"
+    status: passed
+    type: standard
+    file: session-018.md
+    lessons_applied: [cross-source-schema-parity, conversational-vs-autonomous]
+  - number: 19
+    timestamp: 2026-07-22T00:00:00Z
+    task_id: mf-5-review
+    task_title: "Phase 5 review remediation (review-fix) — M1 log-route suggestion-surface reconciliation + T1/T2 template updates + coordination-note closure"
+    status: passed
+    type: review-fix
+    file: session-019.md
+    lessons_applied: []
+  - number: 20
+    timestamp: 2026-07-22T00:00:00Z
+    task_id: mf-5-review
+    task_title: "Phase 5 review documentation — review + human-decision + review-fix arc closure, phase boundary advanced"
+    status: passed
+    type: review
+    file: session-020.md
+    lessons_applied: []
+  - number: 21
+    timestamp: 2026-07-22T00:00:00Z
+    task_id: mf-6-1
+    task_title: "new-cycle route SKILL — horizon ask, cycle-id derivation, skeleton, quarterly-review pre-seed, prior-cycle close"
+    status: passed
+    type: standard
+    file: session-021.md
+    lessons_applied: [cross-source-schema-parity]
+  - number: 22
+    timestamp: 2026-07-22T00:00:00Z
+    task_id: mf-6-2
+    task_title: "synthesise-plan route SKILL — mechanical ~2-page plan.md derivation with walkable provenance"
+    status: passed
+    type: standard
+    file: session-022.md
+    lessons_applied: [cross-source-schema-parity]
+  - number: 23
+    timestamp: 2026-07-22T00:00:00Z
+    task_id: mf-6-3
+    task_title: "check route SKILL — ad-hoc idea-vs-plan evaluation with optional note artefact"
+    status: passed
+    type: standard
+    file: session-023.md
+    lessons_applied: []
+  - number: 24
+    timestamp: 2026-07-22T00:00:00Z
+    task_id: mf-6-review
+    task_title: "Phase 6 review-fix — L1 routes.md trigger-phrase reconciliation, two coordination notes closed, T1/T2/T3 template catalogue applied"
+    status: passed
+    type: review-fix
+    file: session-024.md
+    lessons_applied: []
+  - number: 25
+    timestamp: 2026-07-22T00:00:00Z
+    task_id: mf-6-review
+    task_title: "Phase 6 review documentation — review + human-decision + review-fix arc closure, phase boundary advanced to Phase 7"
+    status: passed
+    type: review
+    file: session-025.md
+    lessons_applied: []
+  - number: 26
+    timestamp: 2026-07-22T00:00:00Z
+    task_id: mf-7-1
+    task_title: "Documentation step for category-retrospective route SKILL authoring (corpus-evolution, brand adaptation)"
+    status: passed
+    type: standard
+    file: session-026.md
+    lessons_applied: [cross-category-schema-parity-via-predecessor-read]
+  - number: 27
+    timestamp: 2026-07-22T00:00:00Z
+    task_id: mf-7-2
+    task_title: "Documentation step for review-questions route SKILL authoring (corpus-evolution, brand adaptation)"
+    status: passed
+    type: standard
+    file: session-027.md
+    lessons_applied: [cross-category-schema-parity-via-predecessor-read]
+  - number: 28
+    timestamp: 2026-07-22T00:00:00Z
+    task_id: mf-7-review
+    task_title: "Phase 7 review-fix — Decision 1 APPROVE (no code fixes); T1/T2 template catalogue applied (fourth donor-vocabulary legitimacy class + rg -n census count semantics)"
+    status: passed
+    type: review-fix
+    file: session-028.md
+    lessons_applied: []
+  - number: 29
+    timestamp: 2026-07-22T00:00:00Z
+    task_id: mf-7-review
+    task_title: "Phase 7 review documentation — review + human-decision + review-fix arc closure, phase boundary advanced to Phase 8"
+    status: passed
+    type: review
+    file: session-029.md
+    lessons_applied: []
+  - number: 30
+    timestamp: 2026-07-23T07:59:19Z
+    task_id: mf-8-1
+    task_title: "Five-scenario main-thread behavioural validation — all five scenarios PASS, AVL rows A1 (reinforced)/A5/A6/A7 confirmed"
+    status: passed
+    type: deviation
+    file: session-030.md
+    lessons_applied: [conversational-skill-validation-discipline, out-of-scope-validation, test-failures-never-out-of-scope, agent-git-discipline, handoff-runtime-read]
+  - number: 31
+    timestamp: 2026-07-23T00:00:00Z
+    task_id: mf-8-review
+    task_title: "Phase 8 review-fix — Decision 1 L1 only: A6 Scenario (a) citation granularity (observations #2 and #6) in spec.md + validation-evidence.md; Lessons/Templates APPROVE no-action"
+    status: passed
+    type: review-fix
+    file: session-031.md
+    lessons_applied: []
+  - number: 32
+    timestamp: 2026-07-23T00:00:00Z
+    task_id: mf-8-review
+    task_title: "Phase 8 review documentation — review + human-decision + review-fix arc closure, phase boundary advanced to Phase 999 (mf-review-full)"
+    status: passed
+    type: review
+    file: session-032.md
+    lessons_applied: []
+  - number: 33
+    timestamp: 2026-07-23T00:00:00Z
+    task_id: mf-review-full
+    task_title: "Full-spec review-fix (closure pass) — L1 init-subject frontmatter parity + out-of-scope-validation lesson weight reconciliation (4→5); Templates APPROVE no-action"
+    status: passed
+    type: review-fix
+    file: session-033.md
+    lessons_applied: []
+  - number: 34
+    timestamp: 2026-07-23T00:00:00Z
+    task_id: mf-review-full
+    task_title: "Full-spec review documentation — closure verdict affirmed, index updates, session recorded"
+    status: passed
+    type: review
+    file: session-034.md
+    lessons_applied: []
+  - number: 35
+    timestamp: 2026-07-23T00:00:00Z
+    task_id: mf-final
+    task_title: "Spec completion documentation — remove from active, add to completed"
+    status: passed
+    type: standard
+    file: session-035.md
+    lessons_applied: []

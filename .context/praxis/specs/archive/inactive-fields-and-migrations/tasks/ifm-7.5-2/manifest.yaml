@@ -1,0 +1,15 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/php-evaluator.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Adapted templates/generator/general.md for PHP plugin code + PHPUnit tests. The cross-source-parity evaluator variant (php-cross-source-parity.md) is NOT used — this task is not primarily about TS↔PHP runner parity (the runner is unchanged); it is about the PHP callsite mirroring reconcileFields' descent shape (architectural anchor lesson section-callsites-must-mirror-reconciliations-recursive-descent weight 5)"
+    - "Added generator/predecessor-output.md with verbatim slices of handleMigrationsPreview (RestController.php:1300-1416), handleMigrationsApply section-scope branch (1586-1712), handleMigrationsApplyAll section-scope branch (1732-1836), plus the Runner contract, ConfigLoader's assemblePostType/resolveField, and the live _wce_data shape"
+    - "Added generator/integration-sites.md with the three handler entry points, the reuse question for findAffectedPagesByHandle (GlobalSectionsRepository.php:430), the parity-cases fixture's container mount topology (per ifm-5-2 deviation), and the PHPUnit suite organisation"
+    - "Added generator/live-fixture.md pointing at manual-test-reproduction.md with the mass-migration acceptance criterion (handle header-5 returns PendingChange entries for posts 222/224 after the fix)"
+    - "Evaluator adapted from templates/evaluator/php-evaluator.md (PHP-specific). Mechanical checks: php-test (make test) + build (premium frontend, since PendingChange shape changes may require client consumer adjustment). TypeScript checks stripped"
+    - "Evaluator Phase 1 includes Docker preflight (make up && make isAccessible — idempotent), PHPUnit --testdox discipline for named-test verification, and host-vs-container path discipline check (lesson weight 3) for any new fixture files"
+    - "Evaluator Phase 3 architectural-anchor audit: discriminator-driven descent verification on the PHP side, path-enumeration grep (no hardcoded page_tabs/content_tab strings), reconcile-parity audit (PHP descent branches mirror reconcileFields TS branches — sections/children/tabs), shared-helper-vs-inline audit, PendingChange extension-field threading at depth"
+    - "Documentation is deviation-variant — approach decisions (shared helper vs inline; findAffectedPagesByHandle reuse), ConfigLoader assembleSection propagation discoveries, parity-fixture mount-topology choices are all runtime discovery surfaces"

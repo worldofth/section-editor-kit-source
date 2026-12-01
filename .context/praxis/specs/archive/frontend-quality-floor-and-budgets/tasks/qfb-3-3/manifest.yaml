@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/skill-implementation.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator applies the cross-source-schema-parity (weight 5) three-layer directive: a prompt parity-table naming the four parity sources + the qfb-spec Data Models, a generator/canonical-sources.md static context quoting each source verbatim (with a live-files-win override), and an Acceptance-Reasoning parity-claim requirement."
+    - "Evaluator uses prompt-markdown-only.md + a task-specific Pin-Parity phase (the fr-6-1 Phase Pin-Parity shape) running the budget-profile confirmatory grep across all four sources + the qfb-spec Data Models, an underscored-variant anti-finding, the five-axis hyphenation check, a variant-basis-preserved check, and a producer-consumer parity check against qfb-3-2's direction-contract budget-profile shape. No Phase Behavioural-S (this is a declarative schema change, not a runtime-behaviour recording)."
+    - "Phase Po uses the narrower infra-driving-route token set for the SKILL files; the pin templates and spec Data Models are project-bound praxis content (documented skip)."
+    - "{working-directory} substituted with the literal /data/projects/wp-component-editor/ in the evaluator prompt."
+    - "requires_human_review: true — the pin-schema extension is human-reviewed before the task is marked passed."

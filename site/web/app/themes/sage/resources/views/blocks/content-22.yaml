@@ -1,0 +1,35 @@
+label: 'Content with Meta Tags'
+handle: content-22
+templatePath: blocks.content-22
+category: content
+icon: file-text
+fields:
+  - label: Heading
+    handle: heading
+    type: text
+    description: 'Section heading displayed in the left column'
+    validation:
+      - type: required
+        message: 'Heading is required'
+  - label: Content
+    handle: content
+    type: wysiwyg
+    description: 'Rich text content displayed in the right column'
+  - label: 'Meta Tags'
+    handle: meta_tags
+    type: children
+    description: 'Repeatable label-value pairs displayed below the content'
+    multiple: true
+    sections:
+      - label: 'Meta Tag'
+        handle: meta_tag
+        category: content
+        fields:
+          - label: Label
+            handle: label
+            type: text
+            description: 'Meta tag heading'
+          - label: Value
+            handle: value
+            type: text
+            description: 'Meta tag content'

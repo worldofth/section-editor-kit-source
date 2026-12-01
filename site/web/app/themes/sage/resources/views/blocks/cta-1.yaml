@@ -1,0 +1,48 @@
+label: Call to Action
+handle: cta-1
+templatePath: blocks.cta-1
+category: content
+icon: megaphone
+fields:
+  - label: Heading
+    handle: heading
+    type: text
+    description: Primary call-to-action heading
+    validation:
+      - type: required
+        message: Heading is required
+
+  - label: Description
+    handle: description
+    type: textarea
+    description: Supporting text beneath the heading
+
+  - label: Primary Button Text
+    handle: primary_button_text
+    type: text
+    description: Label for the primary call-to-action button
+
+  - label: Primary Button URL
+    handle: primary_button_url
+    type: url
+    description: Link destination for the primary button
+
+  - label: Secondary Button Text
+    handle: secondary_button_text
+    type: text
+    description: Label for the secondary call-to-action button
+
+  - label: Secondary Button URL
+    handle: secondary_button_url
+    type: url
+    description: Link destination for the secondary button
+
+  - label: Image
+    handle: image
+    type: image
+    description: Featured image displayed alongside the call-to-action content
+
+  - label: CTA Shortcode
+    handle: cta_shortcode
+    type: shortcode
+    description: Optional shortcode to render alongside the CTA (e.g., a CF7 contact form).

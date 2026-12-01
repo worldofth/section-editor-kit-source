@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/skill-implementation.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Evaluator uses prompt-markdown-only.md + Phase Behavioural-S (the fr-6-1 conversational-validation precedent) with NO Phase Br / browser leg — the deliverable adds an HTML-comment direction-contract that does not render, so there is no live render surface to road-test; validations is [] and the behavioural evidence is recording-vs-source only. This is lighter than qfb-2-2, which carried a [browser] road-test gate."
+    - "Evaluator runs `npm run test` once as a no-source-regression sanity guard (the SKILL edit touches no source, so it must stay green) — framed explicitly as a sanity check, not a mechanical gate from the (empty) validations array."
+    - "Phase Po uses the narrower infra-driving-route token set (the design route legitimately names playground/design:dev/agent-browser)."
+    - "{working-directory} substituted with the literal /data/projects/wp-component-editor/ in the evaluator prompt."

@@ -1,0 +1,25 @@
+# Task Creation Result — srf-1-review
+
+## Task overview
+
+srf-1-review is the Phase 1 review task of the `string-registry-and-php-floor` spec. It reviews the single implementation task of the phase, `srf-1-1` (version-floor headers + readme.txt + free Version reconciliation), and gates the phase boundary before Phase 2 begins. Its deliverable is a structured review report following the three-section spine, a human-decision gate, an optional review-fix pass, and a documentation close-out. It exists because `requires_human_review: true` on the phase and the spec's review-trigger policy call for a review after the compatibility floor lands — a reality-test that the headers, the version three-way agreement, and the net-new readme.txt files are correct before the larger registry-reshape phases build on a plugin whose headers are assumed sound.
+
+## Template catalogue patterns referenced
+
+The review pipeline is composed from the four review templates. `review/prompt.md` adapts `templates/review/phase-review.md` for a single-phase review: rather than re-authoring the long methodology, the prompt instructs the review agent to read the base template and reproduce its Output Format spine verbatim, then layers Phase-1-specific focus areas on top (both core headers in both plugins, the free version three-way reconciliation, the pro Version-untouched invariant, the core-vs-custom-header comment, readme.txt coherence, scope containment, and the reasoned-not-exercised activation-gating acceptance point). This honours the skill's structural contract — the three-section spine (`Section 1: Code Findings`, `Section 2: Lesson Recommendations`, `Section 3: Template Catalogue Recommendations`) is preserved verbatim and the phase-specific requirements layer on top of it, never flatten it into a numbered list. No phase-specific appendix was added: Phase 1 is a header/readme metadata change with none of the dimensions (not-git-tracked deliverable, first-consumer schema anchor, removed/weakened render-time security gate) that the appendix patterns exist for.
+
+`human-decision.md` adapts the template keeping the three-gate structure; `review-fix.md` adapts the (already generic) template with a Phase-1 note that any remediation is almost certainly a small inline header/readme fix; `documentation/prompt.md` uses `documentation/review.md`, the review-task documentation variant, because its context contract matches the review pipeline's handoff shape.
+
+## Validations rationale
+
+The task's `validations` array is empty (`[]`), which is correct for a review task — the review step runs validation as part of its methodology (it invokes `make test` / `php-test` itself and records the result in the report's Validation Results section) rather than the orchestrator gating the task on a validations array. The review and review-fix prompts both name `php-test` (`make test`, confirmed in `.context/praxis/config/commands.json`) with the Docker preflight as the gate to run, and mark the TypeScript checks and browser not-applicable for this header/readme phase.
+
+## Prompt design choices
+
+The review prompt is optimised to avoid the two recurring review-authoring failure modes: spine erosion and methodology re-statement. It resolves the `{{spec_name}}` / `{{phase_number}}` / `{{phase_title}}` / `{{spec_path}}` variables explicitly so the agent does not guess, points at the base template for the full Output Format rather than re-printing (and competing with) it, and frames every Phase-1 focus area as "a Section 1 finding if it surfaces a defect, otherwise confirm under What's Good" so the agent routes phase-specific checks into the spine instead of inventing peer top-level sections. It also pre-empts the one likely false-positive: the reasoned-not-exercised activation-gating point is called out as NOT a coverage finding, so the reviewer does not flag the (genuinely impractical) lack of a live PHP-7.4 activation test as a hole.
+
+No static context files were staged. The review methodology's own Context Loading Procedure tells the agent to read the task index, progress sessions, task-creation handoffs, git history/diff, lessons, and config at runtime — staging snapshots would duplicate that and risk staleness.
+
+## Concerns and risks
+
+Very low risk. The phase under review is small and mechanical, so the review's main value is confirming the version three-way agreement and the header placement rather than hunting for logic defects. The one thing to watch is that the review agent actually reads `phase-review.md` and reproduces the full spine including the pre-spine headers and the Section 2/3 sub-headers even though both sections will most likely be "none" for a single-task, empty-`lessons` phase — the prompt states explicitly that empty sections keep their headings, which is the guardrail against a collapsed report. If the human chooses REQUEST_CHANGES, the review-fix prompt is scoped to honour the human-decision handoff rather than re-ask, closing the known template/pipeline scoping drift.

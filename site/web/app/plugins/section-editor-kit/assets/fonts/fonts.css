@@ -1,0 +1,47 @@
+/*
+ * Section Editor Kit: self-hosted brand fonts.
+ *
+ * Sources (Fontsource variable packages, latin subset, normal style, weight axis):
+ *   @fontsource-variable/manrope      5.3.0  licence: OFL-1.1  (OFL-manrope.txt)
+ *   @fontsource-variable/bitter       5.3.0  licence: OFL-1.1  (OFL-bitter.txt)
+ *   @fontsource-variable/roboto-mono  5.3.0  licence: OFL-1.1  (OFL-roboto-mono.txt)
+ *
+ * The three .woff2 files beside this stylesheet are unmodified, byte-for-byte
+ * copies from those npm tarballs. Each family's licence text, as shipped by
+ * its package, sits next to the font files.
+ *
+ * The family names below are exactly "Manrope", "Bitter" and "Roboto Mono"
+ * (not Fontsource's "<Name> Variable") because the admin CSS resolves fonts
+ * through --sek-font-family-* and admin-chrome.css by those names. A mismatch
+ * would fall back to a generic font silently.
+ *
+ * Weight ranges cover the weights in use (Manrope 400/600/700, Bitter 500/600,
+ * Roboto Mono 400) and match each package's own declared axis range.
+ */
+
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('./manrope-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: 'Bitter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('./bitter-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: 'Roboto Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 700;
+  src: url('./roboto-mono-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}

@@ -1,0 +1,9 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator prompt adapted for YAML meta-config authoring + PHP option injection glue"
+    - "Evaluator stripped of type-check/lint/build — only php-test and browser apply"

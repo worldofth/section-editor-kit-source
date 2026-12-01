@@ -1,0 +1,161 @@
+---
+// DIRECTION CONTRACT — website/starter-kit — design variant C (out-of-box, maxed)
+// thesis: Push the conversion door to its expressive ceiling while keeping the reused system
+//         legible — a full-ramp Bitter hero paired with a framed terminal-visual that shows
+//         "the download is the install", a numbered mechanism grid, a staggered hero-and-grid
+//         entrance, and a saturated green convert band to close. Maxed budget, fundamentals
+//         intact: AA contrast, on-token colour, 0/2/4/pill radii, ease-out family, reduced-motion.
+// budget-profile:
+//   color-strategy:          maxed
+//   typographic-expression:  maxed
+//   depth-materiality:       maxed
+//   motion:                  maxed
+//   delight:                 maxed
+// variant-basis: out-of-box
+//
+// COMPOSED BY REFERENCE (post-extraction + abstraction): this page composes the extracted bases
+// rather than authoring them inline — StarterKitHero (F5), ONE unified CardGrid (F4) reused three
+// times, ConvertBand (F2 variant), and the shared F1 Footer (home-section-01). The three grids are
+// the SAME section with different content and a card variant: each is a <CardGrid> filled with the
+// unified <Card> element, whose fill is DATA — the band sets `--sek-card-surface` (light surface on
+// the tinted bands, warm surface-variant on the light band) and the numbered grid adds a badge slot.
+// A restyle of CardGrid or Card propagates to all three grids at once. Only the header nav and the
+// after-install / plugin-only 2-col row remain inline. See the page pin (starter-kit-page-01).
+// Static subset: plain class="...", real markup, no className/class:list/{expr}/client:*.
+import '../../../../../../playground.css'
+import SiteHeader from '../../../../../components/sections/SiteHeader.astro'
+import ArrowLink from '../../../../../components/elements/ArrowLink.astro'
+import StarterKitHero from '../../../../../components/sections/StarterKitHero.astro'
+import CardGrid from '../../../../../components/sections/CardGrid.astro'
+import Card from '../../../../../components/elements/Card.astro'
+import ConvertBand from '../../../../../components/sections/ConvertBand.astro'
+import Footer from '../../../../../components/sections/Footer.astro'
+import LivePreview from '../../../../../components/sections/LivePreview.astro'
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <style is:inline>@import url('https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap');</style>
+    <title>starter-kit — design variant C (out-of-box, maxed)</title>
+  </head>
+  <body class="bg-surface text-on-surface text-[length:var(--sek-font-size-md)]">
+    <SiteHeader />
+
+    <!-- 1. HERO — F5 split variant (components/sections/StarterKitHero.astro) -->
+    <section class="section">
+      <StarterKitHero />
+    </section>
+
+    <!-- 1b. SEE IT IN THE EDITOR — LivePreview: framed mid-edit screenshot + edit/render annotation.
+         Content-hierarchy §3. Placed directly under the hero as the landing product-proof, on the plain
+         surface band so it flows out of the hero; the tinted "What you get" below is the background-shift break. -->
+    <section class="section">
+      <LivePreview />
+    </section>
+
+    <!-- 2. WHAT YOU GET — CardGrid (F4) + light Cards; band sets tint + light card-fill data -->
+    <section class="section background-strip bg-[var(--sek-color-surface-variant)] [--sek-card-surface:var(--sek-color-surface)]">
+      <CardGrid>
+        <Fragment slot="eyebrow">What you get</Fragment>
+        <Fragment slot="heading">A theme already wired for SEK, and yours from the first commit.</Fragment>
+        <Fragment slot="cards">
+          <Card>
+            <Fragment slot="title">A wired theme</Fragment>
+            <Fragment slot="body">A theme already set up for SEK, running in production, not a sandbox.</Fragment>
+          </Card>
+          <Card>
+            <Fragment slot="title">Example section types</Fragment>
+            <Fragment slot="body">A handful of sections, each a YAML config plus a Blade template, to read and adapt.</Fragment>
+          </Card>
+          <Card>
+            <Fragment slot="title">The plugin, as a dependency</Fragment>
+            <Fragment slot="body">Pulled in with the kit. Everything version-controlled and yours from the first commit.</Fragment>
+          </Card>
+        </Fragment>
+      </CardGrid>
+    </section>
+
+    <!-- 3. THE DOWNLOAD IS THE INSTALL — same CardGrid + warm numbered Cards; band sets warm card-fill data -->
+    <section class="section [--sek-card-surface:var(--sek-color-surface-variant)]">
+      <CardGrid>
+        <Fragment slot="eyebrow">How it works</Fragment>
+        <Fragment slot="heading">One download, three moves.</Fragment>
+        <Fragment slot="cards">
+          <Card>
+            <Fragment slot="badge"><span class="mb-4 flex h-9 w-9 items-center justify-center rounded-full bg-[var(--sek-color-secondary-container)] text-[length:var(--sek-font-size-sm)] font-semibold text-[color:var(--sek-color-on-secondary-container)]">1</span></Fragment>
+            <Fragment slot="title">Download the kit</Fragment>
+            <Fragment slot="body">The kit is a theme that requires the SEK plugin, so installing the kit pulls the plugin in with it.</Fragment>
+          </Card>
+          <Card>
+            <Fragment slot="badge"><span class="mb-4 flex h-9 w-9 items-center justify-center rounded-full bg-[var(--sek-color-secondary-container)] text-[length:var(--sek-font-size-sm)] font-semibold text-[color:var(--sek-color-on-secondary-container)]">2</span></Fragment>
+            <Fragment slot="title">Activate the theme</Fragment>
+            <Fragment slot="body">Activate the theme and the example sections are already composed onto a real page.</Fragment>
+          </Card>
+          <Card>
+            <Fragment slot="badge"><span class="mb-4 flex h-9 w-9 items-center justify-center rounded-full bg-[var(--sek-color-secondary-container)] text-[length:var(--sek-font-size-sm)] font-semibold text-[color:var(--sek-color-on-secondary-container)]">3</span></Fragment>
+            <Fragment slot="title">Edit or define your own</Fragment>
+            <Fragment slot="body">Each section is config plus a Blade template in the theme, in git, yours to edit or define your own from.</Fragment>
+          </Card>
+        </Fragment>
+      </CardGrid>
+    </section>
+
+    <!-- 4. WHY START HERE — same CardGrid + light Cards; band sets tint + light card-fill data -->
+    <section class="section background-strip bg-[var(--sek-color-surface-variant)] [--sek-card-surface:var(--sek-color-surface)]">
+      <CardGrid>
+        <Fragment slot="eyebrow">Why start here</Fragment>
+        <Fragment slot="heading">A real theme, in your repo, nothing locked.</Fragment>
+        <Fragment slot="cards">
+          <Card>
+            <Fragment slot="title">Version-controlled and yours</Fragment>
+            <Fragment slot="body">The kit's sections live in your repo, reviewable in a pull request, portable across sites.</Fragment>
+          </Card>
+          <Card>
+            <Fragment slot="title">A real theme, not a demo sandbox</Fragment>
+            <Fragment slot="body">You're seeing how SEK works in production, not a marketing mock.</Fragment>
+          </Card>
+          <Card>
+            <Fragment slot="title">Nothing locked</Fragment>
+            <Fragment slot="body">Read the config, change a field, define your own section from the example.</Fragment>
+          </Card>
+        </Fragment>
+      </CardGrid>
+    </section>
+
+    <!-- 5 + 6. AFTER INSTALL + PLUGIN-ONLY off-ramp — two-column row (inline connective tissue) -->
+    <section class="section">
+      <div class="mx-auto grid max-w-6xl items-stretch gap-6 px-6 md:grid-cols-2">
+        <div class="h-full rounded-[4px] border border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-surface-variant)] p-8">
+          <h2 class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-lg)] font-semibold">After you install</h2>
+          <p class="mt-3 text-[length:var(--sek-font-size-sm)] leading-relaxed text-[color:var(--sek-color-on-surface-variant)]">Once it's running, the docs carry the install how-to and defining your first section from scratch.</p>
+          <ArrowLink class="mt-5 text-primary">Read the docs</ArrowLink>
+        </div>
+        <div class="h-full rounded-[4px] border border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-surface-variant)] p-8">
+          <h2 class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-lg)] font-semibold">Just want the plugin?</h2>
+          <p class="mt-3 text-[length:var(--sek-font-size-sm)] leading-relaxed text-[color:var(--sek-color-on-surface-variant)]">Run it on its own without the theme: install it directly from wp.org, or compare the free and paid tiers first.</p>
+          <div class="mt-5 flex flex-wrap gap-6 text-[length:var(--sek-font-size-sm)] font-medium">
+            <a href="#" class="text-[color:var(--sek-color-on-surface-variant)] underline decoration-[var(--sek-color-outline)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:text-on-surface">Compare free and paid</a>
+            <a href="#" class="text-[color:var(--sek-color-on-surface-variant)] underline decoration-[var(--sek-color-outline)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:text-on-surface">Get the plugin on wp.org</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FINAL CTA — F2 variant convert band (components/sections/ConvertBand.astro) -->
+    <section class="section">
+      <ConvertBand />
+    </section>
+
+    <!-- FOOTER — F1 shared base (components/sections/Footer.astro); starter-kit projects its exit links -->
+    <Footer>
+      <Fragment slot="links">
+        <a href="#" class="underline decoration-[var(--sek-color-outline)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:decoration-[var(--sek-color-surface)]">Compare free and paid</a>
+        <a href="#" class="underline decoration-[var(--sek-color-outline)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:decoration-[var(--sek-color-surface)]">Read the docs</a>
+      </Fragment>
+    </Footer>
+  </body>
+</html>

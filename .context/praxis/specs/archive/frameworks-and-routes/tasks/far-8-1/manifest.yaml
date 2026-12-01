@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Evaluator-first framing embedded in standard pipeline: evaluator is the primary actor and produces the findings list; generator is a conditional remediator that no-ops when the evaluator returns pass. Matches the pattern used successfully in Phase 5 (far-5-1) without switching to base/evaluator-first-pipeline.yaml."
+    - "Generator prompt adapted from generator/general.md: stripped ESLint-directive, build-step-before-browser, round-trip-verification, fixture-isolation, synthetic-regression, and cross-cutting-capability sections — none apply to a markdown/YAML/config-surface validation task with no runtime code touched."
+    - "Evaluator prompt adapted from evaluator/prompt.md: Phase 1 mechanical checks rewritten as four task-specific sub-phases (bootstrap cycle, grep sweep, routing exercise, slash-command decay audit). Phase 2 browser testing stripped entirely (no browser validation in the array). Phase 3 qualitative review re-scoped to routing-prose clarity, init refusal quality, and classification-table fidelity for the decay audit."
+    - "Static context file generator/phase-8-expected-surface.md embeds the seven anchor files, the 13 route surface, and the authoritative grep pattern (with archive + agent-browser carve-outs) so the sweep is copy-pasteable rather than re-derived."
+    - "Validations array left empty — no TypeScript, React, PHP, or runtime code is touched; Phase 8 is a pure migration-surface validation and its checks are expressed as mechanical sub-phases in the evaluator prompt, not as runtime validation commands."
+    - "Documentation template defaulted to standard.md; the documentation agent autonomously switches to deviation.md based on the generator handoff if remediation applied any out-of-plan change."

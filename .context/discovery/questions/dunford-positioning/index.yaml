@@ -1,0 +1,68 @@
+total_questions: 8
+weight_scale: "1-5 (1=emerging, 2=repeated, 3=established, 4=core, 5=fundamental)"
+
+framework_id: dunford-positioning
+framework_category: positioning
+coverage_lenses:
+  - competitive-alternatives
+  - unique-attributes
+  - value
+  - target-customers
+  - market-category
+
+questions:
+  - id: what-would-customers-do-without-you
+    weight: 2
+    lens: competitive-alternatives
+    status: active
+    summary: "Surfaces the real competitive set by asking what customers would actually use or do if the offering disappeared"
+    file: what-would-customers-do-without-you.md
+
+  - id: status-quo-as-the-real-competitor
+    weight: 2
+    lens: competitive-alternatives
+    status: active
+    summary: "Probes whether inertia, doing nothing, or an internal workaround is the dominant competitive alternative"
+    file: status-quo-as-the-real-competitor.md
+
+  - id: what-you-have-that-alternatives-lack
+    weight: 3
+    lens: unique-attributes
+    status: active
+    summary: "Identifies the specific capabilities or features the offering has that the real competitive alternatives demonstrably lack"
+    file: what-you-have-that-alternatives-lack.md
+
+  - id: so-what-does-that-enable-for-customers
+    weight: 3
+    lens: value
+    status: active
+    summary: "Converts unique attributes into value claims by asking what each differentiating feature actually enables for the best-fit customer"
+    file: so-what-does-that-enable-for-customers.md
+
+  - id: who-gets-the-most-value-fastest
+    weight: 2
+    lens: target-customers
+    status: active
+    summary: "Identifies the narrow best-fit segment by finding which customers buy quickly, stay longest, and refer most readily"
+    file: who-gets-the-most-value-fastest.md
+
+  - id: what-makes-them-care-so-much
+    weight: 2
+    lens: target-customers
+    status: active
+    summary: "Surfaces the customer characteristic that makes the value land most sharply — the signal that separates best-fit from everyone else"
+    file: what-makes-them-care-so-much.md
+
+  - id: what-mental-shortcut-does-the-customer-use
+    weight: 3
+    lens: market-category
+    status: active
+    summary: "Identifies the frame of reference the customer uses to understand and evaluate the offering — the category bucket it lands in"
+    file: what-mental-shortcut-does-the-customer-use.md
+
+  - id: what-philosophical-bet-does-the-anti-segment-make
+    weight: 2
+    lens: target-customers
+    status: active
+    summary: "Characterises the anti-segment at the philosophical-belief level rather than at the commitment-level — surfaces the durable anti-segment by asking what underlying belief about how the work should be done separates it from best-fit"
+    file: what-philosophical-bet-does-the-anti-segment-make.md

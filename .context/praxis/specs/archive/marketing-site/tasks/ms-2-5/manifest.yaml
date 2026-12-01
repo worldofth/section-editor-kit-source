@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapted from general.md in its Mode-B self-contained-astro shape (empty context[] + runtime-read list). Lifts the seven signature/media sections, converts the three screenshots from public/ absolute-path <img> to imported astro:assets <Image>, wires the Lightbox (ms-2-4) into ProductShowcase/LivePreview, and ports each component's own prefers-reduced-motion."
+    - "Runtime-reads ms-2-4's handoff for the Lightbox trigger contract (data-* attribute scheme) — the wiring depends on the actual API ms-2-4 shipped, not this prompt's description."
+    - "Evaluator adapted to the Isolated Sub-Package profile (marketing-type-check + marketing-build) PLUS a browser spot-check of one media section against the Astro preview server (lightbox opens from a media section). Includes a must-be-zero sweep for residual absolute /screenshots/ paths."
+    - "Documentation uses standard.md."

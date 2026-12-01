@@ -1,0 +1,37 @@
+task_id: pds-4-1
+title: "Bump Bedrock to the latest WordPress release and verify both plugins against it (full suite + both Playwright projects)"
+phase: 4
+
+pipeline:
+  - step: generator
+    optional: false
+    model: opus   # raised from sonnet: a major WordPress bump with every red gate in scope
+    prompt: generator/prompt.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    optional: false
+    model: sonnet
+    prompt: evaluator/prompt.md
+    context: []
+    dynamic:
+      handoffs: from:generator
+    handoff: handoffs/evaluator-result.md
+
+  - step: documentation
+    optional: false
+    model: sonnet   # register work: deviation recording, possible COORDINATION-NOTE emission
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

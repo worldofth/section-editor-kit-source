@@ -1,0 +1,504 @@
+audit_id: "2026-06-12-1"
+created: "2026-06-12T08:55:14+01:00"
+scope:
+  source: recon-proposed
+  argument: null
+  areas:
+    - name: src-lib
+      path: src/lib/
+      categories: [dead-code, premature-abstraction-and-overengineering, error-handling-theater]
+      cross_cutting: false
+      effort_estimate: medium
+    - name: components-fields
+      path: src/components/fields/
+      categories: [dead-code, inconsistent-patterns, barrel-files]
+      cross_cutting: true
+      effort_estimate: medium
+    - name: components-ui
+      path: src/components/ui/
+      categories: [dead-code, inconsistent-patterns]
+      cross_cutting: false
+      effort_estimate: low
+    - name: admin
+      path: src/admin/
+      categories: [dead-code, error-handling-theater, inconsistent-patterns]
+      cross_cutting: false
+      effort_estimate: medium
+    - name: lib-migrations
+      path: src/lib/migrations/
+      categories: [comments, boundary-contract-drift]
+      cross_cutting: true
+      effort_estimate: medium
+    - name: tests-e2e
+      path: tests/e2e/
+      categories: [test-quality, inconsistent-patterns]
+      cross_cutting: true
+      effort_estimate: medium
+    - name: php-free-plugin
+      path: site/web/app/plugins/wp-component-editor/
+      categories: [error-handling-theater, inconsistent-patterns, comments, entry-point-audit]
+      cross_cutting: true
+      effort_estimate: medium
+    - name: php-pro-plugin
+      path: site/web/app/plugins/wp-component-editor-pro/
+      categories: [error-handling-theater, inconsistent-patterns, entry-point-audit]
+      cross_cutting: true
+      effort_estimate: medium
+    - name: src-hooks
+      path: src/hooks/
+      categories: [dead-code, error-handling-theater]
+      cross_cutting: false
+      effort_estimate: low
+    - name: project-aware
+      path: project-aware
+      categories: [lessons-compliance]
+      cross_cutting: false
+      effort_estimate: low
+status: complete
+completed: "2026-06-12T11:14:56+01:00"
+phases:
+  - phase: 0
+    status: complete
+    started: "2026-06-12T08:55:14+01:00"
+    completed: "2026-06-12T08:57:30+01:00"
+  - phase: 1
+    status: complete
+    started: "2026-06-12T08:57:30+01:00"
+    completed: "2026-06-12T09:03:03+01:00"
+  - phase: 2
+    status: complete
+    started: "2026-06-12T09:03:03+01:00"
+    completed: "2026-06-12T09:32:00+01:00"
+  - phase: 3
+    status: complete
+    started: "2026-06-12T09:32:00+01:00"
+    completed: "2026-06-12T10:22:42+01:00"
+  - phase: 4
+    status: complete
+    started: "2026-06-12T10:22:42+01:00"
+    completed: "2026-06-12T10:59:07+01:00"
+  - phase: 5
+    status: complete
+    started: "2026-06-12T10:59:07+01:00"
+    completed: "2026-06-12T11:05:57+01:00"
+  - phase: 6
+    status: complete
+    started: "2026-06-12T11:05:57+01:00"
+    completed: "2026-06-12T11:08:36+01:00"
+  - phase: 7
+    status: complete
+    started: "2026-06-12T11:08:36+01:00"
+    completed: "2026-06-12T11:12:00+01:00"
+  - phase: 8
+    status: complete
+    started: "2026-06-12T11:12:00+01:00"
+    completed: "2026-06-12T11:14:56+01:00"
+agents_dispatched:
+  - agent_id: recon-2026-06-12-1
+    role: recon
+    handoff: audit/2026-06-12-1/recon-plan.yaml
+    status: complete
+  - agent_id: finder-src-lib-dead-code
+    role: finder
+    area: src-lib
+    category: dead-code
+    handoff: areas/src-lib/handoffs/finder-dead-code.md
+    status: complete
+  - agent_id: finder-src-lib-premature-abstraction-and-overengineering
+    role: finder
+    area: src-lib
+    category: premature-abstraction-and-overengineering
+    handoff: areas/src-lib/handoffs/finder-premature-abstraction-and-overengineering.md
+    status: complete
+  - agent_id: finder-src-lib-error-handling-theater
+    role: finder
+    area: src-lib
+    category: error-handling-theater
+    handoff: areas/src-lib/handoffs/finder-error-handling-theater.md
+    status: complete
+  - agent_id: finder-components-fields-dead-code
+    role: finder
+    area: components-fields
+    category: dead-code
+    handoff: areas/components-fields/handoffs/finder-dead-code.md
+    status: complete
+  - agent_id: finder-components-fields-inconsistent-patterns
+    role: finder
+    area: components-fields
+    category: inconsistent-patterns
+    handoff: areas/components-fields/handoffs/finder-inconsistent-patterns.md
+    status: complete
+  - agent_id: finder-components-fields-barrel-files
+    role: finder
+    area: components-fields
+    category: barrel-files
+    handoff: areas/components-fields/handoffs/finder-barrel-files.md
+    status: complete
+  - agent_id: finder-components-ui-dead-code
+    role: finder
+    area: components-ui
+    category: dead-code
+    handoff: areas/components-ui/handoffs/finder-dead-code.md
+    status: complete
+  - agent_id: finder-components-ui-inconsistent-patterns
+    role: finder
+    area: components-ui
+    category: inconsistent-patterns
+    handoff: areas/components-ui/handoffs/finder-inconsistent-patterns.md
+    status: complete
+  - agent_id: finder-admin-dead-code
+    role: finder
+    area: admin
+    category: dead-code
+    handoff: areas/admin/handoffs/finder-dead-code.md
+    status: complete
+  - agent_id: finder-admin-error-handling-theater
+    role: finder
+    area: admin
+    category: error-handling-theater
+    handoff: areas/admin/handoffs/finder-error-handling-theater.md
+    status: complete
+  - agent_id: finder-admin-inconsistent-patterns
+    role: finder
+    area: admin
+    category: inconsistent-patterns
+    handoff: areas/admin/handoffs/finder-inconsistent-patterns.md
+    status: complete
+  - agent_id: finder-lib-migrations-comments
+    role: finder
+    area: lib-migrations
+    category: comments
+    handoff: areas/lib-migrations/handoffs/finder-comments.md
+    status: complete
+  - agent_id: finder-lib-migrations-boundary-contract-drift
+    role: finder
+    area: lib-migrations
+    category: boundary-contract-drift
+    handoff: areas/lib-migrations/handoffs/finder-boundary-contract-drift.md
+    status: complete
+  - agent_id: finder-tests-e2e-test-quality
+    role: finder
+    area: tests-e2e
+    category: test-quality
+    handoff: areas/tests-e2e/handoffs/finder-test-quality.md
+    status: complete
+  - agent_id: finder-tests-e2e-inconsistent-patterns
+    role: finder
+    area: tests-e2e
+    category: inconsistent-patterns
+    handoff: areas/tests-e2e/handoffs/finder-inconsistent-patterns.md
+    status: complete
+  - agent_id: finder-php-free-plugin-error-handling-theater
+    role: finder
+    area: php-free-plugin
+    category: error-handling-theater
+    handoff: areas/php-free-plugin/handoffs/finder-error-handling-theater.md
+    status: complete
+  - agent_id: finder-php-free-plugin-inconsistent-patterns
+    role: finder
+    area: php-free-plugin
+    category: inconsistent-patterns
+    handoff: areas/php-free-plugin/handoffs/finder-inconsistent-patterns.md
+    status: complete
+  - agent_id: finder-php-free-plugin-comments
+    role: finder
+    area: php-free-plugin
+    category: comments
+    handoff: areas/php-free-plugin/handoffs/finder-comments.md
+    status: complete
+  - agent_id: finder-php-free-plugin-entry-point-audit
+    role: finder
+    area: php-free-plugin
+    category: entry-point-audit
+    handoff: areas/php-free-plugin/handoffs/finder-entry-point-audit.md
+    status: complete
+  - agent_id: finder-php-pro-plugin-error-handling-theater
+    role: finder
+    area: php-pro-plugin
+    category: error-handling-theater
+    handoff: areas/php-pro-plugin/handoffs/finder-error-handling-theater.md
+    status: complete
+  - agent_id: finder-php-pro-plugin-inconsistent-patterns
+    role: finder
+    area: php-pro-plugin
+    category: inconsistent-patterns
+    handoff: areas/php-pro-plugin/handoffs/finder-inconsistent-patterns.md
+    status: complete
+  - agent_id: finder-php-pro-plugin-entry-point-audit
+    role: finder
+    area: php-pro-plugin
+    category: entry-point-audit
+    handoff: areas/php-pro-plugin/handoffs/finder-entry-point-audit.md
+    status: complete
+  - agent_id: finder-src-hooks-dead-code
+    role: finder
+    area: src-hooks
+    category: dead-code
+    handoff: areas/src-hooks/handoffs/finder-dead-code.md
+    status: complete
+  - agent_id: finder-src-hooks-error-handling-theater
+    role: finder
+    area: src-hooks
+    category: error-handling-theater
+    handoff: areas/src-hooks/handoffs/finder-error-handling-theater.md
+    status: complete
+  - agent_id: finder-project-aware-lessons-compliance
+    role: finder
+    area: project-aware
+    category: lessons-compliance
+    handoff: areas/project-aware/handoffs/finder-lessons-compliance.md
+    status: complete
+  - agent_id: verifier-src-lib-dead-code
+    role: verifier
+    area: src-lib
+    category: dead-code
+    handoff: areas/src-lib/handoffs/verifier-dead-code.md
+    status: complete
+  - agent_id: verifier-src-lib-premature-abstraction-and-overengineering
+    role: verifier
+    area: src-lib
+    category: premature-abstraction-and-overengineering
+    handoff: areas/src-lib/handoffs/verifier-premature-abstraction-and-overengineering.md
+    status: complete
+  - agent_id: verifier-src-lib-error-handling-theater
+    role: verifier
+    area: src-lib
+    category: error-handling-theater
+    handoff: areas/src-lib/handoffs/verifier-error-handling-theater.md
+    status: complete
+  - agent_id: verifier-components-fields-dead-code
+    role: verifier
+    area: components-fields
+    category: dead-code
+    handoff: areas/components-fields/handoffs/verifier-dead-code.md
+    status: complete
+  - agent_id: verifier-components-fields-inconsistent-patterns
+    role: verifier
+    area: components-fields
+    category: inconsistent-patterns
+    handoff: areas/components-fields/handoffs/verifier-inconsistent-patterns.md
+    status: complete
+  - agent_id: verifier-components-fields-barrel-files
+    role: verifier
+    area: components-fields
+    category: barrel-files
+    handoff: areas/components-fields/handoffs/verifier-barrel-files.md
+    status: complete
+  - agent_id: verifier-components-ui-dead-code
+    role: verifier
+    area: components-ui
+    category: dead-code
+    handoff: areas/components-ui/handoffs/verifier-dead-code.md
+    status: complete
+  - agent_id: verifier-components-ui-inconsistent-patterns
+    role: verifier
+    area: components-ui
+    category: inconsistent-patterns
+    handoff: areas/components-ui/handoffs/verifier-inconsistent-patterns.md
+    status: complete
+  - agent_id: verifier-admin-dead-code
+    role: verifier
+    area: admin
+    category: dead-code
+    handoff: areas/admin/handoffs/verifier-dead-code.md
+    status: complete
+  - agent_id: verifier-admin-error-handling-theater
+    role: verifier
+    area: admin
+    category: error-handling-theater
+    handoff: areas/admin/handoffs/verifier-error-handling-theater.md
+    status: complete
+  - agent_id: verifier-admin-inconsistent-patterns
+    role: verifier
+    area: admin
+    category: inconsistent-patterns
+    handoff: areas/admin/handoffs/verifier-inconsistent-patterns.md
+    status: complete
+  - agent_id: verifier-lib-migrations-comments
+    role: verifier
+    area: lib-migrations
+    category: comments
+    handoff: areas/lib-migrations/handoffs/verifier-comments.md
+    status: complete
+  - agent_id: verifier-lib-migrations-boundary-contract-drift
+    role: verifier
+    area: lib-migrations
+    category: boundary-contract-drift
+    handoff: areas/lib-migrations/handoffs/verifier-boundary-contract-drift.md
+    status: complete
+  - agent_id: verifier-tests-e2e-test-quality
+    role: verifier
+    area: tests-e2e
+    category: test-quality
+    handoff: areas/tests-e2e/handoffs/verifier-test-quality.md
+    status: complete
+  - agent_id: verifier-tests-e2e-inconsistent-patterns
+    role: verifier
+    area: tests-e2e
+    category: inconsistent-patterns
+    handoff: areas/tests-e2e/handoffs/verifier-inconsistent-patterns.md
+    status: complete
+  - agent_id: verifier-php-free-plugin-error-handling-theater
+    role: verifier
+    area: php-free-plugin
+    category: error-handling-theater
+    handoff: areas/php-free-plugin/handoffs/verifier-error-handling-theater.md
+    status: complete
+  - agent_id: verifier-php-free-plugin-inconsistent-patterns
+    role: verifier
+    area: php-free-plugin
+    category: inconsistent-patterns
+    handoff: areas/php-free-plugin/handoffs/verifier-inconsistent-patterns.md
+    status: complete
+  - agent_id: verifier-php-free-plugin-comments
+    role: verifier
+    area: php-free-plugin
+    category: comments
+    handoff: areas/php-free-plugin/handoffs/verifier-comments.md
+    status: complete
+  - agent_id: verifier-php-free-plugin-entry-point-audit
+    role: verifier
+    area: php-free-plugin
+    category: entry-point-audit
+    handoff: areas/php-free-plugin/handoffs/verifier-entry-point-audit.md
+    status: complete
+  - agent_id: verifier-php-pro-plugin-error-handling-theater
+    role: verifier
+    area: php-pro-plugin
+    category: error-handling-theater
+    handoff: areas/php-pro-plugin/handoffs/verifier-error-handling-theater.md
+    status: complete
+  - agent_id: verifier-php-pro-plugin-inconsistent-patterns
+    role: verifier
+    area: php-pro-plugin
+    category: inconsistent-patterns
+    handoff: areas/php-pro-plugin/handoffs/verifier-inconsistent-patterns.md
+    status: complete
+  - agent_id: verifier-php-pro-plugin-entry-point-audit
+    role: verifier
+    area: php-pro-plugin
+    category: entry-point-audit
+    handoff: areas/php-pro-plugin/handoffs/verifier-entry-point-audit.md
+    status: complete
+  - agent_id: verifier-src-hooks-dead-code
+    role: verifier
+    area: src-hooks
+    category: dead-code
+    handoff: areas/src-hooks/handoffs/verifier-dead-code.md
+    status: complete
+  - agent_id: verifier-src-hooks-error-handling-theater
+    role: verifier
+    area: src-hooks
+    category: error-handling-theater
+    handoff: areas/src-hooks/handoffs/verifier-error-handling-theater.md
+    status: complete
+  - agent_id: verifier-project-aware-lessons-compliance
+    role: verifier
+    area: project-aware
+    category: lessons-compliance
+    handoff: areas/project-aware/handoffs/verifier-lessons-compliance.md
+    status: complete
+  - agent_id: vertical-synthesis-src-lib
+    role: vertical-synthesis
+    area: src-lib
+    handoff: syntheses/vertical/src-lib.md
+    status: complete
+  - agent_id: vertical-synthesis-components-fields
+    role: vertical-synthesis
+    area: components-fields
+    handoff: syntheses/vertical/components-fields.md
+    status: complete
+  - agent_id: vertical-synthesis-components-ui
+    role: vertical-synthesis
+    area: components-ui
+    handoff: syntheses/vertical/components-ui.md
+    status: complete
+  - agent_id: vertical-synthesis-admin
+    role: vertical-synthesis
+    area: admin
+    handoff: syntheses/vertical/admin.md
+    status: complete
+  - agent_id: vertical-synthesis-lib-migrations
+    role: vertical-synthesis
+    area: lib-migrations
+    handoff: syntheses/vertical/lib-migrations.md
+    status: complete
+  - agent_id: vertical-synthesis-tests-e2e
+    role: vertical-synthesis
+    area: tests-e2e
+    handoff: syntheses/vertical/tests-e2e.md
+    status: complete
+  - agent_id: vertical-synthesis-php-free-plugin
+    role: vertical-synthesis
+    area: php-free-plugin
+    handoff: syntheses/vertical/php-free-plugin.md
+    status: complete
+    notes: "Re-dispatched once: initial synthesis excluded comments category due to a recon-plan bookkeeping gap (manifest was correct); recon-plan.yaml repaired and synthesis overwritten with all four categories"
+  - agent_id: vertical-synthesis-php-pro-plugin
+    role: vertical-synthesis
+    area: php-pro-plugin
+    handoff: syntheses/vertical/php-pro-plugin.md
+    status: complete
+  - agent_id: vertical-synthesis-src-hooks
+    role: vertical-synthesis
+    area: src-hooks
+    handoff: syntheses/vertical/src-hooks.md
+    status: complete
+  - agent_id: vertical-synthesis-project-aware
+    role: vertical-synthesis
+    area: project-aware
+    handoff: syntheses/vertical/project-aware.md
+    status: complete
+  - agent_id: horizontal-synthesis-inconsistent-patterns
+    role: horizontal-synthesis
+    category: inconsistent-patterns
+    handoff: syntheses/horizontal/inconsistent-patterns.md
+    status: complete
+  - agent_id: horizontal-synthesis-error-handling-theater
+    role: horizontal-synthesis
+    category: error-handling-theater
+    handoff: syntheses/horizontal/error-handling-theater.md
+    status: complete
+  - agent_id: horizontal-synthesis-entry-point-audit
+    role: horizontal-synthesis
+    category: entry-point-audit
+    handoff: syntheses/horizontal/entry-point-audit.md
+    status: complete
+  - agent_id: horizontal-synthesis-comments
+    role: horizontal-synthesis
+    category: comments
+    handoff: syntheses/horizontal/comments.md
+    status: complete
+  - agent_id: horizontal-synthesis-boundary-contract-drift
+    role: horizontal-synthesis
+    category: boundary-contract-drift
+    handoff: syntheses/horizontal/boundary-contract-drift.md
+    status: complete
+  - agent_id: horizontal-synthesis-dead-code
+    role: horizontal-synthesis
+    category: dead-code
+    handoff: syntheses/horizontal/dead-code.md
+    status: complete
+  - agent_id: horizontal-synthesis-barrel-files
+    role: horizontal-synthesis
+    category: barrel-files
+    handoff: syntheses/horizontal/barrel-files.md
+    status: complete
+  - agent_id: horizontal-synthesis-test-quality
+    role: horizontal-synthesis
+    category: test-quality
+    handoff: syntheses/horizontal/test-quality.md
+    status: complete
+  - agent_id: overview
+    role: overview
+    handoff: overview.md
+    status: complete
+gates:
+  - gate: human-decision-step2
+    status: revised
+    timestamp: "2026-06-12T09:32:00+01:00"
+    decision_path: gates/step2-decision.md
+  - gate: synthesis-review
+    status: approved
+    timestamp: "2026-06-12T11:12:00+01:00"
+    decision_path: gates/synthesis-review.md

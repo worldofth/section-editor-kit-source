@@ -1,0 +1,52 @@
+total_questions: 6
+weight_scale: "1-5 (1=emerging, 2=repeated, 3=established, 4=core, 5=fundamental)"
+
+framework_id: aaker-dimensions
+framework_category: verbal
+coverage_lenses:
+  - dimension-profile
+  - trait-inventory
+  - visual-bridge-handoff
+
+questions:
+  - id: primary-aaker-dimension-identification
+    weight: 3
+    lens: dimension-profile
+    status: active
+    summary: "Surfaces the brand's primary Aaker dimension through a forced-ranking constraint that prevents multi-dimension hedging"
+    file: primary-aaker-dimension-identification.md
+
+  - id: dimension-dropping-forced-trade
+    weight: 2
+    lens: dimension-profile
+    status: active
+    summary: "Uses a forced-removal constraint to surface the hierarchy among the brand's active dimensions"
+    file: dimension-dropping-forced-trade.md
+
+  - id: on-brand-off-brand-trait-sort
+    weight: 2
+    lens: trait-inventory
+    status: active
+    summary: "Sorts specific Aaker traits into on-brand and off-brand bins to produce a trait-level inventory"
+    file: on-brand-off-brand-trait-sort.md
+
+  - id: competitor-trait-differentiation
+    weight: 2
+    lens: trait-inventory
+    status: active
+    summary: "Anchors trait differentiation in named competitors to surface what the brand does instead"
+    file: competitor-trait-differentiation.md
+
+  - id: sincerity-competence-differentiation
+    weight: 2
+    lens: trait-inventory
+    status: active
+    summary: "Probes the most common confusion point — Sincerity vs Competence — with a differentiation-by-contrast anchor"
+    file: sincerity-competence-differentiation.md
+
+  - id: dimension-to-visual-quality-handoff
+    weight: 2
+    lens: visual-bridge-handoff
+    status: active
+    summary: "Translates the dimension profile into directional visual-quality constraints for aaker-visual-bridge to consume"
+    file: dimension-to-visual-quality-handoff.md

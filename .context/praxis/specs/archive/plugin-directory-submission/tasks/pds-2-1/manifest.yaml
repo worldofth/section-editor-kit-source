@@ -1,0 +1,18 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/php-evaluator.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Maker decision at task creation (2026-10-05): the bundled config root ships as starter/sek.yml, not .sek.yml, because Plugin Check's plugin_repo hidden_files check flags dotfiles (pcp-baseline B004 ERROR, B044 WARNING); ConfigLoader gains an optional $configFile constructor argument (default '.sek.yml'); the installer (pds-2-3) writes the file as .sek.yml. The generator records it in spec.md Planning Decisions alongside the D3 Architecture rewrite."
+    - "Plan corrections from live-tree verification: the showcase fixture nests envelopes under page_tabs.content_tab.content[], but the starter fixture is flat ({content: [...]}) to mirror a flat page.yaml; @@att:hero is the only token (with icons dropped, neither section has another image field), so the plan's 'two to three gallery images' is dropped; line refs re-located by identifier (SectionRenderService +4-7, ALLOWED_PREFIXES now L11)."
+    - "Test forces classic mode via the sek/render_mode filter, not the plan's ClassicModeSectionRenderService double (declared inside SectionRenderServiceTest.php, not autoloadable from another test file); the filter is valid before and after the pds-2-2 default flip."
+    - "Validations widened from the plan's [php-test, lint-config] to add check-pot: make-pot scans the plugin dir, so the no-gettext-in-templates rule is guarded mechanically."
+    - "Evaluator: php-evaluator.md; type-check/lint/build/browser not-applicable; bespoke self-containment sweep + sek-starter- class audit, Plugin Check Pass S re-run (exactly B004/B005/B043/B044, no hidden_files for starter/), fixture integrity, bundled-loader both-direction check, no theme writes, spec.md diff."
+    - "Context delivery: Mode B (empty context[] + annotated runtime-read list), matching the spec's Phase 1 house style."
+    - "Documentation: deviation.md (design latitude in templates/copy), falling back to a standard session when no deviation; A4 left Pending with PHPUnit evidence noted for pds-2-5; emits [pds-2-1 → pds-2-3] and [pds-2-1 → pds-2-4] sek.yml coordination notes."
+    - "Post-review (fix all): explicit output policy (raw sek_text()/$sekAttr sinks annotated with a verified save-time-sanitiser reason, everything else escaped) resolving the escape-vs-Pass-S conflict (H1); ConfigLoader caller regex fixed with positive control (L1)."
+    - "Second post-review (fix all): type-specific save-time-neutraliser annotation reason with the unfiltered_html trust model; all sek_text() sinks raw; per-sink table verified against neutralizeLeaf() (N1)."
+    - "Third post-review (fix all): accurate hero padding mechanism with .sek-starter-hero#<id> rooting; starter header comment reworded to the type-specific sanitiser statement."
+    - "Fourth post-review (fix all): esc_attr scope narrowed; hero <style>-block padding follows the style-context rule in both generator and evaluator."

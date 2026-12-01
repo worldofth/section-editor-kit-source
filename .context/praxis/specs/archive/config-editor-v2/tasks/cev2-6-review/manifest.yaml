@@ -1,0 +1,10 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Review prompt adapted with Phase 6 focus areas: content-type save round-trip fidelity, multi-select modal integration correctness, section ordering preservation, ConfigTransformer content-type path correctness"
+    - "Phase 5 review flagged thin content-type test coverage — review should verify this gap was addressed in cev2-6-1"

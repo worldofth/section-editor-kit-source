@@ -1,0 +1,263 @@
+{
+  "$schema": {
+    "metadata": {
+      "format": "Zeroheight do/dont/caution structured-data pattern",
+      "provenance": [
+        ".context/brand/subjects/wp-component-editor/sessions/components-and-rules-v1.md (primary source: the 23-entry generated metadata set)",
+        ".context/brand/subjects/wp-component-editor/sessions/do-dont-pairs-v1.md (voice pairs attached to components)",
+        ".context/brand/subjects/wp-component-editor/sessions/fixed-vs-variable-decomposition-v1.md (I1-I7 invariants inherited globally)",
+        ".context/brand/subjects/wp-component-editor/syntheses/system.md (category synthesis)"
+      ],
+      "notes": [
+        "Every rule carries 'principles': citation ids into the source vocabularies (I1-I7 invariants, V1-V7 parameters, ddp-NN voice pairs, session artefact names).",
+        "brandWeight per component: substrate (must not flex the brand) | functional (the quiet field) | expressive (conforms most tightly to the Logic set).",
+        "Global invariants I1-I7 apply to every component; see llms-full.txt or fixed-vs-variable-decomposition-v1.md for their full text."
+      ]
+    }
+  },
+  "components": [
+    {
+      "id": "_global",
+      "brandWeight": "substrate",
+      "rules": [
+        { "type": "do", "statement": "Compile only semantic and component tokens to Tailwind utilities; primitives stay unreachable from application code", "example": "bg-accent exists; bg-green-600 does not", "principles": ["token-architecture-v1"] },
+        { "type": "dont", "statement": "Take a WCAG exception; AA is the floor with zero exceptions and tones move instead", "example": "", "principles": ["colour-system-v1"] },
+        { "type": "dont", "statement": "Use Bitter inside the React editor app; Manrope only, even at expressive moments", "example": "Bitter appears solely on PHP admin dashboard page titles", "principles": ["typography-system-v1"] },
+        { "type": "do", "statement": "Import icons only through src/lib/iconRegistry.ts", "example": "", "principles": ["imagery-iconography-v1"] },
+        { "type": "dont", "statement": "Use a border radius between 4px and pill; the middle band does not exist", "example": "0, 2px, 4px, or 9999px only", "principles": ["V1", "spacing-shape-motion-v1"] },
+        { "type": "do", "statement": "Use the committed motion ladder (250/400/1000/1500ms, ease-out family, staggers 25-150ms) and collapse durations to 1ms with events preserved under reduced motion", "example": "", "principles": ["spacing-shape-motion-v1", "I7"] }
+      ]
+    },
+    {
+      "id": "tooltip",
+      "tier": "atom",
+      "brandWeight": "substrate",
+      "rules": [
+        { "type": "do", "statement": "Plain text, xs size, near-instant", "example": "", "principles": ["I1"] },
+        { "type": "dont", "statement": "Carry brand voice or delay the user", "example": "", "principles": ["I1"] }
+      ]
+    },
+    {
+      "id": "skeleton",
+      "tier": "atom",
+      "brandWeight": "substrate",
+      "rules": [
+        { "type": "do", "statement": "Static or a single subtle fade", "example": "", "principles": ["I2"] },
+        { "type": "dont", "statement": "Shimmer or pulse in a loop; idle motion is ambient noise", "example": "", "principles": ["I2", "sensorial-coherence-v1"] }
+      ]
+    },
+    {
+      "id": "field-machinery",
+      "tier": "molecule",
+      "brandWeight": "substrate",
+      "rules": [
+        { "type": "do", "statement": "Stay invisible; fail into FieldErrors gracefully", "example": "FieldRenderer, error boundaries, InputAdornment, hidden inputs", "principles": ["I1"] },
+        { "type": "dont", "statement": "Surface machinery states to the user", "example": "", "principles": ["I1"] }
+      ]
+    },
+    {
+      "id": "form-control",
+      "tier": "atom",
+      "brandWeight": "functional",
+      "rules": [
+        { "type": "do", "statement": "2px radius, sm Manrope, warm neutral chrome", "example": "input, textarea, select, checkbox, switch, radio, slider, combobox", "principles": ["V1", "I4"] },
+        { "type": "do", "statement": "Focus ring in the lavender secondary", "example": "", "principles": ["colour-system-v1", "I2"] },
+        { "type": "dont", "statement": "Green focus rings; the identity colour is not a state colour", "example": "", "principles": ["colour-system-v1"] }
+      ]
+    },
+    {
+      "id": "button",
+      "tier": "atom",
+      "brandWeight": "expressive",
+      "rules": [
+        { "type": "do", "statement": "Pill radius on the primary action; one primary per surface", "example": "", "principles": ["V1", "I2"] },
+        { "type": "dont", "statement": "Pill secondary or ghost buttons, or multiple competing primaries", "example": "", "principles": ["I2"] },
+        { "type": "do", "statement": "Manrope 600 labels; verb-led, term-bank clean", "example": "Add a section", "principles": ["ddp-05", "terminology-bank-v1"] },
+        { "type": "dont", "statement": "Banned terms in CTAs", "example": "powerful, easy, solution", "principles": ["voice-system-v1"] },
+        { "type": "do", "statement": "Destructive variant sits neutral or outline until hover-confirm", "example": "", "principles": ["I2", "colour-system-v1"] },
+        { "type": "dont", "statement": "Ambient red destructive buttons", "example": "The retired red trash icons: deletion was the loudest element on an otherwise quiet screen", "principles": ["I2"] }
+      ]
+    },
+    {
+      "id": "dialog-popover",
+      "tier": "atom",
+      "brandWeight": "functional",
+      "rules": [
+        { "type": "do", "statement": "4px radius, concentric-corner internals, arrival ceremony at the mid tier, quick return", "example": "inner radius = outer radius minus padding", "principles": ["V1", "sensorial-coherence-v1"] },
+        { "type": "dont", "statement": "Value-matched nested radii or symmetric in/out timing", "example": "", "principles": ["V1"] },
+        { "type": "do", "statement": "Always dismissible; entrances interruptible", "example": "", "principles": ["I5", "I7"] },
+        { "type": "dont", "statement": "Animations the user must wait out", "example": "", "principles": ["I7"] }
+      ]
+    },
+    {
+      "id": "tabs-toggles-accordion",
+      "tier": "atom",
+      "brandWeight": "functional",
+      "rules": [
+        { "type": "do", "statement": "State changes at return-tier speed (250ms)", "example": "", "principles": ["sensorial-coherence-v1"] },
+        { "type": "dont", "statement": "Ceremony on high-frequency interactions", "example": "", "principles": ["I2"] }
+      ]
+    },
+    {
+      "id": "date-time-controls",
+      "tier": "atom",
+      "brandWeight": "functional",
+      "rules": [
+        { "type": "do", "statement": "Inherit form-control chrome exactly", "example": "calendar, time-picker, date-range", "principles": ["I3"] },
+        { "type": "dont", "statement": "Custom chrome for complex controls", "example": "", "principles": ["I3"] }
+      ]
+    },
+    {
+      "id": "toast",
+      "tier": "atom",
+      "brandWeight": "expressive",
+      "rules": [
+        { "type": "do", "statement": "Claim first: what happened, then what to do", "example": "", "principles": ["ddp-07", "voice-system-v1"] },
+        { "type": "dont", "statement": "Passive apology openers", "example": "We apologize for the inconvenience", "principles": ["ddp-07"] },
+        { "type": "do", "statement": "Info toasts in lavender; error red only for consequence", "example": "", "principles": ["colour-system-v1", "I6"] },
+        { "type": "dont", "statement": "Warning-amber for routine info", "example": "", "principles": ["I6"] }
+      ]
+    },
+    {
+      "id": "field",
+      "tier": "molecule",
+      "brandWeight": "functional",
+      "rules": [
+        { "type": "do", "statement": "Label sm/600, helper xs muted, whitespace does the grouping", "example": "The ~30 field types are variants of this one class", "principles": ["aaker-visual-bridge-v1"] },
+        { "type": "dont", "statement": "Boxes-within-boxes where a gap would group", "example": "", "principles": ["aaker-visual-bridge-v1"] },
+        { "type": "do", "statement": "Flag required fields while allowing half-finished saves", "example": "", "principles": ["ddp-10", "I5"] },
+        { "type": "dont", "statement": "Blocking validation walls", "example": "", "principles": ["ddp-10"] },
+        { "type": "do", "statement": "Demo and example imagery from the material-warmth register", "example": "wood, craft, interiors, natural light", "principles": ["imagery-iconography-v1"] },
+        { "type": "dont", "statement": "Stock-photo placeholder content", "example": "", "principles": ["imagery-iconography-v1"] }
+      ]
+    },
+    {
+      "id": "section-card",
+      "tier": "organism",
+      "brandWeight": "functional",
+      "rules": [
+        { "type": "do", "statement": "Border plus 4px radius grouping; nested children inset one shade darker", "example": "React name: ComponentCard (code surface; identifier exempt from the term ban)", "principles": ["V1"] },
+        { "type": "dont", "statement": "Shadow-heavy elevation or accent-coloured card chrome", "example": "", "principles": ["I2"] },
+        { "type": "do", "statement": "Keep the section graspable in one window where content allows", "example": "", "principles": ["V4", "I5"] }
+      ]
+    },
+    {
+      "id": "section-selector-modal",
+      "tier": "organism",
+      "brandWeight": "functional",
+      "rules": [
+        { "type": "do", "statement": "Categories plus search; the full set visible and finite", "example": "", "principles": ["ddp-02", "RG:wayfinding"] },
+        { "type": "dont", "statement": "Option-flood or infinite-scroll galleries", "example": "", "principles": ["ddp-02"] },
+        { "type": "do", "statement": "Label the action: Add a section", "example": "", "principles": ["ddp-05"] },
+        { "type": "dont", "statement": "Add a component / Add a block", "example": "", "principles": ["ddp-05", "terminology-bank-v1"] }
+      ]
+    },
+    {
+      "id": "editor-toolbar",
+      "tier": "organism",
+      "brandWeight": "functional",
+      "rules": [
+        { "type": "do", "statement": "Icons only where they accelerate recognition; registry-only", "example": "", "principles": ["imagery-iconography-v1", "I2"] },
+        { "type": "dont", "statement": "Icon-per-item by default", "example": "", "principles": ["imagery-iconography-v1"] }
+      ]
+    },
+    {
+      "id": "history-panel",
+      "tier": "organism",
+      "brandWeight": "functional",
+      "rules": [
+        { "type": "do", "statement": "Matter-of-fact change listing; recovery always visible", "example": "", "principles": ["ddp-13", "voice-system-v1"] },
+        { "type": "dont", "statement": "Alarmist diff framing", "example": "", "principles": ["voice-system-v1"] }
+      ]
+    },
+    {
+      "id": "preview-panel",
+      "tier": "organism",
+      "brandWeight": "functional",
+      "rules": [
+        { "type": "do", "statement": "Chrome recedes to near-nothing around the user's rendered content", "example": "I1's sharpest test in the product", "principles": ["I1"] },
+        { "type": "dont", "statement": "Editor chrome competing with the preview", "example": "", "principles": ["I1"] }
+      ]
+    },
+    {
+      "id": "source-view",
+      "tier": "organism",
+      "brandWeight": "functional",
+      "rules": [
+        { "type": "do", "statement": "Roboto Mono, exact casing, sm block size", "example": "", "principles": ["typography-system-v1", "voice-system-v1"] },
+        { "type": "dont", "statement": "Prose-face code or decorated syntax chrome", "example": "", "principles": ["typography-system-v1"] }
+      ]
+    },
+    {
+      "id": "workspace-tabs",
+      "tier": "organism",
+      "brandWeight": "functional",
+      "rules": [
+        { "type": "do", "statement": "The user always knows which context they are in", "example": "ClipboardTab, GlobalSectionsTab, GreyedOutTab", "principles": ["RG:wayfinding"] },
+        { "type": "dont", "statement": "Ambiguous tab states or unlabelled contexts", "example": "", "principles": ["RG:wayfinding"] }
+      ]
+    },
+    {
+      "id": "save-validator",
+      "tier": "organism",
+      "brandWeight": "expressive",
+      "rules": [
+        { "type": "do", "statement": "Flag what's left while permitting the save; you are safe to come back", "example": "", "principles": ["ddp-10", "I2"] },
+        { "type": "dont", "statement": "Block saving or shame incompleteness", "example": "", "principles": ["ddp-10"] },
+        { "type": "do", "statement": "Lavender or neutral flags for incomplete; red only for consequence", "example": "", "principles": ["colour-system-v1"] },
+        { "type": "dont", "statement": "Error-red for unfinished work", "example": "", "principles": ["colour-system-v1"] }
+      ]
+    },
+    {
+      "id": "inactive-fields-panel",
+      "tier": "organism",
+      "brandWeight": "expressive",
+      "rules": [
+        { "type": "do", "statement": "Lead with recovery: the value is safe and returns with the field", "example": "", "principles": ["ddp-13", "I2"] },
+        { "type": "dont", "statement": "Frame removed fields as errors or lost data", "example": "", "principles": ["ddp-13"] },
+        { "type": "do", "statement": "Use the canonical terms: lost values, inactive fields", "example": "", "principles": ["terminology-bank-v1"] },
+        { "type": "dont", "statement": "Invent synonyms", "example": "orphaned data, stale fields", "principles": ["terminology-bank-v1"] }
+      ]
+    },
+    {
+      "id": "reconciliation-surfaces",
+      "tier": "organism",
+      "brandWeight": "expressive",
+      "rules": [
+        { "type": "do", "statement": "State what changed, what it means, and the choices; nothing is lost", "example": "", "principles": ["ddp-03", "voice-system-v1"] },
+        { "type": "dont", "statement": "Surface raw schema-validation errors to the editor", "example": "Error: schema validation failed. Content may be affected.", "principles": ["ddp-03"] },
+        { "type": "do", "statement": "Arrival ceremony earned here: mid-tier ease with stagger", "example": "", "principles": ["sensorial-coherence-v1"] },
+        { "type": "dont", "statement": "Instant jarring state swaps at the moment of highest user anxiety", "example": "", "principles": ["sensorial-coherence-v1"] }
+      ]
+    },
+    {
+      "id": "empty-states-onboarding",
+      "tier": "organism",
+      "brandWeight": "expressive",
+      "rules": [
+        { "type": "do", "statement": "Show the full shape up front so the learning cost is predictable; Manrope even here", "example": "", "principles": ["ddp-06", "typography-system-v1"] },
+        { "type": "dont", "statement": "Hype welcomes or in-app Bitter", "example": "Build amazing pages in minutes!", "principles": ["ddp-06"] }
+      ]
+    },
+    {
+      "id": "editor-screens",
+      "tier": "recipe",
+      "brandWeight": "functional",
+      "rules": [
+        { "type": "do", "statement": "Density register ~40; wayfinding breadcrumbs; one primary action per screen", "example": "config editor, page editor", "principles": ["V4", "RG:wayfinding", "I2"] },
+        { "type": "dont", "statement": "Multiple competing CTAs or orientation-free depth", "example": "", "principles": ["I2", "RG:wayfinding"] }
+      ]
+    },
+    {
+      "id": "php-admin-pages",
+      "tier": "recipe",
+      "brandWeight": "functional",
+      "rules": [
+        { "type": "do", "statement": "Bitter 500 page titles; bodies on the functional register", "example": "", "principles": ["typography-system-v1"] },
+        { "type": "dont", "statement": "Stock wp-admin defaults left unbranded", "example": "", "principles": ["typography-system-v1"] },
+        { "type": "do", "statement": "Term-bank-clean strings: Post Types, SEK", "example": "", "principles": ["terminology-bank-v1"] },
+        { "type": "dont", "statement": "Content Types, WCE in user-facing strings", "example": "Two live work orders found: the Content Types page title and WCE Config Editor Setup", "principles": ["terminology-bank-v1"] }
+      ]
+    }
+  ]
+}

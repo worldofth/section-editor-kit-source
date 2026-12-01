@@ -1,0 +1,35 @@
+label: Event
+handle: event
+templatePath: blocks.event
+category: content
+icon: calendar
+description: Dated event block -- date-tile day/month, doors/starts time, and a multi-day run.
+
+fields:
+  - label: Title
+    handle: title
+    type: text
+    description: Event heading
+    validation:
+      - type: required
+        message: Title is required
+
+  - label: Event Date
+    handle: eventDate
+    type: calendar
+    description: Single date picker, drives the date-tile day/month
+
+  - label: Doors Open
+    handle: doorsOpen
+    type: datetime
+    description: Combined date + time picker (e.g. "Doors 6:00pm")
+
+  - label: Starts At
+    handle: startsAt
+    type: time
+    description: Time of day picker (e.g. "Starts 6:30pm")
+
+  - label: Event Run
+    handle: eventRun
+    type: date-range
+    description: Start and end date picker, stored as "start,end" (e.g. "Runs 12-13 September 2026")

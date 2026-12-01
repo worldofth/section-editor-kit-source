@@ -1,0 +1,10 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/playwright-kitchen-sink.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator uses generator/playwright-kitchen-sink.md as the structural backbone (serial-chain discipline, wall-clock budget, environmental-omit-vs-skip decision, per-chain afterAll cleanup, latitudinal decision recording). The template inherits multi-layer-spec discipline."
+    - "Added static context file generator/chain-4.3-react-reconciliation.md containing pa-8.5-2 regression class verbatim from spec.md, audit evidence, the data-layer-context-flow lesson narrative, the React section editor save UI surface (URL slugs, save trigger), the canonical Chain 4.3 body shape per environment with all three layers, and a comparison matrix showing how Chain 4.3 differs from Chains 4.1 / 4.2 / 5.1."
+    - "Evaluator uses full-suite Phase 1 mechanical checks (type-check, lint, test, build:free, build:premium) plus Phase 2 Playwright-Dispatch Variant kitchen-sink flavour. Includes Chain 4.3-specific pass-rate check on both environments and verifies the data-layer-context-flow regression-net surface is now active."

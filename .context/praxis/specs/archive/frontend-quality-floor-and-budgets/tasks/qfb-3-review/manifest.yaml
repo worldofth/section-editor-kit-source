@@ -1,0 +1,16 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md (single-phase). The three-section spine is preserved verbatim (the four pre-spine headers + Section 1 C/H/M/L with Process Observations + Section 2 with its two sub-headers + Section 3 with its four sub-headers). Phase-3-specific focus areas (budget-block additive/value-layer-preserved/parser-inert/deterministic/five-axes-exact for qfb-3-1; direction-contract-is-authoring-not-a-gate/out-of-box-framing/axis-parity/guardrails-preserved/runtime-re-read for qfb-3-2; four-source budget-profile byte-symmetry/underscored-anti-finding/variant-basis-preserved/producer-consumer-parity/anchor-coherence for qfb-3-3) are layered onto Section 1's dimensions, NOT added as competing top-level sections."
+    - "Two appendices under '## Phase 3-Specific Analyses' after Section 3, before the Recommendation, per the template's canonical schema-parity + reality-test extension shape: 'Appendix A — Five-Axis Set Reality-Test & AVL Closure' (operationalises the spec's post-Phase-3 review trigger for A2/A3/A5) and 'Appendix B — Four-Source Pin-Schema Parity Audit' (independent re-run of the budget-profile parity)."
+    - "human-decision.md keeps the three-gate structure intact; adds a Phase-3 note weighting an axis-parity break / a de-hyphenated budget-profile key / a floor-into-a-gate direction-contract / a value-layer-byte break / a producer-consumer axis mismatch as at least High, and surfaces the Appendix A five-axis reality-test verdict alongside Decision 1."
+    - "review-fix.md notes the scope is pre-decided by the human-decision step (compensating for the base template's semantic drift) and foregrounds the four-source byte-symmetry invariant and the surgical additive-not-restructuring discipline."
+    - "documentation uses documentation/review.md (review pipeline shape), NOT standard/deviation."
+    - "review-fix step marked optional: true — the orchestrator skips it on APPROVE/BLOCK and runs it on REQUEST_CHANGES. {working-directory} substituted with the literal /data/projects/wp-component-editor/ where referenced."
+    - "Per-step model settings: the review step's model: opus is the canonical review-pipeline default (templates/base/review-pipeline.yaml pins review→opus and documentation→haiku); the review-fix step's model: opus is an explicit task-level override (the base template leaves review-fix without a model, so it would otherwise inherit the task's sonnet default_model) — set to opus so the remediation of parity / reality-test findings runs at the same tier as the review. Both match qfb-2-review's index.yaml exactly. Documentation stays haiku."
+    - "Authoring-scope note surfaced for the reviewer: qfb-3-2 and qfb-3-3 carry validations: [] and are evaluated markdown-only (no browser road-test), unlike qfb-2-2's [browser] gate — a deliberate decision (the direction-contract HTML comment does not render; the pin-schema change is declarative), NOT a coverage gap to file as a finding."

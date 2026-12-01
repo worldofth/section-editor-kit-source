@@ -1,0 +1,34 @@
+task_id: cef-7-3
+base_pipeline: base/standard-pipeline.yaml
+generator_template: generator/audit.md
+evaluator_template: evaluator/prompt.md
+documentation_template: documentation/deviation.md
+
+customisations:
+  - generator: |
+      Adapted audit.md as the discipline spine — the deliverable IS the
+      work product (render-fidelity-findings.md). Same no-fix discipline
+      as cef-7-1 but a different procedure: this audit drives a browser
+      mutation (page authoring → save → render) rather than a read-only
+      enumeration. Paired with two static context files: browser-procedure.md
+      (the snapshot → populate → save → render → verify runbook, derived
+      from audit-procedure-template.md but tuned for browser scenarios)
+      and test-values.md (a deterministic values dictionary so cef-7-3 is
+      reproducible across iterations). Anchors on the hidden-field
+      headline test (sectionId attribute on container div).
+  - evaluator: |
+      validations is [browser]. Phase 1 mechanical checks skipped (no
+      type-check/lint/test/build apply — no source code touched). Phase 2
+      browser is the primary work — the evaluator verifies the browser
+      scenarios actually ran, the deliverable was produced, and the
+      verdict per field is grounded in actual rendered output (not
+      fabricated). Phase 3 qualitative review on deliverable completeness
+      (every authored field type has a verdict row, hidden-field result
+      is explicit, summary counts match the per-field rows) plus scope
+      containment (no source code changes — fixes belong to cef-7-fix-N
+      tasks downstream).
+  - documentation: |
+      Deviation variant chosen because browser tests routinely surface
+      unanticipated findings worth recording explicitly. The session must
+      surface headline counts (N pass, M fail-render, K fail-save, L
+      partial, J blocked) and the hidden-field verdict.

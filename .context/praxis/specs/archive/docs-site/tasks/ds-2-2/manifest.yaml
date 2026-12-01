@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapts generator/general.md as a single reusable Astro-component (or documented Starlight <Badge>/<Aside> convention) brief. Astro components are .astro files, not React/JSX — the general.md backbone fits; no plugin runtime code. Static context declined: astro.config.mjs, skin.css, and the research doc are canonical/versioned files read at runtime; the product-tier-label discipline (the load-bearing constraint) is embedded verbatim in the prompt."
+    - "The load-bearing customisation is the product-tier-label-ONLY discipline: the badge/aside answers ONLY 'is this in the free or the premium download.' The spec Requirements forbid describing build flags, feature-flag groups, global.yaml gating, cross-plugin mechanics, or the absence of a licensing layer. Both the generator prompt and the evaluator's qualitative review name these forbidden topics explicitly and gate on them."
+    - "Sibling-independence note: ds-2-2 depends on ds-1-1 only (NOT ds-2-1). It delivers the IN-CONTENT Premium idiom used inside MDX pages; ds-2-1 independently uses Starlight's native per-item sidebar badge. The two do not share code. The demo/usage page ds-2-2 creates must be self-standing (not depend on ds-2-1's stub tree)."
+    - "Predecessor Output reflects live ds-1-1/ds-1-2 state: the scaffold + the light-mode-only skin (skin.css maps --sl-* onto --sek-*); resolved Starlight 0.42.0 / astro 7.3.2 (isolated). The component should lean on Starlight's built-in <Badge>/<Aside> (which already inherit the skin) rather than hand-rolling styles, and the exact component-import API must be confirmed against the 0.42 docs."
+    - "Evaluator adapts evaluator/prompt.md: Phase 1 mechanical checks reduced to docs-build only (with `cd docs-site && npm install` first if node_modules absent); root TS/lint/test/php-test/build/browser tokens stripped; docs-test out of scope (no unit-testable logic). Qualitative review tuned to: the component renders on a demo page, it reuses Starlight Badge/Aside rather than re-inventing styling, and — the primary gate — the badge/aside text carries NO tier-mechanics exposition."
+    - "Documentation uses documentation/standard.md: a single small, well-specified component; the only latitude is component-vs-convention shape (a live-docs detail), not a plan divergence. No prescribed lessons for this task."

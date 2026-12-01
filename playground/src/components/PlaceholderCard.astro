@@ -1,0 +1,21 @@
+---
+// DRIFT-GUARD: this file is mirrored inline in
+// .frameworks/frontend/routes/init/SKILL.md (Step 3, File 2 of 7) so a fresh
+// adopter's `/frontend init` can lay it down when this repo's copy is absent.
+// The two copies have no automated sync — any edit here MUST be mirrored there
+// (and vice-versa), or a fresh adoption will scaffold a stale playground. This
+// guard sits INSIDE the `---` frontmatter fence (a `//` comment, not an HTML
+// comment) so it is stripped from the built output rather than rendered.
+//
+// PlaceholderCard — the Astro slot primitive. A parent projects arbitrary
+// children into this component's real named-less <slot>; the component
+// contributes the card chrome. Plain `class="..."` only, one real <slot>,
+// zero client JS — the static subset the visual gate depends on. The
+// surrounding tokens (bg-surface, text-on-surface) resolve through the
+// playground's --sek-* token layer at first paint.
+---
+<main
+  class="max-w-2xl mx-auto rounded-lg border border-gray-200 bg-surface p-6 text-on-surface"
+>
+  <slot />
+</main>

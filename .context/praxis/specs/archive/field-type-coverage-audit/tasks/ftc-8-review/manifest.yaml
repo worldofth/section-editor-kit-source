@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Review prompt adapts phase-review.md: three-section spine preserved verbatim (Section 1 Code Findings / Section 2 Lesson Recommendations / Section 3 Template Catalogue Recommendations). Phase-specific dimensions layered as five appendices after Section 3 per the canonical Phase 4 / Phase 7.5 worked-example pattern: Appendix A Cross-Task Pattern Consistency Audit (ftc-8-1 vs ftc-8-2 structural alignment), Appendix B Kitchen-Sink Coverage Verdict (closes-the-loop with ftc-1-1's coverage table), Appendix C Mu-Plugin Extension Audit (env-gate / idempotency / cross-source parity), Appendix D Reachability-Annotation Audit (structural-gap annotations + in-scope-fix-eligibility), Appendix E Test-Failures-Never-Out-of-Scope Audit (the routine but particularly important Phase 8 check given two large test extensions)."
+    - "Human-decision prompt adapts human-decision.md: three-gate structure preserved intact; phase-8 wording emphasises the cross-task consistency check as the primary signal (more critical here than for single-task phases)."
+    - "Review-fix prompt adopts review-fix.md as-is. Adds explicit note that inline edits to kitchen-sink-{free,premium}.yaml, kitchen-sink.spec.ts (both projects), and wce-e2e-fixtures.php are all inline-eligible. Task-creation route reserved for findings that surface a new follow-up phase (e.g., a regression in a field type's Blade rendering that requires its own task)."
+    - "Documentation prompt adapts documentation/review.md: standard review-task close-out; diagram-evaluation conditional on whether review-fix touched the coverage table or prevention diagram during remediation. Phase 8 doesn't own those diagrams (Phase 10 owns the final coverage-table close-out), so a touch by review-fix is itself a finding-of-the-finding (it suggests Phase 10's responsibilities have been pre-empted)."
+    - "Review task has no static context files — the review subagent reads everything from the spec path + task folder paths it is dispatched against."

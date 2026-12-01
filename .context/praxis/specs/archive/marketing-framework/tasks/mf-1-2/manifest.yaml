@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Evaluator uses the markdown-only variant per the plan's uniform Evaluator Selection decision (2026-07-20)"
+    - "Evaluator Phase Po ACTIVE (project-portable framework deliverable); grep targets authoring-project identifiers with the same scope rules as mf-1-1"
+    - "Generator is general.md reshaped as a static-markdown content brief (bcf-1-2 archetype) — coding disciplines (composer, npm, Playwright, schema pipeline) stripped; SOSTAC×RACE spine content requirements substituted"
+    - "Lesson embedded: three-layered-portability-discipline (prompt directive + brand category donors as canonical placeholder shape + evaluator grep)"

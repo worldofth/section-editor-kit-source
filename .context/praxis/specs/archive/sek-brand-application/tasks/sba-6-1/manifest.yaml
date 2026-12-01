@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/react-island-on-php.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator combines react-island-on-php.md (host-wiring verification knowledge: portal container, enqueue/CSS pipeline, do-not-displace) with refactor.md's cleanup-ledger-as-authorisation-contract (eight live-verified hex rows with per-row dispositions, mirroring sba-5-2's approved shape). The advisory template's six-point creation checklist is inverted into a 'wiring points are DONE — surface, don't rewire' boundary because the islands exist."
+    - "Scope mechanism pre-pinned (pre-pinned-server-side-resolution rationale): extend index.css scoping to a grouped .sek-editor/.sek-admin selector rather than a second scoped stylesheet — evidence: every island page already enqueues the main entry's CSS as a fallback (pro AdminPages.php wp_style_is blocks). Fallback mechanism documented if the grouped form fails to compile."
+    - "Reality corrections baked in as pre-approved: fourth island (sections-list, pa-9.5) in scope; portal-container stray-box artifact (.sek-editor field-edge on empty div) named as a verification target; unscoped wp-overrides input resets named as observe-don't-fix."
+    - "Validations: relative to the plan's validation string, lint and build:free are added and the tasks-index entry was updated to match ([type-check, lint, test, build:free, build:premium, browser]). lint because the task edits .tsx/.css source; build:free because the grouped-selector change to index.css compiles into the free editor bundle too (task-authoring review finding L2) — paired with a free-site editor smoke checkpoint in the evaluator; build:premium remains the island-chunk verification surface."
+    - "Evaluator adds Phase R (residue + scope sweeps incl. compiled-CSS scope check), island-chunk (not main-*) bundle-freshness naming, editor regression smoke scenarios on BOTH sites, and frames the browser pass as assumption A4's learning instrument."
+    - "Documentation uses deviation variant; A4 closure delegated to it with confirm-or-partial routing."

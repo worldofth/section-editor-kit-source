@@ -1,0 +1,23 @@
+label: Feature Layout
+handle: feature-layout-3
+templatePath: blocks.feature-layout-3
+category: content
+icon: layout
+fields:
+  - label: Heading
+    handle: heading
+    type: text
+    description: Feature section heading
+    validation:
+      - type: required
+        message: Heading is required
+
+  - label: Description
+    handle: description
+    type: textarea
+    description: Supporting paragraph text beneath the heading
+
+  - label: Image
+    handle: image
+    type: image
+    description: Featured image displayed alongside the content

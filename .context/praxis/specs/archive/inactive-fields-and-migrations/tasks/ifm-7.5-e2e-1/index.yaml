@@ -1,0 +1,37 @@
+task_id: ifm-7.5-e2e-1
+title: "Playwright regression spec for recursive section-migration descent (carved out of ifm-7.5-1)"
+phase: 7.5
+
+pipeline:
+  - step: generator
+    prompt: generator/prompt.md
+    model: sonnet
+    context:
+      - generator/predecessor-output.md
+      - generator/integration-sites.md
+      - generator/live-fixture.md
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    prompt: evaluator/prompt.md
+    model: sonnet
+    context: []
+    dynamic:
+      handoffs: from:generator
+    handoff: handoffs/evaluator-result.md
+
+  - step: documentation
+    prompt: documentation/prompt.md
+    model: haiku
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

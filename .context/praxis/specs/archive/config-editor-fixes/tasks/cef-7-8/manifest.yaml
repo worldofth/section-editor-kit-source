@@ -1,0 +1,10 @@
+task_id: cef-7-8
+pipeline_base: base/standard-pipeline.yaml
+templates:
+  generator: generator/react-component.md
+  evaluator: evaluator/prompt.md
+  documentation: documentation/standard.md
+customisations:
+  - Generator: adapted react-component.md. Primary concern is live-preview XHR payload construction — when a new section or child is added, the preview request fires with an empty sections[] body, suggesting the mutation state is not yet flushed (or a ref is being read before the state update lands, or the debounce reads stale closure). Generator must identify the XHR trigger path, confirm via DevTools Network + react-devtools, and fix at source rather than adding a delay.
+  - Evaluator: full TS suite + browser. Qualitative review focused on mutation-context-wiring (the add call site must propagate to the preview payload builder) and reconciliation-awareness (the preview read path must see the new entry on the same tick or in a deterministic follow-up).
+  - Documentation: standard variant. Scope is bounded to the preview/mutation wiring path — no design latitude expected unless the generator uncovers a structural issue.

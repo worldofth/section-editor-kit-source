@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md for Phase 4 (Canonical vocabulary + shared assets): the three-section spine is preserved verbatim; Phase-4-specific focus areas (vocabulary <-> kitchen-sink.blade.php data-shape parity; block-12 global-section removal correctness + honest 35-type count + A8 disposition; the fill-stamp fix actually producing outline icons in the emitted sprite + @tabler/icons pinned; demo-image URL determinism via /id/ pinning; convention-doc prescriptiveness + dual-engine parity for Phase 5/6 usability) fold into Section 1 as findings/subsections. A 'Shared-Surface Parity' table (rows: vocabulary data shapes, block-12 field set, icon manifest, demo images, comment convention; columns: source-of-truth vs deliverable) is rendered as a '## Phase 4-Specific Analyses' appendix after Section 3, keeping the spine intact."
+    - "Phase 4 is NOT a spec-designated review trigger (the spec's Review Triggers name after-Phase-3 and after-Phase-6); this is a routine per-phase gate. The review weights correctness of the shared source-of-truth surfaces, since Phases 5/6 inherit any drift baked in here."
+    - "human-decision and review-fix adapt the canonical templates with minimal change; the three-gate structure is intact. review-fix scope note: Phase 4 deliverables are markdown/config/build-script + assets — fixes are doc/manifest/script edits or a design:icons re-run, NOT PHP-suite or browser work (no live UI this phase)."
+    - "documentation uses documentation/review.md (review-pipeline documentation variant): dispositions A8 (block-12 rework, still pending Phase 5 empirical test) and notes A4/A6 groundwork, advances current_phase to 4, and sets next_task to skt-5-1 after a clean review (Phase 5's first task; dependencies skt-1-3, skt-4-1, skt-4-2, skt-4-4 all passed)."

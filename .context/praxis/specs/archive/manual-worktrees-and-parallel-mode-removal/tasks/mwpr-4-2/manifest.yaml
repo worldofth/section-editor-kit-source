@@ -1,0 +1,16 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/skill-implementation.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator: adapted skill-implementation.md for a lesson-deletion workflow (reverse of the canonical write-md-then-edit-index pattern: delete-md-then-edit-index). The two-step discipline stays the same; the direction reverses"
+    - "Generator: reverse-order discipline within index.yaml edits — apply the higher-line entry-removal first (parallel-mode-debt at lines 162-166), then the lower-line entry-removal (worktree-test-sync at lines 96-100), then the line-1 total_lessons decrement. This keeps line anchors stable for each subsequent Edit. The discipline operationalises the prescribed lesson handoff-runtime-read at the intra-file level (a sibling of its more common cross-task application); the lesson ID is cited verbatim in the generator's ### Lessons Applied section, the evaluator's Spot-Check 4 enforces the citation, and the documentation step records [handoff-runtime-read] in the progress entry's lessons_applied field"
+    - "Generator: two static context files — predecessor-output.md (brief mwpr-4-1's deliverable scope and the absence of cross-file integration risk) and lesson-deletion-checklist.md (the four file touches with verbatim anchor blocks and the lessons-compliance.md:31 before/after shape)"
+    - "Generator: lessons-compliance.md:31 replacement (parallel-mode-debt → fixture-isolation-for-round-trip-tests) is pre-validated for fit — fixture-isolation-for-round-trip-tests at weight 5 cites a specific fixture-corruption-via-round-trip-test incident, matching the 'project-historical' framing"
+    - "Generator: cross-grep sanity gate codified — `rg 'parallel-mode-debt|worktree-test-sync' .frameworks/ .context/praxis/lessons/` must return 0 matches in non-archive locations. The generator runs this after edits and cites the result in Acceptance Reasoning"
+    - "Evaluator: prompt-markdown-only.md — validations array is []. Phase Po skipped per the project-bound rationale (lessons + audit categories are project-bound). Phases S, P, Q always-on. Phase A not triggered"
+    - "Evaluator: structural verification confirms two file deletions occurred (ls returns 'No such file' for both lesson files), index.yaml entries are absent (rg returns 0 matches), total_lessons is 46 (rg returns 1 match for '^total_lessons: 46$'), entry count matches (rg -c '^  - id:' returns 46), and lessons-compliance.md:31 references fixture-isolation-for-round-trip-tests (rg returns 1 match)"
+    - "Evaluator: cross-grep gate against parallel-mode-debt|worktree-test-sync references across .frameworks/ and .context/praxis/lessons/ must return 0 in non-archive locations"
+    - "Documentation: standard.md (not deviation.md). Narrow surface (two deletions + two edits); deviation is unlikely. If a deviation surfaces (e.g., the parallel-mode-debt example reference at lessons-compliance.md:31 has drifted or already been replaced), the standard template's deviation section captures it without forking the template"

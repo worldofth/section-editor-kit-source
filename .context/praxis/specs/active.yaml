@@ -1,0 +1,35 @@
+# Active specs index. Each entry points at a spec folder under .context/praxis/specs/<name>/
+# and tracks its current status while the spec is in flight. When a spec completes,
+# move its entry from this file to completed.yaml.
+
+specs:
+  - name: public-source-launch
+    path: .context/praxis/specs/public-source-launch
+    status: draft
+    summary: >
+      Take SEK from quiet to public without wp.org. Separate free and Pro source (free in root src/,
+      Pro TypeScript in root pro/src/, free editor registries that Pro registers into, one premium
+      build). Rename every PHP and PHP-registered identifier from sek to sekeditor (Pro: sekeditorp,
+      SEKEditorPro\) across both plugins, themes, docs and tests. Make the free packager channel-aware
+      (github: Update URI plus a core update_plugins_github.com updater reading an update.json release
+      asset; wporg: neither) and ship free 1.0.1 on the mirror. Publish a fail-closed, re-runnable
+      snapshot of the free source, build tools, sites and praxis records to
+      worldofth/section-editor-kit-source, gated by a privacy scan, ignore-rule parity and a
+      byte-for-byte reproducibility check. Launch both sites (noindex off, Search Console, share
+      previews, source links); DMARC tightened when its reports allow. Six phases. Successor spec:
+      wp.org compliance (database config mode) and submission.
+
+  - name: database-config-mode
+    path: .context/praxis/specs/database-config-mode
+    status: draft
+    summary: >
+      Make SEK work on install with no theme setup, toward wp.org submission. Section and page-type configs
+      stored in SEK's own sekeditor_configs table (hidden/archived statuses, version-keyed upgrade routine),
+      with YAML import (update in place) and one-at-a-time export, alongside theme configs when .sek.yml
+      exists. Instances carry a source flag with symmetric automatic rebinding and a manual switch; theme
+      page types win and archive database copies. Render from saved data only (correcting render-time
+      config reads) with a shape-based fallback renderer and @plugin/ template paths. A Section Pages
+      CPT with block-theme and classic templates, examples imported on first activation, an example-CSS
+      toggle, theme-writing workarounds removed, a Customizer-style preview that works on block themes,
+      Pro made source-aware, docs reframed database first. Ends with 1.1.0 released and the wp.org build
+      ready to submit. Follows public-source-launch.

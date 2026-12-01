@@ -1,0 +1,176 @@
+---
+// Starter kit (/starter-kit) - variant-c reproduction (ms-3-2). Composes the
+// Phase-2 elements library under the shared BaseLayout: SiteHeader,
+// StarterKitHero, the LivePreview media section, one unified CardGrid reused
+// three times with different Card content/fill data, a page-owned two-column
+// connective row, ConvertBand, and Footer.
+//
+// Lifted from
+// playground/src/pages/website/pages/starter-kit/designs/variant-c.astro,
+// dropping the static-subset artefacts BaseLayout now owns: the
+// `<!doctype>`/`<head>` shell, the Google-Fonts `@import`, and the
+// `playground.css` import (BaseLayout's own <body> already carries the
+// bg-surface/text-on-surface/font-family/font-size chrome, per ms-3-1's
+// Deviation 1).
+//
+// This route's name is the Download-CTA destination the rest of the site
+// points at (ms-3-1's Footer "Get the starter kit" button, SiteHeader's own
+// CTA) - this page's own in-site/external links (the "After you install" /
+// "Just want the plugin?" row below, the footer) are threaded by ms-3-3; the
+// two Download Buttons ON this page (StarterKitHero, ConvertBand) carry the
+// first-party kit ZIP path - see those files' header comments.
+//
+// PLUGIN COPY (gl-4-1): the kit is two themes that run on the SEK plugin, which
+// is a separate download; nothing here says the kit installs it. The plugin
+// card, the three steps and the "Just want the plugin?" row follow
+// PLUGIN_SOURCE (src/config/features.ts), with both branches inline so the
+// voice gate scans both; every plugin download link goes through
+// pluginDownloadUrl (src/config/urls.ts). The plugin's own lighter path is its
+// Install demo sections starter, documented at ${docsUrl}/getting-started/demo-sections/.
+//
+// No screenshot conversion needed here: the source's one framed screenshot
+// (the mid-edit editor shot) is already handled by LivePreview.astro
+// (ms-2-5), which emits only its own Lightbox trigger button - this page
+// mounts no Lightbox (BaseLayout provides the one shared dialog,
+// ms-2-review M1).
+import BaseLayout from '../layouts/BaseLayout.astro'
+import SiteHeader from '../components/sections/SiteHeader.astro'
+import ArrowLink from '../components/elements/ArrowLink.astro'
+import StarterKitHero from '../components/sections/StarterKitHero.astro'
+import LivePreview from '../components/sections/LivePreview.astro'
+import CardGrid from '../components/sections/CardGrid.astro'
+import Card from '../components/elements/Card.astro'
+import ConvertBand from '../components/sections/ConvertBand.astro'
+import Footer from '../components/sections/Footer.astro'
+import { docsUrl, pluginDownloadUrl } from '../config/urls'
+import { PLUGIN_SOURCE } from '../config/features'
+---
+
+<BaseLayout
+  title="Starter kit - Section Editor Kit"
+  description="Download the starter kit, add the SEK plugin, and SEK is running in a real WordPress theme, with example sections composed onto a page you can read, edit, and build on."
+  ogImage="/og/starter-kit.png"
+  softwareApplication
+>
+  <SiteHeader />
+
+  <main id="main">
+
+  <!-- 1. HERO - F5 split variant (components/sections/StarterKitHero.astro) -->
+  <section class="section">
+    <StarterKitHero />
+  </section>
+
+  <!-- 1b. SEE IT IN THE EDITOR - LivePreview: framed mid-edit screenshot + edit/render annotation,
+       on the plain surface band so it flows out of the hero. -->
+  <section class="section">
+    <LivePreview />
+  </section>
+
+  <!-- 2. WHAT YOU GET - CardGrid (F4) + light Cards; band sets tint + light card-fill data -->
+  <section class="section background-strip bg-[var(--sek-color-surface-variant)] [--sek-card-surface:var(--sek-color-surface)]">
+    <CardGrid>
+      <Fragment slot="eyebrow">What you get</Fragment>
+      <Fragment slot="heading">A theme already wired for SEK, and yours from the first commit.</Fragment>
+      <Fragment slot="cards">
+        <Card>
+          <Fragment slot="title">A wired theme</Fragment>
+          <Fragment slot="body">A theme already set up for SEK, running in production, not a sandbox.</Fragment>
+        </Card>
+        <Card>
+          <Fragment slot="title">Example section types</Fragment>
+          <Fragment slot="body">A handful of sections, each a YAML config plus a template in the theme (Blade in one kit theme, plain PHP in the other), to read and adapt.</Fragment>
+        </Card>
+        <Card>
+          <Fragment slot="title">{PLUGIN_SOURCE === 'github' ? 'The plugin, from GitHub' : 'The plugin, from wp.org'}</Fragment>
+          <Fragment slot="body">{PLUGIN_SOURCE === 'github' ? 'A free, separate download from the GitHub release, which the kit runs on. The theme and its sections are version-controlled and yours from the first commit.' : 'A free, separate download the kit runs on. The theme and its sections are version-controlled and yours from the first commit.'}</Fragment>
+        </Card>
+      </Fragment>
+    </CardGrid>
+  </section>
+
+  <!-- 3. HOW IT WORKS: the plugin, then a kit theme, then the demo content - same CardGrid + warm numbered Cards; band sets warm card-fill data -->
+  <section class="section [--sek-card-surface:var(--sek-color-surface-variant)]">
+    <CardGrid>
+      <Fragment slot="eyebrow">How it works</Fragment>
+      <Fragment slot="heading">{PLUGIN_SOURCE === 'github' ? 'Two downloads, three moves.' : 'The plugin, the kit, then your own sections.'}</Fragment>
+      <Fragment slot="cards">
+        <Card>
+          <Fragment slot="badge"><span class="mb-4 flex h-9 w-9 items-center justify-center rounded-full bg-[var(--sek-color-secondary-container)] text-[length:var(--sek-font-size-sm)] font-semibold text-[color:var(--sek-color-on-secondary-container)]">1</span></Fragment>
+          <Fragment slot="title">Install the plugin</Fragment>
+          <Fragment slot="body">{PLUGIN_SOURCE === 'github' ? <>Download <code class="font-[family-name:var(--sek-font-family-mono)] text-[0.95em]">section-editor-kit.zip</code> from the latest GitHub release and upload it under Plugins in WordPress. <a href={`${docsUrl}/getting-started/download/`} class="underline decoration-[var(--sek-color-outline)] underline-offset-4">The docs walk through it.</a></> : <>Install Section Editor Kit from WordPress.org under Plugins, then Add Plugin. The kit is a theme that runs on it.</>}</Fragment>
+        </Card>
+        <Card>
+          <Fragment slot="badge"><span class="mb-4 flex h-9 w-9 items-center justify-center rounded-full bg-[var(--sek-color-secondary-container)] text-[length:var(--sek-font-size-sm)] font-semibold text-[color:var(--sek-color-on-secondary-container)]">2</span></Fragment>
+          <Fragment slot="title">Add a kit theme</Fragment>
+          <Fragment slot="body">Download the kit, copy one of its two themes into your themes folder, and activate it (the Sage theme needs <code class="font-[family-name:var(--sek-font-family-mono)] text-[0.95em]">composer install</code> first; the README has the steps). Import the demo content and the example sections are composed onto a real page.</Fragment>
+        </Card>
+        <Card>
+          <Fragment slot="badge"><span class="mb-4 flex h-9 w-9 items-center justify-center rounded-full bg-[var(--sek-color-secondary-container)] text-[length:var(--sek-font-size-sm)] font-semibold text-[color:var(--sek-color-on-secondary-container)]">3</span></Fragment>
+          <Fragment slot="title">Edit or define your own</Fragment>
+          <Fragment slot="body">Each section is a config plus a template in the theme, in git, yours to edit or define your own from.</Fragment>
+        </Card>
+      </Fragment>
+    </CardGrid>
+  </section>
+
+  <!-- 4. WHY START HERE - same CardGrid + light Cards; band sets tint + light card-fill data -->
+  <section class="section background-strip bg-[var(--sek-color-surface-variant)] [--sek-card-surface:var(--sek-color-surface)]">
+    <CardGrid>
+      <Fragment slot="eyebrow">Why start here</Fragment>
+      <Fragment slot="heading">A real theme, in your repo, nothing locked.</Fragment>
+      <Fragment slot="cards">
+        <Card>
+          <Fragment slot="title">Version-controlled and yours</Fragment>
+          <Fragment slot="body">The kit's sections live in your repo, reviewable in a pull request, portable across sites.</Fragment>
+        </Card>
+        <Card>
+          <Fragment slot="title">A real theme, not a demo sandbox</Fragment>
+          <Fragment slot="body">You're seeing how SEK works in production, not a marketing mock.</Fragment>
+        </Card>
+        <Card>
+          <Fragment slot="title">Nothing locked</Fragment>
+          <Fragment slot="body">Read the config, change a field, define your own section from the example.</Fragment>
+        </Card>
+      </Fragment>
+    </CardGrid>
+  </section>
+
+  <!-- 5 + 6. AFTER INSTALL + PLUGIN-ONLY off-ramp - two-column row (page-owned connective tissue,
+       no shared section base; no entrance motion in source). ms-3-3 threads both: "Compare free
+       and paid" is an in-site relative route, the plugin link routes through the
+       shared pluginDownloadUrl export (src/config/urls.ts). -->
+  <section class="section">
+    <div class="mx-auto grid max-w-6xl items-stretch gap-6 px-6 md:grid-cols-2">
+      <div class="h-full rounded-[4px] border border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-surface-variant)] p-8">
+        <h2 class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-lg)] font-semibold">After you install</h2>
+        <p class="mt-3 text-[length:var(--sek-font-size-sm)] leading-relaxed text-[color:var(--sek-color-on-surface-variant)]">Once it's running, the docs carry the install how-to and defining your first section from scratch.</p>
+        <ArrowLink href={docsUrl} class="mt-5 text-primary">Read the docs</ArrowLink>
+      </div>
+      <div class="h-full rounded-[4px] border border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-surface-variant)] p-8">
+        <h2 class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-lg)] font-semibold">Just want the plugin?</h2>
+        <p class="mt-3 text-[length:var(--sek-font-size-sm)] leading-relaxed text-[color:var(--sek-color-on-surface-variant)]">{PLUGIN_SOURCE === 'github' ? 'Run it on its own without the theme: download it from the GitHub release.' : 'Run it on its own without the theme: install it directly from wp.org.'} Its own lighter path is Install demo sections, which adds two example sections and a demo page to a classic theme and can be removed again. Or compare the free and paid tiers first.</p>
+        <div class="mt-5 flex flex-wrap gap-6 text-[length:var(--sek-font-size-sm)] font-medium">
+          <a href="/compare/" class="text-[color:var(--sek-color-on-surface-variant)] underline decoration-[var(--sek-color-outline)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:text-on-surface">Compare free and paid</a>
+          <a href={`${docsUrl}/getting-started/demo-sections/`} class="text-[color:var(--sek-color-on-surface-variant)] underline decoration-[var(--sek-color-outline)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:text-on-surface">How Install demo sections works</a>
+          <a href={pluginDownloadUrl} class="text-[color:var(--sek-color-on-surface-variant)] underline decoration-[var(--sek-color-outline)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:text-on-surface">{PLUGIN_SOURCE === 'github' ? 'Get the plugin from GitHub' : 'Get the plugin on wp.org'}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FINAL CTA - F2 variant convert band (components/sections/ConvertBand.astro) -->
+  <section class="section">
+    <ConvertBand />
+  </section>
+
+  </main>
+
+  <!-- FOOTER - F1 shared base (components/sections/Footer.astro); starter-kit projects its exit links -->
+  <Footer>
+    <Fragment slot="links">
+      <a href="/compare/" class="underline decoration-[var(--sek-color-outline)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:decoration-[var(--sek-color-surface)]">Compare free and paid</a>
+      <a href={docsUrl} class="underline decoration-[var(--sek-color-outline)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:decoration-[var(--sek-color-surface)]">Read the docs</a>
+    </Fragment>
+  </Footer>
+</BaseLayout>

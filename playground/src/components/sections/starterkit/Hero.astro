@@ -1,0 +1,23 @@
+---
+// S1 — showcase Hero (starterkit). Extracted from the pinned page design
+// showcase-page-01 (variant-b "editorial"). Full-bleed cream band, split
+// text-left / image-right: eyebrow + Bitter display headline + Manrope intro +
+// one dark pill primary CTA. Renders field output for text / wysiwyg / image /
+// link / icon / block-padding / hidden(anchor). Copy is baked (single-use
+// showcase section). Neutrals-only warm ramp; radius on the sek 0/2/4/pill
+// scale; pill reserved for the one primary action. Tokens resolve through the
+// importing page's playground.css; Bitter/Manrope load via the importing page's
+// @import. Static subset only: plain class, real <slot>, no className/
+// class:list/{expr}/client:*.
+---
+<section id="hero" class="bg-surface">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-8 py-28 md:grid-cols-[1.1fr_1fr]">
+    <div>
+      <p class="text-[length:var(--sek-font-size-xs)] font-semibold uppercase tracking-[0.18em] text-[color:var(--sek-color-on-surface-variant)]">Web studio</p>
+      <h1 class="mt-5 font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-4xl)] font-semibold leading-[1.05]">We build WordPress sites that outlast their launch.</h1>
+      <p class="mt-6 max-w-md text-[length:var(--sek-font-size-lg)] leading-relaxed text-[color:var(--sek-color-on-surface-variant)]">Fieldwork is a small Roots and Sage studio. We design, build, and hand over sites the people who run them can actually keep using.</p>
+      <a href="#" class="mt-8 inline-block rounded-full bg-on-surface px-7 py-3 text-[length:var(--sek-font-size-md)] font-semibold text-surface">See our work</a>
+    </div>
+    <div class="flex h-80 w-full items-center justify-center rounded-[4px] bg-[var(--sek-color-surface-variant)] text-[length:var(--sek-font-size-xs)] text-[color:var(--sek-color-on-surface-variant)]">[ backdrop image ]</div>
+  </div>
+</section>

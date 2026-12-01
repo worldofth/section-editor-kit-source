@@ -1,0 +1,17 @@
+# Review Fix — ds-2-review: Phase 2 (IA + navigation shell)
+
+You remediate the approved findings from the Phase 2 review. Follow `.context/praxis/templates/review/review-fix.md` in full. This prompt supplies the phase context and the one scoping note specific to this pipeline.
+
+- Review report: `.context/praxis/specs/docs-site/reviews/phase-2-review.md`.
+- Spec name: `docs-site`. Spec path: `.context/praxis/specs/docs-site`. Phase: `2`.
+- Config: `.context/praxis/config/commands.json`.
+
+**Scope is already decided — do not re-ask the human.** The human-decision step ran before you and recorded the scoping (which code findings to fix, which lesson and template recommendations to Approve/Modify/Skip) in the human-decision handoff the orchestrator passes you alongside the review handoff. There is a known drift between this template's original assumption (that review-fix scopes with the human itself) and the actual pipeline (the human-decision step owns scoping). Honour the recorded decisions from the human-decision handoff; do NOT re-run the "present findings / ask what to fix" dialogue. Present a brief confirmation of the recorded scope, then execute.
+
+Choose the inline path vs task-creation path per the base template's complexity thresholds. Phase 2's findings, if any, are likely small and contained (a sidebar entry with no backing stub or an orphan stub, a missing dev/editor fork label, a missing or mechanics-leaking Premium badge/aside, a sidebar API key that does not exist in Starlight 0.42, a demo page at a `_`-prefixed non-routed slug, a component placed in routed content space), which favours the inline path — but defer to the template's thresholds if the scope is larger.
+
+For any code fix, replace the problematic code rather than adding a workaround alongside it. If you touch the sidebar or any stub, keep ds-2-1's and ds-2-2's file ownership intact — do not let a fix collapse the two siblings' separation (the sidebar and its native badges are ds-2-1's `astro.config.mjs`; the in-content marker is ds-2-2's `src/components/`). After fixes, re-run the validation gate: any change to `docs-site/` content/config needs `cd docs-site && npm run build` (run `cd docs-site && npm install` first if `node_modules` is absent). If your fix changes the shell after the phase review already recorded gate results, re-run `docs-build` rather than assuming "green at HEAD" still holds. When a fix touches the tier-label wording, re-run the leakage grep from the review prompt's focus area 5 to confirm no mechanics wording remains.
+
+Apply approved lesson-index edits and template-catalogue edits inline regardless of the code-fix path (they are metadata edits). If you add/rename/remove any file under `templates/`, update `templates/composition-diagram.md` in the same pass.
+
+Do NOT write the progress session yourself. In this pipeline the downstream documentation step (`documentation/prompt.md`, using `templates/documentation/review.md`) is the single, canonical writer of the review task's `type: review-fix` progress session and the sole updater of task status and the progress index — the base review-fix template predates that step and assumes it writes its own session, but here that would create a duplicate. Record what you changed (findings fixed / deferred / skipped, files touched, validation re-run results) in your review-fix handoff instead; the documentation step reads that handoff to compose the session. Recommend a re-review after fixes land.

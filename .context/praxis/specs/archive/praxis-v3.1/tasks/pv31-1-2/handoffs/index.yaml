@@ -1,0 +1,44 @@
+entries:
+  - step: generator
+    file: generator-result.md
+    status: complete
+    context_stats:
+      tokens_used: 71315
+    timestamp: 2026-04-03T11:15:00Z
+
+  - step: evaluator
+    file: evaluator-result.md
+    status: complete
+    next_step: generator
+    context_stats:
+      tokens_used: 50128
+    timestamp: 2026-04-03T11:30:00Z
+
+  - step: generator
+    file: generator-result.md
+    status: complete
+    context_stats:
+      tokens_used: 87329
+    timestamp: 2026-04-03T11:45:00Z
+
+  - step: evaluator
+    file: evaluator-result.md
+    status: complete
+    next_step: generator
+    context_stats:
+      tokens_used: 43317
+    timestamp: 2026-04-03T12:00:00Z
+
+  - step: generator
+    file: generator-result.md
+    status: complete
+    context_stats:
+      tokens_used: 36124
+    timestamp: 2026-04-03T12:15:00Z
+
+  - step: evaluator
+    file: evaluator-result.md
+    status: complete
+    context_stats:
+      tokens_used: 43568
+    timestamp: 2026-04-03T12:30:00Z

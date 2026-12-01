@@ -1,0 +1,70 @@
+task_id: e2e-7.6-review
+created: 2026-05-09T23:00:00Z
+
+base_pipeline_template: review-pipeline.yaml
+
+review_template: phase-review.md
+documentation_template: standard.md
+
+template_approach: adapting
+
+customisations:
+  - section: review
+    notes: |
+      Adapted templates/review/phase-review.md for Phase 7.6's small carve-out (3
+      implementation tasks + this review). The Phase 7.6-specific concerns appendix
+      focuses on: A10 closure verification (Confirmed vs Invalidated), C3 + C4 closure
+      verification (Chain 4.4 exists; audit-procedure has bundle-rebuild step), the
+      5-site --output sweep verification, and predecessor-pattern reuse (Chain 4.4
+      reusing Chain 4.3's helpers + corrections directly). Reviewer must dispatch
+      kitchen-sink independently and write to BOTH reviews/phase-7.6-review.md AND
+      handoffs/review-result-1.md to avoid the Phase 7.5 review's missing-doc bug.
+
+  - section: human-decision
+    notes: |
+      Three-decision spine per the parent template, with Decision 1 framed around
+      A10 outcome:
+      - If CAUGHT, default verdict is APPROVE.
+      - If MISSED, default verdict is REQUEST_CHANGES (for Phase 8 task scaffolding),
+        NOT BLOCK (the task itself was procedurally correct).
+      Decision 2 (lessons) and Decision 3 (templates) default to Skip All for Phase 7.6
+      — Phase 8's e2e-8-1 captures lessons from phases 1–7.6 in one pass.
+
+  - section: review-fix
+    notes: |
+      Adapted templates/review/review-fix.md. The semantic-drift note about
+      human-decision handling scoping (vs review-fix re-asking) carries forward.
+      Phase 7.6-specific adaptation: the "third MISSED → don't auto-extend" rule
+      means review-fix should NEVER scaffold a Phase 7.7 carve-out; instead, route
+      to Phase 8 architectural review (which is itself conversational task creation,
+      flagged for the human, not autonomous).
+
+  - section: documentation
+    notes: |
+      Standard documentation flow. Verifies the review file lives in BOTH
+      reviews/phase-7.6-review.md AND tasks/e2e-7.6-review/handoffs/review-result-1.md
+      (closes the Phase 7.5 missing-doc gap). Updates current_phase from 7.6 to 8
+      and next_task to e2e-8-1 (sequential).
+
+context_files: []
+
+predecessor_tasks:
+  - e2e-7.6-1   # audit-procedure update (verify bundle-rebuild step landed)
+  - e2e-7.6-2   # Chain 4.4 author (verify Chain 4.4 exists and exercises else branch)
+  - e2e-7.6-3   # audit re-run (verify A10 status reflects verdict)
+
+scope_boundaries:
+  - "MAY apply inline fixes to spec.md (A10 row), .context/praxis/templates/, .context/praxis/lessons/, kitchen-sink spec files (refactor only if approved by human-decision)"
+  - "MAY scaffold Phase 8 task index entries (NOT folders) if approved by human-decision"
+  - "MUST NOT modify Phase 7.6 implementation handoffs (audit trail preservation)"
+  - "MUST NOT auto-extend Phase 7.6 if A10 was MISSED (per the third-MISSED rule)"
+  - "MUST NOT autonomously invoke create-tasks for Phase 8 architectural review (conversational task creation)"
+
+acceptance_criteria:
+  - "Phase 7.6 implementation tasks (e2e-7.6-1, e2e-7.6-2, e2e-7.6-3) all status: passed"
+  - "spec.md row A10 reflects e2e-7.6-3 audit verdict (Confirmed if CAUGHT; Invalidated with new finding if MISSED)"
+  - "C3 closed: Chain 4.4 exists in both kitchen-sink spec files; targeted dispatch passes on current correct source"
+  - "C4 closed: playwright-deliberate-regression-audit.md template has Preconditions section + bundle-rebuild step (Step 2.5)"
+  - "5-site --output sweep returns zero matches in .context/praxis/templates/ and .frameworks/praxis/"
+  - "Review file lives in BOTH reviews/phase-7.6-review.md AND tasks/e2e-7.6-review/handoffs/review-result-1.md"
+  - "current_phase advanced from 7.6 to 8; next_task set to e2e-8-1"

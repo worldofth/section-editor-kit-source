@@ -1,0 +1,15 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review-fix step declares dynamic handoffs: all (departure from the template's historical from:review) so the human-decision scoping arrives mechanically — the settled spec convention since mf-2-review; inline comment in index.yaml"
+    - "Appendix C realises the spec's named post-Phase-4 review trigger (A1: instance grammar in the completeness model) as a first-class analysis with an explicit disposition recommendation line the human ratifies — mirrors mf-3-review's Appendix C shape for A2"
+    - "human-decision extends the three-gate template with a mandatory A1 ratification call in the Decision 1 response format (mirrors mf-3-review's A2 ratification mechanism)"
+    - "documentation Step 4a writes the ratified A1 disposition into spec.md's AVL on both APPROVE and REQUEST_CHANGES paths, with a no-ratification-recorded fallback leaving the row untouched; A5 evidence recorded without closure (Phase 8 is A5's instrument)"
+    - "Review prompt dispositions the standing mf-2-review L1 note (conversion-hub no-hard-gate, carried as Phase-4-runner context through the Phase 3 session) against the runner's landed gate-posture prose — close or re-carry explicitly"
+    - "Validation Results table adapted to N/A — markdown-only phase, validations []; the verification surface is the appendix grep suite (established mf-2/mf-3 convention)"
+    - "documentation step model raised haiku → sonnet (phase-authoring review fix, 2026-07-21): this doc step carries the phase's most consequential documentation action — transcribing the human-ratified A1 disposition into spec.md's AVL with git-diff verification — following the mf-1-3 precedent of raising the doc model when the step's workload is load-bearing"

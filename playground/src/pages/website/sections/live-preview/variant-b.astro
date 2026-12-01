@@ -1,0 +1,35 @@
+---
+// DIRECTION CONTRACT — website/starter-kit — section "live-preview" — variant B (in-box annotated)
+// thesis: The storyteller read. Centre a short intro over a large framed MID-EDIT editor
+//         screenshot on a tinted band, then annotate the split with two on-token pills — the
+//         Hero headline being typed on the left, the same words rendering live on the right —
+//         so the single frame narrates the causal edit->render link. The annotation is the
+//         composed moment, and the mid-edit capture makes the link causal rather than spatial.
+// budget-profile:
+//   color-strategy:          considered   (neutrals + primary accent; brand-anchor / lavender pills for the annotation)
+//   typographic-expression:  considered   (two-tier display/body split, centred)
+//   depth-materiality:       considered   (4px radius, shadow-lg frame, pill annotations layered over it)
+//   motion:                  considered   (entrance fade-up on the sek ladder, reduced-motion honoured)
+//   delight:                 considered   (the two-pill annotation naming the panes — one composed moment)
+// variant-basis: in-box
+// Isolation render: wraps the shared LivePreview section in a tinted band (the composing context
+// sets the band, like CardGrid). Static subset: plain class, real markup, no className/{expr}/client:*.
+import '../../../../../playground.css'
+import LivePreview from '../../../../components/sections/LivePreview.astro'
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <style is:inline>@import url('https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap');</style>
+    <title>starter-kit · live-preview — variant B (in-box annotated)</title>
+  </head>
+  <body class="bg-surface text-on-surface text-[length:var(--sek-font-size-md)]">
+    <section class="section">
+      <LivePreview />
+    </section>
+  </body>
+</html>

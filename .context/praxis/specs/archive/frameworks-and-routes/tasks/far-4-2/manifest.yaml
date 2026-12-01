@@ -1,0 +1,10 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Adapted general.md lightly: substituted task-specific guidance (replace placeholder line, add Bootstrap group preamble, match existing entry shape) and added explicit handoff-runtime-read directive — the placeholder line position can drift if any prior edit has happened, so the generator must read both files at runtime rather than trusting line numbers in the prompt."
+    - "Adapted evaluator/prompt.md: stripped all mechanical checks (markdown-only edit, no runtime). Substituted a three-phase qualitative assessment — diff scope (only routes.md modified, only the placeholder block + Bootstrap group preamble changed), entry quality (matches existing entry shape, includes trigger phrases, link path correct), and stale-path sweep (no .claude/ leak introduced)."
+    - "No static context files. The generator reads frameworks/praxis/routes.md and frameworks/praxis/routes/init/SKILL.md (far-4-1's output) at runtime. The task is too small to justify static-context overhead."

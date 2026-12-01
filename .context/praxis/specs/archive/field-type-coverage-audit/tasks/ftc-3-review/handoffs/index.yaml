@@ -1,0 +1,24 @@
+entries:
+  - step: review
+    iteration: 1
+    file: review-result-1.md
+    status: complete
+    verdict: approve
+    timestamp: 2026-05-26T11:23:23Z
+  - step: human-decision
+    iteration: 1
+    file: human-decision-result.md
+    status: complete
+    verdict: code-skip-lessons-approve-templates-approve
+    timestamp: 2026-05-26T11:29:57Z
+  - step: review-fix
+    iteration: 1
+    file: review-fix-result-1.md
+    status: complete
+    verdict: applied
+    timestamp: 2026-05-26T16:00:00Z
+  - step: documentation
+    iteration: 1
+    file: documentation-result-1.md
+    status: complete
+    timestamp: 2026-05-26T11:40:18Z

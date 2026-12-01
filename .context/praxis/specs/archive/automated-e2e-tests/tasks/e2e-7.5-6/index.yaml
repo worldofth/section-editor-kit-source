@@ -1,0 +1,33 @@
+task_id: e2e-7.5-6
+title: "Re-run e2e-7-2 audit: re-introduce pa-8.5-2 via surgical Edit fallback, dispatch full kitchen-sink, verify catch within one run on Chain 4.3 or Chain 5; restore byte-identical; update spec.md A10 from Invalidated to Confirmed"
+phase: 7.5
+
+pipeline:
+  - step: generator
+    prompt: generator/prompt.md
+    model: sonnet
+    context:
+      - generator/audit-procedure.md
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    prompt: evaluator/prompt.md
+    model: sonnet
+    dynamic:
+      handoffs: from:generator
+    handoff: handoffs/evaluator-result.md
+
+  - step: documentation
+    prompt: documentation/prompt.md
+    model: haiku
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

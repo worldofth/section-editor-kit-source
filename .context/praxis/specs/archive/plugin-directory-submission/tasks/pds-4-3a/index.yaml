@@ -1,0 +1,43 @@
+task_id: pds-4-3a
+title: "Demo importer stores image fields as {id,url,alt,thumbnail} (the editor's shape), unblocking the pds-4-3 screenshot-1 retake"
+phase: 4
+
+# Inserted mid-phase by the orchestrator at the maker's direction (2026-10-06):
+# the pds-4-3 visual-approval gate found screenshot-1's Backdrop Image field empty.
+# Maker decision: option B. The importer, not the field, changes; the
+# {id,url,alt,thumbnail} shape is the canonical stored image shape by design
+# (it keeps templates free of ad-hoc attachment lookups).
+
+pipeline:
+  - step: generator
+    optional: false
+    model: opus
+    prompt: generator/prompt.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    optional: false
+    model: sonnet
+    prompt: evaluator/prompt.md
+    context: []
+    dynamic:
+      handoffs: from:generator
+    handoff: handoffs/evaluator-result.md
+
+  - step: documentation
+    optional: false
+    model: sonnet
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

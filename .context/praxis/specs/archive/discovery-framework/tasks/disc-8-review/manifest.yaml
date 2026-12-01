@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Adapted phase-review.md for Phase 8's integration character: Phase 8 is the framework's terminal implementation phase (orchestrator + end-to-end audit). Every prior skill is exercised by disc-8-2's audit; the review's analysis dimensions emphasise integration verification, lesson-alignment across all phases (since Phase 8 is the last accumulation point before the full-spec review in Phase 999), and Assumption Validation Log status sweep (rows A3, A4 still Pending; the audit may surface evidence to refine them)."
+    - "Adapted human-decision.md verbatim — the template's three-decision-gate structure (code findings, lessons, template catalogue) lands without changes. Phase 8's review is the last opportunity to consolidate template catalogue patterns observed across all phases; the catalogue-recommendations decision gate is meaningful here in a way it would not be for an early phase."
+    - "Adapted review-fix.md verbatim — the template's inline-vs-task-creation-vs-sub-phase decision tree is generic and applies cleanly. Any Phase 8 sub-phase would be 8.5 (e.g., to remediate substantive integration findings before the full-spec review fires)."
+    - "Documentation template is documentation/review.md (review pipeline shape) — uses review_handoff, human_decision_handoff, review_fix_handoff, task_status_intent context fields rather than the standard.md or deviation.md context contract."

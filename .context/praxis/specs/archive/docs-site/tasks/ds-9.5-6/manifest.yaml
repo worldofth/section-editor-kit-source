@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "generator/general.md reshaped as a product-docs/content brief: embed manifest screenshots into their consumedBy pages (dev track defining-sections/*, reference/*, schema-evolution/mass-migration, and the premium admin shots) with explanatory surrounding prose, verified against a green docs-build."
+    - "Load-bearing lesson enumerate-then-reconcile-for-completeness-contracts: the manifest consumedBy is a two-way index — every in-scope shot embedded on each consumedBy page and consumedBy reconciled to reality. A KNOWN reconciliation is pinned: the field-ux-{post-object,wysiwyg,select} shots' consumedBy names reference/field-types/<type> routes that DO NOT EXIST (only reference/field-types-catalogue.mdx exists); reconcile those stale routes onto reference/field-types-catalogue. capture-evidence-verified-not-re-run-for-asset-gates: the browser gate is a recorded render road-test the evaluator verifies. Premium shots' prose stays product-tier-label-only."
+    - "Empty context[] + annotated runtime-read list: the manifest, the in-scope pages, and the ds-9.5-4 generator-result handoff (confirm premium-section-usage-list is now populated, premium-global-sections-list exists). Read live. Runs AFTER ds-9.5-5, so reads the live post-9.5-5 manifest."
+    - "Manifest ownership rule: this task updates consumedBy only for pages in its own tracks (defining-sections/*, reference/*, schema-evolution/*, premium admin pages); ds-9.5-5 owns editing/getting-started/core-concepts and runs first. Evaluator = Isolated Sub-Package Profile (docs-build) + render evidence-verify + enumerate-then-reconcile audit including the field-ux route reconciliation."
+    - "documentation/deviation.md: the stale field-ux consumedBy reconciliation is a finding-corrects-assumption record."

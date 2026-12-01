@@ -1,0 +1,17 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/php-evaluator.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator is driven by the frozen pcp-baseline.md (pds-1-1) and must runtime-read pds-1-1/1-2/1-3 generator results (pds-1-3 edits AssetLoader.php first)."
+    - "Plan corrections: guard sweep uses `rg --files-without-match` (the plan's `rg -L` is follow-symlinks); json_encode sites located by identifier (lines drifted; no json_encode at PreviewController:320); the urldecode($_GET) reads are judged against their urlencode-once builders (double decode)."
+    - "phpcs:ignore precedent taken from production code (PRO/includes/GlobalSectionsTable.php) rather than the plan's test-file citation; annotations must name the baseline-reported sniff and a true safety reason, line-scoped only."
+    - "Conditional bootstrap-global rename (only on a plugin_repo ERROR) with a reader sweep across both plugins, themes and mu-plugins; theme-facing function renames escalate to the human."
+    - "sweep-table-in-handoff applied with the pinned verbatim header, column semantics mapped to baseline rows; rows also cover pds-1-2/1-3-owned baseline IDs."
+    - "Evaluator: php-evaluator.md (baseline-pass exception overridden); php-test + check-pot; bespoke guard/error_log sweeps, independent Plugin Check re-run against the baseline, sweep-table ID-set diff, annotation hygiene; qualitative review uses the template's security dimensions with honesty checks on every annotation."
+    - "Documentation: deviation.md (broad scope, judgement-heavy, possible rename); A6 left Pending with dev-tree evidence noted for pds-5-2."
+    - "Post-review (R3, fix all): dependencies widened to [pds-1-1, pds-1-2, pds-1-3]; escalate:human rows are carried as escalated sweep rows and recorded as deviations while the rest of the sweep completes, and the evaluator accepts them only under those conditions; runnable commands use full paths; the emitCollisionWarning docblock is updated with the error_log removal; the documentation session type falls back to standard when there are no deviations."
+    - "Why generator/general.md rather than generator/audit-driven-coordinated-fix.md (whose selection rule, a scope read at runtime from a prior audit, superficially fits): the baseline is a single frozen tool report with a closed disposition set, not a multi-agent audit with finding files and verifier outcomes, and pds-1-4 cannot no-op or halt (pds-1-1 guarantees at least the 29 guard insertions and the known items). The audit template's halt/no-op branches therefore have nothing to act on, and the per-site security judgement lives in general.md + php-evaluator dimensions. The plan also chose general.md."
+    - "Second post-review (re-review, fix all): make make-pot after the guards (they shift .pot #: line references) with a reference-only diff check in generator and evaluator; skip legitimised for WARNING rows only (closes a warning-level loop sibling to escalate:human); json_encode discovery command uses the full path; escalated rows recorded as pre_approved, budget_counted false."

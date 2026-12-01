@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Encoded the planner-flagged @playwright/test vs bare playwright divergence inline in the generator prompt so the generator does not re-discover it at runtime"
+    - "Generator prompt instructs the side-effect step `npx playwright install chromium` to populate the shared ~/.cache/ms-playwright/ cache; treated as deliverable, not validation"
+    - "Evaluator prompt strips Phase 2 (Browser Testing) entirely (browser not in validations) and adds a Phase 1-Specific Verification block running rg -F against both vite.config.ts and playwright.config.ts for '.claude/parallel-worktrees/**' — empty match on either is a hard finding"
+    - "Evaluator prompt adds a Phase-2 scope-boundary check (setup-* projects and storageState wiring belong to e2e-2-1; presence here is a finding)"
+    - "Lesson parallel-mode-debt-vitest-globs encoded as a structural two-touchpoint directive (add exclude to BOTH vite + playwright configs; quote both lines verbatim in handoff)"

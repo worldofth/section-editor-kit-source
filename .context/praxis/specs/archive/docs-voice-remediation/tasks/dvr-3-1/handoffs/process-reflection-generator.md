@@ -1,0 +1,12 @@
+agent_step: generator
+predecessor_reads: []
+tool_friction:
+  - pattern: "Bash ANSI-C quoting for the U+2014 codepoint self-check failed silently with garbage output"
+    detail: "Tried `rg -c $'\\x{2014}' <file>` (intending a hex-codepoint escape) as the prompt's confirmatory self-check literally specifies (`rg -c '\\x{2014}' <page>`). Bash's `$'...'` ANSI-C quoting does not support `\\x{NNNN}` (it only recognizes up to two hex digits after `\\x`, with no `{}` brace syntax), so the literal string `{2014}` passed through into the rg pattern un-interpreted and rg treated it as a bogus/near-universal regex, returning near-total-line-count matches (82, 113, 206) instead of 0. Caught it because the numbers were implausibly close to each file's total line count. Recovered by using a literal em-dash character via `rg -c $'—'`/pasted glyph (which bash does expand correctly) and cross-checked with an independent Python `str.count('—')` pass, both landing at the expected 0."
+    count: 1
+clean_runs:
+  - "All ~30 Edit calls (single-string old_string/new_string pairs, one per em-dash site) applied cleanly on the first attempt with no 'string not found' retries, because each old_string was copied verbatim from the just-Read file content rather than retyped from memory."
+  - "The `rg -o '—' file | wc -l` occurrence-count approach (vs. `rg -c`, which counts matching lines, not occurrences) correctly surfaced that install.mdx had one line carrying two em dashes, which the task-creation-time per-page count (a line-based hypothesis) had undercounted by one."
+  - "`npm run build` in docs-site ran clean on the first attempt with no missing-dependency or cache issues."
+suggestions:
+  - "The prompt's confirmatory self-check line (`rg -c '\\x{2014}' <page>`) is written as a PCRE-style hex-codepoint escape, which works under `rg -P`/many regex engines but is NOT valid inside a bash `$'...'` ANSI-C-quoted string — an agent that pastes the snippet as literal bash without recognizing this distinction gets a false near-total-match count instead of an error, which is a worse failure mode than a clean crash. Consider rephrasing the self-check instruction to either (a) show the actual glyph inside a code fence explicitly marked 'paste this literal character, do not use a codepoint escape in bash', or (b) give the working bash-safe form directly (e.g., a small Python one-liner using `str.count('\\u2014')`), so the self-check literally runs as specified rather than requiring the agent to discover and route around the quoting mismatch."

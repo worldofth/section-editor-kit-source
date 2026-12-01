@@ -1,0 +1,66 @@
+task_id: e2e-7.6-2
+created: 2026-05-09T22:30:00Z
+
+base_pipeline_template: standard-pipeline.yaml
+
+generator_template: playwright-kitchen-sink.md
+evaluator_template: prompt.md
+documentation_template: standard.md
+
+template_approach: adapting
+
+customisations:
+  - section: generator
+    notes: |
+      Adapted playwright-kitchen-sink.md as the primary template since Chain 4.4 is
+      structurally a sibling of Chain 4.3 (single test, two layers, same kitchen-sink
+      spec file). The Predecessor Output section is heavy here: it cites Chain 4.3's
+      three context-correction deviations verbatim (REST meta drop, envelope shape,
+      form#post.submit) so the generator applies them directly without rediscovery.
+      Static-context briefing (generator/c3-context-and-chain-4.4-spec.md) carries
+      the verbatim C3 finding from regression-test-evidence-rerun.md, the Chain 4.4
+      design specification, and the reusable Chain 4.3 surface (helpers, container
+      names, REST routes).
+
+  - section: evaluator
+    notes: |
+      Adapted evaluator/prompt.md (full validations: type-check, lint, test, build,
+      browser). Phase 2 browser dispatch is the load-bearing acceptance check — Chain
+      4.4 must PASS on both environments against current correct source. Includes a
+      cross-environment correspondence check (3.1), predecessor-corrections-applied
+      check (3.2), unresolvable-handle check (3.3), additive-only check (3.4), and
+      load-bearing assertion shape check (3.5). Pulls failure-taxonomy guidance from
+      evaluator/playwright-failure-taxonomy.md implicitly via the standard prompt's
+      Phase 2 structure.
+
+  - section: documentation
+    notes: |
+      Standard documentation flow. Notes the C3 closure narrative, the Chain 4.3 →
+      Chain 4.4 sibling pattern, the predecessor corrections applied, the test count
+      shifts (free 12+2 → 13+2; premium 14+0 → 15+0), and clarifies that Chain 4.4
+      passes on current source while the audit re-run (e2e-7.6-3) is what proves it
+      catches the regression. next_task is updated to e2e-7.6-3.
+
+context_files:
+  - generator/c3-context-and-chain-4.4-spec.md
+
+predecessor_tasks:
+  - e2e-7.5-4   # Chain 4.3 author (sibling chain, three context corrections lifted)
+  - e2e-7.5-6   # audit re-run (surfaced C3)
+
+scope_boundaries:
+  - "MUST NOT modify src/lib/sectionsDataLayer.ts or any other source file under src/"
+  - "MUST NOT modify tests/e2e/fixtures/ (any file). The whole point of Chain 4.4 is to seed an unresolvable handle; modifying the fixture defeats the test."
+  - "MUST NOT modify Chain 4.3 or any other existing chain in either spec file. Chain 4.4 is additive."
+  - "MUST NOT modify .context/praxis/templates/playwright-deliberate-regression-audit.md (e2e-7.6-1's scope)"
+  - "MUST NOT re-run the deliberate-regression audit (e2e-7.6-3's scope)"
+  - "MAY modify only tests/e2e/free/kitchen-sink.spec.ts and tests/e2e/premium/kitchen-sink.spec.ts"
+
+acceptance_criteria:
+  - "Both spec files have a Chain 4.4 describe block immediately after Chain 4.3"
+  - "Both Chain 4.4 blocks have a single test (4.4.1) with the structure: Layer 0 seed via REST + Layer 0.5 _wce_data via WP-CLI shell-out + Layer 1 form#post.submit() + Layer 2 hidden-input readback + load-bearing assertion"
+  - "Both blocks reuse Chain 4.3's helpers (postJson, readNonce), container names, REST routes, field handle, and hidden-input selector — NO duplication"
+  - "The seeded section handle (unresolvable-section-handle) is NOT in wce_e2e_test.yaml's sections list AND has no fixture file"
+  - "Chain 4.4 PASSES on both environments against current correct source (verified via targeted dispatch)"
+  - "All validations green: type-check, lint, test, build:free, build:premium. Cleanup invariant holds (no orphan wce_e2e_test posts)"
+  - "Top-of-file chain-list comment in both spec files updated to include Chain 4.4"

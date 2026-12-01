@@ -1,0 +1,61 @@
+total_questions: 7
+weight_scale: "1-5 (1=emerging, 2=repeated, 3=established, 4=core, 5=fundamental)"
+
+framework_id: messaging-hierarchy
+framework_category: verbal
+coverage_lenses:
+  - purpose-values
+  - key-messages
+  - proof-points
+  - ctas-by-audience
+  - raskin-arc
+
+questions:
+  - id: foundational-why-and-observable-evidence
+    weight: 2
+    lens: purpose-values
+    status: active
+    summary: "Surfaces the brand's foundational why and anchors each stated value in an observable behaviour"
+    file: foundational-why-and-observable-evidence.md
+
+  - id: key-message-competitor-test
+    weight: 3
+    lens: key-messages
+    status: active
+    summary: "Tests whether key messages are differentiating by checking whether the nearest competitor could make the same claim"
+    file: key-message-competitor-test.md
+
+  - id: key-message-pruning-to-three
+    weight: 2
+    lens: key-messages
+    status: active
+    summary: "Uses a forced-ranking constraint to surface the hierarchy among candidate key messages"
+    file: key-message-pruning-to-three.md
+
+  - id: proof-point-strip-the-marketing-language
+    weight: 2
+    lens: proof-points
+    status: active
+    summary: "Anchors key messages in concrete evidence by stripping marketing language and demanding the underlying proof"
+    file: proof-point-strip-the-marketing-language.md
+
+  - id: proof-point-gap-between-aspiration-and-evidence
+    weight: 2
+    lens: proof-points
+    status: active
+    summary: "Identifies which key messages are aspirational claims versus claims the brand can currently evidence"
+    file: proof-point-gap-between-aspiration-and-evidence.md
+
+  - id: audience-segment-cta-map
+    weight: 2
+    lens: ctas-by-audience
+    status: active
+    summary: "Maps the specific next action each audience segment is invited to take from the top of the hierarchy down"
+    file: audience-segment-cta-map.md
+
+  - id: undeniable-market-change-probe
+    weight: 2
+    lens: raskin-arc
+    status: active
+    summary: "Probes whether an undeniable market change exists that the brand's narrative can position as a strategic opportunity"
+    file: undeniable-market-change-probe.md

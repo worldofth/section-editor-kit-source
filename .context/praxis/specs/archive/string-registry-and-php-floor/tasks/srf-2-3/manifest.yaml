@@ -1,0 +1,10 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator uses general.md for a markdown convention doc (not praxis skill infra). Mode-B runtime-read list: commented-template-convention.md (format to mirror) and Strings.php (real method names for authentic before->after rename examples)."
+    - "Evaluator uses the markdown-only variant (evaluator/prompt-markdown-only.md) because validations: [] (the deliverable is a single markdown convention doc with no runtime). Phases S/P/Q run; Phase Po is SKIPPED with documented rationale (spec-local convention doc under .context/praxis/specs/.../conventions/, authored for THIS project's reshape — project-bound by design, exempt from three-layered-portability-discipline). No Phase A (no acceptance-criteria/two-pass lesson prescribed) and no Phase C."
+    - "Documentation uses standard.md: the naming rules are pinned by the spec (role-not-wording, per-domain namespace, flat camelCase, forbidden-pattern reminder, rename-ledger requirement); the generator documents decided rules and draws real examples, it does not design new policy."

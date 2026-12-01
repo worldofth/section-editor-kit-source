@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapted from general.md as a CSS/config brief; empty context[] with a runtime-read list (canonical token source + playground layering idiom + the docs-site cross-tree-import anti-pattern to avoid)."
+    - "schema-generation-invariant added to the task's lessons array (matching ms-8-1, the identical docs-site token copy) AND embedded in the generator prose (copy the generated tokens.generated.css verbatim, never hand-edit); the documentation step records it in Lessons Applied."
+    - "Evaluator adapted to the Isolated Sub-Package Phase Profile (marketing-build only; root tokens not-applicable) with a token-copy byte-diff check and a cross-tree-import grep."
+    - "Documentation uses standard.md; AVL note directs partial-evidence disposition on A4 (token internalization)."

@@ -1,0 +1,14 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/skill-implementation.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapts skill-implementation.md for a lightweight no-phase-gates ad-hoc route (bcf-6-2 branch — the brand check donor is the codified archetype); near-verbatim shape transfer with marketing substitution of read surfaces and vocabulary"
+    - "Verdict vocabulary human-ratified at task creation: the donor's three-outcome SHAPE is retained but renamed to plan-relative outcomes — 'fits the plan' / 'fits with adjustment' (naming the trade per the capacity arithmetic) / 'outside the plan' (naming the explicitly-not-doing line or displaced commitment). The brand vocabulary Aligned/Adjustable/Misaligned is FORBIDDEN in the deliverable — every marketing evaluator since mf-5-1 anti-greps it as donor leakage, and this route keeps that convention consistent"
+    - "Plan-absent degradation human-ratified: when the active cycle has no plan.md the route degrades rather than refuses — names the absence, evaluates against cycle.yaml's capacity envelope plus existing session artefacts, and points at /marketing synthesise-plan (warn-and-degrade posture mirrored from the framework's soft-gate consumption)"
+    - "Refusals: the settled four branches only (foundation → tree → subject → no active cycle); closing sentence 'No check was run.'"
+    - "Note artefact: optional, subjects/{subject-id}/check/{date}-{slug}.md (subject-scoped, cycle-agnostic per Data Models), written only on the user's wish, one narrow commit when produced; note schema is the route's own definition — no init template exists for it, matching the brand donor's arrangement"
+    - "Evaluator Phase P anti-greps Aligned/Adjustable/Misaligned (High finding — vocabulary convention), plus underscored variants and donor paths; verbatim greps the three marketing outcome names, the check path shape, and 'No check was run.'; Phase Po ACTIVE"
+    - "Documentation uses standard.md (not deviation): near-verbatim donor adaptation carries minimal latitude; lessons array is empty"

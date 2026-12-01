@@ -1,0 +1,25 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md for a single-phase (Phase 1, Skeleton & registration)
+       review. The three-section spine (Section 1 Code Findings / Section 2 Lesson Recommendations /
+       Section 3 Template Catalogue Recommendations) is preserved verbatim. Phase-specific concerns are
+       layered as a '## Phase 1-Specific Analyses' appendix AFTER Section 3: (A) Portability Residue Sweep
+       across the whole .frameworks/frontend/ tree — the load-bearing Phase 1 invariant (zero
+       wp-component-editor identifiers); (B) Pin-Schema Parity Seed Audit — fr-1-3's pin templates
+       byte-symmetric with spec Data Models (source 1 of 4)."
+    - "review/human-decision.md adapts human-decision.md; the three decision gates are intact, plus a
+       Phase-1 sidebar (modelled on the template's Closure-Phase live-regression sidebar) requiring the
+       human to resolve the portability sweep and the pin-schema-seed parity as part of Decision 1 before
+       APPROVE."
+    - "review/review-fix.md adapts review-fix.md (minimal — the template is already generic); adds that
+       the human-decision step owns scoping and that any pin-schema rename must propagate across all seed
+       sources in one pass."
+    - "documentation/prompt.md adapts documentation/review.md (the review-pipeline context contract:
+       review_handoff, human_decision_handoff, review_fix_handoff, task_status_intent) with an injected
+       AVL audit for row A5 (templates/ holds design-artefact templates, not the question-corpus shape)."

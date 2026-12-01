@@ -1,0 +1,58 @@
+framework-id: measurement-setup
+framework-category: measurement
+coverage-lenses:
+  - source-wiring
+  - baseline-confirmation
+  - target-confirmation
+  - kpi-type-split
+  - candidate-kpi-routing
+
+questions:
+  - id: exact-read-location
+    weight: 3
+    lens: source-wiring
+    status: active
+    summary: "Names exactly where a KPI's number will be read from, not a vague reference to checking the platform"
+    file: exact-read-location.md
+
+  - id: can-you-pull-it-now
+    weight: 3
+    lens: source-wiring
+    status: active
+    summary: "Tests whether the named source for a KPI actually exists and is readable today"
+    file: can-you-pull-it-now.md
+
+  - id: baseline-still-holds
+    weight: 3
+    lens: baseline-confirmation
+    status: active
+    summary: "Checks whether a KPI's recorded baseline still holds or needs refining given what's changed"
+    file: baseline-still-holds.md
+
+  - id: target-still-realistic
+    weight: 3
+    lens: target-confirmation
+    status: active
+    summary: "Checks whether a KPI's target is still realistic given what's now known"
+    file: target-still-realistic.md
+
+  - id: impact-or-signal
+    weight: 3
+    lens: kpi-type-split
+    status: active
+    summary: "Checks whether a KPI is telling you about business impact or is a signal being read as more than it is"
+    file: impact-or-signal.md
+
+  - id: unassigned-measurement-need
+    weight: 3
+    lens: candidate-kpi-routing
+    status: active
+    summary: "Surfaces a measurement need without a KPI id yet and names exactly what it would need to capture"
+    file: unassigned-measurement-need.md
+
+  - id: new-kpi-or-existing-refined
+    weight: 3
+    lens: candidate-kpi-routing
+    status: active
+    summary: "Checks whether a surfaced measurement need is really a new KPI or the same objective measured more precisely"
+    file: new-kpi-or-existing-refined.md

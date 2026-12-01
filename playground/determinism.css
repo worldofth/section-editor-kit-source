@@ -1,0 +1,47 @@
+/* DRIFT-GUARD: this file is mirrored inline in
+   .frameworks/frontend/routes/init/SKILL.md (Step 3, File 5 of 7) so a fresh
+   adopter's `/frontend init` can lay it down when this repo's copy is absent.
+   The two copies have no automated sync — any edit here MUST be mirrored there
+   (and vice-versa), or a fresh adoption will scaffold a stale playground. */
+
+/* Capture-determinism config — GATED behind `@media (prefers-reduced-motion:
+   reduce)` so it applies ONLY during deterministic capture, never to a human
+   roaming the playground. The two consumers are served differently:
+
+   - A HUMAN viewing the playground in their own browser must SEE the real
+     motion (entrance animations, hover/focus transitions) to make design
+     decisions. A normal browser reports no reduced-motion preference, so the
+     @media guard leaves all motion intact for them.
+   - The agent-browser CAPTURE flow (screenshots + the design-floor pass)
+     explicitly runs `agent-browser set media reduced-motion` before capturing,
+     which reliably emulates `prefers-reduced-motion: reduce` in the browser
+     context (the same mechanism Playwright's emulateMedia uses). That activates
+     this rule, zeroing every animation/transition duration+delay so successive
+     captures of an unchanged variant are byte-identical.
+
+   Capture discipline (the tool-side half of the contract): before
+   screenshotting, set a fixed viewport (e.g. 1280x800) AND `agent-browser set
+   media reduced-motion`. The reduced-motion set is now LOAD-BEARING, not
+   defence-in-depth — without it a capture would record real, non-deterministic
+   motion. scripts/design-motion.mjs is the deliberate inverse: it does NOT set
+   reduced-motion for its primary capture (and strips this rule) precisely so it
+   can measure the real authored motion.
+
+   Variant content itself (playground/<target>/<page>/<variant>.html) is
+   static, hand-authored HTML — no time-varying or random content, so no
+   additional seeding is required.
+
+   See .context/praxis/research/frontend-framework-research.md §3 for the
+   determinism-hygiene rationale (fixed viewport, disabled animations,
+   seeded content, wait for fonts/layout before capture). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

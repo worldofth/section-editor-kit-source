@@ -1,0 +1,16 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/markdown-content-authoring.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator uses markdown-content-authoring.md (codified at the Phase 2 review-fix from the mf-2-1/mf-2-2 reshape) rather than the advisory general.md — same catalogue routing as mf-3-1"
+    - "Evaluator uses the markdown-only variant per the plan's uniform Evaluator Selection decision (2026-07-20)"
+    - "Evaluator Phase Po ACTIVE (project-portable framework deliverable); established grep set plus the neutral instance-example carve-out"
+    - "No Phase C: spec-assumption-verification is not among this task's prescribed lessons (matching mf-2-2); citation checking is the History-source honesty check inside Phase Q"
+    - "Evaluator Phase A ACTIVE: two-pass-acceptance-audit prescribed; enumerable contract is 8 corpora x lens-coverage table x File 5/File 6 conformance x instance-neutrality on the repeatable pair"
+    - "Instance-neutrality contract (A3's sharpest test, new surface vs mf-2-2): channel-plan and campaign-plan each get ONE shared corpus; questions must be instance-neutral; platform-premised questions are findings; neutral platform illustrations allowed in Deployment hints only"
+    - "Brand donor read DROPPED from the generator's read set: mf-2-2's landed corpora are the canonical sibling precedent for register and density (third-sibling rule — the canonical sibling absorbs the donor); the donor-key anti-grep carries over as a settled check"
+    - "Documentation uses the standard variant (mirroring mf-2-2): ids and lenses fixed upstream by mf-3-1, schema fixed by Files 5-6, no delegated design authority — with an explicit switch rule to the deviation variant if the generator reports substantive deviation"
+    - "Lessons embedded: cross-category-schema-parity-via-predecessor-read (runtime-read of mf-3-1's handoff + all eight definitions for lenses, and mf-2-2's landed corpora for schema/register; definitions-directory ls is the authoritative id set), two-pass-acceptance-audit (generator Acceptance Reasoning + evaluator Phase A independent re-verification)"

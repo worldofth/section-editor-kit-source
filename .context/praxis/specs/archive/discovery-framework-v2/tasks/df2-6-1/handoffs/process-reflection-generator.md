@@ -1,0 +1,16 @@
+agent_step: generator
+predecessor_reads:
+  - task_id: df2-5-review
+    handoff: ".context/praxis/specs/discovery-framework-v2/tasks/df2-5-review/handoffs/evaluator-result-1.md (referenced via predecessor-output.md and progress index)"
+    notes: "Predecessor reads were aggregated through the task's own predecessor-output.md briefing rather than direct handoff reads; the briefing was sufficient to reconstruct the load-bearing Phase 1-5 deviations (df2-2-1 iter-2 category-guidance wiring; df2-3-1 registry-order Default ordering; df2-4-1 documented residual; df2-5-2 narrowed references). Direct handoff reads were not strictly required because the predecessor-output.md was authored with the load-bearing deviations quoted verbatim."
+tool_friction:
+  - pattern: "Scenario 1 acceptance-criterion gate-count ambiguity required reasoning to resolve"
+    detail: "The runbook's Step 5 enumerates exactly one gate (user 'yes') and counts the total as 1. The discovery-framework SKILL's Phase 1 ends with its own approval gate before the first ikigai question. A strict 'gates between invocation and first question' reading would count 2 and FAIL the scenario; the runbook-author reading consistent with the spec's Problem Statement counts 1 and PASSes. Resolved by reading the spec's Problem Statement framing (the v1 friction the spec targeted was the three orchestrator-and-category-skill gates the v2 collapse removes; the framework SKILL's internal phase gates are load-bearing for re-entry, not friction-target) and the SKILL's own Phase-Gated Session Flow contract. No SKILL change warranted; ambiguity recorded in cross-scenario observations as a runbook-phrasing refinement opportunity. Cost: ~3 minutes of reasoning and explicit framing in the validation-evidence.md acceptance-criterion section."
+    count: 1
+clean_runs:
+  - "Most-recently-modified artefact determination via stat --format='%y %n' worked first time and produced unambiguous nanosecond-precision ordering across the 14 wp-component-editor artefacts (value-proposition-v1.md won by 3.3ms). The Bash discipline of 'do not chain with && if you need to inspect intermediate output' was honoured throughout."
+  - "Verbatim recording of orchestrator and discovery-framework SKILL responses was straightforward — each SKILL's prose is detailed enough that the runtime can be reconstructed from the SKILL file directly without ambiguity in tone, structure, or content."
+  - "Test-v2-fresh scaffolding and cleanup ran clean on first attempt; ls verification confirmed the directory removal without retry."
+  - "AVL row edits via Edit tool's single replacement of the entire seven-row table block landed cleanly without rebound (the table block was uniquely identifiable as old_string)."
+suggestions:
+  - "scenario-procedures.md Scenario 1 Step 5 phrasing could disambiguate the gate-count by stating 'user-input gates between orchestrator invocation and the framework-SKILL's Phase 1 dispatch surface' rather than 'to the first framework question'. This would remove the discovery-framework SKILL's internal Phase 1 gate from the criterion's gate count explicitly, matching the spec's Problem Statement framing without requiring future generators to reason through the ambiguity."

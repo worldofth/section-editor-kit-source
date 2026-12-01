@@ -1,0 +1,62 @@
+total_questions: 7
+weight_scale: "1-5 (1=emerging, 2=repeated, 3=established, 4=core, 5=fundamental)"
+
+framework_id: cx-journey
+framework_category: audience
+coverage_lenses:
+  - awareness
+  - consideration
+  - decision
+  - onboarding
+  - use
+  - advocacy
+
+questions:
+  - id: how-does-the-customer-first-encounter-the-brand-or-the-problem
+    weight: 2
+    lens: awareness
+    status: active
+    summary: "Surfaces the moment and mechanism of first contact — how the customer becomes aware of the brand or of the problem the brand addresses"
+    file: how-does-the-customer-first-encounter-the-brand-or-the-problem.md
+
+  - id: what-does-the-customer-compare-and-how-do-they-evaluate
+    weight: 2
+    lens: consideration
+    status: active
+    summary: "Identifies how the customer evaluates alternatives during consideration — what criteria matter, what signals they use, and how they narrow their options"
+    file: what-does-the-customer-compare-and-how-do-they-evaluate.md
+
+  - id: what-tips-the-customer-from-considering-to-committing
+    weight: 2
+    lens: decision
+    status: active
+    summary: "Probes the specific moment and factor that converts consideration into a decision — what resolves the customer's hesitation"
+    file: what-tips-the-customer-from-considering-to-committing.md
+
+  - id: what-does-the-first-experience-feel-like-to-the-customer
+    weight: 2
+    lens: onboarding
+    status: active
+    summary: "Surfaces the customer's experience of first use — the transition from buyer to user and whether early experience confirms or undermines the decision"
+    file: what-does-the-first-experience-feel-like-to-the-customer.md
+
+  - id: what-does-ongoing-use-feel-like-over-time
+    weight: 2
+    lens: use
+    status: active
+    summary: "Probes the texture of the sustained experience — how the relationship evolves, where friction accumulates, and what keeps the customer engaged"
+    file: what-does-ongoing-use-feel-like-over-time.md
+
+  - id: what-makes-the-customer-tell-others
+    weight: 2
+    lens: advocacy
+    status: active
+    summary: "Surfaces the conditions under which a customer becomes a referrer or active voice — what has to be true for advocacy to happen naturally"
+    file: what-makes-the-customer-tell-others.md
+
+  - id: where-does-the-journey-break-down-or-go-quiet
+    weight: 2
+    lens: consideration
+    status: active
+    summary: "Identifies the stages where customers disengage, go silent, or drop out — the breakdown points that reveal the most significant friction in the journey"
+    file: where-does-the-journey-break-down-or-go-quiet.md

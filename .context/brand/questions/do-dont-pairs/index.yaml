@@ -1,0 +1,52 @@
+total_questions: 6
+weight_scale: "1-5 (1=emerging, 2=repeated, 3=established, 4=core, 5=fundamental)"
+
+framework_id: do-dont-pairs
+framework_category: verbal
+coverage_lenses:
+  - pair-inventory
+  - principle-coverage
+  - json-structure
+
+questions:
+  - id: plausible-dont-not-cartoon-bad
+    weight: 2
+    lens: pair-inventory
+    status: active
+    summary: "Surfaces the discipline of writing a plausible Don't that a capable writer without brand context might genuinely produce"
+    file: plausible-dont-not-cartoon-bad.md
+
+  - id: existing-copy-pair-extraction
+    weight: 2
+    lens: pair-inventory
+    status: active
+    summary: "Extracts do-dont pairs from real existing brand copy to anchor the pair inventory in actual brand behaviour"
+    file: existing-copy-pair-extraction.md
+
+  - id: voice-principle-coverage-gap-check
+    weight: 2
+    lens: principle-coverage
+    status: active
+    summary: "Identifies which voice-system lenses and terminology-bank categories are unrepresented in the current pair set"
+    file: voice-principle-coverage-gap-check.md
+
+  - id: pair-coverage-after-five
+    weight: 2
+    lens: principle-coverage
+    status: active
+    summary: "Checks coverage distribution after the first five pairs are written to identify over-indexed and under-represented principles"
+    file: pair-coverage-after-five.md
+
+  - id: json-structure-pair-tagging
+    weight: 2
+    lens: json-structure
+    status: active
+    summary: "Surfaces the metadata needed to produce a well-structured rules.json entry for each pair"
+    file: json-structure-pair-tagging.md
+
+  - id: new-copywriter-test
+    weight: 2
+    lens: json-structure
+    status: active
+    summary: "Evaluates the pair set as a standalone training resource for a new copywriter with no other brand context"
+    file: new-copywriter-test.md

@@ -1,0 +1,14 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/refactor.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Refactor template applied to the infrastructure stratum: the 28 rename-ledger.md rows with assigned_task sba-2-2 are the authorisation contract"
+    - "Three-layer env-var atomic group embedded per docker-runner-env-var-propagation-is-three-layers (runner process.env, docker-compose environment:, FPM pool conf env[]); WCE_E2E_FIXTURES_DIR explicitly excluded as PHP-derived"
+    - "Supersedes the plan's mu-plugin 'BOTH copies' claim: site/web/app/mu-plugins/ copy is a runtime copy-mount by Playwright globalSetup; only the tracked tests/e2e/mu-plugin/ source + the global-setup path constants rename"
+    - "Fresh WordPress install procedure embedded (down, drop volumes, up per site, install, activate NEW plugin paths + sage theme, minimal test content) with an explicit DNS/traefik outside-repo blocker escalation for the sek.dev domains"
+    - "Evaluator uses the Playwright-Dispatch Variant for the browser phase (project names read from playwright.config.ts, --output test-results/sba-2-2/<project>, post-run cleanup verification) plus a three-layer env propagation probe and the cli suite as a named task-specific command"
+    - "Documentation uses deviation variant: outside-repo domain component and fresh-site rebuild make runtime discoveries likely"
+    - "No static context files: empty context array + annotated runtime-read list (all cited paths verified at authoring time)"

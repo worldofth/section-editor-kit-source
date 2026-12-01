@@ -1,0 +1,9 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Evaluator stripped to php-test + browser only — no TypeScript checks"
+    - "Browser scenarios verify sidebar highlight state on section and content-type edit pages"

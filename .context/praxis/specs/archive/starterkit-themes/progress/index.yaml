@@ -1,0 +1,456 @@
+spec: starterkit-themes
+total_sessions: 53
+last_session: 53
+
+# Example session entry:
+#   - number: 1
+#     timestamp: 2026-01-01T00:00:00Z
+#     task_id: skt-1-1
+#     task_title: "Task title"
+#     status: passed
+#     type: standard  # Valid types: standard, deviation, retry, review-fix
+#     file: session-001.md
+#     lessons_applied: [lesson-id-1]
+
+sessions:
+  - number: 1
+    timestamp: 2026-08-31T00:00:00Z
+    task_id: skt-1-1
+    task_title: "Flip free.yaml field-group booleans to free and sync feature-flags.d.ts"
+    status: passed
+    type: standard
+    file: session-001.md
+    lessons_applied: []
+  - number: 2
+    timestamp: 2026-08-31T00:00:00Z
+    task_id: skt-1-2
+    task_title: "Relocate the nine gated picker YAMLs from the pro plugin into the free plugin"
+    status: passed
+    type: standard
+    file: session-002.md
+    lessons_applied: [premium-suite-default-test]
+  - number: 3
+    timestamp: 2026-08-31T00:00:00Z
+    task_id: skt-1-3
+    task_title: "Port the /sek/v1/shortcodes/registered REST route into the free RestController"
+    status: passed
+    type: deviation
+    file: session-003.md
+    lessons_applied: [premium-suite-default-test]
+  - number: 4
+    timestamp: 2026-08-31T00:00:00Z
+    task_id: skt-1-review
+    task_title: "Review: Phase 1 (Field re-tiering) — review-fix step"
+    status: passed
+    type: review-fix
+    file: session-004.md
+    lessons_applied: [fixture-isolation-for-round-trip-tests]
+  - number: 5
+    timestamp: 2026-08-31T15:30:00Z
+    task_id: skt-1-review
+    task_title: "Phase 1 review — field re-tiering (documentation)"
+    status: passed
+    type: review
+    file: session-005.md
+    lessons_applied: [premium-suite-default-test, fixture-isolation-for-round-trip-tests]
+  - number: 6
+    timestamp: 2026-08-31T16:00:00Z
+    task_id: skt-2-1
+    task_title: "Add a Google Maps API key setting and emit it into the editor runtime config payload"
+    status: passed
+    type: standard
+    file: session-006.md
+    lessons_applied: [premium-suite-default-test, test-failures-never-out-of-scope]
+  - number: 7
+    timestamp: 2026-08-31T17:00:00Z
+    task_id: skt-2-2
+    task_title: "Read the Maps key and map-id from runtime CmsData instead of the build-time constant"
+    status: passed
+    type: standard
+    file: session-007.md
+    lessons_applied: [bundle-rebuild-precondition-for-typescript-regressions, mock-referential-stability]
+  - number: 8
+    timestamp: 2026-08-31T18:00:00Z
+    task_id: skt-2-review
+    task_title: "Review: Phase 2 (Runtime Google Maps key) — review-fix step"
+    status: passed
+    type: review-fix
+    file: session-008.md
+    lessons_applied: [bundle-rebuild-precondition-for-typescript-regressions]
+  - number: 9
+    timestamp: 2026-08-31T18:30:00Z
+    task_id: skt-2-review
+    task_title: "Phase 2 review — runtime Google Maps key (documentation)"
+    status: passed
+    type: review
+    file: session-009.md
+    lessons_applied: [bundle-rebuild-precondition-for-typescript-regressions]
+  - number: 10
+    timestamp: 2026-09-01T00:00:00Z
+    task_id: skt-3-1
+    task_title: "Add the render-mode filter, the classic templatePath->PHP resolver, and traversal hardening (documentation)"
+    status: passed
+    type: standard
+    file: session-010.md
+    lessons_applied: []
+  - number: 11
+    timestamp: 2026-09-01T00:00:00Z
+    task_id: skt-3-2
+    task_title: "Branch SectionRenderService::callView to include a PHP file in classic mode"
+    status: passed
+    type: standard
+    file: session-011.md
+    lessons_applied: [cross-source-schema-parity, premium-suite-default-test]
+  - number: 12
+    timestamp: 2026-09-01T00:00:00Z
+    task_id: skt-3-3
+    task_title: "Branch PreviewController::renderTemplate full-page path to WP-native load_template"
+    status: passed
+    type: deviation
+    file: session-012.md
+    lessons_applied: [cross-source-schema-parity, premium-suite-default-test, handoff-runtime-read, fixture-isolation-for-round-trip-tests]
+  - number: 13
+    timestamp: 2026-09-01T10:00:00Z
+    task_id: skt-3-review
+    task_title: "Review: Phase 3 (Theme-agnostic live preview) — review-fix step"
+    status: passed
+    type: review-fix
+    file: session-013.md
+    lessons_applied: []
+  - number: 14
+    timestamp: 2026-09-01T10:30:00Z
+    task_id: skt-3-review
+    task_title: "Phase 3 review — theme-agnostic live preview (documentation)"
+    status: passed
+    type: review
+    file: session-014.md
+    lessons_applied: []
+  - number: 15
+    timestamp: 2026-09-02T00:00:00Z
+    task_id: skt-4-1
+    task_title: "Formalize the twelve-section vocabulary + demo content (block 12 reworked, no global-section) (documentation)"
+    status: passed
+    type: deviation
+    file: session-015.md
+    lessons_applied: []
+  - number: 16
+    timestamp: 2026-09-02T00:00:00Z
+    task_id: skt-4-2
+    task_title: "Repoint build-icons.mjs to Tabler outline, fix the fill stamp, curate the ~12-icon manifest"
+    status: passed
+    type: standard
+    file: session-016.md
+    lessons_applied: [schema-generation-invariant]
+  - number: 17
+    timestamp: 2026-09-02T00:00:00Z
+    task_id: skt-4-3
+    task_title: "Pin and bundle the Picsum demo image set into shared theme fixtures"
+    status: passed
+    type: standard
+    file: session-017.md
+    lessons_applied: []
+  - number: 18
+    timestamp: 2026-09-02T00:00:00Z
+    task_id: skt-4-4
+    task_title: "Document the commented-template convention (config link + data-shape list + inline threading)"
+    status: passed
+    type: standard
+    file: session-018.md
+    lessons_applied: []
+  - number: 19
+    timestamp: 2026-09-02T12:00:00Z
+    task_id: skt-4-review
+    task_title: "Phase 4 review — vocabulary + shared assets (documentation)"
+    status: passed
+    type: review-fix
+    file: session-019.md
+    lessons_applied: []
+  - number: 20
+    timestamp: 2026-09-02T18:00:00Z
+    task_id: skt-5-1
+    task_title: "Scaffold the Sage starter-kit theme (documentation)"
+    status: passed
+    type: standard
+    file: session-020.md
+    lessons_applied: [section-callsites-must-mirror-reconciliations-recursive-descent, discovery-first-scope-expansion-vs-phase-boundary-deferral]
+  - number: 21
+    timestamp: 2026-09-02T20:00:00Z
+    task_id: skt-5-2
+    task_title: "Sage Hero block — establishes the commented-template convention"
+    status: passed
+    type: deviation
+    file: session-021.md
+    lessons_applied: [handoff-runtime-read, discovery-first-scope-expansion-vs-phase-boundary-deferral]
+  - number: 22
+    timestamp: 2026-09-02T21:00:00Z
+    task_id: skt-5-3
+    task_title: "Sage sections 2-4 (feature-highlights, showreel, testimonial)"
+    status: passed
+    type: standard
+    file: session-022.md
+    lessons_applied: [sweep-table-in-handoff, handoff-runtime-read]
+  - number: 23
+    timestamp: 2026-09-02T22:00:00Z
+    task_id: skt-5-4
+    task_title: "Sage sections 5-7 (team, pricing, job-listing)"
+    status: passed
+    type: standard
+    file: session-023.md
+    lessons_applied: [sweep-table-in-handoff, handoff-runtime-read, test-failures-never-out-of-scope]
+  - number: 24
+    timestamp: 2026-09-02T23:00:00Z
+    task_id: skt-5-5
+    task_title: "Sage sections 8-10 (event, faq, related-articles)"
+    status: passed
+    type: standard
+    file: session-024.md
+    lessons_applied: [sweep-table-in-handoff, handoff-runtime-read, test-failures-never-out-of-scope]
+  - number: 25
+    timestamp: 2026-09-02T23:30:00Z
+    task_id: skt-5-6
+    task_title: "Sage sections 11-12 (find-us with static map, reworked callout) (documentation)"
+    status: passed
+    type: standard
+    file: session-025.md
+    lessons_applied: [sweep-table-in-handoff, handoff-runtime-read, test-failures-never-out-of-scope]
+  - number: 26
+    timestamp: 2026-09-02T16:30:00Z
+    task_id: skt-5-review
+    task_title: "Phase 5 review-fix (M1/M2/M3/L1 + new lesson + template recs)"
+    status: passed
+    type: review-fix
+    file: session-026.md
+    lessons_applied: [review-fix-all-scope]
+  - number: 27
+    timestamp: 2026-09-02T17:00:00Z
+    task_id: skt-5-review
+    task_title: "Phase 5 review — Sage/Blade starter kit (documentation)"
+    status: passed
+    type: review
+    file: session-027.md
+    lessons_applied: [review-fix-all-scope]
+  - number: 28
+    timestamp: 2026-09-03T00:00:00Z
+    task_id: skt-6-1
+    task_title: "Scaffold the classic theme + plain-PHP render loop + helpers; live preview conformance test (documentation)"
+    status: passed
+    type: standard
+    file: session-028.md
+    lessons_applied: [section-callsites-must-mirror-reconciliations-recursive-descent, discovery-first-scope-expansion-vs-phase-boundary-deferral, bundle-rebuild-precondition-for-typescript-regressions, live-user-reproductions-belong-to-agent-browser-not-playwright]
+  - number: 29
+    timestamp: 2026-09-03T14:00:00Z
+    task_id: skt-6-2
+    task_title: "Classic PHP templates for sections 1-3 (documentation)"
+    status: passed
+    type: documentation
+    file: session-029.md
+    lessons_applied: [cross-source-schema-parity, handoff-runtime-read, discovery-first-scope-expansion-vs-phase-boundary-deferral, test-failures-never-out-of-scope, schema-generation-invariant, live-user-reproductions-belong-to-agent-browser-not-playwright]
+  - number: 30
+    timestamp: 2026-09-03T16:00:00Z
+    task_id: skt-6-3
+    task_title: "Classic PHP templates for sections 4-6 (documentation)"
+    status: passed
+    type: documentation
+    file: session-030.md
+    lessons_applied: [cross-source-schema-parity, handoff-runtime-read, bundle-rebuild-precondition-for-typescript-regressions, live-user-reproductions-belong-to-agent-browser-not-playwright, discovery-first-scope-expansion-vs-phase-boundary-deferral, test-failures-never-out-of-scope]
+  - number: 31
+    timestamp: 2026-09-03T18:00:00Z
+    task_id: skt-6-4
+    task_title: "Classic PHP templates for sections 7-9 (documentation)"
+    status: passed
+    type: documentation
+    file: session-031.md
+    lessons_applied: [cross-source-schema-parity, handoff-runtime-read, bundle-rebuild-precondition-for-typescript-regressions, live-user-reproductions-belong-to-agent-browser-not-playwright, discovery-first-scope-expansion-vs-phase-boundary-deferral]
+  - number: 32
+    timestamp: 2026-09-03T20:00:00Z
+    task_id: skt-6-5
+    task_title: "Classic PHP templates for sections 10-12 (documentation)"
+    status: passed
+    type: documentation
+    file: session-032.md
+    lessons_applied: [cross-source-schema-parity, handoff-runtime-read, bundle-rebuild-precondition-for-typescript-regressions, live-user-reproductions-belong-to-agent-browser-not-playwright, discovery-first-scope-expansion-vs-phase-boundary-deferral, test-failures-never-out-of-scope]
+  - number: 33
+    timestamp: 2026-09-03T21:00:00Z
+    task_id: skt-6-review
+    task_title: "Phase 6 review-fix (M1 A3/A6 Pending→Confirmed, L1 deviation index, L2 A1 count + 2 template recs)"
+    status: passed
+    type: review-fix
+    file: session-033.md
+    lessons_applied: [review-fix-all-scope]
+  - number: 34
+    timestamp: 2026-09-03T22:00:00Z
+    task_id: skt-6-review
+    task_title: "Phase 6 review documentation (Assumption Validation Log closure, phase advance)"
+    status: passed
+    type: review
+    file: session-034.md
+    lessons_applied: []
+  - number: 35
+    timestamp: 2026-09-09T00:00:00Z
+    task_id: skt-6.5-1
+    task_title: "Tighten the commented-template convention — add an explicit no-build/decision-narration rule + the current callout comment as the anti-example (documentation)"
+    status: passed
+    type: documentation
+    file: session-035.md
+    lessons_applied: [handoff-runtime-read]
+  - number: 36
+    timestamp: 2026-09-09T00:00:00Z
+    task_id: skt-6.5-2
+    task_title: "Rewrite sections 1-3 header comments (hero, feature-highlights, showreel) to the end-user teaching voice in both themes — worked exemplar cluster"
+    status: passed
+    type: documentation
+    file: session-036.md
+    lessons_applied: [cross-source-schema-parity, handoff-runtime-read, test-failures-never-out-of-scope]
+
+  - number: 37
+    timestamp: 2026-09-09T00:00:00Z
+    task_id: skt-6.5-3
+    task_title: "Rewrite sections 4-6 header comments (testimonial, team, pricing) to the end-user teaching voice in both themes"
+    status: passed
+    type: documentation
+    file: session-037.md
+    lessons_applied: [cross-source-schema-parity, handoff-runtime-read, test-failures-never-out-of-scope]
+
+  - number: 38
+    timestamp: 2026-09-09T00:00:00Z
+    task_id: skt-6.5-4
+    task_title: "Rewrite sections 7-9 header comments (job-listing, event, faq) to the end-user teaching voice in both themes"
+    status: passed
+    type: documentation
+    file: session-038.md
+    lessons_applied: [cross-source-schema-parity, handoff-runtime-read]
+
+  - number: 39
+    timestamp: 2026-09-09T00:00:00Z
+    task_id: skt-6.5-5
+    task_title: "Rewrite sections 10-12 + cta header comments (related-articles, find-us, callout, cta) to the end-user teaching voice in both themes"
+    status: passed
+    type: documentation
+    file: session-039.md
+    lessons_applied: [cross-source-schema-parity, handoff-runtime-read]
+
+  - number: 40
+    timestamp: 2026-09-09T00:00:00Z
+    task_id: skt-6.5-6
+    task_title: "Sweep both themes' non-section comment surfaces (render loop, helpers, functions, envelope, yaml/config) for residual build/decision narration and rewrite to end-user voice or remove"
+    status: passed
+    type: documentation
+    file: session-040.md
+    lessons_applied: [cross-source-schema-parity, handoff-runtime-read, discovery-first-scope-expansion-vs-phase-boundary-deferral, test-failures-never-out-of-scope]
+
+  - number: 41
+    timestamp: 2026-09-09T00:00:00Z
+    task_id: skt-6.5-review
+    task_title: "Phase 6.5 review-fix (M1 callout.yaml assumption-A8 clause, L1 build/asset-header archaeology; lesson map-completeness sharpening + 2 template recs)"
+    status: passed
+    type: review-fix
+    file: session-041.md
+    lessons_applied: [discovery-first-scope-expansion-vs-phase-boundary-deferral]
+
+  - number: 42
+    timestamp: 2026-09-09T00:00:00Z
+    task_id: skt-6.5-review
+    task_title: "Phase 6.5 review documentation (Assumption Validation Log closure, phase advance)"
+    status: passed
+    type: review
+    file: session-042.md
+    lessons_applied: []
+
+  - number: 43
+    timestamp: 2026-09-09T00:00:00Z
+    task_id: skt-7-1
+    task_title: "SEK_Demo_Importer service + token fixtures + media sideload + _sek_data ID remap"
+    status: passed
+    type: deviation
+    file: session-043.md
+    lessons_applied: [section-callsites-must-mirror-reconciliations-recursive-descent, handoff-runtime-read, test-failures-never-out-of-scope, cross-source-schema-parity]
+
+  - number: 44
+    timestamp: 2026-09-09T00:00:00Z
+    task_id: skt-7-2
+    task_title: "Importer admin button (capability + nonce), idempotency markers, and remove action"
+    status: passed
+    type: deviation
+    file: session-044.md
+    lessons_applied: [handoff-runtime-read, out-of-scope-validation, test-failures-never-out-of-scope]
+
+  - number: 45
+    timestamp: 2026-09-09T00:00:00Z
+    task_id: skt-7-review
+    task_title: "Phase 7 review-fix (L1 nonce unslash/sanitize in both demo handlers, L2 clear _sek_demo_content marker on removed showcase page; recursive-descent write-consumer lesson sharpening + new canonical-write lesson + commands.json wp-eval caveat)"
+    status: passed
+    type: review-fix
+    file: session-045.md
+    lessons_applied: [section-callsites-must-mirror-reconciliations-recursive-descent, mirror-canonical-persistence-write-not-post-coupled-saver, review-fix-all-scope, live-user-reproductions-belong-to-agent-browser-not-playwright, premium-suite-default-test]
+
+  - number: 46
+    timestamp: 2026-09-09T00:00:00Z
+    task_id: skt-7-review
+    task_title: "Phase 7 review documentation (Assumption Validation Log closure, phase advance)"
+    status: passed
+    type: review
+    file: session-046.md
+    lessons_applied: [section-callsites-must-mirror-reconciliations-recursive-descent, mirror-canonical-persistence-write-not-post-coupled-saver, review-fix-all-scope, live-user-reproductions-belong-to-agent-browser-not-playwright, premium-suite-default-test]
+
+  - number: 47
+    timestamp: 2026-09-10T00:00:00Z
+    task_id: skt-8-1
+    task_title: "Rename themes fieldwork->starterkit, fieldwork-classic->starterkit-classic (documentation)"
+    status: passed
+    type: documentation
+    file: session-047.md
+    lessons_applied: [cross-source-schema-parity, enumerate-then-reconcile-for-completeness-contracts, out-of-scope-validation, agent-git-discipline]
+
+  - number: 48
+    timestamp: 2026-09-10T00:00:00Z
+    task_id: skt-8-2
+    task_title: "Provision the free site — fresh DB, starterkit-classic theme, run demo importer, verify live render"
+    status: passed
+    type: standard
+    file: session-048.md
+    lessons_applied: [live-user-reproductions-belong-to-agent-browser-not-playwright, handoff-runtime-read]
+
+  - number: 49
+    timestamp: 2026-09-10T00:00:00Z
+    task_id: skt-8-3
+    task_title: "Provision premium site showcase (starterkit Sage, built), seed + verify live"
+    status: passed
+    type: standard
+    file: session-049.md
+    lessons_applied: [handoff-runtime-read, live-user-reproductions-belong-to-agent-browser-not-playwright]
+
+  - number: 50
+    timestamp: 2026-09-10T00:00:00Z
+    task_id: skt-8-review
+    task_title: "Phase 8 review-fix (L2 demo newsletter shortcode provider; L1 accepted audit-trail cost; T1 provisioning-runbook template)"
+    status: passed
+    type: review-fix
+    file: session-050.md
+    lessons_applied: [review-fix-all-scope, live-user-reproductions-belong-to-agent-browser-not-playwright]
+
+  - number: 51
+    timestamp: 2026-09-10T00:00:00Z
+    task_id: skt-8-review
+    task_title: "Phase 8 review documentation (live deployment closure, AVL corroboration, phase advance)"
+    status: passed
+    type: review
+    file: session-051.md
+    lessons_applied: [cross-source-schema-parity, enumerate-then-reconcile-for-completeness-contracts, handoff-runtime-read, live-user-reproductions-belong-to-agent-browser-not-playwright]
+
+  - number: 52
+    timestamp: 2026-09-10T15:00:00Z
+    task_id: skt-review-full
+    task_title: "Full-spec review — closure (documentation)"
+    status: passed
+    type: review-fix
+    file: session-052.md
+    lessons_applied: []
+
+  - number: 53
+    timestamp: 2026-09-10T16:00:00Z
+    task_id: skt-final
+    task_title: "Spec completion — remove from active, add to completed"
+    status: passed
+    type: standard
+    file: session-053.md
+    lessons_applied: []

@@ -1,0 +1,28 @@
+spec: progress-consumption
+total_sessions: 3
+last_session: 3
+
+sessions:
+  - number: 1
+    timestamp: 2026-03-16T00:00:00Z
+    task_id: pc-1-1
+    task_title: "Rewrite progress loading and remove pause threshold in work-next SKILL.md"
+    status: passed
+    type: standard
+    file: session-001.md
+
+  - number: 2
+    timestamp: 2026-03-16T00:00:00Z
+    task_id: pc-2-1
+    task_title: "Rewrite progress loading in review-agent.md to use phase-based filtering"
+    status: passed
+    type: standard
+    file: session-002.md
+
+  - number: 3
+    timestamp: 2026-03-16T00:00:00Z
+    task_id: pc-3-1
+    task_title: "Rewrite pause SKILL.md with user-initiated phase selection model"
+    status: passed
+    type: standard
+    file: session-003.md

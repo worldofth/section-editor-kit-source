@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/skill-implementation.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Evaluator markdown-only variant per the plan's uniform decision; Phase Po ACTIVE (project-portable framework deliverable)"
+    - "Generator combines skill-implementation backbone with the brand orchestrator's Pre-init Refusal section as the refusal-shape donor — no standalone brand analogue exists for a subject-init route"
+    - "Refusal-text-as-canonical-pattern requirement added: the foundation refusal wording is framed as the text every subject-scoped route repeats (Acceptance Criterion 2)"
+    - "Live foundation example (.context/discovery/subjects/wp-component-editor/foundation.md) is existence-probe context only — the prompt forbids naming this project's subject id in the deliverable; Po grep enforces"
+    - "Lesson embedded: three-layered-portability-discipline"

@@ -1,0 +1,136 @@
+spec: review-fix-and-lessons
+total_sessions: 17
+last_session: 17
+
+sessions:
+  - number: 1
+    task_id: rfl-1-1
+    task_title: "Add lessons field to task templates and create-tasks skill"
+    status: passed
+    type: standard
+    file: session-001.md
+    lessons_applied: []
+  - number: 2
+    task_id: rfl-1-2
+    task_title: "Add lessons_applied to progress session template and format"
+    status: passed
+    type: standard
+    file: session-002.md
+    lessons_applied: []
+  - number: 3
+    timestamp: 2026-03-16T10:50:00Z
+    task_id: review-fix
+    task_title: "Phase 1 review remediation"
+    status: passed
+    type: standard
+    file: session-003.md
+    lessons_applied: []
+  - number: 4
+    task_id: rfl-2-1
+    task_title: "Update create-plan to suggest lessons per phase"
+    status: passed
+    type: standard
+    file: session-004.md
+    lessons_applied: []
+  - number: 5
+    task_id: rfl-2-2
+    task_title: "Update create-tasks to assign lesson IDs from plan"
+    status: passed
+    type: standard
+    file: session-005.md
+    lessons_applied: []
+  - number: 6
+    task_id: rfl-2-3
+    task_title: "Update work-next to include full lesson detail for prescribed lessons"
+    status: passed
+    type: standard
+    file: session-006.md
+    lessons_applied: []
+  - number: 7
+    timestamp: 2026-03-16T12:00:00Z
+    task_id: rfl-3-1
+    task_title: "Update coding-agent to self-report lesson application"
+    status: passed
+    type: standard
+    file: session-007.md
+    lessons_applied: []
+  - number: 8
+    timestamp: 2026-03-16T12:30:00Z
+    task_id: rfl-3-2
+    task_title: "Update documentation-agent to record lesson usage"
+    status: passed
+    type: standard
+    file: session-008.md
+    lessons_applied: []
+  - number: 9
+    timestamp: 2026-03-16T13:00:00Z
+    task_id: review-fix
+    task_title: "Phase 3 review remediation"
+    status: passed
+    type: standard
+    file: session-009.md
+    lessons_applied: []
+  - number: 10
+    timestamp: 2026-03-16T13:30:00Z
+    task_id: rfl-3-fix-1
+    task_title: "Add lesson data passthrough to work-next documentation agent handoff"
+    status: passed
+    type: standard
+    file: session-010.md
+    lessons_applied: []
+  - number: 11
+    timestamp: 2026-03-16T14:00:00Z
+    task_id: rfl-4-1
+    task_title: "Add lesson analysis to review-agent"
+    status: passed
+    type: standard
+    file: session-011.md
+    lessons_applied: []
+  - number: 12
+    timestamp: 2026-03-16T17:10:00Z
+    task_id: rfl-5-1
+    task_title: "Create review-fix SKILL.md"
+    status: passed
+    type: standard
+    file: session-012.md
+    lessons_applied: []
+  - number: 13
+    timestamp: 2026-03-16T17:40:00Z
+    task_id: rfl-5-2
+    task_title: "Update review-agent and review skill to remove moved capabilities"
+    status: passed
+    type: standard
+    file: session-013.md
+    lessons_applied: []
+  - number: 14
+    timestamp: 2026-03-16T19:00:00Z
+    task_id: review-fix
+    task_title: "Phase 5 review remediation"
+    status: passed
+    type: review-fix
+    file: session-014.md
+    lessons_applied: []
+  - number: 15
+    timestamp: 2026-03-16T19:30:00Z
+    task_id: review-fix
+    task_title: "Add re-review support to review-agent and review skill"
+    status: passed
+    type: review-fix
+    file: session-015.md
+    lessons_applied: []
+  - number: 16
+    timestamp: 2026-03-16T20:00:00Z
+    task_id: rfl-6-1
+    task_title: "Update compact-lessons to read usage data from progress indexes"
+    status: passed
+    type: standard
+    file: session-016.md
+    lessons_applied: []
+  - number: 17
+    timestamp: 2026-03-16T21:00:00Z
+    task_id: review-fix
+    task_title: "Full-spec review remediation"
+    status: passed
+    type: review-fix
+    file: session-017.md
+    lessons_applied: []

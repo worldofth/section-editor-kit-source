@@ -1,0 +1,778 @@
+# Copyright (C) 2026 Tom Hopkins
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Section Editor Kit 1.0.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/section-editor-kit\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 1970-01-01T00:00:00+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+
+#. Plugin Name of the plugin
+#: section-editor-kit.php
+msgid "Section Editor Kit"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: section-editor-kit.php
+msgid "https://www.sectioneditorkit.com"
+msgstr ""
+
+#. Description of the plugin
+#: section-editor-kit.php
+msgid "Define sections in your theme's YAML config, compose pages from them in the admin with a live preview, and render them with your theme's templates."
+msgstr ""
+
+#. Author of the plugin
+#: section-editor-kit.php
+msgid "Tom Hopkins"
+msgstr ""
+
+#. Author URI of the plugin
+#: section-editor-kit.php
+msgid "https://tom-hopkins.codes"
+msgstr ""
+
+#: includes/DemoShortcodes.php:81
+msgid "Email address"
+msgstr ""
+
+#: includes/DemoShortcodes.php:82
+msgid "Subscribe"
+msgstr ""
+
+#: includes/Strings.php:100
+msgid "SEK Config Editor"
+msgstr ""
+
+#: includes/Strings.php:101
+msgid "Config Editor"
+msgstr ""
+
+#: includes/Strings.php:103
+msgid "Sections"
+msgstr ""
+
+#: includes/Strings.php:105
+msgid "Post Types"
+msgstr ""
+
+#: includes/Strings.php:106
+msgid "Edit Configuration File"
+msgstr ""
+
+#: includes/Strings.php:118
+msgid "You do not have sufficient permissions to access this page."
+msgstr ""
+
+#: includes/Strings.php:119
+msgid "You do not have sufficient permissions to perform this action."
+msgstr ""
+
+#: includes/Strings.php:121
+msgid "Insufficient permissions."
+msgstr ""
+
+#: includes/Strings.php:123
+msgid "Security check failed."
+msgstr ""
+
+#: includes/Strings.php:124
+msgid "No file specified."
+msgstr ""
+
+#: includes/Strings.php:136
+msgid "Add New"
+msgstr ""
+
+#: includes/Strings.php:137
+msgid "No section configs found."
+msgstr ""
+
+#: includes/Strings.php:138
+msgid "No post type configs found."
+msgstr ""
+
+#: includes/Strings.php:139
+msgid "Handle"
+msgstr ""
+
+#: includes/Strings.php:140
+msgid "Label"
+msgstr ""
+
+#: includes/Strings.php:142
+msgid "Category"
+msgstr ""
+
+#: includes/Strings.php:143
+msgid "File Path"
+msgstr ""
+
+#: includes/Strings.php:144
+msgid "Filename"
+msgstr ""
+
+#: includes/Strings.php:146
+msgid "Actions"
+msgstr ""
+
+#: includes/Strings.php:148
+msgid "Edit"
+msgstr ""
+
+#: includes/Strings.php:150
+msgid "Duplicate"
+msgstr ""
+
+#: includes/Strings.php:152
+msgid "Delete"
+msgstr ""
+
+#: includes/Strings.php:154
+msgid "Are you sure you want to delete this config?"
+msgstr ""
+
+#: includes/Strings.php:166
+msgid "Create New Post Type"
+msgstr ""
+
+#: includes/Strings.php:167
+msgid "Edit Post Type"
+msgstr ""
+
+#: includes/Strings.php:168
+msgid "Create New Section"
+msgstr ""
+
+#: includes/Strings.php:169
+msgid "Edit Section"
+msgstr ""
+
+#: includes/Strings.php:170
+msgid "Save Config"
+msgstr ""
+
+#: includes/Strings.php:182
+msgid "SEK Config Editor Setup"
+msgstr ""
+
+#: includes/Strings.php:183
+msgid "No .sek.yml configuration file was found in your active theme. Fill in the directories below to create one and get started."
+msgstr ""
+
+#: includes/Strings.php:187
+msgid "Sections Directory"
+msgstr ""
+
+#: includes/Strings.php:188
+msgid "Relative path within the theme where section YAML files are stored."
+msgstr ""
+
+#: includes/Strings.php:189
+msgid "Post Types Directory"
+msgstr ""
+
+#: includes/Strings.php:190
+msgid "Relative path within the theme where post-type YAML files are stored."
+msgstr ""
+
+#: includes/Strings.php:191
+msgid "Create Configuration"
+msgstr ""
+
+#: includes/Strings.php:204
+msgid "A .sek.yml file already exists. Please delete it first if you want to recreate it."
+msgstr ""
+
+#: includes/Strings.php:208
+msgid "Could not write .sek.yml: please check file system permissions."
+msgstr ""
+
+#: includes/Strings.php:209
+msgid "File changes are turned off on this site (DISALLOW_FILE_MODS), so SEK cannot create the .sek.yml config file here. Add it to the theme by hand instead."
+msgstr ""
+
+#. translators: %s: directory field label, e.g. "Sections Directory".
+#: includes/Strings.php:214
+#, php-format
+msgid "%s must not be empty."
+msgstr ""
+
+#. translators: %s: directory field label, e.g. "Sections Directory".
+#: includes/Strings.php:216
+#, php-format
+msgid "%s must be a relative path (no leading slash)."
+msgstr ""
+
+#. translators: %s: directory field label, e.g. "Sections Directory".
+#: includes/Strings.php:218
+#, php-format
+msgid "%s is not a valid directory path."
+msgstr ""
+
+#. translators: %s: directory field label, e.g. "Sections Directory".
+#: includes/Strings.php:220
+#, php-format
+msgid "%s contains invalid characters."
+msgstr ""
+
+#. translators: %s: directory field label, e.g. "Sections Directory".
+#: includes/Strings.php:222
+#, php-format
+msgid "%s must not contain \"..\" path traversal segments."
+msgstr ""
+
+#: includes/Strings.php:234
+msgid "Config file deleted successfully."
+msgstr ""
+
+#: includes/Strings.php:235
+msgid "Config file duplicated successfully."
+msgstr ""
+
+#: includes/Strings.php:236
+msgid ".sek.yml created successfully. Your configuration directories are ready."
+msgstr ""
+
+#: includes/Strings.php:238
+msgid "An error occurred."
+msgstr ""
+
+#. translators: 1: field-type YAML file name, 2: parser error message.
+#: includes/Strings.php:251
+#, php-format
+msgid "Field-type YAML failed to parse: %1$s: %2$s"
+msgstr ""
+
+#. translators: 1: field-type YAML file name, 2: schema validation message, 3: JSON Pointer path of the failing value.
+#: includes/Strings.php:253
+#, php-format
+msgid "Field-type YAML does not match schema: %1$s: %2$s at %3$s"
+msgstr ""
+
+#. translators: 1: field-type handle, 2: free plugin field-type file path, 3: extension field-type file path.
+#: includes/Strings.php:256
+#, php-format
+msgid "Field-type handle collision: %1$s defined in %2$s is shadowed by %3$s (free definition ignored)"
+msgstr ""
+
+#. translators: 1: config file name, 2: YAML parser error message.
+#: includes/Strings.php:277
+#, php-format
+msgid "Section Editor Kit: Failed to parse \"%1$s\": %2$s"
+msgstr ""
+
+#. translators: 1: section config file name, 2: YAML parser error message.
+#: includes/Strings.php:280
+#, php-format
+msgid "Section Editor Kit: Failed to parse section config \"%1$s\": %2$s"
+msgstr ""
+
+#. translators: 1: post-type config file name, 2: YAML parser error message.
+#: includes/Strings.php:283
+#, php-format
+msgid "Section Editor Kit: Failed to parse post-type config \"%1$s\": %2$s"
+msgstr ""
+
+#. translators: 1: section handle, 2: section config file name.
+#: includes/Strings.php:286
+#, php-format
+msgid "Section Editor Kit: Duplicate section handle \"%1$s\" in theme: \"%2$s\" overwrites a previous definition."
+msgstr ""
+
+#. translators: 1: config handle, 2: migration destination path.
+#: includes/Strings.php:292
+#, php-format
+msgid "Section Editor Kit: Migration conflict in config \"%1$s\": two migration rules both target the destination path \"%2$s\". Each migration destination must be unique within a config."
+msgstr ""
+
+#: includes/Strings.php:310
+msgid "Config saved successfully."
+msgstr ""
+
+#: includes/Strings.php:311
+msgid "Missing config data."
+msgstr ""
+
+#. translators: %s: JSON decoder error message.
+#: includes/Strings.php:313
+#, php-format
+msgid "Invalid JSON data: %s"
+msgstr ""
+
+#: includes/Strings.php:314
+msgid "A config file already exists at the specified path."
+msgstr ""
+
+#: includes/Strings.php:326
+msgid "Section Editor Kit: Yoast SEO 24.6 or later is required for full Yoast integration. Please upgrade Yoast SEO."
+msgstr ""
+
+#: includes/Strings.php:341
+msgid "No section editor configuration found for this post type. Please create a config YAML file in the plugin's configs directory."
+msgstr ""
+
+#: includes/Strings.php:357
+msgid "Google Maps Settings"
+msgstr ""
+
+#: includes/Strings.php:359
+msgid "Google Maps"
+msgstr ""
+
+#: includes/Strings.php:360
+msgid "Google Maps API Configuration"
+msgstr ""
+
+#: includes/Strings.php:361
+msgid "Enter your Google Maps API key and Map ID to enable map fields in the editor. These values are never shipped in plugin code — they are read from this setting at runtime."
+msgstr ""
+
+#: includes/Strings.php:365
+msgid "API Key"
+msgstr ""
+
+#: includes/Strings.php:366
+msgid "Map ID"
+msgstr ""
+
+#: includes/Strings.php:378
+msgid "Demo content"
+msgstr ""
+
+#: includes/Strings.php:379
+msgid "Seed a real, screenshot-ready \"Fieldwork\" showcase page demonstrating every section, or remove the demo content this created."
+msgstr ""
+
+#: includes/Strings.php:383
+msgid "Import demo content"
+msgstr ""
+
+#: includes/Strings.php:385
+msgid "Re-import demo content"
+msgstr ""
+
+#: includes/Strings.php:386
+msgid "Remove demo content"
+msgstr ""
+
+#: includes/Strings.php:387
+msgid "This will delete the demo content (media, posts, terms, menu, and demo user) created by the importer. The Fieldwork page itself is kept but cleared. Continue?"
+msgstr ""
+
+#. translators: %d: number of entities (media, posts, terms, users, menus) created by the import
+#: includes/Strings.php:393
+#, php-format
+msgid "Demo content imported: %d item created."
+msgid_plural "Demo content imported: %d items created."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Strings.php:401
+msgid "Demo content is already imported — no changes were made."
+msgstr ""
+
+#: includes/Strings.php:403
+msgid "View the Fieldwork page"
+msgstr ""
+
+#. translators: %d: number of demo entities removed
+#: includes/Strings.php:406
+#, php-format
+msgid "Demo content removed: %d item deleted."
+msgid_plural "Demo content removed: %d items deleted."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: error message from the demo importer.
+#: includes/Strings.php:416
+#, php-format
+msgid "Demo content action failed: %s"
+msgstr ""
+
+#: includes/Strings.php:432
+msgid "Documentation"
+msgstr ""
+
+#: includes/Strings.php:434
+msgid "Full guide →"
+msgstr ""
+
+#: includes/Strings.php:436
+msgid "This screen lists the section types your theme's config defines: one row per section, with edit, duplicate, and delete actions."
+msgstr ""
+
+#: includes/Strings.php:441
+msgid "This screen lists the post type configs your theme defines: one row per file, each declaring which sections that post type allows and its preview settings."
+msgstr ""
+
+#: includes/Strings.php:446
+msgid "This is the form-driven editor for one section or post type config: the same editor used to compose page content, pointed at a YAML file instead of a post."
+msgstr ""
+
+#: includes/Strings.php:451
+msgid "Set the Google Maps API key and Map ID used by the map field type wherever it appears in your sections."
+msgstr ""
+
+#: includes/Strings.php:456
+msgid "Editing tips"
+msgstr ""
+
+#: includes/Strings.php:458
+msgid "You can save a section half-finished. Required fields are flagged so you know what's left, but nothing blocks a draft: come back to it whenever you're ready."
+msgstr ""
+
+#: includes/Strings.php:463
+msgid "If a field goes missing from a section's config, its value isn't deleted: it moves to Inactive Fields, where you can find it and bring it back if the field returns."
+msgstr ""
+
+#: includes/Strings.php:468
+msgid "Every change in the editor supports undo and redo, so you can try something and step back if it doesn't work out."
+msgstr ""
+
+#: includes/Strings.php:473
+msgid "Each section also has a source view: the raw values behind its fields, useful when you want to check or copy exactly what's stored."
+msgstr ""
+
+#: includes/Strings.php:478
+msgid "Copy a section to the clipboard and paste it into another spot on the page, or onto a different page, to reuse work you've already composed."
+msgstr ""
+
+#: includes/Strings.php:494
+#: includes/Strings.php:496
+msgid "Learn more"
+msgstr ""
+
+#: includes/Strings.php:509
+msgid "Help & Resources"
+msgstr ""
+
+#: includes/Strings.php:511
+msgid "This page orients you to Section Editor Kit's moving parts and points to the full guide for each one. The depth lives on the docs site: these are short pointers, not the whole story."
+msgstr ""
+
+#: includes/Strings.php:515
+msgid "Defining sections"
+msgstr ""
+
+#: includes/Strings.php:516
+msgid "Reference"
+msgstr ""
+
+#: includes/Strings.php:517
+msgid "Editing"
+msgstr ""
+
+#: includes/Strings.php:518
+msgid "Editor tips"
+msgstr ""
+
+#: includes/Strings.php:520
+msgid "The .sek.yml theme opt-in"
+msgstr ""
+
+#: includes/Strings.php:522
+msgid "The Config Editor admin UI"
+msgstr ""
+
+#: includes/Strings.php:524
+msgid "Config and YAML reference"
+msgstr ""
+
+#: includes/Strings.php:526
+msgid "Field types"
+msgstr ""
+
+#: includes/Strings.php:528
+msgid "Field-types catalogue"
+msgstr ""
+
+#: includes/Strings.php:530
+msgid "Configuration reference"
+msgstr ""
+
+#: includes/Strings.php:532
+msgid "Editing field values and conditional visibility"
+msgstr ""
+
+#: includes/Strings.php:534
+msgid "Undo, redo, source view, and the section clipboard"
+msgstr ""
+
+#: includes/Strings.php:536
+msgid "Live preview"
+msgstr ""
+
+#: includes/Strings.php:538
+msgid "Working with lost values"
+msgstr ""
+
+#: includes/Strings.php:540
+msgid "Composing a page from sections"
+msgstr ""
+
+#: includes/Strings.php:554
+msgid "Install demo sections"
+msgstr ""
+
+#: includes/Strings.php:555
+msgid "Add two example sections and a demo page to your active theme to see SEK working straight away. You review every change before anything is written, and you can remove it all again."
+msgstr ""
+
+#: includes/Strings.php:559
+msgid "Review the changes"
+msgstr ""
+
+#: includes/Strings.php:561
+msgid "Remove demo install"
+msgstr ""
+
+#: includes/Strings.php:562
+msgid "A demo install is still recorded for this theme because an earlier removal kept files you had edited. Delete those files or restore their original contents, then run Remove demo install again."
+msgstr ""
+
+#: includes/Strings.php:566
+msgid "Demo sections"
+msgstr ""
+
+#: includes/Strings.php:567
+msgid "The demo sections install is in place. Removing it deletes the files it added to the theme, the demo page and its image."
+msgstr ""
+
+#: includes/Strings.php:568
+msgid "View demo page"
+msgstr ""
+
+#. translators: %s: name of the theme the demo sections are written into (the parent theme when a child theme is active).
+#: includes/Strings.php:571
+#, php-format
+msgid "Installing the demo makes these changes to the theme \"%s\":"
+msgstr ""
+
+#: includes/Strings.php:574
+msgid "The SEK config file"
+msgstr ""
+
+#: includes/Strings.php:575
+msgid "A section file"
+msgstr ""
+
+#: includes/Strings.php:576
+msgid "A post type config"
+msgstr ""
+
+#: includes/Strings.php:577
+msgid "The SEK Starter page template"
+msgstr ""
+
+#: includes/Strings.php:578
+msgid "An edit to page.php, made only if you tick the box below"
+msgstr ""
+
+#: includes/Strings.php:579
+msgid "A demo page with one image, using the SEK Starter page template"
+msgstr ""
+
+#: includes/Strings.php:580
+msgid "Also edit page.php so your other pages can show SEK sections"
+msgstr ""
+
+#: includes/Strings.php:581
+msgid "This replaces the one the_content() call in page.php with a call that shows the page's SEK sections and falls back to the_content() when a page has none. A backup is written to page.php.sek-backup first, and removing the demo install restores the original file."
+msgstr ""
+
+#: includes/Strings.php:585
+msgid "Confirm and install"
+msgstr ""
+
+#: includes/Strings.php:586
+msgid "Cancel"
+msgstr ""
+
+#: includes/Strings.php:587
+msgid "The demo cannot be installed into this theme:"
+msgstr ""
+
+#: includes/Strings.php:588
+msgid "You can still set up SEK by hand: create the config file below, then add your own sections."
+msgstr ""
+
+#: includes/Strings.php:589
+msgid "The active theme's folder could not be found."
+msgstr ""
+
+#. translators: %s: theme-relative path of the site-editor template that was found, e.g. templates/index.html.
+#: includes/Strings.php:592
+#, php-format
+msgid "The active theme is built for the site editor (it has %s). The demo install supports classic themes only."
+msgstr ""
+
+#: includes/Strings.php:595
+msgid "WordPress cannot write files to the theme folder directly on this server, so the install cannot run here."
+msgstr ""
+
+#: includes/Strings.php:596
+msgid "File changes are turned off on this site (DISALLOW_FILE_MODS), so the install cannot run here."
+msgstr ""
+
+#. translators: %s: theme-relative path of a file the install would write.
+#: includes/Strings.php:599
+#, php-format
+msgid "The theme already has %s. The install never overwrites an existing file."
+msgstr ""
+
+#. translators: %s: theme-relative folder name, e.g. sections.
+#: includes/Strings.php:604
+#, php-format
+msgid "The theme folder %s already holds YAML config files."
+msgstr ""
+
+#: includes/Strings.php:607
+msgid "The demo sections are already installed in this theme."
+msgstr ""
+
+#. translators: %s: name of the theme the demo sections were installed into.
+#: includes/Strings.php:610
+#, php-format
+msgid "The demo sections are already installed in the theme \"%s\". Switch back to that theme and remove the demo install there before installing it here."
+msgstr ""
+
+#: includes/Strings.php:613
+msgid "An earlier removal kept files you had edited, so the demo install is still recorded. Delete those files or restore their original contents, then run Remove demo install again before you reinstall the demo."
+msgstr ""
+
+#. translators: %s: machine-readable reason code reported by the installer.
+#: includes/Strings.php:619
+#, php-format
+msgid "The install cannot run here (%s)."
+msgstr ""
+
+#. translators: %s: error message from the installer.
+#: includes/Strings.php:624
+#, php-format
+msgid "The install could not be checked: %s"
+msgstr ""
+
+#. translators: %s: name of the theme the demo sections are removed from.
+#: includes/Strings.php:629
+#, php-format
+msgid "Removing the demo install makes these changes to the theme \"%s\":"
+msgstr ""
+
+#: includes/Strings.php:632
+msgid "Delete the file"
+msgstr ""
+
+#: includes/Strings.php:633
+msgid "Remove the folder if it is empty"
+msgstr ""
+
+#: includes/Strings.php:634
+msgid "Restore page.php from page.php.sek-backup, then delete the backup"
+msgstr ""
+
+#. translators: %s: title of the demo page.
+#: includes/Strings.php:637
+#, php-format
+msgid "Delete the demo page \"%s\" and its image"
+msgstr ""
+
+#: includes/Strings.php:640
+msgid "A file you have edited since the install is kept, not deleted, and the notice after removal lists it."
+msgstr ""
+
+#: includes/Strings.php:641
+msgid "Confirm and remove"
+msgstr ""
+
+#: includes/Strings.php:642
+msgid "No demo install is recorded, so there is nothing to remove."
+msgstr ""
+
+#. translators: %s: name of the theme the demo sections were installed into.
+#: includes/Strings.php:645
+#, php-format
+msgid "The demo sections were installed in the theme \"%s\". Switch back to that theme to remove them."
+msgstr ""
+
+#: includes/Strings.php:648
+msgid "Back to Sections"
+msgstr ""
+
+#. translators: %s: title of the demo page the install created.
+#: includes/Strings.php:651
+#, php-format
+msgid "The demo sections are installed and the demo page \"%s\" is ready."
+msgstr ""
+
+#: includes/Strings.php:654
+msgid "page.php was edited, and the original is saved as page.php.sek-backup."
+msgstr ""
+
+#. translators: %s: comma-separated reason codes reported by the installer.
+#: includes/Strings.php:657
+#, php-format
+msgid "The demo sections were not installed (%s). Your theme was left as it was."
+msgstr ""
+
+#. translators: %s: error message from the installer.
+#: includes/Strings.php:662
+#, php-format
+msgid "The demo sections were not installed: %s"
+msgstr ""
+
+#. translators: %s: comma-separated theme-relative paths that are still in place.
+#: includes/Strings.php:667
+#, php-format
+msgid "Undoing the failed install did not finish. These files are still in the theme: %s. Delete them from the theme folder."
+msgstr ""
+
+#. translators: %s: error message from the demo importer.
+#: includes/Strings.php:672
+#, php-format
+msgid "The demo page could not be created (%s), so the install was undone: the theme files and any demo page or image were removed."
+msgstr ""
+
+#: includes/Strings.php:675
+msgid "The demo install was removed: the files it added to the theme, the demo page and its image."
+msgstr ""
+
+#: includes/Strings.php:676
+msgid "The demo page and its image were removed, and the unchanged files were deleted from the theme."
+msgstr ""
+
+#. translators: %s: comma-separated theme-relative paths that were kept.
+#: includes/Strings.php:679
+#, php-format
+msgid "These files were kept because they changed after the install: %s. Delete them or restore their original contents, then run Remove demo install again. The demo cannot be reinstalled until then."
+msgstr ""
+
+#: includes/Strings.php:682
+msgid "page.php was restored from its backup."
+msgstr ""
+
+#: includes/Strings.php:683
+msgid "page.php was not restored because it changed after the install, so page.php and page.php.sek-backup were left in place."
+msgstr ""
+
+#. translators: %s: name of the theme the demo sections were installed into.
+#: includes/Strings.php:686
+#, php-format
+msgid "Nothing was removed. The demo sections were installed in the theme \"%s\". Switch back to that theme to remove them."
+msgstr ""
+
+#. translators: %s: error message from the installer or the demo importer.
+#: includes/Strings.php:691
+#, php-format
+msgid "The demo install was not removed: %s"
+msgstr ""
+
+#: includes/Strings.php:695
+msgid "The Fieldwork showcase cannot be imported while the demo sections install is in place."
+msgstr ""

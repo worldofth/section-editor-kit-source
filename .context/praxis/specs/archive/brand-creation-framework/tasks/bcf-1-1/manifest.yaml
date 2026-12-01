@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/skill-implementation.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Evaluator uses markdown-only variant — validations array is empty; deliverable is four markdown files (one SKILL, one routes catalogue, one README, one references doc)."
+    - "Evaluator Phase Po is skipped with codified rationale — deliverable is praxis-framework / brand-framework content authored AT this project FOR this project's brand framework workflow (eighteen-consecutive-precedent default-skip per templates/evaluator/prompt-markdown-only.md Phase Po codification)."
+    - "Evaluator Phase S extended with four per-file structural sub-checks: dispatch SKILL frontmatter shape and dispatch logic; routes.md exactly eight H3 route entries; README structural shape; communication-style verbatim byte-match against discovery's equivalent."
+    - "Evaluator Phase P (Pattern-Parity) compares H2 / H3 / frontmatter shapes against discovery's equivalent files (the canonical reference set)."
+    - "Generator prompt embeds two prescribed lessons inline: conversational-vs-autonomous (the brand orchestrator and per-framework SKILLs are conversational; the dispatch SKILL itself is mechanical) and deterministic-dispatch-vs-dynamic-execution (the dispatch surface is deterministic; the route file contains the dynamic execution)."
+    - "generator/context-references.md provides the four-file discovery reading list, spec section pointers, anchor facts (eight routes, communication-style verbatim copy), and the live-files-win override."

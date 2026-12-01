@@ -1,0 +1,33 @@
+---
+// Isolation render surface for the F4-variant articles-teaser section pin
+// (home-section-06). Serves components/sections/ArticlesTeaser.astro alone at
+//   http://localhost:5173/website/sections/articles-teaser.html
+// so the section can be screenshotted, floor-checked, and browsed in the library
+// outside any page context. render-link target for the pin; the reusable artefacts
+// it renders are ArticlesTeaser.astro and the shared E2 ContentCard.astro.
+//
+// ArticlesTeaser bakes home's heading + teaser card; this harness wraps it in the
+// home placement wrapper (max-w-6xl, py-24). Imports playground.css to thread the
+// --sek-* token + determinism layer, and loads the brand fonts via the @import
+// pattern the page variants use. Static subset only.
+import '../../../../playground.css'
+import ArticlesTeaser from '../../../components/sections/ArticlesTeaser.astro'
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <style is:inline>@import url('https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap');</style>
+    <title>F4 articles teaser — section base (home-section-06)</title>
+  </head>
+  <body class="bg-surface text-on-surface text-[length:var(--sek-font-size-md)]">
+    <section>
+      <div class="mx-auto max-w-6xl px-6 py-24">
+        <ArticlesTeaser />
+      </div>
+    </section>
+  </body>
+</html>

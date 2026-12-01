@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapts general.md for the same six-file header-comment rewrite shape as skt-6.5-2 (testimonial, team, pricing x two themes), applying the skt-6.5-1 razor and MIRRORING the concrete teaching voice skt-6.5-2 landed on sections 1-3 (the worked exemplar). Cluster-specific load-bearing traps to keep-as-teaching-fact while cutting the citation: team `members` is a `children` value accessed at $member['values']['<handle>'] (never $member['<handle>']); pricing's featured/highlight boolean must be read correctly (a naive PHP truthy check is wrong — keep the FACT, cut the 'confirmed against SwitchField.tsx' citation); pricing `plans` repeater row shape; testimonial `rating` single-range scalar stored as a string."
+    - "Blade and classic are NOT byte-parallel today (survey): classic twins carry an extra `Parity source:` paragraph and testimonial/team have divergent archaeology (testimonial Blade cites kitchen-sink ksWysiwyg while classic cites hero.php; team classic cites src/types/index.ts). Rewrite each of the six files independently and converge the two engines' comments on identical field/shape/threading content."
+    - "Only the header comment changes — no markup, no YAML. Evaluator confirms via git diff."
+    - "Evaluator adapts prompt.md for [browser], scoped as in skt-6.5-2: Phase 1 = residual-narration grep gate + php -l parse-safety on the classic files; Phase 2 = narrow agent-browser render-regression guard (renders identically post-edit); Phase 3 = convention adherence + accuracy non-regression + Blade/classic content parity + only-comment-changed + load-bearing-notes preserved (esp. the team values-nesting rule and pricing boolean-read rule)."
+    - "Documentation uses standard.md: this cluster APPLIES the settled exemplar voice rather than setting it, so low deviation is expected. Diagrams []; validations [browser]. AVL: A6 already Confirmed — record the 'no row closes; A6 stays Confirmed; voice refined without accuracy regression' disposition. Lessons: [cross-source-schema-parity]."
+    - "Validations [browser]: narrow render-regression guard + deterministic grep/php -l gate. No lint-config (YAMLs untouched); no php-test (no plugin/bundle surface)."

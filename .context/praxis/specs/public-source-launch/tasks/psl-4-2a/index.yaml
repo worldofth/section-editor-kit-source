@@ -1,0 +1,37 @@
+task_id: psl-4-2a
+title: "Apache-2.0 §4(b) change notices in the locally modified files of .claude/skills/agent-browser/ (maker decision item 3 at psl-4-2 generator iteration 1, option b)"
+phase: 4
+
+pipeline:
+  - step: generator
+    optional: false
+    model: sonnet
+    prompt: generator/prompt.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    optional: false
+    model: sonnet
+    prompt: evaluator/prompt.md
+    context: []
+    dynamic:
+      handoffs: from:generator
+    handoff: handoffs/evaluator-result.md
+
+  - step: documentation
+    optional: false
+    model: sonnet   # register work: emits [psl-4-2a → psl-4-2] (THIRD-PARTY.md wording, A6 input)
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

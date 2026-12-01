@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/product-docs-content.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts product-docs-content.md as a construction-aware voice-remediation LINE-EDIT: keeps truthfulness pin, Discipline 5, prose-only conventions; drops screenshot-manifest + source-of-definition disciplines. Cites sba-7-1's glyph-vs-prose discriminator (composition-diagram.md:177)."
+    - "Empty context[] + Mode-B runtime-read list (the four densest defining-sections pages, voice-rulebook.md, voice.yaml, research §3/§4, base template). Line numbers/counts are hypotheses located live."
+    - "Special sites: field-types.mdx:3 frontmatter description em dash; config-and-yaml.mdx:140 borderline `component` genuine FieldRenderer React reference (A5 reword-if-clean-else-keep). field-types.mdx imports a _generated fragment whose em dash is Phase 2's, so do NOT edit the fragment (check:field-reference would fail); route a live fragment em dash as a coordination note."
+    - "Batch A of the defining-sections A/B split: dvr-3-4 (batch B) depends on this task and mirrors its conversion conventions, so the generator records the conventions it settled on."
+    - "Evaluator uses prompt-markdown-only.md with docs-build as Phase 0 (documented override; lpl-5-1 precedent). Phase E runs the inventory-independent per-page em-dash sweep (with the field-types transclusion caveat). Phase Q carries the meaning-preservation read (A1) and the A5 disposition check. Phase Po skipped with rationale. Working-directory literal: /data/projects/wp-component-editor/."
+    - "Documentation uses deviation.md; AVL Step 3a appends partial A1 evidence and records the A5 disposition (both stay Pending). Coordination-Note register available for a field-types.mdx generated-fragment em dash."

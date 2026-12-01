@@ -1,0 +1,16 @@
+task_id: psl-4-1a
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Inserted during psl-4-1's pipeline (maker-approved, 2026-12-01) at the decision the psl-4-1 generator raised (handoffs/generator-result-1.md § Blocker: decision needed): `npm ci` exits 1 with ERESOLVE in the free-only clone and on the monorepo's own HEAD package.json and package-lock.json, because @wordpress/e2e-test-utils-playwright@1.45.0 has peer @types/node@^20.17.10 and the root declares ^24.10.1 (npm 11.6.0). The fix changes package.json beyond psl-4-1's one script and package-lock.json, both outside psl-4-1's boundaries, so it is a sibling task, not a widening of psl-4-1 (work-next § Inserted sibling task). psl-4-1 stays pending and gains psl-4-1a as a dependency; psl-4-review gains it too."
+    - "Binding decision (maker, 2026-12-01): option 1 of the four the psl-4-1 generator listed, an `overrides` entry scoped to the e2e helpers that pins their @types/node peer to the root's (`$@types/node`), with the lockfile regenerated. Rejected: a tracked .npmrc legacy-peer-deps=true (masks every future peer conflict), upgrading the e2e helpers to 3.x (two-major jump), passing --legacy-peer-deps in psl-4-2/psl-4-3 (pushes the flag onto every public reader). If the override does not clear ERESOLVE under npm 11.6.0, the generator stops with decision: needed; it does not fall back to another option."
+    - "Generator adapts general.md: reproduce the failure on HEAD in a scratch archive first; the override and lockfile regeneration (--package-lock-only, no version/resolved/integrity change expected); plain `npm ci` and `npm ls @types/node` green in a scratch archive; a build-equivalence proof (old lockfile + --legacy-peer-deps vs new lockfile, `build:free` dist tree hashes identical) because package-lock.json is a free build input psl-4-2's reproducibility gate compares against the 1.0.1 release (lesson build-input-set-is-what-the-toolchain-reads); then `npm ci` in the monorepo and the gates."
+    - "Shared-file constraint: package.json already carries psl-4-1's uncommitted `export:source` script line. The generator must leave it byte-unchanged; the orchestrator stages psl-4-1a's commit with the overrides hunk only (a constructed index blob), so psl-4-1's line stays an unstaged working-tree change for psl-4-1's own commit."
+    - "Validations: [type-check, lint, test, build:free, check-prefix] (package.json is in check:prefix's domain, Phase 3 Rec 4)."
+    - "Models: generator sonnet, evaluator sonnet, documentation sonnet (small mechanical change with strong empirical checks)."
+    - "Context delivery: Mode B (empty context[] plus an annotated runtime-read list)."
+    - "No task-creation review rounds: inserted mid-pipeline for a maker-chosen fix whose acceptance is fully mechanical (exit codes, lockfile diff, dist tree hash)."

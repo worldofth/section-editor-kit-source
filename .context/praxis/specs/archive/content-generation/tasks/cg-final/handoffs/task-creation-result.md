@@ -1,0 +1,35 @@
+# Task Creation Result — cg-final
+
+## Task overview
+
+`cg-final` is the spec-completion admin task for content-generation (phase 999, the second and last spec-closure task). It depends on `cg-review-full` and runs only after that review APPROVEs. Its job is the mechanical bookkeeping that closes the spec: append a completion entry to `completed.yaml` (in-place path), remove the entry from `active.yaml`, append a `## Closure Disposition` section to the spec's `spec.md`, and flip the through-line diagram `content-piece-flow.md` from `status: prescriptive` to `implemented`. On its pass, `next_task` becomes `null` and the spec is complete. It is a standard three-step pipeline (generator → evaluator → documentation) with `validations: []`.
+
+## Template catalogue patterns referenced
+
+The standard pipeline (`templates/base/standard-pipeline.yaml`) is the backbone: `generator/general.md` (the mechanical-admin backbone for a tightly-scoped edit task), `evaluator/prompt-markdown-only.md` (markdown/YAML deliverable, no runtime code), `documentation/standard.md`. As with cg-review-full, the dominant working reference was the marketing-framework sibling's own `mf-final` closure task — the closest precedent, a same-shape phase-999 completion admin task on a sibling praxis-framework-authoring spec. cg-final adapts mf-final's three-edit structure (completed.yaml append with in-place path; active.yaml removal; spec.md `## Closure Disposition`) and its `spec-trajectory-decisions-in-spec-durable-records` rationale for widening scope to touch spec.md, with two content-generation-specific divergences noted below.
+
+## Validations rationale
+
+`validations: []`. The deliverable is four edits to markdown/YAML index, spec, and diagram-frontmatter files — no runtime code, no type-check/lint/test/build gate, no browser surface. The evaluator uses the markdown-only variant and runs Phases S / P / Q (Po skipped with the project-bound-praxis-content rationale; conditional phases not prescribed). This matches mf-final and every prior admin/markdown task in the spec.
+
+## Prompt design choices
+
+The generator prompt is optimised for a faithful, grounded transcription rather than any design latitude — it is a mechanical closer. Two design choices distinguish it from the mf-final precedent:
+
+First, the **fourth edit** — the content-piece-flow diagram status flip. content-generation authored diagrams (marketing did not), and the plan's `## Diagram Impact` explicitly schedules the through-line diagram's move from `prescriptive` to `implemented` as a spec-close act. cg-final is the spec-close task, so it owns the flip; cg-review-full's Appendix F verifies the diagram is accurate and ready but deliberately does not perform it, and both the review-fix and review-documentation prompts forbid it. The generator performs a frontmatter-only edit (status + a dated changelog entry + updated field), leaving the mermaid body untouched (so no parse self-check is needed), and the evaluator's Phase S confirms the diff touches only the frontmatter. cg-final's `diagrams: [content-generation/content-piece-flow.md]` array routes the documentation step to confirm the flip landed.
+
+Second, the **closure disposition carries content-generation's load-bearing closure resolution**. Unlike marketing (whose acceptance criteria did not demand all AVL rows terminal), content-generation's own acceptance criteria demand that "all five AVL rows reach a terminal status by spec close" and that a real anchor article "can be co-authored", yet A3/A5 are Pending because no real piece was driven through. The closure question was surfaced and routed to the human-decision gate in cg-review-full; cg-final does not re-decide it — the generator prompt directs the agent to read the full-spec review's Appendix E + Appendix C and the human-decision handoff, and to transcribe the gate's selected reading (reading (a) A3/A5 deferred-by-design to a first real content-piece run, or reading (b)) plus the AC3/AC4 `MET (machinery only)` status into the durable `## Closure Disposition`. The evaluator's Phase Q specifically checks that AC3/AC4 are not laundered into a plain MET and that A3/A5's disposition is transcribed honestly. This keeps the spec's honest closure state — machinery shipped and verified, real-piece exercise deferred — visible to any future reader of spec.md, per `spec-trajectory-decisions-in-spec-durable-records` (weight 3, referenced in the generator prompt's rationale even though not formally prescribed on the task).
+
+No static context files were staged — the generator reads the review report, the human-decision handoff, the latest progress session, spec.md, the tasks/progress indexes, and the diagram at runtime; a frozen snapshot would go stale against the live closure artefacts it must transcribe (per the general.md "static context declined for canonical project files" discipline).
+
+## Validations rationale (in-place path + no-archive-move)
+
+Beyond the empty validations array: the completion entry's `path` points at the in-place `.context/praxis/specs/content-generation`, NOT an `archive/` path — recent completions stay in-place; only older specs were bulk-archived in a separate housekeeping pass. Both the generator and evaluator prompts pin this explicitly (the evaluator flags an archive path as a finding), because the most recent full-shape reference entry in `completed.yaml` may itself already carry an archive path (archived later), which would otherwise mislead the generator into mirroring it.
+
+## Concerns and risks
+
+The primary risk is inheritance drift on the closure disposition: because cg-final is adapted from mf-final, the generator could pattern-match marketing's "A3/A4 Pending is fine by design" framing and write a disposition that overstates closure — silently flipping A3/A5 to Confirmed or laundering AC3/AC4 into plain MET. The generator prompt guards against this by directing the agent to transcribe the gate's *selected reading* from the human-decision handoff and Appendix E rather than assuming a disposition, and the evaluator's Phase Q makes an overstated disposition a High-severity finding. Still, this is the task's fragile seam and the phase review should confirm both prompts hold the honest-disposition line.
+
+A second, smaller risk: the diagram flip depends on the content-piece-flow diagram being accurate at close. That accuracy is cg-review-full's Appendix F responsibility (and review-fix's if it drifted); cg-final's generator is instructed NOT to touch the mermaid body, only the status frontmatter. If Appendix F somehow passed an inaccurate body, cg-final would flip the status on a stale diagram — but that is a review-gap risk upstream, not a cg-final authoring risk, and the division of responsibility is documented in both prompts.
+
+Third: this is a terminal admin task with no mechanical backstop (`validations: []`). Correctness rests on the evaluator's S/P/Q phases and the grounded-transcription discipline. Each is phrased with concrete pass/finding criteria to keep the checks auditable.

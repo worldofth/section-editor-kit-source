@@ -1,0 +1,46 @@
+label: Find Us
+handle: find-us
+templatePath: blocks.find-us
+category: content
+icon: map-pin
+description: Studio contact band -- eyebrow/heading, formatted address, a static map-pin tile (no Maps JS/API key), email, phone.
+
+fields:
+  - label: Eyebrow
+    handle: eyebrow
+    type: text
+    description: Uppercase label above the heading
+
+  - label: Heading
+    handle: heading
+    type: text
+    description: Section heading
+
+  - label: Address
+    handle: address
+    type: address
+    description: Studio address (Google Maps address autocomplete; stores formatted, lat, lng, placeId)
+    options:
+      placeholder: Search for an address...
+
+  - label: Location Map
+    handle: locationMap
+    type: map
+    description: Static map-pin tile (stores lat, lng, address). Rendered via the theme's starterkit_classic_static_map() helper -- no Google Maps JS or API key at render time.
+    options:
+      defaultCenter:
+        lat: 51.5074
+        lng: -0.1278
+      defaultZoom: 12
+      reverseGeocode: true
+      height: 350
+
+  - label: Email
+    handle: email
+    type: email
+    description: Studio contact email (rendered as a mailto link)
+
+  - label: Phone
+    handle: phone
+    type: text
+    description: Studio contact phone number

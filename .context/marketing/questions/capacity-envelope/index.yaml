@@ -1,0 +1,58 @@
+framework-id: capacity-envelope
+framework-category: situation-objectives
+coverage-lenses:
+  - time-inventory
+  - activity-costing
+  - sustainable-floor
+  - budget-ceiling
+  - envelope-arithmetic-pushback
+
+questions:
+  - id: realistic-weekly-hours
+    weight: 3
+    lens: time-inventory
+    status: active
+    summary: "Names the hours actually available per week for marketing activity, not the hours the subject wishes they had"
+    file: realistic-weekly-hours.md
+
+  - id: seasonal-variance-honesty
+    weight: 3
+    lens: time-inventory
+    status: active
+    summary: "Tests whether available hours vary meaningfully across the year and whether the plan accounts for the drop"
+    file: seasonal-variance-honesty.md
+
+  - id: per-activity-true-cost
+    weight: 3
+    lens: activity-costing
+    status: active
+    summary: "Costs each proposed activity honestly, start to finish, including the parts that tend to go uncounted"
+    file: per-activity-true-cost.md
+
+  - id: minimum-viable-cadence
+    weight: 3
+    lens: sustainable-floor
+    status: active
+    summary: "Names the frequency below which an activity stops being worth attempting at all"
+    file: minimum-viable-cadence.md
+
+  - id: monthly-budget-ceiling
+    weight: 3
+    lens: budget-ceiling
+    status: active
+    summary: "Names the actual monthly spend commitment rather than the amount that would be approved for a great opportunity"
+    file: monthly-budget-ceiling.md
+
+  - id: summed-commitment-vs-envelope
+    weight: 3
+    lens: envelope-arithmetic-pushback
+    status: active
+    summary: "Sums every proposed commitment against the stated envelope and names the gap explicitly"
+    file: summed-commitment-vs-envelope.md
+
+  - id: what-comes-off-the-table
+    weight: 3
+    lens: envelope-arithmetic-pushback
+    status: active
+    summary: "Forces a named concession once the summed commitment exceeds the envelope"
+    file: what-comes-off-the-table.md

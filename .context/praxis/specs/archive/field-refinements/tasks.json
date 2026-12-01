@@ -1,0 +1,1370 @@
+{
+  "spec": "field-refinements",
+  "created": "2026-02-11T00:00:00Z",
+  "meta": {
+    "spec_path": ".claude/specs/field-refinements",
+    "total_tasks": 55,
+    "completed_tasks": 0,
+    "complexity_estimate": "20hr",
+    "rules": [
+      "Avoid deleting or editing tests without understanding their purpose and impact",
+      "Do not mark passes: true without actually running validation",
+      "Update status immediately after completing task",
+      "When reality pushes back, explore before correcting",
+      "Tasks can be restructured if learning reveals better approach",
+      "Each phase ends with agent-browser screenshots saved to .claude/specs/field-refinements/screenshots/",
+      "Use npm run dev:harness (not npm run dev), click Load Sample, then expand Field Showcase accordion",
+      "All validation commands come from .claude/config/commands.json — never hardcode variants"
+    ],
+    "deviation_tracking": {
+      "expected_per_10_tasks": 3,
+      "current_count": 10,
+      "alert_threshold_exceeded": false,
+      "tasks_with_deviations": [
+        "fr-2-2",
+        "fr-2-5",
+        "fr-2-7",
+        "fr-3-1",
+        "fr-3-2",
+        "fr-4-2",
+        "fr-8-6",
+        "fr-8-9",
+        "fr-8-10"
+      ]
+    }
+  },
+  "tasks": [
+    {
+      "id": "fr-1",
+      "title": "Phase 1: Browser Audit — baseline screenshots of all field types",
+      "complexity": "1hr",
+      "status": "passed",
+      "dependencies": [],
+      "validations": [
+        "browser"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "Visual baseline — human must review screenshots to confirm reported bugs and identify any unreported issues before Phase 2 bug fixes begin",
+      "failure_count": 0,
+      "last_failure_reason": null,
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "notes": "Dev harness workflow: npm run dev:harness, click Load Sample, expand Field Showcase accordion. Sample data pre-selects sectionIcon:'star' and quickActionIcon:'check' for icon ring bug verification.",
+      "children": [
+        {
+          "id": "fr-1-1",
+          "title": "Screenshot text-like fields, textarea, select, switch, radio",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "browser"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Fields: Page Title (text), Contact Email (email), Website URL (url), API Key (password), Display Order (number), Description (textarea), Layout Style (select single), Visible Regions (select multi), Show Navigation (switch), Content Alignment (radio). Save to .claude/specs/field-refinements/screenshots/phase1-text-fields.png etc.",
+          "children": []
+        },
+        {
+          "id": "fr-1-2",
+          "title": "Screenshot checkbox, range, button-group, color fields",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "browser"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Fields: Features Enabled (checkbox — verify spacing bug), Content Width (range single), Price Range (range dual), Text Size (button-group text), Content Position (button-group icon), Social Platforms (button-group icon-text multi), Brand Color (color freeform), Background Color (color swatch-only), Accent Color (color swatch+freeform).",
+          "children": []
+        },
+        {
+          "id": "fr-1-3",
+          "title": "Screenshot calendar, time, datetime, date-range, icon fields",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "browser"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Fields: Publish Date (calendar), Promotion Period (date-range), Daily Reminder (time), Event Start (datetime), Section Icon (icon searchable), Quick Action Icon (icon non-searchable). Must open calendar/datetime popovers and icon picker to capture interactive state. Confirm icon ring clipping and date picker layout.",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "fr-2",
+      "title": "Phase 2: Visual Bug Fixes — checkbox spacing, icon ring, calendar/datetime layout",
+      "complexity": "1hr",
+      "status": "passed",
+      "dependencies": [
+        "fr-1"
+      ],
+      "validations": [
+        "type-check",
+        "lint",
+        "test",
+        "browser"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "Visual fixes need human eye — compare Phase 2 screenshots against Phase 1 baseline to confirm bugs are resolved without introducing new issues",
+      "failure_count": 0,
+      "last_failure_reason": null,
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "notes": "Bug fixes are grounded in Phase 1 screenshots. Calendar/datetime fix (fr-2-3) is speculative — may be skipped if screenshots show acceptable layout.",
+      "children": [
+        {
+          "id": "fr-2-1",
+          "title": "Fix CheckboxField vertical spacing — add space-y-2 to group container",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check",
+            "lint",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "File: src/components/fields/CheckboxField.tsx:46 — the group <div> with role='group' has no vertical spacing class. Add className='space-y-2'. Update CheckboxField.test.tsx to verify the group container has space-y-2. Validate: npm run test -- src/components/fields/CheckboxField.test.tsx. BASELINE: see screenshots/phase1-checkbox-range.png — checkbox items (Animations, Lazy Loading, Dark Mode, Analytics) are tightly stacked with no visible gap between rows.",
+          "children": []
+        },
+        {
+          "id": "fr-2-2",
+          "title": "Fix IconField ring clipping — prevent ring-2 overflow in grid container",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check",
+            "lint",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 1,
+            "details": [
+              {
+                "session_id": "session-5",
+                "timestamp": "2026-02-11T00:00:00Z",
+                "type": "implementation_approach",
+                "description": "Used ring-inset modifier instead of the two suggested approaches (padding or replacing ring). Achieves the same outcome with a single class addition."
+              }
+            ]
+          },
+          "notes": "File: src/components/fields/IconField.tsx:106 — grid has overflow-y-auto which clips ring-2 on selected icons at line 118. Two approaches: (a) add p-0.5 padding to grid so ring has space, or (b) replace ring-2 ring-primary with approach that doesn't overflow (e.g. outline or inset shadow). Prefer solution that doesn't shift grid layout. Update IconField.test.tsx. Validate: npm run test -- src/components/fields/IconField.test.tsx. BASELINE: see screenshots/phase1-icon-picker-open.png — Star icon's blue ring-2 clips on top and left edges of the grid container.",
+          "children": []
+        },
+        {
+          "id": "fr-2-3",
+          "title": "Fix Calendar/Datetime layout — comfortable button targets and time section width",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check",
+            "lint",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Files: src/components/ui/calendar.tsx (--cell-size CSS variable), src/components/fields/DatetimeField.tsx (time section width). Root cause to be confirmed by Phase 1 screenshots. If screenshots show acceptable layout, skip this task and record as deviation. Validate: npm run test -- src/components/fields/CalendarField.test.tsx src/components/fields/DatetimeField.test.tsx. BASELINE: see screenshots/phase1-calendar-open.png — day numbers are compact with minimal spacing. See screenshots/phase1-datetime-open.png — time section (09:00 AM/PM) does NOT fill popover width, significant empty space right of calendar grid.",
+          "children": []
+        },
+        {
+          "id": "fr-2-4",
+          "title": "Browser verification screenshots of all visual bug fixes",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [
+            "fr-2-1",
+            "fr-2-2",
+            "fr-2-3"
+          ],
+          "validations": [
+            "browser"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Re-run agent-browser on checkbox, icon, calendar, datetime fields. Compare with Phase 1 screenshots. Save to .claude/specs/field-refinements/screenshots/phase2-*.png. BASELINES to compare against: phase1-checkbox-range.png (checkbox spacing), phase1-icon-picker-open.png (icon ring clipping), phase1-calendar-open.png (calendar day spacing), phase1-datetime-open.png (datetime time section width).",
+          "children": []
+        },
+        {
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 2,
+            "details": [
+              {
+                "session_id": "session-008",
+                "timestamp": "2026-02-11T00:00:00Z",
+                "type": "technical_constraint",
+                "description": "shadcn CLI could not resolve @/ import alias without compilerOptions.paths in root tsconfig.json, causing files to be created in a literal @/ directory. Required adding paths config and running init --template vite before installing components individually."
+              },
+              {
+                "session_id": "session-008",
+                "timestamp": "2026-02-11T00:00:00Z",
+                "type": "technical_constraint",
+                "description": "shadcn init injected oklch-based CSS variable overrides and @theme inline block into src/index.css that would have clobbered the custom WP-inspired hsl color theme. Required manual removal of conflicting entries while preserving structural additions."
+              }
+            ]
+          },
+          "notes": "Step 1: Update components.json — set tailwind.config to empty string for v4 compatibility. Step 2: Run npx shadcn@latest add --all --overwrite to pull latest v4-compatible versions of all 12 shadcn components (accordion, button, calendar, checkbox, dialog, input, label, popover, radio-group, select, switch, textarea). Step 3: Do NOT overwrite src/components/ui/time-picker.tsx — this is our custom component, not a shadcn primitive. Step 4: Verify imports still resolve. The new components will use Tailwind v4 syntax (size-*, in-data-[slot=...], --spacing()) and React 19 patterns (no forwardRef, data-slot attributes). Validate: npm run type-check.",
+          "children": [],
+          "id": "fr-2-5",
+          "title": "Update components.json for Tailwind v4 and reinstall all shadcn UI components",
+          "complexity": "30min"
+        },
+        {
+          "status": "passed",
+          "dependencies": [
+            "fr-2-5"
+          ],
+          "validations": [
+            "type-check",
+            "lint",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "The updated shadcn components may have API changes (React 19 patterns, new props, changed classNames). Check and fix all consuming components: CalendarField.tsx, DatetimeField.tsx, DateRangeField.tsx, and any others that import from src/components/ui/. Ensure custom time-picker.tsx still integrates cleanly with updated PopoverContent. Key areas: Calendar may have new props or changed className structure; PopoverContent may use data-slot instead of forwardRef; Button variants may have changed. Validate: npm run type-check && npm run lint && npm run test.",
+          "children": [],
+          "id": "fr-2-6",
+          "title": "Fix breakage from shadcn component update in consuming components",
+          "complexity": "30min"
+        },
+        {
+          "status": "passed",
+          "dependencies": [
+            "fr-2-6"
+          ],
+          "validations": [
+            "type-check",
+            "lint",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 1,
+            "details": [
+              {
+                "session_id": "session-10",
+                "timestamp": "2026-02-11T00:00:00Z",
+                "type": "implementation_approach",
+                "description": "Task expected test mock/assertion failures from shadcn v4 update, but all 561 tests already passed. Actual work was fixing pre-existing react-hooks/refs lint error in ValidationContext.tsx instead."
+              }
+            ]
+          },
+          "notes": "Updated shadcn components may break test mocks and assertions. Common issues: PopoverContent mock may need data-slot instead of displayName; Calendar mock may have new props; Button class assertions may fail due to v4 syntax changes. Run full test suite, fix all failures. Validate: npm run test (all 560+ tests must pass).",
+          "children": [],
+          "id": "fr-2-7",
+          "title": "Fix test failures from updated shadcn components",
+          "complexity": "30min"
+        },
+        {
+          "status": "passed",
+          "dependencies": [
+            "fr-2-7"
+          ],
+          "validations": [
+            "browser"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "The shadcn component reinstall should fix the calendar layout issues: proper cell sizing, weekday-to-day spacing, navigation arrow clearance, popover border rendering. Re-take screenshots: phase2-calendar-open.png, phase2-datetime-open.png, and any other fields visually affected by the component update. Compare against Phase 1 baselines to confirm improvements. Save to .claude/specs/field-refinements/screenshots/.",
+          "children": [],
+          "id": "fr-2-8",
+          "title": "Re-take browser verification screenshots for calendar/datetime and all affected fields",
+          "complexity": "15min"
+        }
+      ]
+    },
+    {
+      "id": "fr-3",
+      "title": "Phase 3: Slider Upgrade — replace native range with shadcn Slider",
+      "complexity": "2hr",
+      "status": "passed",
+      "dependencies": [],
+      "validations": [
+        "type-check",
+        "lint",
+        "test",
+        "browser"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "Component primitive replacement — verify Slider renders correctly in single and dual-thumb modes via browser screenshots",
+      "failure_count": 0,
+      "last_failure_reason": null,
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "notes": "Independent of Phase 2. shadcn Slider wraps Radix SliderPrimitive. Value is always number[]. Gotcha: onValueChange receives number[] not number. Default value handling: preserve defaultValue/defaultMin/defaultMax from RangeFieldOptions (src/types/index.ts:101-112).",
+      "children": [
+        {
+          "id": "fr-3-1",
+          "title": "Install shadcn Slider component",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check",
+            "build"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 1,
+            "details": [
+              {
+                "session_id": "session-13",
+                "timestamp": "2026-02-11T00:00:00Z",
+                "type": "technical_constraint",
+                "description": "Task notes expected @radix-ui/react-slider as new dependency but shadcn v4 uses unified radix-ui package (already installed at v1.4.3). No new dependency needed."
+              }
+            ]
+          },
+          "notes": "Run: npx shadcn@latest add slider. Verify: src/components/ui/slider.tsx exists, @radix-ui/react-slider in package.json. Validate: npm run type-check && npm run build",
+          "children": []
+        },
+        {
+          "id": "fr-3-2",
+          "title": "Rewrite RangeField with shadcn Slider — single and dual-thumb modes",
+          "complexity": "1hr",
+          "status": "passed",
+          "dependencies": [
+            "fr-3-1"
+          ],
+          "validations": [
+            "type-check",
+            "lint",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 2,
+            "details": [
+              {
+                "session_id": "session-14",
+                "timestamp": "2026-02-11T00:00:00Z",
+                "type": "implementation_approach",
+                "description": "Used aria-label on Slider root instead of htmlFor on Label, because Radix Slider renders a <span> which is not labellable via htmlFor"
+              },
+              {
+                "session_id": "session-14",
+                "timestamp": "2026-02-11T00:00:00Z",
+                "type": "implementation_approach",
+                "description": "Used root-level aria-label instead of per-thumb aria-labels because shadcn Slider renders Thumbs internally without per-thumb prop customization"
+              }
+            ]
+          },
+          "notes": "File: src/components/fields/RangeField.tsx (full rewrite, 132 lines). Import Slider from @/components/ui/slider. Remove native <input type='range'> and pointer-events hack. Single: <Slider value={[num]} onValueChange={([v]) => onChange(String(v))} />. Dual: <Slider value={[low,high]} onValueChange={(arr) => onChange(arr.join(','))} minStepsBetweenThumbs={1} />. Helper: parseDualValue splits comma, parses numbers, falls back to defaultMin/defaultMax. Keep dirty-state, label, description, value display text. Pattern ref: RangeField.tsx:14-22 for component signature.",
+          "children": []
+        },
+        {
+          "id": "fr-3-3",
+          "title": "Update RangeField tests for Slider role assertions",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [
+            "fr-3-2"
+          ],
+          "validations": [
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "File: src/components/fields/RangeField.test.tsx (311 lines). Update single mode tests (lines 37-189): change from input[type=range] to role='slider' with aria-valuemin/max/now. Update dual mode (lines 191-310): verify two slider thumbs, minStepsBetweenThumbs. Keep all scenarios: defaults, custom options, value display, onChange, dirty state, errors. Add test for minStepsBetweenThumbs in dual mode. Validate: npm run test -- src/components/fields/RangeField.test.tsx",
+          "children": []
+        },
+        {
+          "id": "fr-3-4",
+          "title": "Browser screenshot verification of Slider fields",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [
+            "fr-3-3"
+          ],
+          "validations": [
+            "browser"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Screenshot Content Width (single) and Price Range (dual) in Field Showcase. Save to .claude/specs/field-refinements/screenshots/phase3-*.png",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "fr-4",
+      "title": "Phase 4: ToggleGroup Upgrade — replace custom buttons with shadcn ToggleGroup",
+      "complexity": "2hr",
+      "status": "passed",
+      "dependencies": [],
+      "validations": [
+        "type-check",
+        "lint",
+        "test",
+        "browser"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "Component primitive replacement — verify ToggleGroup renders correctly across text, icon, and icon-text display modes via browser screenshots",
+      "failure_count": 0,
+      "last_failure_reason": null,
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "notes": "Independent phase. ToggleGroup type='single' passes string value, type='multiple' passes string[]. useSvgSprite hook preserved for icon rendering. Gotcha: single mode deselect passes empty string; multiple mode passes full array (not toggle delta).",
+      "children": [
+        {
+          "id": "fr-4-1",
+          "title": "Install shadcn ToggleGroup component",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check",
+            "build"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Run: npx shadcn@latest add toggle-group --yes. Verify: src/components/ui/toggle-group.tsx exists. NOTE: shadcn v4 uses the unified radix-ui package (already installed) — do NOT expect @radix-ui/react-toggle-group in package.json. After install, fix generated barrel import from @/lib to @/lib/utils (known shadcn CLI behavior). Validate: npm run type-check && npm run build",
+          "children": []
+        },
+        {
+          "id": "fr-4-2",
+          "title": "Rewrite ButtonGroupField with ToggleGroup — preserve SVG sprite icons",
+          "complexity": "1hr",
+          "status": "passed",
+          "dependencies": [
+            "fr-4-1"
+          ],
+          "validations": [
+            "type-check",
+            "lint",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 1,
+            "details": [
+              {
+                "session_id": "session-19",
+                "timestamp": "2026-02-11T00:00:00Z",
+                "type": "technical_constraint",
+                "description": "Radix single-type ToggleGroup renders items with role=radio instead of role=button. Tests needed updating from getAllByRole(button) to getAllByRole(radio) for single-mode selection. This is the same Radix ARIA role pattern seen in fr-3-2 (Slider)."
+              }
+            ]
+          },
+          "notes": "File: src/components/fields/ButtonGroupField.tsx (full rewrite, 97 lines). Import ToggleGroup, ToggleGroupItem from @/components/ui/toggle-group. Keep useSvgSprite (line 3, 32). Single: <ToggleGroup type='single' value={value} onValueChange={(v) => onChange(v ?? '')} variant='outline'>. Multiple: <ToggleGroup type='multiple' value={selected} onValueChange={(arr) => onChange(arr.join(','))} variant='outline'>. ToggleGroupItem children by display mode: text=label, icon=renderIcon(option.icon ?? option.value), icon-text=both. Pattern ref: ButtonGroupField.tsx:26-29 for options extraction. TESTS: Also rewrite ButtonGroupField.test.tsx — update from custom <button> aria-pressed to ToggleGroupItem data-state='on'/'off'. ToggleGroup renders role='group'. Keep all scenarios: single/multi select, text/icon/icon-text display, keyboard nav. useSvgSprite mock unchanged.",
+          "children": []
+        },
+        {
+          "id": "fr-4-4",
+          "title": "Browser screenshot verification of ToggleGroup fields",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [
+            "fr-4-2"
+          ],
+          "validations": [
+            "browser"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Screenshot all three button group variants: Text Size, Content Position, Social Platforms. Save to .claude/specs/field-refinements/screenshots/phase4-*.png",
+          "children": []
+        },
+        {
+          "id": "fr-4-5",
+          "title": "Change ToggleGroup active state to primary blue background",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [
+            "fr-4-2"
+          ],
+          "validations": [
+            "type-check",
+            "lint",
+            "test",
+            "browser"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "File: src/components/ui/toggle.tsx:8. In toggleVariants base string, replace data-[state=on]:bg-accent data-[state=on]:text-accent-foreground with data-[state=on]:bg-primary data-[state=on]:text-primary-foreground. This makes the toggled-on state use the blue primary color instead of grey accent, matching the visual language used elsewhere in the interface. No test changes needed — tests assert data-state attributes, not CSS classes. Browser verification: check all three button group variants in the Field Showcase show blue active state.",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "fr-5",
+      "title": "Phase 5: Character Limit UX — graduated orange/red color feedback",
+      "complexity": "30min",
+      "status": "passed",
+      "dependencies": [],
+      "validations": [
+        "type-check",
+        "lint",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": null,
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "notes": "Low complexity, independent phase. Three color states based on overPercent = (len - maxLength) / maxLength: <=0 muted, 0-0.1 orange, >0.1 destructive/red. Start with text color only — human review can request background pill addition.",
+      "children": [
+        {
+          "id": "fr-5-1",
+          "title": "Update TextareaField character count with graduated color logic",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check",
+            "lint",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "File: src/components/fields/TextareaField.tsx:46-50. Replace static text-muted-foreground with conditional: overPercent > 0.1 → text-destructive, overPercent > 0 → text-orange-600 dark:text-orange-400, else → text-muted-foreground. Calculate overPercent = (len - maxLength) / maxLength. TESTS: Also update TextareaField.test.tsx (existing count tests at lines 212-255). Add three cases: under limit → text-muted-foreground, over by <=10% (e.g. maxLength 100, len 105) → text-orange-600, over by >10% (e.g. maxLength 100, len 115) → text-destructive. Validate: npm run test -- src/components/fields/TextareaField.test.tsx",
+          "children": []
+        },
+        {
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check",
+            "lint",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "File: src/components/fields/TextareaField.tsx. The current graduated color logic only changes text color, which is hard to read on thin text — especially the orange warning state. Add a subtle background pill/badge around the count text when over limit: orange bg (bg-orange-100 dark:bg-orange-900/30) for <=10% over, destructive bg (bg-destructive/10) for >10% over. Keep text colors as-is. Update the <p> element to include rounded-md px-1.5 when over limit for a pill appearance. Also update TextareaField.test.tsx: adjust the 3 color threshold tests to also assert background classes (toHaveClass for bg-orange-100 and bg-destructive/10). Under-limit state should have no background. Validate: npm run test -- src/components/fields/TextareaField.test.tsx",
+          "children": [],
+          "id": "fr-5-2",
+          "title": "Add background color to character count when over limit",
+          "complexity": "15min"
+        }
+      ]
+    },
+    {
+      "id": "fr-6",
+      "title": "Phase 6: Multi-Select Chips — cmdk, multi-select component, chip-based SelectField",
+      "complexity": "4hr",
+      "status": "passed",
+      "dependencies": [],
+      "validations": [
+        "type-check",
+        "lint",
+        "test",
+        "browser"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "Largest phase — new dependency (cmdk), new UI component, and full SelectField multi-mode rewrite. Browser screenshots verify chip UX inside accordion (known z-index risk).",
+      "failure_count": 0,
+      "last_failure_reason": null,
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "notes": "Gotchas: z-index in accordion context, Badge component may need installing or inline styling, selected array must preserve order for Phase 7 sortable.",
+      "children": [
+        {
+          "id": "fr-6-1",
+          "title": "Install cmdk dependency",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check",
+            "build"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Run: npm install cmdk. Verify cmdk in package.json dependencies. Validate: npm run type-check && npm run build",
+          "children": []
+        },
+        {
+          "id": "fr-6-2",
+          "title": "Create multi-select component with Badge chips and cmdk search dropdown",
+          "complexity": "1hr",
+          "status": "passed",
+          "dependencies": [
+            "fr-6-1"
+          ],
+          "validations": [
+            "type-check"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "File: src/components/ui/multi-select.tsx (new, ~300-500 lines). Adapt shadcn-expansions Multiple Selector. Props: { options: {label,value}[], value: string[], onChange: (string[]) => void, placeholder?, className? }. Features: Badge chips with X remove, cmdk Command/CommandInput/CommandList/CommandItem for search dropdown, keyboard nav (arrows in dropdown, backspace removes last chip). May need to install shadcn Badge or inline badge styling. Uses cn() from src/lib/utils.ts.",
+          "children": []
+        },
+        {
+          "id": "fr-6-3",
+          "title": "Update SelectFieldOptions type with display and searchable properties",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "File: src/types/index.ts:114-117. Add display?: 'dropdown' | 'transfer' and searchable?: boolean to SelectFieldOptions. No changes to SectionConfigField union at line 208 — already references SelectFieldOptions. Validate: npm run type-check",
+          "children": []
+        },
+        {
+          "id": "fr-6-4",
+          "title": "Rewrite SelectField multi mode — replace dropdown with multi-select chips",
+          "complexity": "2hr",
+          "status": "passed",
+          "dependencies": [
+            "fr-6-2",
+            "fr-6-3"
+          ],
+          "validations": [
+            "type-check",
+            "lint",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "File: src/components/fields/SelectField.tsx. Replace multi-mode section (lines 51-123) with <MultiSelect options={fieldOptions} value={selected} onChange={(arr) => onChange(arr.join(','))} />. Remove custom dropdown state (isOpen, dropdownRef, click-outside at lines 36-47). Keep single mode unchanged (lines 126-163). display defaults to 'dropdown' — transfer mode handled in Phase 8. Keep dirty-state, label, description, error display. TESTS: Also update SelectField.test.tsx — update multi mode tests (lines 148-293): replace checkbox dropdown assertions with chip/badge assertions. Tests: selected items as Badge with X, clicking X removes (onChange with updated comma-separated), search filters options, selecting adds chip, value format stays comma-separated. Keep single mode tests (lines 99-145) and dirty-state/accessibility tests unchanged.",
+          "children": []
+        },
+        {
+          "id": "fr-6-6",
+          "title": "Browser screenshot verification of multi-select chips",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [
+            "fr-6-4"
+          ],
+          "validations": [
+            "browser"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Screenshot Visible Regions (multi-select) in Field Showcase — should show chips instead of comma text. Check z-index behavior inside accordion. Save to .claude/specs/field-refinements/screenshots/phase6-*.png",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "fr-7",
+      "title": "Phase 7: Multi-Select Sortable — drag-to-reorder chips via dnd-kit",
+      "complexity": "2hr",
+      "status": "passed",
+      "dependencies": [
+        "fr-6"
+      ],
+      "validations": [
+        "type-check",
+        "lint",
+        "test",
+        "browser"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "Drag-to-reorder adds complexity to the multi-select — browser screenshots verify chip drag handles and reorder behavior",
+      "failure_count": 0,
+      "last_failure_reason": null,
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "notes": "dnd-kit already installed: @dnd-kit/core ^6.3.1, @dnd-kit/sortable ^10.0.0. Gotcha: horizontalListSortingStrategy works for inline flex; if chips wrap, may need rectSortingStrategy. arrayMove from @dnd-kit/sortable.",
+      "children": [
+        {
+          "id": "fr-7-1",
+          "title": "Add dnd-kit sortable wrapping to multi-select chips",
+          "complexity": "1hr30min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check",
+            "lint",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "File: src/components/ui/multi-select.tsx. Import DndContext/closestCenter from @dnd-kit/core, SortableContext/horizontalListSortingStrategy/useSortable/arrayMove from @dnd-kit/sortable. Wrap chips with DndContext+SortableContext. Create SortableChip component using useSortable hook. onDragEnd: arrayMove value array, call onChange. Check existing dnd-kit usage in project for DndContext setup patterns. TESTS: Also update SelectField.test.tsx (add to multi-mode section). Test: chips render in comma-separated value order. Test: after drag reorder, onChange called with reordered value. dnd-kit drag simulation may need pointer event mocking in jsdom — if complex, test arrayMove logic and reorder callback separately.",
+          "children": []
+        },
+        {
+          "id": "fr-7-3",
+          "title": "Browser screenshot verification of sortable chips",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [
+            "fr-7-1"
+          ],
+          "validations": [
+            "browser"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Screenshot multi-select with chips showing drag handles/indicators. Save to .claude/specs/field-refinements/screenshots/phase7-*.png",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "fr-8",
+      "title": "Phase 8: Transfer-List Variant — dual-list multi-select with drag, selection, search",
+      "complexity": "4hr",
+      "status": "passed",
+      "dependencies": [
+        "fr-7"
+      ],
+      "validations": [
+        "type-check",
+        "lint",
+        "test",
+        "browser"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "Most complex new component — dual-list drag between containers, shift-click selection, keyboard transfer. High risk of deviation. Browser screenshots verify layout and interaction patterns.",
+      "failure_count": 0,
+      "last_failure_reason": null,
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "notes": "Highest risk phase. Built incrementally: basic click-transfer → drag → shift-click/keyboard → search. If keyboard interactions prove too complex, prioritize click + drag and defer shift-click/keyboard as deviation. dnd-kit across multiple containers uses useDroppable per panel.",
+      "children": [
+        {
+          "id": "fr-8-1",
+          "title": "Create TransferList component — basic dual-panel layout with click-to-transfer",
+          "complexity": "1hr30min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "File: src/components/fields/TransferList.tsx (new). Props: { options: {label,value}[], value: string[], onChange: (string[]) => void, searchable?: boolean }. Layout: flex row, two bordered scrollable panels. Left='Available' (options not in value), Right='Selected' (options in value, ordered by value array). Click left item → add to bottom of right. Click right item → move back to left. Arrow buttons between panels for transfer. Each item: row with label, hover highlight.",
+          "children": []
+        },
+        {
+          "id": "fr-8-2",
+          "title": "Add drag-to-transfer between lists and reorder within selected",
+          "complexity": "1hr",
+          "status": "passed",
+          "dependencies": [
+            "fr-8-1"
+          ],
+          "validations": [
+            "type-check"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "File: src/components/fields/TransferList.tsx. dnd-kit with useDroppable per panel. DndContext onDragEnd: drag left→right adds to selected, drag right→left removes, drag within right reorders. SortableContext on right list for reorder. Left list items draggable but not sortable (fixed order).",
+          "children": []
+        },
+        {
+          "id": "fr-8-3",
+          "title": "Add shift-click multi-selection and keyboard transfer",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [
+            "fr-8-2"
+          ],
+          "validations": [
+            "type-check"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "File: src/components/fields/TransferList.tsx. Track highlightedItems: Set<string> per panel. Click=select single (clear prev), Shift-click=range-select from anchor, Ctrl/Cmd-click=toggle individual. Arrow buttons transfer all highlighted. Keyboard: panel focusable (tabIndex=0), Shift+ArrowRight transfers left→right, Shift+ArrowLeft transfers right→left. May defer to follow-up if too complex.",
+          "children": []
+        },
+        {
+          "id": "fr-8-4",
+          "title": "Add optional search filtering per panel",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [
+            "fr-8-1"
+          ],
+          "validations": [
+            "type-check"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "File: src/components/fields/TransferList.tsx. When searchable prop true, render Input at top of each panel. Filter by label match (case-insensitive includes). Independent search state per panel.",
+          "children": []
+        },
+        {
+          "id": "fr-8-5",
+          "title": "Wire TransferList into SelectField — render when display='transfer'",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [
+            "fr-8-1"
+          ],
+          "validations": [
+            "type-check",
+            "lint",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "File: src/components/fields/SelectField.tsx. Import TransferList from ./TransferList. In multi mode, check config.options.display: 'transfer' → <TransferList options={fieldOptions} value={selected} onChange={(arr) => onChange(arr.join(','))} searchable={config.options.searchable} />, default → multi-select chips (Phase 6). Validate: npm run test -- src/components/fields/SelectField.test.tsx",
+          "children": []
+        },
+        {
+          "id": "fr-8-6",
+          "title": "Write TransferList tests — rendering, click, drag, keyboard, search, value output",
+          "complexity": "1hr",
+          "status": "passed",
+          "dependencies": [
+            "fr-8-3",
+            "fr-8-4",
+            "fr-8-5"
+          ],
+          "validations": [
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 1,
+            "details": [
+              {
+                "session_id": "session-038",
+                "timestamp": "2026-02-12T00:00:00Z",
+                "type": "technical_constraint",
+                "description": "Used data-slot=button selector instead of getAllByRole(button) indices because dnd-kit adds role=button to draggable item wrappers, making button indices unpredictable"
+              }
+            ]
+          },
+          "notes": "File: src/components/fields/TransferList.test.tsx (new). Follow CheckboxField.test.tsx pattern. Tests: two panels with correct items, click transfers left→right and right→left, selected order matches value array, drag reorder within selected, shift-click range selection, arrow buttons transfer highlighted, search filters per panel, comma-separated value output, empty state. Validate: npm run test -- src/components/fields/TransferList.test.tsx",
+          "children": []
+        },
+        {
+          "id": "fr-8-7",
+          "title": "Update showcase YAML with transfer-list example and browser screenshots",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [
+            "fr-8-6"
+          ],
+          "validations": [
+            "test",
+            "browser"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "File: src/dev/configs/showcase.yaml — add Featured Sections (type: select, multiple: true, display: transfer, searchable: true) with 6 options. File: src/dev/sampleData.ts — add featuredSections: 'hero,features,testimonials'. Screenshot transfer-list. Save to .claude/specs/field-refinements/screenshots/phase8-*.png. Validate: npm run test -- src/components/fields/SelectField.test.tsx src/components/fields/TransferList.test.tsx",
+          "children": []
+        },
+        {
+          "status": "passed",
+          "dependencies": [
+            "fr-8-7"
+          ],
+          "validations": [
+            "type-check",
+            "lint",
+            "test",
+            "browser"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Fix 3 UX issues found in manual testing: (1) Highlight styling — change from bg-accent to bg-primary/10 with outline-primary/30 for clear selection state. (2) DragOverlay — add onDragStart/activeId state + DragOverlay component following ComponentList.tsx pattern. (3) Keyboard transfer — configure useSensors with PointerSensor only (distance:5), move onKeyDown from panel containers to individual items (Shift+ArrowRight on DraggableItem, Shift+ArrowLeft on SortableItem). Update TransferList.test.tsx keyboard tests. Files: src/components/fields/TransferList.tsx, src/components/fields/TransferList.test.tsx. Ref: plan at /home/tom/.claude/plans/majestic-humming-tiger.md",
+          "children": [],
+          "id": "fr-8-8",
+          "title": "Fix TransferList UX: highlight visibility, DragOverlay, keyboard transfer",
+          "complexity": "1hr"
+        },
+        {
+          "status": "passed",
+          "dependencies": [
+            "fr-8-8"
+          ],
+          "validations": [
+            "type-check",
+            "lint",
+            "test",
+            "browser"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 1,
+            "details": [
+              {
+                "session_id": "session-041",
+                "timestamp": "2026-02-12T00:00:00Z",
+                "type": "technical_constraint",
+                "description": "useDroppable isOver does not fire when SortableContext children consume all collision detection hits. Switched to onDragOver event handler with overPanelId state for panel highlighting."
+              }
+            ]
+          },
+          "notes": "Architectural rework of TransferList drag-and-drop. (1) Replace DraggableItem with a unified SortableItem used in both panels — both panels get SortableContext so items animate/shift to show drop position. (2) Add onDragOver handler for cross-container transfer: track which container the active item is in, temporarily move it between containers so it appears in the gap, finalize in onDragEnd. Use dnd-kit multiple-containers pattern. (3) Add panel drop-target highlighting: expose isOver from useDroppable in DroppablePanel, apply bg-primary/5 border-primary/20 highlight when dragging over. (4) Merge DraggableItem into SortableItem with a transferDirection prop (right|left) controlling Shift+Arrow keyboard transfer direction. (5) Available panel keeps alphabetical sort as default — reorder within available is not meaningful but items should shift visually during drag. (6) Update tests for unified component. Files: src/components/fields/TransferList.tsx, src/components/fields/TransferList.test.tsx. Ref plan: see conversation context for fr-8-9 planning.",
+          "children": [],
+          "id": "fr-8-9",
+          "title": "Unify dual SortableContext with cross-container drag, panel highlights, and item shifting",
+          "complexity": "1hr"
+        },
+        {
+          "status": "passed",
+          "dependencies": [
+            "fr-8-9"
+          ],
+          "validations": [
+            "type-check",
+            "lint",
+            "test",
+            "browser"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 1,
+            "details": [
+              {
+                "session_id": "session-42",
+                "timestamp": "2026-02-12T00:00:00Z",
+                "type": "implementation_approach",
+                "description": "Used activeOriginContainer state instead of clonedItems ref for pre-drag tracking and cancel recovery, because React lint rules prohibit ref access during render (needed for useMemo panel highlight computation) and nullifying dragItems achieves the same cancel recovery without a cloned snapshot."
+              }
+            ]
+          },
+          "notes": "The current TransferList has dual SortableContext but items don't shift apart in the TARGET panel during cross-container drag. This is because the SortableContext items arrays aren't updated during drag — dnd-kit only animates shifts when it sees the items array change. Follow the official dnd-kit MultipleContainers.tsx pattern (github.com/clauderic/dnd-kit/blob/master/stories/2 - Presets/Sortable/MultipleContainers.tsx). Key changes: (1) Add dragItems state: { available: string[], selected: string[] } — represents virtual container contents during drag. Set on dragStart from current value/available, mutated in onDragOver when item crosses containers, committed in onDragEnd via onChange. (2) Feed SortableContext items from dragItems during drag (when activeId is set) instead of from value/available. Render items from dragItems too so the transferred item appears in the target panel during drag. (3) In onDragOver: when activeContainer !== overContainer, remove item from source array and insert at calculated index in target array (using active.rect.current.translated.top vs over.rect comparison for above/below positioning). Set recentlyMovedToNewContainer ref. (4) In onDragEnd: item is already in the correct container from onDragOver. Just handle same-container reorder (arrayMove) and commit dragItems.selected as the new value. Clear dragItems. (5) Add clonedItems ref + onDragCancel to restore pre-drag state on cancel. (6) Custom collision detection: pointerWithin first, rectIntersection fallback, then drill into container to find closest item. Cache lastOverId ref. Use recentlyMovedToNewContainer ref to handle layout shift during cross-container moves. (7) Add MeasuringStrategy.Always for droppable measuring to handle dynamic layout changes. (8) Panel highlight (bg-primary/5) can use the simpler isOverContainer pattern from the example's DroppableContainer. (9) Update tests if needed. Files: src/components/fields/TransferList.tsx, src/components/fields/TransferList.test.tsx",
+          "children": [],
+          "id": "fr-8-10",
+          "title": "Implement dnd-kit multi-container pattern for cross-panel item shifting",
+          "complexity": "2hr"
+        }
+      ]
+    },
+    {
+      "id": "fr-9",
+      "title": "Phase 9: Input Adornments — pre/post icons and text on text-like fields",
+      "complexity": "2hr",
+      "status": "passed",
+      "dependencies": [],
+      "validations": [
+        "type-check",
+        "lint",
+        "test",
+        "browser"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "New shared component (InputAdornment) used by 5 field types — browser screenshots verify flush input-group rendering and default icons on email/url",
+      "failure_count": 0,
+      "last_failure_reason": null,
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "notes": "Independent phase. adornment added to BaseFieldConfig (top-level, applies to all fields). Gotcha: kebab-to-pascal conversion for Lucide icon names. InputAdornment is no-op when no adornment configured. Input border radius needs className override when adornments present.",
+      "children": [
+        {
+          "id": "fr-9-1",
+          "title": "Add adornment property to BaseFieldConfig type",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "File: src/types/index.ts:175-186. Add adornment?: { pre?: { icon?: string; text?: string }; post?: { icon?: string; text?: string } } to BaseFieldConfig. Additive change — optional property, no existing configs break. Validate: npm run type-check",
+          "children": []
+        },
+        {
+          "id": "fr-9-2",
+          "title": "Create InputAdornment wrapper component with Lucide icon lookup",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [
+            "fr-9-1"
+          ],
+          "validations": [
+            "type-check"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "File: src/components/fields/InputAdornment.tsx (new). Props: { adornment?: BaseFieldConfig['adornment'], hasErrors?: boolean, children: ReactElement }. Renders flex container with pre/post muted elements flanking input. Pre: bg-muted border border-r-0 border-input rounded-l px-2.5 flex items-center. Post: border-l-0 rounded-r. Icon lookup: kebab-to-pascal conversion ('pound-sterling' → 'PoundSterling'), then Icons[pascalName] from lucide-react. Check src/lib/iconRegistry.ts for existing Lucide lookup. No-op (return children directly) when no adornment. Input border radius: pass className to remove rounded-l/r as needed (Input merges via cn()).",
+          "children": []
+        },
+        {
+          "id": "fr-9-3",
+          "title": "Integrate adornments into TextField, EmailField, NumberField, PasswordField, UrlField",
+          "complexity": "1hr",
+          "status": "passed",
+          "dependencies": [
+            "fr-9-2"
+          ],
+          "validations": [
+            "type-check",
+            "lint",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "5 files, same pattern: import InputAdornment, resolve adornment (with defaults for email/url), wrap <Input> with <InputAdornment>. EmailField (src/components/fields/EmailField.tsx:35-44): default { pre: { icon: 'mail' } }. UrlField: default { pre: { icon: 'link' } }. Text/Number/Password: config.adornment (no default). TESTS: Also create InputAdornment.test.tsx — tests: no adornment renders children unchanged, pre icon renders icon before input, post text renders text after input, both pre+post renders both, error state reflects in container. Update EmailField.test.tsx — renders Mail icon by default. Update UrlField.test.tsx — renders Link icon by default. Validate: npm run test -- src/components/fields/InputAdornment.test.tsx src/components/fields/EmailField.test.tsx src/components/fields/UrlField.test.tsx",
+          "children": []
+        },
+        {
+          "id": "fr-9-5",
+          "title": "Update showcase YAML with adornment examples and browser screenshots",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [
+            "fr-9-3"
+          ],
+          "validations": [
+            "test",
+            "browser"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "File: src/dev/configs/showcase.yaml — add Price field (type: number, adornment pre icon: pound-sterling, post text: GBP). Email/URL show defaults automatically. File: src/dev/sampleData.ts — add price: '29.99'. Screenshot email, url, price fields. Save to .claude/specs/field-refinements/screenshots/phase9-*.png. Validate: npm run test -- src/components/fields/",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "fr-10",
+      "title": "Phase 10: Final Testing & Validation — full suite, build, browser audit",
+      "complexity": "1hr",
+      "status": "passed",
+      "dependencies": [
+        "fr-2",
+        "fr-3",
+        "fr-4",
+        "fr-5",
+        "fr-6",
+        "fr-7",
+        "fr-8",
+        "fr-9"
+      ],
+      "validations": [
+        "type-check",
+        "lint",
+        "test",
+        "build",
+        "browser"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "Final validation — human reviews complete browser audit comparing Phase 10 screenshots with Phase 1 baseline, confirms all acceptance criteria met",
+      "failure_count": 0,
+      "last_failure_reason": null,
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "notes": "All phases must complete before final validation. Bundle size check: cmdk ~4.5KB is the only new runtime dep, total increase should be under 10KB gzip.",
+      "children": [
+        {
+          "id": "fr-10-1",
+          "title": "Full test suite run — all 558+ existing tests plus new tests pass",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Run: npm run test -- --run. All tests must pass. Fix any failures before proceeding.",
+          "children": []
+        },
+        {
+          "id": "fr-10-2",
+          "title": "Type check, lint, and build validation",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check",
+            "lint",
+            "build"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Run: npm run type-check && npm run lint && npm run build. Fix any errors. Verify bundle size hasn't grown more than ~10KB gzipped.",
+          "children": []
+        },
+        {
+          "id": "fr-10-3",
+          "title": "Full browser audit — final screenshots compared with Phase 1 baseline",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [
+            "fr-10-1",
+            "fr-10-2"
+          ],
+          "validations": [
+            "browser"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Re-run complete browser audit of all field types (same scope as Phase 1). Save to .claude/specs/field-refinements/screenshots/phase10-*.png. Compare with Phase 1 baseline. Check: checkbox spacing, icon ring, slider thumbs, toggle group, character count colors, multi-select chips, transfer list, input adornments on email/url.",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

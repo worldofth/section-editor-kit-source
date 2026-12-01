@@ -1,0 +1,10 @@
+# Project-local facilitator preferences for the brand framework. Edit these
+# values when the project has a considered reason to diverge from the defaults.
+# Key-naming convention: hyphenated keys, matching the session-artefact
+# appendix schema and the framework registry. A single convention across all
+# brand YAML files keeps reader code uniform.
+
+facilitator-tone: warm-direct      # warm-direct | clinical | playful
+question-weight-bump-increment: 1  # how much category-retrospective bumps weights on positive signal
+prompt-for-session-notes-at-close: true
+logic-treatment-prompt-style: at-close   # at-close | in-composition

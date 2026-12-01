@@ -1,0 +1,94 @@
+---
+// DIRECTION CONTRACT — starterkit/showcase design variant-b
+//   thesis: "Editorial" — the same 12 blocks read as a quiet magazine. Air and
+//     a stronger Bitter type hierarchy carry the page: a short eyebrow label
+//     above a large section header, a wide measure, and whitespace doing the
+//     grouping (per brand's "whitespace does the grouping, not boxes-within-
+//     boxes") so most sections drop their card borders and let the gaps group.
+//     Pronounced cream / tan / dark band rhythm; the field OUTPUT still leads.
+//   budget-profile: color-strategy=restrained, typographic-expression=considered,
+//     depth-materiality=considered, motion=restrained, delight=restrained
+//   variant-basis: in-box
+// Neutrals only per session direction: warm --sek neutral ramp only, no
+// primary/secondary/tertiary family in a compositional role. Radius on the sek
+// scale (0 / 2px / 4px / pill); pill reserved for the one primary CTA per
+// surface. Static subset: plain class="...", no className/class:list/{expr}/
+// client:*. Bitter (display) headings + Manrope body per brand pairing.
+// AA fix (Phase 3 floor): muted text uses on-surface-variant (#4C463B, the
+// designated muted-text tone, ~7:1) not outline (#7D7669, a border tone that
+// hit 3.5-4.0:1 as text on the cream/tan bands — under the 4.5:1 AA floor).
+// `outline` is retained for BORDERS only. Brand rule: AA is the floor, tones move.
+//
+// COMPOSED BY REFERENCE (post-extraction): every one of the 12 sections is
+// extracted to components/sections/starterkit/ and composed here, so a restyle
+// of a section propagates to this page and to the section's isolation page by
+// reference. Sections 7 (JobListing) + 8 (Event) are inner-content components
+// sharing one tan band, placed by the grid wrapper below. See each section pin
+// (showcase-section-01..12) and the page pin (showcase-page-01).
+import '../../../../../playground.css'
+import Hero from '../../../../components/sections/starterkit/Hero.astro'
+import FeatureHighlights from '../../../../components/sections/starterkit/FeatureHighlights.astro'
+import Showreel from '../../../../components/sections/starterkit/Showreel.astro'
+import Testimonial from '../../../../components/sections/starterkit/Testimonial.astro'
+import Team from '../../../../components/sections/starterkit/Team.astro'
+import Pricing from '../../../../components/sections/starterkit/Pricing.astro'
+import JobListing from '../../../../components/sections/starterkit/JobListing.astro'
+import Event from '../../../../components/sections/starterkit/Event.astro'
+import Faq from '../../../../components/sections/starterkit/Faq.astro'
+import RelatedArticles from '../../../../components/sections/starterkit/RelatedArticles.astro'
+import FindUs from '../../../../components/sections/starterkit/FindUs.astro'
+import Callout from '../../../../components/sections/starterkit/Callout.astro'
+---
+<!doctype html>
+<html lang="en" class="text-on-surface">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <style is:inline>@import url('https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap');</style>
+    <title>showcase — design variant-b (editorial)</title>
+  </head>
+  <body class="bg-surface text-on-surface text-[length:var(--sek-font-size-md)]">
+
+    <!-- 1. HERO (S1) -->
+    <Hero />
+
+    <!-- 2. FEATURE HIGHLIGHTS (S2) -->
+    <FeatureHighlights />
+
+    <!-- 3. MEDIA / SHOWREEL (S3) — dark bookend -->
+    <Showreel />
+
+    <!-- 4. TESTIMONIAL (S4) -->
+    <Testimonial />
+
+    <!-- 5. TEAM / PEOPLE (S5) -->
+    <Team />
+
+    <!-- 6. PRICING PLANS (S6) -->
+    <Pricing />
+
+    <!-- 7 + 8 paired rhythm row (S7 JobListing + S8 Event) — two inner-content
+         sections sharing one tan band; the band + 2-col grid are page placement -->
+    <section class="bg-[var(--sek-color-surface-variant)]">
+      <div class="mx-auto grid max-w-6xl gap-12 px-8 py-24 md:grid-cols-2">
+        <JobListing />
+        <Event />
+      </div>
+    </section>
+
+    <!-- 9. TABBED DETAILS / FAQ (S9) -->
+    <Faq />
+
+    <!-- 10. RELATED ARTICLES (S10) -->
+    <RelatedArticles />
+
+    <!-- 11. FIND US (S11) -->
+    <FindUs />
+
+    <!-- 12. REUSABLE CALLOUT (S12) — dark bookend -->
+    <Callout />
+
+  </body>
+</html>

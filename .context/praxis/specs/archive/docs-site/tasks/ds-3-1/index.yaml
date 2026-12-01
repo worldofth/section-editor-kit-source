@@ -1,0 +1,33 @@
+task_id: ds-3-1
+title: "Field-reference generator — Astro integration wrapping a pure unit-tested module reading section.schema.json (oneOf), walking arms minus BaseFieldConfig, handling non-options props, premium allowlist for global-section, emitting _generated MDX; plus a freshness check"
+phase: 3
+
+pipeline:
+  - step: generator
+    prompt: generator/prompt.md
+    model: opus
+    context:
+      - generator/schema-input-notes.md
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    prompt: evaluator/prompt.md
+    model: opus
+    dynamic:
+      handoffs: from:generator
+    handoff: handoffs/evaluator-result.md
+
+  - step: documentation
+    prompt: documentation/prompt.md
+    model: haiku
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

@@ -1,0 +1,10 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    coding: templates/coding/react-component.md
+    validation: templates/validation/full-suite.md
+    browser-testing: templates/validation/browser.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Scout step skipped — 5 context files but all directly involved, 1hr complexity"
+    - "Browser testing included — toggle and list layout need visual verification"

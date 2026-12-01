@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator: empty context[] + annotated runtime-read list (general.md Mode-B) rather than staged snapshots — RestController.php / RestControllerTest.php are large canonical source files whose line numbers drift; the prompt re-locates every edit site by structural marker."
+    - "Evaluator: stripped type-check / lint / build (no TypeScript touched — assumption A5); retained php-test (make test, both suites) + browser (agent-browser role matrix). Qualitative review tuned to the capability seam, the reads-untouched invariant, and the migrations/apply defense-in-depth decision."
+    - "Generator embeds acceptance-criteria (weight 4): the test contract must pin BOTH halves of the raise (edit_posts caller rejected AND manage_options caller accepted) for the three writes AND a positive test that the three reads still accept edit_posts — a 403-only test would 'pass' while a broken raise on the reads goes unseen."
+    - "Generator embeds premium-suite-default-test (weight 2): the divergence tests are pro-side; make test runs both suites unconditionally (Makefile WP_TESTS_LOAD_SEK_PRO=1) — never gate the premium suite behind an opt-in."

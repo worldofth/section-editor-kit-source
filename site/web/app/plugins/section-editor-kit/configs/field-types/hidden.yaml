@@ -1,0 +1,30 @@
+label: Hidden
+handle: hidden
+icon: eye-off
+description: Stores a fixed value invisibly. The value is preserved in saved data but renders no UI in content-edit mode.
+category: Text
+fields:
+  # ── Base properties ───────────────────────────────────────────────
+  - label: Label
+    handle: label
+    type: text
+    validation:
+      - type: required
+        message: Label is required
+
+  - label: Handle
+    handle: handle
+    type: text
+    validation:
+      - type: required
+        message: Handle is required
+
+  - label: Description
+    handle: description
+    type: textarea
+
+  # ── Hidden value ──────────────────────────────────────────────────
+  - label: Value
+    handle: value
+    type: text
+    description: The value stored and passed to the template. Not visible to content editors.

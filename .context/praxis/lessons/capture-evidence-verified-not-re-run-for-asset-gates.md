@@ -1,0 +1,24 @@
+# Capture-evidence is VERIFIED, not re-run, for asset-producing browser gates
+
+**What we learned**: When a `[browser]`-gated task's deliverable is a set of captured assets (PNGs) rather than code, the browser gate IS the generator's recorded main-thread road-test evidence — determinism recorded, two-way manifest↔on-disk reconciliation, deferred shots logged — that the evaluator and reviewer VERIFY rather than re-run. Docker and `agent-browser` are not assumed available at evaluator/review time, so a re-execution would both conflate the generator/evaluator roles and hit the dispatched-subagent agent-browser auto-deny.
+
+**Verify the feature works, not only the caption**: a capture can match its caption and still show the product broken. For each capture, also ask whether the screen shows the feature *working*. An empty control, an error, an "Inactive Fields" badge or a mislabel visible in a capture is a product finding to route (to an inserted fix task or a review finding) before the maker gate, not an observation to carry.
+
+**Origin story**: docs-site Phase 4 (ds-4-2, first full screenshot capture pass against the two live showcase stacks). The capture ran on the main thread via `agent-browser` with reduced-motion determinism and absolute output paths, producing 21 non-empty PNGs and 2 deferred-and-logged shots recorded in a `validation-evidence.md` road-test log. The `evaluator/prompt-markdown-with-browser-roadtest.md` template was adapted ad hoc to a PNG-asset deliverable: Phase Br reconciled the manifest two ways against the on-disk assets (every manifest id → a present non-empty file or a logged deferral; every file → a manifest id; non-zero size to catch silent `--full-page`/repo-relative write failures) and VERIFIED the recorded evidence instead of re-running the navigate→capture loop; Phase P and Behavioural-S were marked N/A (no prose/SKILL surface to audit) with a one-line rationale. The ds-4-review confirmed the 21/2/0 split independently from the same evidence, not from a re-capture.
+
+**When it applies**:
+- A task whose `validations` carry `[browser]` but whose deliverable is captured assets (PNGs, recordings) produced by a main-thread `agent-browser` run, with the evidence recorded in a `validation-evidence.md` road-test log.
+- The evaluator/reviewer step for such a task: reconcile the capture manifest two ways against the on-disk assets, confirm non-zero file sizes, confirm determinism was set and deferred shots logged — then VERIFY, do not re-run.
+- When the evidence names two captures of different states (before and after), compare their hashes. Byte-identical files must be explained in the record or reduced to one.
+- Near-term recurrences in the same spec: ds-5-1 (getting-started walkthrough) and ds-9-1 (deploy verification + top-up capture) both carry the same gate; ds-9-1 re-runs this exact manifest↔image reconciliation.
+
+**Counter-examples**:
+- A `[browser]` gate on a **code** deliverable with mechanical gates to re-run (a Playwright spec, a live save-path) — that is a re-executed run, not evidence-verification; route it to the standard evaluator.
+- A capture that is **missing, blank, or wrong-recipe** — never fabricate or hand-edit the asset; RE-CAPTURE it via `agent-browser` on the main thread (a dispatched subagent auto-denies agent-browser), honouring fixture isolation.
+- A markdown deliverable with `validations: []` and no road-test — use `evaluator/prompt-markdown-only.md`.
+
+**Second origin (sharpening)**: plugin-directory-submission pds-4-3. Evaluator 1 verified the wp.org screenshots by hash and caption, as this lesson says, and passed screenshot-1 with the hero's Backdrop Image field empty, recorded as an observation. The maker withdrew the approval at the visual gate, and the importer fix became the inserted task pds-4-3a. Screenshot-4's product-copy problems ("Add a section" on a field list, "Block Padding", an em dash, an "Inactive Fields 1" badge) were carried the same way and became pds-4-review M2.
+
+**Third origin (sharpening)**: plugin-directory-submission pds-4.5-2. The generator recorded `live-config-editor-before-save.png` (at load) and `live-config-editor-after-save.png` (after the reload) as two captures; they are byte-identical (sha256 `67bbaffb…`). The evaluator read only the after-save file and the session did not notice; the pds-4.5-re-review found it by hash (L2).
+
+**Validation**: Two instances (docs-site ds-4-2; plugin-directory-submission pds-4-3, whose evaluator 2 also isolated the single changed file by a sorted tree-hash diff). Weight 3 (raised from 2 at pds-4-review, with the works-not-only-captioned clause). Pairs with the `templates/evaluator/prompt-markdown-with-browser-roadtest.md` "PNG / captured-asset deliverables" adaptation subsection, which is where this discipline lives in the evaluator prompt.

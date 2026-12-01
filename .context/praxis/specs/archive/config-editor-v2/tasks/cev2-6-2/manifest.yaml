@@ -1,0 +1,10 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/react-component.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator prompt references ComponentCard inline confirmation pattern and ComponentList dnd-kit sortable pattern as the two key patterns to follow"
+    - "Evaluator stripped of browser testing and php-test — pure React component task with type-check, lint, test, build only"
+    - "Generator includes predecessor output section instructing agent to read cev2-6-1's actual implementation before starting"

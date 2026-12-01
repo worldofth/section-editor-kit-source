@@ -1,0 +1,658 @@
+spec: frontend-flow-restructure
+created: 2026-08-17T00:00:00Z
+current_phase: 999
+next_task: null
+
+meta:
+  total_tasks: 28
+  phases:
+    - phase: 1
+      title: Astro Playground Foundation
+    - phase: 2
+      title: Composition & Altitude Architecture
+    - phase: 3
+      title: Pin-Schema Graph Migration
+    - phase: 4
+      title: content-hierarchy Route
+    - phase: 5
+      title: Rendered wireframe Route
+    - phase: 6
+      title: design Route Rework
+    - phase: 7
+      title: init Route Rework
+    - phase: 8
+      title: Support Routes — library + sitemap
+    - phase: 9
+      title: Diagrams, Cross-Spec Reconciliation & Closure
+    - phase: 999
+      title: Closure & Full-Spec Review
+  rules:
+    - Avoid deleting or editing tests without understanding their purpose
+    - Do not mark passes without actually running validation
+    - Update status immediately after completing task
+    - When reality pushes back, explore before correcting
+    - Tasks can be restructured if learning reveals better approach
+  deviation_tracking:
+    expected_per_10_tasks: 4
+    current_count: 0
+    tasks_with_deviations: []
+
+tasks:
+  # ---------------- Phase 1: Astro Playground Foundation ----------------
+  - id: ffr-1-1
+    title: "Install Astro and scaffold the playground in build-then-serve mode; preserve token + determinism layers; prove byte-identical captures via agent-browser"
+    phase: 1
+    default_model: opus
+    folder: tasks/ffr-1-1/
+    status: passed
+    complexity: 4hr
+    dependencies: []
+    validations: [build, lint, browser]
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [bundle-rebuild-precondition-for-typescript-regressions]
+    deviations:
+      - description: "ESLint glob pattern for Astro generated-types cache: used **/.astro/** instead of bare .astro because bare leading-dot names are not matched the same way by ESLint 9 flat config. Functionally equivalent to the evaluator's prescribed intent; difference empirically verified via ESLint#isPathIgnored."
+        pre_approved: false
+        budget_counted: false
+        notes: "This is a minor validation-failure deviation requiring a different approach than suggested, but not a scope expansion. The intent (ignore Astro's .astro cache dir) is fully satisfied; only the glob pattern differs. Not budget-counted because it is a non-essential implementation detail and does not expand task scope."
+
+  - id: ffr-1-2
+    title: "Rework scripts/generate-playground-nav.mjs for the built-output model and altitude nesting"
+    phase: 1
+    default_model: sonnet
+    folder: tasks/ffr-1-2/
+    status: passed
+    complexity: 2hr
+    dependencies: [ffr-1-1]
+    validations: [type-check, lint, test]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [section-callsites-must-mirror-reconciliations-recursive-descent]
+    deviations:
+      - description: "Recursive/unbounded-depth scan-and-render instead of fixed three-level vocabulary. The restructure's altitude can nest arbitrarily (page-type config drives structure); a hard-coded `target → page → section → element` walk would repeat the anti-pattern the plan-phase lesson warned against. Generator authored a generic `scanGroup(dirPath, hrefSegments)` recursion driven by actual on-disk structure, proven by the test suite's 5-level altitude fixture."
+        pre_approved: true
+        budget_counted: false
+        notes: "Refined plan-phase understanding based on the lesson `section-callsites-must-mirror-reconciliations-recursive-descent` (weight 5). The task prompt's 'What to change' described altitude as page/section/element, but the revised task brief (incorporating ffr-1-1 handoff + lesson) clarified that altitude is config-driven and unbounded. The recursive implementation is the structurally honest answer, not a scope expansion."
+      - description: "playground.css stylesheet link dropped from the generated nav shell (structural, not optional). The retired model's nav linked a static file at `./playground.css`. Under Astro build-then-serve, that file is only consumed via @import in .astro pages and compiled to hashed `_astro/` bundles. There is no stable path this raw-HTML-writing generator can link to. The generated page is unstyled but fully functional (every link resolves to correct direct routes)."
+        pre_approved: false
+        budget_counted: false
+        notes: "Structural gap from Astro's build model, not a defect. The generator chose to drop the `<link>` entirely rather than link an unknowable hash or attempt to copy/process playground.css outside Astro's build (out of scope). Documented prominently in the generated file's own HTML comment."
+      - description: "design:build now runs design:nav as its final step (package.json edit, not explicitly listed in task scope). Necessary to restore the 'regenerate, never hand-edit' invariant: astro build recreates dist/ from scratch on every run, so without this wiring, dist/index.html would go stale."
+        pre_approved: false
+        budget_counted: false
+        notes: "Implementation detail required for the documented invariant. Not explicitly listed in the task's 'What to change' but necessary for the implementation to match the spec's actual requirements. Verified live end-to-end: npm run design:build auto-regenerates the nav shell."
+
+  - id: ffr-1-3
+    title: "Rework scripts/design-floor.mjs for built Astro pages and update design-floor.test.ts"
+    phase: 1
+    default_model: sonnet
+    folder: tasks/ffr-1-3/
+    status: passed
+    complexity: 2hr
+    dependencies: [ffr-1-1]
+    validations: [type-check, lint, test]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: ffr-1-4
+    title: "Rework scripts/design-motion.mjs (URL→on-disk-file sibling-write) for built output and update design-motion.test.ts"
+    phase: 1
+    default_model: opus
+    folder: tasks/ffr-1-4/
+    status: passed
+    complexity: 4hr
+    dependencies: [ffr-1-1]
+    validations: [type-check, lint, test]
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [bundle-rebuild-precondition-for-typescript-regressions]
+    deviations:
+      - description: "Upfront live verification of all four risk surfaces before coding, rather than incremental adaptation on discovery. The built-serving reality (hashed `_astro/` stylesheet links, bare URL CSS fetch without `?direct`, dotfile siblings under `playground/dist/`) was confirmed against ffr-1-1's tree via `curl`/probe writes and a throwaway motion-probe run before the scripts were touched."
+        pre_approved: false
+        budget_counted: false
+        notes: "Adapting to the built serving reality (vs the plan's predicted shape) was expected per the deviation-session framing; the plan did not anticipate the upfront verification cost. No budget impact — the rework was mechanical (served-root retargeting, stylesheet matcher, `?direct` removal), and all surfaces integrated on first attempt (26/26 tests, full suite 2123 green)."
+      - description: "STYLESHEET_LINK_RE now matches by `rel` attribute instead of href literal. The built page emits exactly one `<link rel=\"stylesheet\">` (Astro's compiled bundle), and the href is a content-hashed `_astro/` asset, so `rel` is the only stable anchor. A companion STYLESHEET_HREF_RE extracts the href robustly to attribute order."
+        pre_approved: false
+        budget_counted: false
+        notes: "This is not a scope expansion but a correction-of-implementation-detail based on live observation. The plan's assumption (the href would remain a stable literal) was empirically wrong; the fix is mechanical (two regex patterns vs the old one)."
+
+  - id: ffr-1-review
+    title: "Phase 1 review — Astro playground foundation go/no-go gate"
+    phase: 1
+    default_model: opus
+    folder: tasks/ffr-1-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [ffr-1-1, ffr-1-2, ffr-1-3, ffr-1-4]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [migration-deleted-fixture-implicit-ordering-edge]
+    deviations: []
+
+  # ---------------- Phase 2: Composition & Altitude Architecture ----------------
+  - id: ffr-2-1
+    title: "Author .frameworks/frontend/references/composition-model.md (page→section→element slots, altitude folders, two-tree split + link key)"
+    phase: 2
+    default_model: opus
+    folder: tasks/ffr-2-1/
+    status: passed
+    complexity: 4hr
+    dependencies: [ffr-1-review]
+    validations: []
+    advisory_template: generator/praxis-reference-or-template-authoring.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations:
+      - description: "No material deviations. Section shape is the generator's own drafting, which the prompt explicitly anticipated as expected for from-scratch authoring. Two small drafting choices: opening carries two paragraphs (framing + boundary) mirroring the sibling reference; Phase-3 schema deferral stated four times (across opening, The reference entity, Altitude, two-tree split + NOT-do) rather than once, to guard against the doc becoming a rogue seventh parity source."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The prompt anticipated section-shape divergence for reference authoring ('any departure from the plan's predicted section shape — expected, not a defect'). The two-paragraph opening and the four-place deferral distribution strengthen the document's robustness against schema creep, which is a positive refinement of the author's understanding of the Phase-3 boundary constraint."
+
+  - id: ffr-2-2
+    title: "Validate the composition model live — page→section→element reference with a re-pointable slot swap and restyle-propagates-by-reference, via agent-browser"
+    phase: 2
+    default_model: sonnet
+    folder: tasks/ffr-2-2/
+    status: passed
+    complexity: 2hr
+    dependencies: [ffr-2-1]
+    validations: [build, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations:
+      - description: "The concrete named-slot mechanism landed (page fills section's named `cta-button` slot via frontmatter `import` + `slot=\"cta-button\"` tag on projected element). Per the task prompt and `composition-model.md` itself, this is the open question this task exists to answer live — a pre-approved planner divergence, not a scope expansion."
+        pre_approved: true
+        budget_counted: false
+        notes: "The task prompt explicitly anticipated 'resolve the concrete Astro mechanism by which a page fills a slot' as this task's purpose. The frontmatter-import + named-slot convention was documented in the reference doc as 'the extension under proof' and worked on first attempt after the underscore-path routing issue was fixed."
+
+  - id: ffr-2-3
+    title: "Record the composition/altitude/two-tree architecture narrative in both governing specs' Architecture sections (reopening both)"
+    phase: 2
+    default_model: sonnet
+    folder: tasks/ffr-2-3/
+    status: passed
+    complexity: 2hr
+    dependencies: [ffr-2-1]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: ffr-2-review
+    title: "Phase 2 review — composition & altitude architecture"
+    phase: 2
+    default_model: opus
+    folder: tasks/ffr-2-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [ffr-2-1, ffr-2-2, ffr-2-3]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [astro-underscore-prefix-excludes-pages-routing]
+    deviations: []
+
+  # ---------------- Phase 3: Pin-Schema Graph Migration ----------------
+  - id: ffr-3-1
+    title: "Migrate the pin schema to the graph model byte-symmetric across all six parity sources; fix the five-vs-six-keys drift"
+    phase: 3
+    default_model: opus
+    folder: tasks/ffr-3-1/
+    status: passed
+    complexity: 4hr
+    dependencies: [ffr-2-review]
+    validations: []
+    advisory_template: generator/cross-source-schema-parity-briefing.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [cross-source-schema-parity, enumerate-then-reconcile-for-completeness-contracts]
+    deviations:
+      - description: "Concrete field-shape choices (`child-references` list-of-triples with three unhyphenated scalar sub-fields; `render-link` scalar path) and altitude-vocabulary decision (folder vocabulary wins, retiring `layout` in favor of `page`) were pre-approved planner divergences deferred to this task by ffr-2-review. Shapes chosen directly by the generator as natural result of requirements; altitude reconciliation forced by 'make the scalar, the folder names, and the pin-id scheme agree.'"
+        pre_approved: true
+        budget_counted: false
+        rationale: "The plan deliberately deferred concrete field shapes and altitude reconciliation to this task, recognizing they could not be locked before composition was validated live in ffr-2-2. The task settles them by applying the requirements directly: reference triple must name the three canonical entity fields; link key must be a scalar 1:1 path binding; altitude encodings must agree. Not a scope expansion — the expected course of a deferred design decision being locked in."
+      - description: "Editing `frontend-flow-restructure/spec.md` § Data Models as a seventh anchor-describer file (beyond the six parity-source set) to firm up the canonical schema shapes."
+        pre_approved: true
+        budget_counted: false
+        notes: "Settled at task-creation time per prompt step 4. The schema's canonical description must live in the spec under review; the six-source parity audit mirrors the canonical shapes from this anchor file into all six sources in one lockstep change."
+
+  - id: ffr-3-review
+    title: "Phase 3 review — pin-schema graph migration parity audit"
+    phase: 3
+    default_model: opus
+    folder: tasks/ffr-3-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [ffr-3-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # ---------------- Phase 4: content-hierarchy Route ----------------
+  - id: ffr-4-1
+    title: "Author the new content-hierarchy route SKILL (text-only, page-only) and register it in routes.md"
+    phase: 4
+    default_model: sonnet
+    folder: tasks/ffr-4-1/
+    status: passed
+    complexity: 4hr
+    dependencies: [ffr-2-review]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations:
+      - description: "Phase structure: content-hierarchy runs exactly three phases (Page Load and Re-entry Check / Content-Hierarchy Stage / Artefact Close), deliberately one fewer than wireframe's four, with the omitted fourth (layout) phase named explicitly as the deliberate cut."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The plan deferred the route's exact phase structure to this task, recognizing that the phase count could not be locked before understanding the exact content-only mandate and sibling conventions. The three-phase structure is correct because this route holds no layout phase, period. The explicit omission guards against future misunderstanding."
+      - description: "Artefact-naming reconciliation: the written file is `content-hierarchy.md` (route-name-aligned) and mirrors the template's `# Priority Guide — {page}` H1 verbatim, with one clarifying sentence in Element 4 naming the stage/artefact relationship."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The plan deferred the question of whether route-name and artefact-name would align. Mirroring the sibling `sitemap` route's stage-vs-`sitemap.md`-artefact relationship and the template's existing schema resolves this cleanly."
+      - description: "Altitude write-path settlement: the route writes to `.context/frontend/subjects/{subject}/targets/{target}/pages/{page}/content-hierarchy.md` (the altitude `pages/` folder from the composition model) and creates its own `pages/{page}/` directory ad hoc pending Phase 7's `init` rework."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The plan deferred the write-path choice, acknowledging it could not be locked before the composition model was validated live in ffr-2-2 and the altitude folder structure was confirmed. The altitude `pages/` shape matches the composition model; the interim ad-hoc directory creation is documented as pre-Phase-7 and is the correct interim approach."
+
+  - id: ffr-4-review
+    title: "Phase 4 review — content-hierarchy route"
+    phase: 4
+    default_model: opus
+    folder: tasks/ffr-4-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [ffr-4-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # ---------------- Phase 5: Rendered wireframe Route ----------------
+  - id: ffr-5-1
+    title: "Rewrite the wireframe route SKILL to render neutral-token grayscale variants into the Astro playground (no floor/motion/budget/adversarial); retire page-scaffold.md"
+    phase: 5
+    default_model: opus
+    folder: tasks/ffr-5-1/
+    status: passed
+    complexity: 8hr
+    dependencies: [ffr-3-review, ffr-4-review]
+    validations: [browser]
+    advisory_template: generator/praxis-route-update.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [conversational-skill-validation-discipline, deterministic-dispatch-vs-dynamic-execution]
+    deviations:
+      - description: "Frontmatter rewrite — `wireframe/SKILL.md`'s `description` and trigger phrases rewritten (route's nature changed from text-only to rendered). Authorised override of `praxis-route-update.md`'s no-frontmatter rule."
+        pre_approved: true
+        budget_counted: false
+        rationale: "This task's authorization explicitly permitted frontmatter override when the route's nature changed (text-only → render). The route's core fields (`name`, `argument-hint`, `user-invocable`, `model`, `effort`) were preserved; only the description and trigger phrases were rewritten to reflect the new render scope."
+      - description: "Reuse-vs-lighter Astro conventions — wireframe renders settled to LIGHTER variant (standalone grayscale .astro pages in static subset, omitting design's pin/graph/composition apparatus)."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The plan deferred this choice to task execution, acknowledging it could not be locked before seeing the live design/SKILL.md's render-surface prose. Generator read live state and discovered design's SKILL still describes the stale flat playground model (pre-Astro build-then-serve). Rather than mirror stale prose, wireframe binds to the live Astro tree and authors a lighter convention — straightforward grayscale pages in the static subset, not pinned graph nodes."
+      - description: "Altitude write path — durable notes under `pages/{page}/wireframes/` folder (+ `sections/{section}/wireframes/`); rendered `.astro` variants under `playground/src/pages/{target}/{page}/`. Creates own `pages/{page}/wireframes/` ad hoc pre-Phase-7 until `init` scaffolds the altitude structure."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The plan deferred the write-path choice to task execution, acknowledging it could not be locked before composition model was validated live in ffr-2-2. The altitude `pages/` shape matches the composition model; the interim ad-hoc directory creation mirrors how `content-hierarchy` handles the pre-Phase-7 gap and is correctly documented as interim."
+      - description: "`page-scaffold.md` retirement — the template was deleted (its textual-layout role is superseded by rendered grayscale variants); the `priority-guide.md` footer was repointed off the deleted template."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Deletion of `page-scaffold.md` was pre-approved at task creation. The textual-layout role (prose notes like 'two-column at md') is now superseded by rendered grayscale layout variants that can be seen and explored. The `priority-guide.md` footer repointing (from page-scaffold → wireframe's variants + design's styling) follows mechanically from the deletion."
+      - description: "Durable-notes shape — settled as loose per-page notes record (one notes file per page, capturing what each rendered variant explored), not per-variant idea files or a structured schema."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The plan granted explicit latitude for the generator to settle the durable-notes shape. The loose per-page shape matches the route's cheap-and-divergent nature and avoids heavyweight structured schema that would contradict the lightweight render paradigm."
+
+  - id: ffr-5-review
+    title: "Phase 5 review — rendered wireframe route"
+    phase: 5
+    default_model: opus
+    folder: tasks/ffr-5-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [ffr-5-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # ---------------- Phase 6: design Route Rework ----------------
+  - id: ffr-6-1
+    title: "Rework the design route SKILL — consume wireframe ideas, apply style via the Astro composition model, pin into altitude-keyed design/ folders under the graph schema, bidirectional loop"
+    phase: 6
+    default_model: opus
+    folder: tasks/ffr-6-1/
+    status: passed
+    complexity: 8hr
+    dependencies: [ffr-3-review, ffr-5-review]
+    validations: [browser]
+    advisory_template: generator/praxis-route-update.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [conversational-skill-validation-discipline, content-equality-dirty-tracking-neuters-force-refresh]
+    deviations:
+      - description: "Frontmatter `description` rewrite (pre-approved override). `praxis-route-update.md` forbids frontmatter changes; the task explicitly overrides that because the substrate changed. Old description advertised 'raw-Tailwind-HTML variants', 'wireframes/{page}.md', 'library/{pin-id}/'. New description advertises Astro composition-model variants, rendered-wireframe ingestion as starting points, the preserved floor/motion/adversarial gate, and pinning into altitude-keyed `design/` folders bound by `render-link`, plus the bidirectional loop. `name: design`, `argument-hint: <target> <page>`, `user-invocable: true`, `model: opus`, `effort: max` preserved verbatim. Trigger phrases were substrate-neutral (design a page, fan out variants, run the visual gate, pin a design, design {page}, /frontend design) so no trigger reword was needed."
+        pre_approved: true
+        budget_counted: false
+        rationale: "This task's authorization explicitly permitted frontmatter override when the route's nature changed (raw-HTML to Astro composition model). The override is authorised at task-creation time per the task prompt's pre-approval notation."
+      - description: "Reuse-vs-heavier Astro conventions decision — settled against the live composition model and Astro tree. Design's full-apparatus variants reuse the composition model's static-subset render conventions verbatim (the same fence wireframe renders under). What makes a design variant heavier than a grayscale wireframe render is the expressive budget it spends (colour/type/depth/motion/delight) within that same static subset, plus the named-slot re-pointable composition when assembling a page from section variants — not a different or looser Astro convention."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The plan deferred this choice to task execution, recognizing it could not be locked before seeing the live design/SKILL.md's render-surface prose. Generator read live state (composition-model.md, wireframe SKILL, design's existing gate apparatus) and resolved the question by applying the requirements directly: design reuses the same static-subset conventions as wireframe, spending its expressive budget on depth/motion/detail within that constraint."
+      - description: "Altitude pin-write path + pre-Phase-7 ad-hoc directory creation. Pins write into `pages/{page}/design/{pin-id}/` etc. Because `init` does not scaffold the altitude until Phase 7, the route creates its own altitude `design/` directory ad hoc under an existing target tree (mirroring content-hierarchy and wireframe). Pre-init Refusal still fires only when the target tree is absent."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Pre-approved at task-creation time per the prompt step on altitude write-path settlement. The interim ad-hoc directory creation mirrors how wireframe and content-hierarchy handle the pre-Phase-7 gap and is correctly documented as interim."
+      - description: "Four-source rendered-half `index.html` → `.astro` reconciliation — prose sweep only, no schema key touched. Acceptance grep returns zero rendered-half `index.html` residue across the four sources (design/SKILL.md, library/SKILL.md, pin-meta.yaml, pin-rationale.md). The two remaining `index.html` hits in design/SKILL.md name `playground/dist/index.html`, the generated nav shell — a genuinely different, non-pin file, explicitly permitted."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Pre-approved planner divergence, deferred to this task as part of the Phase 6-specific customisation note. The four-source lockstep sweep confirmed zero rendered-half residue; all schema keys and shapes remain untouched in both templates."
+      - description: "Direction-contract relocated to the frontmatter fence. A rendering HTML comment would ship into built HTML; a frontmatter `//` comment block keeps it out of the built output while remaining in the `.astro` source handed to the adversarial reviewer. Substrate-forced adaptation of 'an HTML comment that does not render.'"
+        pre_approved: true
+        budget_counted: false
+        notes: "This is not a choice but a structural necessity arising from Astro's rendering model. The direction-contract (the adversarial reading brief) must be visible in the `.astro` source but must not leak into built HTML. Frontmatter comments are the canonical solution for this constraint."
+
+  - id: ffr-6-2
+    title: "Update design/adversarial-pre-read.md input contract for the Astro variant primitive and built-output path shape"
+    phase: 6
+    default_model: sonnet
+    folder: tasks/ffr-6-2/
+    status: passed
+    complexity: 1hr
+    dependencies: [ffr-6-1]
+    validations: []
+    advisory_template: generator/praxis-reference-or-template-authoring.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [handoff-runtime-read, spec-assumption-verification, cross-source-schema-parity, agent-git-discipline]
+    deviations: []
+
+  - id: ffr-6-review
+    title: "Phase 6 review — design route rework"
+    phase: 6
+    default_model: opus
+    folder: tasks/ffr-6-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [ffr-6-1, ffr-6-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # ---------------- Phase 7: init Route Rework ----------------
+  - id: ffr-7-1
+    title: "Rework the init route SKILL — scaffold the altitude structure + Astro playground project; update the drift-guarded inline infra mirrors (Files 1–5)"
+    phase: 7
+    default_model: sonnet
+    folder: tasks/ffr-7-1/
+    status: passed
+    complexity: 4hr
+    dependencies: [ffr-1-review, ffr-3-review]
+    validations: []
+    advisory_template: generator/praxis-route-update.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [inline-embedded-infra-copy-drifts-without-a-seed-directory, schema-generation-invariant]
+    deviations:
+      - description: "Frontmatter `description` rewrite (authorised override of praxis-route-update.md's no-frontmatter rule; substrate changed). Core fields preserved: name, argument-hint, user-invocable, model, effort."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The substrate migrated from plain-Vite static HTML to Astro build-then-serve; the description genuinely changed to reflect the new artefacts and workflow. Not a scope expansion — an authorised rewrite per the task briefing."
+      - description: "File-count reshaping of the inline mirror set (retired 5-file .html/Vite set → the 7-file Astro set: .astro placeholder + PlaceholderCard.astro + astro.config.mjs + playground.css + determinism.css + nav generator + .gitignore)."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The Astro substrate requires new artefacts; the mirror-parity discipline mandates byte-identical mirrors + reciprocal drift-guards for all shared infra. File-count expansion from 5 to 7 is structural, not a budget-counted scope change."
+      - description: "Deletion of the inert `playground/vite.config.ts` (human-approved at task creation) via git rm; tsconfig.node.json include entry pre-deleted, no secondary cleanup needed."
+        pre_approved: true
+        budget_counted: false
+      - description: "Acceptance of unstyled dist/index.html as a standing deviation; styled shell deferred to Phase 8 (human-approved)."
+        pre_approved: true
+        budget_counted: false
+      - description: "Altitude collection-folder scaffold shape (pages/sections/elements replacing flat wireframes/library)."
+        pre_approved: true
+        budget_counted: false
+      - description: "Stale tsconfig.node.json include entry left untouched (out-of-declared-scope touch, no functional effect, candidate for future cleanup)."
+        pre_approved: false
+        budget_counted: false
+        notes: "This is an open, surfaced finding, not a self-resolved scope violation. Iteration 1 inadvertently edited tsconfig.node.json to remove the stale include entry; the evaluator flagged this as outside the task's declared edit scope. Iteration 2 reverted the file to HEAD, leaving the entry as-is. The entry has no functional impact (tsc tolerates non-existent glob targets) and is recorded as a standing item for future consideration if the tsconfig surface is ever revisited."
+
+  - id: ffr-7-review
+    title: "Phase 7 review — init route rework"
+    phase: 7
+    default_model: opus
+    folder: tasks/ffr-7-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [ffr-7-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # ---------------- Phase 8: Support Routes — library + sitemap ----------------
+  - id: ffr-8-1
+    title: "Make the library route graph-aware (reference mechanism in v1; rich browse UI deferred and logged as deferred)"
+    phase: 8
+    default_model: sonnet
+    folder: tasks/ffr-8-1/
+    status: passed
+    complexity: 2hr
+    dependencies: [ffr-3-review, ffr-6-review]
+    validations: []
+    advisory_template: generator/praxis-route-update.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations:
+      - description: "Depth of reference-mechanism v1 surfacing: plan left the exact depth of 'surface the reference mechanism' to this dispatch. Generator surfaced it in three places (Boundaries, Suggested-reuse priority step 2, What This Route Does NOT Do) rather than one, describing the same v1 boundary at each anchor."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The prompt pre-approved the exact depth of reference-mechanism surfacing as a plan-time latitude. The three-anchor shape (Boundaries + Suggestion flow + What-This-Route-Does-NOT-Do) is the coherent v1 surface, naming composition edges while explicitly deferring the rich browse-across-altitudes UI at each anchor."
+      - description: "Exact deferral phrasing: the generator wrote the deferral to name AVL A5's own parenthetical text ('A light v1 library — reference mechanism ships; rich graph-browse deferred — is acceptable') so the closure statement is traceable to the exact row it closes."
+        pre_approved: true
+        budget_counted: false
+        rationale: "reconciliation-anchors.md gives the deferral's substance but not verbatim final prose. The generator's approach of quoting A5's parenthetical makes the deferral log durable and citable at the documentation step."
+      - description: "Durable-half location wording: reused the `{pages|sections|elements}/{instance}/design/{pin-id}/` shorthand from reconciliation-anchors.md verbatim in Element 3's repointed sentence rather than writing three separate sentences, to keep the parity-adjacent prose compact and match the reconciliation anchor's own phrasing."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The shorthand notation is already used in reconciliation-anchors.md for the 'new altitude-keyed read locations' section. Reusing it verbatim preserves consistency with the static context and keeps Element 3's prose compact without introducing new technical vocabulary."
+
+  - id: ffr-8-2
+    title: "Touch up the sitemap route so page ids key the new pages/{page}/ directories"
+    phase: 8
+    default_model: sonnet
+    folder: tasks/ffr-8-2/
+    status: passed
+    complexity: 1hr
+    dependencies: [ffr-8-1]
+    validations: []
+    advisory_template: generator/praxis-route-update.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations:
+      - description: "Bundled Pre-init Refusal stale-folder fix: the recovery text's literal phrase (wireframes/ and library/) repointed to the current altitude structure (the pages/, sections/, and elements/ altitude collection folders)."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Explicit instruction in the task prompt as a pre-approved planner divergence: 'beyond the literal scope, but squarely part of reconciling sitemap to the altitude structure, approved at task creation.' The fix is complementary to the page-id-keying primary edit and improves the consistency of the Pre-init Refusal guidance across the route."
+      - description: "Page-id-keying language extension: Element 4's page key bullet extended with a sentence naming the full path shape pages/{page}/ and the three downstream routes (content-hierarchy, wireframe, design) that descend into it, explicitly unifying the sitemap entry, altitude directory, and pin meta.yaml page field."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Pre-approved at task creation as 'any page-id-keying language the plan left unlocked.' The extension is a single trailing sentence appended after the existing 'stable, downstream-referenceable slug' guidance, consistent with library/SKILL.md's altitude vocabulary and reconciliation-anchors.md's path shapes."
+
+  - id: ffr-8-review
+    title: "Phase 8 review — support routes (library + sitemap)"
+    phase: 8
+    default_model: opus
+    folder: tasks/ffr-8-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [ffr-8-1, ffr-8-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # ---------------- Phase 9: Diagrams, Cross-Spec Reconciliation & Closure ----------------
+  - id: ffr-9-1
+    title: "Update both frontend flow diagrams to the three-stage/altitude/Astro shape (reopening them from implemented)"
+    phase: 9
+    default_model: sonnet
+    folder: tasks/ffr-9-1/
+    status: passed
+    complexity: 2hr
+    dependencies: [ffr-6-review, ffr-7-review, ffr-8-review]
+    validations: []
+    advisory_template: generator/praxis-reference-or-template-authoring.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/frontend-framework-flow.md, architecture/frontend-quality-floor-flow.md]
+    lessons: []
+    deviations: []
+
+  - id: ffr-9-2
+    title: "Cross-spec reconciliation — restate the quality-floor↔framework relationship, reconcile acceptance across both specs, write the closure disposition"
+    phase: 9
+    default_model: opus
+    folder: tasks/ffr-9-2/
+    status: passed
+    complexity: 2hr
+    dependencies: [ffr-9-1]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [spec-trajectory-decisions-in-spec-durable-records, cross-source-schema-parity]
+    deviations: []
+
+  - id: ffr-9-review
+    title: "Phase 9 review — diagrams, cross-spec reconciliation & closure"
+    phase: 9
+    default_model: opus
+    folder: tasks/ffr-9-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [ffr-9-1, ffr-9-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # ---------------- Phase 999: Closure & Full-Spec Review ----------------
+  - id: ffr-review-full
+    title: "Full-spec review"
+    phase: 999
+    default_model: opus
+    folder: tasks/ffr-review-full/
+    status: passed
+    complexity: 2hr
+    dependencies: [ffr-1-review, ffr-2-review, ffr-3-review, ffr-4-review, ffr-5-review, ffr-6-review, ffr-7-review, ffr-8-review, ffr-9-review]
+    validations: []
+    advisory_template: review/full-spec-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [test-failures-never-out-of-scope, out-of-scope-validation, cross-source-schema-parity, inline-embedded-infra-copy-drifts-without-a-seed-directory, handoff-runtime-read]
+    deviations: []
+
+  - id: ffr-final
+    title: "Spec completion — remove from active, add to completed"
+    phase: 999
+    default_model: sonnet
+    folder: tasks/ffr-final/
+    status: passed
+    complexity: 15min
+    dependencies: [ffr-review-full]
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []

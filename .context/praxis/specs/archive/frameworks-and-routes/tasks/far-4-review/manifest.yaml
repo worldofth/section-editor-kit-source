@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Adapted phase-review.md with Phase 4-specific focus areas: init route quality (refusal-message clarity, project-agnostic content, self-containment, polish discipline), embed-vs-copy decision audit, seed-set completeness against the seed-set-manifest, routes.md update fidelity, two-pass acceptance-criteria audit, Phase 5 readiness."
+    - "human-decision.md and review-fix.md adopted near-verbatim — the templates are already generic enough; phase-specific scoping is via the review report's contents, not the prompt."
+    - "documentation/review.md adopted near-verbatim with this spec's paths."

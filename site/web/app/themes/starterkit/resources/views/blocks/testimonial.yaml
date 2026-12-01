@@ -1,0 +1,34 @@
+label: Testimonial
+handle: testimonial
+templatePath: blocks.testimonial
+category: content
+icon: quote
+description: Centred pull-quote with portrait, attribution, and a star rating out of five.
+
+fields:
+  - label: Quote
+    handle: quote
+    type: wysiwyg
+    description: The pull-quote
+    validation:
+      - type: required
+        message: Quote is required
+
+  - label: Attribution
+    handle: attribution
+    type: text
+    description: Name and company beneath the quote
+
+  - label: Portrait
+    handle: portrait
+    type: image
+    description: Circular portrait above the quote
+
+  - label: Rating
+    handle: rating
+    type: range
+    description: Star rating out of five
+    options:
+      min: 0
+      max: 5
+      step: 1

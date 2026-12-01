@@ -1,0 +1,6 @@
+handle: missing_label
+category: general
+fields:
+  - label: Title
+    handle: title
+    type: text

@@ -1,0 +1,14 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md for a single-task phase (ar-2-1). The three-section spine (Section 1 Code Findings / Section 2 Lesson Recommendations / Section 3 Template Catalogue Recommendations) and the four pre-spine headers (Summary / Changes Overview / Validation Results / What's Good) are preserved verbatim; Phase 2-specific focus is layered as a `## Phase 2-Specific Analyses` appendix after Section 3, NOT as top-level peers of the spine."
+    - "Phase 2-Specific Analyses appendix items: IconField-parity surfacing verdict across all three components (consistent tone/classes, IconField itself unchanged); the ShortcodeField Error-object-vs-string check (error rendered as `error.message`, not the raw Error object — a `{error}` render would throw 'Objects are not valid as a React child' at runtime, invisible to an `error: null` unit test); gating correctness (no spurious 'Loading…' on text-only ButtonGroup / swatch-only-or-freeform ColorField, since useSvgSprite initialises loading:true even for svgPath=''); ButtonGroup-surfaces-inline (no popover) vs ColorField-surfaces-in-popover; per-field Vitest quality (acceptance-criteria — tests assert the UI renders, not just mount; mock-referential-stability + vi-hoisted mock structure, with ButtonGroup/Color test files converted off the fixed inline useSvgSprite factory)."
+    - "Assumption Validation Log row A3 IS reality-tested by Phase 2 (unlike Phase 1, where no row was in scope). The review prompt carries an explicit A3 verdict in the appendix — whether IconField's pattern was confirmed as the canonical one to mirror, or refined (e.g. the gating ButtonGroup needs but IconField does not). This is the point of divergence from ar-1-review, which recorded 'no AVL row in scope'. A stale/unadvanced A3 row after this phase IS a finding."
+    - "review/human-decision.md keeps the three decision gates intact; no closure-phase live-regression sidebar applies (this is a phase review, not a full-spec closure). The Phase 2-Specific appendix verdicts (parity, Error-object, gating, test quality, A3) are surfaced inline under Decision 1 as context for the code-findings vote."
+    - "review/review-fix.md adapts review-fix.md with the human-decision-handoff-first scoping directive (the human-decision step owns scoping; review-fix honours the recorded verdicts rather than re-asking), defaulting to the inline path given Phase 2's three-component + three-test-file scope; lists the likely Phase 2 fix shapes."
+    - "documentation/prompt.md adapts documentation/review.md; the AVL audit step advances A3 (in scope for Phase 2) rather than recording it out-of-scope."

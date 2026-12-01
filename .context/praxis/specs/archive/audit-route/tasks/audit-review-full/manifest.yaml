@@ -1,0 +1,267 @@
+task_id: audit-review-full
+created: 2026-05-12T00:00:00Z
+
+base_pipeline_template: review-pipeline.yaml
+
+review_template: full-spec-review.md
+human_decision_template: human-decision.md
+review_fix_template: review-fix.md
+documentation_template: review.md
+
+template_approach: adapting
+
+customisations:
+  - section: review
+    notes: |
+      Adapted templates/review/full-spec-review.md for the audit-route full-spec
+      review. The base template's three-section spine (Section 1: Code Findings,
+      Section 2: Lesson Recommendations, Section 3: Template Catalogue Recommendations)
+      is preserved verbatim. The base template's nine holistic dimensions are loaded by
+      reference and not re-stated. Audit-route-specific concerns appear as an appendix
+      (## Audit-Route-Specific Analyses, H2-level peer to the three sections) after
+      Section 3 and before the Recommendation, per the canonical worked-example pattern
+      from pa-review-full, e2e-review-full, and Phase 4's phase-review.
+
+      Appendix dimensions (D1–D8):
+        D1 — Acceptance Criteria coverage against spec.md's ~10 stated criteria
+             (invocable via natural language; clean run produces baseline + recon-plan +
+              step2-decision gate + finder/verifier handoffs + vertical + horizontal
+              syntheses + synthesis-review gate + overview with three sections; catalogue
+              ships 14 starter categories with two project-aware first-class entries
+              (lessons-compliance, diagram-drift); orchestrator never reads handoff content;
+              source code never modified during run; deterministic-baseline produces real
+              outputs from this project's commands; overview parses against existing
+              review-fix template's section parser; both human-decision gates present
+              structured-decision interfaces; verifier role dispatched per finder with
+              contradicted findings dropped; vertical → horizontal → overview map-then-
+              map-then-reduce shape preserved; composition-diagram.md updated; routes.md
+              Audit section added);
+        D2 — Assumption Validation Log final-status sweep across A1–A10 — close out
+             every Pending row OR explicitly carry forward to post-v1. A1, A2, A3, A5,
+             A6, A7, A8, A10 are Confirmed; A4 is Refined (multi-run validation deferred
+             to post-v1); A9 is Pending (lesson-candidates quality bar — "After 1–2 real
+             audits run by the user in practice"). The review proposes A9 closure as
+             Carried-forward-to-post-v1 or Refined-with-deferred-validation; no row left
+             at bare Pending without explicit carry-forward;
+        D3 — Cumulative artefact inventory verification: 14 catalogue files (.frameworks/
+             praxis/routes/audit/categories/ plus index.md), .context/praxis/templates/
+             base/audit-pipeline.yaml, six audit-* generator templates (audit-recon,
+             audit-finder, audit-verifier, audit-synthesis-vertical, audit-synthesis-
+             horizontal, audit-overview), .context/praxis/templates/handoff/audit-finding.md,
+             two audit-* review templates (audit-step2-decision, audit-synthesis-review-
+             decision), .frameworks/praxis/routes/audit/SKILL.md, .frameworks/praxis/
+             routes/audit/README.md, routes.md Audit section, composition-diagram.md
+             audit-pipeline section. Each artefact must exist at the asserted path with
+             rg/ls evidence;
+        D4 — Reality-test outputs preservation: .context/praxis/audit/2026-05-12-1/
+             (Phase 3+4 cumulative dry-run) and 2026-05-12-2/ (Phase 5 full nine-phase
+             audit) must remain on disk as historical artefacts per README's L1
+             lifecycle note. Verify both folders' manifest.yaml, baseline/, gates/,
+             and overview.md (2026-05-12-2 only) are intact;
+        D5 — Three-section spine portability of audit overview: 2026-05-12-2/overview.md
+             must have the three exact section headings (Section 1: Code Findings,
+             Section 2: Lesson Recommendations, Section 3: Template Catalogue
+             Recommendations) so existing review-fix machinery can consume it directly;
+        D6 — Read-only-on-source invariant verification: post-audit-5-3 git history
+             shows zero source-tree modifications attributable to audit runs (audit
+             output writes only under .context/praxis/audit/). Verify by grep'ing the
+             audit reality-test commit ranges;
+        D7 — Predecessor-deviations review: 5 recorded deviations across 2 tasks
+             (audit-3-3 ×2: uncatalogued category-ID + TS-only-categories-on-PHP-areas,
+              both evaluator-corrected at iteration 2; audit-5-3 ×3: gate-filename
+              violation + agents_dispatched incompleteness + baseline-filename
+              contradiction in handoff, all evaluator-corrected at iteration 2, plus
+              two-session human-gate pause). None budget-counted; deviation_tracking.
+              current_count is 0. Assess each as clean-resolved / cascaded /
+              amendment-captured;
+        D8 — Audit Route Closure-Time Reality-Test (subagent dispatch):
+             reviewer dispatches a subagent to run the audit route end-to-end against
+             a focused scope (src/lib/ or src/components/ — reviewer chooses based on
+             what's most informative at closure-time) as a closure-time smoke test that
+             the route still runs cleanly. The audit subagent runs with auto-accept
+             directives for the audit route's TWO internal human gates (Phase 2 step2-
+             decision and Phase 7 synthesis-review) — the subagent records the auto-
+             accept choices in the audit's gates/ files with rationale "Auto-accepted
+             under audit-review-full's reality-test subagent dispatch — closure-time
+             validation of audit route end-to-end execution." The audit's output
+             lands at .context/praxis/audit/{today}-{n}/ (next sequence after
+             2026-05-12-2). The reviewer reads the new audit folder's overview.md
+             and routes its findings into the review's three-section spine by severity.
+             D8 captures wall-clock, manifest entry count, finding count, gate-file
+             integrity check.
+
+      Predecessor-deviations explicit list — review prompt names each so the reviewer
+      can read each deviations array entry without re-discovery:
+        - audit-3-3: 2 deviations (uncatalogued category-ID dependency-direction
+          replaced with entry-point-audit; TS-only categories boundary-contract-drift
+          and dead-code on PHP areas replaced with documentation-code-mismatch and
+          comments). Both evaluator-corrected at iteration 2.
+        - audit-5-3: 3 deviations (R1-A gate filename violation; R2-A/B manifest
+          agents_dispatched incompleteness; baseline filename contradiction in
+          handoff). All evaluator-corrected at iteration 2. Plus a non-budget-counted
+          deviation: two-session human-gate pause (Phase 7 synthesis-review gate).
+
+      Working directory substituted with the literal /data/projects/wp-component-editor
+      throughout the four prompts.
+
+      Mechanical Verification at HEAD section names exact commands (npm run type-check,
+      npm run lint, npm run build:free, npm run build:premium) per .context/praxis/
+      config/commands.json. npm run test and make test are technically optional for an
+      audit-route-only spec (the route is praxis infrastructure with no runtime test
+      surface), but the review prompt includes them with a "skip-justifiable if green
+      elsewhere" rationale so the test-failures-never-out-of-scope discipline holds.
+
+      Audit-route subagent dispatch (D8) — the reviewer's prompt embeds the exact
+      subagent dispatch instructions: invoke the audit route, pass scope argument
+      (src/lib/ or src/components/), auto-approve step2-decision, auto-PROCEED
+      synthesis-review, write all auto-accept rationale into audit gate files, return
+      the audit folder path on completion. Full-codebase audit was already validated in
+      Phase 5 (2026-05-12-2); the closure reality-test is a smoke test, not a re-
+      validation of coverage.
+
+  - section: human-decision
+    notes: |
+      Adapted templates/review/human-decision.md. Three-decision spine preserved verbatim:
+      Decision 1 — Code Findings (with A1–A10 per-row verdict template under the spec-
+        specific D2 sweep; A9 specifically warrants explicit verdict — Carried-forward-
+        to-post-v1 or Refined-with-deferred-validation are the most likely closures);
+      Decision 2 — Lesson Recommendations (likely "No new lessons" since the spec was
+        light on lesson capture vs e2e's lesson-rich Phase 8; section spine preserved
+        with explicit invitation to surface meta-patterns the spec missed);
+      Decision 3 — Template Catalogue Recommendations (likely candidates: any audit-
+        specific template patterns proven viable during Phase 5 reality-test; the
+        paired-phase Edit pattern already codified in skill-implementation.md at Phase 5
+        review-fix; the in-generator-path per-agent manifest-append checklist also
+        codified at Phase 5 review-fix).
+
+      Defaults framed for spec-closure scale: APPROVE if all spec acceptance criteria
+      met, D2 closures proposed, D8 subagent reality-test clean; REQUEST_CHANGES with
+      inline scope for A1–A10 closures + closure-note authoring + lesson/template
+      catalogue updates; BLOCK reserved for mechanical verification gates red OR
+      D8 subagent reality-test surfaces a route-mechanic regression that requires
+      a successor spec.
+
+      Phase 999.5 carve-out is FORBIDDEN per project-memory's review-driven carve-out
+      conservatism. Any architectural questions surfaced route to: (a) spec.md follow-up
+      note authored by review-fix, OR (b) flag for human to invoke create-spec for a
+      successor spec — never autonomous task scaffolding.
+
+      IMPORTANT: the THREE human-decision gates in this review pipeline run normally
+      with the human in the loop (the review pipeline's human-decision step is THIS
+      step). The auto-accept directive applies ONLY to the audit route's TWO internal
+      gates (step2-decision and synthesis-review) dispatched inside the D8 subagent.
+      The two scopes must not be confused — the review pipeline's three gates require
+      live human dialogue; the audit subagent's two gates auto-accept to prevent the
+      subagent from halting and forcing a restart.
+
+  - section: review-fix
+    notes: |
+      Adapted templates/review/review-fix.md. Spec-closure scope adaptation focuses the
+      in-scope/out-of-scope boundary:
+
+      In-scope (review-fix executes):
+        - spec.md Assumption Validation Log row updates per Decision 1 (A1–A10 final
+          statuses; A9 closure being the most likely substantive update — Carried-
+          forward-to-post-v1 or Refined-with-deferred-validation)
+        - reviews/follow-up.md authoring per D2 with the proposed stub content from
+          the review report (IF the human approves)
+        - Inline lesson detail file edits or new lesson authoring per Decision 2
+          verdicts (Approve and author NOW vs Approve and defer to post-v1)
+        - Template catalogue file edits per Decision 3 verdicts (Approve and apply vs
+          Approve and defer); composition-diagram.md sync per the parent template's
+          mandate
+        - Light spec.md amendment notes (e.g., a "Phase 7 Closure Note" subsection) IF
+          the human approves; never silent rewrites of spec content
+        - Audit folder cleanup IF D6 surfaces a read-only invariant violation in the
+          2026-05-12-* historical folders (unlikely but the discipline anchor must
+          be present)
+
+      Out-of-scope (review-fix MUST NOT):
+        - Modify .context/praxis/specs/active.yaml or completed.yaml (audit-final's
+          exclusive scope)
+        - Scaffold a Phase 999.5 carve-out (project-memory codifies this prohibition)
+        - Autonomously invoke create-spec for a successor spec (Conversational Task
+          Delegation rule — flag to human only)
+        - Modify any phase-N-review.md report or any task's generator-result /
+          evaluator-result / documentation-result handoff (audit trail preservation)
+        - Modify source code under src/ or tests/ (the spec's source code is frozen
+          at closure time; any code finding triggers either a successor spec at
+          create-spec time or BLOCK escalation)
+        - Modify the audit route's SKILL.md or any audit template file IF the change
+          would alter the route's runtime behaviour (composition-diagram.md sync and
+          documentation-only edits are fine; runtime-behaviour edits are out of scope
+          per the closure-time-frozen-code invariant — surface as create-spec scope)
+
+      Critical-finding vs inline-fixable boundary load-bearing — adapted from
+      e2e-review-full's review-fix prompt: missing addressing of carry-forwards in
+      already-passed task handoffs IS NOT inline-fixable; the correct disposition
+      is route via spec.md follow-up note with rationale OR BLOCK escalation.
+
+  - section: documentation
+    notes: |
+      Adapted templates/documentation/review.md (review variant — its inputs are review,
+      human-decision, and review-fix handoffs rather than a generator/evaluator pair).
+      Documentation step:
+      - Verifies the review file lives in BOTH paths per dual-write discipline
+        e2e-7.6-review codified and e2e-review-full reinforced:
+          1. reviews/full-spec-review.md (the canonical reviews/ directory)
+          2. tasks/audit-review-full/handoffs/review-result-1.md (the handoff path)
+      - Writes the progress session to progress/, registers in progress/index.yaml
+      - Updates tasks/index.yaml: audit-review-full status to passed (or failed/blocked
+        per task_status_intent), current_phase stays 999, next_task advances to
+        audit-final
+      - Records review-fix outcomes including any spec.md amendments, follow-up.md
+        authoring, lesson catalogue changes, template catalogue changes, audit-folder
+        modifications (rare)
+      - Step 3a Assumption Validation Log audit at full-spec scope — confirms post-fix
+        state of A1–A10 rows; documents any rows still Pending with explicit carry-
+        forward rationale into a successor spec or post-v1 review
+      - Diagram step typically no-op (no diagrams listed on this task); if review-fix
+        touched any .context/praxis/diagrams/* file the documentation step assesses
+        impact
+      - Commit message follows the canonical [task-id]: chore - Full-spec review
+        {APPROVED | REQUEST_CHANGES applied | BLOCKED} pattern with current_phase /
+        next_task transitions documented
+      - The new audit folder created by D8's subagent reality-test (likely
+        .context/praxis/audit/{today}-{n}/) is committed as part of the review-fix or
+        review handoff commit, not as a separate spec deliverable — its presence is
+        evidence the route runs at closure, not a permanent spec artefact
+
+context_files: []
+
+predecessor_tasks:
+  - audit-1-review
+  - audit-2-review
+  - audit-3-review
+  - audit-4-review
+  - audit-5-review
+  - audit-6-review
+
+scope_boundaries:
+  - "MUST NOT modify any source code under src/ or tests/ — the spec's code is frozen at closure"
+  - "MUST NOT modify .context/praxis/specs/active.yaml or completed.yaml — audit-final's exclusive scope"
+  - "MUST NOT modify any phase-N-review.md report or any task's generator-result / evaluator-result / documentation-result handoff (audit trail preservation)"
+  - "MUST NOT scaffold a Phase 999.5 carve-out — forbidden by project-memory's review-driven carve-out conservatism"
+  - "MUST NOT autonomously invoke create-spec for a successor spec — Conversational Task Delegation rule, flag to human"
+  - "MUST NOT modify the audit route's SKILL.md or any audit template file in a way that alters runtime behaviour — closure-time-frozen-code invariant; runtime-behaviour edits route to create-spec"
+  - "MAY modify spec.md's Assumption Validation Log rows (A1–A10 final-status closures, especially A9) per Decision 1 / D2 verdict"
+  - "MAY author reviews/follow-up.md per the review's proposed stub content"
+  - "MAY modify .context/praxis/lessons/ entries (detail files, index.yaml) per Decision 2 verdicts"
+  - "MAY modify template catalogue files (.context/praxis/templates/*) per Decision 3 verdicts; composition-diagram.md sync mandatory if templates added/removed/material-change"
+  - "MUST write the review file to BOTH .context/praxis/specs/audit-route/reviews/full-spec-review.md AND tasks/audit-review-full/handoffs/review-result-1.md (dual-write discipline)"
+  - "D8 subagent MUST auto-accept the audit route's TWO internal gates (Phase 2 step2-decision, Phase 7 synthesis-review) — the auto-accept applies ONLY to the audit subagent, NOT to this review pipeline's own three human-decision gates"
+
+acceptance_criteria:
+  - "Review report written to BOTH reviews/full-spec-review.md AND handoffs/review-result-1.md (dual-write discipline)"
+  - "Three-section spine preserved verbatim (Section 1: Code Findings; Section 2: Lesson Recommendations; Section 3: Template Catalogue Recommendations) with all severity buckets and base-template subsections present even when empty"
+  - "Audit-Route-Specific Analyses appendix layered AFTER Section 3 and BEFORE the Recommendation, with all eight dimensions D1–D8 addressed (each as an H3 subsection) and findings routed back into Section 1 / 2 / 3 by severity"
+  - "All spec.md acceptance criteria (~10) assessed in D1 with concrete evidence (file path, line range, rg/ls output, command output) and a per-criterion verdict (Met / Partially Met / Unmet / Out of Scope at Closure)"
+  - "Assumption Validation Log A1–A10 final-status sweep complete in D2: every row has a final status (Confirmed / Invalidated / Refined / Carried-forward-to-post-v1 or successor-spec) with rationale; A9 specifically has explicit carry-forward disposition (no bare Pending)"
+  - "Cumulative artefact inventory verified in D3: each of the ~28 shipped artefacts (14 categories + index.md + base pipeline YAML + 6 generator templates + handoff template + 2 review templates + SKILL.md + README.md + routes.md Audit section + composition-diagram.md audit-pipeline section) exists at the asserted path with rg/ls evidence"
+  - "Reality-test folders (.context/praxis/audit/2026-05-12-1/ and 2026-05-12-2/) verified intact in D4 with manifest.yaml + baseline/ + gates/ + overview.md (2026-05-12-2 only) inspected"
+  - "Three-section spine portability verified in D5: 2026-05-12-2/overview.md has the three exact section headings"
+  - "Read-only-on-source invariant verified in D6: post-audit-5-3 git history shows zero source-tree modifications attributable to audit runs"
+  - "Five recorded predecessor deviations assessed individually in D7 (audit-3-3 ×2, audit-5-3 ×3) with verdict on each (clean-resolved / cascaded / amendment-captured)"
+  - "D8 audit-route closure-time reality-test dispatched via subagent against a focused scope (src/lib/ or src/components/); subagent auto-accepts the audit route's two internal gates; new audit folder under .context/praxis/audit/{today}-{n}/ produced with well-formed manifest + baseline + recon-plan + gates + finder/verifier handoffs + syntheses + overview"
+  - "Mechanical verification at HEAD passes for npm run type-check, npm run lint, npm run build:free, npm run build:premium; npm run test and make test included with skip-justifiable rationale if the audit route's runtime touches no test surface"
+  - "Recommendation produced (APPROVE / REQUEST_CHANGES / BLOCK) with rationale grounded in the appendix verdicts (especially D8)"

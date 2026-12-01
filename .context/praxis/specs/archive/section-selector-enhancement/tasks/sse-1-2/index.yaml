@@ -1,0 +1,30 @@
+task_id: sse-1-2
+title: "Add image URLs and descriptions to dev YAML configs"
+phase: 1
+
+pipeline:
+  - step: coding
+    prompt: coding/prompt.md
+    context: []
+    dynamic:
+      handoffs: from:scout
+    handoff: handoffs/coding-result.md
+
+  - step: validation
+    prompt: validation/prompt.md
+    context: []
+    dynamic:
+      handoffs: from:coding
+    handoff: handoffs/validation-result.md
+
+  - step: documentation
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

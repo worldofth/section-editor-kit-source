@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/skill-implementation.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator is skill-implementation.md (praxis spec markdown authoring) combined with the Sections-to-TOUCH / NOT-to-TOUCH surgical-edit discipline from praxis-reference-or-template-authoring.md: this is a surgical edit against two existing spec.md files, and the load-bearing scope boundary is that ONLY the '## Architecture Overview' section of each spec is touched, leaving '## Data Models' untouched (Phase 3 / ffr-3-1 owns the pin-schema Data Models migration)."
+    - "Both governing specs are CLOSED with implemented flow diagrams; this task reopens them. The reopen note is a durable trajectory record. The full cross-spec reconciliation (restating the quality-floor<->framework relationship, acceptance reconciliation, closure disposition) is Phase 9 (ffr-9-2), NOT this task — this task records only the composition/altitude/two-tree architecture narrative and the reopened status."
+    - "Predecessor Output: composition-model.md (ffr-2-1) is the canonical narrative to mirror; both specs must describe the new architecture consistently. cross-source-parity applies across the two spec edits and the reference doc."
+    - "Evaluator is prompt-markdown-only.md (validations: []). Phase S carries a surgical scope-containment check (Data Models untouched, only Architecture Overview hunks). Phase Po is SKIPPED with documented rationale (praxis spec content under .context/praxis/specs/ authored AT this project FOR this project's workflow)."
+    - "Documentation variant is standard.md (not deviation.md): the narrative content is dictated by composition-model.md, so the generator has a surgical, well-specified task with no design latitude. The doc step records a 'no AVL row closes this phase' disposition (A2/A6 close in ffr-2-2)."

@@ -1,0 +1,53 @@
+total_questions: 6
+weight_scale: "1-5 (1=emerging, 2=repeated, 3=established, 4=core, 5=fundamental)"
+
+framework_id: terminology-bank
+framework_category: verbal
+coverage_lenses:
+  - preferred-terms
+  - banned-terms
+  - synonyms-guidance
+  - disambiguation-notes
+
+questions:
+  - id: core-concept-single-correct-word
+    weight: 2
+    lens: preferred-terms
+    status: active
+    summary: "Surfaces the single canonical term for the brand's core concept where multiple options currently coexist"
+    file: core-concept-single-correct-word.md
+
+  - id: new-hire-first-week-terminology-confusion
+    weight: 2
+    lens: preferred-terms
+    status: active
+    summary: "Uses the new-hire confusion scenario to surface unwritten preferred-term conventions that insiders take for granted"
+    file: new-hire-first-week-terminology-confusion.md
+
+  - id: competitor-owned-word-the-brand-avoids
+    weight: 2
+    lens: banned-terms
+    status: active
+    summary: "Identifies competitor-owned terminology that the brand actively avoids to maintain positioning differentiation"
+    file: competitor-owned-word-the-brand-avoids.md
+
+  - id: misleading-accurate-word
+    weight: 2
+    lens: banned-terms
+    status: active
+    summary: "Surfaces words that accurately describe the brand's offering but create a misleading impression"
+    file: misleading-accurate-word.md
+
+  - id: context-dependent-synonym-usage
+    weight: 2
+    lens: synonyms-guidance
+    status: active
+    summary: "Maps synonyms to their appropriate usage contexts where multiple near-equivalent words exist"
+    file: context-dependent-synonym-usage.md
+
+  - id: brand-specific-semantic-drift
+    weight: 2
+    lens: disambiguation-notes
+    status: active
+    summary: "Identifies words the brand uses in a brand-specific sense that differs from general usage"
+    file: brand-specific-semantic-drift.md

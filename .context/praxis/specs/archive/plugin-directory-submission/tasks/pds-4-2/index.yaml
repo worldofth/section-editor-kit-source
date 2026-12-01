@@ -1,0 +1,37 @@
+task_id: pds-4-2
+title: "Rewrite readme.txt to the wp.org standard, finalise header metadata, bump to 1.2.0 (regenerate .pot)"
+phase: 4
+
+pipeline:
+  - step: generator
+    optional: false
+    model: opus   # raised from sonnet: reviewer-facing prose under a truthfulness pin (pds-2.5-review found truthfulness errors in the last docs prose)
+    prompt: generator/prompt.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    optional: false
+    model: sonnet
+    prompt: evaluator/prompt.md
+    context: []
+    dynamic:
+      handoffs: from:generator
+    handoff: handoffs/evaluator-result.md
+
+  - step: documentation
+    optional: false
+    model: sonnet   # register work: closes [pds-1-1 → pds-4-2] across every copy, emits [pds-4-2 → pds-6-1] and [pds-4-2 → pds-6-2]
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

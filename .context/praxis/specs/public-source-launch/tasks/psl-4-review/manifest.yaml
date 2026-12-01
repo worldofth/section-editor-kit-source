@@ -1,0 +1,19 @@
+task_id: psl-4-review
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md is a spine-preserving overlay on phase-review.md (the psl-1/2/3-review shape): the three-section spine, pre-spine headers, Observations and output scaffold are deferred to the base template. Phase 4 focus areas: every gate re-run; the published snapshot equal to the rehearsal (tree id), with today's differences explained by record commits; the classification under the AC Domain Rule reconciled against the published clone; each gate's scope with unread classes and planted controls; transforms by content; the README two-pass; the chapters against psl-4-4's record; licences; nothing private public; records, diagram, AVL, notes, budget."
+    - "Secret discipline written into the review: no .env read in a shell, in-process re-scan only, self-match-proof shape sweeps with a run-time control, file names only on a hit; a public value is Critical and presented first and alone at the gate."
+    - "Coordination notes from the register at authoring (2026-11-27, rg over progress/session-024.md): open notes addressed to psl-4-1 (1), psl-4-2 (5, one re-addressed to psl-4-3 by the maker), psl-5-1 (5) and psl-6-4 (3); possible Phase 4 notes to psl-5-2 and psl-6-5 named as candidates; no expected state hard-coded."
+    - "Two appendices after Section 3 under one Phase 4-Specific Analyses header: A, Phase 4 closure under the AC Domain Rule (the goal; the six Public source snapshot requirements; acceptance criterion 5; the Testing Strategy's Phase 4 items; the review trigger settling A2, A5, A6); B, every public fact of the source repo with today's probe."
+    - "Decided scope listed (four items), including the task-creation decisions recorded in the Phase 4 manifests (site/.env key split; check-prefix and release-source; J2 moved to psl-4-3; spot-check-free at psl-4-3's maker gate with the env-file limit; THIRD-PARTY.md in psl-4-2; the .gitignore jobs lines kept; publish-source.md unproven until psl-6-5)."
+    - "Sign-off points: A5's wording and limits; the dangling-link volume; the Docker proof's env-file limit; readiness for Phase 5 (a hold creates fractional phase 4.5 gating psl-5-1). A defect in the published snapshot is task-creating (a new snapshot commit), never a history rewrite; review-fix states this first."
+    - "Section 2/3 considerations seeded: archive inflation in secret checks; a self-including snapshot in a rehearsal; a maker-run gate for a Docker proof needing untracked env files; an export/snapshot extraction shape in node-build-script.md."
+    - "human-decision.md keeps the three-gate structure, asks inline as plain text (no question-picker tool, per user preference), states the default REQUEST_CHANGES with opt-outs, puts a Critical privacy finding first, and carries the routing rule for file-changing or task-creating sign-off answers."
+    - "Models: review=opus, human-decision=(main thread), review-fix=opus, documentation=sonnet (register work). Validations [] (review convention)."
+    - "Round-1 fixes (task-creation-review-1.md, maker: fix all until APPROVE, 2026-11-27): M5 the git-worktree reproduction route dropped (a worktree lacks the nested repos); today's differences from the published clone are explained by commit; decided scope adds the H8 and H11 maker decisions; the re-scan uses --privacy-scan."

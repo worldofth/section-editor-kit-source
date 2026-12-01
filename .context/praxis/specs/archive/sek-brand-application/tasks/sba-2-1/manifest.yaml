@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/refactor.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Refactor template's deletion-list-as-authorisation-contract recast as ledger-rows-as-authorisation-contract: the 91 rename-ledger.md rows with assigned_task sba-2-1 are the exhaustive AND mandatory rename scope"
+    - "Atomic-change-group discipline embedded from the ledger's Atomic-change groups section: free-pro handshake as one indivisible diff, PHP-JS pairs both sides together, WCE\\Tests/WCEPro\\Tests composer.json PSR-4 keys + regenerated autoloaders in lockstep"
+    - "Makefile boundary split (pre-approved plan deviation): the container-side plugin-path strings inside the Makefile test/composer-install/install-wp-tests targets move with sba-2-1 because sba-2-1's own make test gate depends on them; CONTAINER_PREFIX, WP_TESTS_LOAD_WPCE_PRO name, domains, and remaining Makefile rows stay sba-2-2"
+    - "Evaluator extends templates/evaluator/prompt.md with ledger-scoped residual sweeps, dist deletion-completeness greps for legacy identifiers, git-mv R100 pre-commit rename audit, and a handshake-contract line-by-line verification against the wp-cross-plugin-hook-contract discipline"
+    - "Documentation uses deviation variant: the plan budgets 5-7 phase deviations for ledger-missed identifier strata; each discovery is added to the ledger as a new row and recorded as a deviation"
+    - "No static context files: empty context array + annotated runtime-read list (all cited paths verified at authoring time)"

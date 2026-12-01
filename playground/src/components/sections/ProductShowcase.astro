@@ -1,0 +1,49 @@
+---
+// product-showcase — a large product-screenshot section (home §3b, between "The idea" and "The
+// mechanism"). Just the image: the full-screen SEK-in-WordPress capture — the WP admin chrome around
+// the live-preview split-pane, caught mid-edit (Hero headline being typed on the left, the same words
+// rendering live on the right). Click to enlarge via a self-contained CSS-only lightbox (checkbox
+// hack; ships no client JS per the static subset — the click-to-enlarge behaviour is flagged in the
+// pin's interactivity-flags for a production accessible dialog).
+//
+// Self-contained: the toggle, the framed trigger, and the fixed overlay are all siblings inside this
+// component, so the `:checked ~ overlay` reveal works wherever the component is dropped, and the
+// overlay's position:fixed lifts it out of the section to fill the viewport. Band set by the
+// composing context. Carries /screenshots/editor-fullscreen-midedit.png (public/).
+// Static subset: plain class, real markup, no className / class:list / {expr} / client:*.
+---
+<div class="mx-auto max-w-5xl px-6">
+  <input type="checkbox" id="lb-showcase" class="lb-toggle" aria-hidden="true" />
+  <label for="lb-showcase" class="block cursor-zoom-in overflow-hidden rounded-[4px] border border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-surface-variant)] shadow-md transition-shadow duration-[250ms] ease-[var(--sek-ease-out)] hover:shadow-lg">
+    <img src="/screenshots/editor-fullscreen-midedit.png" alt="SEK running in WordPress: the editor open on the Fieldwork demo page — the Hero section's fields on the left with the headline being typed, the page rendering live on the right, framed by the WordPress admin." class="block h-auto w-full" />
+  </label>
+  <label for="lb-showcase" class="lb-overlay lb-overlay-showcase" aria-label="Close enlarged image">
+    <img src="/screenshots/editor-fullscreen-midedit.png" alt="SEK running in WordPress, enlarged: the editor mid-edit with the live-preview split-pane, framed by the WordPress admin." />
+  </label>
+</div>
+<style is:global>
+  /* CSS-only lightbox (checkbox hack): the visually-hidden #lb-showcase toggle reveals its overlay
+     via the general-sibling combinator. No client JS (static subset). Production should replace this
+     with an accessible dialog (focus trap, Escape, aria-modal) — see the pin's interactivity-flags. */
+  .lb-toggle { position: fixed; top: 0; left: 0; width: 1px; height: 1px; opacity: 0; margin: 0; }
+  .lb-overlay { display: none; }
+  #lb-showcase:checked ~ .lb-overlay-showcase {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem;
+    background: rgba(20, 28, 24, 0.82);
+    cursor: zoom-out;
+  }
+  .lb-overlay img {
+    max-width: 96vw;
+    max-height: 92vh;
+    width: auto;
+    height: auto;
+    border-radius: 4px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+  }
+</style>

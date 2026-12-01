@@ -1,0 +1,52 @@
+total_questions: 6
+weight_scale: "1-5 (1=emerging, 2=repeated, 3=established, 4=core, 5=fundamental)"
+
+framework_id: ideal-client
+framework_category: audience
+coverage_lenses:
+  - psychographic-profile
+  - jobs-context
+  - anti-client
+
+questions:
+  - id: what-values-must-a-client-share-with-you
+    weight: 2
+    lens: psychographic-profile
+    status: active
+    summary: "Surfaces the internal values and worldview the ideal client must hold for the relationship to work"
+    file: what-values-must-a-client-share-with-you.md
+
+  - id: what-does-success-look-like-to-them
+    weight: 2
+    lens: psychographic-profile
+    status: active
+    summary: "Probes the ideal client's definition of a successful outcome, which is often distinct from the brand's own definition"
+    file: what-does-success-look-like-to-them.md
+
+  - id: what-were-they-doing-or-tolerating-before-they-found-you
+    weight: 2
+    lens: jobs-context
+    status: active
+    summary: "Surfaces the situation or trigger that made the ideal client ready to act — the context in which the offering becomes relevant"
+    file: what-were-they-doing-or-tolerating-before-they-found-you.md
+
+  - id: what-does-their-world-look-like-when-they-reach-for-you
+    weight: 2
+    lens: jobs-context
+    status: active
+    summary: "Identifies the environmental and circumstantial conditions that make the ideal client appear as a buyer or seeker"
+    file: what-does-their-world-look-like-when-they-reach-for-you.md
+
+  - id: who-gets-the-most-out-of-what-you-offer
+    weight: 2
+    lens: psychographic-profile
+    status: active
+    summary: "Identifies the client characteristic that causes the value to land most completely — the internal quality that distinguishes best-fit from good-fit"
+    file: who-gets-the-most-out-of-what-you-offer.md
+
+  - id: who-would-you-turn-away-even-if-they-could-pay
+    weight: 2
+    lens: anti-client
+    status: active
+    summary: "Names the client type whose values, expectations, or situation make them a poor fit regardless of ability to pay — makes exclusion explicit"
+    file: who-would-you-turn-away-even-if-they-could-pay.md

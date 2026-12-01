@@ -1,0 +1,46 @@
+task_id: pds-5-review
+title: "Phase 5 review — Plugin Check gate"
+phase: 5
+
+pipeline:
+  - step: review
+    optional: false
+    model: opus
+    prompt: review/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/review-result.md
+
+  - step: human-decision
+    optional: false
+    type: human
+    prompt: review/human-decision.md
+    context: []
+    dynamic:
+      handoffs: from:review
+    handoff: handoffs/human-decision-result.md
+
+  - step: review-fix
+    optional: true
+    model: opus
+    prompt: review/review-fix.md
+    context: []
+    dynamic:
+      handoffs: all   # review-fix needs the human-decision handoff as its authoritative scope, not only the review report
+    handoff: handoffs/review-fix-result.md
+
+  - step: documentation
+    optional: false
+    model: sonnet   # register work: records Phase-5 note closures across every copy, re-carries the rest, audits A5/A6/A7
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

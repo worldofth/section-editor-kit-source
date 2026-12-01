@@ -1,0 +1,10 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/skill-implementation.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Narrow-scope single-file edit: no static context-references.md required — the prompt embeds the two edit regions (Status paragraph and init entry under Bootstrap) and the pattern source (praxis routes.md init entry) inline"
+    - "Predecessor coupling: prompt directs a runtime-read of disc-3-2's findings.md before marking init as authored, so the status update is honest about init's actual state rather than optimistic about a potentially-broken route"
+    - "Evaluator uses markdown-only variant with Phases S/P/Po/Q always-on; no Phase A or C (neither acceptance-criteria nor spec-assumption-verification is prescribed)"

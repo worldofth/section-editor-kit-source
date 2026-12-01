@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Adapted phase-review.md for Phase 2 (Worktree scripts re-home and reshape). The three-section spine (Code Findings / Lesson Recommendations / Template Catalogue Recommendations) is preserved verbatim. Phase 2-specific focus areas are layered as an appendix (## Phase 2-Specific Analyses) after Section 3 and before the Recommendation, following the documented appendix pattern."
+    - "Phase 2-specific appendix sections: Shell-Script Discipline Audit, Docker-Layout Grounding Audit, Refactor-Completeness Audit (per refactors-replace), Reshape Pin-Point Parity Audit, Acceptance-Criteria Partial-Coverage Audit (#3/#6/#7/#13 — structural only; smoke test deferred to human), Assumption Validation Log Audit specific to A1-A4."
+    - "human-decision.md adapted with minor wording tweaks to acknowledge Phase 2's single-implementation-task scale; the three-gate structure (code findings, lessons, template catalogue) is intact."
+    - "review-fix.md adapted with minimal changes — the template is generic. Added an explicit note that the review-fix subagent must follow the human-decision handoff's scope rather than re-asking the human (per the known semantic-drift note in create-next-task SKILL.md). The orchestrator will pass the human-decision handoff to review-fix at dispatch time as an additional dynamic context input."
+    - "documentation/review.md adapted for Phase 2 review's context fields (review_handoff, human_decision_handoff, optional review_fix_handoff, task_status_intent, review_type=phase-review, phase_number=2). Diagram-evaluation step retained but typically skipped — Phase 2 review-fix scope is shell-script remediation, which has no associated mermaid diagrams. Phase 4 owns parallel-mode demolition of orchestrator-control-flow.md, not Phase 2."

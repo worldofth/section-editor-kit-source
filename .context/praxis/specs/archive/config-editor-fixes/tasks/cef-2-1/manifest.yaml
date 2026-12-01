@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator prompt is a minimal additive YAML-extension brief: identifies the WordPress-reachable theme path as the only target (per project memory `project_dev_configs_obsolete.md`, the dev mirror at src/dev/configs/showcase.yaml is out of scope), points to content-22.yaml as the canonical inline-children pattern to mirror, and references component.schema.json line ranges for the children/hidden field shapes. The general.md round-trip-coverage and grep-first-cross-cutting sections are stripped because the task touches no runtime code."
+    - "Evaluator prompt strips all TypeScript checks (type-check, lint, test, build) and php-test — only lint-config (which lints theme blocks via `node scripts/lint-config.js site/web/app/themes/sage/resources/views/blocks ...`) runs. Browser phase is stripped entirely (Phase 3 owns the round-trip; Phase 2 is fixture extension only). Qualitative review is scoped to YAML shape verification: confirm children block uses inline section objects (label/handle/category/fields), hidden field has minimal valid shape, triggersPreviewRefresh: true present at least once, and src/dev/configs/showcase.yaml is unchanged."
+    - "Documentation prompt is templates/documentation/standard.md verbatim — no diagrams (`diagrams: []`), no deviation expected, and the lessons array is empty so the lessons-applied section will be omitted naturally."
+    - "Validations array changed from the planned `lint-config-dev` to `lint-config` in tasks/index.yaml — `lint-config-dev` only lints the obsolete src/dev/configs/ mirror and has no value for this work; `lint-config` lints the theme blocks path which is the file actually being edited."

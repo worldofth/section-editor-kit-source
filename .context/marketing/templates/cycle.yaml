@@ -1,0 +1,30 @@
+# Planning-cycle config. One per cycle at
+# subjects/{subject-id}/cycles/{cycle-id}/cycle.yaml. At most one cycle per
+# subject is `status: active` at a time. The orchestrator reads the cadences
+# block to compute overdue / approaching reviews by comparing expected period
+# strings against existing review filenames (no daemon; lexicographic order is
+# chronological by construction), applying the grace-days per cadence.
+
+cycle-id: {cycle-id}          # {YYYY}-h1 | {YYYY}-h2 for a 6-month horizon; {YYYY} for a 12-month horizon
+horizon-months: 6             # 6 | 12
+start-date: {YYYY-MM-DD}
+end-date: {YYYY-MM-DD}
+status: active                # active | closed
+
+capacity:                     # the envelope set by the capacity workshop; enforced by later workshops
+  hours-per-week: {N}
+  budget-per-month: {N}
+  notes: "{free-text — sustainable floor, seasonal variance, anything the arithmetic should hold}"
+
+cadences:
+  log:
+    due: weekly
+    grace-days: 3
+  monthly-review:
+    due: monthly
+    grace-days: 7
+  quarterly-review:
+    due: quarterly
+    grace-days: 14
+
+seeded-from: none             # prior cycle-id whose quarterly reviews pre-seeded this cycle's situation input, or `none`

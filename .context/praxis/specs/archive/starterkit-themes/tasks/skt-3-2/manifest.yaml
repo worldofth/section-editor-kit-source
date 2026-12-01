@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/php-evaluator.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapts general.md for a well-specified single-seam branch: SectionRenderService::callView (the single view() choke point, ~line 201-204) gains a classic-mode branch that ob_start + includes the resolved .php file inside an ISOLATED scope receiving only $data and $sekAttr by name (NOT extract() of an arbitrary array — the prompt deliberately tightens the spec Architecture section's loose 'extract's into scope' wording, and the evaluator greps for zero extract()), preserving the Sage view() path. Carries a 'Predecessor Output' section instructing a RUNTIME read of skt-3-1's generator-result handoff for the exact renderMode()/resolveTemplateFile() signatures (they do not exist at authoring time). Blast-radius callout: callView also serves the render() walker consumed by REST /render-content (Yoast), not only fragments — tests must cover that route."
+    - "Evaluator adapts php-evaluator.md: validations [php-test] ONLY; both PHPUnit suites via default make test (premium-suite-default-test). --testdox on the callView-branch tests via the existing ViewDataCapturingSectionRenderService override (SectionRenderServiceTest ~line 597 overriding callView). cross-source-schema-parity confirmatory grep: the classic branch must mirror the Sage contract byte-for-byte — $sekAttr threading, sek-preview-error div shape, isAllowedPath gate."
+    - "Documentation uses standard.md — the branch shape is fixed by the spec Architecture section (ob_start+extract+include); the generator has no significant latitude to diverge from the planned approach."
+    - "Lessons prescribed: cross-source-schema-parity (weight 5), premium-suite-default-test (weight 2). Both embedded in the generator prompt (parity contract + both-suites) and the evaluator prompt (confirmatory grep + both-suites)."

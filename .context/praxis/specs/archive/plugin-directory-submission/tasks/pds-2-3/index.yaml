@@ -1,0 +1,37 @@
+task_id: pds-2-3
+title: "Build the StarterInstaller service (itemised plan, WP_Filesystem theme writes, guarded page.php edit, manifest, reversal)"
+phase: 2
+
+pipeline:
+  - step: generator
+    optional: false
+    model: opus
+    prompt: generator/prompt.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    optional: false
+    model: sonnet
+    prompt: evaluator/prompt.md
+    context: []
+    dynamic:
+      handoffs: from:generator
+    handoff: handoffs/evaluator-result.md
+
+  - step: documentation
+    optional: false
+    model: haiku
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

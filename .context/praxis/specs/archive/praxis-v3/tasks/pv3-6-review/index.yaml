@@ -1,0 +1,31 @@
+task_id: pv3-6-review
+title: "Phase 6 review — Diagrams"
+phase: 6
+
+pipeline:
+  - step: review
+    prompt: review/prompt.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/review-result.md
+
+  - step: human-decision
+    prompt: review/human-decision.md
+    dynamic:
+      handoffs: from:review
+    handoff: handoffs/human-decision-result.md
+
+  - step: review-fix
+    prompt: review-fix/prompt.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+      handoffs: from:review
+    handoff: handoffs/review-fix-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

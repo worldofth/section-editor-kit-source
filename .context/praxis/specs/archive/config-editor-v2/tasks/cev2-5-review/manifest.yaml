@@ -1,0 +1,10 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Review prompt adds Phase 5 focus areas: transformer correctness, namespace-prefix removal completeness, type injection reliability, assumption A1 validation"
+    - "Human decision prompt adds Phase 6 dependency context — content-type transformer path must not be broken"
+    - "Review fix prompt adds PHP-only validation note (make test, no TypeScript checks)"

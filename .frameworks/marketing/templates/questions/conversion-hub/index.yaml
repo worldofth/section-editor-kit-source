@@ -1,0 +1,58 @@
+framework-id: conversion-hub
+framework-category: strategy
+coverage-lenses:
+  - destination-mapping
+  - segment-to-action
+  - reach-act-to-hub-flow
+  - convert-engage-mechanics
+  - friction-audit
+
+questions:
+  - id: segment-destination-page
+    weight: 3
+    lens: destination-mapping
+    status: active
+    summary: "Names the specific page or path a given audience segment is actually supposed to land on"
+    file: segment-destination-page.md
+
+  - id: no-dedicated-path-check
+    weight: 3
+    lens: destination-mapping
+    status: active
+    summary: "Surfaces a segment funnelled into a generic destination with no dedicated path of its own"
+    file: no-dedicated-path-check.md
+
+  - id: segment-specific-action
+    weight: 3
+    lens: segment-to-action
+    status: active
+    summary: "Names the one action a segment is supposed to complete once it lands"
+    file: segment-specific-action.md
+
+  - id: undefined-segment-action-gap
+    weight: 3
+    lens: segment-to-action
+    status: active
+    summary: "Surfaces a segment being driven to the site with no decided action for it to complete"
+    file: undefined-segment-action-gap.md
+
+  - id: channel-to-hub-routing
+    weight: 3
+    lens: reach-act-to-hub-flow
+    status: active
+    summary: "Checks whether reach- and act-stage activity is actually driving traffic to the intended destination"
+    file: channel-to-hub-routing.md
+
+  - id: what-happens-after-conversion
+    weight: 3
+    lens: convert-engage-mechanics
+    status: active
+    summary: "Names what keeps a converted visitor engaged rather than letting the relationship go quiet"
+    file: what-happens-after-conversion.md
+
+  - id: friction-point-for-segment
+    weight: 3
+    lens: friction-audit
+    status: active
+    summary: "Surfaces where the current site creates friction against the intended action for a given segment"
+    file: friction-point-for-segment.md

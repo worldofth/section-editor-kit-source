@@ -1,0 +1,10 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator prompt heavily adapted for YAML authoring — stripped coding guidance, added SectionConfig shape spec, common fields block reference, round-trip verification checklist, and handle naming convention (direct handles, not namespace-prefixed)"
+    - "Evaluator stripped to lint-config only — no type-check, lint, test, or build since output is YAML files, not source code"
+    - "Generator includes npm script creation step to register lint:config:field-types command"

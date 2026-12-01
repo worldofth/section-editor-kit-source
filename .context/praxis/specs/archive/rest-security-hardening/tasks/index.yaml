@@ -1,0 +1,375 @@
+spec: rest-security-hardening
+created: 2026-09-24T00:00:00Z
+current_phase: 999
+next_task: null
+
+meta:
+  total_tasks: 17
+  phases:
+    - phase: 1
+      title: Authorization hardening
+    - phase: 2
+      title: Save-time XSS sanitizer
+    - phase: 3
+      title: Input bounding & resource limits
+    - phase: 4
+      title: File-path hardening
+    - phase: 5
+      title: CSRF audit, DoS-responsibility docs & starter-kit escaping hygiene
+    - phase: 6
+      title: Full-surface hardening review
+    - phase: 999
+      title: Spec closure
+  rules:
+    - Avoid deleting or editing tests without understanding their purpose
+    - Do not mark passes without actually running validation
+    - Update status immediately after completing task
+    - When reality pushes back, explore before correcting
+    - Tasks can be restructured if learning reveals better approach
+  deviation_tracking:
+    expected_per_10_tasks: 3
+    current_count: 1
+    tasks_with_deviations: [rsh-3-2]
+
+tasks:
+  # ---- Phase 1: Authorization hardening ----
+  - id: rsh-1-1
+    title: Raise global-section create/update/delete to manage_options; validate reads/clipboard/render-content unchanged
+    phase: 1
+    default_model: sonnet
+    folder: tasks/rsh-1-1/
+    status: passed
+    complexity: 2hr
+    dependencies: []
+    validations: [php-test, browser]
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [premium-suite-default-test, acceptance-criteria]
+    deviations: []
+
+  - id: rsh-1-review
+    title: Phase 1 review — authorization hardening
+    phase: 1
+    default_model: opus
+    folder: tasks/rsh-1-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [rsh-1-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # ---- Phase 2: Save-time XSS sanitizer ----
+  - id: rsh-2-1
+    title: Build shared SEK\SectionDataSanitizer helper + per-field-type + nested-depth unit tests
+    phase: 2
+    default_model: opus
+    folder: tasks/rsh-2-1/
+    status: passed
+    complexity: 4hr
+    dependencies: [rsh-1-1]
+    validations: [php-test]
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons:
+      - section-callsites-must-mirror-reconciliations-recursive-descent
+      - shared-helper-vs-inline-decision-rationale-for-cross-callsite-descents
+      - premium-suite-default-test
+      - test-failures-never-out-of-scope
+    deviations: []
+
+  - id: rsh-2-2
+    title: Wire sanitizer into all _sek_data/section_data write callsites + browser reality-test
+    phase: 2
+    default_model: opus
+    folder: tasks/rsh-2-2/
+    status: passed
+    complexity: 2hr
+    dependencies: [rsh-2-1]
+    validations: [php-test, browser]
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons:
+      - section-callsites-must-mirror-reconciliations-recursive-descent
+      - mirror-canonical-persistence-write-not-post-coupled-saver
+      - premium-suite-default-test
+      - test-failures-never-out-of-scope
+      - live-user-reproductions-belong-to-agent-browser-not-playwright
+    deviations: []
+
+  - id: rsh-2-review
+    title: Phase 2 review — save-time XSS sanitizer (mandatory reality-test)
+    phase: 2
+    default_model: opus
+    folder: tasks/rsh-2-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [rsh-2-1, rsh-2-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # ---- Phase 3: Input bounding & resource limits ----
+  - id: rsh-3-1
+    title: Array/list bounds — resolve ids[] cap, value_override validation, clipboard + global-sections list LIMITs
+    phase: 3
+    default_model: sonnet
+    folder: tasks/rsh-3-1/
+    status: passed
+    complexity: 2hr
+    dependencies: [rsh-1-1]
+    validations: [php-test]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [handoff-runtime-read, mysql-temporary-table-reopen, premium-suite-default-test]
+    deviations: []
+
+  - id: rsh-3-2
+    title: Paginate migrations/preview (content-type) + apply-all reusing usage/rebuild pattern (A5-tension three-outcome)
+    phase: 3
+    default_model: opus
+    folder: tasks/rsh-3-2/
+    status: passed
+    complexity: 4hr
+    dependencies: [rsh-3-1]
+    validations: [php-test]
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons:
+      - three-outcome-diagnostic-framework
+      - spec-assumption-verification
+      - handoff-runtime-read
+      - mysql-temporary-table-reopen
+      - premium-suite-default-test
+    deviations:
+      - description: "Outcome B selected: the React apply-all/preview callers are single-shot (src/admin/mass-migration/MassMigrationPage.tsx:273 preview, :348 apply-all — single fetch, whole response rendered/stored; response types PreviewResponse/ApplyAllResponse carry no next_offset/complete). Per-request work is bounded via an internal chunked sweep; the single-request wire contract is unchanged and optional inert-when-absent offset/batch_size params are added for future client looping. A5 holds — zero React/TS edits."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The three-outcome framework identified this outcome as the only path that satisfies the load-bearing requirement (bounded per-request work) while preserving A5 (no React changes). Outcome A forces a React change (A5 violation); Outcome C escalation is unnecessary because the work can be bounded entirely server-side. Outcome B's inert-when-absent semantics preserve the byte-identical wire contract for current single-shot callers while opening the door to future client-driven looping without a breaking change."
+      - description: "The offset/batch_size args deliberately OMIT the default key that usage/rebuild's schema declares. Outcome B's inert-when-absent semantics require distinguishing 'param absent' (→ full internal sweep, unchanged wire contract) from 'param supplied' (→ single page + cursor); a default would make get_param() return a non-null value even when absent, silently switching every current single-shot request into single-page mode and breaking the wire contract (an A5 violation). All other schema facets (type integer, min/max, absint, rest_validate_request_arg) mirror usage/rebuild."
+        pre_approved: false
+        budget_counted: true
+
+  - id: rsh-3-review
+    title: Phase 3 review — input bounding & resource limits
+    phase: 3
+    default_model: opus
+    folder: tasks/rsh-3-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [rsh-3-1, rsh-3-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [inert-when-absent-optional-rest-params]
+    deviations: []
+
+  # ---- Phase 4: File-path hardening ----
+  - id: rsh-4-1
+    title: Port containsDangerousToken to Blade view() path + .yaml/.yml write whitelist in ConfigFileManager
+    phase: 4
+    default_model: sonnet
+    folder: tasks/rsh-4-1/
+    status: passed
+    complexity: 2hr
+    dependencies: []
+    validations: [php-test]
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [protected-seam-for-untestable-global-helper, premium-suite-default-test]
+    deviations: []
+
+  - id: rsh-4-review
+    title: Phase 4 review — file-path hardening
+    phase: 4
+    default_model: opus
+    folder: tasks/rsh-4-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [rsh-4-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # ---- Phase 5: CSRF audit, DoS-responsibility docs & starter-kit escaping hygiene ----
+  - id: rsh-5-1
+    title: CSRF confirmation table on admin_post handlers + readme host/edge DoS-responsibility docs
+    phase: 5
+    default_model: sonnet
+    folder: tasks/rsh-5-1/
+    status: passed
+    complexity: 1hr
+    dependencies: [rsh-2-2, rsh-3-2]
+    validations: [php-test]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [sweep-table-in-handoff]
+    deviations: []
+
+  - id: rsh-5-2
+    title: Starter-kit template escaping sweep (esc_url hrefs, hex-validate color-in-style) across starterkit/-classic/sage
+    phase: 5
+    default_model: sonnet
+    folder: tasks/rsh-5-2/
+    status: passed
+    complexity: 4hr
+    dependencies: [rsh-5-1]
+    validations: [php-test, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons:
+      - enumerate-then-reconcile-for-completeness-contracts
+      - sweep-table-in-handoff
+      - live-user-reproductions-belong-to-agent-browser-not-playwright
+      - test-failures-never-out-of-scope
+    deviations:
+      - description: "Plan enumerated only the two Blade themes (sage, starterkit) and never listed the starterkit-classic PHP block-template tree (13 files). Inventory-independent enumeration via `rg -n 'sek_text|href=|src=|style=' -g '*.php' site/web/app/themes/starterkit-classic/blocks/` surfaced the entire tree as in-scope for the sweep."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The task brief explicitly anticipated this finding: 'the plan enumerated only the two Blade themes and never enumerated the starterkit-classic PHP tree.' The completeness audit discipline demands inventory-independent enumeration per theme root, not expansion of the plan's named-file list. This is a pre-approved completeness finding, not a scope expansion or runtime error."
+      - description: "Classic-PHP files' dominant escaping idiom `<?= esc_html($x) ?>` was applied uniformly to url fields, entity-encoding but not stripping the `javascript:` scheme — a distinct code shape from Blade's unescaped `{{ }}` but producing the same CVE gap. Discovered in 7 classic-PHP files (hero, team, pricing×2, related-articles, callout, job-listing, showreel gallery-item src=). Plan named this anti-pattern as unexplored but never explicitly stated it would surface or how to identify it."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The task brief stated: 'the classic theme carried an `esc_html($url)`-in-href anti-pattern (same `javascript:` gap as Blade's `{{ }}`, different idiom) the plan never named.' The completeness sweep discovered this via targeted `rg 'esc_html\\('` pass followed by manual inspection of url/color contexts. Pre-approved as an expected finding in the brief."
+
+  - id: rsh-5-review
+    title: Phase 5 review — CSRF audit, DoS docs & escaping hygiene
+    phase: 5
+    default_model: opus
+    folder: tasks/rsh-5-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [rsh-5-1, rsh-5-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # ---- Phase 6: Full-surface hardening review ----
+  - id: rsh-6-1
+    title: Pre-ship grep for programmatic callers + five-part checklist walk + end-to-end role matrix
+    phase: 6
+    default_model: sonnet
+    folder: tasks/rsh-6-1/
+    status: passed
+    complexity: 2hr
+    dependencies: [rsh-1-1, rsh-2-2, rsh-3-2, rsh-4-1, rsh-5-2]
+    validations: [php-test, browser]
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons:
+      - enumerate-then-reconcile-for-completeness-contracts
+      - live-user-reproductions-belong-to-agent-browser-not-playwright
+      - test-failures-never-out-of-scope
+      - playwright-concurrent-dispatch-shared-docker-race
+      - handoff-runtime-read
+      - spec-assumption-verification
+      - fixture-isolation-for-round-trip-tests
+      - agent-git-discipline
+      - premium-suite-default-test
+    deviations:
+      - description: "The task briefing and pre-authored rsh-6-review/review/prompt.md scaffold describe the hero `<style>` block-padding residual as open, unfixed follow-up. Live-source verification shows it was CLOSED by commit 61478561 (Phase 5 review's 'fix all' override), the immediate parent commit before rsh-6-1 began."
+        pre_approved: false
+        budget_counted: false
+        notes: "Not a generator error — a stale briefing-assumption discovered at task runtime (handoff-runtime-read lesson applied). The verification task correctly identified this and recorded the corrected framing in the coordination note as `(closed: rsh-5-review)` rather than `(open)`. Task briefing and review scaffold refresh would prevent recurrence in future similar tasks."
+
+  - id: rsh-6-review
+    title: Phase 6 review — full-surface hardening
+    phase: 6
+    default_model: opus
+    folder: tasks/rsh-6-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [rsh-6-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # ---- Phase 999: Closure ----
+  - id: rsh-review-full
+    title: Full-spec review
+    phase: 999
+    default_model: opus
+    folder: tasks/rsh-review-full/
+    status: passed
+    complexity: 2hr
+    dependencies: [rsh-1-review, rsh-2-review, rsh-3-review, rsh-4-review, rsh-5-review, rsh-6-review]
+    validations: []
+    advisory_template: review/full-spec-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: rsh-final
+    title: Spec completion — remove from active, add to completed
+    phase: 999
+    default_model: sonnet
+    folder: tasks/rsh-final/
+    status: passed
+    complexity: 15min
+    dependencies: [rsh-review-full]
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []

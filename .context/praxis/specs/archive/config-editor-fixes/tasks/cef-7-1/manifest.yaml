@@ -1,0 +1,29 @@
+task_id: cef-7-1
+base_pipeline: base/standard-pipeline.yaml
+generator_template: generator/audit.md
+evaluator_template: evaluator/prompt.md
+documentation_template: documentation/deviation.md
+
+customisations:
+  - generator: |
+      Adapted audit.md as the discipline spine (no-fix discipline,
+      auditor framing, scope-containment via working-tree cleanliness).
+      Paired with a custom audit-procedure.md (read-only variant,
+      stripped of the snapshot/mutate/restore steps from the canonical
+      template — this audit reads source files and Sage Blade
+      consumers but mutates nothing). Anchored on the human's stated
+      concern: hidden field type's config-set value is the canonical
+      unknown — establish the render path before any kitchen-sink
+      authoring downstream.
+  - evaluator: |
+      validations is empty; mechanical Phase 1 skipped. Browser Phase 2
+      not applicable. Phase 3 leans on scope-containment (no source
+      file modified) plus deliverable-completeness verification (every
+      field-type YAML covered in the per-type table; hidden-field
+      special-case section present; out-of-scope observations section
+      present even if empty).
+  - documentation: |
+      Deviation variant chosen because the audit may surface
+      unanticipated render paths or field-type categories. The deviation
+      template gives the documentation step the structure to capture
+      noteworthy discoveries beyond the standard pass/fail flow.

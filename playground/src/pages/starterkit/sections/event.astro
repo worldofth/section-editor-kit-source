@@ -1,0 +1,28 @@
+---
+// Isolation render surface for the S8 Event / schedule section pin
+// (showcase-section-08). Event is an inner-content component (no band), so this
+// isolation page supplies the tan band + placement wrapper matching its in-page
+// half of the job+event paired row. Served at
+// http://localhost:5173/starterkit/sections/event.html — the render-link target
+// for the pin. Imports playground.css + loads fonts. Static subset only.
+import '../../../../playground.css'
+import Event from '../../../components/sections/starterkit/Event.astro'
+---
+<!doctype html>
+<html lang="en" class="text-on-surface">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <style is:inline>@import url('https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap');</style>
+    <title>showcase — S8 event / schedule (showcase-section-08)</title>
+  </head>
+  <body class="bg-surface text-on-surface text-[length:var(--sek-font-size-md)]">
+    <section class="bg-[var(--sek-color-surface-variant)]">
+      <div class="mx-auto max-w-2xl px-8 py-24">
+        <Event />
+      </div>
+    </section>
+  </body>
+</html>

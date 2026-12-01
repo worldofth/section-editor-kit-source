@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts general.md into a voice-system copywriting brief: per-surface rewrite table (key | old copy | new copy | ddp/rules citation | decision) over the expressive-tier surfaces rules.json names (toast, inactive-fields-panel, save-validator, reconciliation-surfaces, empty-states-onboarding, upsell). No catalogue template covers copywriting — flagged as a possible future pattern in the task-creation-result."
+    - "Truthfulness pin: copy must match actual behaviour — the config-editor cannotSaveAlert genuinely blocks (structural label/handle integrity), so ddp-10's permit-the-save framing applies as register (claim first, name what's needed, equip) without claiming a safety the code does not provide; recovery claims ('nothing is lost') require verifying the actual data path first."
+    - "Discovered straggler routed: useMigrationFailureDrain.ts builds migration-failure toast copy inline (including raw JSON.stringify(rule) surfaced to the editor — a ddp-03 violation); the task extracts these onto the store AND rewrites them, recorded as a pre-approved discovered-straggler deviation."
+    - "Functional-tier containment pinned both ways: aria-labels, placeholders, table headers, per-field validateRule defaults, and history-panel timestamps stay matter-of-fact and unrewritten; expressive surfaces deliberately kept unchanged need a kept-with-rationale row."
+    - "Evaluator adapts evaluator/prompt.md with a first-class VOICE JUDGEMENT phase as the gate (per-row read against the surface's ddp pair, tone-by-context register, spectra, three-beat) — the banned-terms/em-dash grep is the deterministic tripwire, not the gate. Conditional scoped Playwright dispatch only if the diff touches e2e-asserted strings."
+    - "Validations expanded from the index entry's [test]: type-check and lint added (the diff edits .ts sources). php-test not included — PHP notices stay functional-register and out of scope."

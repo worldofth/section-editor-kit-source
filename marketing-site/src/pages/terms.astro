@@ -1,0 +1,91 @@
+---
+// Terms and legal notice (/terms) - Phase 5 legal layer (ms-5-1). A net-new
+// public page under the shared BaseLayout: SiteHeader, the legal prose in
+// page-owned section bands, and Footer. Public and indexable (no noindex).
+//
+// Content follows the research brief's terms checklist and the licence split:
+// the starter-kit download is MIT; the SEK plugin is GPL and separate. You
+// download the plugin yourself (from the GitHub release now, from WordPress.org
+// once it is listed there: PLUGIN_SOURCE in src/config/features.ts), it is not
+// bundled into the kit, and the kit does not install it for you. Plus a no-warranty and
+// liability clause for the download, an external-link disclaimer, and a short
+// "Who runs this site" note: the site is made and maintained in the UK by its
+// maker, and anything about these terms or a privacy request goes through the
+// /contact/ page. No legal name, postal address or email address is published
+// (spec D12), so the page carries no impressum.
+//
+// The MIT scope, the GPL distinction, and the no-warranty clause were authored
+// from the research checklist and accepted at the ms-5-review human legal
+// review. The page is complete as written.
+//
+// The plugin download is linked through the shared pluginDownloadUrl export
+// (src/config/urls.ts), never a hardcoded URL - that module is the site's single
+// external-URL surface. The two plugin-source paragraphs and the external-link
+// list follow PLUGIN_SOURCE, with both branches inline so the voice gate scans both.
+import BaseLayout from '../layouts/BaseLayout.astro'
+import SiteHeader from '../components/sections/SiteHeader.astro'
+import Footer from '../components/sections/Footer.astro'
+import { pluginDownloadUrl } from '../config/urls'
+import { PLUGIN_SOURCE } from '../config/features'
+---
+
+<BaseLayout
+  title="Terms and legal notice - Section Editor Kit"
+  description="The terms that apply to this site and its one download: the starter kit is MIT-licensed, the SEK plugin is GPL and separate, the download comes with no warranty, and here is who stands behind the site."
+  ogImage="/og/default.png"
+>
+  <SiteHeader />
+
+  <main id="main">
+
+  <!-- 1. INTRO - page opener (carries the page's one <h1>) -->
+  <section class="section">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="max-w-3xl">
+        <p class="text-[length:var(--sek-font-size-sm)] font-semibold uppercase tracking-[0.18em] text-primary">Terms</p>
+        <h1 class="mt-6 font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-5xl)] font-semibold leading-[1.05] tracking-tight">Terms and legal notice</h1>
+        <p class="mt-7 text-[length:var(--sek-font-size-lg)] leading-relaxed text-[color:var(--sek-color-on-surface-variant)]">These terms cover the one thing this site hands you, the starter-kit download, along with the links it points you to and who stands behind it. The site sells nothing and asks for no account, so there is no agreement to sign: these are the terms that apply by using the site and its download.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. BODY - page-owned legal prose in a reading column -->
+  <section class="section">
+    <div class="mx-auto max-w-3xl px-6 space-y-12 text-[color:var(--sek-color-on-surface-variant)]">
+
+      <div>
+        <h2 class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-2xl)] font-semibold text-on-surface">The starter-kit download is MIT-licensed</h2>
+        <p class="mt-4 leading-relaxed">The starter kit is a ZIP of two WordPress themes. That download is licensed under MIT: you can use it, change it, and ship it in client work, including commercially, as long as the copyright and licence notice stays with it. The kit is meant to be taken apart and rebuilt, and MIT is the licence that lets you do that.</p>
+      </div>
+
+      <div>
+        <h2 class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-2xl)] font-semibold text-on-surface">The SEK plugin is separate, and GPL</h2>
+        <p class="mt-4 leading-relaxed">The starter kit runs on the SEK plugin, which is a separate thing with a separate licence. The plugin is licensed under the GPL, as WordPress plugins are, and you download it yourself from <a href={pluginDownloadUrl} class="underline decoration-[var(--sek-color-outline)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:text-on-surface">{PLUGIN_SOURCE === 'github' ? 'the GitHub release' : 'WordPress.org'}</a>. It is not bundled into the kit, and the kit does not install it for you: the kit is a theme, the plugin is a plugin, and the two are obtained and licensed separately.</p>
+        <p class="mt-4 leading-relaxed">{PLUGIN_SOURCE === 'github' ? "The plugin is published as a ZIP on its GitHub releases, and listing it on WordPress.org is planned. Until the plugin is installed and active, the kit's themes show no sections, which the kit's own README explains." : "Until the plugin is installed and active, the kit's themes show no sections, which the kit's own README explains."}</p>
+      </div>
+
+      <div>
+        <h2 class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-2xl)] font-semibold text-on-surface">No warranty</h2>
+        <p class="mt-4 leading-relaxed">The download comes with no warranty. It is provided as is: there is no guarantee that it is fit for a particular purpose or that it will run without fault in your setup. To the fullest extent the law allows, the maker is not liable for any loss or damage arising from downloading, installing, or using the kit. You run it on your own sites at your own risk, and you are responsible for your backups and your testing.</p>
+      </div>
+
+      <div>
+        <h2 class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-2xl)] font-semibold text-on-surface">Links to other sites</h2>
+        <p class="mt-4 leading-relaxed">This site links out to other places: {PLUGIN_SOURCE === 'github' ? 'GitHub' : 'WordPress.org'}, the SEK documentation, and a few others. Those sites are run by other people. This site has no control over them and takes no responsibility for their content or their availability, and a link is not an endorsement of everything on the far side of it.</p>
+      </div>
+
+      <div>
+        <h2 class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-2xl)] font-semibold text-on-surface">Who runs this site</h2>
+        <p class="mt-4 leading-relaxed">Section Editor Kit is made and maintained in the UK by its maker. For anything in these terms, a privacy request, or any other legal matter, use the <a href="/contact/" class="underline decoration-[var(--sek-color-outline)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:text-on-surface">contact page</a>.</p>
+        <p class="mt-6 text-[length:var(--sek-font-size-sm)]">Last reviewed in October 2026.</p>
+      </div>
+
+    </div>
+  </section>
+
+  </main>
+
+  <!-- FOOTER - F1 shared base; the identity line and /privacy + /terms links are
+       default footer content (ms-5-1), so this page projects no extra exit links. -->
+  <Footer />
+</BaseLayout>

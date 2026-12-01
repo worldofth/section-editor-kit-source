@@ -1,0 +1,14 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md, preserving the three-section spine + four pre-spine headers verbatim (referenced via the 'adapts' pointer, not re-authored) and layering Phase-3 focus areas (meaning preservation A1, truthfulness pin, completeness, terminology/heading policy A4/A5, docs-build-as-Phase-0 override soundness). Adds a single '## Phase 3-Specific Analyses' appendix header carrying the compact two-appendix shape: Appendix A (Content-Remediation Completeness Verdict: an independent tree-wide em-dash sweep across BOTH src/content and _generated, matching the spec acceptance criterion) and Appendix B (Assumption Validation Log Closure Audit: per-row A1/A4/A5)."
+    - "Explicitly records that content-phase-review.md was correctly NOT used (its human-owned de-AI-loop premise never ran for docs-site); phase-review.md is the correct shape per the spec."
+    - "human-decision.md keeps the three sequential decision gates; surfaces the Appendix A completeness verdict and the Appendix B AVL closure recommendation to the human."
+    - "review-fix.md adapts the generic template with Phase-3 notes: content fixes are prose line-edits under the truthfulness pin; never edit a _generated fragment (a surviving fragment em dash is a Phase 2 regression, routed as its own task); apply A1/A4/A5 AVL closure edits inline; re-run docs-build + tree-wide em-dash sweep after fixes; flip resolved coordination-note tokens. Honours the human-decision handoff's recorded scope rather than re-scoping (semantic-drift compensation)."
+    - "documentation uses documentation/review.md (review-task context contract); on pass advances current_phase to 4 and next_task to dvr-4-1; records the AVL closure and the tree-wide acceptance-criterion status."
+    - "review-fix step is optional (skipped on APPROVE/BLOCK). Model settings: review opus, human-decision no model (main-thread), review-fix opus, documentation haiku. Working-directory literal where commands appear: /data/projects/wp-component-editor/."

@@ -1,0 +1,1764 @@
+# Completed specs index. Entries here are historical record — moved from active.yaml
+# when a spec finishes. Archived spec content (full task folders, progress, reviews)
+# may live alongside or be moved to long-term storage; this index retains the summary.
+
+- name: basic-field-types
+  path: .context/praxis/specs/archive/basic-field-types
+
+- name: compound-fields
+  path: .context/praxis/specs/archive/compound-fields
+
+- name: example-user-activity-log
+  path: .context/praxis/specs/archive/example-user-activity-log
+
+- name: field-refinements
+  path: .context/praxis/specs/archive/field-refinements
+
+- name: layout-and-fields
+  path: .context/praxis/specs/archive/layout-and-fields
+
+- name: live-preview
+  path: .context/praxis/specs/archive/live-preview
+
+- name: parallel-worktrees
+  path: .context/praxis/specs/archive/parallel-worktrees
+
+- name: performance-and-flags
+  path: .context/praxis/specs/archive/performance-and-flags
+
+- name: praxis-v2-test
+  path: .context/praxis/specs/archive/praxis-v2-test
+
+- name: progress-consumption
+  path: .context/praxis/specs/archive/progress-consumption
+
+- name: review-fix-and-lessons
+  path: .context/praxis/specs/archive/review-fix-and-lessons
+
+- name: sections-field
+  path: .context/praxis/specs/archive/sections-field
+
+- name: theme-integration
+  path: .context/praxis/specs/archive/theme-integration
+
+- name: undo-redo
+  path: .context/praxis/specs/archive/undo-redo
+
+- name: wordpress-fields
+  path: .context/praxis/specs/archive/wordpress-fields
+
+- name: wordpress-integration
+  path: .context/praxis/specs/archive/wordpress-integration
+
+- name: wp-component-editor
+  path: .context/praxis/specs/archive/wp-component-editor
+
+- name: yaml-schema
+  path: .context/praxis/specs/archive/yaml-schema
+
+- name: praxis-v2
+  path: .context/praxis/specs/archive/praxis-v2
+
+- name: section-selector-enhancement
+  path: .context/praxis/specs/archive/section-selector-enhancement
+
+- name: praxis-v3
+  path: .context/praxis/specs/archive/praxis-v3
+  summary: Pipeline redesign (generator/evaluator loop), native worktree isolation, model tiering, process reflection, commit standardization, context monitoring overhaul
+
+- name: praxis-v3.1
+  path: .context/praxis/specs/archive/praxis-v3.1
+  summary: Pipeline refinements — remove scout and token tracking, create-tasks/create-next-task split, template catalogue philosophy, evaluator collect-all, three-decision review, evaluator-first pipeline, documentation restoration
+
+- name: config-editor
+  path: .context/praxis/specs/archive/config-editor
+  summary: WordPress admin UI for editing section and content-type YAML configs using the existing React field system, with server-rendered data tables, file I/O scoped to .wce.yml directories, and YAML round-trip via Symfony YAML
+
+- name: config-editor-v2
+  path: .context/praxis/specs/archive/config-editor-v2
+  status: completed
+  completed: 2026-04-15
+  summary: Replace showWhen-driven config editor with section-list-modal-driven experience — field types as first-class YAML entities, multi-select section picker for content types, .wce.yml onboarding flow
+
+- name: config-editor-fixes
+  path: .context/praxis/specs/archive/config-editor-fixes
+  status: completed
+  completed: 2026-04-21
+  summary: Stabilise config-editor-v2 round-trip fidelity (post_type array crash, showcase drift audit, children.sections inline preservation), add UI for editing inline nested sections in children fields, split the field editor into Content/Options tabs, and validate full end-to-end render fidelity through both hand-authored and config-editor-authored kitchen-sink fixtures.
+
+- name: frameworks-and-routes
+  path: .context/praxis/specs/archive/frameworks-and-routes
+  status: completed
+  completed: 2026-04-23
+  summary: Extract praxis into a portable `.frameworks/praxis/` tree with matching `.context/praxis/` for project state, replace slash-command auto-discovery with lazy-loaded natural-language routes chained through CLAUDE.md → .frameworks/README.md → routes.md → route file, and build a polished `init` route that bootstraps .context/praxis idempotently in new projects.
+
+- name: discovery-framework
+  path: .context/praxis/specs/archive/discovery-framework
+  status: completed
+  completed: 2026-04-27
+  summary: New sibling framework to praxis at .frameworks/discovery/ running brand/business discovery as a long-arc accretion workflow. Nine-skill surface (init, orchestrator, four category skills, category-retrospective, review-questions, synthesise-foundation) over 12 discovery frameworks (ikigai, dharma, golden circle, archetypes, positioning, JTBD, etc.) grouped into four categories. Framework-scoped question corpora with purpose/expectation/weight metadata, evolution loop mirroring praxis's handoffs-into-phase-review pattern, three output layers (session artefacts, category syntheses, distilled brand foundation).
+
+- name: automated-e2e-tests
+  path: .context/praxis/specs/archive/automated-e2e-tests
+  status: completed
+  completed: 2026-05-10
+  summary: >-
+    Ten-phase automated end-to-end test suite built on Playwright, organised as two suites
+    (long sequential-coupled kitchen-sink for integration confidence; short independent spot-checks
+    for surgical contract pinning) against two environments (free build, premium build), owned by
+    a new `run-e2e` praxis route with a scope-change-vs-regression heuristic and a `pwtrace`-backed
+    triage summariser. Fixture isolation is achieved through a triad of a new public-API
+    `wpce/theme_directory` filter on the free plugin entry, a test-only mu-plugin
+    (`wce-e2e-fixtures.php`) env-gated on `WCE_E2E_FIXTURES=1`, and Acorn
+    `FileViewFinder::addLocation()` injection at `wp_loaded` — adopting
+    `@wordpress/e2e-test-utils-playwright` for REST-based admin login and `pwtrace` for
+    LLM-friendly trace.zip parsing as lockfile-pinned upstream dependencies. The
+    `tests-never-commit` invariant is enforced operationally via the mu-plugin copy-mount lifecycle
+    (try/catch rollback in globalSetup; finally cleanup in globalTeardown) plus `.gitignore`
+    discipline for `playwright/.auth/` and `tests/e2e/test-results/`, collectively maintaining zero
+    test-artefact residue across ten phases of dispatches. The spec's regression-net demonstrated
+    its Layer-2 discovery function empirically by surfacing two real production bugs during Phases
+    6–7.5 (`GlobalSectionsRepository::update()` no-op classification; `WCEPro\AssetLoader` missing
+    screen gate); the deliberate-regression candidate pa-8.5-2 closes as Partially Met (criterion
+    10) after architectural review revealed PHP `ConfigLoader::resolveHandles()` pre-resolution
+    makes the regressed TypeScript `else` branch unreachable from any browser entry point (C5
+    finding; D2 verdict (c) per full-spec review).
+
+- name: audit-route
+  path: .context/praxis/specs/archive/audit-route
+  status: completed
+  completed: 2026-05-12
+  summary: >-
+    Six-phase praxis route `audit` orchestrating a multi-agent nine-phase pipeline (deterministic
+    baseline → recon + step-2 human-decision gate → per-area-per-category finder waves with
+    deterministic pre-filters where available → verifier pass per finder → vertical synthesis per
+    area → horizontal synthesis per cross-cutting category → synthesis-review human-decision gate →
+    overview with three-section spine) for periodic codebase audits. All output is written under
+    `.context/praxis/audit/{YYYY-MM-DD}-{n}/` with a read-only-on-source invariant — source code
+    is never modified during a run, the lean orchestrator never reads handoff content, and the
+    on-disk manifest is re-read as needed; the catalogue at
+    `.frameworks/praxis/routes/audit/categories/` ships 14 starter categories including two
+    project-aware first-class entries (`lessons-compliance` auditing source against the checkable
+    lesson corpus; `diagram-drift` auditing source against implemented composition-diagram entries),
+    five deterministic-pre-filter categories, and seven read-checkable / boundary-focused
+    categories. The overview's three-section spine (Section 1: Code Findings; Section 2: Lesson
+    Recommendations; Section 3: Template Catalogue Recommendations) mirrors `phase-review.md`'s
+    shape exactly, so existing review-fix machinery can consume audit output directly for
+    backlog-building, lessons evolution, and template catalogue evolution. The route was validated
+    across three embedded reality-tests at increasing scale (recon dry run, single-area
+    finder+verifier, and full 55-agent five-area pipeline); the D8 closure-time reality-test (19
+    agents, `src/lib/` scope) confirmed the route runs end-to-end at HEAD without route-mechanic
+    failure — all nine phases executed, both internal gates recorded, zero source-tree modifications.
+
+- name: manual-worktrees-and-parallel-mode-removal
+  path: .context/praxis/specs/archive/manual-worktrees-and-parallel-mode-removal
+  status: completed
+  completed: 2026-05-13
+  summary: >-
+    Five-phase demolition + reshape arc removing parallel-execution mode from praxis
+    work-next and re-homing worktree scripts to project tooling. Phase 1 closed the
+    ESLint walk-into-sibling-worktree leak via globalIgnores() + tsconfig exclude
+    defence-in-depth. Phase 2 moved six worktree scripts from .frameworks/praxis/scripts/
+    to ./scripts/worktrees/ with drop-task-id / drop-praxis-prefix / error-on-collision
+    reshape, deleted three obsolete scripts (hosts, registry, cleanup-all), and added two
+    composite wrappers (create.sh, create-docker.sh). Phase 3 added four user-facing
+    Makefile targets (worktree, worktree-docker, worktree-merge, worktree-cleanup)
+    wrapping the composites via the project's positional-arg idiom. Phase 4 excised
+    parallel mode from work-next/SKILL.md (644 -> 313 lines) and orchestrator-control-flow.md
+    (289 -> 183 lines), deleted two parallel-mode-specific lessons (parallel-mode-debt,
+    worktree-test-sync), decremented total_lessons 48 -> 46, and updated the
+    lessons-compliance.md example reference. Phase 5 removed the "Parallel Worktree
+    Execution Notes" section from the user's auto-memory tree (NOT git-tracked), with
+    audit-trail discipline operationalised via progress-session not-git-tracked language
+    and commit-body annotation. Five plan-level deviations recorded against an expected
+    ~2 budget (5x concentrated in Phase 2's docker-layout-drift surface), retrospectively
+    acknowledged in project-plan.md.
+
+- name: inactive-fields-and-migrations
+  path: .context/praxis/specs/archive/inactive-fields-and-migrations
+  status: completed
+  completed: 2026-05-20
+  summary: >-
+    Ten-phase feature delivering visibility + control over orphaned (lostValues) data across
+    the editor, plus a complete per-page and mass-migration admin pipeline spanning free and
+    premium tiers. The free tier ships a new InactiveFieldsPanel React component rendering
+    lostValues at per-section and top-level (fields-based content types) scope with
+    copy-value and delete-entry actions, closes the top-level lostValues persistence gap in
+    main.tsx, introduces a dotted-path migration YAML schema ({from, to} / {from, delete})
+    with a handle pattern constraint reserving `.` as the dotted-path delimiter, and adds a
+    migrateAfterReconcile post-reconcile wrapper with module-level failure buffer drained by
+    post-mount toast effect plus a config-editor v2 MigrationsEditor surface backed by
+    ConfigTransformer round-trip and ConfigLoader conflict validation. The premium tier ships
+    REST endpoints (preview / apply / apply-all) gated on manage_options + nonce, a
+    mass-migration admin React island with per-row Accept / Delete Value / Manually Edit /
+    Preview-via-fragment-endpoint actions, and a save_post-bypass write strategy with
+    per-post revision precondition and explicit index refresh postcondition; cross-source
+    TS/PHP runner parity is pinned by a shared parity-cases.json fixture consumed by both
+    Vitest and PHPUnit. The architectural anchor —
+    section-callsites-must-mirror-reconciliations-recursive-descent (weight 5) — was
+    authored at Phase 7.5 after live manual testing on premium posts 222/224 revealed that
+    section-instance migrations silently never fired for wrapped sections; both the TS
+    migrateFieldsLevel walker and the PHP SectionDescent walker were corrected to mirror
+    reconcileFields' discriminator-driven recursive descent. Two post-closure carve-outs
+    extended the regression net (Phase 7.6: cross-shape × cross-runner e2e coverage matrix
+    covering top-level post-type via mass-migration REST, section-level via React reconcile,
+    content-type-field-inside-tab on both runners, missing-source-field silent-skip parity
+    case, orphaned-section-instance preview enumeration robustness, and a live-preview popup
+    layout parity regression fix) and closed remaining UI and runner asymmetries (Phase 7.7:
+    SectionHandleSelect generalised to ScopeHandleSelect serving both scope kinds;
+    content-type mass-migration preview zero-results gap closed via post-enumeration fix
+    translating YAML config aliases to actual WP post types; InactiveFieldsPanel
+    accordion border-b-0 regression documented as a no-op at HEAD).
+
+- name: slash-command-dispatch
+  path: .context/praxis/specs/archive/slash-command-dispatch
+  summary: >-
+    Replaced the prose routing protocol in .frameworks/README.md with two thin slash-command
+    skills at .claude/skills/praxis.md and .claude/skills/discovery.md. The dispatch surface
+    became /praxis <route> and /discovery <route> [args]; the protocol's four-case dispatch
+    logic was deleted; the three load-bearing cross-references (CLAUDE.md:7, praxis routes.md:3,
+    discovery routes.md:3) were rewritten to the slash-command form; 87 bare slash-command
+    references inside praxis docs and route files and discovery refusal-message examples
+    were swept to the namespaced form (65 in praxis docs / diagrams, 9 in praxis route SKILL.md
+    files, 13 across seven discovery route SKILL.md files). The new lesson
+    deterministic-dispatch-vs-dynamic-execution (weight 3, platform) was authored at Phase 3
+    capturing the dispatch-vs-execution split as a generalisable framework principle. Phase 3
+    review-fix promoted four template-catalogue additions — generator/mechanical-sweep.md,
+    evaluator/sweep-verification.md, the Phase Po skip-with-rationale cross-template anchoring
+    in evaluator/prompt-markdown-only.md, and the Lessons Applied Enumeration Discipline
+    subsection across four generator templates. total_lessons advanced from 57 to 58.
+
+- name: wordpress-integrations
+  path: .context/praxis/specs/archive/wordpress-integrations
+  status: completed
+  completed: 2026-05-25
+  summary: >-
+    Six-phase audit-style WordPress-integration arc shipping CF7 + Yoast SEO via
+    Bedrock composer (Phase 1), a SectionRenderService extraction with a paired
+    POST /wce/v1/render-content/{postId} REST route (Phase 2), shortcode pass-through
+    in text/textarea/wysiwyg field types via a new wce_text() helper (Phase 3,
+    later remediated in Phase 6 to remove render-time wp_kses_post stripping that
+    contradicted WP core's the_content semantics), Yoast SEO content-analysis
+    integration with synchronous content modification + debounced fetch + dual-path
+    Yoast-active/Yoast-deactivated browser coverage (Phase 4), TanStack Query
+    migration of four relational fields (post-object, taxonomy, user, menu, plus
+    LinkField as a fifth migrated useContentSearch consumer discovered during
+    narration) with always-live UX, Heartbeat-based proactive nonce refresh, and
+    reactive 403 fallback middleware (Phase 5), and a premium-only ShortcodeField
+    with dynamic tag picker + freeform attribute editor + cross-plugin field-type
+    discovery infrastructure plus a corresponding GET /wce/v1/shortcodes/registered
+    premium REST route (Phase 6). The architectural anchor — cross-phase remediation
+    of latent producer bugs (wpi-6-4 corrected wpi-3-1's wp_kses_post stripping under
+    test-failures-never-out-of-scope weight 5 and discovery-first-scope-expansion-vs-
+    phase-boundary-deferral weight 3) — established the pattern as a first-class
+    in-spec capability rather than deferral fodder. Validation gate was agent-browser
+    against the live docker sites throughout per live-user-reproductions-belong-to-
+    agent-browser-not-playwright (weight 4); no Playwright regression spec was
+    authored. One new lesson landed (vi-hoisted-for-vi-mock-factory, Phase 5) and
+    two weight bumps (wp-apifetch-parse-false-rejects 2→3, mock-referential-stability
+    2→3); 13+ template catalogue improvements landed across the six phase reviews.
+    All seven Assumption Validation Log rows (A1–A7) closed Confirmed / Invalidated /
+    Refined by close-of-Phase-6.
+
+- name: field-type-coverage-audit
+  path: .context/praxis/specs/archive/field-type-coverage-audit
+  status: completed
+  completed: 2026-05-28
+  summary: >-
+    Ten-phase audit + remediation arc closing four gaps in the field-type
+    surface across the WP Component Editor's dual free/premium plugin
+    topology. Phase 1 hand-authored a 43-row × 11-column coverage table
+    enumerating every FieldType union member against the touchpoint surface,
+    establishing the baseline that Phase 10 re-walked at closure. Phase 2
+    authored a mermaid prevention diagram describing the 10-step touchpoint
+    surface for adding a new field type, and updated react-component.md to
+    point at it. Phase 3 added a FieldTypeConfig TypeScript interface and
+    extended the schema-generation pipeline to emit field-type.schema.json
+    alongside component.schema.json and post-type.schema.json, wiring
+    npm run lint:config:field-types into the freshness check; an in-scope
+    discovery (post-process-schema.js missing field-type.schema.json from its
+    post-process list) was fixed under discovery-first-scope-expansion-vs-
+    phase-boundary-deferral. Phase 4 replaced AdminPages::scanFieldTypesDirectory's
+    silent-skip with capture-and-surface, rendering parse/schema/collision
+    errors as screen-gated WordPress admin notices on the config-editor admin
+    pages using opis/json-schema; the review surfaced a documentation-step
+    discipline gap (spec.md A3 row narrated as updated but the table cell
+    stayed Pending) that drove the templates/documentation/standard.md Step-3a
+    `git diff -- spec.md` verification rule. Phase 5 git-moved 11 premium
+    field-type YAMLs (post-object, taxonomy, user, menu, address, map,
+    location, link, icon, block-padding, oembed) from the free plugin's
+    directory to the pro plugin's directory with R100 renames and zero
+    content drift; agent-browser was the browser-gate per live-user-
+    reproductions-belong-to-agent-browser-not-playwright (weight 4) on both
+    free and premium docker sites. Phase 6 authored the missing
+    global-section.yaml in the pro directory, closing the originating shortcode-
+    style bug. Phase 7 removed the search.trim().length > 0 length-gate from
+    usePostSearch and useUserSearch enabled clauses so opening a post-object,
+    user, or link relational-field dropdown without typing now triggers a
+    fetch with a visible loading state; A1 and A2 transitioned Pending →
+    Confirmed. Phase 7.5 was a sub-phase created from Phase 7 review's
+    REQUEST_CHANGES: 3 YAMLs (link, icon, block-padding) were reclassified
+    as free-tier and re-migrated back to the free directory, the compound-
+    fields group was split into compound-fields-free and compound-fields-
+    premium, and AC#6's stated topology was updated from "11 premium YAMLs
+    in pro" to "8 premium YAMLs in pro plus global-section and shortcode =
+    10 total in pro; 29 free-tier YAMLs in free". Phase 8 extended the
+    kitchen-sink fixtures (kitchen-sink-{free,premium}.yaml) with every
+    previously-absent field type and threaded Layer 1 (UI fill) + Layer 2
+    (on-disk YAML read) + Layer 3 (fragments parse for compounds) assertions
+    through both Chain 1 and Chain 4 of the kitchen-sink specs; two pre-
+    existing test failures in migrations-per-page.spec.ts (IFM-M2 sentinel-
+    shape discriminator + IFM-M3 newHandle reconciliation default) were fixed
+    in-scope under test-failures-never-out-of-scope (weight 5) — the spec's
+    one budget-counted deviation. Phase 9 authored the
+    spot-check-relational-dropdown-data-refresh.spec.ts synthetic Playwright
+    spec regression-pinning the Phase 7 UX fix; the regression-net invariant
+    was verified via the bundle-rebuild-revert-restore chain (baseline PASS
+    → reverted FAIL → restored PASS). Phase 10 ran a two-pass acceptance
+    audit over the coverage table at closure: Pass 1 enumerated 52 predecessor
+    cell-claims; Pass 2 independently verified each via ls/rg/Read; 7
+    intentional ❌ cells (auto-uuid, migration-path, section-picker × 2 each,
+    tab) carry specific inline annotations distinguishing them from gaps.
+    All seven Assumption Validation Log rows (A1–A7) closed Confirmed by
+    spec close. Validation gate was agent-browser against the live docker
+    sites for Phases 5, 6, 7, 7.5 per live-user-reproductions-belong-to-
+    agent-browser-not-playwright (weight 4); synthetic Playwright extended
+    the regression net for Phases 8 (kitchen-sink) and 9 (dropdown spot-
+    check); npm run lint:config:field-types is now part of the project's
+    standing validation surface. Cross-phase load-bearing disciplines:
+    discovery-first-scope-expansion-vs-phase-boundary-deferral applied at
+    Phases 3, 4, and 9; cross-source-schema-parity at Phases 2, 3, 7.5;
+    playwright-spec-multi-layer-assertion-shape at Phases 8 and 9; bundle-
+    rebuild-precondition-for-typescript-regressions at Phases 7, 8, 9.
+    Template-catalogue improvements landed throughout, with two canonical
+    instances: the Phase 4 documentation-step `git diff -- spec.md` Step-3a
+    verification rule, and the Phase 8 create-next-tasks SKILL.md Step-3a
+    path-reference-verification preflight rule. Schema-generation-invariant
+    weight bumped 1→2 at Phase 3 review-fix.
+
+- name: discovery-framework-v2
+  path: .context/praxis/specs/archive/discovery-framework-v2
+  status: completed
+  completed: 2026-06-05
+  summary: >-
+    Six-phase structural refactor collapsing four near-duplicate v1 category SKILLs
+    (discovery-identity, discovery-positioning, discovery-audience, discovery-messaging —
+    874 lines, ~95% mechanical duplication) into one shared `discovery-framework` SKILL
+    plus a rewritten thin orchestrator. The motivation was eliminating per-category SKILL
+    identity in favour of per-framework atomicity: one SKILL invocation dispatches one
+    framework end-to-end; the orchestrator becomes a praxis `work-next` analogue (load
+    cheap context once, present state summary plus content-surface plus suggested-next,
+    dispatch on user acceptance with no ceremonial acknowledge gate). Lazy context loading
+    is the architectural commitment — orchestrator read scope is bounded by registry plus
+    per-subject state surface plus single most-recently-modified-artefact content excerpt;
+    framework SKILL read scope is bounded by one framework definition plus one question
+    index plus optionally one prior artefact.
+
+    Phase 1 authored the shared `discovery-framework` SKILL at
+    `.frameworks/discovery/routes/discovery-framework/SKILL.md` with re-entry probe
+    (Continue / Fresh v{n+1} / Switch routing), conversational workshop loop, manual
+    coverage tracking, artefact write, and per-framework commit discipline; no
+    category-conditional branching inside its body. Phase 2 rewrote the `discovery`
+    orchestrator SKILL to replace the three-phase-gated five-option v1 flow with the
+    state-summary + content-surface + suggested-next shape, including between-framework
+    one-line close summary, category-close retrospective suggestion, full-corpus-close
+    three-options shape, and registry-shape validator. Phase 3 authored four per-category
+    guidance files at `.context/discovery/categories/{identity,positioning,audience,
+    messaging}.md` and their matching template sources at
+    `.frameworks/discovery/templates/categories/{cat}.md`, each carrying an H2 `##
+    Character` paragraph and an H2 `## Default ordering` paragraph. Phase 4 sweep-deleted
+    all references to the dangling concepts `question-ledger`, `skip-log`,
+    `skipped-frameworks`, and `multi-framework` across the surviving SKILL files
+    (`category-retrospective`, `review-questions`, `synthesise-foundation`, `init`) and
+    all `.context/discovery/templates/` files. Phase 5 updated the `init` SKILL to seed
+    the four categories templates and drop the question-ledger seed, executed `git rm -r`
+    on the four v1 category SKILL directories, and rewrote `.frameworks/discovery/routes.md`
+    to reflect the six surviving routes (`init`, `discovery`, `discovery-framework`,
+    `category-retrospective`, `review-questions`, `synthesise-foundation`). Phase 6
+    ran end-to-end behavioural validation in the main conversation thread against two
+    subjects: a fresh `test-v2-fresh` subject (Scenario 1 — verified at-most-one-gate
+    before first ikigai question) and the post-completion `wp-component-editor` subject
+    (Scenario 2 — verified three-options shape and content-surface extraction from
+    `value-proposition-v1.md`; Scenario 3 — verified re-entry probe against
+    `cx-journey-v1.md` and `cx-journey-v2.md`).
+
+    Architectural outcomes: A1 Confirmed — 13 frameworks run through one shared SKILL
+    without category-conditional branching (ripgrep for `if category` / `category ==` /
+    `switch.*category` returns zero matches in SKILL.md); A2 Confirmed — registry order
+    plus user-deviation-by-naming preserves v1's facilitation signal; A3 Confirmed —
+    single-most-recent-artefact content-surface is sufficient for re-entry grounding
+    (sentence-bound extraction from `value-proposition-v1.md` confirmed grounded and
+    re-grounding-useful); A4 Confirmed — v1-format artefacts remain readable under v2
+    with no subject-side migration; A5 Refined — operational coaching value preserved
+    but category-character signal could be deepened in future `identity.md` edits
+    (Character paragraph describes session cadence rather than identity-as-category
+    distinctiveness); A6 Confirmed — `init` behavioural change limited to categories
+    seed plus question-ledger drop; A7 Confirmed — lazy context loading bounded read
+    scopes held under both fresh-subject and full-corpus real session conditions.
+
+    Quantitative deliverables: ~874 lines deleted (the four category SKILLs); six
+    surviving routes; 2 budget-counted deviations against an expected ~2 budget (both
+    in df2-5-2 — narrow pointer updates in `init/SKILL.md` and `category-retrospective/
+    SKILL.md` within the refactors-replace cross-task contract-shift pattern); zero AVL
+    Invalidations; zero architectural escalations to v3. The full-spec review (df2-review-full)
+    closed at APPROVE after REQUEST_CHANGES remediation: three canonical phase-review
+    copies landed (Boundary 1), two live residue fixes applied (broken `discovery-identity`
+    path in session template; five-key enumeration in category-retrospective SKILL),
+    deviation tracking corrected, and eight template-catalogue recommendations propagated.
+    All ten Acceptance Criteria MET at closure.
+
+    Lessons and template catalogue: `conversational-skill-validation-discipline` (weight 3,
+    process) was authored at Phase 6 review, codifying the three disciplines for
+    main-thread-generator validation of conversational SKILLs (main-thread execution,
+    verbatim-recording-from-SKILL-prose, three-layer cross-check). `refactors-replace`
+    was sharpened at Phase 5. Three template catalogue updates landed at Phase 6 review:
+    a Conversational-vs-Autonomous Validation section added to `generator/general.md`; a
+    Phase Behavioural-S extension added to `evaluator/prompt-markdown-only.md`; Phase 6
+    as a worked example embedded in `review/phase-review.md`. Validation gate throughout
+    was main-thread conversational sessions — no agent-browser, no Playwright — per the
+    markdown/YAML deliverable shape of the entire spec.
+
+- name: brand-creation-framework
+  path: .context/praxis/specs/archive/brand-creation-framework
+  status: completed
+  completed: 2026-06-06
+  summary: >-
+    Seven-phase sibling-to-discovery framework authoring the brand-creation surface from
+    scratch: portable infrastructure at `.frameworks/brand/` (8 route SKILLs, 24 framework
+    definitions, 24 question corpora, 3 category templates, communication-style reference,
+    routes catalogue, README), project state at `.context/brand/` (framework registry,
+    copied frameworks and questions, subject sessions and syntheses, multi-file synthesis
+    bundle), and dispatch at `.claude/skills/brand/SKILL.md`. The framework is explicitly
+    portable: `.frameworks/brand/` carries zero project-specific identifiers; any new project
+    runs `/brand init {subject-id}` to scaffold fresh state. WPCE is the first real subject;
+    the framework is designed for cross-project and client-engagement reuse.
+
+    The architectural anchor from day one was the discovery v1→v2 lesson closed 2026-06-05:
+    one shared `brand-framework` SKILL handles all 24 workshop frameworks with no
+    category-conditional branching inside its body. Facilitation variance (Verbal workshop
+    prose reasoning vs Visual workshop mermaid + inline HTML swatch + cross-reference table
+    embedding) is carried in per-framework definition files the runner reads at dispatch time;
+    the runner body is identical for all 24. The AC1 audit (`rg "if category|category
+    ==|switch.*category" .frameworks/brand/routes/brand-framework/SKILL.md`) returns matches
+    only in the plain-English discipline-anchor prose where the patterns are named as
+    prohibited — zero executable branching expressions.
+
+    Phase 1 (bootstrap infrastructure) authored the dispatch SKILL, routes catalogue, README,
+    communication-style reference, three category templates, and the init route SKILL with its
+    framework registry seeding 24 entries, three recursive copy operations, and foundation
+    pre-init refusal as Step 1. All three implementation tasks passed at iter-1 with zero
+    deviations; cross-source schema parity at init File 2 anchored the six YAML appendix keys
+    against the spec's Data Models section from day one. Phase 2 (Verbal frameworks + corpus)
+    authored 9 framework definitions and 9 question corpora (53 per-question detail files)
+    with byte-for-byte coverage-lens parity across all nine framework-definition ↔ corpus
+    pairs. Phase 3 (Visual frameworks + corpus) authored 9 framework definitions and 9
+    question corpora (49 per-question detail files) with 33 lens ids total, all four canonical
+    Visual Gotcha framings in Facilitator notes, and the two weight-3 depth-anchor questions
+    placed correctly. Phase 4 (System frameworks + corpus) authored 6 framework definitions
+    and 6 question corpora (33 per-question detail files), closing the 24/24 framework and
+    question-corpus surface; bcf-4-1 passed at iter-2 after a Medium finding on the
+    colour-system coverage-lens count was resolved by splitting one lens into two. Phase 5
+    (workshop machinery) authored four route SKILLs — the state-aware `brand` orchestrator
+    (205 lines), the shared `brand-framework` per-framework runner (243 lines, the cornerstone
+    task), `category-retrospective` (282 lines), and `review-questions` (363 lines) — all four
+    passing at iter-1; the NO-category-conditional-branching audit confirmed zero executable
+    matches; the cross-source schema parity discipline reached its sixth and seventh brand-spec
+    applications. Phase 6 (synthesis + ad-hoc routes) authored the final three route SKILLs —
+    `synthesise-system` (293 lines, multi-file bundle transform), `check` (200 lines,
+    idea-vs-brand conversational test), `foundation-impact` (288 lines, on-demand
+    cited-section comparison analysis) — completing all 8 routes; bcf-6-1 required one
+    review-fix iteration (iter-2 resolved voice.yaml disambiguation drift + two Medium
+    findings); bcf-6-2 and bcf-6-3 passed at iter-1. Phase 7 (behavioural validation)
+    ran three main-thread conversational scenarios against all eight SKILLs: Scenario 1
+    exercised pre-init refusal, fresh-subject init scaffolding, first workshop session
+    (brand-architecture-v1 with Logic-Treatment tags landing in YAML appendix), and
+    per-framework commit discipline; Scenario 2 exercised the state-aware orchestrator
+    (populated-subject state summary, suggested-next via lazy-walk, re-entry probe routing),
+    a Visual workshop session (aaker-visual-bridge-v1 with mermaid + inline HTML swatch +
+    cross-reference table embeds), foundation-impact route (2 artefacts, both accept-as-is,
+    four required sections), and check route (Adjustable verdict on "should our voice ever be
+    playful?" with grounded edits named); Scenario 3 exercised synthesise-system producing
+    all nine bundle files (index.html, index.md, tokens.json, voice.yaml, rules.json,
+    prompts/×7, llms.txt, llms-full.txt) with Logic-Treatment carry-through verified (slate-
+    green-primary logic tag → `do` rule in rules.json with source attribution; humanist-sans
+    treatment tag → `caution` rule). Phase 7 passed at iter-2; the iter-1 evaluator surfaced
+    a verbatim-attribution paraphrase in the init success-report block; iter-2 restored
+    byte-for-byte parity. The conversational-skill-validation-discipline three-layer
+    cross-check (generator records → evaluator independently re-reads source files → reviewer
+    Appendix A reconciles) operated end-to-end with the paraphrase caught at Layer 2 and
+    cleared at Layer 3.
+
+    Assumption Validation Log (A1–A10): A1 Confirmed — 24-framework count holds at v1
+    corpus depth (9+9+6 scaffolded cleanly by init, surfaced by orchestrator, consumed by
+    runner across Verbal + Visual categories without count-mismatch); A2 Confirmed — one
+    shared runner handles all 24 frameworks via per-framework definition-read-driven
+    adaptation, no category branching, demonstrated across Verbal (brand-architecture) and
+    Visual (aaker-visual-bridge) in Phase 7; A3 Refined — Option A (at-close tagging)
+    holds for thin-artefact frameworks (2 artefacts natural) but shows strain at denser
+    frameworks (4 artefacts mechanical at close); upgrade trigger documented as ~3+ artefacts
+    per session toward Option C; A4 Pending with explicit deferral — voice-system framework
+    not exercised through a workshop in Phase 7; deferral to future `/brand brand-framework
+    wp-component-editor voice-system` run documented; A5 Confirmed — Visual workshop embedded
+    mermaid + HTML swatch + table within `aaker-visual-bridge-v1.md` prose; Scenario 3
+    verified all three carry through to `system/index.html`; A6 Confirmed — foundation-impact
+    scoped-to-cited-sections granularity works; provenance-citations array consumed cleanly;
+    accept-as-is path fully validated; A7 Confirmed — check route single-shot shape holds;
+    Adjustable verdict with grounded edits at thin-corpus depth; A8 Confirmed — 24 question
+    corpora exist and copy cleanly into per-subject state on init; existence + copy semantics
+    validated; A9 Confirmed — synthesise-system nine-file bundle transforms markdown sources
+    without fabricating content; Transform-Not-Author discipline held; gap-markers name
+    unrun workshops rather than inventing content; A10 Confirmed — lazy context loading
+    bounded read scopes held at 24-framework scale across orchestrator (~3 reads),
+    runner (~2–3 reads), and ad-hoc routes.
+
+    Quantitative deliverables: 8 routes shipped; 24 framework definitions; 24 question
+    corpora; ~150 questions across 24 frameworks (53 Verbal + 49 Visual + 33 System per-
+    question detail files); 9 bundle files in the wp-component-editor synthesis bundle;
+    2 session artefacts produced for wp-component-editor (brand-architecture-v1,
+    aaker-visual-bridge-v1); 25 total progress sessions; 1 budget-counted deviation
+    (bcf-7-1 scenario-3-system-synthesis-minimal-stub; 2 tasks carried deviations:
+    bcf-6-1 with 3 pre-approved authoring-latitude deviations, bcf-7-1 with 2 pre-approved
+    + 1 budget-counted); current_count: 1 against expected_per_10_tasks: 3 across 26 tasks.
+
+    Full-spec review outcome: APPROVE (direct, no REQUEST_CHANGES cycle). No Critical, High,
+    Medium, or Low findings. Phase 999-Specific Appendix outcomes: Dual-Write Retroactive
+    Sweep returned OK for all seven phase reviews; Brand-Subject Deliverable Audit confirmed
+    session artefact YAML schema parity, nine-file bundle inventory complete, Logic-Treatment
+    carry-through intact, visual artefact embed integrity intact, foundation-impact and check
+    artefact integrity confirmed; AC Closure Re-Affirmation returned MET for all 13 ACs;
+    Cross-Spec Portability Residue sweep returned zero matches for `wp-component-editor` in
+    `.frameworks/brand/` and zero in-flight markers (TODO/FIXME/XXX).
+
+    Lessons and template catalogue impact: `conversational-skill-validation-discipline` was
+    promoted from weight 3 to weight 4 at Phase 7 close (bcf-7-review), anchoring the
+    discipline as the default shape for future spec phases authoring conversational SKILLs.
+    The promotion was driven by four demonstrated applications across two specs (df2-6-1
+    first behavioural instance; bcf-5-2 + bcf-6-1 structural-realisation instances;
+    bcf-7-1 second behavioural instance at broader 8-route surface). `cross-source-schema-
+    parity` (weight 5) was prescribed across 10 tasks and applied without drift; the brand
+    spec added eight axis instances to its accumulated precedent including scaffolding-
+    template parity (bcf-1-3), three seed-content axes (bcf-2-2 / bcf-3-2 / bcf-4-2),
+    two workshop-machinery axes (bcf-5-2 runtime + bcf-5-3 bi-directional multi-source
+    pinning), and one producer-consumer contract axis (bcf-6-3 against bcf-5-2 Element 3).
+
+- name: audit-remediation
+  path: .context/praxis/specs/archive/audit-remediation
+  status: completed
+  completed: 2026-07-01
+  summary: >-
+    Five-phase verify-then-act cleanup of the 2026-06-12-1 audit's medium/low backlog,
+    governed by a single epistemic discipline: audit findings are hypotheses, not verdicts,
+    and the earned non-goals are as much a deliverable as the fixes. Three read-only Explore
+    agents pre-classified the backlog at spec-authoring time, collapsing it dramatically
+    before any implementation work began; each phase then recorded a verdict per finding
+    before touching any code.
+
+    Phase 1 (subprocess hygiene) converted all execSync docker-exec call sites to
+    execFileSync with args arrays across both premium e2e specs (migrations-recursive-descent
+    at 6 sites; mass-migration-admin at 33 sites), eliminating the confirmed shell-injection
+    surface and enforcing the partial-application prohibition that the lesson had previously
+    failed to apply uniformly. Two lesson edits landed: subprocess-injection-via-args-array
+    was weight-bumped 2→3 with its summary rewritten to prohibit partial-file application,
+    and the new test-docker-exec-discipline lesson (weight 1) was authored capturing the
+    correct Playwright beforeAll/afterAll execFileSync shape, the container-name-from-config
+    discipline, and the deliberate no-Sync exception for test-setup hooks.
+
+    Phase 2 (error-surfacing consistency) mirrored IconField's error/loading pattern into
+    three quiet fields: ButtonGroupField (inline before ToggleGroup, gated on showIcon),
+    ColorField (inside PopoverContent, gated on svgPath), and ShortcodeField (rendering
+    error.message from an Error object rather than a string). All three use identical styling
+    (text-xs text-muted-foreground for loading, text-xs text-destructive for error), and
+    53 per-field Vitest assertions verify the render paths. The review-fix authored the
+    sibling-hook-error-shape-asymmetry lesson (weight 2) capturing the Error-object-vs-string
+    asymmetry and the requirement to mock a real Error instance in tests. A3 advanced from
+    Assumed to Refined, recording the three principled per-field adaptations that made the
+    mirroring non-mechanical.
+
+    Phase 3 (sectionPath / PreviewFailure contract hygiene, carried from the boundary-
+    safety-hardening scope carve) replaced the overloaded Path type on the two failure
+    shapes with two distinctly-named types: SectionFailurePath ([handle, id] for human-
+    readable edit-time identification) and SectionDescentPath (machine-addressable mass-
+    migration breadcrumb). The ~17-file field-address Path blast radius was left untouched.
+    PreviewFailure gained postId, postTitle, and editUrl, matching the six-key set the PHP
+    RestController already emitted. The populated-path cross-runner parity case (case 15,
+    ["hero","hero-1"]) was authored in PHP emission key order and passes under both Vitest
+    toEqual and PHPUnit assertSame, closing the drift surface that had let the TS↔PHP
+    contract diverge silently.
+
+    Phase 4 (dead-artefact removal) executed four clean cuts across every layer each
+    artefact occupied: the project-authored PopoverHeader/PopoverTitle/PopoverDescription
+    trio (never consumed, added in fr-2-5) was removed while the base Popover quartet and
+    PopoverAnchor survived; the themeStylesheetUrl three-layer artefact (TS window type +
+    PHP wp_localize_script injection + MassMigrationPreviewDialog fixture) was excised with
+    zero residue; WCE_QUERY_NAMESPACE was inlined before deletion so no dangling reference
+    remained; and the stale AssetLoader CSS comment (wpi-4-2 shipped without the promised
+    CSS) was corrected while the parity branch was left intact.
+
+    Phase 5 (export-visibility narrowing) ran a dual-build findReferences sweep across all
+    50 audit findings, producing export-verdict-table.md (349 lines, 50 verdict rows) as the
+    primary deliverable — the most explicit expression of the verify-then-act contract in the
+    spec. The split was 67% actionable (30 of 45 examinable; 5 already-remediated by Phase 4
+    excluded), driven by a large uniform cluster of 29 Props/Options/Return interfaces
+    exported alongside their owning components/hooks but never imported. A1 advanced from
+    Assumed to Refined (67% actionable vs the assumed ~50%). A2 confirmed zero feature-flag
+    false-readings: no flagged symbol was registry-dispatched or live-in-premium-only. The
+    29 over-scoped type-only exports were narrowed (export keyword dropped, symbol kept),
+    HistoryState was deleted (TS6196 — LSP reported exactly one reference, which was the
+    declaration, confirming value-dead status), and the 20 decided-to-keep findings (8
+    test-only + 7 vendored + 5 already-remediated) were documented in the verdict table
+    rather than silently skipped. The new ts-export-visibility-discipline lesson (weight 2)
+    was authored, capturing the dual-build findReferences plus dynamic-registry-check
+    precondition for any narrowing, and naming the HistoryState TS6196 edge case explicitly.
+
+    Closure disposition: all seven acceptance criteria MET; no declared non-goal was touched
+    (vendored shadcn, permission_callback idioms, renderEnvelope docblock, wce_extension_registry
+    comment, ConfigFileManager — all absent from the source diff); the Assumption Validation
+    Log is fully terminal (A1 Refined at Phase 5, A2 Confirmed at Phase 5, A3 Refined at
+    Phase 2, A4 Confirmed at closure after boundary-safety-hardening landed 2026-06-29 with
+    no shared-file merge conflict and green gates). Deviation count: 1 budget-counted
+    (ar-5-2 HistoryState deletion, a deletion rather than narrowing, flagged against the
+    2-per-10-task budget); two pre-approved deviations not budget-counted (ar-3-1 Runner.php
+    sectionPath param mirror; ar-5-1 A1 Refined outcome, plan-anticipated). The full-spec
+    review (ar-review-full) returned REQUEST_CHANGES for M1 (A4 still Pending in spec.md),
+    which was remediated before leaving active.yaml, then APPROVE. All gates green at HEAD:
+    type-check, lint, build, Vitest 116/116, PHP make test 255 tests / 1358 assertions.
+
+- name: boundary-safety-hardening
+  path: .context/praxis/specs/archive/boundary-safety-hardening
+  status: completed
+  completed: 2026-06-29
+  summary: >-
+    Three-phase spec closing the 2026-06-12-1 audit's five high-severity findings plus
+    one co-located XOR-medium under a single governing principle — no undocumented swallow,
+    no undeclared precondition. Phase 1 landed all four pro-plugin REST boundary fixes in
+    `wp-component-editor-pro/includes/RestController.php`: H1 restored a capturing
+    `catch (\RuntimeException $e)` on the delete handler and added `error_log('[WCE] …
+    failed: %s', $e->getMessage())` to all three global-sections write handlers
+    (handleCreateGlobalSection, handleUpdateGlobalSection, handleDeleteGlobalSection)
+    before their byte-unchanged generic `WP_Error`; H2 added `'minimum' => 1` plus
+    `'validate_callback' => 'rest_validate_request_arg'` to the `migrations/apply`
+    `post_id` arg so `post_id <= 0` is rejected at the schema layer rather than
+    `absint`-coerced silently; H5 declared `section_path` as an optional shape-checked
+    array in the `migrations/apply` `args` schema; the XOR-medium landed as a
+    route-level `validate_callback` on `migrations/preview` declaring that exactly one
+    of `section`/`content-type` must be present (pre-approved deviation: per-arg
+    callbacks cannot see sibling args; route-level is the correct WordPress landing).
+    Phase 2 mirrored `ConfigLoader::addAdminNotice()` into `ConfigFileManager`
+    (H3) — constructor, `listSections()`, and `listPostTypes()` now raise a
+    `basename`-scoped, `esc_html`'d admin notice on `ParseException` rather than
+    returning a silent empty result. A Phase 2 review-fix added a positive regression
+    pin for the basename-prefix shape to guard the over-surfacing guardrail. Phase 3
+    upgraded the background preview re-fetch catch in `MassMigrationPage.tsx` (H4)
+    from a silent swallow to `console.error('[WCE] background preview refresh
+    failed', err)`, accompanied by a Vitest regression net and an agent-browser
+    road-test that confirmed the log is operator-useful signal (A2 Confirmed via
+    reasoned verdict: the per-action stale-state risk distinguishes it from the
+    legitimate once-on-mount badge-fetch type-c swallow). Over-surfacing guardrail
+    held uniformly across all three phases: full diagnostic detail goes only to
+    `error_log` / `console.error`; wire responses, admin notices, and DOM surfaces
+    stay generic or `basename`-scoped and carry no `$wpdb->last_error`, SQL fragments,
+    or absolute paths; Phase 2's review-fix added an automated pin for this invariant.
+    The `sectionPath`/`PreviewFailure` contract cluster (two disjoint channels: the TS
+    edit-time failure buffer drained by `useMigrationFailureDrain` and the PHP
+    mass-migration `PreviewFailure` breadcrumb consumed by `MassMigrationPage.tsx`)
+    was deliberately carved out to the `audit-remediation` spec — A3 Confirmed, both
+    channels untouched. All three AVL rows closed Confirmed (A1 Phase 1 reality-test;
+    A2 Phase 3 agent-browser road-test; A3 spec-authoring code trace). Full-spec review
+    returned APPROVE with no Critical, High, or Medium findings and two deferrable
+    Lows (L1 generic `rest_invalid_param` code for H5; L2 N=3 test-helper duplication
+    in H1 suite — both explicitly deferred). Deviation count: zero budget-counted
+    (the XOR route-level landing was pre-approved, `budget_counted: false`). Both PHP
+    suites and the full TS gate green at closure.
+
+- name: sek-brand-application
+  path: .context/praxis/specs/archive/sek-brand-application
+  status: completed
+  completed: 2026-07-15
+  summary: >-
+    Eight-phase arc applying the completed SEK / Section Editor Kit brand to the app in
+    one coherent pass across four workstreams — a total shim-free rename off the legacy
+    wce/wpce/cf- strata onto a single sek prefix, a strings layer holding translation open
+    as a seam, a generative visual token system that keeps the brand files structurally
+    authoritative, and a voice pass over the centralised copy — governed by a bidirectional
+    brand contract: the spec hardens the brand files (tokens.json, the temperature reading,
+    the amber question) exactly where they admitted uncertainty, rather than reinterpreting
+    them.
+
+    Phase 1 authored the rename ledger (122 rows after a three-iteration review), the
+    live-grep-verified authorisation contract for every downstream rename; its review
+    surfaced 16 undispositioned forms and birthed the
+    enumerate-then-reconcile-for-completeness-contracts lesson. Phase 2 executed the
+    126-row rename across three strata (91 + 30 + 5 rows) with fresh WordPress installs on
+    both docker sites, closing on a dry zero-grep sweep (A1 Confirmed) and a full green
+    suite against the rebuilt infrastructure (A5 Validated). Phase 3 extracted every
+    user-facing string byte-identically onto per-feature TypeScript stores, per-bundle
+    admin-island stores (four islands, including one discovered beyond the original plan),
+    per-plugin PHP `Strings` classes, and a CLI module — the strings-extraction generator
+    template was promoted from this phase. Phase 4 shipped the `generate:tokens` CAM16
+    pipeline with AA-by-construction plus a hex-level contrast gate, the maker-approved
+    tokens.json write-back carrying a CAM16-certain provenance note, and the freshness-
+    tested committed CSS (A8 Confirmed). Phase 5 landed the core editor retheme — cream
+    field, Manrope/Roboto Mono at 15px, radius-band cleanup, the lavender/green component
+    remap, the ease-out motion ladder, the field-edge treatment, and the dark-mode strip
+    (A2 Confirmed) — but at the sba-5-review human gate the maker approved the phase
+    mechanically while rejecting the rendered theme aesthetically: the surface read too
+    warm (`#F4F0E9` against a hand-tuned `#F7F5F2` preference), neutral hovers should draw
+    on brand hues rather than neutrals, semantic tokens should reference primitives via
+    `var()` rather than duplicating raw hex, and lavender focus borders should give way to
+    green. The spec halted with a plan to build a frontend-exploration framework and redo
+    the application in a later phase, then resumed into Phase 6 via owner commits. Phase 6
+    tokenised the `.sek-admin` island scope and PHP admin chrome with screen-gated fonts
+    and paired positive/negative enqueue assertions (A3/A4 Confirmed). Phase 7 closed the
+    voice-violation list and rewrote the expressive tier against voice.yaml; its second
+    task failed three iterations on progressively narrower completeness-sweep heuristics
+    before an inventory-independent per-key enumeration recovered it on iteration four, and
+    its review caught four value-asserting e2e specs broken by the renamed copy, birthing
+    the string-rename-breaks-value-asserting-e2e-specs lesson. Phase 8 ran the live-render
+    brand review (18 agent-browser screenshots, a maker decision gate, four brand
+    write-backs applied) — A6 Confirmed app-scoped/partial on the temperature coordinate,
+    A7 Refined after a stock-Tailwind amber banner was retoned onto the SEK semantic muted
+    idiom — and closed with a closure audit finding all 14 gates green and the zero-grep
+    sweep dry.
+
+    The full-spec review re-ran all 13 gates at HEAD (including both PHPUnit suites and
+    both Playwright projects dispatched sequentially per the
+    playwright-concurrent-dispatch-shared-docker-race lesson born at Phase 8) and found the
+    spec mechanically closure-clean — the AVL terminal on all eight rows, every brand-file
+    edit traced to a recorded maker approval, the rename sweep dry — but returned
+    REQUEST_CHANGES on a documentary gap: the closure record (closure-audit.md, spec.md,
+    sessions 032-034) presented "the editor renders the brand" as Met with no trace of the
+    spec's most consequential human decision, the Phase 5 aesthetic rejection and its
+    planned redo. At the review's own human-decision gate the maker resolved this by
+    rescinding the rejection outright — "decided i liked the work after, so i've rescinded
+    the rejection, there will not be a redo at this stage" — so the review-fix wrote the
+    full arc into spec.md's Closure Disposition (rejection, halt, resumption, then
+    rescission at the closure gate) rather than a redo-pending note, reconciled
+    closure-audit.md's criterion-3 verdict to the same effect, corrected an off-by-one
+    deviation counter (7 to 6), flipped the stale phases table to complete, and retired a
+    stale Lab-approximated caveat in `system/index.md` under the maker's granted approval.
+    The new spec-trajectory-decisions-in-spec-durable-records lesson (weight 3) was
+    authored from this finding: a halt, a rejection, a resumption, or a rescission recorded
+    only in a task handoff, a progress session, or a commit message is invisible to the
+    closure record and to any future session reading spec.md until it is written into a
+    spec-level durable record in the same session it is decided.
+
+    Closure disposition: 6 budget-counted deviations (sba-2-3 x1, sba-7-1 x3, sba-7-2 x2)
+    against an expected 5-7 for 18 implementation tasks; all seven acceptance criteria MET,
+    criterion 3 carrying the dual fact that every enumerated brand property landed and was
+    browser-verified while the rendered whole was aesthetically rejected then rescinded;
+    the Assumption Validation Log fully terminal (A1, A2, A3, A4, A8 Confirmed; A5
+    Validated; A6 Confirmed app-scoped/partial; A7 Refined); 13/13 validation gates green
+    at HEAD including both PHPUnit suites and both Playwright projects. Four lessons were
+    born inside this spec (enumerate-then-reconcile-for-completeness-contracts,
+    negative-enqueue-assertion-discipline, string-rename-breaks-value-asserting-e2e-specs,
+    playwright-concurrent-dispatch-shared-docker-race) plus the closing
+    spec-trajectory-decisions-in-spec-durable-records; three template-catalogue
+    recommendations landed at the full-spec review (a content-rewrite completeness-contract
+    section for `generator/general.md`, a closure-audit variant note for `generator/audit.md`,
+    and a post-closure-audit gate-coverage rule for the full-spec-review/review-fix
+    template).
+
+- name: live-preview-lifecycle
+  path: .context/praxis/specs/archive/live-preview-lifecycle
+  status: completed
+  completed: 2026-07-20
+  summary: >-
+    Five-phase spec enabling live preview in the free tier (a compile-time flag flip) and
+    redesigning the preview DOM contract for fidelity and interactivity - inverting anchor
+    ownership from plugin-emitted wrapper divs to template-owned `{!! $sekAttr !!}` markers,
+    making live pages byte-clean, and defining a public theme-JS lifecycle so interactive
+    elements survive fragment swaps.
+
+    Phase 1 flipped the free-tier flag in `build-profiles/free.yaml`, updated the free-manifest
+    assertion, and added Yoast debounce-rider (1000ms to 500ms) test coverage. Phase 2 inverted
+    the server anchor contract: a new `SectionRenderer::isPreviewContext()` predicate, `$sekAttr`
+    threading at all four render entry points, wrapper-emission removal from both the fragment
+    path and the Blade partial, per-id detection with legacy-wrapper fallback plus console
+    warning, `renderEnvelope`/`include_envelope` dead-code removal, and an eight-file template
+    migration (six Sage blocks plus two e2e fixtures) that also fixed kitchen-sink's latent
+    double-emission - live pages became byte-clean. This phase's review birthed the
+    `protected-seam-for-untestable-global-helper` lesson (the `callView()` seam funnelling Sage's
+    `view()` through a testable pass-through). Phase 3 rewrote `preview.ts` as set-based client
+    mutations with the full lifecycle contract (`window.sekInit`/`sekDestroy`,
+    `sek:init`/`sek:destroy` CustomEvents, temp-wrapper insert/destroy, batch ordering,
+    tracked-id-only removal) and exercised the global-wrapper fragment path (A8) via the
+    three-outcome diagnostic framework, recording Outcome B (degraded, not broken). A
+    human-approved iteration-2 surface amendment fixed `usePreview.ts` to id-keyed
+    content-equality dirty-tracking - the spec's single budget-counted deviation - whose review
+    caught a resulting dead `GlobalSectionField` Refresh affordance and birthed the
+    `content-equality-dirty-tracking-neuters-force-refresh` lesson. Phase 4 shipped the reference
+    `sekInit`/`sekDestroy` implementation in Sage `app.js` with a measuring kitchen-sink widget,
+    road-tested via agent-browser across all four mutation paths on the Docker site (A1/A3/A6/A7
+    confirmed); its review's two Low findings were escalated by human decision into guide
+    obligations for Phase 5. Phase 5 delivered the theme-author guide, a README live-preview
+    section, refreshed preview diagrams, and the spec.md closure record, closing at
+    guide-truthfulness TRUTHFUL and closure-readiness READY.
+
+    The spec closes with two durably-recorded Deferred Follow-ups rather than a clean slate: (1)
+    the `__global_wrapper__` section-add editor-unmount crash - a pre-existing, out-of-scope
+    defect in client-side section-add config resolution, discovered alongside lpl-3-2's A8
+    diagnostic and left unfixed under no-fix discipline - REMAINS OPEN and warrants a tracked
+    triage/fix task in a future spec; and (2) the A8 global-wrapper fragment path degradation -
+    `renderFragments` returns `{"fragments":[]}` for a `__global_wrapper__` instance because its
+    `templatePath` is always empty - ACCEPTED as this spec's shipped behaviour (Outcome B; the
+    "broken" Review Trigger did not fire; recoverable via a full reload).
+
+    The nine-row Assumption Validation Log closed fully terminal: A2 (no live-site consumers of
+    the wrapper markup) and A8 (global-wrapper fragment behaviour) Refined, the remaining seven
+    (A1, A3, A4, A5, A6, A7, A9) Confirmed. A6's human context note records that jQuery-absence
+    is this project's expected norm (plain-JS only), not a deficiency - the `post-load` rider is
+    feature-detected legacy compatibility, structurally inert on this fixture by design. The spec
+    landed 1 budget-counted deviation against an expected 2-3 for 7 implementation tasks. The
+    full-spec review (`lpl-review-full`) returned a direct APPROVE with no Critical, High, Medium,
+    or Low findings: all five phase reviews had already returned clean APPROVEs, the full gate set
+    was green at HEAD (type-check, lint, Vitest 2073/2073, both builds, both PHPUnit suites
+    261/261, config lint, four sequential Playwright specs, both mermaid parses), the dual-write
+    sweep found all five canonical phase-review files present, and the FR8/marker sweeps confirmed
+    zero `renderEnvelope`/`include_envelope` references and exactly the eight expected
+    `{!! $sekAttr !!}` marker sites.
+
+- name: marketing-framework
+  path: .context/praxis/specs/archive/marketing-framework
+  status: completed
+  completed: 2026-07-23
+  summary: >-
+    Eight-phase spec authoring the third sibling praxis framework (discovery → brand →
+    marketing) at `.frameworks/marketing/` (portable infrastructure) plus
+    `.context/marketing/` (project state) and dispatch at `.claude/skills/marketing/SKILL.md`.
+    Eleven route SKILLs, seventeen framework definitions with question corpora across six
+    SOSTAC×RACE categories (situation-objectives 5, strategy 4, channel-plans 1, content-system
+    4, campaigns 1, measurement 2), and a shared per-framework runner extended with instance
+    parameterisation for the two repeatable workshops (channel-plan, campaign-plan). Reuses the
+    brand skeleton nearly verbatim and adds exactly three mechanisms with no brand analogue:
+    instance parameterisation (`--{instance-id}` filename grammar, per-instance completeness
+    model), living documents (piece-per-file editorial calendar, month-file production logs,
+    period-named cadenced reviews with agent-pre-filled facts), and pull-based cadence
+    machinery (`cycle.yaml` cadences + grace-days, overdue computed at invocation time by
+    period-string comparison, no daemon/cron/mtime dependence).
+
+    Unlike its siblings the framework does not end at a synthesis document — it is cyclical by
+    design: the Measurement & Control category's quarterly review produces explicit
+    double-down/adjust/stop `## Decisions` that feed the next cycle's pre-seeded situation
+    input via `new-cycle`, closing the loop.
+
+    Phase 1 authored the dispatch skill, routes catalogue, project-scoped `init` (idempotence-
+    only refusal, no subject argument) and subject-scoped `init-subject` (per-subject discovery-
+    foundation gate), all six canonical schemas as inline templates, and the brand registry
+    backfill. Phase 2 authored the situation-objectives (5) and strategy (4) definitions and
+    corpora. Phase 3 authored the remaining eight definitions — repeatable channel-plan,
+    content-system (4), repeatable campaign-plan, measurement (2) — with RACE tagging rules and
+    the Tactics three-way boundary (channels/content-system/campaigns). Phase 4 shipped the
+    `marketing` orchestrator (pull-based temporal awareness, overdue-outranks-pending, shame-
+    free catch-up pairing) and the `marketing-framework` shared runner with the optional
+    instance argument and zero category/framework-conditional branching. Phase 5 delivered the
+    `log` (sub-two-minute append) and `review` (monthly/quarterly, agent-pre-filled facts, ≤5
+    judgment questions plus one rating) living-document routes with recovery paths. Phase 6
+    shipped `new-cycle` (horizon ask, cycle-id derivation, prior-cycle close and pre-seed),
+    `synthesise-plan` (mechanical ~2-page plan.md with walkable provenance), and `check`
+    (ad-hoc idea-vs-plan evaluation). Phase 7 adapted `category-retrospective` and `review-
+    questions` from the brand donor for corpus evolution. Phase 8 ran main-thread behavioural
+    validation per `conversational-skill-validation-discipline`.
+
+    Phase 8's five main-thread scenarios all passed: overdue detection at a pinned date (period-
+    string arithmetic against `cycle.yaml` cadences + grace-days, no daemon/cron/mtime), recovery
+    after a simulated two-month gap (catch-up offer, no debt-ledger framing), capacity push-back
+    when a scripted plan exceeded its envelope (named arithmetic), instanced dispatch of a
+    channel-plan workshop (per-instance glob isolation and re-entry), and cycle rollover
+    (quarterly `## Decisions` correctly pre-seeded the next cycle, `check/` staying subject-
+    scoped throughout).
+
+    The Assumption Validation Log closes honestly rather than fully: A1 (instance grammar), A2
+    (17 workshops right-sized, content-system quartet flagged as a first-cycle merge
+    candidate), A5 (pull-based temporal awareness), and A6 (cycle-subtree granularity) are
+    Confirmed with specific Phase 8 scenario citations; A7 (hard-gate discovery / soft-gate
+    brand) is Confirmed with a scope note — the hard-gate half is behaviourally demonstrated,
+    the soft-gate warn-and-degrade half is confirmed structurally only, carried forward as a
+    first-cycle watch-item. A3 (one shared corpus per repeatable workshop works across
+    instances) and A4 (commit-per-living-document-interaction is acceptable noise) remain
+    Pending by design — neither can validate without a lived cycle — and are deferred to SEK's
+    first real cycle as scheduled first-cycle reality-tests rather than treated as gaps.
+
+    Quantitative deliverables: 11 routes, 17 framework definitions, 17 question corpora, 6
+    categories, 34 progress sessions, 1 budget-counted deviation (mf-4-1: the orchestrator's
+    completeness model implemented as glob-derived enumeration rather than the spec's
+    illustrative declared-intent display, because pull-based awareness supplies no "pending"
+    roster) against an expected 3 per 10 tasks for 28 tasks.
+
+    The full-spec review (`mf-review-full`) returned REQUEST_CHANGES for a tightly-scoped
+    mechanical pass — Appendix A found all eight phase reviews present (dual-write sweep PASS
+    across phases 1–8); Appendix B found the six canonical schemas byte-parity-consistent
+    across every init-template/runner/reader touchpoint and the shared runner's zero-branching
+    grep clean (framework schema self-consistency PASS); Appendix C re-affirmed all ten
+    Acceptance Criteria MET with zero DRIFTED verdicts; Appendix D found zero project-identifier
+    or in-flight-marker leaks in the portable `.frameworks/marketing/` tree (portability residue
+    PASS); Appendix E grounded the AVL closure disposition above. The review-fix landed the
+    two routed housekeeping items: three missing frontmatter fields (`argument-hint`, `user-
+    invocable`, `model`) added to `init-subject`'s SKILL.md to match its ten sibling routes, and
+    the `out-of-scope-validation` lesson detail file's weight corrected from 4 to 5 to reconcile
+    with the canonical `lessons/index.yaml` anchor. No new lessons were born in this spec; three
+    template-catalogue recommendations (evaluator grep-hazards checklist consolidation,
+    `current_phase` phase-advance wording robustness, an explicit non-gated-conversational-
+    route generator branch) were recorded as future-work suggestions for later specs, not
+    blockers for this closure. The framework is ready for use by SEK's first cycle.
+
+- name: content-generation
+  path: .context/praxis/specs/archive/content-generation
+  status: completed
+  completed: 2026-08-04
+  summary: >-
+    Seven-phase spec expanding praxis from within - not forking a sibling framework - to
+    carry a human-in-the-loop content-generation (co-authoring) task shape, so all
+    generation lives in one framework and every prose-producing consumer benefits. The
+    single new primitive is an opt-in, per-step co-authoring/pause flag: a `type`
+    step-field (values absent=autonomous / `human` / `orchestrator` / `co-authoring`) in
+    `task-folder-schema.md`, realised in the `co-authoring-pipeline.yaml` dialect, and a
+    work-next main-thread execution branch that runs flagged steps inline with a
+    per-turn human pause-loop - inert by default so no existing pipeline changes
+    behaviour. The content template catalogue delivers six generator templates plus one
+    review template: `translate-to-angle` (fixed immutable angle artefact in
+    `./content/{piece}/`, assembled and cited from the corpus with the three live seams
+    - category noun, cycle scope, term hazards - reconciled via the marketing cycle
+    briefing), `de-ai-checklist` (a standing tell-checklist reference asset),
+    `draft-de-ai` (the co-authoring loop: a blank-context read-only `Explore` reviewer
+    structurally incapable of editing the draft, given draft + voice/tone + angle and
+    instructed to protect voice, with a change-rationale trail deliberately excluded
+    from the reviewer's bundle), `content-phase-review` (reporting-only, three-section
+    spine, never edits a draft), `derivative-generation` (facet-differentiated
+    derivatives per channel across three post classes - drive-to-article, native-value,
+    probe - through a lighter de-AI pass), `log-emit` (calendar-piece + dated open-key
+    log entry into the marketing tree under a strict emit-only boundary, coining
+    `probe:`/`engagement:` as open-set extensions), and `cross-posting` (manual-assist
+    what-to-post-where manifest). The reusable co-authoring core (translate-to-angle +
+    the draft-de-AI loop + de-ai-checklist) is reusable by any prose-producing consumer
+    - docs, TRDs, design writeups; the marketing specialization (derivatives, three
+    post classes, log-emit, cross-posting) is an opt-in layer on top that never bleeds
+    into the core.
+
+    Phase-by-phase: Phase 1 (Enablement) shipped the schema `type` field, the
+    co-authoring dialect, and the work-next main-thread branch, plus edits to both
+    framework diagrams (task-execution-pipeline, orchestrator-control-flow); its A1
+    inert-by-default reality-test (a two-leg control-flow check) confirmed unflagged
+    pipelines are untouched while flagged steps pause/loop/resume correctly. Phase 2
+    shipped translate-to-angle, the fixed six-section angle schema, and the `./content`
+    convention. Phase 3 shipped the de-ai-checklist reference and the draft-de-ai
+    co-authoring loop. Phase 4 shipped the content-phase-review template, adapted
+    cleanly from phase-review.md. Phase 5 shipped derivative-generation; its review
+    (cg-5-review) surfaced M1, a frontmatter prohibition-vs-schema self-contradiction,
+    resolved by rescoping the prohibition to the marketing-tree emission surface while
+    requiring working-file frontmatter recording. Phase 6 shipped log-emit,
+    byte-symmetric with the live marketing calendar-piece and log templates. Phase 7
+    shipped cross-posting, the lightest phase.
+
+    Closure disposition (load-bearing): A1 (inert-by-default flag), A2 (marketing cycle
+    briefing as authoritative seam reconciliation), and A4 (content phase-review adapts
+    cleanly) closed Confirmed at their phase reviews (cg-1/2/4-review). A3
+    (facet-differentiated derivatives survive a lighter de-AI pass) and A5
+    (human-judgement stopping condition) were resolved at the cg-review-full
+    human-decision gate under reading (a): both are terminal as Deferred-by-design -
+    they can only be evidenced by driving a real anchor article + derivative set
+    through the shipped loop, which this praxis-expansion spec deliberately did not do
+    (it built and structurally verified the machinery and template catalogue only).
+    Their first real-content-piece run - a separate content spec - is the scheduled
+    settling event per this spec's own "How We'll Learn" and Review Triggers.
+    AC1/AC2/AC5/AC6/AC7 are fully MET by shipped, structurally-verified artefacts; AC3
+    and AC4 are `MET (machinery only)` - the co-authoring loop and derivative-generation
+    machinery shipped and are structurally verified, but were not exercised against a
+    real anchor piece; AC8 (all five AVL rows terminal) is met by the deferred-by-design
+    terminal disposition, recorded honestly rather than by flipping A3/A5 to Confirmed
+    on structural evidence.
+
+    Quantitative deliverables: 7 new templates (6 generator + 1 review), the enablement
+    edits (schema `type` field, work-next branch, two framework diagrams, the
+    co-authoring-pipeline.yaml dialect), 18 total tasks across 7 phases plus the Phase
+    999 closure, 23 progress sessions, 2 budget-counted deviations (both in cg-1-2: a
+    pre-existing Mermaid lexer `;`->`,` fix under test-failures-never-out-of-scope, and
+    folding `type: human` into the E.2 main-thread branch alongside `type:
+    co-authoring`, additive and zero-existing-behaviour-change).
+
+    Full-spec review outcome: cg-review-full returned APPROVE. Appendix A found all
+    seven canonical phase reviews present (dual-write sweep PASS, phases 1-7). Appendix
+    B found the content template and schema self-consistency clean across five
+    sub-checks (type-field/dialect parity, angle-artefact schema parity, marketing
+    emission-shape parity, derivative frontmatter cross-element consistency
+    post-M1-fix, content-phase-review spine/non-edit boundary). Appendix C re-affirmed
+    AC closure with the machinery-only/deferred-decision nuance named above. Appendix D
+    confirmed the reusable-core/marketing-specialization boundary holds - no core
+    template requires a post-class, derivative set, or marketing-cycle read. Appendix E
+    grounded the AVL closure disposition (transcribed into spec.md's new Closure
+    Disposition section by cg-final). Appendix F confirmed both framework diagrams
+    accurate and content-piece-flow accurate-and-ready-for-flip, the flip itself
+    landing at cg-final. The one Section-1 finding was L1 (process-reflection filename
+    drift in log-emit.md/cross-posting.md vs their three step-id-named siblings), fixed
+    via review-fix (renamed + convention note added) under a REQUEST_CHANGES scoped to
+    L1 only.
+
+    Lessons/template impact: the deterministic-dispatch-vs-dynamic-execution lesson
+    summary (weight 3, unchanged) was broadened at review-fix from the narrow
+    slash-command framing to also name the subagent-vs-main-thread execution-branch
+    axis this spec demonstrated. No new lessons were born. Three template-catalogue
+    recommendations landed at review-fix: T1 folded the recurring content-authoring
+    adaptation (empty `context[]` + annotated runtime-read list, two-level
+    spec-assumption-verification instruction, Output-format-folds-process-reflection
+    convention) into `generator/skill-implementation.md` as a documented default; T2
+    authored a new `generator/praxis-reference-or-template-authoring.md` variant for
+    SKILL.md-agnostic reference-doc/base-template authoring; T3 aligned the evaluator's
+    catalogue-registration grep to the backtick-aware form and confirmed the Phase-Q
+    cross-element self-consistency check and large-catalogue registration-anchor
+    pre-citation were already present.
+
+- name: frontend-framework
+  path: .context/praxis/specs/archive/frontend-framework
+  status: completed
+  completed: 2026-08-06
+  summary: >-
+    Seven-phase spec authoring the fifth sibling praxis framework (discovery → brand →
+    marketing → frontend) as a coherent, portable whole: `.frameworks/frontend/`
+    (portable infrastructure), `.context/frontend/` (project state seeded by `init`), and
+    dispatch at `.claude/skills/frontend/SKILL.md`. Five routes ship the convergent,
+    human-in-the-loop, design-only descent — `init` (deterministic scaffold), `sitemap`
+    (whole-site IA), `wireframe` (two-stage taste-free content gate then layout-variant
+    stage), `design` (the core loop: fans out N raw-Tailwind-HTML variants into an
+    isolated root-level Vite playground, attaches a machine recommendation, runs the
+    model-judged `agent-browser` visual gate, and pins a committed artefact to an
+    accreting per-target library), and `library` (suggestion-driven brownfield
+    browse/reuse, zero-write, dispatching back to `design`). The design-only boundary
+    holds everywhere: no route authors Blade templates, production configuration, or
+    interactivity — raw Tailwind HTML only, JS flagged in `interactivity-flags` and
+    re-authored downstream in a separate praxis theme-build spec. The playground consumes
+    the generated `--sek-*` token layer via an unscoped stylesheet (the Phase 2
+    Tailwind-scoping reality test refined "import src/index.css" to this form), carries
+    an ELOOP watch-guard and a determinism config, and drives a dual-consumer nav device
+    (one generated index roamed by a human and navigated deterministically by
+    `agent-browser`).
+
+    Phase-by-phase: Phase 1 (Skeleton & registration) authored the portable tree —
+    `routes.md`, `communication-style.md`, `docs/README.md`, the registry entry, and the
+    dispatch skill. Phase 2 (Playground infrastructure, the one runtime-code phase)
+    shipped the isolated Vite config, the unscoped playground stylesheet, the
+    `design:nav`/`design:dev` scripts, and the nav generator; its dual-path road-test
+    (fr-2-2) drove one nav index via both a human roam and a direct `agent-browser`
+    open, with determinism CSS producing two byte-identical screenshots. Phase 3
+    authored `init` (idempotence refusal, per-target scaffold + playground
+    instantiation); its review flagged the inline-embedded-infra-copy drift risk (fr-3-1
+    mirrors the Phase 2 infra inline), remediated with reciprocal DRIFT-GUARD headers on
+    both the inline copies and the live source files, birthing the
+    `inline-embedded-infra-copy-drifts-without-a-seed-directory` lesson. Phase 4 authored
+    `sitemap` (conversational whole-site IA). Phase 5 authored `wireframe` (the two-stage
+    content-then-layout gate). Phase 6 authored `design` — the core loop and the owner of
+    the pin schema — validated via a real model-judged diff-and-fix cycle (a `w-fit` CTA
+    correction) with determinism confirmed by matching md5s across captures. Phase 7
+    authored `library`, correctly steered to the suggestion-driven `skill-implementation`
+    archetype rather than the phase-gated `session-skill` archetype used by its three
+    conversational siblings, and closed the pin schema's four-way cross-source parity
+    audit (pin templates / design SKILL Element 4 / library SKILL Element 3 / spec Data
+    Models) byte-symmetric with zero de-hyphenated key forms (Acceptance Criterion 7 MET).
+
+    Behavioural and code validation: the Phase 2 dual-path agent-browser road-test and the
+    Phase 6 model-judged visual gate (determinism md5 plus a real diff-and-fix cycle) both
+    ran per `conversational-skill-validation-discipline`, with independent evaluator
+    re-reads confirming the generator's self-reported observations. The full-spec review
+    re-ran the Phase 2 code gates directly at HEAD and confirmed all four green with no
+    baseline-red pass-through: type-check, lint, build, and test (131 files, 2073 tests)
+    all exit 0 (Acceptance Criterion 8 MET).
+
+    Assumption Validation Log closure: A3 (one generated nav index serves both a human
+    roam and `agent-browser` determinism) and A5 (`templates/` holds design-artefact
+    templates, not the question-corpus shape) closed **Confirmed**. A1 (the five-route
+    decomposition is the right split), A2 (the content stage derives per-page messaging
+    from a thin marketing layer), A4 (model-judged visual diff suffices for v1), A6 (raw
+    Tailwind HTML ports near-mechanically to Blade under the two guardrails), and A7
+    (interactivity can be judged statically and flagged for downstream re-authoring)
+    remain **Pending by design** — an honest closure, not a gap — deferred to the
+    framework's first real non-fixture dogfood descent on the `website`/`starterkit`
+    targets as scheduled first-cycle reality-tests (A6's Blade-port half specifically
+    deferred to the downstream theme-build praxis spec; A7's positive interactivity-flag
+    case needs a genuinely JS-dependent variant).
+
+    Quantitative deliverables: 5 routes, 5 design-artefact templates, 19 total progress
+    sessions, 0 budget-counted deviations (`meta.deviation_tracking.current_count: 0`,
+    `tasks_with_deviations: []` — every recorded deviation was a `pre_approved: true,
+    budget_counted: false` planner-delegated shape resolution, e.g. the four-element
+    contract re-derivation recurring across all three conversational routes plus
+    `library`, the `@theme` plain-vs-inline mode, the `{page}-{altitude}-{nn}` pin-id
+    scheme, and the defer-to-human commit choices).
+
+    Full-spec review outcome (`fr-review-full`): recommended APPROVE with zero
+    Critical/High/Medium findings and three Low portability-polish findings (L1 stale
+    `routes.md` Status prose; L2 "Blade/SEK" downstream-stack naming in route prose vs the
+    already-genericised `pin-rationale.md`; L3 spec-phase-number cross-references in
+    portable prose). Appendix A confirmed all seven canonical phase reviews present
+    (dual-write sweep PASS). Appendix B confirmed framework schema self-consistency: the
+    four-way pin-schema parity (B.1), two-sided route-archetype gate-polarity — the
+    verbatim gate sentence present exactly where the three conversational routes need it
+    and absent from `library`/`init` (B.2) — playground-infra self-consistency including
+    the inline-vs-live DRIFT-GUARD parity (B.3), and the design-only boundary sweep (B.4),
+    all PASS. Appendix C re-affirmed all eight Acceptance Criteria MET with no DRIFTED
+    verdict. Appendix D confirmed zero project-identifier residue and zero in-flight
+    markers in the portable `.frameworks/frontend/` tree. Appendix E grounded the AVL
+    closure disposition above. At the human decision gate the maker chose to fix all three
+    Lows rather than accept them as approved framing; review-fix (session-018) genericised
+    the downstream-stack naming, rewrote the stale `routes.md` Status prose, stripped the
+    phase-number cross-references, and applied three template-catalogue recommendations to
+    `generator/session-skill.md`, `review/phase-review.md`, and
+    `documentation/standard.md`; the documentation step (session-019) then flipped
+    `architecture/frontend-framework-flow.md` from `prescriptive` to `implemented` and
+    recorded the closure. No new lessons were born in this spec; no lesson weight changed
+    (Decision 2 approved the lesson catalogue as-is). The framework is ready for its first
+    real dogfood descent.
+
+- name: frontend-quality-floor-and-budgets
+  path: .context/praxis/specs/archive/frontend-quality-floor-and-budgets
+  status: completed
+  completed: 2026-08-09
+  summary: >-
+    Six-phase spec extending the closed `frontend-framework` spec by raising a mechanical
+    quality floor beneath the human eye and adding an expressive-budget layer, both hanging
+    off a single compiled `design-contract.md` derived from `brand` — the spine every
+    downstream mechanism reads. Concrete deliverables: the `generate:design-contract` /
+    `check:design-contract` generator+freshness pair (cloning the `generate:tokens` pattern,
+    exit-1 stale / exit-2 computation-failed); the borrowed Apache-2.0 Impeccable detector
+    floor, pinned as an exact npm dependency and run against flattened/rendered DOM at the
+    Phase 3 gate; the five-axis expressive-budget vocabulary (`color-strategy` /
+    `typographic-expression` / `depth-materiality` / `motion` / `delight`, each leveled
+    `restrained`/`considered`/`maxed`) with the additive `budget-profile` pin key under
+    four-source byte-symmetric parity; a deterministic `getAnimations()` motion-measurement
+    pass run outside the determinism envelope; a fresh-context adversarial pre-read dispatched
+    at the still-human commit gate; and the formalized frontend→brand feedback loop (the
+    `brand-proposal.md` six-field shape plus the propose-never-author authority boundary
+    asserted at three SKILL sites).
+
+    This spec is the framework's first executable-script surface: four node scripts
+    (`scripts/generate-design-contract.mjs`, `scripts/check-design-contract-freshness.js`,
+    `scripts/design-floor.mjs`, `scripts/design-motion.mjs`) plus their Vitest suites, all
+    funnelling every subprocess through a single `execFileAsync('agent-browser', args, …)`
+    entry point — args-array, no shell, no `Sync` — per `subprocess-injection-via-args-array`
+    (weight 3); the Impeccable detector is consumed as a pinned exact dependency with deps
+    installed, never a deps-less checkout, per
+    `inline-embedded-infra-copy-drifts-without-a-seed-directory`.
+
+    Phase-by-phase: Phase 1 authored the compiled `design-contract.md` (dual-audience:
+    detector-parseable frontmatter plus prose craft-floor) and its freshness gate. Phase 2
+    pinned the detector and wired the flatten-and-invoke floor wrapper into the Phase 3 gate,
+    live-verified to fire at the correct point and surface real findings (a WCAG low-contrast
+    finding on a deliberately bad fixture). Phase 3 declared the five-axis budget vocabulary,
+    added the per-variant budget declaration plus direction-contract comment at fan-out (two
+    illustrative variants demonstrating independent per-axis allocation), and evolved the pin
+    schema with the additive `budget-profile` key under four-source parity. Phase 4 built the
+    `getAnimations()` motion-manifest script and wired it outside the determinism envelope;
+    iteration 2 discovered the initial post-navigation CSSOM escape mechanism was
+    architecturally incomplete for finite load animations and replaced it with a
+    pre-navigation filesystem-swap escape from the determinism envelope, and a live-discovered
+    reduced-motion session-leak across separate `agent-browser` CLI invocations was fixed with
+    a script-owned media reset (qfb-4-2). Phase 5 authored the fresh-context adversarial
+    pre-read as a first-level subagent dispatch. Phase 6 formalized the frontend→brand
+    feedback-loop proposal mechanism.
+
+    The `budget-profile` pin key is byte-symmetric across all four parity sources — the
+    `design` SKILL Element 4, the `library` SKILL Element 3, the two pin templates, and this
+    spec's Data Models — under the weight-5 `cross-source-schema-parity` discipline; the
+    full-spec review independently re-grepped and confirmed zero underscore forms.
+
+    Behavioural validation ran live via `agent-browser` road-tests across Phases 2 and 4 per
+    `conversational-skill-validation-discipline` (weight 4): the floor call fires at the
+    correct point in the Phase 3 loop and surfaces real findings; the motion pass returns
+    non-zeroed authored durations (400ms/1000ms) outside the determinism envelope, the
+    non-zero durations themselves being the outside-the-envelope proof. All four code gates
+    (type-check, lint, test, build) were re-confirmed green at HEAD by the full-spec review
+    (2109 tests).
+
+    Assumption Validation Log closure: A4 Confirmed — the dual-audience contract coexists
+    with the detector's YAML-subset parser, unknown frontmatter keys inert. A1, A2, A3, A5,
+    and A6 remain Pending by design — deferred to the framework's first real non-fixture
+    design-session fan-out as first-cycle reality-tests per the spec's own Review Triggers,
+    since this spec authored infrastructure exercised by downstream design sessions rather
+    than a live fan-out within the spec itself.
+
+    Quantitative deliverables: 4 node scripts plus their Vitest suites, the compiled
+    `design-contract.md` artefact, 18 progress sessions, and a deviation count of
+    `current_count: 10` against an `expected_per_10_tasks: 4` (concentrated in `qfb-2-1` 3,
+    `qfb-4-1` 6, `qfb-4-2` 1) — the overrun assessed individually by the full-spec review as
+    legitimate in-scope discovery (blocking-latent-bug allowances, the invited genuine-unknown
+    envelope-escape design judgement and its live-discovered root-cause fixes, and the
+    live-discovered media-leak reset), not silent scope drift, given this spec's status as the
+    framework's first executable-script surface and first cross-framework contract.
+
+    Full-spec review outcome (`qfb-review-full`): APPROVE, with 0 Critical / 0 High / 0
+    Medium / 1 Low finding (a historical deviation-record wording drift with no runtime
+    impact, fixed in the review-fix). Appendix A found the dual-write sweep PASS across
+    phases 1–6 (all six canonical phase-review files present). Appendix B found
+    framework/script schema self-consistency PASS including the four-source `budget-profile`
+    parity, the generate↔check↔freshness pipeline, and the gate-wiring points. Appendix C
+    re-affirmed all eight Acceptance Criteria MET. Appendix D found zero portability residue
+    in `.frameworks/frontend/`. Appendix E grounded the AVL closure disposition transcribed
+    into `spec.md`'s Closure Disposition by this closure task. The architecture diagram
+    `frontend-quality-floor-flow.md` was flipped `prescriptive` → `implemented` by the
+    `qfb-review-full` documentation step.
+
+    No new lessons were born in this spec; one existing lesson
+    (`conversational-skill-validation-discipline`, weight 4 unchanged) was sharpened with a
+    one-line subagent-dispatch-subject clause at the Phase 5 review. Three template-catalogue
+    recommendations (a main-thread conversational-SKILL-edit sub-pattern, an
+    agent-browser-driving playground-script variant, and three prompt-note additions) were
+    approved at the closure human-decision gate and verified already landed in-phase by this
+    spec's own Phase 4/5/6 review-fixes.
+
+- name: frontend-flow-restructure
+  path: .context/praxis/specs/archive/frontend-flow-restructure
+  status: completed
+  completed: 2026-08-19
+  summary: >-
+    Nine-phase restructure of the frontend framework's render-and-explore pipeline
+    into three non-enforced, bidirectional stages — content-hierarchy → wireframe →
+    design — with the render primitive migrated from a plain-Vite static-HTML
+    playground to an Astro build-then-serve project (constrained to the static
+    plain-`class` / `<slot>` subset), and altitude (pages / sections / elements)
+    promoted to a first-class folder dimension. Composition became the exploration
+    mechanism: a page references a section references an element through swappable,
+    re-pointable Astro named slots, so any child variant renders in its parent's
+    context without copying and re-pointing a slot swaps which variant renders,
+    while restyling a referenced child propagates to its parents automatically by
+    reference. The Blade port stayed explicitly out of scope.
+
+    Phase 1 stood up Astro and reworked the three visual-gate scripts
+    (generate-playground-nav.mjs recursive/unbounded-depth nav, design-floor.mjs,
+    design-motion.mjs) and their Vitest specs for the built-serving model, proving
+    byte-identical determinism via agent-browser and closing at a GO human-decision
+    gate (A1 Confirmed). Phase 2 authored composition-model.md and validated the
+    page→section→element reference live, with a re-pointable slot swap and
+    restyle-propagates-by-reference (A2, A6 Confirmed). Phase 3 migrated the pin
+    from a flat four-file directory to a graph node — two new keys, child-references
+    (a list of {altitude, id, variant} triples naming the graph edges) and
+    render-link (the scalar path binding the durable .context/ half to the rendered
+    Astro half) — held byte-symmetric across all six parity sources under a
+    three-way anchor split, with the layout altitude value retired in favour of
+    page/section/element and the pre-existing five-vs-six-keys drift fixed to an
+    eight-key canonical set (A4 Confirmed). Phase 4 authored the text-only,
+    page-only content-hierarchy route; Phase 5 rewrote wireframe as a rendered
+    neutral-token grayscale-variant route without the floor/motion/budget/
+    adversarial apparatus, retiring page-scaffold.md (A3 Confirmed); Phase 6
+    reworked design to consume wireframe ideas, apply style via the composition
+    model, and pin into altitude-keyed design/ folders under the graph schema.
+    Phase 7 rescaffolded init for the altitude structure plus the Astro playground
+    and updated the drift-guarded inline infra mirrors. Phase 8 made library
+    graph-aware (reference mechanism ships; rich cross-altitude browse deferred and
+    logged — A5 Confirmed) and touched up sitemap to key the pages/ directories.
+    Phase 9 updated both flow diagrams to the three-stage/altitude/Astro shape,
+    reconciled both governing specs, and wrote the Closure Disposition.
+
+    The consequential trajectory decision — reopening two already-closed governing
+    specs (frontend-framework, frontend-quality-floor-and-budgets) and voiding the
+    quality-floor spec's own authoring-time no-reopen promise — was recorded in the
+    durable spec record per spec-trajectory-decisions-in-spec-durable-records
+    (weight 3); the quality-floor spec's Problem Statement now records that premise
+    as superseded history. All eight Acceptance Criteria are Met and all six
+    Assumption Validation Log rows (A1–A6) closed Confirmed with live evidence. The
+    full-spec review (ffr-review-full) preceded closure. Spec folder retained at
+    .context/praxis/specs/frontend-flow-restructure (physical archive move to
+    archive/ deferred as separate housekeeping).
+
+- name: starterkit-themes
+  path: .context/praxis/specs/archive/starterkit-themes
+  status: completed
+  completed: 2026-09-10
+  summary: >-
+    Eight-phase (plus 6.5) "kitchen-sink for humans" arc shipping two downloadable
+    WordPress teaching themes — `starterkit` (Sage/Blade) and `starterkit-classic`
+    (plain PHP) — that render the same canonical twelve-section "Fieldwork" showcase
+    of SEK's field vocabulary through two independent engines. Both are explicit
+    copy-and-own teaching artefacts, not a production theme. Three pieces of
+    enabling plugin engineering made the showcase honestly free-tier: field
+    re-tiering (eight clean feature-flag flips plus the ported
+    `/sek/v1/shortcodes/registered` shortcode REST route freeing nine field types
+    total, with `global-section` staying premium); a runtime Google Maps key
+    (editable setting -> runtime `CmsData` -> `GoogleMapsProvider`/`MapField`/
+    `LocationField`, no key ever shipped); and a theme-agnostic preview seam (the
+    `SectionRenderService::callView` classic-include branch plus the
+    `PreviewController` full-page `load_template` branch, both driven by one
+    theme-registered `sek/render_mode` filter through a five-part traversal gate).
+    A Tabler svgstore sprite + theme-side `icon()` helper and an optional
+    `SEK_Demo_Importer` demo-content seeder (token fixtures, media sideload,
+    `_sek_data` ID remap, idempotent remove action) round out the deliverable.
+
+    Phase 1 re-tiered the nine field types into the free build. Phase 2 moved the
+    Google Maps key to a runtime global fed by an editable setting. Phase 3 built
+    the theme-agnostic preview seam with unit tests and traversal hardening,
+    deferring live conformance to Phase 6. Phase 4 formalised the twelve-section
+    vocabulary and shared assets, reworking block 12 to drop `global-section` and
+    repointing the icon build script to Tabler outline SVGs. Phase 5 built the
+    Sage/Blade starter kit (twelve sections + `cta`), establishing the terse
+    config->data-shape->HTML header-comment convention. Phase 6 built the classic
+    PHP starter kit — the live conformance crucible of Phase 3's preview seam,
+    proving it live against a real non-Blade theme with zero latent-bug surprises.
+    Phase 6.5 rewrote every section's header comments across both themes from
+    build/decision narration into an end-user teaching voice. Phase 7 shipped the
+    optional demo-content importer. Phase 8 renamed both themes
+    (`fieldwork`->`starterkit`, `fieldwork-classic`->`starterkit-classic`) and
+    provisioned two live sites — a free showcase (`starterkit-classic`, no build)
+    and a premium showcase (`starterkit` Sage, built) — both seeded and left
+    STANDING as the deliverable itself.
+
+    The cross-engine parity contract is the spec's architectural anchor: one
+    canonical vocabulary rendered twice, the two themes sharing identical field
+    definitions, data-shape header comments, and Tailwind markup, differing only in
+    render idiom. All thirteen template pairs (twelve sections plus `cta`) were
+    independently re-diffed at the full-spec review and certified byte-symmetric in
+    field access with zero divergent keys or nesting — the culminating instance of
+    `cross-source-schema-parity` (weight 5) in this spec. Live `agent-browser`
+    road-tests across Phases 5, 6, and 8 proved both themes render the showcase
+    against the pinned designs, classic preview at parity with Sage, traversal
+    vectors rejected live, and the static map rendering network-free in both
+    engines per `live-user-reproductions-belong-to-agent-browser-not-playwright`
+    (weight 4); the code gates (`make test` for both PHPUnit suites, `type-check`,
+    `lint`, `test`, `build:free`, `build:premium`, `lint:config`) were re-confirmed
+    green at HEAD by the full-spec review's review-fix, including a fix to a
+    pre-existing out-of-surface Vitest path drift inherited from
+    `frontend-flow-restructure`.
+
+    The Assumption Validation Log closes with all nine rows A1-A9 Confirmed on
+    genuine live/test evidence, validated across Phases 2, 3, 5, 6, and 8 rather
+    than deferred: A1 (theme-registered render-mode filter, Sage unregressed live),
+    A3 (two-engine parity via parallel hand-authoring, independently re-diffed),
+    A4 (static-map no-key render in both engines), A7 (runtime Maps key, zero
+    build-time remnants in either bundle), and A8 (block 12 holds live with
+    `global-section` removed) among them.
+
+    Quantitative deliverables: two live-standing WordPress themes; the plugin
+    engineering surface (field re-tiering, the shortcode route, the preview seam,
+    the importer); the icon build-script repoint; 52 progress sessions. The
+    reconciled deviating-task count is 15 (not the stale 8 the meta counter
+    carried before the full-spec review's review-fix reconciled it); every one of
+    the ~70 deviation entries across those 15 tasks is `budget_counted: false` —
+    genuine pre-approved design/infra decisions or forced mechanical follow-ons,
+    not mislabelled runtime scope expansion.
+
+    The full-spec review (`skt-review-full`) returned APPROVE with zero Critical
+    and zero High findings; the human chose fix-all on the two Medium and six Low
+    findings, and review-fix applied every actionable remediation (a stale Vitest
+    path, the deviation-tracking reconciliation, a dead `.env.example` line, and a
+    naive-truthy-check fix in the unrelated `sage` dev theme) before the spec
+    closed. The dual-write sweep across all nine phase reviews (including 6.5)
+    returned PASS; cross-engine parity, the preview seam, and free-tier
+    self-consistency all returned PASS; all seven Acceptance Criteria were
+    re-affirmed MET; the rename-completeness reconcile found zero `fieldwork*`
+    residue outside the fictional "Fieldwork Studio" demo-company copy and one
+    reasoned vocabulary-artifact-filename carve-out; both live deployments were
+    independently re-verified standing, seeded, and rendering at review time. This
+    spec authored no prescriptive diagram, so closure carried no diagram-status
+    flip. No new lessons or weight changes landed at closure.
+
+- name: docs-site
+  path: .context/praxis/specs/archive/docs-site
+  status: completed
+  completed: 2026-09-17
+  summary: >-
+    Eleven-phase (plus a 999 closure phase) arc shipping the SEK documentation site as a
+    top-level, isolated Astro + Starlight sub-package — own package.json/node_modules/vitest,
+    root docs:build/docs:test delegates — lightly brand-skinned by mapping Starlight's
+    --sl-* tokens onto the committed tokens.generated.css --sek-* tokens, with a Netlify
+    deploy pipeline configured. Its engineering spine is drift-resistance: the
+    field-types reference is GENERATED from source, an Astro integration wrapping a
+    pure unit-tested module that reads the committed section.schema.json (oneOf) and
+    emits one _generated MDX fragment per field type (43 types, edition-aware via a
+    one-entry global-section premium
+    allowlist), guarded by a freshness check, and component-included (never copied) under
+    hand prose; a two-way screenshot manifest pairs every capture with its consuming pages
+    via a reproducible agent-browser capture recipe (reduced-motion first, absolute paths)
+    against the two docker showcase stacks. Content is organised into a seven-part IA —
+    Getting Started, Core Concepts, Defining Sections (dev), Editing (editor), Schema
+    Evolution, Reference, and Changelog — forking the dev and editor tracks after a shared
+    Core Concepts, with the getting-started "first section" walkthrough validated live via
+    agent-browser against starterkit-classic (fixture reverted); premium features are
+    documented in-context and labelled with a product-tier badge that states only whether a
+    feature is free or premium, never build flags, feature-flag groups, or licensing
+    mechanics. Post-review insertions (Phases 9.5, 10, and 11) discharged a mix of content,
+    asset, and product-code gaps: a home orientation page, synced Blade/PHP code tabs,
+    screenshot capture completion and wiring, an image lightbox, a plugin fix gating the
+    edit-screen takeover on hasConfig() so an unconfigured post type keeps its native
+    WordPress editor (paired positive/negative PHPUnit regression), the CLI entrypoint
+    rename bin.js to sek-cli.js, a UsageIndexer fix so editor-saved posts are correctly
+    indexed, and removal of the app-internal REST reference page. The full-spec review
+    (ds-review-full) returned APPROVE: all 45 tasks passed, all seven acceptance criteria
+    are Met, and every canonical gate was green at HEAD (docs-build, docs-test,
+    docs-type-check, both PHPUnit suites, cli-test) with zero fixture leakage.
+
+- name: docs-voice-remediation
+  path: .context/praxis/specs/archive/docs-voice-remediation
+  status: completed
+  completed: 2026-09-18
+  summary: >-
+    Four-phase trust-signal repair of the completed docs-site, closing the gap where 31
+    pages were authored without ever referencing the canonical brand voice.yaml. The
+    remediation was construction-aware, not a blind find-replace: 472 em dashes were
+    eliminated (427 in authored prose plus 45 in generated field-reference fragments),
+    each resolved to a colon, full stop, parentheses, or comma pair by its own sentence
+    construction, with meaning preserved and no comma-splices introduced. Two terminology
+    leaks were fixed alongside (content type to post type; the retired component
+    product-prose, including the index page meta description). Phase 1 closed the root
+    cause: a condensed, checkable voice-rulebook.md was persisted under brand/system and
+    wired into the content-authoring templates (product-docs-content.md,
+    skill-implementation.md) and the markdown evaluator, so future content tasks cannot
+    reintroduce the tell unchecked. Phase 2 fixed the two hard-coded em-dash format
+    strings at the generator source in generate.mjs and regenerated the fragments rather
+    than hand-editing them. Phase 3 carried the 31-page content sweep across seven
+    section-group batches. Phase 4 added a vitest detection gate, auto-run by docs-test,
+    checking for U+2014 across both the content and generated trees plus a scoped
+    banned-term grep with an allowlist. The full-spec review returned APPROVE, and the
+    spec unblocks in-plugin-docs phases 2 through 5, whose stale docs-voice-rewrite
+    cross-spec reference was renamed to resolve to this entry.
+
+- name: in-plugin-docs
+  path: .context/praxis/specs/archive/in-plugin-docs
+  status: completed
+  completed: 2026-09-22
+  summary: >-
+    Five-phase (plus a 999 closure phase) arc shipping brief in-plugin orientation on
+    every admin surface, deep-linking outward to the completed Astro/Starlight docs-site
+    (orientation in the plugin, reference on the site). PHP-only throughout: no React
+    bundle changes, `dist/` byte-identical. The reusable doc-link substrate — the
+    `SEK_DOCS_BASE_URL` constant, the `sek_docs_url()` helper with a `sek_docs_url`
+    filter, the `\SEK\DocsLinks` static path registry, and the `SEK_VERSION` /
+    `SEK_PRO_REQUIRES_SEK_VERSION` bump to `1.1.0` — is the one place the domain and
+    every slug change.
+
+    Phase 1 (ipd-1-1) built the substrate itself: the constant, the filtered helper, the
+    14-method `DocsLinks` registry plus `fieldTypeAnchor()`, and the version-gate bump,
+    with the field-type anchor scheme verified at authoring time against a real docs-site
+    build (all 43 field types). Phase 2 (ipd-2-1, ipd-2-2) shipped the free admin Help-tab
+    registrar and four tabs (Sections, Content Types, Config Edit, Google Maps) plus two
+    inline "Learn more" links on the empty-state panel and the Google Maps settings
+    description. Phase 3 (ipd-3-1) added the editor MetaBox tips Help tab, gated on
+    `hasConfig()`, carrying five curated editor tips. Phase 4 (ipd-4-1) shipped four
+    premium admin Help tabs (Section Usage, Mass Migration, Global Sections list + edit),
+    consuming the free substrate fully-qualified behind the existing version gate with no
+    new guard. Phase 5 (ipd-5-1) added the Help & Resources hub submenu, a front-door
+    landing page of link-outs plus the same five editor tips, factored into a shared
+    `editorTips()`/`renderTipParagraph()` pair reused byte-identically by the MetaBox tab.
+
+    All five consuming surfaces across free and premium route through
+    `sek_docs_url(DocsLinks::x())`; the base URL is changeable in one place and each slug
+    lives in exactly one `DocsLinks` method. The full-spec review (`ipd-review-full`)
+    re-affirmed every acceptance criterion MET at HEAD: every admin screen orients and
+    links onward, the editor tips tab appears only on SEK-configured post-edit screens,
+    the free plugin's hardcoded-URL sweep returns exactly one legitimate hit (the constant
+    definition) and premium returns zero, both PHPUnit suites are green (free 594
+    tests/1905 assertions/1 skipped; premium 281 tests/1382 assertions), `dist/` is
+    unchanged, and the version-guard self-deactivation code is present and unit-asserted.
+
+    The Assumption Validation Log closes with all five rows (A1-A5) **Pending-by-design**:
+    the registry centralisation (A1), drift-resistant behaviour-not-label prose (A3), the
+    version-gate (A4), the two editor-discovery surfaces (A5), and IA stability (A2) are
+    all architected and proven operational across the surfaces, but no lived rename,
+    React-UI-drift, self-deactivation, or editor-feedback event has yet exercised any of
+    them. The base URL remains the `http://localhost:4321/` local-dev placeholder; swapping
+    it to the real purchased domain before publish is an explicit pre-publish review
+    trigger that stays open at closure.
+
+    Quantitative deliverables: 13 tasks (6 implementation + 5 phase reviews + 2 closure),
+    17 progress sessions, 1 budget-counted deviation (`ipd-4-1`) against an expected 3 per
+    10 tasks. The full-spec review returned APPROVE with zero Critical/High/Medium/Low
+    findings: the dual-write sweep confirmed all five canonical phase reviews present, the
+    substrate was confirmed the single source of truth across every surface, and the two
+    deferred review triggers (base-URL swap; live self-deactivation) were recorded in
+    Appendix A as legitimate pre-publish/manual-test deferrals, not blockers.
+
+- name: string-registry-and-php-floor
+  path: .context/praxis/specs/archive/string-registry-and-php-floor
+  status: completed
+  completed: 2026-09-24
+  summary: >-
+    Six-phase reshape of the two user-facing-string registries from a
+    method-per-value class into a keyed array behind one variadic strict getter,
+    plus a rider PHP 8.2 / WP 6.7 compatibility floor. The transformation was
+    applied at two scales: Strings (108 free + 28 pro entries, i18n-constrained)
+    and DocsLinks (15 entries, no i18n) each moved from a public-static-function
+    per value to per-domain grouped array methods retrieved through
+    Strings::get('key', ...$args) / DocsLinks::get('key', ...$args) via a shared
+    ArrayRegistry strict-getter trait that throws under WP_DEBUG and logs
+    otherwise on an unknown key (never silent-empty into the 93 escaped-echo call
+    sites). Constant entries are stored as 'roleKey' => __('literal', DOMAIN);
+    the parameterized sprintf(__()) family and the _n() plural family are stored
+    as closures whose bodies keep the gettext literal inline, so make-pot still
+    extracts them and evaluation still defers past init (WP 6.7's _doing_it_wrong
+    enforcement). Keys were renamed to flat camelCase role names governed by a
+    naming-convention artefact (global key uniqueness), with a rename ledger per
+    plugin; the class names Strings and DocsLinks were retained.
+
+    Phase 1 declared the compatibility floor — Requires PHP: 8.2 and Requires at
+    least: 6.7 in both plugin main files, net-new readme.txt for both plugins
+    (Stable tag free 1.1.0 / pro 1.0.0), and reconciled the stale free Version
+    header against SEK_VERSION, closing the latent "7.4 activates and fatals"
+    gap. Phase 2 built the shared ArrayRegistry strict-getter trait, authored the
+    make-pot script and committed the first .pot baseline for both domains, and
+    wrote the role-key naming-convention doc. Phase 3 converted DocsLinks (the
+    small no-i18n pattern-setter, fieldTypeAnchor as a closure entry). Phase 4
+    reshaped the free Strings (largest slice; certified A4 — 108-key global
+    uniqueness). Phase 5 mirrored the transformation for the pro plugin
+    (section-editor-kit-pro domain, including the versionGuardNotice closure).
+    Phase 6 added a check-pot freshness guard (regenerate-to-temp + fail-on-drift
+    through make-pot's own bin/generate-pot.sh recipe), confirmed the default
+    test gate runs both PHPUnit suites unconditionally (premium under the default
+    SITE, no pro phpunit.xml), and added targeted output-text coverage for the
+    permission/notice/error message family.
+
+    Two guards protected the reshape: the .pot msgid/msgid_plural SET before/after
+    the whole Phases 3-5 reshape stayed net-zero against the Phase 2 baseline (the
+    reshape relocates literals, churning #: source-location lines, but changed no
+    extracted literal), and both PHPUnit suites stayed green at every phase gate,
+    with the strict getter as a runtime third layer. The spec ran within its
+    deviation budget (3 counted deviations across srf-2-2 make-pot flags and
+    srf-4-3 completeness-sweep test coverage). One i18n-polish coordination note
+    (make-pot audit warnings — missing translators comments and unordered
+    placeholders) was consolidated open and handed off to a future out-of-spec
+    i18n-polish task, since its byte-changing fix would desync the guarded .pot
+    baseline. The full-spec review (srf-review-full) preceded closure and closed
+    AVL row A5. Spec folder retained at
+    .context/praxis/specs/string-registry-and-php-floor (physical archive move to
+    archive/ deferred as separate housekeeping).
+
+- name: rest-security-hardening
+  path: .context/praxis/specs/archive/rest-security-hardening
+  status: completed
+  completed: 2026-09-29
+  summary: >-
+    Six-phase hardening of the sek/v1 REST surface (plus the _sek_data write path
+    and the Blade/preview render path) to marketplace-defensible standard, closing
+    all five scanner-real CVE categories a 2026-09-17 research pass identified as
+    the genuine exposure once the plugin runs on an uncontrolled fleet of sites:
+    stored XSS (the highest-priority gap — _sek_data is post meta with no
+    save-time sanitization, unlike post_content's wp_filter_post_kses), broken
+    access control on three site-wide global-section writes, unbounded per-request
+    work, a Blade view() path-traversal gap, and CSRF/output-escaping hygiene.
+    SQL injection was confirmed clean (every $wpdb call site prepared/typed/
+    literal) and rate-limiting was deliberately rejected as the wrong tool,
+    replaced entirely by input-bounding — both recorded as explicit non-goals
+    rather than gaps.
+
+    Phase 1 raised global-section create/PATCH/DELETE from edit_posts to
+    manage_options via a manageOptionsPermission() callable, leaving reads,
+    clipboard, and render-content untouched; a role matrix confirmed the React
+    editor's admin-screen flows kept working while lower roles were rejected.
+    Phase 2 built the shared, field-type-aware SectionDataSanitizer — one helper
+    recursing the section config tree by the same sections/children/tabs/repeater
+    discriminators reconcileFields uses, neutralizing each leaf per its field type
+    (wp_kses_post for wysiwyg/textarea, esc_url_raw for url/oembed, sanitize_hex_color
+    for color, sanitize_text_field default) — and wired it into all four
+    _sek_data/section_data write callsites (PostMeta::save; migrations apply/
+    apply-all; global-sections create/update), gated on the user lacking
+    unfiltered_html so administrators retain raw-HTML capability matching
+    the_content semantics. The render path (sek_text) stayed a deliberate pure
+    pass-through, preserving the earlier CF7/shortcode fix rather than
+    reintroducing render-time kses. Phase 3 bounded per-request work in place of
+    rate-limiting: a max-length cap on resolve's ids[], a validate_callback on
+    value_override, LIMITs on the clipboard and global-sections list queries, and
+    offset/batch pagination on migrations/preview and apply-all reusing the
+    usage/rebuild pattern — resolved through a three-outcome diagnostic to an
+    inert-when-absent design that bounds server-side work without any React
+    change. Phase 4 ported the classic branch's containsDangerousToken + realpath
+    traversal confinement to the default Sage/Blade view() render path (confirmed
+    live-reachable, not theoretical) and added a .yaml/.yml extension whitelist to
+    ConfigFileManager writes. Phase 5 confirmed nonce verification on the non-REST
+    admin_post handlers, documented network-level DoS as a host/edge
+    responsibility in the readme, and swept starter-kit template escaping
+    (esc_url on hrefs, hex-validated color-in-style) across the sage, starterkit,
+    and starterkit-classic themes as pedagogy backstopped by the save-time
+    sanitizer. Phase 6 ran the pre-ship verification sweep: a grep for any
+    in-codebase programmatic caller of the raised routes (none found), a walk of
+    the five-part scanner checklist, and an end-to-end Contributor/Author/Editor/
+    Admin role matrix confirming no legitimate caller regressed.
+
+    The A5 hard constraint — zero React/TypeScript changes, the hardening is
+    entirely server-side — held across the whole spec diff, independently
+    re-verified at closure. The Assumption Validation Log closed all six rows
+    (A1-A6) Confirmed: config is loadable at every write callsite (A1);
+    wp_kses_post is a sufficiently permissive allowlist while stripping script/
+    form (A2); save-time-only sanitization with no migration sweep of
+    already-stored content is acceptable for v1, mirroring the_content's
+    save-only semantics (A3, flipped from a stale Pending at the full-spec
+    review after its Phase 6 role-matrix evidence had already landed); raising
+    the three writes to manage_options breaks no legitimate caller (A4); no
+    React/TS changes were required (A5); and the Blade view() traversal exposure
+    was genuinely live-reachable before the fix, not theoretical (A6). One
+    budget-counted deviation was recorded (rsh-3-2's deliberate omission of a
+    default key on the new pagination params, required to preserve the
+    inert-when-absent wire contract) against an expected-per-10-tasks budget of
+    3; several further deviations across rsh-3-2, rsh-5-2, and rsh-6-1 were
+    pre-approved completeness findings or stale-briefing corrections, not
+    counted. Both PHPUnit suites were green at every phase boundary and at HEAD
+    (free 665 tests, premium 313 tests, fully run, not skipped).
+
+    The full-spec review (rsh-review-full) found the security substance complete,
+    coherent, and marketplace-defensible — all five CVE categories closed with a
+    landed artefact and a guarding test verified against live source, all six
+    phase reviews APPROVE, no Critical or High finding, no open coordination note
+    survived into closure — and returned REQUEST_CHANGES solely on the stale A3
+    bookkeeping row (M1), a documented non-security gating pattern carried from
+    an earlier spec's precedent. The review-fix flipped A3 to Confirmed with its
+    Phase 6 evidence cited, added the missing round-trip test for a compound
+    value_override (L1), added a docblock note on the inert offset-pagination's
+    concurrent-mutation caveat (L2), authored a new process lesson on flipping an
+    assumption's AVL row in the same task that validates it rather than deferring
+    to closure, and added a template checkpoint enforcing that going forward. The
+    spec then closed APPROVE. Spec folder retained at
+    .context/praxis/specs/rest-security-hardening (in-place, per the current
+    completed-spec convention; no archive move performed).
+
+- name: marketing-site
+  path: .context/praxis/specs/archive/marketing-site
+  status: completed
+  completed: 2026-10-02
+  summary: >-
+    Eight-phase (plus a 999 closure phase) translation, not a port, of the playground's
+    deliberately constrained static-subset website design into a standalone, deploy-ready
+    Astro 7 brochureware site at ./marketing-site, mirroring docs-site's project shape
+    (own package.json, strict tsconfig, Vitest node env, own nested git repo). The
+    playground was treated as a disposable source pulled from once and left untouched.
+    The site captures no emails, has no forms and needs no server runtime; its one
+    conversion is the first-party starter-kit ZIP, and it links out for everything else.
+
+    Phase 1 built the self-contained skeleton: the design tokens internalized as a copied
+    tokens.generated.css, a Tailwind v4 global layer, Bitter and Manrope self-hosted
+    through the Astro Fonts API (zero Google requests in the built output), a BaseLayout
+    owning the SEO head with canonical and OG URLs derived from Astro.site, the urls.ts
+    single external-URL surface, and the inherited smoke and em-dash gate widened to the
+    full brand banned-word list with an allowlist. Phase 2 lifted and hardened the
+    components: one shared native dialog lightbox replacing both checkbox hacks, a mobile
+    nav with server-rendered aria-current active-route state, astro:assets screenshots, an
+    external icon sprite, and per-component reduced-motion in place of the playground's
+    determinism.css. Phase 3 assembled four live routes (Home, Starter kit, How it works,
+    Compare) plus the Article route, with every article-referencing surface built but
+    hidden behind the single SHOW_ARTICLES flag. Phase 4 was the brand editorial pass
+    (concern-unification lead, parallel-doors CTAs, sentence case, no manufactured social
+    proof). Phase 5 added the Privacy Notice and Terms/Legal notice pages and the footer
+    identity line, with the kit licensed MIT and the GPL plugin distinction stated.
+    Phase 6 shipped the lean two-theme starter-kit ZIP: a git-ls-files-driven,
+    byte-deterministic packaging script with Sage pre-built, a kit README carrying the
+    manual wp.org plugin prerequisite, and both themes activated and verified in the
+    docker WP install. Phase 7 added inert cookieless PostHog hooks that no-op without a
+    key, hand-made OG images, a sitemap, a robots endpoint and netlify.toml. Phase 8
+    internalized docs-site's token and field-reference schema reads, then extracted
+    docs-site and marketing-site into independent nested git repos gitignored by the
+    monorepo, each proven to install and build from a fresh clone.
+
+    The spec's explicit deferrals are recorded as deferrals, not failures. Live PostHog,
+    Cloudflare, Netlify, DNS and domain wiring, plus remotes for the two nested repos, are
+    owed to a live-wiring follow-up spec, because account provisioning is a human
+    decision and the site was built so that follow-up is plumbing. The starter kit is
+    knowingly non-functional until the SEK plugin is listed on wp.org, which is the
+    plugin-directory-submission spec (AVL A6, accepted at authoring), and the kit
+    README's placeholder wp.org URL swap is carried there. The launch article is deferred
+    to a later content spec behind SHOW_ARTICLES. The full deferral record is
+    follow-up.md in the spec folder. It registers the impressum identity (a placeholder
+    contact, with no registered legal name or postal address yet) as launch-gating, and
+    the Privacy Notice's dashboard-only claims (EU region, IP capture off, retention) as
+    to be confirmed against live processor settings.
+
+    The Assumption Validation Log closed with A1 through A4 and A6 Confirmed and A5
+    closed-with-deferral. A1 (pre-built Sage renders on activation) and A2 (Fonts API
+    self-hosts cleanly) were confirmed in Phases 6 and 1, A3 (the widened banned-word
+    gate does not over-trigger) in Phase 3, and A4 (copy-by-copy token internalization)
+    at the Phase 8 review with silent copy drift accepted as a known limitation and the
+    refresh procedure documented. A5 (cookieless PostHog stores nothing on-device) reads
+    Confirmed on the code side, with the live-key re-verification closed-with-deferral
+    to follow-up.md. meta.deviation_tracking records 19 budget-counted deviations across
+    nine tasks against the plan's expectation of 6 to 8 over 21 implementation tasks;
+    the full-spec review reconciled that overrun as a counting-rule artefact (11
+    pre-approved, 5 mechanical voice-gate fixes, 3 genuine discoveries, or 5 genuine
+    once two uncounted ones are added, inside the band), and calibrated the deviation
+    template so pre-approved items no longer count.
+
+    The full-spec review (ms-review-full) returned REQUEST_CHANGES, and the human chose
+    to fix all findings. Its one High finding was an unmet acceptance criterion: three
+    shared elements (Card, ArrowLink, ContentCard) kept a 250ms hover translation under
+    prefers-reduced-motion, which phase 2's source-parity check had missed. Review-fix
+    gated them, extended the same gating to the ProductShowcase and home-hero shadow
+    cross-fades, and re-probed the rendered result as zero-duration under reduced motion.
+    It also made the SHOW_ARTICLES flag govern the sitemap filter, collapsed the maker
+    contact literal into one identity.ts export consumed by Footer, Terms and Privacy,
+    flipped A5 to its terminal state, wrote follow-up.md, flipped superseded
+    coordination notes, and fixed several stale comments. Closure gates were green at
+    HEAD: both nested repos built, type-checked and tested from fresh clones
+    (marketing-site 7 pages and 53 of 53 tests; docs-site 32 pages and 99 of 99 tests
+    with field-reference 43 of 43), the three internalized copies were diff-empty
+    against their sources, the ZIP contract held (163 entries, lean, byte-identical
+    across the committed, built and HEAD copies), the site/ tree was untouched across the
+    spec, and the root type-check, lint, test (2123 of 2123) and build all passed. Spec
+    folder retained at .context/praxis/specs/marketing-site (in-place, per the current
+    completed-spec convention; no archive move performed).
+
+- name: plugin-directory-submission
+  path: .context/praxis/specs/archive/plugin-directory-submission
+  status: completed
+  completed: 2026-10-13
+  summary: >-
+    Five delivered phases (plus the fractional 1.5, 2.5 and 4.5 phases and a Phase 998
+    closure fix) that make the free section-editor-kit plugin directory-submittable with
+    a repeatable, pro-clean release path. Phase 6, the submission runbook, was
+    superseded by the maker's decision to put the live sites and a GitHub release before
+    the wp.org submission, and is recorded below as a deliberate reordering and not as a
+    failure.
+
+    Phase 1 gated the upsell tab and GreyedOutTab out of the free bundle at compile
+    time, bundled the Manrope and Bitter fonts locally, removed the production error_log
+    calls, swept the source for forbidden patterns with justified phpcs:ignore
+    annotations, and made the main-file header authoritative. Phase 1.5 prefixed the
+    bootstrap globals while keeping the theme-facing sek() and sek_text() helpers. Phase 2
+    bundled a starter/ mini-theme read by a second ConfigLoader instance, so a real
+    theme's config always wins by construction, made classic the default render mode with
+    Sage as an opt-in, and built the confirmation-screen install that writes config and
+    an additive page template through WP_Filesystem, with an optional guarded page.php
+    edit, full reversal by a sha1-checked manifest, and degradation to instructions on a
+    read-only theme, a block theme or DISALLOW_FILE_MODS. Phase 2.5 corrected and
+    extended the docs-site pages to match. Phase 3 delivered the deterministic
+    package:free packager and the check:package release gate, whose source-parity rule
+    re-derives every first-party component of the artifact. Phase 4 rewrote readme.txt,
+    bumped Bedrock to the latest WordPress, set Tested up to from the verified version and
+    produced the SVN icon, banner and screenshots. Phase 4.5 repaired a data-loss defect in
+    the config editor: unknown keys are now kept at the top level, at field level, for
+    field types with no form, and for children handle references, with the rules
+    documented in the docs-site config-editor page. The round trip is not lossless.
+    Closure left two classes still dropped on save and documented as such: unknown keys
+    inside a field's options, validation, showWhen and adornment sub-objects (follow-up
+    item P-1), and field keys named like an editor form input, like an editor marker, or
+    containing a dot. Phase 5 added the disposable make plugin-check harness, which runs
+    Plugin Check against the packaged artifact on stock WordPress, and drove plugin_repo
+    to zero errors with 58 justified annotations (46 in includes/, 12 in starter/).
+    Phase 998 fixed the one cross-phase defect the full-spec review found: Tailwind v4's
+    automatic source detection had made the shipped admin CSS, and so the ZIP sha256,
+    depend on praxis prose under .context/ and on the nested docs and marketing repos.
+    Task pds-998-1 pinned the sources to the product, widened package:free's release-input
+    snapshot and isolated release builds from local .env files, and its review-fix added
+    the root ignore files to the watched inputs.
+
+    Phase 6 was superseded on 2026-10-13 as a maker decision at go-live creation. The
+    go-live spec absorbed the production domain swap, the readme docs links and a
+    flag-free release:free (gl-1-2), the kit README swap and kit ZIP regeneration
+    (gl-4-5), the live docs-link check (gl-7-3) and the salvaged SVN, Stable-tag and
+    prefix-rationale chapter (gl-5-2). The submission runbook and the human review loop
+    move to a future wp.org-submission spec. The first public version becomes 1.0.0
+    (go-live D7). follow-up.md in the spec folder is the deferral record, listing the
+    go-live traceability items, the future submission items and the product backlog.
+
+    The Assumption Validation Log closed in mixed states. A2, A4 and A6 read Confirmed.
+    A1 and A7 read Confirmed on the code side and closed-with-deferral on the wp.org
+    human-review dimension, and A3 was refined on PHPUnit evidence only and is
+    closed-with-deferral, because the live and human-review dimensions belong to the
+    wp.org reviewer. A5 (sites live before submission) was not validated in this spec and
+    is closed-with-deferral to go-live gl-1-2 and gl-7-3 and to the submission-time
+    precondition. meta.deviation_tracking records 6 budget-counted deviations and 14
+    sanctioned (pre-approved) ones, across 13 tasks with deviations, against about 6.6
+    expected over 22 implementation tasks.
+
+    The full-spec review returned REQUEST_CHANGES, and the maker chose to fix everything.
+    H1 (the Tailwind input-set defect) was routed to Phase 998 and the documentary
+    findings were remediated by review-fix, including terminal AVL rows, a follow-up.md
+    and re-addressed coordination notes. Phase 998 was reviewed separately and its
+    findings were fixed. At closure the gate set was green at HEAD: PHPUnit free 853
+    tests and premium 317, Vitest 2,287 tests, Playwright spot-checks free 25 passed with
+    2 skipped and premium 33 passed, the four docs-site gates, and plugin_repo with zero
+    errors. The closing free ZIP has sha256
+    2d40bc2761b73107b842c6f0905e931f5a5095422d5351391ec666c01fe61552 (411 files, 474
+    entries, version 1.2.0), which is the pre-bump baseline that go-live's version bump
+    will move. The browser spot-check gate was waived at the full-spec gate and run in the
+    Phase 998 review instead, where both screens passed. Spec folder retained at
+    .context/praxis/specs/plugin-directory-submission (in-place, per the current
+    completed-spec convention; no archive move performed).

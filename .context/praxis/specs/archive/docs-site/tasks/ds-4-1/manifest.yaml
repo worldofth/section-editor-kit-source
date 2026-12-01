@@ -1,0 +1,14 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapts generator/general.md as a manifest-schema + reproducible-recipe authoring brief (markdown/YAML only, no code): author docs-site/src/assets/screenshots/manifest.yaml (the two-way capture index) and docs-site/src/assets/screenshots/RECIPE.md (the reproducible capture procedure). The exact per-capture record schema (id / description / source{url,viewport,selector,reduced-motion} / path / consumedBy) is enumerated in the prompt from the spec's Data Models section; the draft capture set to enumerate is drawn from plan §6 + research §2 (premium admin surfaces confirmed present) at runtime."
+    - "Evaluator uses evaluator/prompt-markdown-only.md (validations: [] — the deliverable is YAML + markdown, no source to type-check/lint/test/build). Phase S adds a standalone YAML-parse check on manifest.yaml and a coverage check that every draft-set capture family is represented as a manifest entry. Phases S/P/Q always-on. Phase Po is SKIPPED with documented rationale: the manifest is project-bound docs-site content that legitimately names this project's own showcase URLs (free.sek.dev / sek.dev.tom-hopkins.com), selectors, and theme paths — those are the capture recipe's subject, not portability leakage."
+    - "Documentation uses documentation/standard.md (not deviation): the manifest schema fields and the recipe contents are well-specified by the spec Data Models + plan §6, so the generator has low latitude to diverge; a straightforward completion is expected."
+    - "Validations array is [] (confirmed: no docs-build/docs-test token applies — the manifest and recipe are additive assets not imported by any built page yet; the build does not consume them). Any YAML-parse verification is done inside the evaluator's Phase S, not as a mechanical gate."
+    - "No static context files staged: the manifest draft set (plan §6), the premium admin-surface selectors (research §2), and the record schema (spec Data Models) are read at runtime; embedding the schema field-list verbatim in the prompt is sufficient signal."
+    - "Predecessor: ds-1-1 (scaffold) only — docs-site/src/assets/ does not yet exist and must be created. The underscore-routing lesson does not apply (assets, not routed pages), but the manifest + future PNGs must live outside the routed src/content/docs/ collection; src/assets/screenshots/ is the correct home."
+    - "Models: generator=sonnet, evaluator=sonnet, documentation=haiku — matches the task's default_model: sonnet and the ds-2/ds-3 content-task convention."

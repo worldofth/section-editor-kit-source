@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md for a single-phase review, layering Phase 2 focus areas (ArrayRegistry get() behaviour + no-memoization + sek-core style parity; the .pot baseline generated-not-hand-edited from current code with correct msgid counts + _n() plural-pair extraction, checking the schema-generation-invariant lesson on srf-2-2; the naming-convention doc's six rules + authentic examples + forbidden-pattern + rename-ledger requirement) onto the three-section spine. Carries a small Phase 2-specific appendix after Section 3 for .pot-artefact verification (counts, plural pairs, idempotence)."
+    - "human-decision.md keeps the three-gate structure intact; Phase 2 has one prescribed lesson (schema-generation-invariant on srf-2-2) so the Lessons gate is more likely to carry a real recommendation than Phase 1 did."
+    - "review-fix.md adapted minimally (template is already generic). The orchestrator also passes the human-decision handoff to review-fix at dispatch so scoping is honoured from the recorded decision rather than re-asked."
+    - "documentation uses documentation/review.md (review-task variant), NOT standard.md — the context contract (review_handoff, human_decision_handoff, review_fix_handoff, task_status_intent) matches the review pipeline."

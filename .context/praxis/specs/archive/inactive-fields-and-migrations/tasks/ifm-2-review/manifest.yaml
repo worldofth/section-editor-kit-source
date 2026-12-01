@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Review prompt adapted from templates/review/phase-review.md — Phase 2 focus areas: data-layer-context-flow application in the new removeSectionLostValue context method (mutation must flow through patch / history pipeline, NOT bypass via setValues), the architectural-decision-context override of project-plan.md's wrong references (ComponentCard → ComponentBody; App → TopLevelFields) — verify the integration sites in the final diff, the Playwright spec's multi-layer assertion shape (Layer 1 UI + Layer 2 hidden-input readback), bundle-rebuild-precondition adherence in the iteration loop, the setLostValues vs removeSectionLostValue split (the two-flavours-of-lostValues-mutation distinction)."
+    - "Phase-specific appendix scoped to three Phase 2 verifications layered AFTER Section 3 (three-section spine preserved verbatim): InactiveFieldsPanel integration verification (per-section + top-level mounting confirmed at the correct sites), per-section delete history-observability trace (the new context method's patches flow through HistoryProvider), Playwright spec multi-layer audit (Layer 2 hidden-input readback present and discriminates wrapper-vs-flat shape)."
+    - "Human-decision prompt is the canonical three-gate script — code findings, lesson recommendations, template catalogue recommendations. No adaptations beyond the spec-phase substitutions."
+    - "Review-fix prompt is the canonical template — minimal adaptation."
+    - "Documentation template is review.md (review-task variant), not standard.md."

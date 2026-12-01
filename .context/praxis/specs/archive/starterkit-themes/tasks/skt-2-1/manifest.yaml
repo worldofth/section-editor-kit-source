@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/php-evaluator.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts general.md for a WordPress Settings-API surface + runtime-payload emit (PHP, no JSX): a new SEK\\Settings class registering an array option `sek_google_maps` (api_key + map_id) via register_setting/add_settings_section/add_settings_field with sanitize_text_field, surfaced as a 'Settings' submenu under sek-config; a static getter Settings::getGoogleMapsConfig(); both $cmsData emitters (MetaBox.php + AdminPages.php content-type editor) gain googleMapsKey + googleMapsMapId sourced from the getter, mirroring the existing featureFlagsUrl thread; bootstrap wired via admin_menu + admin_init."
+    - "The settings-surface SHAPE (single array option vs two options; submenu placement; Settings-API vs a filter) is the spec's open A7 design question — the recommended design is pinned as a steerable default, and the generator may deviate with rationale. This is why documentation uses deviation.md."
+    - "Evaluator adapts php-evaluator.md: php-test on BOTH suites (default make test), --testdox to confirm the new SettingsTest methods and the extended MetaBox/AdminPages data-cms emit assertions by name; browser check that a key set in Settings reaches the page's data-cms payload. Container names sek_free_php_cli / sek_premium_php_cli. Validations: [php-test, browser]."
+    - "Documentation uses deviation.md (the settings-surface design decision is a genuine choice the generator executes; expect a recorded, likely pre-approved-at-design-time deviation if the generator departs from the pinned default)."
+    - "No lessons prescribed (lessons: []). The change is free-plugin-only; the default make test still runs both suites."

@@ -1,0 +1,23 @@
+---
+// S9 — showcase Tabbed details / FAQ (starterkit). Extracted from
+// showcase-page-01 (variant-b). Cream band, left tab-rail / right panel.
+// Renders tabs -> text + wysiwyg, rendered statically with Process active.
+// Copy baked. Tokens via the importing page's playground.css; fonts via its
+// @import. Static subset only (the tab switch is flagged, not implemented).
+---
+<section class="bg-surface">
+  <div class="mx-auto grid max-w-5xl gap-10 px-8 py-24 sm:grid-cols-[14rem_1fr]">
+    <div>
+      <p class="text-[length:var(--sek-font-size-xs)] font-semibold uppercase tracking-[0.18em] text-[color:var(--sek-color-on-surface-variant)]">The detail</p>
+      <div class="mt-4 space-y-1 text-[length:var(--sek-font-size-md)]">
+        <p class="border-l-2 border-on-surface px-4 py-2 font-semibold">Process</p>
+        <p class="px-4 py-2 text-[color:var(--sek-color-on-surface-variant)]">Tech</p>
+        <p class="px-4 py-2 text-[color:var(--sek-color-on-surface-variant)]">Handover</p>
+      </div>
+    </div>
+    <div>
+      <h2 class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-xl)] font-semibold">Process</h2>
+      <p class="mt-3 text-[length:var(--sek-font-size-md)] leading-relaxed text-[color:var(--sek-color-on-surface-variant)]">How an engagement runs, from discovery to handover. We start by understanding how the site will be run, then design and build in reviewable steps, and hand over something the team can keep using.</p>
+    </div>
+  </div>
+</section>

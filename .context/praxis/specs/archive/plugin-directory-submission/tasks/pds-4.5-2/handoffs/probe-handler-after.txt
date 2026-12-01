@@ -1,0 +1,5 @@
+terminated=yes
+fields[0]={"label":"Eyebrow","handle":"eyebrow","type":"text","description":"Uppercase label above the heading","x_note":"keep me"}
+fields[2].fields[0]={"label":"Title","handle":"title","type":"text","x_inner":{"owner":"tom"}}
+parse_equal=yes
+theme_dir_removed=yes

@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/react-component.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Adapted templates/generator/react-component.md — stripped the five-touchpoint field-type checklist (not a new field type) and the wrapper-component bridging guidance (not field-type bridging). Kept hook patterns, prop interfaces, primitive-availability-check directive, and the bundle-rebuild precondition for Playwright"
+    - "Added generator/predecessor-output.md with the RankedSection/RankedResponse types, the existing sections-ranked fetch (lines 195-220 of MassMigrationPage.tsx), the current free-text input form rendering (lines 386-420), and the wcpMassMigration.nonce pattern from ifm-6-2"
+    - "Added generator/integration-sites.md naming the Radix Select primitive (src/components/ui/select.tsx — already in use in MigrationPathField via ifm-4-1 Plan B Deviation), the portal-container threading discipline (lesson portal-container-radix weight 2), and the test fixture pattern"
+    - "Evaluator adapted from templates/evaluator/prompt.md — kept Playwright-Dispatch Variant, bundle-rebuild precondition (weight 5), and portal-container audit; stripped php-test (no PHP changes)"
+    - "Documentation is standard variant — the task has few runtime-discovery surfaces (UX decisions for content-type-scope fallback and is_global filtering are pre-pinned in the prompt)"

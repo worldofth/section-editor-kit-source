@@ -1,0 +1,26 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/skill-implementation.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapts skill-implementation.md to register the framework and wire the host dispatch
+       skill: append a ### frontend entry to .frameworks/README.md (mirroring the ### brand entry) and
+       create .claude/skills/frontend/SKILL.md (mirroring the brand three-section dispatcher: Dispatch /
+       Empty Arg / Unknown Route). The prescribed lesson deterministic-dispatch-vs-dynamic-execution is
+       embedded: keep the deterministic .claude/skills/ dispatch surface distinct from the dynamic route
+       execution it triggers. Carries a predecessor-artefact existence check (ls .frameworks/frontend/
+       routes.md, authored by fr-1-1) before writing the registry Routes-index link."
+    - "Evaluator adapts prompt-markdown-only.md. validations: []. Always-on Phases S / P / Q, plus the
+       predecessor-artefact existence check (the registry link target). Phase Po is SKIPPED with
+       documented rationale: the host dispatch skill under .claude/skills/frontend/ and the
+       .frameworks/README.md registry entry are project-local host infrastructure mirroring the sibling
+       dispatch skills — portability is not their contract and three-layered-portability-discipline is
+       not prescribed on this task."
+    - "Documentation is standard.md: the deliverables mirror existing sibling registry + dispatch-skill
+       files with no design latitude the generator resolves."
+    - "Cross-task ordering note: fr-1-2's registry entry links to .frameworks/frontend/routes.md
+       (authored by fr-1-1), but both tasks carry dependencies: []. Sequential work-next execution
+       (phase-then-position) runs fr-1-1 before fr-1-2, so ordering holds; the existence check is the
+       safety net if the order is ever perturbed."

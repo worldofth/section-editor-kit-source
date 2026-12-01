@@ -1,0 +1,21 @@
+# Task Creation Result: dvr-1-review
+
+## Task overview
+
+`dvr-1-review` is the Phase 1 ("Prevention foundations") review. It reviews the two implementation tasks of the phase — `dvr-1-1` (the `voice-rulebook.md` digest, R6) and `dvr-1-2` (the prevention wiring across three praxis templates, R7) — and runs the review pipeline: an opus review step produces a three-section report, a main-thread human-decision step gates on it, a conditional review-fix step remediates approved findings, and a documentation step records the outcome and advances the phase. It exists because Phase 1's deliverables are the root-cause fix for the whole spec (the missing voice wiring), and their fidelity/completeness cannot be certified without an independent review before Phase 3's content remediation depends on them.
+
+## Template catalogue patterns referenced
+
+`review/prompt.md` adapts `templates/review/phase-review.md` for a single-phase, markdown/YAML-only review. The three-section spine (Code Findings / Lesson Recommendations / Template Catalogue Recommendations) and the four pre-spine headers are preserved verbatim per the template's non-negotiable spine rule; phase-specific focus areas (rulebook fidelity, prevention-wiring correctness, the two-level `spec-assumption-verification`, the `content-phase-review.md`-untouched negative, self-conformance) are layered onto the base analysis dimensions and routed into the appropriate spine sections rather than flattening the spine. The Validation Results table is marked N/A because Phase 1 has no code gate. A single Phase-1-Specific appendix ("Prevention-Wiring Verification") lands after Section 3 and before the Recommendation, following the template's appendices-do-not-compete-with-the-spine rule. `review/human-decision.md` adapts `templates/review/human-decision.md` with the three-gate structure intact. `review/review-fix.md` adapts `templates/review/review-fix.md` minimally and carries the semantic-drift compensation (honour the recorded human-decision scope, do not re-ask). `documentation/prompt.md` adapts `templates/documentation/review.md`.
+
+## Validations rationale
+
+The `validations` array is empty. A review task produces a report, not code; its verification is the human-decision gate, not an automated check. Phase 1's deliverables are markdown/YAML with no code gate, so the review's own greppable evidence (Appendix A) substitutes for a Validation Results run, and the review prompt is explicit that `docs-build`/`docs-test` are NOT run here (they gate Phases 2-4).
+
+## Prompt design choices
+
+The review prompt is optimised to prevent the two recurring review failure modes the templates warn about: spine erosion (it restates the spine as non-negotiable, keeps empty sections with their headings, and routes phase-specific items into spine sections or the appendix rather than as competing top-level sections) and honest N/A handling (it directs the reviewer to mark the Validation Results table N/A with a reason rather than fabricating a pass or omitting it). It makes the load-bearing Phase-1 checks concrete and greppable so the review is replayable: rulebook fidelity reconciled against `voice.yaml`, the second level of `spec-assumption-verification` (the runtime re-read instruction) treated as a findable requirement, the truthfulness-pin-survives check, and the `content-phase-review.md`-untouched negative. No static context files were created — the review reads the phase's handoffs, sessions, and the live deliverables directly per the base template's Context Loading Procedure.
+
+## Concerns and risks
+
+The main risk is that a reviewer treats the two-level `spec-assumption-verification` as satisfied by level one alone (the templates naming `voice.yaml`) and misses that the runtime re-read instruction is the load-bearing half; the prompt calls this out explicitly in both the focus areas and the appendix. A second risk is spine erosion on a markdown-only phase where it can feel natural to collapse into a single findings list; the prompt's spine emphasis mitigates this. The review-fix step's known template-vs-pipeline scoping drift is compensated by the explicit "honour the human-decision handoff, do not re-ask" instruction. No predecessor gap: the review runs after both implementation tasks land, and its Context Loading reads their handoffs and sessions.

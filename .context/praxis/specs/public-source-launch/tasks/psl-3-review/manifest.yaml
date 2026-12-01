@@ -1,0 +1,20 @@
+task_id: psl-3-review
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md is a spine-preserving overlay on phase-review.md (the psl-1-review/psl-2-review shape): the three-section spine, pre-spine headers, Observations and output scaffold are deferred to the base template. Phase 3 focus areas: every gate re-run; the published asset reproduced from the release commit and compared by sha256 with served bytes; the channel contract by content plus an independent Plugin Check planted control; gate scope with unread-class probes; the updater against core's installed source and a re-run of the live install; update.json determinism and validator parity; mirror-versus-asset parity; the release chapter against psl-3-6's record (lesson runbook-corrections-follow-the-record); the version gate; the Yoast bridge live; Pro unaffected; records, diagrams, AVL, notes, budget."
+    - "Out-of-pipeline-commit sweep with prefix psl, per repo: monorepo and docs-site (psl-3-5's changelog commit)."
+    - "Coordination notes from the register at authoring (2026-11-26, rg -n 'COORDINATION-NOTE \\((open|closed)'): open notes addressed to psl-4-1, psl-4-2, psl-5-1 and psl-6-4, plus [psl-2-review → psl-3 task creation] (the Yoast bridge; psl-3-4a created to close it). Possible Phase 3 notes named as candidates to disposition if they exist; no expected state hard-coded."
+    - "Two appendices after Section 3 under one Phase 3-Specific Analyses header: A, Phase 3 closure under the AC Domain Rule (the goal; the five Channel builds and the updater requirements; acceptance criteria 3, re-judged now that the wporg build exists, and 4; the Testing Strategy's Phase 3 items); B, every public fact of the 1.0.1 release with today's probe."
+    - "Decided scope listed (four items), including the task-creation decisions recorded in the Phase 3 manifests (requiredPaths turned on by psl-3-4; free-owned vendor-tree; psl-3-3's fixture; psl-3-4's wider chapter sweep; deterministic update.json; psl-3-4a inserted; validations widened on psl-3-1 and psl-3-5)."
+    - "Sign-off points: A4's wording; Tested up to (hand-off or a 1.0.2); the Yoast plugin handle; readiness for Phase 4 (a hold creates fractional phase 3.5 gating psl-4-1). A defect in the published 1.0.1 is task-creating (1.0.2), never an edit to the release; review-fix states this as its first remediation note."
+    - "Section 2/3 considerations seeded: a successor-turns-on gate entry facet; a deterministic last_updated in rehearsed assets; inserted-task routing for a note addressed to task creation; channel-aware gates in node-build-script.md; a repeat-release note for irreversible-operation-pipeline.yaml; the verifier's live-install pattern."
+    - "human-decision.md keeps the three-gate structure, asks inline as plain text (no question-picker tool, per user preference), states the default REQUEST_CHANGES with opt-outs, and carries the routing rule for file-changing or task-creating sign-off answers."
+    - "Models: review=opus, human-decision=(main thread), review-fix=opus, documentation=sonnet (register work). Validations [] (review convention)."
+    - "Round-1 fixes (task-creation-review-1.md, maker: fix all): L2 the release-commit reproduction pathspec is Block F's inputs array plus scripts/build-update-json.mjs."
+    - "Round-2 fixes (task-creation-review-2.md, maker: fix all): R2-L8 notes addressed to psl-3-review (template lines, stale chapter paths, psl-3-6 carry-forwards) named as expected and dispositioned in Section 3 or Section 1; the documentation step closes them."

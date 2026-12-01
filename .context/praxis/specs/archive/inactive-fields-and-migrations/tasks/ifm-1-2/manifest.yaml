@@ -1,0 +1,10 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapted from generator/general.md — pure TS + PHP utility pair, new modules in src/lib/migrations/ and site/.../includes/Migrations/. No React. The pair is the first cross-source-parity surface in the spec; later phases' parity-cases.json fixture (Phase 5) depends on this utility producing byte-identical output across both languages."
+    - "Evaluator includes both `test` (Vitest for TS path util) and `php-test` (PHPUnit for PHP mirror) to catch TS/PHP drift here, before the Phase 5 fixture-driven parity layer codifies it."
+    - "No browser validations — pure pure-function utilities, no UI surface, no Node CLI."

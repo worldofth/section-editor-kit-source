@@ -1,0 +1,60 @@
+/**
+ * SEK admin-chrome — free plugin.
+ *
+ * Static stylesheet (NOT Vite-built) enqueued only on plain PHP-rendered SEK
+ * admin pages that carry no .sek-editor React root (Sections list, Content
+ * Types list, and the config-editor page). Enqueue gating IS the scoping
+ * mechanism — see AssetLoader::enqueueAdminChrome() and the
+ * admin_enqueue_scripts callback in section-editor-kit.php — so a plain
+ * `.wrap` selector is sufficient here; no body-class machinery is needed.
+ *
+ * Paired file: section-editor-kit-pro/assets/admin-chrome.css. Kept
+ * byte-similar where the rules are the same; the pro file additionally
+ * references `var(--sek-color-*)` instead of literal hex (see its own header
+ * comment for why the two files diverge on that one axis).
+ *
+ * Colour values here are literal hex, each with a provenance comment naming
+ * the `--sek-color-*` token it mirrors (from src/styles/tokens.generated.css).
+ * This file is enqueued on screens where the token layer is NOT guaranteed
+ * to be loaded — the Sections list and Content Types list pages mount no
+ * React root and, on a free-only install, load no Tailwind/tokens CSS at
+ * all. Using literal hex means the same rules render correctly whether or
+ * not tokens.generated.css happens to be present (e.g. via a premium-plugin
+ * island's CSS fallback on a shared screen), rather than depending on it.
+ */
+
+/* Bitter 500 page titles — every SEK admin screen. Fallback stack keeps the
+   title legible if Google Fonts is unreachable (display: swap already covers
+   the loading flash; this covers a hard network failure). */
+.wrap > h1 {
+    font-family: Bitter, Georgia, serif;
+    font-weight: 500;
+}
+
+/* Functional-register body touch — light, not a wp-admin takeover.
+   WordPress's own list-table / form-table / button chrome is left alone;
+   only plain-text links, muted description copy, and the one notice type
+   SEK actually emits get a brand accent. */
+
+/* Link colour to the brand green identity colour. Anchors styled as buttons
+   (.button, .page-title-action) are excluded — those keep WP's own button
+   chrome untouched. */
+.wrap a:not(.button):not(.page-title-action) {
+    color: #486455; /* --sek-color-primary */
+}
+
+/* Muted description text (form-table field descriptions, empty-state copy)
+   to a warm grey instead of WP's cool default grey. */
+.wrap .description,
+.wrap p.description {
+    color: #7D7669; /* --sek-color-outline */
+}
+
+/* SEK only ever emits notice-success / notice-error on these screens (never
+   notice-info/blue — verified against every admin_notices call site in this
+   plugin). WP's stock success green (#00a32a) is close to but not the brand
+   green; retint the accent so it reads as ours. notice-error is left at WP's
+   stock red — it already satisfies "error red only for consequence" as-is. */
+.wrap .notice-success {
+    border-left-color: #486455; /* --sek-color-primary */
+}

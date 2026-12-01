@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/skill-implementation.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapted from skill-implementation.md for YAML/markdown content authoring — same shape as disc-2-1 and disc-2-2 (spec-assumption-verification layer 1, three-layered-portability-discipline layer 1, acceptance-criteria + two-pass-acceptance-audit for enumerable contract). Predecessor Output section now references both disc-2-1 and disc-2-2 at runtime so the generator reads actual schema state rather than pre-hardcoded assumptions. The cx-journey framework receives an explicit facilitator-notes-depth directive reflecting the plan's guidance that the user has UX/CX background and this framework can push deeper than the others."
+    - "Evaluator uses prompt-markdown-only.md — six-phase shape (Structural, Pattern-Parity, Portability Grep, Source-Citation Spot-Check, Two-Pass Acceptance Audit, Qualitative). Pattern-Parity's cross-category schema-parity check compares Category 3 index.yaml shape against both Category 1 and Category 2 (consistency confirmed across three categories is stronger signal than one, and catches drift disc-2-2 might have introduced that neither the disc-2-2 evaluator nor the Category 1 reference caught in isolation)."
+    - "Static context file generator/category-3-specification.md encodes per-framework coverage maps for ideal-client (psychographic-profile, jobs-context, anti-client), empathy-map (Dave Gray's six quadrants: think-feel, see, hear, say-and-do, pains, gains), and cx-journey (six canonical stages from awareness to advocacy). Primary source lists draw on Bryan Harris / Lincoln Murphy / Ulwick for ICP; Dave Gray's 'Gamestorming' for empathy-map; Adam Richardson / Nielsen Norman Group / Bodine & Manning for cx-journey. The cx-journey section notes the deeper-facilitator-notes directive."
+    - "Static context file generator/context-references.md lists runtime reads: spec, plan, research artefact, praxis pattern sources, four prescribed lesson files, handoff templates. Handoff template paths named explicitly per phase-1 review recommendation."

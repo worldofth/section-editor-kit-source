@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/skill-implementation.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Evaluator uses markdown-only variant — validations array is empty; deliverable is a single SKILL.md markdown file."
+    - "Evaluator Phase Po is skipped with documented rationale — deliverable is praxis-framework content authored AT this project FOR this project's discovery framework workflow."
+    - "Evaluator Phase S extended with discovery-framework-v2-specific structural sub-checks: three phase gates (not four), four Elements (not five), no `## Per-Framework Facilitator Notes` section, no category-conditional branching, no `skip-with-reason` or `skip-log` content, no multi-framework session shape under Element 4."
+    - "Generator prompt embeds the conversational-vs-autonomous lesson inline — the SKILL must run conversational facilitation in the main thread, not spawn subagents."
+    - "generator/context-references.md provides the static reading list (v1 reference SKILLs, spec, communication-style, sample framework definition, sample question index)."

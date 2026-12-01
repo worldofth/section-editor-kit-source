@@ -1,0 +1,18 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md is a spine-preserving overlay on phase-review.md: the three-section spine and output scaffold are deferred to the base template; Phase-2 focus areas (default-flip residue + sequential Playwright re-run, renderPage fork documentation, installer safety with a throwaway-theme spot-run, demo scoping/back-compat, admin security + strings, Plugin Check third run, full gate set, coordination notes recorded as found) plus TWO appendices after Section 3: A First-Run Acceptance Closure (AC 3 clauses a-e under the AC Domain Rule, the reviewer re-running the core browser steps, AVL A1-A4 check) and B renderPage <-> theme-loop contract parity."
+    - "Five task-creation maker decisions (sek.yml; renderPage over render(); preview page-template resolution; no accessor; no starter menu + marker-value scoping) listed as decided scope so the reviewer judges implementation, not the decision."
+    - "Sign-off points: A4 aesthetic (the maker views screenshots), A3 page.php keep vs template-only, child-theme handling, docs-site notes scheduling."
+    - "human-decision.md keeps the three-gate structure; asks inline (no question-picker tool) per user preference; pre-lists likely lesson (delegate-target contract reading at plan time; narrower visited-set sharpening; wp_insert_post page_template) and catalogue (frozen-baseline carry check; state-bracketed live-install matrix) candidates."
+    - "review-fix.md honours the human-decision scope; replace-not-workaround notes per finding class incl. A4 restyle, template-only removal (refactors-replace), child-theme blocker, docs-site via Task Creation Path only."
+    - "Coordination notes listed from the register at authoring time (Step 3r rule): 8 open Phase-1 notes; Phase-2 notes phrased as expected-but-record-as-found (none exist yet at authoring)."
+    - "documentation uses documentation/review.md; on pass advances current_phase to 3, expects pds-3-1 (or a 2.5 fractional task first); re-carries notes as literal line-start tokens (not numbered lists); diagram first-run-install-flow.md re-evaluated if review-fix touched code."
+    - "Models: review=opus, human-decision=(main thread), review-fix=opus, documentation=haiku. Validations [] (review convention)."
+    - "Post-review (fix all): derived pre-phase base commit (L10); Appendix B empty-preview row (M4b); Decision 2 lesson candidate added."
+    - "Second post-review (fix all): $BASE re-derived per Bash call (N6)."

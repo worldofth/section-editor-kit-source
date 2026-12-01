@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Review prompt mirrors the approved sba-4/5/6 adaptation shape: read-the-base-template-first (template wins on structure, prompt wins on what to examine); three-section spine and pre-spine headers untouched; five phase-specific focus areas (voice-register fidelity via independent re-judgement, sweep/rewrite-table completeness, wire-contract containment, four-surface test-lockstep integrity, truthfulness of recovery claims); four appendices under '## Phase 7-Specific Analyses' after Section 3 (A independent voice spot-read + code-level truthfulness check, B independent violation re-sweep over all ten stores, C containment reconciliation incl. key-rename map and Phase-8 observation handoffs, D phase-exit gate set byte-mirroring sba-6-review's table with the FULL Playwright dispatch as the phase's exit proof)."
+    - "The phase's distinctive risk is a qualitative gate judged by one model instance: Appendix A re-judges a stratified sample of rewrite-table rows directly against voice.yaml/rules.json rather than re-reading the sba-7-2 evaluator's verdicts, and spot-checks one 'nothing is lost' recovery claim against the actual data path."
+    - "Section 3 leads carry the standing Phase 5 Skips (agent-browser-visual evaluator variant, mapping-table note — prior-Skip acknowledgement + new-evidence delta required); fresh candidate at assessment level: a generator/voice-rewrite.md copywriting pattern (single instance this phase, below codification threshold — catalogue-note at most). Section 2 leads: wire-contract-exemption discipline, glyph-vs-prose punctuation discriminator, sweep-table-in-handoff application quality."
+    - "review-fix restates the standing semantic-drift compensation (scope arrives decided via the human-decision handoff; do not re-ask) and pins copy-fix disciplines: register fixes cite the violated ddp/rule, terminology fixes re-run the family sweeps, e2e-asserted string fixes rebuild bundles and re-dispatch the affected specs."
+    - "Documentation uses the review variant with pass-path routing to current_phase 8 / next_task sba-8-1; no assumption row closes in Phase 7 (A6/A7 are Phase 8 instruments) — the overlay guards against over-claiming the spec's voice acceptance criterion (maker approval lands at Phase 8)."

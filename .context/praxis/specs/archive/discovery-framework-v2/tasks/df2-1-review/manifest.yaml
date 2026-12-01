@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Phase-review prompt preserves the three-section spine verbatim (Code Findings / Lesson Recommendations / Template Catalogue Recommendations) and layers Phase 1-specific verifications as a `## Phase 1-Specific Analyses` appendix after Section 3 — covering Four-Element Contract conformance, deliberate-deletion sweep verification, single-framework scope discipline, lazy-context-loading commitment, and Acceptance-Criteria-A1-supporting-evidence assessment."
+    - "Human-decision prompt is structurally unchanged from the template — three decision gates (code findings, lessons, template catalogue) presented sequentially."
+    - "Review-fix prompt is structurally unchanged from the template — generic remediation flow honouring human-decision scoping."
+    - "Documentation prompt adapts review.md to capture Phase 1 closure (mark df2-1-review passed; mark Phase 1 complete; advance current_phase to 2; set next_task to df2-2-1)."

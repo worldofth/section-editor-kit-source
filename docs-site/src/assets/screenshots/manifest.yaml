@@ -1,0 +1,670 @@
+# Screenshot capture manifest: SEK docs site
+#
+# Schema: see RECIPE.md ("Manifest schema" section) for the authoritative field-by-field
+# description and the convention for adding a new record. Summary:
+#
+#   captures:
+#     - id: kebab-case-stable-identifier
+#       description: plain-text description of what the image shows
+#       source:
+#         url: exact page URL the shot is taken from
+#         viewport: WIDTHxHEIGHT, e.g. "1920x1080"
+#         selector: CSS selector the capture is scoped to, or the literal string "full"
+#         reducedMotion: true            # always true: see the determinism rule in RECIPE.md
+#       path: on-disk PNG path, relative to the repo root
+#             (repo root = the monorepo working-tree root, not this standalone docs-site
+#             repo; recapture runs from the monorepo, where the WP Docker stack lives)
+#       consumedBy: [list of docs content routes that embed this capture]
+#
+# ds-4-2 ran the first capture pass against this list (21 of 23 records captured, 2
+# deferred). ds-9.5-4 discharged both deferrals and topped up a data-empty capture: all
+# 23 records now have a captured non-empty PNG at their `path`, and none is deferred.
+# See the ds-9.5-4 validation-evidence log for the seed/capture/revert detail behind
+# editor-inactive-fields-panel, premium-global-sections-list, and the re-populated
+# premium-section-usage-list.
+# ds-10-3 added 2 records for global-sections content depth: premium-global-section-edit-nested
+# (a global section composed of 2 nested sections) and editor-global-section-field (the
+# global-section field selected and rendering in a page). Both captured non-empty; 25
+# records total, none deferred. See ds-10-3's validation-evidence for the seed/capture/revert
+# detail (a temporary theme global.yaml, one seeded global-sections row, one seeded page,
+# all reverted after capture).
+# ds-10-5 ran a recapture pass: agent-browser's `screenshot` command has no native CSS-selector
+# scoping (only `--full` full-page or a plain viewport shot, confirmed via `agent-browser
+# screenshot --help`), so a "recrop" here means a viewport (non-full) capture that is then
+# pixel-cropped to a `get box <selector>` bounding rect via a small PIL helper: a real,
+# reproducible crop to the named selector, not a native browser feature. Recropped 15 records
+# (2 MANDATORY: premium-section-usage-list, premium-mass-migration-admin; 13 more from the
+# fixed candidate set), fixed the editor-inactive-fields-panel selector-field discrepancy (no
+# re-capture needed: the committed PNG was already an artifact-free focused-viewport shot),
+# and added 1 new record (editor-add-section-clipboard). 26 records total, none deferred. See
+# ds-10-5's generator handoff for the full disposition table and per-shot capture evidence.
+# `selector: viewport` (new literal, distinct from `full`) marks a non-full-page capture that
+# was manually cropped/positioned to frame the described UI region without a single driving
+# CSS selector (e.g. dead-space trims on an admin list page). Records whose selector names an
+# actual CSS selector were cropped to that selector's live bounding box.
+# ds-10-review recropped the last 2 `selector: full` admin captures flagged as too-broad
+# (L2): premium-global-section-edit-nested → `.sek-editor` box crop; editor-global-section-field
+# → left-editor-column viewport crop (its `.sek-editor` root is a split editor+preview pane).
+# Both fixtures were re-seeded and reverted per fixture-isolation-for-round-trip-tests (their
+# ids updated above). 26 records total, none deferred. The 4 remaining `selector: full` entries
+# (editor-empty-state, premium-global-sections-list, frontend-render-free-hero,
+# frontend-render-premium-cta) are legitimately full-surface captures.
+# `consumedBy` entries pointing at pages that don't exist yet are intentional best-guesses
+# for pages the content phases (ds-5-1/ds-6-1/ds-7-1/ds-8-1) will author; keep them current
+# when a later phase actually wires a shot into a page (see RECIPE.md's consumedBy
+# convention).
+# ds-11-2 added 3 records depicting the Mass Migration admin surface with real migration
+# targets in view: premium-mass-migration-scope-and-preview (scope picker + populated
+# preview diff + per-row action buttons), premium-mass-migration-per-row-actions (the
+# Manually Edit inline editor open), and premium-mass-migration-apply-all-result (the
+# Apply All processed/failed outcome banner). The pre-existing premium-mass-migration-admin
+# overview shot is unchanged. All 3 captured non-empty against a throwaway seeded scenario
+# (fixtures reverted after capture, see the ds-11-2 generator handoff for the seed/capture/
+# revert evidence log). 29 records total, none deferred.
+# pds-4-3 (plugin-directory-submission, 2026-10-06) added 1 record:
+# first-run-install-confirmation (the first-run "Install demo sections" confirmation screen,
+# before Confirm). Captured on the free stack with a throwaway seed and full revert: the stock
+# classic theme twentytwentyone was installed and activated for the run (the committed
+# starterkit-classic theme is configured, so it never offers the install), the demo install was
+# confirmed after the capture for that task's wp.org screenshots, then removed with Remove demo
+# install, starterkit-classic re-activated and twentytwentyone deleted (it was absent before); a
+# before/after state dump diffed identical. See the pds-4-3 generator handoff for the evidence
+# log. 30 records total, none deferred.
+
+captures:
+  # ---------------------------------------------------------------------------------
+  # Editor states
+  # ---------------------------------------------------------------------------------
+  - id: editor-empty-state
+    description: >-
+      A brand-new page opened in the SEK editor before any section has been added:
+      the empty state with only the "add first section" affordance visible.
+    source:
+      url: "https://free.sek.dev.tom-hopkins.com/wp/wp-admin/post-new.php?post_type=page"
+      viewport: "1920x1080"
+      selector: full
+      reducedMotion: true
+    path: docs-site/src/assets/screenshots/editor-empty-state.png
+    consumedBy:
+      - getting-started/your-first-section
+
+  - id: editor-section-list-populated
+    description: >-
+      The SEK editor's section list with several configured sections stacked in
+      order, collapsed to their title rows.
+    source:
+      url: "https://sek.dev.tom-hopkins.com/wp/wp-admin/post.php?post=4&action=edit"
+      viewport: "1920x1080"
+      # ds-10-5 recrop: cropped to the editor form pane
+      # (`.sek-editor--preview-active > div:first-child`), excluding the WP admin
+      # sidebar/topbar and the unrelated live-preview pane that dwarfed the section
+      # list in the original full-page capture.
+      selector: ".sek-editor--preview-active > div:first-child"
+      reducedMotion: true
+    path: docs-site/src/assets/screenshots/editor-section-list-populated.png
+    consumedBy:
+      - editing/composing-pages
+      - core-concepts/sections-and-fields
+
+  - id: editor-section-expanded-fields
+    description: >-
+      A single section card expanded in the editor, showing its field-editing form
+      with several fields visible.
+    source:
+      url: "https://sek.dev.tom-hopkins.com/wp/wp-admin/post.php?post=4&action=edit"
+      viewport: "1920x1080"
+      # ds-10-5 recrop: cropped to the editor form pane (same selector as
+      # editor-section-list-populated). The original full-page capture stitched
+      # 2844px of scroll height for a shot whose point is the first few fields;
+      # this is a single-viewport crop showing the Hero card's opening fields.
+      selector: ".sek-editor--preview-active > div:first-child"
+      reducedMotion: true
+    path: docs-site/src/assets/screenshots/editor-section-expanded-fields.png
+    consumedBy:
+      - editing/composing-pages
+      - editing/editing-values
+
+  - id: editor-drag-handle-reorder
+    description: >-
+      A section card mid-drag by its drag handle, showing the reorder affordance
+      and drop-target indicator among the other sections.
+    source:
+      url: "https://sek.dev.tom-hopkins.com/wp/wp-admin/post.php?post=4&action=edit"
+      viewport: "1920x1080"
+      # ds-10-5 recrop: cropped to the editor form pane. Captured mid-drag via
+      # agent-browser mouse down/move on the dnd-kit drag-handle div
+      # (`.cursor-grab`), screenshotted while the pointer was held, then the drag
+      # was cancelled (Escape + mouse up): no reorder was persisted.
+      selector: ".sek-editor--preview-active > div:first-child"
+      reducedMotion: true
+    path: docs-site/src/assets/screenshots/editor-drag-handle-reorder.png
+    consumedBy:
+      - editing/composing-pages
+
+  - id: editor-duplicate-remove-confirm
+    description: >-
+      The inline confirm/cancel affordance a section card's Remove action swaps
+      to in place of its normal action icons (the duplicate action's confirm
+      follows the same inline pattern without a destructive warning).
+    source:
+      url: "https://sek.dev.tom-hopkins.com/wp/wp-admin/post.php?post=4&action=edit"
+      viewport: "1920x1080"
+      # ds-10-5 recrop: cropped to the editor form pane. Description corrected:
+      # this is an inline check/cancel swap on the section's own row, not a
+      # separate modal dialog (verified against the live interaction).
+      selector: ".sek-editor--preview-active > div:first-child"
+      reducedMotion: true
+    path: docs-site/src/assets/screenshots/editor-duplicate-remove-confirm.png
+    consumedBy:
+      - editing/composing-pages
+
+  - id: editor-add-section-picker
+    description: >-
+      The add-section picker opened from the editor, listing the available section
+      types to insert.
+    source:
+      url: "https://sek.dev.tom-hopkins.com/wp/wp-admin/post.php?post=4&action=edit"
+      viewport: "1920x1080"
+      # ds-10-5 recrop: cropped to the modal dialog element (Radix Dialog content,
+      # `role=dialog` + `data-state=open`), keeping a small margin of the dimmed
+      # backdrop so the shot still reads as an overlay rather than a full page.
+      selector: "[role=dialog][data-state=open]"
+      reducedMotion: true
+    path: docs-site/src/assets/screenshots/editor-add-section-picker.png
+    consumedBy:
+      - editing/composing-pages
+      - getting-started/your-first-section
+
+  # ---------------------------------------------------------------------------------
+  # Nesting (children / tabs / repeater in the editor)
+  # ---------------------------------------------------------------------------------
+  - id: editor-nesting-children
+    description: >-
+      The Team section's `children` field ("Members") expanded in the editor,
+      showing three nested "Team Member" sub-instances with their own
+      duplicate/copy/remove controls and an "Add Team Member" control.
+    source:
+      url: "https://sek.dev.tom-hopkins.com/wp/wp-admin/post.php?post=4&action=edit"
+      viewport: "1920x1080"
+      # ds-10-5 recrop: form-pane region (`.sek-editor--preview-active >
+      # div:first-child`), manually scrolled/trimmed to frame the Team section's
+      # expanded Members field rather than the whole scrollable form + unrelated
+      # live-preview pane.
+      selector: ".sek-editor--preview-active > div:first-child"
+      reducedMotion: true
+    path: docs-site/src/assets/screenshots/editor-nesting-children.png
+    consumedBy:
+      - defining-sections/field-types
+      - reference/field-types-catalogue
+
+  - id: editor-nesting-tabs
+    description: >-
+      The FAQ section's `tabs` field ("Detail Tabs") expanded in the editor,
+      showing the Process/Tech/Handover tab strip and the active tab's nested
+      Heading/Body fields.
+    source:
+      url: "https://sek.dev.tom-hopkins.com/wp/wp-admin/post.php?post=4&action=edit"
+      viewport: "1920x1080"
+      # ds-10-5 recrop: form-pane region, manually scrolled/trimmed to frame the
+      # FAQ section's expanded Detail Tabs field.
+      selector: ".sek-editor--preview-active > div:first-child"
+      reducedMotion: true
+    path: docs-site/src/assets/screenshots/editor-nesting-tabs.png
+    consumedBy:
+      - defining-sections/field-types
+      - reference/field-types-catalogue
+
+  - id: editor-nesting-repeater
+    description: >-
+      The Feature Highlights section's `repeater` field ("Features") expanded in
+      the editor, showing two rows with their remove-row controls and the
+      "Add Entry" add-row control.
+    source:
+      url: "https://sek.dev.tom-hopkins.com/wp/wp-admin/post.php?post=4&action=edit"
+      viewport: "1920x1080"
+      # ds-10-5 recrop: form-pane region, manually scrolled/trimmed to frame the
+      # tail of the Features repeater (rows + Add Entry) rather than the whole
+      # scrollable form + unrelated live-preview pane.
+      selector: ".sek-editor--preview-active > div:first-child"
+      reducedMotion: true
+    path: docs-site/src/assets/screenshots/editor-nesting-repeater.png
+    consumedBy:
+      - defining-sections/field-types
+      - reference/field-types-catalogue
+
+  # ---------------------------------------------------------------------------------
+  # Field UX: representative set (topped up per-type by ds-6-1/ds-8-1; see RECIPE.md)
+  # ---------------------------------------------------------------------------------
+  - id: field-ux-post-object
+    description: >-
+      The `post-object` field's search-and-select picker in the editor, representing
+      the relational/compound field types.
+    source:
+      url: "https://sek.dev.tom-hopkins.com/wp/wp-admin/post.php?post=4&action=edit"
+      viewport: "1920x1080"
+      # ds-10-5 recrop: form-pane region, framing the Related Articles section's
+      # Entry 1 Post field mid-search (typed "config", showing the autocomplete
+      # dropdown) instead of the whole page + unrelated live-preview pane.
+      selector: ".sek-editor--preview-active > div:first-child"
+      reducedMotion: true
+    path: docs-site/src/assets/screenshots/field-ux-post-object.png
+    consumedBy:
+      # reference/field-types/post-object never existed (ds-9.5-6 reconciliation): the
+      # only reference field-types page is reference/field-types-catalogue.mdx.
+      - reference/field-types-catalogue
+
+  - id: field-ux-wysiwyg
+    description: >-
+      The `wysiwyg` field with its Visual tab active in the editor, representing the
+      rich-text field types.
+    source:
+      url: "https://sek.dev.tom-hopkins.com/wp/wp-admin/post.php?post=4&action=edit"
+      viewport: "1920x1080"
+      # ds-10-5 recrop: form-pane region, framing the Hero section's Intro
+      # wysiwyg field and its Visual/Code toolbar instead of the whole page +
+      # unrelated live-preview pane.
+      selector: ".sek-editor--preview-active > div:first-child"
+      reducedMotion: true
+    path: docs-site/src/assets/screenshots/field-ux-wysiwyg.png
+    consumedBy:
+      # reference/field-types/wysiwyg never existed (ds-9.5-6 reconciliation): the
+      # only reference field-types page is reference/field-types-catalogue.mdx.
+      - reference/field-types-catalogue
+
+  - id: field-ux-select
+    description: >-
+      The `select` field with its dropdown open in the editor (Hero section's
+      Primary CTA "Link type" field), representing the closed-choice field types.
+    source:
+      url: "https://sek.dev.tom-hopkins.com/wp/wp-admin/post.php?post=4&action=edit"
+      viewport: "1920x1080"
+      # ds-10-5 recrop: manually cropped to the Primary CTA / Link type region of
+      # the form pane (a sub-region of `.sek-editor--preview-active >
+      # div:first-child`, not the whole pane) so the small dropdown fills the
+      # frame instead of a sliver of a much larger screenshot.
+      selector: viewport
+      reducedMotion: true
+    path: docs-site/src/assets/screenshots/field-ux-select.png
+    consumedBy:
+      # reference/field-types/select never existed (ds-9.5-6 reconciliation): the
+      # only reference field-types page is reference/field-types-catalogue.mdx.
+      - reference/field-types-catalogue
+
+  # ---------------------------------------------------------------------------------
+  # Lost values
+  # ---------------------------------------------------------------------------------
+  - id: editor-inactive-fields-panel
+    description: >-
+      The Inactive Fields panel open in the editor, listing lost/orphaned values
+      that no longer match the current section config.
+    source:
+      url: "https://free.sek.dev.tom-hopkins.com/wp/wp-admin/post.php?post=4&action=edit"
+      viewport: "1920x1080"
+      # captured as a focused viewport shot (scrolled to the Hero section's expanded
+      # Inactive Fields panel), not --full: the full-page capture of this page/state
+      # hit an agent-browser full-page stitching artifact (the fixed wp-admin toolbar
+      # and sidebar repeat mid-image on tall stitched captures): see RECIPE.md's
+      # existing precedent of focused viewport shots for detail figures.
+      # ds-10-5 artifact-fix: the PNG itself was already a correct, artifact-free
+      # focused-viewport capture (confirmed by direct pixel/dimension inspection:
+      # 1920x1080, no doubled toolbar); only this `selector` field was stale (still
+      # read `full` though the prose above already said focused-viewport). No
+      # re-capture was needed, only this metadata correction.
+      selector: viewport
+      reducedMotion: true
+    path: docs-site/src/assets/screenshots/editor-inactive-fields-panel.png
+    consumedBy:
+      - editing/lost-values
+      - core-concepts/lost-values
+
+  # ---------------------------------------------------------------------------------
+  # Source (JSON) view
+  # ---------------------------------------------------------------------------------
+  - id: editor-source-json-view
+    description: >-
+      The editor's source (JSON) view of a section's stored field values.
+    source:
+      url: "https://sek.dev.tom-hopkins.com/wp/wp-admin/post.php?post=4&action=edit"
+      viewport: "1920x1080"
+      # ds-10-5 recrop: cropped to the Source JSON textarea
+      # (`[aria-label="Source JSON"]`) plus its toolbar row, instead of the whole
+      # page (JSON pane + unrelated live-preview pane + WP admin chrome), so the
+      # JSON text renders larger and more legibly.
+      selector: "[aria-label='Source JSON']"
+      reducedMotion: true
+    path: docs-site/src/assets/screenshots/editor-source-json-view.png
+    consumedBy:
+      - editing/history-and-clipboard
+
+  # ---------------------------------------------------------------------------------
+  # Undo/redo
+  # ---------------------------------------------------------------------------------
+  - id: editor-undo-redo-toolbar
+    description: >-
+      The editor's undo/redo toolbar controls, shown in the editor chrome.
+    source:
+      url: "https://sek.dev.tom-hopkins.com/wp/wp-admin/post.php?post=4&action=edit"
+      viewport: "1920x1080"
+      # ds-10-5 recrop: this was the most extreme too-broad case: three small
+      # icon buttons (Undo/Redo/History, ~104x32px) inside a 1920x1080 full-page
+      # frame. Cropped to the union bounding box of
+      # `button[aria-label="Undo"|"Redo"|"History"]` with generous padding.
+      selector: 'button[aria-label="Undo"], button[aria-label="Redo"], button[aria-label="History"]'
+      reducedMotion: true
+    path: docs-site/src/assets/screenshots/editor-undo-redo-toolbar.png
+    consumedBy:
+      - editing/history-and-clipboard
+
+  # ---------------------------------------------------------------------------------
+  # Section clipboard (ds-10-5, new; history-and-clipboard.mdx had no shot of the
+  # add-section modal's clipboard/paste affordance before this record)
+  # ---------------------------------------------------------------------------------
+  - id: editor-add-section-clipboard
+    description: >-
+      The "Add a section" picker modal's Clipboard tab, showing two copied
+      sections (Feature Highlights, Hero) each with a value preview and
+      Paste / Remove-from-clipboard actions.
+    source:
+      url: "https://sek.dev.tom-hopkins.com/wp/wp-admin/post.php?post=4&action=edit"
+      viewport: "1920x1080"
+      # Copied Hero and Feature Highlights to the per-user clipboard (via each
+      # section card's "Copy to clipboard" action), opened "Add a section", and
+      # switched to the Clipboard tab. Cropped to the modal dialog element (same
+      # selector as editor-add-section-picker) via `get box` + a PIL crop. Both
+      # clipboard entries were removed again after capture (Remove-from-clipboard)
+      # to leave the per-user clipboard state as found.
+      selector: "[role=dialog][data-state=open]"
+      reducedMotion: true
+    path: docs-site/src/assets/screenshots/editor-add-section-clipboard.png
+    consumedBy:
+      - editing/history-and-clipboard
+
+  # ---------------------------------------------------------------------------------
+  # Live preview
+  # ---------------------------------------------------------------------------------
+  - id: editor-live-preview-split-pane
+    description: >-
+      The editor's 40/60 split-pane layout: the section-editing form on the left,
+      the live-rendered Fieldwork page preview on the right.
+    source:
+      url: "https://sek.dev.tom-hopkins.com/wp/wp-admin/post.php?post=4&action=edit"
+      viewport: "1920x1080"
+      # ds-10-5 recrop: cropped to the split-pane grid element itself
+      # (`.sek-editor--preview-active`, the 2fr/3fr CSS grid), excluding the WP
+      # admin sidebar/topbar and the WP Publish/Page Attributes sidebar, neither
+      # of which is part of the 40/60 split the shot is illustrating.
+      selector: ".sek-editor--preview-active"
+      reducedMotion: true
+    path: docs-site/src/assets/screenshots/editor-live-preview-split-pane.png
+    consumedBy:
+      - editing/live-preview
+
+  # ---------------------------------------------------------------------------------
+  # Config Editor admin UI (free plugin, menu slug sekeditor-config)
+  # ---------------------------------------------------------------------------------
+  - id: config-editor-section-list
+    description: >-
+      The Config Editor admin screen's section list (the free plugin's `sekeditor-config`
+      menu), listing the configured section types.
+    source:
+      url: "https://free.sek.dev.tom-hopkins.com/wp/wp-admin/admin.php?page=sekeditor-config"
+      viewport: "1920x1080"
+      # ds-10-5 recrop: manually cropped to trim the large empty space below the
+      # table that the original full-page capture left in frame (the page's
+      # actual content ends well above the viewport bottom).
+      selector: viewport
+      reducedMotion: true
+    path: docs-site/src/assets/screenshots/config-editor-section-list.png
+    consumedBy:
+      - defining-sections/config-editor
+
+  - id: config-editor-field-tabs-content-options
+    description: >-
+      A section's Config Editor field-editor screen with the Content and Options
+      tabs, opened from the section list (the Icon field's Content tab shown, on
+      hero.yaml).
+    source:
+      url: "https://free.sek.dev.tom-hopkins.com/wp/wp-admin/admin.php?page=sekeditor-config-edit&type=section&path=hero.yaml"
+      viewport: "1920x1080"
+      # ds-10-5 recrop: manually cropped to the expanded Icon field's card
+      # (Content/Options tab strip + its Content-tab fields), instead of a
+      # full-page stitch of the whole scrollable field-editor form (originally
+      # 4361px tall for a shot whose point is one field's tab strip).
+      selector: viewport
+      reducedMotion: true
+    path: docs-site/src/assets/screenshots/config-editor-field-tabs-content-options.png
+    consumedBy:
+      - defining-sections/config-editor
+
+  # ---------------------------------------------------------------------------------
+  # Premium admin surfaces (product-tier label only, see the Tier discipline note
+  # in RECIPE.md; the descriptions below say only what the image shows)
+  # ---------------------------------------------------------------------------------
+  - id: premium-section-usage-list
+    description: >-
+      The Section Usage admin screen: a ranked table of sections by usage count,
+      a premium-download feature.
+    source:
+      url: "https://sek.dev.tom-hopkins.com/wp/wp-admin/admin.php?page=sekeditorp-section-usage"
+      viewport: "1920x1080"
+      # The ranked table's "Action" column (View Pages button) renders past the
+      # viewport's right edge regardless of viewport width (a table-width layout quirk
+      # in the React island, independent of viewport): the WP admin sidebar was
+      # collapsed (via the existing "Collapse Menu" toggle, no source change) before
+      # capture so the Action column fits within 1920x1080.
+      # ds-10-5 MANDATORY recrop: agent-browser screenshot has no native CSS-selector
+      # scoping, so this is a viewport capture pixel-cropped (via `get box
+      # #sek-section-usage-list` + a PIL crop) to the element's live bounding rect,
+      # trimming the large empty space the full-page capture left below the table.
+      selector: "#sek-section-usage-list"
+      reducedMotion: true
+    path: docs-site/src/assets/screenshots/premium-section-usage-list.png
+    consumedBy:
+      # Pinned home per ds-9.5-6 reconciliation: defining-sections/config-editor is
+      # the narrative home for the Section Usage admin surface.
+      - defining-sections/config-editor
+
+  - id: premium-mass-migration-admin
+    description: >-
+      The Mass Migration admin screen: the migration preview/apply island, a
+      premium-download feature.
+    source:
+      url: "https://sek.dev.tom-hopkins.com/wp/wp-admin/admin.php?page=sekeditorp-mass-migration"
+      viewport: "1920x1080"
+      # ds-10-5 MANDATORY recrop: agent-browser screenshot has no native CSS-selector
+      # scoping, so this is a viewport capture pixel-cropped (via `get box
+      # #sek-mass-migration-admin` + a PIL crop) to the element's live bounding rect.
+      # Captured with the Section-handle dropdown open (options populated from a
+      # throwaway seeded usage-index row set, reverted after capture) so the shot
+      # shows the control actually working rather than its empty placeholder state.
+      selector: "#sek-mass-migration-admin"
+      reducedMotion: true
+    path: docs-site/src/assets/screenshots/premium-mass-migration-admin.png
+    consumedBy:
+      - schema-evolution/mass-migration
+
+  # ds-11-2 added the 3 records below: a real migration scenario (a throwaway
+  # "Mass Migration Test" section registered on the premium showcase's active theme,
+  # starterkit, NOT sage, which is inactive; `wp theme list` confirms starterkit is the
+  # live theme despite WP_DEFAULT_THEME defaulting to sage, with a `heading -> title`
+  # migrations: rule, mirroring tests/e2e/fixtures/sections/mass-migration-test.yaml and
+  # reusing the already-committed Blade template's markup shape from
+  # tests/e2e/fixtures/views/blocks/mass-migration-test.blade.php).
+  # One page was published through the editor with the section's Heading field filled and
+  # Title left empty (the pre-migration shape); the editor save auto-indexed it via the
+  # ds-10-review M1 UsageIndexer fix (confirmed live: the usage-index row existed
+  # immediately post-save, `__kind`-agnostic). Rebuild Index was clicked before Preview per
+  # the task's directive. All fixtures (theme YAML, Blade file, main.yaml sections-list
+  # entry, seeded post, usage-index row) were reverted/deleted after capture; see the
+  # generator handoff for the full seed/capture/revert evidence log.
+  - id: premium-mass-migration-scope-and-preview
+    description: >-
+      The Mass Migration admin screen's scope picker (Section/Post Type tabs, a
+      section-handle selector, and the Preview Migrations button) together with a
+      populated pending-changes table: Post, Rule, Current Value, Shape, Actions,
+      and Status columns, and one real pending row with its Accept / Delete Value /
+      Manually Edit / Preview action buttons, a premium-download feature.
+    source:
+      url: "https://sek.dev.tom-hopkins.com/wp/wp-admin/admin.php?page=sekeditorp-mass-migration"
+      viewport: "1920x1080"
+      # Viewport capture pixel-cropped (via `get box #sek-mass-migration-admin` + a PIL
+      # crop) to the element's live bounding rect, same technique as
+      # premium-mass-migration-admin. Captured with the section handle selected
+      # (mass-migration-test) and Preview Migrations already run, showing the real
+      # pending-changes row from the seeded scenario above.
+      selector: "#sek-mass-migration-admin"
+      reducedMotion: true
+    path: docs-site/src/assets/screenshots/premium-mass-migration-scope-and-preview.png
+    consumedBy:
+      - schema-evolution/mass-migration
+
+  - id: premium-mass-migration-per-row-actions
+    description: >-
+      A pending-change row's Manually Edit action opened, showing its inline text
+      editor pre-filled with the current value and its Submit / Cancel controls,
+      alongside the same row's Accept, Delete Value, and Preview action buttons, a
+      premium-download feature.
+    source:
+      url: "https://sek.dev.tom-hopkins.com/wp/wp-admin/admin.php?page=sekeditorp-mass-migration"
+      viewport: "1920x1080"
+      # Same seeded scenario and crop technique as premium-mass-migration-scope-and-preview,
+      # captured one interaction later: clicked "Manually Edit" on the pending row (opens
+      # the inline text editor pre-filled with the previewed value) and typed a
+      # replacement value before capture, without submitting.
+      selector: "#sek-mass-migration-admin"
+      reducedMotion: true
+    path: docs-site/src/assets/screenshots/premium-mass-migration-per-row-actions.png
+    consumedBy:
+      - schema-evolution/mass-migration
+
+  - id: premium-mass-migration-apply-all-result
+    description: >-
+      The Mass Migration admin screen immediately after clicking Apply All, showing
+      the "Apply All complete. Processed: 1, Failed: 0." outcome banner above the
+      Apply All control, a premium-download feature.
+    source:
+      url: "https://sek.dev.tom-hopkins.com/wp/wp-admin/admin.php?page=sekeditorp-mass-migration"
+      viewport: "1920x1080"
+      # Same seeded scenario and crop technique as premium-mass-migration-scope-and-preview,
+      # captured immediately after clicking Apply All on the single pending row. Confirmed
+      # against the live database that the underlying migration actually ran: the seeded
+      # post's _sek_data `heading` key was gone and `title` held the migrated value.
+      selector: "#sek-mass-migration-admin"
+      reducedMotion: true
+    path: docs-site/src/assets/screenshots/premium-mass-migration-apply-all-result.png
+    consumedBy:
+      - schema-evolution/mass-migration
+
+  - id: premium-global-sections-list
+    description: >-
+      The Global Sections admin list table (Name / Category / Updated / Actions) of
+      saved global sections, a premium-download feature.
+    source:
+      url: "https://sek.dev.tom-hopkins.com/wp/wp-admin/admin.php?page=sekeditorp-global-sections"
+      viewport: "1920x1080"
+      selector: full
+      reducedMotion: true
+    path: docs-site/src/assets/screenshots/premium-global-sections-list.png
+    consumedBy:
+      - core-concepts/global-sections
+      - defining-sections/global-sections-authoring
+
+  - id: premium-global-section-edit-nested
+    description: >-
+      The Global Sections edit screen for one saved global section, showing it is
+      itself composed of two nested sections (Hero, Call to Action), a
+      premium-download feature.
+    source:
+      # id is the seeded global section's unique_id (re-seeded during the ds-10-review
+      # L2 recrop; the ds-10-3 uuid bc2e7628-… was superseded). The row was deleted after
+      # capture per fixture-isolation-for-round-trip-tests, so this exact id 404s today:
+      # recapturing mints a new uuid and this line should be updated to match.
+      url: "https://sek.dev.tom-hopkins.com/wp/wp-admin/admin.php?page=sekeditorp-global-sections-edit&id=95397eb3-ffa5-468c-8600-bc0c23092bf2&action=edit"
+      viewport: "1920x1080"
+      # ds-10-review L2 recrop: cropped to the .sek-editor form pane's live `get box`
+      # bounding rect (was selector: full, the too-broad admin shot L2 flagged). WP
+      # admin chrome trimmed; the form (Name/Description/Category) + the two collapsed
+      # nested sections (Hero, Call to Action) remain in frame.
+      selector: ".sek-editor"
+      reducedMotion: true
+    path: docs-site/src/assets/screenshots/premium-global-section-edit-nested.png
+    consumedBy:
+      - defining-sections/global-sections-authoring
+
+  - id: editor-global-section-field
+    description: >-
+      A `global-section` field in a page's editor, showing the Global Section
+      card after selecting a shared instance from the Add Section picker's
+      Global Sections tab: the selected global section's name and category
+      rendering in context.
+    source:
+      # post id 24 was a throwaway seeded page (re-seeded during the ds-10-review L2 recrop;
+      # the ds-10-3 page id 23 was superseded), hard-deleted after capture per
+      # fixture-isolation-for-round-trip-tests: id no longer resolves; recapturing seeds a
+      # new page and this line should be updated to match.
+      url: "https://sek.dev.tom-hopkins.com/wp/wp-admin/post.php?post=24&action=edit"
+      viewport: "1920x1080"
+      # ds-10-review L2 recrop: cropped to the left editor column (the Global Section field
+      # card in page-editor context). Was selector: full. The `.sek-editor` root here is a
+      # split editor+live-preview pane with no single selector framing just the field, so
+      # this is a hand-framed region → selector: viewport (per RECIPE.md). WP admin chrome
+      # and the near-empty preview pane trimmed.
+      selector: viewport
+      reducedMotion: true
+    path: docs-site/src/assets/screenshots/editor-global-section-field.png
+    consumedBy:
+      - defining-sections/global-sections-authoring
+
+  # ---------------------------------------------------------------------------------
+  # Frontend render: a couple of Fieldwork sections rendered live, one per showcase
+  # ---------------------------------------------------------------------------------
+  - id: frontend-render-free-hero
+    description: >-
+      The Fieldwork demo page rendered live on the free showcase (starterkit-classic,
+      plain PHP, no build): the hero section near the top of the page.
+    source:
+      url: "https://free.sek.dev.tom-hopkins.com/starterkit-showcase/"
+      viewport: "1920x1080"
+      selector: full
+      reducedMotion: true
+    path: docs-site/src/assets/screenshots/frontend-render-free-hero.png
+    consumedBy:
+      - core-concepts/sections-and-fields
+      - core-concepts/handles-and-blade
+
+  - id: frontend-render-premium-cta
+    description: >-
+      The Fieldwork demo page rendered live on the premium showcase (starterkit,
+      Sage/Blade, built): a further-down section (e.g. the CTA block) after
+      scrolling.
+    source:
+      url: "https://sek.dev.tom-hopkins.com/starterkit-showcase/"
+      viewport: "1920x1080"
+      selector: full
+      reducedMotion: true
+    path: docs-site/src/assets/screenshots/frontend-render-premium-cta.png
+    consumedBy:
+      - defining-sections/render-pipeline
+
+  # ---------------------------------------------------------------------------------
+  # First-run install
+  # ---------------------------------------------------------------------------------
+  - id: first-run-install-confirmation
+    description: >-
+      The Install demo sections confirmation screen on a stock classic theme (Twenty
+      Twenty-One), before anything is written: it names the theme, lists each file the
+      install will write (.sek.yml, the hero and feature-highlights section files,
+      post-types/page.yaml and sek-starter-template.php) and the demo page with one image,
+      and offers Confirm and install and Cancel buttons.
+    source:
+      url: "https://free.sek.dev.tom-hopkins.com/wp/wp-admin/admin.php?page=sekeditor-starter-install"
+      viewport: "1920x1080"
+      # pds-4-3: viewport (non-full) capture, hand-framed crop to the screen's content
+      # (PIL box 36,32,796,488 → 760x456): the heading, the environment notice, the
+      # change list and the two buttons. No single CSS selector frames it: the wrap
+      # (#wpbody-content > .wrap) is 1842px wide because the notice spans the full width.
+      selector: viewport
+      reducedMotion: true
+    path: docs-site/src/assets/screenshots/first-run-install-confirmation.png
+    consumedBy:
+      - getting-started/demo-sections

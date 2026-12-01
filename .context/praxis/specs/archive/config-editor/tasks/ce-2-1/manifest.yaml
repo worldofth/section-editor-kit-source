@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Evaluator includes php-test and browser validations; TypeScript checks (type-check, lint, build) stripped — PHP-only task"
+    - "Evaluator qualitative review tuned to DOM contract fidelity, asset enqueuing correctness, screen detection logic"
+    - "Generator prompt includes predecessor awareness — ce-1-2 and ce-1-3 already modified wp-component-editor.php"
+    - "Browser test scenario: verify React mounts on config editor page with test config, hidden input syncs"
+    - "No static context files — generator reads source files directly via embedded file:line references"

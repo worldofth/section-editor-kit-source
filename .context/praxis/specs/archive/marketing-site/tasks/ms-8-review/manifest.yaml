@@ -1,0 +1,17 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md as a phase-specific overlay. It defers the three-section spine and the output-format scaffold to the base template (loaded via the 'adapts' reference), and layers on the Phase-8 focus areas plus ONE appendix after Section 3: Appendix A, the Self-Containment & Extraction Audit (MET/UNMET). Same structure as ms-1..7-review."
+    - "Post-extraction reality: docs-site/ and marketing-site/ are nested repos when this review runs. The reviewer inspects them with read-only git -C <site> commands and fresh clones into a mktemp directory outside the monorepo. The phase diff for the site trees is the nested initial commits plus ms-8-1's monorepo commit, not a monorepo diff."
+    - "The reviewer independently re-runs the plan's acceptance proof: a fresh clone of each nested repo, npm ci, and the gates. It does not rely on the post-extraction-verify table."
+    - "A tooling-visibility check is added because the root .gitignore now hides both directories from ripgrep and editor search run at the monorepo root. The reviewer measures the effect and, if agents would lose sight of the sites, routes a lesson or a config recommendation (Section 2/3) rather than a code finding."
+    - "A4 terminal state is a human-decision sign-off point. A4 is the copy-by-copy token internalization; Phase 8 extended the same mechanism to the docs-site schema. The reviewer proposes Confirmed (with drift accepted as a known limitation) or keeps it Pending with a reason, and the human decides at Decision 1."
+    - "review-fix.md: honour the human-decision handoff's scope. Any fix inside docs-site/ or marketing-site/ now lands in a NESTED repo, so the orchestrator must commit it there (git -C <site> commit), separately from the monorepo review commit. review-fix never re-tracks a site in the monorepo."
+    - "documentation uses documentation/review.md. This is the Phase 8 boundary and the last phase review: on pass, current_phase advances to 999 and next_task to ms-review-full. It records A4's terminal state per the human's decision and carries forward the still-open coordination notes."
+    - "Phase-review fixes (create-next-tasks R3, fix all): coordination-note checks are state-robust (confirm each note is dispositioned with an (open|closed: ...) token, then assess; never assert an expected state), and they name every note this phase carried, including [ms-7-2]. Self-containment sweeps run from inside each site with rg --no-ignore-parent, or over git -C ls-files, with a positive control, because root-level rg now skips the ignored sites. Sign-off points go under a named sub-heading in the Recommendation. review-fix hands git -C <site> rm --cached lines to the orchestrator instead of running them. Handoff names are read as latest-iteration."
+    - "Models: review=opus, human-decision=(none; runs in the main thread), review-fix=opus, documentation=haiku. Validations [] (review convention)."

@@ -1,0 +1,18 @@
+---
+// Inline "Premium" product-tier marker.
+//
+// Thin wrapper around Starlight's built-in <Badge> with a fixed text and
+// variant so every inline Premium marker in the docs looks identical. This
+// answers exactly one question: "is this feature in the free download or
+// the premium download?", nothing more. Do not add build-flag, feature-flag,
+// gating, cross-plugin, or licensing wording to the label; if the wording
+// needs to change, change it here once.
+//
+// Usage in an .mdx page (import path relative to the page's location):
+//   import Premium from '../../components/Premium.astro';
+//   ...
+//   ### Some heading <Premium />
+import { Badge } from '@astrojs/starlight/components';
+---
+
+<Badge text="Premium" variant="default" size="small" />

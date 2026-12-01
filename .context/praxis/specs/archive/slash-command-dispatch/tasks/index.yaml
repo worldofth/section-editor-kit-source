@@ -1,0 +1,241 @@
+spec: slash-command-dispatch
+created: 2026-05-20T00:00:00Z
+current_phase: 999
+next_task: null
+
+meta:
+  total_tasks: 13
+  phases:
+    - phase: 1
+      title: Author dispatch skills
+    - phase: 2
+      title: Delete routing protocol
+    - phase: 3
+      title: Sweep stale slash-command references
+    - phase: 999
+      title: Final review and admin closure
+  rules:
+    - Avoid deleting or editing tests without understanding their purpose
+    - Do not mark passes without actually running validation
+    - Update status immediately after completing task
+    - When reality pushes back, explore before correcting
+    - Tasks can be restructured if learning reveals better approach
+  deviation_tracking:
+    expected_per_10_tasks: 2
+    current_count: 0
+    tasks_with_deviations: []
+
+tasks:
+  # Phase 1 — Author dispatch skills
+  - id: scd-1-1
+    title: Author .claude/skills/praxis.md
+    phase: 1
+    folder: tasks/scd-1-1/
+    status: passed
+    complexity: 30min
+    dependencies: []
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [conversational-vs-autonomous]
+    deviations: []
+
+  - id: scd-1-2
+    title: Author .claude/skills/discovery.md
+    phase: 1
+    folder: tasks/scd-1-2/
+    status: passed
+    complexity: 15min
+    dependencies: [scd-1-1]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [conversational-vs-autonomous, handoff-runtime-read]
+    deviations: []
+
+  - id: scd-1-review
+    title: Phase 1 review
+    phase: 1
+    folder: tasks/scd-1-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [scd-1-1, scd-1-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # Phase 2 — Delete routing protocol
+  - id: scd-2-1
+    title: Strip routing protocol from .frameworks/README.md
+    phase: 2
+    folder: tasks/scd-2-1/
+    status: passed
+    complexity: 15min
+    dependencies: [scd-1-review]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [refactors-replace]
+    deviations: []
+
+  - id: scd-2-2
+    title: Rewrite CLAUDE.md frameworks pointer
+    phase: 2
+    folder: tasks/scd-2-2/
+    status: passed
+    complexity: 15min
+    dependencies: [scd-2-1]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [refactors-replace]
+    deviations: []
+
+  - id: scd-2-3
+    title: Rewrite framework routes.md opening paragraphs
+    phase: 2
+    folder: tasks/scd-2-3/
+    status: passed
+    complexity: 15min
+    dependencies: [scd-2-2]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [cross-source-schema-parity]
+    deviations: []
+
+  - id: scd-2-review
+    title: Phase 2 review
+    phase: 2
+    folder: tasks/scd-2-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [scd-2-1, scd-2-2, scd-2-3]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # Phase 3 — Sweep stale slash-command references
+  - id: scd-3-1
+    title: Sweep praxis docs for stale slash-command references
+    phase: 3
+    folder: tasks/scd-3-1/
+    status: passed
+    complexity: 30min
+    dependencies: [scd-2-review]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: [praxis/orchestrator-control-flow.md]
+    lessons: [cross-spec-test-helper-duplication-silent-drift, three-layered-portability-discipline]
+    deviations: []
+
+  - id: scd-3-2
+    title: Sweep praxis route SKILL.md files and author dispatch-vs-execution lesson
+    phase: 3
+    folder: tasks/scd-3-2/
+    status: passed
+    complexity: 30min
+    dependencies: [scd-3-1]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [cross-spec-test-helper-duplication-silent-drift]
+    deviations: []
+
+  - id: scd-3-3
+    title: Sweep discovery refusal-message examples
+    phase: 3
+    folder: tasks/scd-3-3/
+    status: passed
+    complexity: 15min
+    dependencies: [scd-3-2]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [cross-spec-test-helper-duplication-silent-drift]
+    deviations: []
+
+  - id: scd-3-review
+    title: Phase 3 review
+    phase: 3
+    folder: tasks/scd-3-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [scd-3-1, scd-3-2, scd-3-3]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # Phase 999 — Final review and admin closure
+  - id: scd-review-full
+    title: Full-spec review
+    phase: 999
+    folder: tasks/scd-review-full/
+    status: passed
+    complexity: 2hr
+    dependencies: [scd-1-review, scd-2-review, scd-3-review]
+    validations: []
+    advisory_template: review/full-spec-review.md
+    default_model: opus
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: scd-final
+    title: Spec completion — remove from active, add to completed
+    phase: 999
+    folder: tasks/scd-final/
+    status: passed
+    complexity: 15min
+    dependencies: [scd-review-full]
+    validations: []
+    advisory_template: generator/general.md
+    default_model: sonnet
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []

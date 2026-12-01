@@ -1,0 +1,233 @@
+{
+  "spec": "compound-fields",
+  "total_sessions": 25,
+  "last_session": 25,
+  "task_references": {},
+  "sessions": [
+    {
+      "number": 1,
+      "timestamp": "2026-02-17T10:00:00Z",
+      "task_id": "cf-1-1",
+      "task_title": "Add combobox display variant type and SelectField rendering branch",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-001.md"
+    },
+    {
+      "number": 2,
+      "timestamp": "2026-02-17T10:15:00Z",
+      "task_id": "cf-1-2",
+      "task_title": "Add combobox showcase config and browser-verify",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-002.md"
+    },
+    {
+      "number": 3,
+      "timestamp": "2026-02-17T11:00:00Z",
+      "task_id": "cf-1-3",
+      "task_title": "Combobox: always show all options, highlight best match on type",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-003.md"
+    },
+    {
+      "number": 4,
+      "timestamp": "2026-02-17T12:30:00Z",
+      "task_id": "cf-2-1",
+      "task_title": "Add block-padding type definitions and register the field",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-004.md"
+    },
+    {
+      "number": 5,
+      "timestamp": "2026-02-17T13:00:00Z",
+      "task_id": "cf-2-2",
+      "task_title": "Build BlockPaddingField component with JSON parse/serialize and entry management",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-005.md"
+    },
+    {
+      "number": 6,
+      "timestamp": "2026-02-17T13:15:08.168Z",
+      "task_id": "pause",
+      "task_title": "",
+      "status": "passed",
+      "type": "pause",
+      "file": "session-006.md"
+    },
+    {
+      "number": 7,
+      "timestamp": "2026-02-17T14:00:00Z",
+      "task_id": "cf-2-3",
+      "task_title": "Add block-padding showcase config and browser-verify",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-007.md"
+    },
+    {
+      "number": 8,
+      "timestamp": "2026-02-17T15:00:00Z",
+      "task_id": "cf-3-1",
+      "task_title": "Add link type definitions and register the field",
+      "status": "passed",
+      "type": "retry",
+      "file": "session-008.md"
+    },
+    {
+      "number": 9,
+      "timestamp": "2026-02-17T16:30:00Z",
+      "task_id": "cf-3-2",
+      "task_title": "Build LinkField component with JSON parse/serialize and conditional sub-fields",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-009.md"
+    },
+    {
+      "number": 10,
+      "timestamp": "2026-02-17T17:00:00Z",
+      "task_id": "cf-3-3",
+      "task_title": "Add link showcase config and browser-verify",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-010.md"
+    },
+    {
+      "number": 11,
+      "timestamp": "2026-02-24T10:00:00Z",
+      "task_id": "cf-4-1",
+      "task_title": "Install @vis.gl/react-google-maps and create GoogleMapsProvider",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-011.md"
+    },
+    {
+      "number": 12,
+      "timestamp": "2026-02-24T11:30:00Z",
+      "task_id": "cf-5-1",
+      "task_title": "Add address type definitions and register the field",
+      "status": "passed",
+      "type": "retry",
+      "file": "session-012.md"
+    },
+    {
+      "number": 13,
+      "timestamp": "2026-02-24T12:15:00Z",
+      "task_id": "cf-5-2",
+      "task_title": "Build AddressField with Places autocomplete and custom dropdown",
+      "status": "passed",
+      "type": "deviation",
+      "file": "session-013.md"
+    },
+    {
+      "number": 14,
+      "timestamp": "2026-02-24T13:00:00Z",
+      "task_id": "cf-5-3",
+      "task_title": "Add address showcase config and browser-verify",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-014.md"
+    },
+    {
+      "number": 15,
+      "timestamp": "2026-02-24T14:30:00Z",
+      "task_id": "cf-6-1",
+      "task_title": "Add map type definitions and register the field",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-015.md"
+    },
+    {
+      "number": 16,
+      "timestamp": "2026-02-24T15:15:00Z",
+      "task_id": "cf-6-2",
+      "task_title": "Build MapField with click-to-place and draggable marker",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-016.md"
+    },
+    {
+      "number": 17,
+      "timestamp": "2026-02-24T16:00:00Z",
+      "task_id": "cf-6-3",
+      "task_title": "Add map showcase config and browser-verify",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-017.md"
+    },
+    {
+      "number": 18,
+      "timestamp": "2026-02-24T17:00:00Z",
+      "task_id": "cf-7-1",
+      "task_title": "Add location type definitions and register the field",
+      "status": "passed",
+      "type": "retry",
+      "file": "session-018.md"
+    },
+    {
+      "number": 19,
+      "timestamp": "2026-02-24T18:00:00Z",
+      "task_id": "cf-7-2",
+      "task_title": "Build LocationField with bidirectional address/map sync",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-019.md"
+    },
+    {
+      "number": 20,
+      "timestamp": "2026-02-24T19:15:00Z",
+      "task_id": "cf-7-3",
+      "task_title": "Add location showcase config and browser-verify",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-020.md"
+    },
+    {
+      "number": 21,
+      "timestamp": "2026-02-24T19:30:00Z",
+      "task_id": "bugfix",
+      "task_title": "Fix mountedRef StrictMode bug in AddressField and LocationField",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-021.md"
+    },
+    {
+      "number": 22,
+      "timestamp": "2026-02-24T20:00:00Z",
+      "task_id": "cf-8-1",
+      "task_title": "Run full validation suite and fix any issues",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-022.md"
+    },
+    {
+      "number": 23,
+      "timestamp": "2026-02-24T20:30:00Z",
+      "task_id": "cf-8-2",
+      "task_title": "Browser audit of all compound fields in dev harness",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-023.md"
+    },
+    {
+      "number": 24,
+      "timestamp": "2026-02-24T21:00:00Z",
+      "task_id": "cf-8-3",
+      "task_title": "Cross-field integration tests",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-024.md"
+    },
+    {
+      "number": 25,
+      "timestamp": "2026-02-24T22:00:00Z",
+      "task_id": "cf-8-4",
+      "task_title": "Final human review of all compound fields",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-025.md"
+    }
+  ]
+}

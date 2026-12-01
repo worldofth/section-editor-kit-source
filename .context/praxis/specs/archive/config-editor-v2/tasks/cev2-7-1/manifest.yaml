@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/php-evaluator.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator prompt adapted for PHP form rendering + admin_post handler — no React code"
+    - "Evaluator uses php-evaluator.md variant — PHP-only task with browser validation"
+    - "Generator includes Symfony YAML usage guidance and file permission error handling"
+    - "Browser test scenarios include .wce.yml deactivation/reactivation round-trip"

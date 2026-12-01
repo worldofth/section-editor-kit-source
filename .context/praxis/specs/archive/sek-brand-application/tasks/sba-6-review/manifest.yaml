@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Review prompt mirrors the approved sba-4/sba-5 adaptation shape: read-the-base-template-first (template wins on structure, prompt wins on what to examine); three-section spine and pre-spine headers untouched; five phase-specific focus areas (scope-boundary correctness, token-tier fidelity incl. literal-hex provenance, idiom parity with sba-5-2, enqueue-gating completeness, copy freeze); four appendices under '## Phase 6-Specific Analyses' after Section 3 (A visual spot-pass with negative-check + stray-box + editor-regression checkpoints, B removal re-sweep + presence set incl. compiled-CSS scope check, C cross-task contract reconciliation of the scope-mechanism record and screen-ID inventory, D phase-exit gate set byte-mirroring sba-5-review's table)."
+    - "This review is the closure instrument for assumptions A4 (islands legible — with the spec's re-open trigger named as BLOCK territory) and A3 (fonts negative check), verify-or-perform pattern in the documentation overlay."
+    - "Section 3 leads carry the Phase 5 Decision 3 outcome forward: the agent-browser-visual evaluator variant and mapping-table note were presented and SKIPPED — the prompt and human-decision script both instruct acknowledging the prior Skip and requiring a new-evidence delta before re-recommending."
+    - "review-fix restates the standing semantic-drift compensation (scope arrives decided via the human-decision handoff; do not re-ask) and pins island-chunk (not main-*) rebuild discipline for browser-verified fixes."
+    - "Documentation uses the review variant with pass-path routing to current_phase 7 / next_task sba-7-1."

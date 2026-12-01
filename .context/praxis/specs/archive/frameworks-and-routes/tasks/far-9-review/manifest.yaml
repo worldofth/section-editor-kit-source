@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Review prompt adapted from phase-review.md with Phase-9-specific focus areas injected: parity-verification emphasis (Sweep Table auditability, manifest coverage, rewrite-family discipline), scope-containment audit (did any Phase 8 review R1–R4 work leak in?), and a no-new-assumption-row acknowledgement since Phase 9 does not validate or invalidate any Assumption Validation Log row."
+    - "Human-decision and review-fix prompts use the standard templates unchanged — their structure (three decision gates for human-decision; scope-and-execute for review-fix) works as-is for Phase 9."
+    - "Documentation prompt uses documentation/review.md (the review-pipeline variant that consumes review, human-decision, and optional review-fix handoffs) unchanged — Phase 9's documentation needs do not diverge from the standard review close-out shape."

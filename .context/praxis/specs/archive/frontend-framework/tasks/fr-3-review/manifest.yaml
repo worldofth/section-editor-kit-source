@@ -1,0 +1,30 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md for a single-phase (Phase 3, init route) review of the one
+       task fr-3-1. The three-section spine (Section 1 Code Findings / Section 2 Lesson Recommendations /
+       Section 3 Template Catalogue Recommendations) is preserved verbatim. Modelled on fr-1-review, NOT
+       fr-2-review — Phase 3 authors a portable markdown SKILL (like Phase 1), not runtime code, so the
+       review weighs house-style/archetype conformance and portability, and there is a portability sweep
+       (unlike fr-2-review). Phase-specific concerns are layered as a '## Phase 3-Specific Analyses'
+       appendix AFTER Section 3: (A) Portability Residue Sweep over routes/init/SKILL.md; (B) Scaffold-Parity
+       Audit — the scaffolded .context/frontend/ + playground/{target}/ layout byte-matches spec Data
+       Models, the idempotence-refusal block is present, and subject/target are genuine parameters (not
+       hardcoded website)."
+    - "review/human-decision.md adapts human-decision.md; the three decision gates are intact, plus a
+       Phase-3 sidebar (modelled on fr-1-review's sidebar shape) requiring the human to resolve the
+       portability sweep and the scaffold-parity/idempotence audit as part of Decision 1 before APPROVE."
+    - "review/review-fix.md adapts review-fix.md (minimal — the template is already generic); notes that the
+       human-decision step owns scoping, that this is a portable markdown SKILL (re-verify by re-reading the
+       SKILL + re-running the portability grep, not by re-running code gates), and that any scaffold-path
+       rename must stay byte-symmetric with spec Data Models."
+    - "documentation/prompt.md adapts documentation/review.md (the review-pipeline context contract:
+       review_handoff, human_decision_handoff, review_fix_handoff, task_status_intent) with an injected AVL
+       audit that dispositions the rows as-is (Phase 3 exercises no new AVL row — A3/A6 were Phase 2, A5 was
+       Phase 1) and a next_task recompute to fr-4-1 (Phase 4's fr-4-1 depends on fr-1-3 and fr-3-1, both
+       complete once this review passes)."

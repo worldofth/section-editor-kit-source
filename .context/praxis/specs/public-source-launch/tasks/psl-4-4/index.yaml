@@ -1,0 +1,85 @@
+task_id: psl-4-4
+title: "Create worldofth/section-editor-kit-source and push the first snapshot (irreversible-operation pipeline; verifier re-scans the pushed clone; flip A5)"
+phase: 4
+
+# Pipeline shape: templates/base/irreversible-operation-pipeline.yaml. Its header rules
+# (a)-(j) carry the rehearsal fence, the narrow pre-gate commit, the execute gate's
+# decisions, the verifier's routing and the resume numbering, so they are not restated here.
+#
+# Task specifics:
+# - Runbook (rule (b)): operations/accounts.md Block J2 (create the empty public repo), then
+#   operations/publish-source.md Blocks A to F, both as psl-4-3 left them.
+#   Irreversible block: publish-source.md E (the push). J2 makes an empty public repo (deletable).
+# - Rehearsal values compared before Block E (from the evaluator-result, never the generator's):
+#   after Block B the export's files, tree hash, git tree, tracked, executables, dist_equal,
+#   privacy and dangling totals; after Block D wc_tree, HEAD^{tree}, executables, one commit.
+#   The values hold only for the evaluator's e_head: the snapshot includes this spec's tracked
+#   records, so any monorepo commit before Block E means re-running the rehearsal first.
+# - Pre-gate narrow commit (rule (e)): expected none; the task's handoffs are NOT committed
+#   before Block D (committing them would change the snapshot's tree).
+# - Verifier: no route back to the generator; next_step documentation | execute | stop-no-commit;
+#   a defect in the published snapshot closes the task failed (the fix is a new snapshot commit).
+# - Announce before dispatch (rule (i)): an in-pipeline execute/abort gate; Block E is
+#   irreversible and the maker runs it.
+
+pipeline:
+  - step: generator
+    optional: false
+    model: sonnet
+    prompt: generator/prompt.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    optional: false
+    model: sonnet
+    prompt: evaluator/prompt.md
+    context: []
+    dynamic:
+      handoffs: from:generator
+    handoff: handoffs/evaluator-result.md
+
+  - step: execute
+    optional: false
+    type: human
+    prompt: execute/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+    handoff: handoffs/execute-result.md
+    decisions:
+      execute:
+        next: verify
+        description: The maker approves. The orchestrator works through accounts.md Block J2 and publish-source.md Blocks A to F with the maker, compares the rehearsal values before Block E, and records every block's output verbatim.
+      blocked:
+        next: stop
+        description: The run stops before it finishes (a rehearsal mismatch, a gate failure, the maker not ready). The record names whether Block E ran; it is committed alone; the step resumes at the first unfinished block, re-rehearsing at the new HEAD.
+      abort:
+        next: documentation
+        description: The maker stops the publish. Documentation records the task as failed with failure_count 3 and the maker's reason, naming whether Block E already ran.
+
+  - step: verify
+    optional: false
+    model: sonnet
+    prompt: verify/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+    handoff: handoffs/verify-result.md
+
+  - step: documentation
+    optional: false
+    model: sonnet   # register-work rule: flips A5, applies chapter corrections, emits notes to psl-5-2 and psl-6-5, updates release-pipeline.md
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

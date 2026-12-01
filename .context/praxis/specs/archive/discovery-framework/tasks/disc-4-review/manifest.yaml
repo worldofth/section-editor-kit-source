@@ -1,0 +1,14 @@
+task_id: disc-4-review
+
+pipeline_template: base/review-pipeline.yaml
+
+review_template: review/phase-review.md
+human_decision_template: review/human-decision.md
+review_fix_template: review/review-fix.md
+documentation_template: documentation/review.md
+
+customisations:
+  - Phase 4-specific focus areas adapted for the first category session skill: F1 conversational-skill fidelity (phase gates, main-thread operation, no sub-agent spawning), F2 three-layered portability enforcement, F3 four-element contract completeness (re-entry, skip-with-reason, coverage-tracking, artefact-format), F4 audit no-fix discipline (disc-4-2's `.context/discovery/` cleanup plus no modification to disc-4-1's SKILL.md or init's SKILL.md), F5 two-pass acceptance audit quality against disc-4-1's handoff, F6 Phase 5 replication readiness (pattern-validity gate — does the shape disc-4-1 produced survive being copied three times?).
+  - Human-decision template follows the disc-3-review three-gate shape (code findings, lessons, template-catalogue) with Phase 4-specific wording. Gate 1 explicitly names the "cannot proceed to Phase 5 replication without fix" condition for load-bearing HIGH findings (missing Boundaries main-thread statement, unparseable Element 4 appendix, phase-gate collapse).
+  - Review-fix template adapts disc-3-review's shape with Phase 4-specific inline-fix examples: missing Boundaries statement → add paragraph; phase-gate collapse → re-insert gate language; schema inconsistency between SKILL.md and init output → align the SKILL.md to init's actual output; facilitator-notes contradiction → reconcile against framework-detail file.
+  - Documentation template is the review variant (`documentation/review.md`). Same shape as disc-3-review's documentation step: writes the session, updates task index, advances `current_phase` to 5 and `next_task` to `disc-5-1` on APPROVE/successful-remediation.

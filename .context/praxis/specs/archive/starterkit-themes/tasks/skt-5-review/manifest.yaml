@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md for Phase 5 (Sage/Blade starter kit): the three-section spine is preserved verbatim; Phase-5-specific focus areas (twelve-template convention adherence + data-shape-access correctness; the children/tabs/sections values-nesting access bugs; the {!! $sekAttr !!}-on-every-root invariant; A4 static-map closure + A8 block-12 closure verification; icon reconciliation consistency; new-theme boundary containment) fold into Section 1 as findings. A 'Twelve-Section Parity + Assumption-Closure' table is rendered as a '## Phase 5-Specific Analyses' appendix after Section 3, keeping the spine intact (Phase 4's appendix is the worked-example pattern)."
+    - "Phase 5 is NOT a spec-designated review trigger (the spec's Review Triggers name after-Phase-3 and after-Phase-6); this is a routine per-phase gate. But it is the largest implementation phase (scaffold + twelve section templates across six tasks) and produces the Sage half of the two-theme parity contract that Phase 6 mirrors — drift baked in here propagates into the classic kit."
+    - "human-decision and review-fix adapt the canonical templates; the three-gate structure is intact. review-fix scope note: Phase 5 deliverables are Blade/PHP/YAML/theme-config + a Vite/Tailwind toolchain — fixes are template/config/helper edits re-verified via lint-config + agent-browser on the free site, NOT the PHPUnit suites (the scaffold's php-test is a regression guard, not a fix surface) and NOT a named-live-post reproduction. Any theme icon-sprite regeneration honours schema-generation-invariant (regenerate, do not hand-edit)."
+    - "documentation uses documentation/review.md: confirms A4 (static map, no key) and A8 (block-12 three-field set) closures that skt-5-6 recorded; dispositions A3 (Sage-half parity done; classic-theme parity is the Phase-6 crucible — stays Pending/partial) and A6 (twelve templates authored to the convention; full 'stays accurate without a checker' test spans both themes); advances current_phase to 5 and sets next_task to skt-6-1 after a clean review (Phase 6, dependencies skt-3-3, skt-4-3, skt-5-6 all passed)."

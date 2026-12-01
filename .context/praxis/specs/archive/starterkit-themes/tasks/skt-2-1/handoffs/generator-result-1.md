@@ -1,0 +1,48 @@
+# Generator Result — skt-2-1
+
+## What was implemented
+
+A new editable Google Maps setting plus the runtime-config wiring needed to carry it into the editor.
+
+A new `SEK\Settings` class (`includes/Settings.php`) stores the API key and Map ID together as one WordPress option, `sek_google_maps`, shaped `['api_key' => string, 'map_id' => string]`, registered via the Settings API on `admin_init`. `registerSettings()` calls `register_setting()` with a `sanitize_callback` that always returns the full two-key shape (never a partial array, even when fed a partial or non-array input — this is what a save omitting one field, or a malicious payload, would otherwise corrupt), plus one `add_settings_section()` and two `add_settings_field()` calls for the API Key and Map ID inputs. `registerMenu()` adds a `sek-config-settings` submenu page under the existing top-level `sek-config` menu (capability `manage_options`), rendered by `renderSettingsPage()` — a standard `settings_fields()` + `do_settings_sections()` + `submit_button()` form wrapped in the `<form method="post" action="options.php">` envelope. All echoed values are escaped (`esc_attr`/`esc_html`); no unescaped option value reaches output.
+
+A static getter, `Settings::getGoogleMapsConfig(): array`, reads `get_option('sek_google_maps', ['api_key' => '', 'map_id' => ''])` and returns `['apiKey' => string, 'mapId' => string]`, coercing a missing/non-array option or missing sub-keys to `''`. Both `data-cms` emit sites — `MetaBox::render()` and `AdminPages::renderEditorPage()` — call this getter once and add `'googleMapsKey' => $googleMapsConfig['apiKey']` and `'googleMapsMapId' => $googleMapsConfig['mapId']` to their `$cmsData` arrays, mirroring the existing `featureFlagsUrl` pattern exactly (computed once, added unconditionally, empty string when unset — never absent).
+
+The bootstrap (`section-editor-kit.php`) instantiates `$settings = new \SEK\Settings();` alongside the other services and registers `admin_menu` → `registerMenu` and `admin_init` → `registerSettings`, grouped with the existing `admin_menu` → `$adminPages->registerMenu` line.
+
+New user-facing strings were added to `SEK\Strings` under a new `// Settings.php — Google Maps settings page` section (page title, menu label, section title/description, and the two field labels), following the class's existing static-method + inline-`__()` convention — no literals were hardcoded at the call sites.
+
+Six PHPUnit tests were added in a new `SettingsTest.php` (defaults-to-empty, stored-values round-trip, missing-sub-key coercion, sanitize strips tags/whitespace, sanitize always returns the full two-key shape from partial input, sanitize defensively handles non-array input, and a `register_setting()` registration check via `get_registered_settings()`). `MetaBoxTest.php` gained two tests (`googleMapsKey`/`googleMapsMapId` emit as empty strings when the option is unset; emit the stored values verbatim when the option is set). `AdminPagesTest.php`'s existing `test_render_editor_page_data_cms_json_has_expected_keys()` was extended to assert the two new keys are present and are strings, and a new test (`test_render_editor_page_data_cms_google_maps_keys_from_option`) asserts the config-editor's `renderEditPage()` emit surfaces a stored option value verbatim — mirroring the MetaBox parse-and-assert idiom rather than inventing a new pattern (per the task's guidance to reuse `MetaBoxTest.php:214-233`'s idiom). None of the new test classes are gated behind an env var or `@group`.
+
+## Files changed
+
+- `/data/projects/wp-component-editor/site/web/app/plugins/section-editor-kit/includes/Settings.php` — new: the `SEK\Settings` class (option registration, submenu page, form rendering, sanitize callback, static getter).
+- `/data/projects/wp-component-editor/site/web/app/plugins/section-editor-kit/includes/MetaBox.php` — added `googleMapsKey`/`googleMapsMapId` to the `$cmsData` array built in `render()`, computed once via `Settings::getGoogleMapsConfig()`.
+- `/data/projects/wp-component-editor/site/web/app/plugins/section-editor-kit/includes/AdminPages.php` — added `googleMapsKey`/`googleMapsMapId` to the `$cmsData` array built in `renderEditorPage()`, same pattern.
+- `/data/projects/wp-component-editor/site/web/app/plugins/section-editor-kit/includes/Strings.php` — added six new static string accessors under a new `Settings.php` section (page title, menu label, section title, section description, API key label, Map ID label).
+- `/data/projects/wp-component-editor/site/web/app/plugins/section-editor-kit/section-editor-kit.php` — instantiated `$settings = new \SEK\Settings();` and wired `admin_menu` → `registerMenu`, `admin_init` → `registerSettings`.
+- `/data/projects/wp-component-editor/site/web/app/plugins/section-editor-kit/tests/SettingsTest.php` — new: 7 tests covering the getter's default/stored/coercion behavior, the sanitize callback, and settings registration.
+- `/data/projects/wp-component-editor/site/web/app/plugins/section-editor-kit/tests/MetaBoxTest.php` — extended: 2 new tests for the `data-cms` emit of `googleMapsKey`/`googleMapsMapId` (unset-default and stored-value cases).
+- `/data/projects/wp-component-editor/site/web/app/plugins/section-editor-kit/tests/AdminPagesTest.php` — extended: the existing expected-keys test now asserts the two new keys; added 1 new test for the option-set case on the config-editor's `renderEditPage()` emit.
+
+## Deviations
+
+None. The implementation follows the pinned default design in full: one array option (`sek_google_maps`), the Settings API (`register_setting` + `add_settings_section` + `add_settings_field` ×2), a submenu page under `sek-config` (slug `sek-config-settings`), and a static `Settings::getGoogleMapsConfig()` getter consumed by both `$cmsData` emitters.
+
+## Coordination notes
+
+**COORDINATION-NOTE (open) — for skt-2-2.** See "Contract for skt-2-2" below; this is the load-bearing section for the successor task. No sibling-task files were touched (this task's scope is entirely free-plugin PHP: `Settings.php`, the two `$cmsData` emitters, bootstrap wiring, `Strings.php`, and PHPUnit coverage). `src/components/maps/GoogleMapsProvider.tsx` was read for context only and left untouched, as instructed — skt-2-2 owns rewiring it to read the runtime `googleMapsKey`/`googleMapsMapId` values from `data-cms` instead of `import.meta.env.VITE_GOOGLE_MAPS_KEY`.
+
+## Contract for skt-2-2
+
+- **Emitted key names** (present in the `data-cms` JSON payload at BOTH emit sites — the post-editor meta box, `MetaBox.php`, and the config-editor page, `AdminPages.php`): `googleMapsKey` and `googleMapsMapId`.
+- **Type**: both are always strings. Both are **always present** in the payload (never omitted/absent) — when the `sek_google_maps` option is unset, both are the empty string `''`. skt-2-2's React-side read should treat "present, possibly empty" as the contract; an empty `googleMapsKey` is the signal to render the existing missing-key placeholder (`fieldsStrings.googleMapsKeyMissing` in `GoogleMapsProvider.tsx`), not an "absent key" edge case.
+- **Option name/shape**: `sek_google_maps`, a WordPress option storing `['api_key' => string, 'map_id' => string]`. Read it via `\SEK\Settings::getGoogleMapsConfig(): array`, which returns the camelCase, `data-cms`-ready shape `['apiKey' => string, 'mapId' => string]` — this is the same static getter both `$cmsData` emitters call; skt-2-2 does not need to touch `get_option()` directly for anything server-side (its scope is React-only per the task boundary).
+- **Settings UI**: editable at admin menu path `sek-config` → submenu `sek-config-settings` (top-level "Config Editor" menu → "Google Maps" submenu item), a standard WordPress Settings-API form.
+
+## Lessons applied
+
+- `handoff-runtime-read` (weight 5): no predecessor task handoffs existed to read — this task is dependency-free within the phase (confirmed via `predecessor_reads: []` in the process-reflection). Not applicable in the "re-read a predecessor's handoff" sense, but the discipline's spirit (read the current state of shared files before editing, not stale line numbers) was applied: the task prompt itself warned that its own line-number citations for `$cmsData` (`MetaBox.php:57-73`, `AdminPages.php:419-437`) were advisory, so both files were read in full before editing and the `featureFlagsUrl =>` line was located structurally rather than by line number.
+- `test-failures-never-out-of-scope` (weight 5): not triggered — no pre-existing failures were encountered. `php -l` was run against every touched/created file per the task's Docker syntax-check guidance; all passed clean. `make test` itself was intentionally not run, per this task's explicit boundary ("You do not run `make test` or the browser check — the evaluator does").
+- `premium-suite-default-test` (weight 2, carried in `starterkit-themes` session history): not directly applicable — this task added free-suite-only coverage (`SettingsTest.php`, extended `MetaBoxTest.php`/`AdminPagesTest.php`) and touched no premium-plugin files. Confirmed via `rg` that no premium-plugin file references `sek_google_maps` or the new payload keys, so there is no premium-suite counterpart this task needed to extend.
+- `fixture-isolation-for-round-trip-tests` (weight 5, carried in `starterkit-themes` session history): not applicable — no committed YAML fixtures were read from or written to; the new tests use `sys_get_temp_dir()`-backed theme directories (`MetaBoxTest`'s existing `setUp()` pattern) and `update_option`/`delete_option` against the WP test database, never touching a shipped fixture file.

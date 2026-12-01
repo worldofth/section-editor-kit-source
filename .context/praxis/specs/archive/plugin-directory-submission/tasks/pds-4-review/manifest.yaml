@@ -1,0 +1,18 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md is a spine-preserving overlay on phase-review.md (same shape as pds-3-review): the three-section spine and output scaffold are deferred to the base template. Phase-4 focus areas: WordPress pin currency + test-library alignment; full regression set incl. sequential Playwright; reviewer's own claim-by-claim readme truthfulness pass (executing file:line per path); wp.org format + version three-way agreement + readme check + Pass S (B043 gone); zero-Pro + check:package; voice; asset pipeline idempotence and reviewer-chosen gate proofs; brand hard rules (colour-to-token, no amber, wordmark match); screenshot two-way + free-site state; docs addendum render; wiring. One appendix after Section 3: A — Readme and Assets Acceptance Closure (AC 5 clauses under the AC Domain Rule, with Contributors and docs links named as provisional)."
+    - "Task-creation decisions of pds-4-1 (test-library alignment), pds-4-2 (Contributors, tags, no docs URLs, DoS FAQ correction, WordPress feature-name exemption, the two SEK_VERSION test assertions) and pds-4-3 (existing wordmark, no icon.svg, --check mode, gate after the evaluator, kept alternative icon) listed as decided scope; artwork taste explicitly out of scope (maker-approved at pds-4-3's gate)."
+    - "Out-of-pipeline-commit sweep run for both the monorepo and the nested docs-site repo (pds-4-3 commits there)."
+    - "Sign-off points (six): tags; Contributors; DoS FAQ correction (pro-docs note?); WordPress version currency (4.5 re-bump?); visual-approval gate shape as a catalogue note; keep or delete the alternative icon files."
+    - "Coordination notes listed from the register at authoring time (Step 3r rule): 13 open in session-018.md (2 addressed to Phase 4, 11 later incl. inbound ms-6-2); phrased record-as-found."
+    - "human-decision.md keeps the three-gate structure, asks inline (no question-picker tool) per user preference, with a routing rule that file-changing or task-creating sign-off answers make Decision 1 REQUEST_CHANGES; review-fix.md carries replace-not-workaround notes per finding class (readme truth, version, assets via the generator only, re-capture on the main thread, docs-site nested repo, 4.5 re-bump via Task Creation Path); documentation uses documentation/review.md, advances current_phase to 5 on pass."
+    - "Models: review=opus, human-decision=(main thread), review-fix=opus, documentation=sonnet (register work rule). Validations [] (review convention)."
+    - "Post-review (fix all): test-library marker + trunk check, version-test decided scope, WordPress feature-name exemption, sharp lock re-nesting rule, attribute-based colour extraction, review-fix capture runbook fallback and a `## For the maker` block for changed artwork, both sites in isAccessible. See handoffs/task-creation-result.md § Post-review revision."
+    - "Second post-review (fix all): documentation consumes review-fix's For-the-maker answer and capture runbook (N7); review-fix probes agent-browser first; alternative-icon sign-off (N9); stale pro 1.1.0 strings as observations (N16); readme-only Tested up to / Stable tag note for the Success Criteria line (N17); record fixes (N19)."
+    - "Third post-review (fix all): lockdiff.cjs against the pre-phase commit (P1); composer.lock diff range (P13); sek_starter_install in the state check (P7); numbered runbooks (P4); review-fix covers deleting the alternative icon files (P10); six sign-off points (P11)."

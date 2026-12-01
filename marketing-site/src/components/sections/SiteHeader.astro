@@ -1,0 +1,177 @@
+---
+// F0 - Site header / top nav (shared base). The ONE header used on every website
+// page: the SEK wordmark, the primary route nav (How it works / Compare / Docs,
+// per sitemap), and the repeat starter-kit CTA. A restyle here propagates to
+// every page that imports it, exactly as Footer (F1) does for the exit band.
+// [design pin home-section-07 - variant D of the site-header fan-out.]
+//
+// NAV PRESENCE: labels are on-surface semibold at 1rem - a deliberate off-ramp
+// UI-label size sitting between the sm (15px) and md (18px) steps. That off-ramp
+// size is carried back to brand as a px->rem + missing-1rem-step proposal (see
+// the font-size-scale-px-to-rem brand proposal note under
+// .context/frontend/subjects/); it is not accidental drift. Desktop nav is
+// right-aligned beside the CTA.
+//
+// ACTIVE ROUTE (ms-2-3 hardening): the playground source used a hardcoded
+// persistent underline on "How it works" as a static current-route stand-in
+// (it had no {expr} to key it - the static subset never computes anything).
+// This lift replaces that stand-in with a real, server-rendered current-route
+// check: `isCurrentRoute()` below compares each link's `href` against
+// `Astro.url.pathname` at render time and, on a match, emits both
+// `aria-current="page"` and the active visual treatment (the persistent
+// underline on desktop, the primary-color label on mobile). Nothing here runs
+// client-side - the whole computation happens in this file's frontmatter, once,
+// at build time, and the result is baked into the static HTML.
+//
+// MOBILE (< 48rem): the inline nav + CTA collapse behind a hamburger toggle. The
+// toggle is a PURE-CSS checkbox disclosure (peer / peer-checked) so it opens with
+// no client JS - the <input> is the peer, the <label> flips it, and the mobile
+// sheet (a later sibling) expands via a grid-rows 0fr->1fr + opacity transition
+// on the committed 400ms ease-out ladder, unmasked for motion-safe users only
+// (see MOTION below).
+//
+// This is a NON-MODAL disclosure, not a dialog: NO focus trap, NO scroll-lock.
+// The sheet's links stay in the a11y tree while collapsed (this grid-rows/opacity
+// technique keeps them focusable - NOT display:none).
+//
+// KEYBOARD (ms-2-3 hardening): the playground source shipped the checkbox itself
+// as `tabindex="-1" aria-hidden="true"` - a touch/click-only affordance that
+// keyboard users could never reach or operate; the only keyboard path was
+// tabbing straight past it into the (visually collapsed) sheet links via
+// `focus-within`. That is not a keyboard-operable toggle. This lift retains the
+// checkbox-hack mechanism (no <button>, no script, no aria-expanded - a checkbox
+// has no way to keep that attribute in sync without JS) but makes the checkbox a
+// real, reachable, labelled control: `tabindex`/`aria-hidden` are dropped so Tab
+// reaches it, `aria-label` gives it an accessible name (the wrapped icon is
+// `aria-hidden`, decorative only), and the native checkbox keyboard contract
+// (Space toggles) opens and closes the sheet with no pointer required. The
+// visual trigger (`<label>`) stays a plain click affordance for pointer users;
+// the input is what carries the real interactive/keyboard contract.
+//
+// FOCUS (ms-2-3 hardening): every interactive element in the header (the toggle,
+// every desktop nav link, every mobile nav link) now carries an explicit
+// `:focus-visible` treatment (a token-colored outline) instead of relying on the
+// bare user-agent ring, which reads faintly against the surface tokens here.
+// The toggle uses `group-has-[#site-nav:focus-visible]:` on its `<label>`
+// (with `group` on <header>) rather than a plain `peer-focus-visible:`
+// variant, since the label is nested inside a sibling `<div>` rather than
+// sitting as the checkbox's direct next sibling - the `peer-*` sibling
+// combinator only reaches a true adjacent-or-later sibling at the same
+// nesting level, so it cannot cross into that wrapper. `group-has-[]:`
+// matches on the shared `<header>` ancestor instead, which reaches the
+// label regardless of nesting depth. The ring paints on the icon box the
+// checkbox is paired with, since the checkbox itself is visually hidden
+// (`sr-only`).
+//
+// MOTION (ms-2-3 hardening): the disclosure's open/close transition
+// (grid-template-rows + opacity) is now gated `motion-reduce:duration-[1ms]` -
+// motion-safe users keep the full 400ms ease-out; a `prefers-reduced-motion:
+// reduce` user gets the same state change with an imperceptible transition
+// duration instead. The prior "determinism.css blanket-kills all motion" path
+// was capture-tooling only and does not carry to this production element; this
+// is the per-element reduced-motion collapse the research doc calls the
+// production model.
+//
+// Composes the shared Button (E3) as the CTA; the wrapper sets the on-light green
+// PRIMARY palette as data via [--sek-btn-*:...] on <header> (so BOTH the desktop
+// CTA and the mobile-sheet CTA inherit it), sized sm. green = identity + action.
+// Button's href is now threaded to the in-site /starter-kit route (ms-3-3, the
+// site-wide URL-threading pass) - that route is the Download-CTA destination the
+// rest of the site points at, per starter-kit.astro's own header comment. The CTA
+// copy/placement is otherwise unchanged from source.
+//
+// Real markup, no client:* - every {expr} here (the nav-link loop, the
+// active-route class strings) computes once in this file's frontmatter at
+// build time; the rendered HTML carries no script for any of it. Tokens
+// resolve through the site-wide global.css import (BaseLayout).
+import Button from '../elements/Button.astro'
+import { docsUrl } from '../../config/urls'
+
+interface NavLink {
+  href: string
+  label: string
+}
+
+// In-site nav links stay relative routes, each ending in a trailing slash (the
+// canonical form); Docs is the header's one external product link, so it
+// routes through the shared urls.ts surface rather than a hardcoded host.
+const navLinks: NavLink[] = [
+  { href: '/how-it-works/', label: 'How it works' },
+  { href: '/compare/', label: 'Compare' },
+  { href: docsUrl, label: 'Docs' },
+]
+
+const currentPath = Astro.url.pathname
+
+// Exact-match only, never a prefix match - a prefix check would let href="/"
+// match every route. Both sides are normalised to a single trailing slash
+// before comparing: the nav hrefs end in "/" (the site's canonical form, so a
+// click does not take a redirect hop), while Astro's static output can report
+// the current path with or without one. Normalising only one side would make
+// a nav item silently stop matching its own page (and lose aria-current).
+const withTrailingSlash = (path: string): string => (path.endsWith('/') ? path : `${path}/`)
+
+function isCurrentRoute(href: string): boolean {
+  return withTrailingSlash(currentPath) === withTrailingSlash(href)
+}
+---
+<header class="group pb-[var(--sek-header-gap,6rem)] [--sek-btn-bg:var(--sek-color-primary)] [--sek-btn-fg:var(--sek-color-on-primary)] [--sek-btn-bg-hover:var(--sek-color-green-30)] [--sek-btn-bg-active:var(--sek-color-green-20)] [--sek-btn-pad:0.5rem_1.25rem] [--sek-btn-text:var(--sek-font-size-sm)]">
+  <input type="checkbox" id="site-nav" aria-label="Toggle navigation menu" class="peer sr-only" />
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-4">
+    <a
+      href="/"
+      aria-label="SEK, home"
+      aria-current={isCurrentRoute('/') ? 'page' : undefined}
+      class="rounded-[2px] font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-lg)] font-semibold tracking-tight text-[color:var(--sek-color-on-surface)] transition-opacity duration-[250ms] ease-[var(--sek-ease-out)] hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--sek-color-primary)]"
+    >SEK</a>
+    <div class="hidden items-center gap-9 md:flex">
+      <nav aria-label="Primary" class="flex items-center gap-8">
+        {navLinks.map((link) => {
+          const active = isCurrentRoute(link.href)
+          return (
+            <a
+              href={link.href}
+              aria-current={active ? 'page' : undefined}
+              class={`relative rounded-[2px] text-[length:1rem] font-semibold transition-colors duration-[250ms] ease-[var(--sek-ease-out)] after:absolute after:-bottom-1.5 after:left-0 after:h-[2px] after:rounded-[2px] after:bg-primary after:content-[''] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--sek-color-primary)] ${
+                active
+                  ? 'text-[color:var(--sek-color-on-surface)] after:w-full'
+                  : 'text-[color:var(--sek-color-on-surface-variant)] after:w-0 hover:text-[color:var(--sek-color-on-surface)] hover:after:w-full'
+              }`}
+            >
+              {link.label}
+            </a>
+          )
+        })}
+      </nav>
+      <Button href="/starter-kit/">Get the starter kit</Button>
+    </div>
+    <label for="site-nav" class="group-has-[#site-nav:focus-visible]:outline-2 group-has-[#site-nav:focus-visible]:outline-offset-2 group-has-[#site-nav:focus-visible]:outline-[color:var(--sek-color-primary)] inline-flex cursor-pointer items-center justify-center rounded-[4px] border border-[color:var(--sek-color-outline-variant)] p-2 text-[color:var(--sek-color-on-surface)] md:hidden">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="7" x2="21" y2="7"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="17" x2="21" y2="17"></line></svg>
+    </label>
+  </div>
+  <div class="grid grid-rows-[0fr] bg-[color:var(--sek-color-surface-variant)] opacity-0 transition-[grid-template-rows,opacity] duration-[400ms] ease-[var(--sek-ease-out)] motion-reduce:duration-[1ms] peer-checked:grid-rows-[1fr] peer-checked:opacity-100 focus-within:grid-rows-[1fr] focus-within:opacity-100 md:hidden [--sek-btn-pad:0.75rem_1.5rem] [--sek-btn-text:var(--sek-font-size-md)]">
+    <div class="overflow-hidden">
+      <div class="border-t border-[color:var(--sek-color-outline-variant)] px-6 pb-8 pt-4">
+        <nav aria-label="Mobile" class="flex flex-col gap-2">
+          {navLinks.map((link) => {
+            const active = isCurrentRoute(link.href)
+            return (
+              <a
+                href={link.href}
+                aria-current={active ? 'page' : undefined}
+                class={`rounded-[2px] text-[length:var(--sek-font-size-xl)] font-semibold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--sek-color-primary)] ${
+                  active ? 'text-[color:var(--sek-color-primary)]' : 'text-[color:var(--sek-color-on-surface)]'
+                }`}
+              >
+                {link.label}
+              </a>
+            )
+          })}
+        </nav>
+        <div class="pt-6">
+          <Button href="/starter-kit/">Get the starter kit</Button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>

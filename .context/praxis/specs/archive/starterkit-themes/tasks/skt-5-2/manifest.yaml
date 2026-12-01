@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts general.md for section-template authoring in the new fieldwork theme (Blade + section YAML + demo values). This task is the CONVENTION EXEMPLAR: skt-4-4's commented-template convention doc names the Hero block as the block where skt-5-2 establishes the three-part header comment concretely, so the header comment this task ships becomes the pattern skt-5-3 … skt-5-6 mirror. The prompt pins the header comment to the convention doc's Hero worked example (lines 85-103), extended to Hero's full eight-field set."
+    - "Depends on skt-5-1 (theme scaffold). The generator runtime-reads skt-5-1's generator-result handoff (handoff-runtime-read) for the actual helper names/call shapes (icon()/sek_image/sek_text), the blocks/ directory path, and any theme-name deviation — skt-5-1 had scaffold latitude, so its handoff is authoritative over task-creation-time assumptions."
+    - "Icon-reconciliation carry-in: Hero's demo eyebrowIcon is `compass`, which is NOT in skt-4-2's 12-symbol Tabler manifest, and the pinned Hero.astro does not literally draw the eyebrow glyph. The generator reconciles this (map to an existing symbol, extend the theme manifest + rebuild, or render the field per the design) and the header comment names the actual threading — the convention's rule that a comment stays accurate (A6) is tested here first."
+    - "Evaluator adapts prompt.md: TypeScript checks stripped (Blade/YAML only); keeps lint-config (validates hero.yaml) + browser (add Hero in the free editor, preview + render structural parity with Hero.astro). Adds a convention-adherence dimension: the three-part header comment (config link / field+shape list / inline threading) present, ordered, and accurate against the vocabulary doc's stored shapes. Working directory substituted literally."
+    - "Documentation uses deviation.md — establishing the convention concretely plus the icon reconciliation involves real authoring decisions; A6 (comment accuracy) and, structurally, A3 (parity) begin their empirical test here. No lessons prescribed (lessons: [])."

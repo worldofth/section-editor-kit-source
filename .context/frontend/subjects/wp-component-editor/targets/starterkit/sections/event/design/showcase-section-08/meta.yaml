@@ -1,0 +1,25 @@
+# Pin metadata — showcase-section-08/meta.yaml
+# Extracted from page design showcase-page-01 (variant-b "editorial"). Eight
+# keys, byte-symmetric across the six parity sources. Inner-content component
+# (other half of the job+event paired band); the isolation page supplies the band.
+
+page: "showcase"
+altitude: "section"
+variant-basis: "in-box"
+interactivity-flags: []
+provenance:
+  - ".context/brand/subjects/wp-component-editor/system/tokens.json"
+  - ".context/brand/subjects/wp-component-editor/system/voice.yaml"
+  - ".context/brand/subjects/wp-component-editor/system/rules.json"
+  - ".context/frontend/subjects/wp-component-editor/design-contract.md"
+  - ".context/frontend/subjects/wp-component-editor/targets/starterkit/sitemap.md"
+  - ".context/frontend/subjects/wp-component-editor/targets/starterkit/pages/showcase/content-hierarchy.md"
+  - ".context/frontend/subjects/wp-component-editor/targets/starterkit/pages/showcase/wireframes/notes.md"
+budget-profile:
+  color-strategy: "restrained"
+  typographic-expression: "considered"
+  depth-materiality: "restrained"
+  motion: "restrained"
+  delight: "restrained"
+child-references: []
+render-link: "pages/starterkit/sections/event.astro"

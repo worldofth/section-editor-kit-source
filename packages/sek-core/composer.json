@@ -1,0 +1,14 @@
+{
+    "name": "section-editor-kit/sek-core",
+    "description": "Shared core contracts package for the Section Editor Kit ecosystem",
+    "type": "library",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": ">=8.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "SEKEditor\\Core\\": "src/"
+        }
+    }
+}

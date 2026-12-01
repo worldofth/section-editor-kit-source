@@ -1,0 +1,18 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts general.md as a dependency-bump + regression-run brief: resolve the latest stable roots/wordpress via `composer show -a` (flag-carrying, so docker compose exec per the pds-1-review composer sidebar) cross-checked against the wp.org version-check API, exact pin, `composer update roots/wordpress --with-dependencies` only, `core update-db` on both sites."
+    - "Task-creation finding (not in the plan): `make test` loads Bedrock's core (install-wp-tests.sh WP_ABSPATH=web/wp) but installs the PHPUnit test library from wordpress-develop at `latest`, cached per container in /tmp, and `latest` resolves to a two-part `7.1` that matches no three-part wordpress-develop tag, so the script silently installs trunk (and the library carries no version marker). The suite has most likely been running trunk's test library against 6.9.1 core. Step 3 reinstalls with the pin normalised to x.y.z, asserts the installer log has no `trying trunk`, writes a `.sek-wp-tests-version` marker, copies the logs to handoffs/, and recommends a Makefile recipe that derives and normalises the tag, reinstalls on marker mismatch and fails on trunk (a recorded deviation if made)."
+    - "Core-API re-check (wp_trigger_error, WP_Filesystem, get_filesystem_method, $wp_filesystem methods, admin-chrome screen ids, page-template header) plus a deprecation sweep of the new major against both plugins."
+    - "Plugin Check Pass S re-run on the new core: confirms Plugin Check 2.1.0 still runs (Phase 4 and 5 depend on it) and captures B043's message as the Tested-up-to target."
+    - "Handoff carries a `## For pds-4-2` block (exact pin, major.minor Tested up to, B043 message, source); the documentation step copies the version of record into the session."
+    - "Evaluator adapts evaluator/prompt.md: Docker preflight, full TS + PHPUnit gates, the Playwright-Dispatch Variant (sequential spot-check-free then spot-check-premium, separate --output dirs) in place of an agent-browser matrix; independent re-resolution of the latest release; lock-scope and test-library-version checks; qualitative review limited to the Composer change, the optional Makefile change and any regression fixes."
+    - "Models: generator raised sonnet → opus (major bump, every red gate in scope); documentation raised haiku → sonnet (deviation recording and possible note emission)."
+    - "Context delivery: Mode B (empty context[] + annotated runtime-read list)."
+    - "Post-review (fix all): test-library marker/trunk/normalisation (H2), evaluator proof in the container make test actually uses (M1), deprecation sweep over every version after 6.9.1 and every _deprecated_* call shape (M2), active themes recorded in Step 1 (L6), `npm run test -- --run` (L7), scratch convention (L12). See handoffs/task-creation-result.md § Post-review revision."
+    - "Second post-review (fix all): curl -sfIL tag check (N1); install logs as .txt, stderr captured (N2, N12); root-owned marker handled in the evaluator (N13); deprecation sweep adds rg -U multi-line and apply_filters/do_action_deprecated, evaluator re-runs it (N4); $fs-> / $this->filesystem-> listing (N10)."
+    - "Third post-review (fix all): deprecation counts are --count-matches summed, same unit in generator and evaluator (P6); corrected --user root rationale (P9)."

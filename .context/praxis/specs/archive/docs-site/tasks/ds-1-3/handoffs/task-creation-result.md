@@ -1,0 +1,23 @@
+# Task Creation Result — ds-1-3
+
+## Task overview
+
+ds-1-3 (Phase 1, "Scaffold + skin + deploy") writes the Netlify deploy configuration for the `docs-site/` Starlight project: a `netlify.toml` expressing the base directory (`docs-site`), build command (`npm run build`), publish directory (`dist`, base-relative), and a pinned Node version, plus a documented placeholder subdomain and an explicit deferral of the custom-domain binding (the domain is not yet purchased). It is the third Phase 1 task and completes the "deployable shell" goal — after it, the branded Starlight stub can be built and served by Netlify.
+
+## Template catalogue patterns referenced
+
+Generator adapts `generator/general.md` as a deploy-config brief (the plan cites `coding/general.md`; the real file is `generator/general.md`). The task fits the general backbone — a single, well-specified config file with no application code. Static context was declined per the canonical-file convention: `docs-site/package.json` (from ds-1-1) and `spec.md` are read at runtime, and the prompt carries a **Predecessor Output** section pointing at ds-1-1's build script and output dir (the netlify.toml's build command and publish path must match what ds-1-1 actually produced). The exact Netlify keys are routed through a runtime WebFetch of Astro's Netlify guide + Netlify's toml reference, since deploy-config specifics drift and the base-relative publish-path nuance is a common footgun.
+
+Evaluator adapts `evaluator/prompt.md` for a deploy-config task: pared to the single `docs-build` gate (confirming it produces `dist/`), plus a **bespoke Read-verify** step for the deploy topology — because a live Netlify deploy cannot be reproduced in-session, the evaluator reads `netlify.toml` and confirms base/build/publish internal consistency against the build reality rather than executing a deploy (the Read-verify fallback the evaluator template sanctions for integrations the session cannot stand up). Documentation uses `standard.md` — a deterministic config file with no design latitude.
+
+## Validations rationale
+
+`validations: [docs-build]` (already set by create-tasks; confirmed). `docs-build` (→ `cd docs-site && npm run build`) is the only automatable gate: it confirms the build the netlify.toml invokes actually produces `dist/`. The live deploy is inherently not gate-able here (the Netlify site may not be connected), so it is handled as a documented dry-run + a config Read-verify rather than a validation token. `docs-test`, `type-check`, `lint`, `test`, `php-test`, `browser` are all excluded — none apply to a deploy-config file.
+
+## Prompt design choices
+
+The generator prompt is optimised for the two things most likely to go wrong in a Netlify base-directory setup. First, the **publish-path base-relative nuance**: under `base = "docs-site"`, Netlify resolves `publish` relative to the base, so `dist` is correct and `docs-site/dist` double-nests to `docs-site/docs-site/dist`; the prompt calls this out explicitly and the evaluator checks it. Second, the **toml placement** (inside the base directory vs at the repo root behaves differently when a base directory is used) — the prompt names the plan's intent (`docs-site/netlify.toml`) but tells the generator to confirm against the Netlify docs and document the choice. The prompt ties A3 to the deploy topology (whole-repo checkout + base dir is what makes ds-1-2's relative token import resolve at build) so the config is authored with the correctness invariant in view, and it forbids faking a deploy result — a dry-run is documented honestly when the site is not connected. The custom-domain binding is explicitly deferred so no unpurchased production domain is hardcoded.
+
+## Concerns and risks
+
+Low risk — this is a small config file. The residual risks are: (1) **A3 is not actually closed by this task** — config authoring expresses the topology A3 depends on, but only a live Netlify build with the whole repo checked out confirms the relative token import resolves there; the documentation prompt is explicit about not overclaiming A3 to `Confirmed`, leaving the true validation to a real deploy (a later manual/operator step). (2) The **live deploy cannot be exercised in-session** if the Netlify site is not connected; the prompt and evaluator both handle this as a documented dry-run + Read-verify, which is honest but weaker than an executed deploy — flagged so the Phase 1 review knows the deploy is config-verified, not deploy-verified. Predecessor dependency: ds-1-3 needs ds-1-1's `docs-site/package.json` build script; the prompt runtime-reads it and stops with a clear message if `docs-site/` is absent. No budget-counted predecessor deviations apply.

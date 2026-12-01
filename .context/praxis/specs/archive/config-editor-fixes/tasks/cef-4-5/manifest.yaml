@@ -1,0 +1,44 @@
+task_id: cef-4-5
+title: "Resolve empty-array serialisation: choose [] / omit / guard (SD-2b)"
+phase: 4
+
+base_pipeline: templates/base/standard-pipeline.yaml
+
+generator_template:
+  source: templates/generator/general.md
+  approach: adapting
+  customisations:
+    - "Pre-decision exploration phase before implementation: trace empty array flow, audit other call sites, mentally test all three shapes"
+    - "Three remediation shapes presented as options the agent picks based on code reading (not pre-decided)"
+    - "Synthetic test case requirement: showcase fixture probably no longer triggers SD-2b after cef-4-1, so the agent must construct or find a triggering fixture"
+    - "Predecessor Output instruction to read all four prior cef-4 task handoffs at runtime"
+    - "Decision documentation requirement: agent must articulate which shape was chosen and why in the handoff"
+
+evaluator_template:
+  source: templates/evaluator/php-evaluator.md
+  approach: adapting
+  customisations:
+    - "Validations are [php-test, browser] — php-evaluator handles by default"
+    - "Pre-filled PHP/WordPress qualitative review dimensions retained"
+    - "Browser scenario verifies no `{  }` appears in showcase.yaml output AND verifies the agent's chosen shape against a triggering test case"
+    - "Expected-drift list updated: DL-1/DL-2/DL-3/DL-4/SD-1/SD-2a should already be fixed (regressions are hard failures); SD-2b must be fixed by this task; cosmetic still expected"
+    - "Added decision-shape qualitative review: assess whether the chosen shape (a/b/c) is consistent across all empty-array call sites, not just the one that triggered the audit"
+
+documentation_template:
+  source: templates/documentation/deviation.md
+  approach: adapting
+  customisations:
+    - "Deviation variant chosen because the agent makes a design decision the prompt does not pre-specify (which of three shapes to apply)"
+    - "Doc agent must capture the chosen shape and the reasoning in the session prose — informationally important for Phase 4 architectural understanding"
+
+context_files:
+  - generator/findings-extract-sd2b.md  # SD-2b verbatim
+  - generator/decision-criteria.md      # the three shapes with pros/cons + the runtime-data-needed instruction
+
+validations:
+  - php-test
+  - browser
+
+lessons_applied: []  # no lessons prescribed in tasks/index.yaml
+
+diagrams: []

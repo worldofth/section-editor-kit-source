@@ -1,0 +1,29 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts general.md for a net-new isolated Vite playground (config + entry index.html +
+       unscoped stylesheet + sample target + a package.json script edit). The context array is empty by
+       design; the prompt carries an annotated runtime-read list of canonical project files
+       (vite.config.ts, package.json, src/index.css [the scope to AVOID reusing],
+       src/styles/tokens.generated.css, site/web/app/themes/sage/vite.config.js) plus the research doc,
+       per the general.md 'static context declined for canonical project files' + self-contained-prompt
+       disciplines. The load-bearing Tailwind-scoping constraint (do NOT import src/index.css; use an
+       unscoped stylesheet) is embedded as a hard prompt rule, and the SEK-rename dist paths
+       (section-editor-kit / section-editor-kit-pro) are stated so the generator does not use the plan's
+       stale wp-component-editor paths."
+    - "Evaluator adapts prompt.md. validations: [type-check, lint, build, browser]. Phase 1 mechanical
+       checks run type-check + lint + build, and ADD an explicit `npm run build:free` because the
+       playground must not perturb EITHER build profile (Phase 1 `npm run build` compiles premium only).
+       `test` and `php-test` are stripped (config + static HTML; no unit tests, no PHP). Phase 2 browser
+       is the agent-browser INTERACTIVE flow (NOT the Playwright-Dispatch variant): design:dev serves,
+       navigate a variant, assert a --sek-color-* custom property resolves on <body> and a raw Tailwind
+       utility applies. Qualitative review tuned to config isolation, the unscoped-stylesheet decision,
+       and the server.watch.ignored ELOOP guard."
+    - "Documentation is deviation.md (not standard.md): fr-2-1 is the phase's primary reality-test with a
+       genuine design decision the generator resolves (the exact unscoped-stylesheet shape and the
+       config-separation strategy) and the plan names Phase 2 as the deviation concentration (2-3 of the
+       spec's 2-3 expected deviations)."

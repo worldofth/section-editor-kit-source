@@ -1,0 +1,39 @@
+---
+// Isolation render surface for the F2 CTA band section pin (home-section-02).
+// Serves the shared components/sections/CtaBand.astro alone at
+//   http://localhost:5173/website/sections/cta-band.html
+// so the section can be screenshotted, floor-checked, and browsed in the library
+// outside any page context. render-link target for the pin; the reusable
+// artefacts it renders are CtaBand.astro (composing E3 StarterKitButton.astro),
+// which the real pages import directly.
+//
+// Projects home's framing + support copy into the band's named slots, inside the
+// home placement wrapper (max-w-6xl, py-16) so the isolated view matches the
+// in-page rhythm. Imports playground.css to thread the --sek-* token +
+// determinism layer, and loads the brand fonts via the @import pattern the page
+// variants use (a font <link rel="stylesheet"> would break design-motion's
+// compiled-CSS resolution). Static subset only.
+import '../../../../playground.css'
+import CtaBand from '../../../components/sections/CtaBand.astro'
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <style is:inline>@import url('https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap');</style>
+    <title>F2 CTA band — section base (home-section-02)</title>
+  </head>
+  <body class="bg-surface text-on-surface text-[length:var(--sek-font-size-md)]">
+    <section>
+      <div class="mx-auto max-w-6xl px-6 py-16">
+        <CtaBand>
+          <Fragment slot="framing">Run it before you read a word of docs.</Fragment>
+          <Fragment slot="support">The starter kit installs SEK into a real theme, so you can define a section and watch it work.</Fragment>
+        </CtaBand>
+      </div>
+    </section>
+  </body>
+</html>

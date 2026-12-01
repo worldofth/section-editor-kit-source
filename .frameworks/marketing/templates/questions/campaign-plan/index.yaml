@@ -1,0 +1,58 @@
+framework-id: campaign-plan
+framework-category: campaigns
+coverage-lenses:
+  - campaign-objective
+  - timeframe-and-window
+  - borrowed-infrastructure-mapping
+  - capacity-cost-check
+  - assumption-tagging
+
+questions:
+  - id: objective-and-race-stage
+    weight: 3
+    lens: campaign-objective
+    status: active
+    summary: "Names the specific objective this campaign is meant to move and the RACE stage it actually lives in"
+    file: objective-and-race-stage.md
+
+  - id: window-boundary-reasoning
+    weight: 3
+    lens: timeframe-and-window
+    status: active
+    summary: "Justifies why the campaign's start and end boundaries are the right ones"
+    file: window-boundary-reasoning.md
+
+  - id: borrowed-versus-built-fresh
+    weight: 3
+    lens: borrowed-infrastructure-mapping
+    status: active
+    summary: "Maps which existing channels this campaign rides and which genuinely need something built fresh"
+    file: borrowed-versus-built-fresh.md
+
+  - id: strip-the-borrowing
+    weight: 3
+    lens: borrowed-infrastructure-mapping
+    status: active
+    summary: "Tests borrowing discipline by asking what's left to plan once always-on infrastructure is stripped away"
+    file: strip-the-borrowing.md
+
+  - id: burst-cost-against-window-envelope
+    weight: 3
+    lens: capacity-cost-check
+    status: active
+    summary: "Sums the burst's activity against whatever's already committed for its window inside the capacity envelope"
+    file: burst-cost-against-window-envelope.md
+
+  - id: evidence-or-guess
+    weight: 3
+    lens: assumption-tagging
+    status: active
+    summary: "Separates campaign decisions made on genuine evidence from guesses dressed up as a plan"
+    file: evidence-or-guess.md
+
+  - id: what-would-prove-it-wrong
+    weight: 3
+    lens: assumption-tagging
+    status: active
+    summary: "Names what would disconfirm a tagged assumption and when it will actually be checked"
+    file: what-would-prove-it-wrong.md

@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts general.md for a theme scaffold (Blade/PHP/YAML/config + Vite/Tailwind toolchain), not source code in src/. The deliverable is a NEW downloadable theme at site/web/app/themes/fieldwork, distinct from the existing site/web/app/themes/sage dev/test theme (plan Approach: 'both starter kits are new themes, distinct from the existing sage theme'). The existing sage theme is the copy-from PATTERN (its render-loop partials + image helpers), never edited by this task."
+    - "Predecessor Output section threads four completed dependencies: skt-1-3 (free shortcode REST route — makes block-12 newsletterForm populate), skt-4-1 (canonical vocabulary doc — the twelve section handles/templatePaths this theme's render loop will resolve), skt-4-2 (Tabler sprite pipeline + 12-icon manifest — the icon() helper's source), skt-4-4 (commented-template convention — established concretely by skt-5-2, not this task). All four passed; skt-4-4 needed iter-2."
+    - "Evaluator adapts prompt.md: TypeScript checks (type-check/lint/test/build) stripped — this task touches no .ts/.tsx. Kept php-test (both suites, regression guard: the scaffold must not break the plugin's existing Sage-path tests), lint:config (validates the new theme's .sek.yml + section-config discovery), and the browser phase (theme activates on the free site + renders a page with no fatals). Working directory substituted to the literal /data/projects/wp-component-editor/."
+    - "Documentation uses deviation.md — a theme scaffold carries genuine design latitude (theme name, build-toolchain shape, icon()/static-map helper design, sprite-per-theme wiring); browser bring-up on the free site may surface latent activation/enqueue issues fixed in-scope. Phase 5 is also the empirical crucible for A3 (parity via hand-authoring) and A6 (comment convention) though those close on the section tasks, not the scaffold."
+    - "No lessons prescribed (lessons: []). The spec's recursive-descent contract (Architecture Overview) is honoured structurally by copying the existing Sage sek-section/sek-sections/content-page partials faithfully rather than re-deriving the walker."

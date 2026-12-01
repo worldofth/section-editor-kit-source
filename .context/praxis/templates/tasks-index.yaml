@@ -1,0 +1,37 @@
+spec: feature-name
+created: 2026-01-22T00:00:00Z
+current_phase: 1
+next_task:
+
+meta:
+  total_tasks: 0
+  phases:
+    - phase: 1
+      title: Phase Title
+  rules:
+    - Avoid deleting or editing tests without understanding their purpose
+    - Do not mark passes without actually running validation
+    - Update status immediately after completing task
+    - When reality pushes back, explore before correcting
+    - Tasks can be restructured if learning reveals better approach
+  deviation_tracking:
+    expected_per_10_tasks: 3     # per 10 IMPLEMENTATION tasks (exclude review/closure tasks)
+    current_count: 0             # budget_counted: true entries only
+    sanctioned_count: 0          # pre_approved: true entries (never budget-counted)
+    tasks_with_deviations: []    # every task with any recorded deviation, pre-approved or not
+
+tasks:
+  - id: feature-1-1
+    title: Example Task Title
+    phase: 1
+    folder:
+    status: pending
+    complexity: 30min
+    dependencies: []
+    validations: [type-check]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []

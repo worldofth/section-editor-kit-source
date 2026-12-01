@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/php-evaluator.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts general.md with a 'Recommended design (steerable default)' section (mirroring skt-2-1's shape) because the render-mode discriminator + classic templatePath->PHP resolver PLACEMENT is the phase's open design question (spec assumptions A1/A2). Pinned default: two pure static helpers on SEK\\SectionRenderer — renderMode(): string reading apply_filters('sek/render_mode', 'sage') normalised to sage|classic (mirroring the isAllowedPath/isPreviewContext static-predicate style already in the class), and resolveTemplateFile(string $templatePath): ?string doing the dotted-path->{themeDir}/{path}.php resolution plus the full five-part hardening (allow-prefix gate, reject ../leading-slash/null-byte, realpath()-under-theme-base assertion, is_file, .php-only) returning null on any rejection. Consumers (skt-3-2 callView, skt-3-3 renderTemplate) add their own overridable protected seam delegating to renderMode() — mirrors PreviewController::createAssetLoader() overridability. The generator may depart with rationale."
+    - "Evaluator adapts php-evaluator.md: validations [php-test] ONLY (type-check/lint/build/browser marked not-applicable — no TypeScript touched, and live preview conformance is deliberately deferred to Phase 6). --testdox against the free suite confirms the new SectionRendererTest resolver + traversal-rejection matrix by name; both PHPUnit suites run via the default make test. Qualitative dimensions tuned to path-traversal hardening thoroughness and filter-default (sage) correctness."
+    - "Documentation uses deviation.md — the discriminator/resolver placement + hardening approach is a genuine design choice validating A1/A2; a reasonable design departure is pre_approved: true, budget_counted: false (settled-at-design-time)."
+    - "No lessons prescribed (lessons: []). The change is free-plugin-only; the default make test still runs both suites."

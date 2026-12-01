@@ -1,0 +1,40 @@
+task_id: cef-4-review
+title: "Phase 4 review — Drift fixes"
+phase: 4
+
+base_pipeline: templates/base/review-pipeline.yaml
+
+review_template:
+  source: templates/review/phase-review.md
+  approach: adapting
+  customisations:
+    - "Phase-4-specific focus: cross-task regression risk (5 implementation tasks all touched ConfigTransformer.php)"
+    - "Code-quality consistency assessment for ConfigTransformer.php after 4-5 modifications by different generators"
+    - "Validate the spec's design decisions: hidden field invisibility (cef-4-3), SD-2b chosen shape (cef-4-5)"
+    - "Lessons assessed: fix-all-errors (cef-4-1), reconciliation-awareness (cef-4-1/2/3), out-of-scope-validation, refactors-replace (cef-4-2 was a clean rename), spec-category-assumption-verification (cef-4-3 category)"
+    - "Template catalogue assessment: assess whether bundled DL-1+DL-4 task suggests a 'coordinated multi-finding fix' template variant"
+
+human_decision_template:
+  source: templates/review/human-decision.md
+  approach: adapting
+  customisations:
+    - "Standard three-gate structure preserved (Code findings / Lessons / Templates)"
+    - "Code findings dimension prominent — Phase 4 is implementation-heavy"
+
+review_fix_template:
+  source: templates/review/review-fix.md
+  approach: as-is
+  notes: "Generic remediation template; no Phase-4-specific adaptation needed"
+
+documentation_template:
+  source: templates/documentation/review.md
+  approach: as-is
+  notes: "Review variant handles review/human-decision/review-fix handoff inputs natively"
+
+context_files: []  # review reads handoffs from the five preceding tasks via dynamic context
+
+validations: []  # review tasks have no automated validation
+
+lessons_applied: []
+
+diagrams: []

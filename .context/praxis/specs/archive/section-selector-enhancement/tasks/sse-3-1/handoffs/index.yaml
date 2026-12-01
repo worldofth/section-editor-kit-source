@@ -1,0 +1,8 @@
+entries:
+  - step: coding
+    file: coding-result.md
+    status: complete
+    context_stats:
+      tokens_used: 20448
+      window_percentage: 2
+    timestamp: 2026-04-01T00:50:00Z

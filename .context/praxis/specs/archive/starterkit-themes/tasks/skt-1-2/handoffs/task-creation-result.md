@@ -1,0 +1,23 @@
+# Task Creation Result — skt-1-2
+
+## Task overview
+
+skt-1-2 (Phase 1) relocates nine field-type picker YAMLs — `address`, `location`, `map`, `menu`, `oembed`, `post-object`, `shortcode`, `taxonomy`, `user` — from the pro plugin's `configs/field-types/` into the free plugin's `configs/field-types/`, so a free-only install's "add field" menu lists them. skt-1-1 freed these field types into the free JS bundle; but the picker configs (which populate the editor's add-field menu) still lived only in pro, so a free install would not surface them. This task closes that gap. `global-section.yaml` stays in pro — it remains premium. The relocation is a `git mv` (history-preserving) and, critically, a move rather than a copy.
+
+## Template catalogue patterns referenced
+
+Generator adapts `generator/general.md` — the task is a file relocation with cross-plugin awareness, which does not fit the more specific variants (`config-file-edit.md` is for in-file literal edits; `refactor.md` is for replacing a code approach; `rest-endpoint-php.md` is for REST routes). The general template's surgical-edit/read-before-write discipline and its "static context declined for canonical project files" convention apply; the prompt layers on the two task-specific disciplines the plan calls out: **move-don't-copy** (a copy makes `AdminPages::loadFieldTypes`'s overlay emit a collision warning + error-envelope entry when pro is active — verified against `AdminPages.php:509-523`) and **`git mv` for history preservation**.
+
+Evaluator adapts `evaluator/php-evaluator.md` because the task's primary gate is `make test` (both PHPUnit suites) plus a free-site browser check; the one non-PHP mechanical check (`lint:config:field-types`, a node lint) is added explicitly. The evaluator prompt also adds a git-mv R100 rename-detection check (mirrors the review template's git-history-preservation audit at pre-commit timing) and substitutes the correct `sek_free_php_cli` / `sek_premium_php_cli` container names for the template's stale `wce_php_cli`. Documentation uses `standard.md`.
+
+## Validations rationale
+
+`validations: [lint-config-field-types, php-test, browser]` (already set by create-tasks; confirmed). `lint-config-field-types` → `npm run lint:config:field-types` (config line 9) validates BOTH field-types dirs, proving the nine YAMLs are schema-valid in their new home and the pro dir is still valid with only `global-section.yaml`. `php-test` → `make test` covers the `AdminPages` overlay/collision path (the free↔premium contract that move-don't-copy protects) and must run both suites (`premium-suite-default-test`). `browser` verifies the observable outcome — the free-site field picker lists all nine. `type-check`/`lint`/`build`/`test` are excluded: no TypeScript or build-profile changes here.
+
+## Prompt design choices
+
+The generator prompt is optimised to prevent the two known failure modes: it names move-don't-copy with the concrete mechanism (the pro-overlay collision path) so the generator understands *why* a copy is wrong, and it prescribes `git mv` with the exact canonical shape plus a staged-rename acceptance check so history is preserved. The nine filenames are enumerated explicitly and `global-section.yaml` is called out as the one to leave behind. Static context is declined; the generator reads `AdminPages.php`'s overlay at runtime (it is not edited, only read to confirm the destination and the reasoning) and one example picker YAML to confirm the configs are engine-neutral. The evaluator prompt front-loads the Docker preflight with the project's real container names and the nginx-benign escape hatch, and scopes the browser check to the free site with the shadcn-combobox interaction sequence and a scoped `#wpbody-content` snapshot.
+
+## Concerns and risks
+
+Two watch-points. (1) The browser check must run on the *free* site specifically (`free.sek.dev.tom-hopkins.com`) — the whole point is a free-only install listing the nine; running it against the premium site would prove nothing about the relocation. The prompt pins the free site explicitly. (2) A reviewer or the evaluator might expect the `shortcode` field's dropdown to populate as part of this task — it will not, because the registered-shortcodes REST route is ported separately in skt-1-3. The prompts state that `shortcode` appearing in the picker (selectable) is sufficient here and an empty shortcode dropdown is not a skt-1-2 failure. This is a genuine cross-task boundary; it is flagged in both the generator (coordination note) and evaluator prompts. No predecessor deviations apply — skt-1-1 touched build-profiles/feature-flags, a surface disjoint from the picker YAMLs and `AdminPages.php`.

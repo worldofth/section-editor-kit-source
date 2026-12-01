@@ -1,0 +1,9 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapted for YAML authoring — references cev2-1-1 text.yaml as the common fields pattern to replicate, adds type-specific options for select (most complex), radio, checkbox, switch, button-group, and range"
+    - "Evaluator stripped to lint-config-field-types only, with qualitative review cross-referencing TypeScript interfaces for all six types"

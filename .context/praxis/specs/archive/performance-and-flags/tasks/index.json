@@ -1,0 +1,484 @@
+{
+  "spec": "performance-and-flags",
+  "created": "2026-03-02T00:00:00Z",
+  "meta": {
+    "spec_path": ".claude/specs/performance-and-flags",
+    "total_tasks": 19,
+    "completed_tasks": 0,
+    "phases": [
+      {
+        "phase": 1,
+        "title": "ESM Migration"
+      },
+      {
+        "phase": 2,
+        "title": "Lazy Field Registry"
+      },
+      {
+        "phase": 3,
+        "title": "Feature Flag System"
+      },
+      {
+        "phase": 4,
+        "title": "Testing and Validation"
+      },
+      {
+        "phase": 5,
+        "title": "Review Fixes"
+      }
+    ],
+    "rules": [
+      "Avoid deleting or editing tests without understanding their purpose and impact",
+      "Do not mark passes: true without actually running validation",
+      "Update status immediately after completing task",
+      "When reality pushes back, explore before correcting",
+      "Tasks can be restructured if learning reveals better approach",
+      "Use npm run type-check (not npx tsc) and npm run test -- (not npx vitest)",
+      "No barrel exports — use direct import paths",
+      "Read .claude/config/commands.json for canonical validation commands"
+    ],
+    "deviation_tracking": {
+      "expected_per_10_tasks": 3,
+      "current_count": 1,
+      "alert_threshold_exceeded": false,
+      "tasks_with_deviations": [
+        "pf-3-3"
+      ]
+    }
+  },
+  "tasks": [
+    {
+      "id": "pf-1-1",
+      "title": "Switch Vite output format from IIFE to ESM",
+      "phase": 1,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [],
+      "validations": [
+        "build"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "pf-1-2",
+      "title": "Add script_loader_tag filter for type=\"module\"",
+      "phase": 1,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "pf-1-1"
+      ],
+      "validations": [
+        "type-check"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "pf-1-3",
+      "title": "Configure Vite base path for chunk URL resolution",
+      "phase": 1,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "pf-1-1"
+      ],
+      "validations": [
+        "build"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "pf-1-4",
+      "title": "Verify dev harness and WordPress still work after ESM switch",
+      "phase": 1,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "pf-1-2",
+        "pf-1-3"
+      ],
+      "validations": [
+        "build",
+        "browser"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "Phase 1 completion — validate ESM works in WordPress before building lazy loading on top",
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "pf-2-1",
+      "title": "Create FieldSkeleton component with shadcn Skeleton",
+      "phase": 2,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "pf-1-4"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "pf-2-2",
+      "title": "Split FIELD_COMPONENTS into eager and lazy maps",
+      "phase": 2,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "pf-2-1"
+      ],
+      "validations": [
+        "type-check",
+        "build"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "pf-2-3",
+      "title": "Add Suspense boundary in FieldRenderer for lazy fields",
+      "phase": 2,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "pf-2-2"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [
+        "architecture/overall-architecture.md"
+      ],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "pf-2-4",
+      "title": "Update FieldRenderer tests for lazy field behavior",
+      "phase": 2,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "pf-2-3"
+      ],
+      "validations": [
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "pf-2-5",
+      "title": "Verify full test suite and build produce correct chunks",
+      "phase": 2,
+      "status": "passed",
+      "complexity": "15min",
+      "dependencies": [
+        "pf-2-4"
+      ],
+      "validations": [
+        "test",
+        "build"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "Phase 2 completion — verify lazy loading works correctly before adding feature flags",
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "pf-3-1",
+      "title": "Define feature flag YAML config schema and create build profile files",
+      "phase": 3,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "pf-2-5"
+      ],
+      "validations": [],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "pf-3-2",
+      "title": "Create Vite plugin to read flag config and inject compile-time constants",
+      "phase": 3,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "pf-3-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "pf-3-3",
+      "title": "Wire feature flags into the lazy field registry",
+      "phase": 3,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "pf-3-2"
+      ],
+      "validations": [
+        "type-check",
+        "build"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 1,
+        "details": [
+          {
+            "session_id": "session-012",
+            "timestamp": "2026-03-02T18:10:00Z",
+            "type": "technical_constraint",
+            "description": "tsconfig.app.json and vite.config.ts changes were needed beyond the planned FieldRenderer.tsx modification. TypeScript required feature-flags.d.ts in its include array, and Vite needed define defaults for all 29 flag constants so they resolve before the plugin is wired in."
+          }
+        ]
+      }
+    },
+    {
+      "id": "pf-3-4",
+      "title": "Register Vite plugin and add npm build profile scripts",
+      "phase": 3,
+      "status": "passed",
+      "complexity": "15min",
+      "dependencies": [
+        "pf-3-3"
+      ],
+      "validations": [
+        "build"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "pf-3-5",
+      "title": "Update commands.json with new build scripts",
+      "phase": 3,
+      "status": "passed",
+      "complexity": "15min",
+      "dependencies": [
+        "pf-3-4"
+      ],
+      "validations": [],
+      "requires_human_review": true,
+      "human_review_reason": "Phase 3 completion — verify feature flags produce different bundle sizes between free and premium",
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "pf-4-1",
+      "title": "PHP tests for module script tag filter",
+      "phase": 4,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "pf-3-5"
+      ],
+      "validations": [
+        "php-test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "pf-4-2",
+      "title": "Bundle size comparison and exclusion verification",
+      "phase": 4,
+      "status": "passed",
+      "complexity": "15min",
+      "dependencies": [
+        "pf-3-5"
+      ],
+      "validations": [
+        "build"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "pf-4-3",
+      "title": "Browser test ESM loading in WordPress",
+      "phase": 4,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "pf-4-1",
+        "pf-4-2"
+      ],
+      "validations": [
+        "browser"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "Final validation — end-to-end browser test confirming ESM chunks load in WordPress",
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "pf-4-3"
+      ],
+      "validations": [
+        "type-check",
+        "test",
+        "build"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "id": "pf-5-1",
+      "title": "Move color, calendar, datetime, and date-range fields to lazy loading",
+      "phase": 5
+    },
+    {
+      "status": "passed",
+      "complexity": "15min",
+      "dependencies": [
+        "pf-4-3"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "id": "pf-5-2",
+      "title": "Add HiddenField component to eager registry",
+      "phase": 5
+    }
+  ]
+}

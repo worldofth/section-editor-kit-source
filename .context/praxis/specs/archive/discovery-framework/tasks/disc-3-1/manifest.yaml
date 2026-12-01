@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/skill-implementation.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Evaluator uses markdown-only variant because validations is empty and the deliverable is a single SKILL.md: Phase 1 (mechanical checks) skipped; Phases S/P/Po/Q always-on; Phase A (two-pass acceptance audit) enabled because both acceptance-criteria and two-pass-acceptance-audit are prescribed and the deliverable has an enumerable contract (11 inline scaffold files, two template-copy tree assertions, 13-framework registry count)"
+    - "Generator prompt embeds three-layered-portability-discipline as layer 1: explicit strip list for wp-component-editor/WordPress/npm/Docker identifiers plus direction to copy praxis init SKILL.md's already-project-agnostic shape rather than re-deriving from .context/praxis/config/commands.json"
+    - "Predecessor Output section hardcodes the 13-framework registry (human chose Option A in disc-2-review: keep three-word-brief and three-word-brief-voice distinct for deliberate-contrast diagnostic value); full framework-ID list with category mapping supplied so generator does not have to re-derive"
+    - "Static context file generator/context-references.md supplies runtime-read pointers to praxis init SKILL.md, the spec, the 13 populated .frameworks/discovery/templates/questions/ and .frameworks/discovery/templates/frameworks/ trees, plus the handoff template paths required on every generator run"

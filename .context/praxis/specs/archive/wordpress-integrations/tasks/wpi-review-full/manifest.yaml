@@ -1,0 +1,15 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/full-spec-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Adapted full-spec-review.md with seven Phase 999-specific appendices (A Dual-Write Retroactive Sweep, B End-to-End Data Flow Trace, C Cross-Phase Remediation Audit, D Assumption Validation Log Closure, E Cross-Phase Lesson Application, F Template Catalogue Evolution Sweep, G Deferred Findings Carryforward Audit) layered after Section 3 and before the Recommendation; three-section spine preserved verbatim."
+    - "Adapted human-decision.md with Phase 999-specific decision context: cross-phase remediation precedent verdict, accumulated template-catalogue changes verdict, A1-A7 assumption-log closure verdict, deferred-findings carryforward outcomes. Closure-Phase Sidebar marked N/A inline with explicit rationale (this spec used agent-browser per `live-user-reproductions-belong-to-agent-browser-not-playwright`; live verification already happened at wpi-3-2, wpi-4-2, wpi-5-4, wpi-6-7 task time; no synthetic-Playwright-vs-live deferral exists)."
+    - "Adapted review-fix.md minimally: honour the human-decision handoff scope per the known semantic-drift note between the review-fix template's original assumption and the pipeline's human-decision-step-handles-scoping shape. Phase 999 inline/task/sub-phase thresholds calibrated: full-spec REQUEST_CHANGES findings tend toward documentation/spec.md edits (inline-eligible) or follow-on-spec recommendations (notes for future work, not new tasks in this spec)."
+    - "Adapted documentation/review.md for `review_type: full-spec-review` (rather than phase-review). `phase_number: 999`. Commit-message variants provided for APPROVE / REQUEST_CHANGES / BLOCK. `next_task` recompute expected to land on `wpi-final`."
+    - "Working-directory substituted to literal absolute path `/data/projects/wp-component-editor/` across all four prompts."
+    - "Declined static context: review prompt cites all read targets at runtime per full-spec-review.md's Context Loading Procedure. Static snapshots would stale immediately against any review-fix iteration on phase reviews; runtime reads are strictly safer for a closure-phase review whose inputs span the entire spec history."
+    - "Predecessor-deviations briefing embedded in review prompt's Cross-Phase Deviations Catalogue section, quoting load-bearing deviations verbatim from each phase's review handoffs per create-next-tasks predecessor-output discipline."

@@ -1,0 +1,9 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Review prompt adapted for YAML-only phase — validation checks limited to lint-config-field-types, no type-check/lint/test/build"
+    - "Review focus areas: common block consistency across all 28 files, handle naming convention compliance, TypeScript interface coverage completeness, structural modelling correctness for intermediate representations"

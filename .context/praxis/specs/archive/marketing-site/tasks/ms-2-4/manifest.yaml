@@ -1,0 +1,10 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapted from general.md in its Mode-B self-contained-astro shape (empty context[] + runtime-read list). This is a from-scratch component build (native <dialog>.showModal() lightbox), not a lift — the docs-site lightbox.client.js is a structural reference for the delegated-click / aria-modal / Escape / focus-restore mechanics, adapted to a component + native dialog rather than an injected overlay."
+    - "Evaluator adapted to the Isolated Sub-Package profile (marketing-type-check + marketing-build) PLUS a browser road-test RE-SCOPED to the Astro preview server (build && preview of dist/): open, focus-trap, Escape, backdrop-close, focus-restore, at viewport 1280x900. NOT the WordPress admin the base template assumes."
+    - "Documentation uses deviation.md (variant chosen because this is a from-scratch component with genuine design latitude in the dialog approach; deviation.md carries the deviation-recording + meta-counter machinery so any divergence is captured and budgeted)."

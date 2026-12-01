@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/react-component.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator combines react-component.md patterns with refactor.md removal discipline"
+    - "Generator includes detailed removal checklist for old flat content-type architecture"
+    - "Evaluator includes extended browser scenarios for hierarchical content-type round-trip"
+    - "Three lessons prescribed: acceptance-criteria, refactors-replace, portal-container-radix"

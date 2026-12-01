@@ -1,0 +1,14 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/full-spec-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Closure-review adaptation mirroring the sba-review-full precedent: the base template's nine holistic dimensions and three-section spine stay intact; live-preview-lifecycle's closure-specific checks are layered as a seven-item Phase 999-Specific Analyses appendix after Section 3 (Deferred Follow-ups disposition, Closure Disposition faithfulness, dual-write sweep, gate-set closure at HEAD, deviation-tracking reconciliation, nine-row AVL re-affirmation, acceptance-criteria re-walk)"
+    - "Live-regression evidence status inverted from the sba precedent: no runtime source changed after lpl-4-1's agent-browser road test (Phase 4 review-fix was record-only, Phase 5 was docs/diagrams only), so the review prompt has the reviewer verify that claim via git log and the human-decision Closure Sidebar presents an expected confirm/waive rather than a gap to resolve"
+    - "Gate-set instruction names this spec's full set from commands.json (type-check, lint, test, build:free, build:premium, php-test, lint-config) plus the four value-asserting e2e specs dispatched sequentially per playwright-concurrent-dispatch-shared-docker-race, plus mermaid-cli parse of the two refreshed preview diagrams"
+    - "commands.json references fully qualified to .context/praxis/config/commands.json (the sba-review-full iteration-2 fix carried forward)"
+    - "review-fix.md carries the scoping-already-decided compensation (read the human-decision handoff first) and pins the two spec.md Deferred Follow-ups as out-of-scope for remediation under any decision — they are recorded backlog by maker decision, not fixable findings"
+    - "documentation/prompt.md re-purposes the review-variant Step 4a as terminal-AVL confirmation across all NINE rows (this spec's AVL has nine rows, not eight) and routes next_task to lpl-final on the pass path"

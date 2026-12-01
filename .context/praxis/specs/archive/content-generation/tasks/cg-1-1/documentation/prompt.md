@@ -1,0 +1,14 @@
+# Documentation — cg-1-1: Schema step-type field + co-authoring-pipeline.yaml dialect
+
+You are the documentation step for this task. Follow `.context/praxis/templates/documentation/deviation.md` in full — this task uses the **deviation** variant because the generator resolved a design decision the spec deliberately left open (the exact flag/step-type name and its schema semantics, per spec Data Models "name to be resolved during Phase 1").
+
+Key points for this task:
+
+- **Working directory / spec path**: the spec is `.context/praxis/specs/content-generation`. Write the progress session to `.context/praxis/specs/content-generation/progress/session-{NNN}.md` and register it in that spec's `progress/index.yaml` (write the `.md` first, then edit the index).
+- **The flag-name resolution is the deviation to record.** It is a `pre_approved: true` planner-delegated decision (the plan explicitly delegated the name to this task), so record it in the task's `deviations` array with `pre_approved: true` and `budget_counted: false` — it is a delegated design choice, not a runtime scope expansion. Capture the chosen name and the generator's rationale in both the session's `### Deviations from Plan` section and the task-level deviation entry. Update `meta.deviation_tracking` only if any `budget_counted: true` entry exists (this delegated-naming entry does not count).
+- **Assumption Validation Log**: read `.context/praxis/specs/content-generation/spec.md` and confirm whether its Assumption Validation Log is present. It is (rows A1–A5). This task authors the schema+dialect substrate for A1 (inert-by-default) but does NOT itself prove A1 behaviourally — the A1 reality-test runs main-thread at the cg-1-review human-decision step. Record the explicit disposition: A1 remains its current status this task (the substrate exists; the behavioural proof is deferred to the Phase 1 review), and no other row closes here. Do not mark A1 Confirmed on the basis of authoring alone.
+- **Diagrams**: this task's `diagrams` array is empty — skip the diagram-evaluation step.
+- **Commit type**: `docs` (markdown/YAML praxis-infrastructure change). Use the `[cg-1-1]: docs - ...` first line, under 72 characters, and leave the Co-Authored-By line as the literal `{orchestrator will substitute}` placeholder.
+- **Lessons applied**: record `cross-source-schema-parity` and `deterministic-dispatch-vs-dynamic-execution` if the generator applied them, plus any universal lessons visibly present (`agent-git-discipline`, `test-failures-never-out-of-scope`).
+
+Do NOT run `git add`, `git commit`, or any state-changing git command — the orchestrator commits after you return. Write a process reflection to `handoffs/process-reflection-documentation.md`, and return your results in the documentation-result handoff format (`.context/praxis/templates/handoff/documentation-result.md`).

@@ -1,0 +1,38 @@
+task_id: cef-8-review
+base_pipeline: base/review-pipeline.yaml
+review_template: review/phase-review.md
+human_decision_template: review/human-decision.md
+review_fix_template: review/review-fix.md
+documentation_template: documentation/review.md
+
+customisations:
+  - review: |
+      Adapted phase-review.md for Phase 8's specific shape: four
+      execution tasks (cef-8-1 authoring audit, cef-8-2 pre-authoring
+      fix batch, cef-8-3 Arc-B authoring through the config-editor UI,
+      cef-8-4 round-trip verification). Specific focus areas:
+      Arc-B vs Arc-A parity for cef-7-7's must-pass criteria; HEADLINE
+      sectionId propagation via the config-editor UI path; fixture
+      isolation (kitchen-sink.yaml and kitchen-sink-arc-b.yaml both
+      protected throughout); the audit-driven-scope pattern used in
+      cef-8-2; the author-through-UI departure from generator/audit.md
+      used in cef-8-3; spec-closure readiness verdict from cef-8-4's
+      Recommendations (READY / BLOCKED / PARTIAL).
+  - human-decision: |
+      Standard 3-gate template. Decisions 1 (code findings) +
+      2 (lessons) + 3 (template catalogue). Phase 8 is the spec's
+      closing validation; lesson and template-catalogue recommendations
+      are especially likely (the audit-driven-scope pattern and the
+      UI-authoring-audit pattern may warrant catalogue promotion).
+  - review-fix: |
+      Standard template. Conditional on REQUEST_CHANGES verdict.
+      If the review surfaces code-level findings, scope via the human's
+      Decision 1 response. Non-code findings (lesson index, template
+      catalogue) apply inline regardless of the code-fix path.
+  - documentation: |
+      Standard documentation/review.md variant. Documentation step is
+      the single writer of cef-8-review's status to tasks/index.yaml.
+      With cef-8-review passed, cef-final becomes eligible (its
+      dependencies are cef-review-full, cef-7-review, cef-8-review —
+      all then satisfied). Documentation records the spec-closure
+      verdict flowing through from cef-8-4.

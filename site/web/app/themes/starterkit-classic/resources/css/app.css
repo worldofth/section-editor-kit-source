@@ -1,0 +1,39 @@
+/* Starterkit Classic — build-optional Tailwind entry. Compiled via the
+   Tailwind CLI (`npm run build:css`, wraps `@tailwindcss/cli`) rather than
+   the Blade `starterkit` theme's Vite plugin — this theme ships no dev server
+   and no Acorn/Vite integration, only a committed, pre-compiled
+   public/css/app.css enqueued via standard wp_enqueue_style(). Mirrors
+   starterkit's token/font layer (the --sek-* tokens, the Bitter/Manrope
+   webfont wired in header.php, the @theme mapping below) and the same
+   Relume class vocabulary (@relume_io/relume-tailwind preset +
+   resources/css/relume.css hand-authored Webflow/Relume utility classes) so
+   the section templates can use the identical Tailwind/Relume class
+   vocabulary the Blade kit's sections use. */
+@import "tailwindcss" theme(static);
+@import "./relume.css";
+@import "./tokens.css";
+@config "../../tailwind.config.js";
+@source "../../*.php";
+@source "../../inc/";
+@source "../../blocks/";
+@source "../../node_modules/@relume_io/relume-ui/dist/";
+
+/* SEK brand-token -> Tailwind utility-name mapping — so the Starterkit
+   Classic sections can use plain Tailwind color utilities like
+   bg-surface/text-on-surface alongside var(--sek-*) arbitrary-value classes.
+   See tokens.css for the underlying --sek-* custom properties this maps
+   onto. */
+@theme {
+  --color-primary: var(--sek-color-primary);
+  --color-on-primary: var(--sek-color-on-primary);
+  --color-secondary: var(--sek-color-secondary);
+  --color-on-secondary: var(--sek-color-on-secondary);
+  --color-surface: var(--sek-color-surface);
+  --color-on-surface: var(--sek-color-on-surface);
+}
+
+/* Body-default font: elements that don't set an explicit
+   font-[family-name:var(--sek-font-family-*)] class inherit Manrope. */
+body {
+  font-family: var(--sek-font-family-body);
+}

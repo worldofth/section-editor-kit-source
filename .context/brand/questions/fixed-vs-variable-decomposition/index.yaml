@@ -1,0 +1,45 @@
+total_questions: 5
+weight_scale: "1-5 (1=emerging, 2=repeated, 3=established, 4=core, 5=fundamental)"
+
+framework_id: fixed-vs-variable-decomposition
+framework_category: visual
+coverage_lenses:
+  - invariant-principles
+  - parameterised-principles
+  - ai-applicability-map
+
+questions:
+  - id: invariant-identification
+    weight: 2
+    lens: invariant-principles
+    status: active
+    summary: "Identifies which Logic-tagged principles from distilled-principles are genuinely invariant — cannot flex without breaking the brand's distinctiveness"
+    file: invariant-identification.md
+
+  - id: parameterised-range-specification
+    weight: 2
+    lens: parameterised-principles
+    status: active
+    summary: "Defines the parameter space for each Treatment-tagged principle — what varies, within what range, and under what conditions"
+    file: parameterised-range-specification.md
+
+  - id: over-invariant-challenge
+    weight: 2
+    lens: invariant-principles
+    status: active
+    summary: "Tests whether the invariant set is appropriately constrained — over-invarianting makes the identity brittle across surface variety"
+    file: over-invariant-challenge.md
+
+  - id: ai-system-prompt-rule-derivation
+    weight: 2
+    lens: ai-applicability-map
+    status: active
+    summary: "Translates each invariant principle into a system-prompt rule or design-token constraint that an AI agent can apply without contextual judgment"
+    file: ai-system-prompt-rule-derivation.md
+
+  - id: parameter-space-ai-constraint
+    weight: 2
+    lens: ai-applicability-map
+    status: active
+    summary: "Translates each parameterised principle into an AI soft-constraint — defining the preference register and the override conditions the AI can act on"
+    file: parameter-space-ai-constraint.md

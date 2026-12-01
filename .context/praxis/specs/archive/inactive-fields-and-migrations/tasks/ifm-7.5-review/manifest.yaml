@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Adapted templates/review/phase-review.md by adding a 'Phase 7.5 Focus Areas' section before the Output Format scaffold — names the load-bearing checks specific to this phase (MT-4 recursive-descent verification, MT-2/3/1/5 acceptance, cross-phase deviation budget reconciliation, architectural-lesson reinforcement). The three-section spine (Section 1 / Section 2 / Section 3) is preserved verbatim per templates/review/phase-review.md's non-negotiable contract"
+    - "Phase-specific appendices proposed in the prompt's adaptation section (rendered after Section 3, before Recommendation, under '## Phase 7.5-Specific Analyses'): Appendix A MT-4 architectural-anchor verification; Appendix B Cross-Source Walker Consistency Audit (TS vs PHP descent shape parity); Appendix C Live regression fixture re-verification (header-5.yaml + posts 222/224 on premium docker site); Appendix D Deviation budget reconciliation (Phase 7's 22-deviation overflow vs Phase 7.5's count)"
+    - "human-decision.md template used near-verbatim; the three-gate structure (Code Findings / Lessons / Template Catalogue) preserved exactly as the template defines"
+    - "review-fix.md template used verbatim — generic remediation discipline applies"
+    - "documentation prompt adapts templates/documentation/review.md — the review-pipeline-specific documentation variant. Status writes for this review task in tasks/index.yaml are owned by this step (passed/failed based on task_status_intent from the orchestrator's routing of the human-decision outcome)"

@@ -1,0 +1,14 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator: adapted general.md — inlined the literal four-target Edit shape and added a Predecessor Output section enumerating the eight Phase 2 scripts and their exact argument signatures so the generator does not need to re-derive them"
+    - "Generator: added a reality-re-check note (read docker/{premium,free}-site/docker-compose.yml + nginx/default.conf before pinning argument shapes) as cheap insurance against the same docker-layout drift that produced Phase 2's 5x deviation overrun"
+    - "Generator: added two static context files — predecessor-output.md (script signatures) and makefile-conventions.md (positional-arg idiom + help-string convention + %: no-op pattern, with verified line numbers in the current Makefile)"
+    - "Evaluator: stripped Phase 2 (Browser Testing) entirely — browser is not in validations. Stripped Build Invariant new-symbol-leak check and Deletion-Completeness check — no symbols added or deleted. Phase 3 Qualitative Code Review retuned to Makefile-recipe-quality dimensions (positional-arg idiom adherence, $(if $(from),--from $(from)) shape, ## help-string convention, %: no-op preservation)"
+    - "Evaluator: Phase 4 Structural Verification added with five concrete checks tied to Makefile recipe pin-points (target presence, recipe-shape literal match, %: no-op preserved, help-string convention, no docker-compose / nginx-default-conf incidental edits)"
+    - "Evaluator: explicit smoke-test-out-of-scope boundary — evaluator must not attempt `make worktree …` invocations; the human runs smoke tests post-merge per the spec's Testing Strategy"
+    - "Documentation: standard.md (not deviation.md). Narrow surface; deviation is possible but unlikely. The deviation template defensive-fork is not added — if deviations surface, the documentation step is expected to escalate via the doc handoff's deviations section rather than forking templates at runtime"

@@ -1,0 +1,14 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/skill-implementation.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapts skill-implementation.md to a sentence-rewrite shape on .claude/CLAUDE.md line 7: Sections-To-TOUCH names the one sentence (the 'Read it first to understand the routing protocol' line) and Sections-NOT-To-TOUCH names H1, the '## Frameworks' H2 heading, and lines 9-20 (Project Pointers + Tools), all verbatim."
+    - "Evaluator uses markdown-only variant (prompt-markdown-only.md) because validations array is empty and the deliverable is a markdown sentence rewrite."
+    - "Phase Po skipped with documented rationale: .claude/CLAUDE.md is project-bound by design (it names this project's framework workflow and tool aliases)."
+    - "Generator prompt applies refactors-replace lesson: the new pointer states what to do (invoke via /praxis or /discovery), not what was deleted; no 'previously' or 'used to' framing."
+    - "Line-count guardrail: the rewrite stays within 1-2 lines of the current 21-line total. CLAUDE.md is near-empty by user convention (project name + pointers only); the prompt forbids expansion into sub-sections."
+    - "Working-directory placeholder substituted with literal /data/projects/wp-component-editor/."
+    - "Added generator/context-references.md as the runtime-reads list for the generator step."

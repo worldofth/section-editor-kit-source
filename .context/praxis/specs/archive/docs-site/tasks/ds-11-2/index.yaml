@@ -1,0 +1,37 @@
+task_id: ds-11-2
+title: "Mass Migration examples in action — add seeded captures of the premium Mass Migration interface showing what migrations you can run (scope/operation picker, a preview diff, per-row actions, apply-all), embed each with explanatory prose into schema-evolution/mass-migration.mdx, and reconcile the manifest. Seed real usage data with fixture isolation (the ds-10-review M1 UsageIndexer fix now indexes editor-saved posts, so the interface shows real migration targets); revert every fixture and confirm git status --porcelain -- site/ docker/ is empty. agent-browser is the browser-gate (live premium admin, reduced-motion first, absolute paths)."
+phase: 11
+
+pipeline:
+  - step: generator
+    optional: false
+    model: sonnet
+    prompt: generator/prompt.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    optional: false
+    model: sonnet
+    prompt: evaluator/prompt.md
+    context: []
+    dynamic:
+      handoffs: from:generator
+    handoff: handoffs/evaluator-result.md
+
+  - step: documentation
+    optional: false
+    model: haiku
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

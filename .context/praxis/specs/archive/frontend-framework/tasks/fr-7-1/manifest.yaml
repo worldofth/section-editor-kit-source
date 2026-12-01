@@ -1,0 +1,45 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/skill-implementation.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "generator/prompt.md adapts skill-implementation.md to author a SUGGESTION-DRIVEN (non-phase-gated)
+       route SKILL, mirroring the brand orchestrator .frameworks/brand/routes/brand/SKILL.md (lazy-walk +
+       single-response state-summary-plus-suggestion + accept/deviate/questions handling, zero-write scope)
+       re-pointed from a framework registry to the pin library. The plan explicitly REJECTED session-skill.md
+       for this route (project-plan.md Alternatives Considered): library is a lightweight browse/reuse surface,
+       not a phase-gated workshop, so the SKILL carries NO 'Wait for user to explicitly approve moving forward'
+       gate sentences."
+    - "cross-source-schema-parity (weight 5) is the load-bearing concern — the library route is the FOURTH and
+       final parity source and the CONSUMER in a producer-consumer contract (the design route fr-6-1 is the
+       producer). Following the fr-6-1 precedent, NO frozen static-context snapshot of the pin schema was
+       created (a snapshot would undermine the runtime-re-read discipline a consumer needs anyway and risk the
+       exact drift the lesson warns about). The three-layer defence is realised as: Layer 1 — a prompt parity
+       directive table enumerating the five meta.yaml keys (page / altitude / variant-basis / interactivity-flags
+       [list] / provenance [list]), the four rationale.md sections in order, the four-file set, and the pin-id
+       scheme, with canonical sources named (pin-meta.yaml / pin-rationale.md / design SKILL Element 4 / spec
+       Data Models); a mandated pin sentence in the SKILL ('This schema mirrors {sources}; any drift is a
+       finding'); an embedded runtime re-read instruction (library reads live meta.yaml — the live file wins);
+       and a generator self-grep incl. an underscored-variant anti-check. Layer 3 — evaluator Phase Pin-Parity
+       confirmatory four-source grep + underscored-variant anti-finding."
+    - "evaluator/prompt.md adapts prompt-markdown-only.md. Phase 1 (Mechanical Checks) dropped — markdown SKILL,
+       validations []. Always-on S / P / Q. Grafted Phase Pin-Parity (four-source confirmatory grep +
+       underscored-variant anti-finding — cross-source-schema-parity subdiscipline 2) and a Runtime-Re-read
+       Embedding check. Phase Po RUNS with the STANDARD portable-framework token set (NOT fr-6-1's narrower
+       infra-permitting set): the library route drives NO framework infra (no playground / design:dev /
+       agent-browser), so those tokens are ordinary leaks here; a hit is a finding. Phase Behavioural-S is NOT
+       run (fr-7-1 is not a main-thread behavioural-validation task — its lessons array omits
+       conversational-skill-validation-discipline and the generator template is skill-implementation.md, not
+       session-skill.md); the light behavioural coverage is a self-walk the generator records in its handoff,
+       audited under Phase Q, not re-executed."
+    - "documentation/prompt.md adapts documentation/deviation.md (not standard) — the route carries genuine
+       planner-delegated latitude: the suggestion-surface shape re-derived from the brand orchestrator, how pins
+       are grouped/filtered (by page / altitude), and the zero-vs-minimal write-scope resolution (the catalogue
+       states the route never writes a pin's own files; whether it writes anything at all is the generator's to
+       resolve and record). Plus an injected A1 AVL audit — Phase 7 is the LAST route/init seam (library);
+       fr-7-1 exercises it, giving A1 (route decomposition) its final seam data point, but A1 stays partial/open
+       (a real non-fixture dogfood run remains). Documentation model overridden from the standard-pipeline
+       default (haiku) to sonnet, matching fr-4-1 / fr-5-1 / fr-6-1, because the deviation-format doc step also
+       runs the A1 AVL audit against spec.md and evaluates the architecture diagram."

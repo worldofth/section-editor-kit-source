@@ -1,0 +1,97 @@
+# Audit Pipeline
+#
+# Defines the nine-phase audit pipeline. This pipeline orchestrates a multi-agent
+# code-audit run — one pipeline instance per audit invocation, triggered manually
+# by the user (not auto-triggered by phase completion).
+#
+# The nine phases in execution order:
+#   0 baseline        — Orchestrator-run deterministic pass (type-check, lint, build,
+#                       file inventory, git-churn). Writes to audit/{date}-{n}/baseline/.
+#   1 recon           — Single agent proposes audit plan (areas, categories, effort).
+#   2 step2-decision  — Human reviews and approves/revises/cancels the recon plan.
+#   3 finder          — Parallel fan-out: one agent per area×category pair.
+#   4 verifier        — Parallel fan-out: one agent per finder output.
+#   5 vertical-synthesis  — Parallel fan-out: one agent per area.
+#   6 horizontal-synthesis — Parallel fan-out: one agent per cross-cutting category.
+#   7 synthesis-review — Human reviews synthesis outputs before overview is generated.
+#   8 overview        — Single agent produces overview.md from synthesis outputs only.
+#
+# Handoff path placeholders: {date}-{n} is the audit-folder identifier (e.g.
+# 2026-05-11-1), {area} is the area slug from the recon plan, and {category} is
+# the category id from the catalogue. SKILL.md interpolates these at dispatch time.
+# The orchestrator never reads handoff content — it verifies existence and passes
+# paths forward via the on-disk manifest at audit/{date}-{n}/manifest.yaml.
+
+pipeline:
+  - step: baseline
+    type: orchestrator
+    optional: false
+    handoff: audit/{date}-{n}/baseline/
+
+  - step: recon
+    optional: false
+    model: sonnet
+    prompt: generator/audit-recon.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: audit/{date}-{n}/recon-plan.yaml
+
+  - step: step2-decision
+    type: human
+    optional: false
+    prompt: review/audit-step2-decision.md
+    handoff: audit/{date}-{n}/gates/step2-decision.md
+
+  - step: finder
+    optional: false
+    model: sonnet
+    prompt: generator/audit-finder.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: audit/{date}-{n}/areas/{area}/handoffs/finder-{category}.md
+
+  - step: verifier
+    optional: false
+    model: sonnet
+    prompt: generator/audit-verifier.md
+    context: []
+    dynamic:
+      handoffs: from:finder
+    handoff: audit/{date}-{n}/areas/{area}/handoffs/verifier-{category}.md
+
+  - step: vertical-synthesis
+    optional: false
+    model: sonnet
+    prompt: generator/audit-synthesis-vertical.md
+    context: []
+    dynamic:
+      handoffs: from:verifier
+    handoff: audit/{date}-{n}/syntheses/vertical/{area}.md
+
+  - step: horizontal-synthesis
+    optional: false
+    model: sonnet
+    prompt: generator/audit-synthesis-horizontal.md
+    context: []
+    dynamic:
+      handoffs: from:vertical-synthesis
+    handoff: audit/{date}-{n}/syntheses/horizontal/{category}.md
+
+  - step: synthesis-review
+    type: human
+    optional: false
+    prompt: review/audit-synthesis-review-decision.md
+    handoff: audit/{date}-{n}/gates/synthesis-review.md
+
+  - step: overview
+    optional: false
+    model: sonnet
+    prompt: generator/audit-overview.md
+    context: []
+    dynamic:
+      handoffs: from:synthesis-review
+    handoff: audit/{date}-{n}/overview.md

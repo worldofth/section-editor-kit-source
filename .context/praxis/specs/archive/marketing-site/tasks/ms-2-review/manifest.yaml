@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md as a phase-specific overlay: it defers the three-section spine and output-format scaffold to the base template (loaded via the 'adapts' reference) and layers Phase-2 focus areas (design-parity of the lift, hardening correctness, per-component reduced-motion, astro:assets conversion, icon-sprite self-containment, config-URL threading, self-containment held) plus two appendices after Section 3 (Accessibility & Hardening Audit; Motion & Asset Audit)."
+    - "review-fix.md instructs the subagent to honour the human-decision handoff's recorded scope rather than re-scoping interactively (compensating for the known template/pipeline drift), and to re-run the Appendix A/B verifications if a fix touches the dialog/mobile-nav/active-route a11y, motion gating, or the astro:assets/sprite artefacts."
+    - "documentation uses documentation/review.md; this is the phase-2 boundary, so it advances current_phase to 3 and next_task to ms-3-1 on pass."
+    - "Models: review=opus, human-decision=(none; runs in the main thread), review-fix=opus, documentation=haiku."

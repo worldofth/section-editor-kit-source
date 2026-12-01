@@ -1,0 +1,43 @@
+---
+// Isolation render surface for the unified F4 card-grid section pin
+// (starter-kit-section-02). Serves components/sections/CardGrid.astro alone at
+//   http://localhost:5173/website/sections/card-grid.html
+// so the section can be screenshotted, floor-checked, and browsed in the library.
+// render-link target for the pin. Rendered on the tinted band with light card-fill
+// data set and three plain Cards — the representative case; the same section serves
+// the numbered grid by projecting Cards with a badge on a light band. Static subset.
+import '../../../../playground.css'
+import CardGrid from '../../../components/sections/CardGrid.astro'
+import Card from '../../../components/elements/Card.astro'
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <style is:inline>@import url('https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap');</style>
+    <title>Card grid — section (starter-kit-section-02)</title>
+  </head>
+  <body class="bg-[var(--sek-color-surface-variant)] [--sek-card-surface:var(--sek-color-surface)] text-on-surface text-[length:var(--sek-font-size-md)]">
+    <CardGrid>
+      <Fragment slot="eyebrow">What you get</Fragment>
+      <Fragment slot="heading">A theme already wired for SEK, and yours from the first commit.</Fragment>
+      <Fragment slot="cards">
+        <Card>
+          <Fragment slot="title">A wired theme</Fragment>
+          <Fragment slot="body">A theme already set up for SEK, running in production, not a sandbox.</Fragment>
+        </Card>
+        <Card>
+          <Fragment slot="title">Example section types</Fragment>
+          <Fragment slot="body">A handful of sections, each a YAML config plus a Blade template, to read and adapt.</Fragment>
+        </Card>
+        <Card>
+          <Fragment slot="title">The plugin, as a dependency</Fragment>
+          <Fragment slot="body">Pulled in with the kit. Everything version-controlled and yours from the first commit.</Fragment>
+        </Card>
+      </Fragment>
+    </CardGrid>
+  </body>
+</html>

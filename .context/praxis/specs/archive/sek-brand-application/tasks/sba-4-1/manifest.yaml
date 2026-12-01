@@ -1,0 +1,16 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts general.md (Node build script + JSON/CSS artefacts, no JSX): WordPress/composer/Playwright/TanStack sidebars stripped; peer-dep preflight, runtime-read discipline, minimal-change ethos, retry guidance, and process-reflection retained."
+    - "Empty context array + annotated runtime-read list (bsh-review-full de-facto standard): research/sek-token-pipeline-tooling.md, tokens.json, the generate-schema/check-schema-freshness precedent pair, scripts/lint-config.test.ts freshness block, package.json, spec.md Decisions Register item 4."
+    - "Design pin: tokens.generated.css emits :root --sek-* custom properties ONLY (light scheme); the @theme inline mapping is Phase 5's work in src/index.css. Resolves the spec-vs-plan wording tension in favour of project-plan.md + research (two-layer shape: generated file = vars, app stylesheet = @theme inline)."
+    - "Design pin: surgical text-level write-back to tokens.json (per-hex string replacement + notes[0] replacement in place; never full-file re-serialization) so the maker sign-off diff stays byte-minimal."
+    - "Design pin: per-palette hue/chroma recovery anchors named in the prompt (green<-seed green.20 #1B3629 HCT 165/19/20; lavender<-lavender.40; amber<-amber.40; red<-red.40; neutral<-neutral.95 cream; neutral-variant<-neutral-variant.50), with the recovered-coordinates table required in the handoff."
+    - "Maker sign-off surface: handoff MUST carry a complete before/after hex table for every changed value — this is what the requires_human_review pause presents to the maker."
+    - "Evaluator: browser/PHP/Docker/Playwright/build-invariant sections stripped (validations are type-check/lint/test); generate:tokens + check:tokens documented as task-specific mechanical checks with verbatim invocations (no commands.json keys yet — config recommendation queued for sba-4-review Decision 3, mirroring the cli-test precedent); three task-specific verification phases added (idempotence, gate verification via sanctioned cp-backup perturbation procedure, write-back integrity audit)."
+    - "Validations array changed from [type-check, test] to [type-check, lint, test] at task-creation (human-approved): the Vitest freshness test is TS source covered by root ESLint."
+    - "Documentation adapts deviation.md by runtime read with task-specific overlays: diagram step skipped (empty diagrams array), A8 assumption-row audit named explicitly, maker sign-off recorded in the session prose, next_task routes to sba-4-review."

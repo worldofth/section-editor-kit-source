@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Review focus is documentation truthfulness rather than code correctness: the phase ships no runtime code, so the load-bearing dimensions are guide-claim verification against shipped code (app.js, preview.ts, PreviewController.php, blade partials), the L1/L2 obligation check, the diagram currency + wce-residue audit, and spec closure-readiness — layered as Section 1 subsections and a Phase 5-Specific Analyses appendix per the canonical appendix pattern (lpl-4-review is the worked example)"
+    - "No spec Review Trigger names Phase 5 — the review prompt states this explicitly instead of carrying a trigger-resolution block; human-decision.md accordingly omits lpl-4-review's trigger-resolution section"
+    - "Closure-readiness appendix explicitly feeds lpl-review-full: AVL nine-rows-terminal, phases table, closure disposition fidelity spot-checked against the human-decision handoffs it summarises"
+    - "Validation gate scaled to a markdown-only phase: npm run lint (the phase's task gate) plus type-check + test as leakage sanity; builds/PHPUnit/Playwright run only if the phase diff shows non-markdown files"

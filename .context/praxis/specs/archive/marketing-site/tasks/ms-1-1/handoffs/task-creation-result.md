@@ -1,0 +1,21 @@
+# Task Creation Result: ms-1-1
+
+## Task overview
+
+ms-1-1 scaffolds `marketing-site/` as a standalone, self-contained Astro 7 static project — the skeleton every other Phase-1 task builds on. It mirrors the proven shape of the existing `docs-site/` sibling (scripts, strict tsconfig, Vitest node env, `.gitignore`, a minimal `astro.config.mjs`) and, per its title, registers three marketing-scoped validation tokens in `.context/praxis/config/commands.json`. It is the first task of the "self-contained skeleton" phase and has no predecessors. It deliberately does only the scaffold: token internalization, the Tailwind layer, font wiring, the layout, and the test gate are each separate downstream Phase-1 tasks, so this prompt draws hard boundaries around them to prevent collisions.
+
+## Template catalogue patterns referenced
+
+The generator adapts `generator/general.md`, whose selection guidance explicitly names it as the correct backbone for non-React scaffold/config/deploy work (it cites the docs-site Phase-1 scaffold as exactly this shape). It is used in the template's Mode-B "self-contained prompt with runtime-read list" form: the task's `context` array is empty and the prompt carries an annotated list of docs-site skeleton files to read live, each tagged with why it is read and what to mirror, rather than staging frozen snapshots that would drift. The evaluator adapts `evaluator/prompt.md` to its "Isolated Sub-Package Phase Profile" section (the docs-site precedent), and documentation uses `documentation/standard.md` unchanged in shape.
+
+## Validations rationale
+
+`validations: [marketing-type-check, marketing-build]`. The deliverable is a TypeScript/Astro scaffold, so `astro check` (type) and `astro build` (build) are the meaningful gates; there is no test authoring here (that is ms-1-5) and no lint command is configured for the sub-package, so neither `test` nor `lint` is included. The tokens are the marketing-scoped variants rather than the repo-root `type-check`/`build` because those root tokens do not traverse into `marketing-site/` (the same reason docs-site uses `docs-build`/`docs-type-check`). Those tokens are added to the canonical `.context/praxis/config/commands.json` by this very task's generator (the prompt names the full path explicitly to prevent a stray repo-root `config/commands.json`), so the evaluator reads the live `commands.json` at evaluation time (post-generator) rather than assuming they pre-exist.
+
+## Prompt design choices
+
+The generator prompt is optimised for faithful mirroring of a known-good skeleton plus three sharp guardrails that are the recurring failure surfaces here: (1) pin astro on `^7.3.2`, never the root's `6.4.8`, verified via `npm view` rather than memory — the whole Fonts-API path in ms-1-3 depends on it; (2) do not carry over `determinism.css` or the static-subset fence; (3) do not stub the fonts/sitemap/Tailwind config surfaces that downstream tasks own, to avoid edit collisions. A minimal `src/pages/index.astro` placeholder is required so `astro build` emits output and so the ms-1-5 gate's file-discovery sanity check is non-vacuous — a small dependency that would otherwise surface as an iter-1 failure two tasks later. No static context files were staged: every reference is a canonical, versioned project file best read live (per the general.md "static context declined for canonical project files" discipline).
+
+## Concerns and risks
+
+The astro `^7.3.2` pin against a repo whose root uses `6.4.8` is the single highest-risk detail; the prompt names it three times and mandates `npm view` verification, but a careless generator could still copy the root version. The `npm install` step may hit an `ERESOLVE` peer conflict (the prompt pre-authorises `--legacy-peer-deps` with a documentation requirement). The chicken-and-egg of the marketing-* tokens (this task both creates them and is validated against them) is handled by having the evaluator read the live `commands.json` post-generator, but if the generator fails to add the tokens the evaluator's lookup will miss — the evaluator prompt names the exact command strings as a fallback. Validation coverage is appropriate for a scaffold; the real behavioural validation begins once fonts, layout, and pages land in later tasks.

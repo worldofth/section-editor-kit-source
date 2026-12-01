@@ -1,0 +1,355 @@
+spec: string-registry-and-php-floor
+created: 2026-09-22T00:00:00Z
+current_phase: 6
+next_task: null
+
+meta:
+  total_tasks: 18
+  phases:
+    - phase: 1
+      title: Compatibility floor
+    - phase: 2
+      title: i18n safety-net + getter scaffolding
+    - phase: 3
+      title: DocsLinks → keyed array
+    - phase: 4
+      title: Strings reshape — free
+    - phase: 5
+      title: Strings reshape — pro
+    - phase: 6
+      title: Harden + verify
+    - phase: 999
+      title: Spec closure
+  rules:
+    - Avoid deleting or editing tests without understanding their purpose
+    - Do not mark passes without actually running validation
+    - Update status immediately after completing task
+    - When reality pushes back, explore before correcting
+    - Tasks can be restructured if learning reveals better approach
+  deviation_tracking:
+    expected_per_10_tasks: 3
+    current_count: 3
+    tasks_with_deviations: [srf-2-2, srf-4-3]
+
+tasks:
+  - id: srf-1-1
+    title: "Version-floor headers + readme.txt (both plugins); reconcile stale free Version"
+    phase: 1
+    default_model: sonnet
+    folder: tasks/srf-1-1/
+    status: passed
+    complexity: 1hr
+    dependencies: []
+    validations: [php-test]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: srf-1-review
+    title: "Phase 1 review — compatibility floor"
+    phase: 1
+    default_model: opus
+    folder: tasks/srf-1-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [srf-1-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: srf-2-1
+    title: "Shared ArrayRegistry strict-getter trait in sek-core + unit tests"
+    phase: 2
+    default_model: sonnet
+    folder: tasks/srf-2-1/
+    status: passed
+    complexity: 2hr
+    dependencies: [srf-1-review]
+    validations: [php-test]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: srf-2-2
+    title: "make-pot scripts + committed .pot baseline (both plugins)"
+    phase: 2
+    default_model: sonnet
+    folder: tasks/srf-2-2/
+    status: passed
+    complexity: 1hr
+    dependencies: [srf-1-review]
+    validations: [php-test]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [schema-generation-invariant]
+    deviations:
+      - description: "Added `--ignore-domain` flag to make-pot invocation in both composer scripts and Makefile target. Real-codebase discovery: Strings.php passes text domain as class constant (self::DOMAIN), not literal string, to all 108 free and 28 pro __()/_n() calls. WP-CLI's --domain= filter matches only literal tokens, not constant values, so the prescribed invocation extracted zero Strings.php calls (only 8 msgids from plugin header + DemoShortcodes.php). Verified safe via grep of both plugins' source for cross-domain calls — none exist, so --ignore-domain cannot pull in out-of-scope noise."
+        pre_approved: true
+        budget_counted: true
+        rationale: "The plan flagged 'the real-codebase make-pot audit' as the anticipated Phase 2 deviation source (assumption A6). This technical constraint was discovered at generation time by running make-pot against real source and finding zero Strings.php extraction."
+      - description: "Added `--exclude=dist` flag to make-pot invocation in both composer scripts and Makefile target. Contradicted the task's runtime-read assumption that 'the plugins have no build-output tree to exclude.' Real-codebase discovery: both plugins have a .gitignore'd, Vite-content-hashed dist/ directory (React admin bundle) that WP-CLI's JavaScript scanner picks up, contributing 5 non-authored third-party WordPress-core strings per plugin. More critically, dist/ is gitignored and content-hashed on rebuild (main-Bv2AQ_Va.js), so the committed .pot file would silently churn on every unrelated frontend rebuild, corrupting the byte-identical-diff guard this phase establishes."
+        pre_approved: true
+        budget_counted: true
+        rationale: "The plan anticipated that real-codebase findings would emerge during the Phase 2 audit run. This is a spec-assumption-verification finding: the task authoring assumption ('no build-output tree') was verified against real source at generation time and found false. The fix (adding --exclude=dist) prevents build-output drift and ensures the baseline remains stable across rebuilds."
+      - description: "Audit warnings surfaced during diagnostic run (23 total: 15 free missing-translators-comment, 7 free unordered-placeholder, 1 pro missing-translators-comment). Documented as research findings with a recommended follow-up task (Phase 4/5 reshape or dedicated Phase 6 cleanup) to add translators: comments and positional placeholders (%1$s, %2$s). Warnings are non-blocking per task instruction; Strings.php was not modified. The committed .pot baselines use --skip-audit to keep exit status meaningful."
+        pre_approved: true
+        budget_counted: false
+        notes: "Research finding that the real codebase carries i18n polish opportunities. No remediation work in scope for this task. Carry forward as coordination note for Phase 4/5/6 consideration."
+
+  - id: srf-2-3
+    title: "String-key naming-convention doc"
+    phase: 2
+    default_model: sonnet
+    folder: tasks/srf-2-3/
+    status: passed
+    complexity: 30min
+    dependencies: [srf-1-review]
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 1
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: srf-2-review
+    title: "Phase 2 review — safety-net + getter scaffolding"
+    phase: 2
+    default_model: opus
+    folder: tasks/srf-2-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [srf-2-1, srf-2-2, srf-2-3]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: srf-3-1
+    title: "Convert DocsLinks to array + trait; update call sites, docblocks, test"
+    phase: 3
+    default_model: sonnet
+    folder: tasks/srf-3-1/
+    status: passed
+    complexity: 2hr
+    dependencies: [srf-2-review]
+    validations: [php-test]
+    advisory_template: generator/refactor.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [refactors-replace, enumerate-then-reconcile-for-completeness-contracts]
+    deviations: []
+
+  - id: srf-3-review
+    title: "Phase 3 review — DocsLinks pattern-setter"
+    phase: 3
+    default_model: opus
+    folder: tasks/srf-3-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [srf-3-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: srf-4-1
+    title: "Free Strings scaffold + AdminPages chrome clusters"
+    phase: 4
+    default_model: sonnet
+    folder: tasks/srf-4-1/
+    status: passed
+    complexity: 4hr
+    dependencies: [srf-3-review]
+    validations: [php-test]
+    advisory_template: generator/refactor.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [refactors-replace, handoff-runtime-read, enumerate-then-reconcile-for-completeness-contracts, sweep-table-in-handoff, test-failures-never-out-of-scope]
+    deviations: []
+
+  - id: srf-4-2
+    title: "Config/error-prefix family + ConfigFormHandler/AssetLoader/MetaBox"
+    phase: 4
+    default_model: sonnet
+    folder: tasks/srf-4-2/
+    status: passed
+    complexity: 3hr
+    dependencies: [srf-4-1]
+    validations: [php-test]
+    advisory_template: generator/refactor.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [refactors-replace, handoff-runtime-read, enumerate-then-reconcile-for-completeness-contracts, sweep-table-in-handoff, test-failures-never-out-of-scope]
+    deviations: []
+
+  - id: srf-4-3
+    title: "Settings + demo-content (_n plurals) + DocsHelpTabs + hub"
+    phase: 4
+    default_model: sonnet
+    folder: tasks/srf-4-3/
+    status: passed
+    complexity: 4hr
+    dependencies: [srf-4-2]
+    validations: [php-test]
+    advisory_template: generator/refactor.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [refactors-replace, handoff-runtime-read, enumerate-then-reconcile-for-completeness-contracts, sweep-table-in-handoff, test-failures-never-out-of-scope]
+    deviations:
+      - description: "Added AdminPagesTest.php beyond the prompt's named test list (SettingsTest.php, DocsHelpTabsTest.php), but required for the aggregate-zero completeness contract. The repo-wide sweep `rg -nP 'Strings::(?!get\b)\\w+\\(' -g '*.php'` is inventory-independent and reconciles every hit the live grep surfaces; the sweep discovered 8 name-coupled references in AdminPagesTest.php (6 distinct migrated names) that neither named test file covered."
+        pre_approved: false
+        budget_counted: true
+        rationale: "The completeness contract is repo-wide aggregate zero (not 'every instance within the prompt's illustrative test list'). The prompt's named files are navigation examples; the true boundary is the sweep output. Per `enumerate-then-reconcile-for-completeness-contracts`, an inventory-filtered check that stops at named files silently misses sweep hits. This is a runtime scope_expansion to include AdminPagesTest.php, surfaced by the sweep."
+
+  - id: srf-4-review
+    title: "Phase 4 review — free Strings reshape"
+    phase: 4
+    default_model: opus
+    folder: tasks/srf-4-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [srf-4-1, srf-4-2, srf-4-3]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [sequential-single-file-reshape]
+    deviations: []
+
+  - id: srf-5-1
+    title: "Convert pro Strings to array + trait, mirroring the free pattern"
+    phase: 5
+    default_model: sonnet
+    folder: tasks/srf-5-1/
+    status: passed
+    complexity: 3hr
+    dependencies: [srf-4-review]
+    validations: [php-test]
+    advisory_template: generator/refactor.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [cross-source-schema-parity, refactors-replace, handoff-runtime-read]
+    deviations: []
+
+  - id: srf-5-review
+    title: "Phase 5 review — pro Strings reshape"
+    phase: 5
+    default_model: opus
+    folder: tasks/srf-5-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [srf-5-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: srf-6-1
+    title: "pot freshness check (check-pot) + confirm both-suite gate"
+    phase: 6
+    default_model: sonnet
+    folder: tasks/srf-6-1/
+    status: passed
+    complexity: 2hr
+    dependencies: [srf-5-review]
+    validations: [php-test]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [schema-generation-invariant, premium-suite-default-test]
+    deviations: []
+
+  - id: srf-6-review
+    title: "Phase 6 review — harden + verify"
+    phase: 6
+    default_model: opus
+    folder: tasks/srf-6-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [srf-6-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: srf-review-full
+    title: "Full-spec review"
+    phase: 999
+    default_model: opus
+    folder: tasks/srf-review-full/
+    status: passed
+    complexity: 2hr
+    dependencies: [srf-1-review, srf-2-review, srf-3-review, srf-4-review, srf-5-review, srf-6-review]
+    validations: []
+    advisory_template: review/full-spec-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: srf-final
+    title: "Spec completion — remove from active, add to completed"
+    phase: 999
+    default_model: sonnet
+    folder: tasks/srf-final/
+    status: passed
+    complexity: 15min
+    dependencies: [srf-review-full]
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []

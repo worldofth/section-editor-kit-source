@@ -1,0 +1,83 @@
+task_id: psl-3-6
+title: "Publish free 1.0.1 on the mirror with section-editor-kit.zip and update.json (irreversible-operation pipeline; live updater check on an installed GitHub-channel copy; flip A4, A7)"
+phase: 3
+
+# Pipeline shape: templates/base/irreversible-operation-pipeline.yaml. Its header rules
+# (a)-(j) carry the rehearsal fence, the narrow pre-gate commit, the execute gate's
+# decisions, the verifier's routing and the resume numbering, so they are not restated here.
+#
+# Task specifics:
+# - Runbook (rule (b)): operations/release-free.md Blocks A to P as psl-3-4 left them.
+#   Irreversible blocks: K (push main), M (push the tag), O (publish the release with two assets).
+# - Rehearsal values compared before Block K (from the evaluator-result, never the generator's):
+#   after Block F the github ZIP, wporg ZIP and update.json sha256s; after Block I the assembler's
+#   files, tree hash and removed count and Block I's mirror-file count; after Block J the git tree
+#   id, the executable count, and the working copy's start tree (the public 1.0.0).
+# - Pre-gate narrow commit (rule (e)): expected none (the generator changes nothing outside
+#   .context/); any other change stops the gate.
+# - Verifier: no route back to the generator; next_step documentation | execute | stop-no-commit;
+#   a defect in the published 1.0.1 closes the task failed (the fix is 1.0.2 and a spec review).
+# - Announce before dispatch (rule (i)): an in-pipeline execute/abort gate; Blocks K, M and O are
+#   irreversible and the maker runs them.
+
+pipeline:
+  - step: generator
+    optional: false
+    model: sonnet
+    prompt: generator/prompt.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    optional: false
+    model: sonnet
+    prompt: evaluator/prompt.md
+    context: []
+    dynamic:
+      handoffs: from:generator
+    handoff: handoffs/evaluator-result.md
+
+  - step: execute
+    optional: false
+    type: human
+    prompt: execute/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+    handoff: handoffs/execute-result.md
+    decisions:
+      execute:
+        next: verify
+        description: The maker approves. The orchestrator works through release-free.md Blocks A to P with the maker, compares the rehearsal values before Block K, and records every block's output verbatim.
+      blocked:
+        next: stop
+        description: The run stops before it finishes (a rehearsal mismatch, a failed Pass, the maker not ready). The record names every irreversible block already run; it is committed alone; the step resumes at the first unfinished block.
+      abort:
+        next: documentation
+        description: The maker stops the release. Documentation records the task as failed with failure_count 3 and the maker's reason, naming any irreversible block that already ran.
+
+  - step: verify
+    optional: false
+    model: sonnet
+    prompt: verify/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+    handoff: handoffs/verify-result.md
+
+  - step: documentation
+    optional: false
+    model: sonnet   # register-work rule: flips A4 and A7, applies release-free.md corrections, emits notes to psl-4-2 and psl-6-4, updates release-pipeline.md
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

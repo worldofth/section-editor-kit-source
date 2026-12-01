@@ -1,0 +1,472 @@
+{
+  "spec": "field-refinements",
+  "total_sessions": 50,
+  "last_session": 50,
+  "task_references": {
+    "fr-1-1": [
+      3
+    ],
+    "fr-1-2": [
+      3
+    ],
+    "fr-2-6": [
+      8
+    ],
+    "fr-3-2": [
+      15,
+      19
+    ]
+  },
+  "sessions": [
+    {
+      "number": 1,
+      "timestamp": "2026-02-11",
+      "task_id": "fr-1-1",
+      "task_title": "Screenshot text-like fields, textarea, select, switch, radio",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-001.md"
+    },
+    {
+      "number": 2,
+      "timestamp": "2026-02-11",
+      "task_id": "fr-1-2",
+      "task_title": "Screenshot checkbox, range, button-group, color fields",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-002.md"
+    },
+    {
+      "number": 3,
+      "timestamp": "2026-02-11",
+      "task_id": "fr-1-3",
+      "task_title": "Screenshot calendar, time, datetime, date-range, icon fields",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-003.md"
+    },
+    {
+      "number": 4,
+      "timestamp": "2026-02-11",
+      "task_id": "fr-2-1",
+      "task_title": "Fix CheckboxField vertical spacing",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-004.md"
+    },
+    {
+      "number": 5,
+      "timestamp": "2026-02-11",
+      "task_id": "fr-2-2",
+      "task_title": "Fix IconField ring clipping — prevent ring-2 overflow in grid container",
+      "status": "passed",
+      "type": "deviation",
+      "file": "session-005.md"
+    },
+    {
+      "number": 6,
+      "timestamp": "2026-02-11",
+      "task_id": "fr-2-3",
+      "task_title": "Fix Calendar/Datetime layout — comfortable button targets and time section width",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-006.md"
+    },
+    {
+      "number": 7,
+      "timestamp": "2026-02-11",
+      "task_id": "fr-2-4",
+      "task_title": "Browser verification screenshots of all visual bug fixes",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-007.md"
+    },
+    {
+      "number": 8,
+      "timestamp": "2026-02-11",
+      "task_id": "fr-2-5",
+      "task_title": "Update components.json for Tailwind v4 and reinstall all shadcn UI components",
+      "status": "passed",
+      "type": "deviation",
+      "file": "session-008.md"
+    },
+    {
+      "number": 9,
+      "timestamp": "2026-02-11",
+      "task_id": "fr-2-6",
+      "task_title": "Fix breakage from shadcn component update in consuming components",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-009.md"
+    },
+    {
+      "number": 10,
+      "timestamp": "2026-02-11",
+      "task_id": "fr-2-7",
+      "task_title": "Fix test failures from updated shadcn components",
+      "status": "passed",
+      "type": "deviation",
+      "file": "session-010.md"
+    },
+    {
+      "number": 11,
+      "timestamp": "2026-02-11",
+      "task_id": "fr-2-8",
+      "task_title": "Re-take browser verification screenshots for calendar/datetime and all affected fields",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-011.md"
+    },
+    {
+      "number": 12,
+      "timestamp": "2026-02-11",
+      "task_id": "fr-2-review",
+      "task_title": "Phase 2 review cleanup",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-012.md"
+    },
+    {
+      "number": 13,
+      "timestamp": "2026-02-11",
+      "task_id": "fr-3-1",
+      "task_title": "Install shadcn Slider component",
+      "status": "passed",
+      "type": "deviation",
+      "file": "session-013.md"
+    },
+    {
+      "number": 14,
+      "timestamp": "2026-02-11",
+      "task_id": "fr-3-2",
+      "task_title": "Rewrite RangeField with shadcn Slider — single and dual-thumb modes",
+      "status": "passed",
+      "type": "deviation",
+      "file": "session-014.md"
+    },
+    {
+      "number": 15,
+      "timestamp": "2026-02-11",
+      "task_id": "fr-3-3",
+      "task_title": "Update RangeField tests for Slider role assertions",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-015.md"
+    },
+    {
+      "number": 16,
+      "timestamp": "2026-02-11",
+      "task_id": "pause",
+      "task_title": "",
+      "status": "passed",
+      "type": "pause",
+      "file": "session-016.md"
+    },
+    {
+      "number": 17,
+      "timestamp": "2026-02-11",
+      "task_id": "fr-3-4",
+      "task_title": "Browser screenshot verification of Slider fields",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-017.md"
+    },
+    {
+      "number": 18,
+      "timestamp": "2026-02-11",
+      "task_id": "fr-4-1",
+      "task_title": "Install shadcn ToggleGroup component",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-018.md"
+    },
+    {
+      "number": 19,
+      "timestamp": "2026-02-11",
+      "task_id": "fr-4-2",
+      "task_title": "Rewrite ButtonGroupField with ToggleGroup — preserve SVG sprite icons",
+      "status": "passed",
+      "type": "deviation",
+      "file": "session-019.md"
+    },
+    {
+      "number": 20,
+      "timestamp": "2026-02-11",
+      "task_id": "fr-4-4",
+      "task_title": "Browser screenshot verification of ToggleGroup fields",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-020.md"
+    },
+    {
+      "number": 21,
+      "timestamp": "2026-02-11",
+      "task_id": "fr-4-5",
+      "task_title": "Change ToggleGroup active state to primary blue background",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-021.md"
+    },
+    {
+      "number": 22,
+      "timestamp": "2026-02-11",
+      "task_id": "fr-5-1",
+      "task_title": "Update TextareaField character count with graduated color logic",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-022.md"
+    },
+    {
+      "number": 23,
+      "timestamp": "2026-02-11",
+      "task_id": "fr-6-1",
+      "task_title": "Install cmdk dependency",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-023.md"
+    },
+    {
+      "number": 24,
+      "timestamp": "2026-02-11",
+      "task_id": "fr-6-2",
+      "task_title": "Create multi-select component with Badge chips and cmdk search dropdown",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-024.md"
+    },
+    {
+      "number": 25,
+      "timestamp": "2026-02-11",
+      "task_id": "fr-6-3",
+      "task_title": "Update SelectFieldOptions type with display and searchable properties",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-025.md"
+    },
+    {
+      "number": 26,
+      "timestamp": "2026-02-11",
+      "task_id": "fr-6-4",
+      "task_title": "Rewrite SelectField multi mode -- replace dropdown with multi-select chips",
+      "status": "passed",
+      "type": "retry",
+      "file": "session-026.md"
+    },
+    {
+      "number": 27,
+      "timestamp": "2026-02-11",
+      "task_id": "fr-6-6",
+      "task_title": "Browser screenshot verification of multi-select chips",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-027.md"
+    },
+    {
+      "number": 28,
+      "timestamp": "2026-02-11",
+      "task_id": "fr-5-2",
+      "task_title": "Add background color to character count when over limit",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-028.md"
+    },
+    {
+      "number": 29,
+      "timestamp": "2026-02-11",
+      "task_id": "fr-5-2",
+      "task_title": "Add background color to character count when over limit",
+      "status": "passed",
+      "type": "deviation",
+      "file": "session-029.md"
+    },
+    {
+      "number": 30,
+      "timestamp": "2026-02-11",
+      "task_id": "fr-7-1",
+      "task_title": "Add dnd-kit sortable wrapping to multi-select chips",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-030.md"
+    },
+    {
+      "number": 31,
+      "timestamp": "2026-02-11",
+      "task_id": "fr-7-3",
+      "task_title": "Browser screenshot verification of sortable chips",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-031.md"
+    },
+    {
+      "number": 32,
+      "timestamp": "2026-02-12",
+      "task_id": "fr-8-1",
+      "task_title": "Create TransferList component — basic dual-panel layout with click-to-transfer",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-032.md"
+    },
+    {
+      "number": 33,
+      "timestamp": "2026-02-12",
+      "task_id": "fr-8-2",
+      "task_title": "Add drag-to-transfer between lists and reorder within selected",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-033.md"
+    },
+    {
+      "number": 34,
+      "timestamp": "2026-02-12",
+      "task_id": "fr-8-3",
+      "task_title": "Add shift-click multi-selection and keyboard transfer",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-034.md"
+    },
+    {
+      "number": 35,
+      "timestamp": "2026-02-12",
+      "task_id": "pause",
+      "task_title": "",
+      "status": "passed",
+      "type": "pause",
+      "file": "session-035.md"
+    },
+    {
+      "number": 36,
+      "timestamp": "2026-02-12",
+      "task_id": "fr-8-4",
+      "task_title": "Add optional search filtering per panel",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-036.md"
+    },
+    {
+      "number": 37,
+      "timestamp": "2026-02-12",
+      "task_id": "fr-8-5",
+      "task_title": "Wire TransferList into SelectField",
+      "status": "passed",
+      "type": "retry",
+      "file": "session-037.md"
+    },
+    {
+      "number": 38,
+      "timestamp": "2026-02-12",
+      "task_id": "fr-8-6",
+      "task_title": "Write TransferList tests",
+      "status": "passed",
+      "type": "deviation",
+      "file": "session-038.md"
+    },
+    {
+      "number": 39,
+      "timestamp": "2026-02-12",
+      "task_id": "fr-8-7",
+      "task_title": "Update showcase YAML with transfer-list example and browser screenshots",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-039.md"
+    },
+    {
+      "number": 40,
+      "timestamp": "2026-02-12",
+      "task_id": "fr-8-8",
+      "task_title": "Fix TransferList UX: highlight visibility, DragOverlay, keyboard transfer",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-040.md"
+    },
+    {
+      "number": 41,
+      "timestamp": "2026-02-12",
+      "task_id": "fr-8-9",
+      "task_title": "Unify dual SortableContext with cross-container drag, panel highlights, and item shifting",
+      "status": "passed",
+      "type": "retry",
+      "file": "session-041.md"
+    },
+    {
+      "number": 42,
+      "timestamp": "2026-02-12",
+      "task_id": "fr-8-10",
+      "task_title": "Implement dnd-kit multi-container pattern for cross-panel item shifting",
+      "status": "passed",
+      "type": "deviation",
+      "file": "session-042.md"
+    },
+    {
+      "number": 43,
+      "timestamp": "2026-02-12",
+      "task_id": "fr-8-review",
+      "task_title": "Phase 8 review fixes (M1, M2, M3, L2, L3)",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-043.md"
+    },
+    {
+      "number": 44,
+      "timestamp": "2026-02-12",
+      "task_id": "fr-9-1",
+      "task_title": "Add adornment property to BaseFieldConfig type",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-044.md"
+    },
+    {
+      "number": 45,
+      "timestamp": "2026-02-12",
+      "task_id": "fr-9-2",
+      "task_title": "Create InputAdornment wrapper component with Lucide icon lookup",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-045.md"
+    },
+    {
+      "number": 46,
+      "timestamp": "2026-02-12",
+      "task_id": "fr-9-3",
+      "task_title": "Integrate adornments into TextField, EmailField, NumberField, PasswordField, UrlField",
+      "status": "passed",
+      "type": "retry",
+      "file": "session-046.md"
+    },
+    {
+      "number": 47,
+      "timestamp": "2026-02-12T15:45:00Z",
+      "task_id": "fr-9-5",
+      "task_title": "Update showcase YAML with adornment examples and browser screenshots",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-047.md"
+    },
+    {
+      "number": 48,
+      "timestamp": "2026-02-12",
+      "task_id": "fr-10-1",
+      "task_title": "Full test suite run — all 558+ existing tests plus new tests pass",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-048.md"
+    },
+    {
+      "number": 49,
+      "timestamp": "2026-02-12",
+      "task_id": "fr-10-2",
+      "task_title": "Type check, lint, and build validation",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-049.md"
+    },
+    {
+      "number": 50,
+      "timestamp": "2026-02-12",
+      "task_id": "fr-10-3",
+      "task_title": "Full browser audit — final screenshots compared with Phase 1 baseline",
+      "status": "passed",
+      "type": "standard",
+      "file": "session-050.md"
+    }
+  ]
+}

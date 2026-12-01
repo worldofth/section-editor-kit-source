@@ -1,0 +1,419 @@
+spec: audit-route
+created: 2026-05-11T00:00:00Z
+current_phase: 999
+next_task: null
+
+meta:
+  total_tasks: 23
+  phases:
+    - phase: 1
+      title: Catalogue Foundation
+    - phase: 2
+      title: Pipeline Templates
+    - phase: 3
+      title: Route Skeleton + Recon + Baseline
+    - phase: 4
+      title: Finder Wave + Verifier Pass
+    - phase: 5
+      title: Synthesis Layers + Overview
+    - phase: 6
+      title: Documentation + Composition-Diagram Integration
+    - phase: 999
+      title: Full-spec review and admin closure
+  rules:
+    - Avoid deleting or editing tests without understanding their purpose
+    - Do not mark passes without actually running validation
+    - Update status immediately after completing task
+    - When reality pushes back, explore before correcting
+    - Tasks can be restructured if learning reveals better approach
+  deviation_tracking:
+    expected_per_10_tasks: 3
+    current_count: 0
+    tasks_with_deviations: []
+
+tasks:
+  - id: audit-1-1
+    title: Author catalogue index + project-aware categories (lessons-compliance, diagram-drift)
+    phase: 1
+    folder: tasks/audit-1-1/
+    status: passed
+    complexity: 1hr 30min
+    dependencies: []
+    validations: [lint]
+    advisory_template: coding/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [cross-source-schema-parity]
+    deviations: []
+
+  - id: audit-1-2
+    title: Author deterministic-pre-filter categories (subprocess-injection, barrel-files, dead-code, premature-abstraction, inconsistent-patterns)
+    phase: 1
+    folder: tasks/audit-1-2/
+    status: passed
+    complexity: 1hr 30min
+    dependencies: [audit-1-1]
+    validations: [lint]
+    advisory_template: coding/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [cross-source-schema-parity, cross-category-schema-parity-via-predecessor-read]
+    deviations: []
+
+  - id: audit-1-3
+    title: Author read-checkable and boundary-focused categories (7 files)
+    phase: 1
+    folder: tasks/audit-1-3/
+    status: passed
+    complexity: 1hr
+    dependencies: [audit-1-2]
+    validations: [lint]
+    advisory_template: coding/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [cross-source-schema-parity, cross-category-schema-parity-via-predecessor-read]
+    deviations: []
+
+  - id: audit-1-review
+    title: Phase 1 review (catalogue foundation)
+    phase: 1
+    folder: tasks/audit-1-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [audit-1-1, audit-1-2, audit-1-3]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: audit-2-1
+    title: Author base audit-pipeline YAML and first composition-diagram update
+    phase: 2
+    folder: tasks/audit-2-1/
+    status: passed
+    complexity: 1hr
+    dependencies: [audit-1-review]
+    validations: [lint]
+    advisory_template: coding/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [cross-source-schema-parity]
+    deviations: []
+
+  - id: audit-2-2
+    title: Author five agent-prompt generator templates (recon, finder, verifier, vertical-synthesis, horizontal-synthesis)
+    phase: 2
+    folder: tasks/audit-2-2/
+    status: passed
+    complexity: 1hr 30min
+    dependencies: [audit-2-1]
+    validations: [lint]
+    advisory_template: coding/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [cross-source-schema-parity]
+    deviations: []
+
+  - id: audit-2-3
+    title: Author overview generator, handoff template, two human-decision review templates, and second composition-diagram update
+    phase: 2
+    folder: tasks/audit-2-3/
+    status: passed
+    complexity: 1hr 30min
+    dependencies: [audit-2-2]
+    validations: [lint]
+    advisory_template: coding/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [handoff-runtime-read, cross-source-schema-parity]
+    deviations: []
+
+  - id: audit-2-review
+    title: Phase 2 review (pipeline templates)
+    phase: 2
+    folder: tasks/audit-2-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [audit-2-1, audit-2-2, audit-2-3]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: audit-3-1
+    title: Author the route SKILL.md and update .frameworks/praxis/routes.md
+    phase: 3
+    folder: tasks/audit-3-1/
+    status: passed
+    complexity: 1hr 30min
+    dependencies: [audit-2-review]
+    validations: [lint]
+    advisory_template: coding/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [cross-source-schema-parity]
+    deviations: []
+
+  - id: audit-3-2
+    title: Implement Phase 0 (deterministic baseline) procedure in SKILL.md
+    phase: 3
+    folder: tasks/audit-3-2/
+    status: passed
+    complexity: 1hr
+    dependencies: [audit-3-1]
+    validations: [lint]
+    advisory_template: coding/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [handoff-runtime-read, cross-source-schema-parity]
+    deviations: []
+
+  - id: audit-3-3
+    title: Implement Phase 1 (recon) and Phase 2 (step-2 human-decision gate); reality-test recon dry run
+    phase: 3
+    folder: tasks/audit-3-3/
+    status: passed
+    complexity: 1hr 30min
+    dependencies: [audit-3-2]
+    validations: [lint]
+    advisory_template: coding/skill-implementation.md
+    requires_human_review: true
+    failure_count: 1
+    last_failure_reason:
+    diagrams: []
+    lessons: [handoff-runtime-read, test-failures-never-out-of-scope, cross-source-schema-parity]
+    deviations:
+      - description: "Iteration 1 evaluator found uncatalogued category ID (dependency-direction) in recon plan. Generator iteration 2 replaced with entry-point-audit (language-agnostic catalogue entry) and updated A5 assessment rationale."
+        pre_approved: false
+        budget_counted: false
+        notes: "Evaluator discovered at iteration 1; corrected at iteration 2 before pass. Not a generator error — category-ID validation is evaluator responsibility."
+      - description: "Iteration 1 evaluator found TypeScript-only categories (boundary-contract-drift, dead-code) assigned to PHP areas, contradicting generator's acceptance claim. Generator iteration 2 replaced with language-agnostic alternatives (documentation-code-mismatch, comments) and updated acceptance reasoning."
+        pre_approved: false
+        budget_counted: false
+        notes: "Evaluator discovered applicability-constraint violation at iteration 1; corrected at iteration 2 before pass. Generator's acceptance claim was inaccurate."
+
+  - id: audit-3-review
+    title: Phase 3 review (route skeleton + recon + baseline)
+    phase: 3
+    folder: tasks/audit-3-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [audit-3-1, audit-3-2, audit-3-3]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: audit-4-1
+    title: Implement Phase 3 (finder wave dispatch with deterministic pre-filter execution mechanism)
+    phase: 4
+    folder: tasks/audit-4-1/
+    status: passed
+    complexity: 2hr
+    dependencies: [audit-3-review]
+    validations: [lint]
+    advisory_template: coding/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [handoff-runtime-read]
+    deviations: []
+
+  - id: audit-4-2
+    title: Implement Phase 4 (verifier pass per finder); reality-test single-area audit
+    phase: 4
+    folder: tasks/audit-4-2/
+    status: passed
+    complexity: 2hr
+    dependencies: [audit-4-1]
+    validations: [lint]
+    advisory_template: coding/skill-implementation.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [handoff-runtime-read, test-failures-never-out-of-scope, cross-source-schema-parity]
+    deviations: []
+
+  - id: audit-4-review
+    title: Phase 4 review (finder wave + verifier pass)
+    phase: 4
+    folder: tasks/audit-4-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [audit-4-1, audit-4-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: audit-5-1
+    title: Implement Phase 5 (vertical synthesis) and Phase 6 (horizontal synthesis)
+    phase: 5
+    folder: tasks/audit-5-1/
+    status: passed
+    complexity: 1hr 30min
+    dependencies: [audit-4-review]
+    validations: [lint]
+    advisory_template: coding/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [handoff-runtime-read]
+    deviations: []
+
+  - id: audit-5-2
+    title: Implement Phase 7 (synthesis-review gate) and Phase 8 (overview agent)
+    phase: 5
+    folder: tasks/audit-5-2/
+    status: passed
+    complexity: 1hr
+    dependencies: [audit-5-1]
+    validations: [lint]
+    advisory_template: coding/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [handoff-runtime-read]
+    deviations: []
+
+  - id: audit-5-3
+    title: Reality-test full audit run on this codebase; update assumption-validation log
+    phase: 5
+    folder: tasks/audit-5-3/
+    status: passed
+    complexity: 1hr 30min
+    dependencies: [audit-5-2]
+    validations: [lint]
+    advisory_template: coding/skill-implementation.md
+    requires_human_review: true
+    failure_count: 1
+    last_failure_reason:
+    diagrams: []
+    lessons: [test-failures-never-out-of-scope, discovery-first-scope-expansion-vs-phase-boundary-deferral]
+    deviations:
+      - description: "Iteration 1: Evaluator found three artefact issues (R1-A gate filename violation, R2-A/B manifest agents_dispatched incompleteness, baseline filename contradiction in handoff)."
+        pre_approved: false
+        budget_counted: false
+        notes: "Generator iteration 1 took in-generator execution path (Task tool unavailable); missed manifest append discipline for agents_dispatched entries. Evaluator iterate verdict identified three corrections. Generator iteration 2 applied all fixes: gate renamed to synthesis-review.md, agents_dispatched expanded to 55 entries, non-prescribed arrays removed, generator-result-1.md filenames corrected. Evaluator iteration 2 passed. Reality-test clean signal after fixes."
+      - description: "Two-session execution: Generator session 1 completed Phases 0–6 and paused at Phase 7 human gate; session 2 (in iteration 2) recorded Phase 7 gate decision (PROCEED) and executed Phase 8. Multi-session pauses expected at type:human gates."
+        pre_approved: false
+        budget_counted: false
+        notes: "Multi-session continuity preserved via on-disk manifest + synthesis files; session 2 re-read and resumed successfully. Standard pattern for audits with human gates."
+
+  - id: audit-5-review
+    title: Phase 5 review (synthesis layers + overview)
+    phase: 5
+    folder: tasks/audit-5-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [audit-5-1, audit-5-2, audit-5-3]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: audit-6-1
+    title: Finalise documentation and composition-diagram integration; author README.md getting-started note
+    phase: 6
+    folder: tasks/audit-6-1/
+    status: passed
+    complexity: 1hr
+    dependencies: [audit-5-review]
+    validations: [lint]
+    advisory_template: coding/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [cross-source-schema-parity]
+    deviations: []
+
+  - id: audit-6-review
+    title: Phase 6 review (documentation + composition-diagram integration)
+    phase: 6
+    folder: tasks/audit-6-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [audit-6-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: audit-review-full
+    title: Full-spec review
+    phase: 999
+    folder: tasks/audit-review-full/
+    status: passed
+    complexity: 2hr
+    dependencies: [audit-1-review, audit-2-review, audit-3-review, audit-4-review, audit-5-review, audit-6-review]
+    validations: []
+    advisory_template: review/full-spec-review.md
+    requires_human_review: true
+    default_model: opus
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: audit-final
+    title: Spec completion — remove from active, add to completed
+    phase: 999
+    folder: tasks/audit-final/
+    status: passed
+    complexity: 15min
+    dependencies: [audit-review-full]
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    default_model: sonnet
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []

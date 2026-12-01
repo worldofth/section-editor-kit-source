@@ -1,0 +1,31 @@
+entries:
+  - step: review
+    file: review-result-1.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-05-19T00:00:00Z
+    verdict: APPROVE
+    pointer_to: ../../../reviews/phase-7.5-review.md
+    summary: "Phase 7.5 review — 6 validation gates green; 0 Critical / 0 High / 5 Medium / 4 Low; architectural anchor concretely validated by application on both TS and PHP sides; cross-source walker symmetry confirmed; deviation rate normalised. Appendix C (live-fixture re-verification) is PARTIAL — agent-browser against posts 222/224 deferred to human-decision step."
+
+  - step: human-decision
+    file: human-decision-result-1.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-05-19T00:10:00Z
+    verdict: REQUEST_CHANGES
+    summary: "Decision 1 REQUEST_CHANGES: NEW-1 (unstyled preview iframe, High), M1 add comment, M2 PHPUnit no-op test, M3 expanded to per-instance OPTIONS (not just per-instance failures), M5 comment, L3 extract derived value; skip M4/L1/L2/L4. Decision 2: approve all lessons (L-Rec-1 reinforce anchor; L-Rec-2 new live-repro lesson; L-Rec-3 new shared-helper lesson). Decision 3: approve all templates (T1 Playwright-vs-agent-browser, T2 verify-at-runtime claims, T3 evaluator project-name read)."
+
+  - step: review-fix
+    file: review-fix-result-1.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-05-19T01:00:00Z
+    summary: "All scoped remediations applied. NEW-1 fixed via /wce-preview/{postId}/fragments envelope opt-in (head + bodyEnd HTML from wp_head/wp_footer) and React iframe srcdoc composition; sandbox allows scripts. M1 walker depth-guard comments added (TS + PHP). M2 SectionDescentTest.php PHPUnit no-op coverage. M3 per-instance OPTIONS — PendingChange.sectionPath, apply accepts section_path, per-instance failure tagging; React row keys include sectionId. M5 orphaned-section comment. L3 isPreviewDisabledForSectionScope helper extracted. Lessons: L-Rec-1 anchor reinforced with cross-source symmetry; L-Rec-2 live-repro→agent-browser (weight 3, process); L-Rec-3 shared-helper-vs-inline (weight 2, architecture); total_lessons 52→54. Templates: T1 playwright-spec-multi-layer + create-tasks SKILL; T2 predecessor-output VERIFY-AT-RUNTIME; T3 evaluator Step 0 project-name verification. All six validation gates green: type-check, lint, vitest 1958/1958, build:free, build:premium, make test (free 406 + premium 223). No new findings surfaced. No git commit (orchestrator owns)."
+
+  - step: documentation
+    file: documentation-result-1.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-05-19T01:30:00Z
+    summary: "Phase 7.5 closes. ifm-7.5-review.status → passed. tasks/index.yaml current_phase → 999, next_task → ifm-review-full. Lessons attached to ifm-7.5-review entry (section-callsites-must-mirror-reconciliations-recursive-descent, live-user-reproductions-belong-to-agent-browser-not-playwright, shared-helper-vs-inline-decision-rationale-for-cross-callsite-descents). New progress session 030 written and registered. Commit message authored for orchestrator."

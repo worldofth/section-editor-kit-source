@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/product-docs-content.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts product-docs-content.md as a construction-aware voice-remediation LINE-EDIT: keeps truthfulness pin, Discipline 5, prose-only conventions; drops screenshot-manifest + source-of-definition disciplines. Cites sba-7-1's glyph-vs-prose discriminator (composition-diagram.md:177)."
+    - "Empty context[] + Mode-B runtime-read list (the five editing/ pages, voice-rulebook.md, voice.yaml, research §3/§4, base template). Line numbers/counts are hypotheses located live."
+    - "Special sites: composing-pages.mdx:74 borderline `component` genuine React reference (A5 reword-if-clean-else-keep); lost-values.mdx `Inactive Fields` UI label kept capitalized under the A4 heading policy."
+    - "Evaluator uses prompt-markdown-only.md with docs-build as Phase 0 (documented override; lpl-5-1 precedent). Phase E runs the inventory-independent per-page em-dash sweep. Phase Q carries the meaning-preservation read (A1), the A5 disposition check, and the Inactive-Fields A4 check. Phase Po skipped with rationale. Working-directory literal: /data/projects/wp-component-editor/."
+    - "Documentation uses deviation.md; AVL Step 3a appends partial A1 evidence and records the A5 disposition (both stay Pending). Coordination-Note register available for a generated-fragment em dash."

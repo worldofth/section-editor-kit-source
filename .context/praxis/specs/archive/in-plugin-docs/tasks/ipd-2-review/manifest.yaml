@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md for a single-phase review; the three-section spine (Section 1 Code Findings / Section 2 Lesson Recommendations / Section 3 Template Catalogue Recommendations) and the pre-spine headers are preserved verbatim."
+    - "One phase-specific appendix layered AFTER Section 3 and BEFORE the Recommendation: 'Appendix A — Phase 2 Content Acceptance Closure' operationalises the spec's content-phase review triggers (voice-ban grep over every new help string against the full voice.yaml ban list + em-dash; correct per-plugin text domain; each of the four Help tabs present-on-target and absent-on-non-target; inline links escape and resolve; every docs link routes through sek_docs_url() with zero hardcoded URLs; dist/ unchanged; re-verify each consumed DocsLinks slug against astro.config.mjs) without competing with the spine."
+    - "review/human-decision.md adapted near-verbatim (three decision gates intact); review/review-fix.md used near-verbatim (already generic). The review-fix step's dynamic set is `handoffs: all` (not the template default `from:review`) so the human-decision handoff — the settled-scope source review-fix.md depends on — is surfaced declaratively rather than relying solely on an orchestrator dispatch-time pass; earlier steps for review-fix are review + human-decision, so `all` yields exactly those two (Phase 2 review-fix adjustment)."
+    - "documentation step uses documentation/review.md (review-task variant) — its context fields (review_handoff, human_decision_handoff, review_fix_handoff, task_status_intent) match the review pipeline, unlike standard.md/deviation.md."

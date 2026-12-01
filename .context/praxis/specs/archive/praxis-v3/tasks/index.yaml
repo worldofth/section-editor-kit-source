@@ -1,0 +1,377 @@
+spec: praxis-v3
+created: 2026-03-31T00:00:00Z
+current_phase: 1
+
+meta:
+  total_tasks: 25
+  phases:
+    - phase: 1
+      title: Bootstrap
+    - phase: 2
+      title: Templates and Handoff Formats
+    - phase: 3
+      title: Schemas and References
+    - phase: 4
+      title: Scripts
+    - phase: 5
+      title: Skills
+    - phase: 6
+      title: Diagrams
+    - phase: 7
+      title: Cutover
+    - phase: 8
+      title: Final Review and Admin
+  rules:
+    - All output goes to .claude-v3/ — never modify files in .claude/ directly
+    - Old approaches are removed, not preserved alongside new (refactors-replace)
+    - Use generator/evaluator naming, never coding/validation for step names
+    - Report tokens_used only, never window_percentage
+    - Commit messages follow [task-id]: type - message format
+    - Tasks can be restructured if learning reveals better approach
+  deviation_tracking:
+    expected_per_10_tasks: 2
+    current_count: 0
+    tasks_with_deviations: []
+
+tasks:
+  # Phase 1: Bootstrap
+  - id: pv3-1-1
+    title: Bootstrap .claude-v3/ with unchanged assets
+    phase: 1
+    folder: tasks/pv3-1-1/
+    status: passed
+    complexity: 30min
+    dependencies: []
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: pv3-1-review
+    title: Phase 1 review — Bootstrap
+    phase: 1
+    folder: tasks/pv3-1-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [pv3-1-1]
+    validations: []
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # Phase 2: Templates and Handoff Formats
+  - id: pv3-2-1
+    title: Build generator templates and handoff format
+    phase: 2
+    folder: tasks/pv3-2-1/
+    status: passed
+    complexity: 2hr
+    dependencies: [pv3-1-1]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: pv3-2-2
+    title: Build evaluator template and handoff format
+    phase: 2
+    folder: tasks/pv3-2-2/
+    status: passed
+    complexity: 2hr
+    dependencies: [pv3-1-1]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: pv3-2-3
+    title: Build documentation, scout, review, and remaining templates
+    phase: 2
+    folder: tasks/pv3-2-3/
+    status: passed
+    complexity: 2hr
+    dependencies: [pv3-1-1]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: pv3-2-review
+    title: Phase 2 review — Templates and Handoff Formats
+    phase: 2
+    folder: tasks/pv3-2-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [pv3-2-1, pv3-2-2, pv3-2-3]
+    validations: []
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # Phase 3: Schemas and References
+  - id: pv3-3-1
+    title: Build updated schemas
+    phase: 3
+    folder: tasks/pv3-3-1/
+    status: passed
+    complexity: 1hr
+    dependencies: [pv3-2-1, pv3-2-2, pv3-2-3]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: pv3-3-review
+    title: Phase 3 review — Schemas and References
+    phase: 3
+    folder: tasks/pv3-3-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [pv3-3-1]
+    validations: []
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # Phase 4: Scripts
+  - id: pv3-4-1
+    title: Build updated scripts
+    phase: 4
+    folder: tasks/pv3-4-1/
+    status: passed
+    complexity: 1hr
+    dependencies: [pv3-1-1]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [refactors-replace]
+    deviations: []
+
+  - id: pv3-4-review
+    title: Phase 4 review — Scripts
+    phase: 4
+    folder: tasks/pv3-4-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [pv3-4-1]
+    validations: []
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # Phase 5: Skills
+  - id: pv3-5-1
+    title: Build work-next orchestrator skill
+    phase: 5
+    folder: tasks/pv3-5-1/
+    status: passed
+    complexity: 4hr
+    dependencies: [pv3-2-1, pv3-2-2, pv3-2-3, pv3-3-1, pv3-4-1]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [refactors-replace]
+    deviations: []
+
+  - id: pv3-5-2
+    title: Build planning skills (create-spec, create-plan, create-tasks)
+    phase: 5
+    folder: tasks/pv3-5-2/
+    status: passed
+    complexity: 2hr
+    dependencies: [pv3-2-1, pv3-2-2, pv3-2-3, pv3-3-1]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: pv3-5-3
+    title: Build management and utility skills
+    phase: 5
+    folder: tasks/pv3-5-3/
+    status: passed
+    complexity: 2hr
+    dependencies: [pv3-2-1, pv3-2-2, pv3-2-3, pv3-3-1]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: pv3-5-review
+    title: Phase 5 review — Skills
+    phase: 5
+    folder: tasks/pv3-5-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [pv3-5-1, pv3-5-2, pv3-5-3]
+    validations: []
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # Phase 6: Diagrams
+  - id: pv3-6-1
+    title: Build updated praxis diagrams
+    phase: 6
+    folder: tasks/pv3-6-1/
+    status: passed
+    complexity: 1hr30min
+    dependencies: [pv3-5-1]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams:
+      - praxis/orchestrator-control-flow.md
+      - praxis/task-execution-pipeline.md
+      - praxis/template-composition-flow.md
+      - praxis/feedback-loop.md
+      - praxis/scout-agent-flow.md
+    lessons: [diagrams-during-planning]
+    deviations: []
+
+  - id: pv3-6-review
+    title: Phase 6 review — Diagrams
+    phase: 6
+    folder: tasks/pv3-6-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [pv3-6-1]
+    validations: []
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # Phase 7: Cutover
+  - id: pv3-7-1
+    title: Pre-cutover verification
+    phase: 7
+    folder: tasks/pv3-7-1/
+    status: passed
+    complexity: 30min
+    dependencies: [pv3-1-1, pv3-2-1, pv3-2-2, pv3-2-3, pv3-3-1, pv3-4-1, pv3-5-1, pv3-5-2, pv3-5-3, pv3-6-1]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: pv3-7-2
+    title: Execute cutover ceremony
+    phase: 7
+    folder: tasks/pv3-7-2/
+    status: passed
+    complexity: 15min
+    dependencies: [pv3-7-1]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: pv3-7-3
+    title: Post-cutover verification and cleanup
+    phase: 7
+    folder: tasks/pv3-7-3/
+    status: superseded
+    complexity: 15min
+    dependencies: [pv3-7-2]
+    validations: []
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: pv3-7-review
+    title: Phase 7 review — Cutover
+    phase: 7
+    folder: tasks/pv3-7-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [pv3-7-1, pv3-7-2, pv3-7-3]
+    validations: []
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: pv3-review-full
+    title: Full-spec review — Praxis v3
+    phase: 8
+    folder: tasks/pv3-review-full/
+    status: passed
+    complexity: 2hr
+    dependencies: [pv3-7-review]
+    validations: []
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: pv3-8-1
+    title: Close praxis-v3 spec — move to completed
+    phase: 8
+    folder: tasks/pv3-8-1/
+    status: passed
+    complexity: 15min
+    dependencies: [pv3-review-full]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []

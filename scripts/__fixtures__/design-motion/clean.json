@@ -1,0 +1,56 @@
+[
+  {
+    "elementSelector": "button.primary",
+    "elementClassName": "primary",
+    "elementWidthPx": 120,
+    "elementHeightPx": 40,
+    "borderRadius": "9999px",
+    "inLandmark": false,
+    "kind": "animation",
+    "animationName": "fade-in",
+    "durationMs": 250,
+    "delayMs": 0,
+    "easing": "ease-out",
+    "iterationCount": 1,
+    "keyframes": [
+      { "offset": 0, "transform": null, "opacity": "0", "boxShadow": null },
+      { "offset": 1, "transform": null, "opacity": "1", "boxShadow": null }
+    ]
+  },
+  {
+    "elementSelector": "div.card",
+    "elementClassName": "card",
+    "elementWidthPx": 300,
+    "elementHeightPx": 200,
+    "borderRadius": "4px",
+    "inLandmark": false,
+    "kind": "animation",
+    "animationName": "slide-up",
+    "durationMs": 400,
+    "delayMs": 100,
+    "easing": "ease-out",
+    "iterationCount": 1,
+    "keyframes": [
+      { "offset": 0, "transform": "translateY(10%)", "opacity": null, "boxShadow": null },
+      { "offset": 1, "transform": "translateY(0%)", "opacity": null, "boxShadow": null }
+    ]
+  },
+  {
+    "elementSelector": "div.card-2",
+    "elementClassName": "card",
+    "elementWidthPx": 300,
+    "elementHeightPx": 200,
+    "borderRadius": "4px",
+    "inLandmark": false,
+    "kind": "animation",
+    "animationName": "slide-up",
+    "durationMs": 400,
+    "delayMs": 175,
+    "easing": "ease-out",
+    "iterationCount": 1,
+    "keyframes": [
+      { "offset": 0, "transform": "translateY(10%)", "opacity": null, "boxShadow": null },
+      { "offset": 1, "transform": "translateY(0%)", "opacity": null, "boxShadow": null }
+    ]
+  }
+]

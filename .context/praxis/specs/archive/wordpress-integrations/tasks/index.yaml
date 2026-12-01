@@ -1,0 +1,690 @@
+spec: wordpress-integrations
+created: 2026-05-21T00:00:00Z
+current_phase: 999
+next_task: null
+
+meta:
+  total_tasks: 27
+  phases:
+    - phase: 1
+      title: Bedrock plugin install (CF7 + Yoast)
+    - phase: 2
+      title: SectionRenderService extraction
+    - phase: 3
+      title: Shortcode pass-through in text/textarea/wysiwyg fields
+    - phase: 4
+      title: Yoast SEO content-analysis integration
+    - phase: 5
+      title: TanStack Query migration for relational fields
+    - phase: 6
+      title: Premium shortcode field
+    - phase: 999
+      title: Spec closure (full-spec review + admin)
+  rules:
+    - Avoid deleting or editing tests without understanding their purpose
+    - Do not mark passes without actually running validation
+    - Update status immediately after completing task
+    - When reality pushes back, explore before correcting
+    - Tasks can be restructured if learning reveals better approach
+  deviation_tracking:
+    expected_per_10_tasks: 3
+    current_count: 2
+    tasks_with_deviations: [wpi-6-4, wpi-6-5, wpi-6-7]
+
+tasks:
+  # ── Phase 1: Bedrock plugin install ──
+  - id: wpi-1-1
+    title: Add CF7 + Yoast SEO to composer.json and activate via WP-CLI on both sites
+    phase: 1
+    folder: tasks/wpi-1-1/
+    default_model: sonnet
+    status: passed
+    complexity: 30min
+    dependencies: []
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: wpi-1-2
+    title: Document Bedrock plugin install + WP-CLI activation flow in docker/README.md
+    phase: 1
+    folder: tasks/wpi-1-2/
+    default_model: sonnet
+    status: passed
+    complexity: 15min
+    dependencies: [wpi-1-1]
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: wpi-1-review
+    title: Phase 1 review — Bedrock plugin install
+    phase: 1
+    folder: tasks/wpi-1-review/
+    default_model: opus
+    status: passed
+    complexity: 1hr
+    dependencies: [wpi-1-1, wpi-1-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # ── Phase 2: SectionRenderService extraction ──
+  - id: wpi-2-1
+    title: Extract SectionRenderService class from PreviewController inline render logic
+    phase: 2
+    folder: tasks/wpi-2-1/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: []
+    validations: [php-test]
+    advisory_template: generator/refactor.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams:
+      - preview/initial-load-sequence.md
+      - preview/live-update-cycle.md
+    lessons:
+      - refactors-replace
+      - section-callsites-must-mirror-reconciliations-recursive-descent
+    deviations:
+      - id: nullable-constructor-default
+        description: "PreviewController::__construct accepts ?SectionRenderService = null instead of required parameter"
+        pre_approved: true
+        budget_counted: false
+        reason: "Test compatibility — five existing PreviewControllerTest methods call new PreviewController() with no args and cannot be modified. Null guard throws \LogicException in production. Approved by refactor prompt flexibility."
+      - id: retained-renderFragmentView-delegate
+        description: "renderFragmentView() retained as thin delegate instead of deleted"
+        pre_approved: true
+        budget_counted: false
+        reason: "Test compatibility — existing test overrides depend on method name. Method body is one-line delegate to service. Refactors-replace intent satisfied (no dual-path, old approach gone from PreviewController). Approved by evaluator as test-seam design."
+
+  - id: wpi-2-2
+    title: Add POST /wce/v1/render-content/{postId} REST route consuming SectionRenderService
+    phase: 2
+    folder: tasks/wpi-2-2/
+    default_model: sonnet
+    status: passed
+    complexity: 1hr
+    dependencies: [wpi-2-1]
+    validations: [php-test]
+    advisory_template: generator/rest-endpoint-php.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations:
+      - id: nullable-constructor-parameter
+        description: "RestController::__construct accepts ?SectionRenderService = null instead of required parameter"
+        pre_approved: true
+        budget_counted: false
+        reason: "Test compatibility — existing RestControllerTest instantiates new RestController($repository) with one argument in setUp and cannot be modified. Null guard throws \\LogicException in production. Approved precedent from wpi-2-1 PreviewController deviation (same pattern)."
+
+  - id: wpi-2-review
+    title: Phase 2 review — SectionRenderService extraction
+    phase: 2
+    folder: tasks/wpi-2-review/
+    default_model: opus
+    status: passed
+    complexity: 1hr
+    dependencies: [wpi-2-1, wpi-2-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # ── Phase 3: Shortcode pass-through in text/textarea/wysiwyg fields ──
+  - id: wpi-3-1
+    title: Add wce_text() PHP helper (do_shortcode + wp_kses_post + wpce_text_value filter)
+    phase: 3
+    folder: tasks/wpi-3-1/
+    default_model: sonnet
+    status: passed
+    complexity: 1hr
+    dependencies: [wpi-2-2]
+    validations: [php-test]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: wpi-3-2
+    title: Sweep Sage block templates to use wce_text() for text/textarea/wysiwyg outputs; browser-test CF7
+    phase: 3
+    folder: tasks/wpi-3-2/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: [wpi-3-1, wpi-1-2]
+    validations: [lint-config, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons:
+      - acceptance-criteria
+      - live-user-reproductions-belong-to-agent-browser-not-playwright
+      - sweep-table-in-handoff
+    deviations: []
+
+  - id: wpi-3-review
+    title: Phase 3 review — Shortcode pass-through in text-typed fields
+    phase: 3
+    folder: tasks/wpi-3-review/
+    default_model: opus
+    status: passed
+    complexity: 1hr
+    dependencies: [wpi-3-1, wpi-3-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # ── Phase 4: Yoast SEO content-analysis integration ──
+  - id: wpi-4-1
+    title: Scaffold Yoast integration — new Vite entry, conditional AssetLoader enqueue, version check
+    phase: 4
+    folder: tasks/wpi-4-1/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: [wpi-2-2, wpi-1-2]
+    validations: [type-check, lint, php-test, build:free, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams:
+      - architecture/overall-architecture.md
+      - architecture/wordpress-integration-bridge.md
+    lessons: []
+    deviations: []
+
+  - id: wpi-4-2
+    title: Implement Yoast plugin registration + content modification + debounced fetch; dual-path browser test
+    phase: 4
+    folder: tasks/wpi-4-2/
+    default_model: sonnet
+    status: passed
+    complexity: 4hr
+    dependencies: [wpi-4-1]
+    validations: [type-check, lint, test, build:free, build:premium, browser]
+    advisory_template: generator/react-component.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons:
+      - module-store-subscribe-before-publish-effect-ordering
+      - wp-apifetch-parse-false-rejects
+      - acceptance-criteria
+      - test-failures-never-out-of-scope
+      - live-user-reproductions-belong-to-agent-browser-not-playwright
+    deviations:
+      - id: boundary-mechanism-mutationobserver
+        description: "MutationObserver on .cf-section-editor for boundary detection"
+        pre_approved: true
+        budget_counted: false
+        reason: "Pre-approved by task prompt as default choice. EditorStateContext does not dispatch a custom event; MutationObserver is simpler and sufficient."
+      - id: post-id-reader-dom-query
+        description: "Post-ID reader uses document.getElementById('post_ID')?.value"
+        pre_approved: true
+        budget_counted: false
+        reason: "Pre-approved by task prompt as primary method. Standard WordPress post-edit screen field."
+      - id: values-reader-global-window
+        description: "Values reader uses window.wceCurrentValues global written by App.tsx"
+        pre_approved: true
+        budget_counted: false
+        reason: "Pre-approved by task prompt as default choice. App.tsx already had this pattern; no new React-tree change required."
+      - id: apifetch-parse-mode-true
+        description: "apiFetch parse mode set to parse:true (default)"
+        pre_approved: true
+        budget_counted: false
+        reason: "Pre-approved by task prompt. Non-2xx rejects with WP_Error-shaped object; caught silently without updating cachedHtml or calling refresh()."
+      - id: file-split-option-a
+        description: "File split: entire bridge in single file src/integrations/yoast/index.ts"
+        pre_approved: true
+        budget_counted: false
+        reason: "Pre-approved by task prompt (Option A). Bridge is small enough that one file is clearer than three."
+      - id: sectionrenderservice-templatepath-fix
+        description: "SectionRenderService::descendFields() reads templatePath from $sectionConfig first, fallback to $instanceEntry"
+        pre_approved: false
+        budget_counted: false
+        reason: "In-scope bug fix discovered during task execution. Latent bug in Phase 2 deliverable that directly broke the task's primary deliverable. Per test-failures-never-out-of-scope (weight 5) and discovery-first-scope-expansion-vs-phase-boundary-deferral discipline, fixing it is required. No budget impact (one-line fix, no architectural change)."
+      - id: sentinel-mutationobserver-timing
+        description: "Sentinel MutationObserver on document.body watches for .cf-section-editor to appear before attaching real observer"
+        pre_approved: false
+        budget_counted: false
+        reason: "Implementation detail discovered during browser validation when YoastSEO:ready fired before React mounted .cf-section-editor. Fixes race condition without modifying bootstrap order. Covered by Vitest. No budget impact."
+
+  - id: wpi-4-review
+    title: Phase 4 review — Yoast SEO content-analysis integration
+    phase: 4
+    folder: tasks/wpi-4-review/
+    default_model: opus
+    status: passed
+    complexity: 1hr
+    dependencies: [wpi-4-1, wpi-4-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # ── Phase 5: TanStack Query migration for relational fields ──
+  - id: wpi-5-1
+    title: Add @tanstack/react-query + @wordpress/api-fetch; mount QueryClient; nonce-refresh middleware
+    phase: 5
+    folder: tasks/wpi-5-1/
+    default_model: sonnet
+    status: passed
+    complexity: 4hr
+    dependencies: []
+    validations: [type-check, lint, test, build:free, build:premium]
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams:
+      - architecture/overall-architecture.md
+    lessons:
+      - wp-apifetch-parse-false-rejects
+    deviations:
+      - id: createNonceMiddleware-property-access
+        description: "createNonceMiddleware and createRootURLMiddleware accessed as properties on apiFetch default export, not named imports"
+        pre_approved: true
+        budget_counted: false
+        reason: "Package exports shape differs from spec anticipation; actual implementation uses apiFetch.createNonceMiddleware() per package's ApiFetch interface definition. Architectural intent unchanged."
+      - id: heartbeat-listener-test-isolation
+        description: "Heartbeat listener test verifies mutation contract via simulation rather than jQuery callback capture"
+        pre_approved: true
+        budget_counted: false
+        reason: "Module initializes at import time before test can install stubs. Test directly exercises handler logic against mockNonceMiddlewareRef (same object as module ref); observable contract fully covered."
+      - id: bootstrap-first-container-nonce
+        description: "Bootstrap reads nonce from first container's data-cms script in multi-container architecture"
+        pre_approved: true
+        budget_counted: false
+        reason: "Existing multi-container pattern in main.tsx; all containers share WordPress session. First container's nonce is authoritative. Noted for downstream tasks."
+
+  - id: wpi-5-2
+    title: Migrate PostObjectField and TaxonomyField to typed hooks (usePostSearch + useTermSearch)
+    phase: 5
+    folder: tasks/wpi-5-2/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: [wpi-5-1]
+    validations: [type-check, lint, test]
+    advisory_template: generator/react-component.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons:
+      - mock-referential-stability
+    deviations: []
+
+  - id: wpi-5-3
+    title: Migrate UserField, MenuField, LinkField to typed hooks (useUserSearch + useMenuList); delete useContentSearch
+    phase: 5
+    folder: tasks/wpi-5-3/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: [wpi-5-2]
+    validations: [type-check, lint, test]
+    advisory_template: generator/refactor.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons:
+      - refactors-replace
+      - predecessor-scaffolding-cleanup-at-contract-shift
+    deviations:
+      - id: restrictToAuthors-boolean-shape
+        description: "useUserSearch uses restrictToAuthors?: boolean instead of roles?: string[]"
+        pre_approved: true
+        budget_counted: false
+        reason: "UserField's capability gate is binary (capabilities.list_users true/false). Boolean maps cleanly without array construction. roles= parameter exists on REST endpoint but not needed for current field behaviour."
+      - id: doc-comment-cleanup-wpi-5-2-files
+        description: "Doc-comment updates in usePostSearch.ts and useTermSearch.ts to remove useContentSearch string references"
+        pre_approved: true
+        budget_counted: false
+        reason: "Non-functional change required by rg useContentSearch src/ zero-result gate. wpi-5-2 handoff noted doc-comment refs as acceptable; prompt's literal requirement takes precedence. Evaluator classified as Low finding."
+      - id: linkfield-scope-expansion
+        description: "LinkField migration folded into this task as fifth useContentSearch consumer discovered during narration"
+        pre_approved: true
+        budget_counted: false
+        reason: "Scope expansion required by refactors-replace discipline (all five consumers must migrate before deletion). Grounded in predecessor-scaffolding-cleanup-at-contract-shift: wpi-5-2 left useContentSearch live intentionally; wpi-5-3 removes scaffolding atomically. Evaluator confirmed scope boundary (no unintended files modified)."
+
+  - id: wpi-5-4
+    title: Browser-test all 4 relational fields — focus refetch + stale-nonce simulation
+    phase: 5
+    folder: tasks/wpi-5-4/
+    default_model: sonnet
+    status: passed
+    complexity: 1hr
+    dependencies: [wpi-5-3]
+    validations: [browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons:
+      - live-user-reproductions-belong-to-agent-browser-not-playwright
+      - acceptance-criteria
+    deviations:
+      - id: fixture-post-created
+        description: "Fixture post 331 with relational fields section created on premium site"
+        pre_approved: true
+        budget_counted: false
+        reason: "No existing post exposed relational field types; fixture required per browser-test-plan.md. Test data provisioned: 2 menus, 4 categories, 1 test user."
+      - id: userfield-restricttoauthors-deferred
+        description: "UserField non-admin path (restrictToAuthors without list_users capability) not tested"
+        pre_approved: true
+        budget_counted: false
+        reason: "Requires non-admin session; admin user has list_users. Noted as follow-up."
+      - id: menufield-edit-theme-options-deferred
+        description: "MenuField non-admin path (edit_theme_options permission gate) not tested"
+        pre_approved: true
+        budget_counted: false
+        reason: "Requires non-admin session; admin user has edit_theme_options. Noted as follow-up."
+      - id: obs-c-refetch-on-focus-not-live
+        description: "Obs C (refetchOnWindowFocus) code-analyzed, not live-demonstrated"
+        pre_approved: true
+        budget_counted: false
+        reason: "Live demonstration requires 30s+ stale-time wait + genuine tab switch. Code analysis (queryClient.ts lines 18) definitive per browser-crash-fallback lesson."
+
+  - id: wpi-5-review
+    title: Phase 5 review — TanStack Query migration for relational fields
+    phase: 5
+    folder: tasks/wpi-5-review/
+    default_model: opus
+    status: passed
+    complexity: 1hr
+    dependencies: [wpi-5-1, wpi-5-2, wpi-5-3, wpi-5-4]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # ── Phase 6: Premium shortcode field ──
+  - id: wpi-6-1
+    title: Add SHORTCODE_FIELD feature flag (build profiles + Vite feature-flags plugin)
+    phase: 6
+    folder: tasks/wpi-6-1/
+    default_model: sonnet
+    status: passed
+    complexity: 1hr
+    dependencies: []
+    validations: [type-check, lint, build:free, build:premium]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: wpi-6-2
+    title: Premium plugin — add GET /wce/v1/shortcodes/registered REST route
+    phase: 6
+    folder: tasks/wpi-6-2/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: []
+    validations: [php-test]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 1
+    last_failure_reason: ""
+    diagrams: []
+    lessons:
+      - wp-cross-plugin-hook-contract
+    deviations: []
+
+  - id: wpi-6-3
+    title: Cross-plugin field-type discovery — extend AdminPages loader to scan premium configs/field-types/
+    phase: 6
+    folder: tasks/wpi-6-3/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: []
+    validations: [php-test]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons:
+      - wp-cross-plugin-hook-contract
+    deviations: []
+
+  - id: wpi-6-4
+    title: Fix wce_text() render-time security model (remove wp_kses_post) + add shortcode.yaml field-type config
+    phase: 6
+    folder: tasks/wpi-6-4/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: [wpi-6-3]
+    validations: [php-test, browser]
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons:
+      - acceptance-criteria
+      - live-user-reproductions-belong-to-agent-browser-not-playwright
+      - test-failures-never-out-of-scope
+    deviations:
+      - id: cross-phase-remediation-wpi-3-1-latent-bug
+        description: "Cross-phase remediation of wpi-3-1 latent bug: removed wp_kses_post call from wce_text() so render-time behaviour mirrors WP core's the_content filter chain. Restores Phase 3 acceptance criterion (CF7 forms render correctly on the published frontend)."
+        pre_approved: true
+        budget_counted: true
+        reason: "User explicitly approved the cross-phase fix during wpi-6-4 task creation after the bug was surfaced. The fix is in-scope for Phase 6 because the shortcode field's acceptance criterion depends on wce_text producing functional shortcode output."
+      - id: trust-model-script-tags-survive-render-time
+        description: "Trust-model decision: <script> tags now survive wce_text() render-time pass-through. This matches WP core's the_content semantics (admins with unfiltered_html can author scripts in post content); the field is trusted-editor-content and save-time kses is the canonical security boundary."
+        pre_approved: true
+        budget_counted: false
+        reason: "Logical consequence of removing wp_kses_post — preserved as an explicit decision rather than an accidental side-effect. Themes wanting render-time kses can hook wpce_text_value."
+      - id: php-8-2-array-cast-deviation
+        description: "PHP 8.2 array-cast deviation from prompt: compose helper returns '' for non-shortcode arrays instead of attempting cast which would raise TypeError."
+        pre_approved: false
+        budget_counted: false
+        reason: "The prompt's test expected assertSame('Array', $result) based on PHP array-to-string cast behaviour. PHP 8.2 raises TypeError on (string) $array. The compose helper was updated to return '' for non-shortcode arrays (explicit guard before cast), and test updated accordingly. This is strictly better API behaviour (no fatal) and compatible with prompt intent (document fallthrough path)."
+
+  - id: wpi-6-5
+    title: useRegisteredShortcodes TanStack Query hook + Vitest
+    phase: 6
+    folder: tasks/wpi-6-5/
+    default_model: sonnet
+    status: passed
+    complexity: 1hr
+    dependencies: [wpi-5-1, wpi-6-2]
+    validations: [type-check, lint, test]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons:
+      - mock-referential-stability
+      - vi-hoisted-for-vi-mock-factory
+      - wp-apifetch-parse-false-rejects
+      - handoff-runtime-read
+      - test-failures-never-out-of-scope
+    deviations:
+      - id: baseline-feature-flags-test-fix
+        description: "vite-plugins/feature-flags.test.ts updated to include 'wordpress-shortcodes' group and 'shortcode' field in premium-profile expectedGroups/allExpectedFields, and free-profile assertions that both are false"
+        pre_approved: true
+        budget_counted: true
+        reason: "Latent test baseline failure from wpi-6-1 (which added 'wordpress-shortcodes' to FIELD_GROUPS without updating test expectations). Orchestrator fix applied under test-failures-never-out-of-scope discipline (weight 5). Full Vitest suite: 129/129 files, 2026/2026 tests passing. Budget-counted as one deviation. No architectural impact (test assertions only)."
+
+  - id: wpi-6-6
+    title: ShortcodeField React component (5-touchpoint integration) + Vitest
+    phase: 6
+    folder: tasks/wpi-6-6/
+    default_model: sonnet
+    status: passed
+    complexity: 3hr
+    dependencies: [wpi-6-1, wpi-6-4, wpi-6-5]
+    validations: [type-check, lint, test, build:free, build:premium]
+    advisory_template: generator/react-component.md
+    requires_human_review: false
+    failure_count: 1
+    last_failure_reason: ""
+    diagrams:
+      - architecture/overall-architecture.md
+      - architecture/recursive-nesting.md
+    lessons:
+      - barrel-files
+      - feature-flag-constants-live-in-two-places
+      - schema-generation-invariant
+      - vi-hoisted-for-vi-mock-factory
+      - mock-referential-stability
+      - handoff-runtime-read
+    deviations:
+      - description: "Combobox → Select fallback: src/components/ui/combobox.tsx does not exist; tag picker uses Select primitive from select.tsx. Primitive-Availability-Check procedure followed per react-component.md discipline."
+        pre_approved: true
+        budget_counted: false
+        rationale: "react-component.md authorises the fallback; Select primitive satisfies the tag-picker UX requirement. Either primitive is acceptable."
+      - description: "vite.config.ts define-block entry added for __FEATURE_FIELD_SHORTCODE__: 'true' — deferred dev/Vitest counterpart of the feature-flags.d.ts ambient declaration, both landing here as the first source-code consumer."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Without the define entry, all 14 Vitest test files that transitively import FieldRenderer.tsx fail with ReferenceError: __FEATURE_FIELD_SHORTCODE__ is not defined. Same pattern as every other __FEATURE_FIELD_*__ constant. wpi-6-1 should have added it; deferred until first consumer."
+      - description: "fireEvent.change used instead of userEvent.type for content-textarea scenario — correct for controlled-from-outside value prop where type() would only carry single characters per call."
+        pre_approved: true
+        budget_counted: false
+        rationale: "userEvent.type fires one onChange per character against the same value prop (uncontrolled from outside in unit tests). fireEvent.change sets the full target value in one DOM event, testing the intended contract (full-value change triggers onChange with { content: 'inner' })."
+
+  - id: wpi-6-7
+    title: Browser-test CF7 round-trip on premium site (ShortcodeField + live render)
+    phase: 6
+    folder: tasks/wpi-6-7/
+    default_model: sonnet
+    status: passed
+    complexity: 1hr
+    dependencies: [wpi-6-6]
+    validations: [browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons:
+      - acceptance-criteria
+      - live-user-reproductions-belong-to-agent-browser-not-playwright
+      - build-step-before-browser-validation
+      - browser-crash-fallback-via-analysis
+      - agent-git-discipline
+    deviations:
+      - description: "Sage YAML fixture-setup edit: added cta_shortcode field (type: shortcode) to cta-1.yaml to provide a section where the ShortcodeField could be exercised in the test. The paired Blade template had {!! wce_text($data['cta_shortcode'] ?? '') !!} added inside the CTA component div — render-path goes through wce_text + wce_compose_shortcode_value transparently."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Necessary for fixture provisioning per the generator prompt's Option A guidance. Sage theme is the v1 reference theme; new shortcode-field consumers will follow this pattern. Not budget-counted because pre-approved by the prompt and within the fixture-setup scope."
+
+  - id: wpi-6-review
+    title: Phase 6 review — Premium shortcode field
+    phase: 6
+    folder: tasks/wpi-6-review/
+    default_model: opus
+    status: passed
+    complexity: 1hr
+    dependencies: [wpi-6-1, wpi-6-2, wpi-6-3, wpi-6-4, wpi-6-5, wpi-6-6, wpi-6-7]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons:
+      - handoff-runtime-read
+      - test-failures-never-out-of-scope
+      - fix-all-errors
+      - acceptance-criteria
+      - premium-suite-default-test
+    deviations: []
+
+  # ── Phase 999: Spec closure ──
+  - id: wpi-review-full
+    title: Full-spec review
+    phase: 999
+    folder: tasks/wpi-review-full/
+    default_model: opus
+    status: passed
+    complexity: 2hr
+    dependencies:
+      - wpi-1-review
+      - wpi-2-review
+      - wpi-3-review
+      - wpi-4-review
+      - wpi-5-review
+      - wpi-6-review
+    validations: []
+    advisory_template: review/full-spec-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: wpi-final
+    title: Spec completion — remove from active, add to completed
+    phase: 999
+    folder: tasks/wpi-final/
+    default_model: sonnet
+    status: passed
+    complexity: 15min
+    dependencies: [wpi-review-full]
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []

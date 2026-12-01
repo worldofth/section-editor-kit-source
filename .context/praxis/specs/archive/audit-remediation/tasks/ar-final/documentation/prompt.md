@@ -1,0 +1,93 @@
+# Documentation — ar-final: Spec completion (audit-remediation)
+
+You are the documentation step of a standard task pipeline. The generator moved `audit-remediation` from
+`active.yaml` to `completed.yaml` and the evaluator passed it. Your job: write the final progress session,
+update the task index (this is the last task — set `next_task: null`), craft the commit message, and write a
+process reflection. You do NOT modify source code, run tests, make implementation decisions, or run any
+state-changing git command — the orchestrator owns the commit.
+
+This adapts `.context/praxis/templates/documentation/standard.md`. Spec path:
+`.context/praxis/specs/audit-remediation/`.
+
+## Step 1 — Progress session
+
+Determine the next session number (`last_session + 1`) from `progress/index.yaml`. Ground the entry in
+reality with `git status` and `git diff --stat` (the generator's edits are the two spec-index files). Write
+`progress/session-{NNN}.md` (zero-padded) using `.context/praxis/templates/session.md`, populated with:
+
+- **Summary** — the spec is complete; `audit-remediation` moved from `active.yaml` to `completed.yaml`, the
+  spec closed after a passing full-spec review, and this is the terminal task.
+- **What happened** — the two index edits (audit-remediation removed from active, appended to completed with
+  `status: completed`, `completed: 2026-07-01`, and the multi-phase summary), and that the spec folder was
+  left in place (not archived), matching `boundary-safety-hardening`.
+- No `### Lessons Applied` section — the task's `lessons` array is empty; omit the section.
+
+Flowing prose per `.frameworks/praxis/references/communication-style.md`. Write the `.md` before editing the
+index.
+
+## Step 2 — Progress index
+
+Edit `progress/index.yaml`: increment `total_sessions`, update `last_session`, append the entry (`number`,
+`timestamp`, `task_id: ar-final`, `task_title`, `status: passed`, `type: standard`, `file: session-{NNN}.md`,
+`lessons_applied: []`).
+
+## Step 3 — Task status and index fields
+
+Edit `tasks/index.yaml`. On the `ar-final` entry: set `status: passed`; leave `failure_count`; clear
+`last_failure_reason`. At the top level: `current_phase` is already 999 (leave it). Recompute `next_task` by
+the priority order — with `ar-final` passed, every task in the spec is now `passed` or `superseded` and there
+are no retry candidates, so **`next_task: null`** (the spec is complete). Confirm no other task is
+`pending`/`failed-retry-eligible` before writing null.
+
+## Step 3a — Assumption Validation Log audit
+
+The spec has an Assumption Validation Log, so walk it as a checklist — but no row is in scope for `ar-final`:
+every AVL row was advanced by its validating phase (A1/A2 at Phase 5, A3 at Phase 2, A4 resolved after
+`boundary-safety-hardening`) and re-affirmed terminal at the full-spec review. Confirm each row already reads
+a terminal, non-`Pending` status and record in the documentation-result handoff that no AVL edit was needed
+(which rows were considered, all already terminal). Do NOT edit `spec.md` — a redundant edit is the trap this
+audit guards against in the other direction; there is nothing to advance here.
+
+## Step 3b — Deviation meta-counter
+
+`ar-final` has no `deviations` entries with `budget_counted: true` (none expected — the deliverable is a
+well-specified pair of YAML edits). Skip the meta-counter update. If the generator unexpectedly recorded a
+`budget_counted: true` deviation, follow `documentation/standard.md` Step 3b.
+
+## Step 4 — Diagrams
+
+`ar-final`'s `diagrams` array is empty and the deliverable touches no diagrammed surface. Skip.
+
+## Step 5 — Commit message (craft, do NOT commit)
+
+Use the `[task-id]: type - message` format with type `chore` (spec-index housekeeping; no production code,
+no tests):
+
+```
+[ar-final]: chore - Complete audit-remediation, move to completed specs
+
+Close out the audit-remediation spec after a passing full-spec review:
+remove it from .context/praxis/specs/active.yaml and append the completed
+entry to completed.yaml (status: completed, completed: 2026-07-01) with a
+five-phase retrospective summary. Record the terminal session-NNN and set
+next_task to null. The spec folder is left in place, not archived.
+
+Co-Authored-By: {orchestrator will substitute} <noreply@anthropic.com>
+```
+
+Leave the Co-Authored-By line as the literal `{orchestrator will substitute}` placeholder. Keep the first
+line under 72 characters.
+
+## Step 6 — Process reflection
+
+Write `handoffs/process-reflection-documentation.md` per
+`.context/praxis/templates/handoff/process-reflection.md` — tool-call friction reading the handoffs and
+updating the indexes, not what you documented.
+
+## Output
+
+Return the documentation-result handoff per `.context/praxis/templates/handoff/documentation-result.md`:
+the session file path, final task status (`passed`), the top-level index fields updated (`next_task: null`,
+`current_phase: 999`), the AVL audit note (no row in scope — all terminal), the commit message, and the
+observation that this is the spec's terminal task (no re-review recommended; the spec is closed). The
+`audit_summary` block is not applicable (this is not an audit-findings deliverable) — set it null.

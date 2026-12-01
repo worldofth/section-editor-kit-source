@@ -1,0 +1,20 @@
+page: "home"
+altitude: "section"
+variant-basis: "in-box"
+interactivity-flags:
+  - "lightbox: click the product screenshot to enlarge it in a full-viewport overlay; click the overlay to close. CSS-only in the render (visually-hidden checkbox + :checked ~ overlay, no client JS). Re-author downstream as an accessible modal dialog (focus trap, Escape to close, aria-modal, restore focus) in the project's production JS layer."
+provenance:
+  - ".context/brand/subjects/wp-component-editor/system/tokens.json"
+  - ".context/brand/subjects/wp-component-editor/system/rules.json"
+  - ".context/frontend/subjects/wp-component-editor/design-contract.md"
+  - ".context/frontend/subjects/wp-component-editor/targets/website/sitemap.md"
+  - ".context/frontend/subjects/wp-component-editor/targets/website/section-families.md"
+  - ".context/frontend/subjects/wp-component-editor/targets/website/pages/home/content-hierarchy.md"
+budget-profile:
+  color-strategy: "restrained"
+  typographic-expression: "restrained"
+  depth-materiality: "considered"
+  motion: "restrained"
+  delight: "considered"
+child-references: []
+render-link: "pages/website/sections/product-showcase/variant-a.astro"

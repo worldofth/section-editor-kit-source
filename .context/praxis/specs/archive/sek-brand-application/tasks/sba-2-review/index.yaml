@@ -1,0 +1,39 @@
+task_id: sba-2-review
+title: "Phase 2 review: rename execution"
+phase: 2
+
+pipeline:
+  - step: review
+    prompt: review/prompt.md
+    model: opus
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/review-result.md
+
+  - step: human-decision
+    prompt: review/human-decision.md
+    dynamic:
+      handoffs: from:review
+    handoff: handoffs/human-decision-result.md
+
+  - step: review-fix
+    prompt: review/review-fix.md
+    model: opus
+    context: []
+    dynamic:
+      handoffs: from:review
+    handoff: handoffs/review-fix-result.md
+
+  - step: documentation
+    prompt: documentation/prompt.md
+    model: haiku
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

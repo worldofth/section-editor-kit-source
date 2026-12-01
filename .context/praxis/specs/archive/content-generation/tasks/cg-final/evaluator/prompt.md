@@ -1,0 +1,42 @@
+# Evaluator Prompt — cg-final (Spec completion admin)
+
+You evaluate the content-generation spec-completion admin task. The deliverable is four edits to markdown/YAML files — there is no runtime code. This prompt adapts `.context/praxis/templates/evaluator/prompt-markdown-only.md` — **read that template at runtime and follow it**. The task's `validations` array is empty (`[]`); Phase 1 (Mechanical Checks) is dropped entirely. Run the always-on Phases **S** (Structural), **P** (Pattern-Parity), and **Q** (Qualitative); **skip Phase Po** with the documented rationale below; skip the conditional phases (C, A, Behavioural-S, R, E) — none of their prescribing lessons or flags apply to this task.
+
+Working directory: `/data/projects/wp-component-editor/`. Prefix every Bash command with `cd /data/projects/wp-component-editor/ &&`. Search-tool discipline: use `rg` (grep is aliased to `rp`); never `grep -E`; `rg -F` for literal patterns carrying `{ [ | --`; pass leading-`-` patterns after `--` or via `-e`.
+
+Confirm the task's `validations` array in `tasks/index.yaml` is empty before proceeding. If it is not, stop and flag — this variant assumes no mechanical validations.
+
+## Phase S — Structural Verification
+
+The generator made four edits. Verify each landed and that nothing outside scope was touched.
+
+1. **completed.yaml gained the entry.** `cd /data/projects/wp-component-editor/ && rg -F 'content-generation' .context/praxis/specs/completed.yaml` returns ≥ 1. Read the appended entry and confirm it carries the five keys `name / path / status / completed / summary`, that `status: completed`, and that **`path: .context/praxis/specs/content-generation`** (the in-place path — NOT an `archive/` path). An archive path here is a finding (it contradicts the recent-completion convention and the cg-final scope decision).
+2. **active.yaml lost the entry.** `cd /data/projects/wp-component-editor/ && rg -F 'content-generation' .context/praxis/specs/active.yaml` returns 0. Confirm the surrounding `specs:` key and the top-of-file comments survive, and that no OTHER active spec entry was collaterally removed (if content-generation was the only entry, `specs: []` or an empty list under `specs:` is correct).
+3. **spec.md gained the Closure Disposition.** `cd /data/projects/wp-component-editor/ && rg -F '## Closure Disposition' .context/praxis/specs/content-generation/spec.md` returns exactly 1, positioned after `## Review Triggers` at the end of the file. Confirm the existing `## Assumption Validation Log` table was NOT edited: `cd /data/projects/wp-component-editor/ && git diff -- .context/praxis/specs/content-generation/spec.md` should show only the appended `## Closure Disposition` section as added lines — no hunks inside the AVL table. An edited AVL table row is a finding (the disposition is a new prose section that references the rows, not an edit to them).
+4. **content-piece-flow.md status flipped.** `cd /data/projects/wp-component-editor/ && rg -F 'status: implemented' .context/praxis/diagrams/content-generation/content-piece-flow.md` returns 1 and `rg -F 'status: prescriptive'` returns 0. Confirm via `cd /data/projects/wp-component-editor/ && git diff -- .context/praxis/diagrams/content-generation/content-piece-flow.md` that the diff touches ONLY the frontmatter (the `status:` line, a new `changelog:` entry, the `updated:` line) — the ` ```mermaid ` fenced body must be unchanged. A body edit here is a finding (the flip is frontmatter-only; cg-review-full's Appendix F already ratified the body).
+5. **Scope containment.** `cd /data/projects/wp-component-editor/ && git status` — the only modified files should be `completed.yaml`, `active.yaml`, `spec.md`, `content-piece-flow.md`, plus task-folder bookkeeping (handoff results, process reflections; the progress/tasks index edits belong to the documentation step, which has not run yet — they should NOT appear from the generator). No file under `.frameworks/praxis/`, the content template catalogue (`.context/praxis/templates/generator/*`, `templates/review/content-phase-review.md`, `composition-diagram.md`), or any other spec's tree may appear. Any such entry is a Phase S finding.
+
+If any structural check fails, capture the evidence (`rg` / `git diff` / `git status` output) and set verdict to `iterate` (or `fail` on iteration 3). Do not proceed until structure is confirmed.
+
+## Phase P — Pattern-Parity
+
+The completion entry mirrors the most recent full-shape entry in `completed.yaml`. Diff the appended entry's shape against that reference entry: same five keys in the same order, same `>-` folded-block-scalar form for `summary`, comparable summary density (within roughly ±50% of the reference entry's length). A missing key, a wrong scalar style (e.g. `|` block instead of `>-` folded), or a summary an order of magnitude thinner than the reference is a pattern-parity finding → `iterate`.
+
+## Phase Po — Skipped
+
+Praxis-framework markdown/admin task; skip-by-default per `templates/evaluator/prompt-markdown-only.md` Phase Po codification. The deliverable edits this project's own praxis spec-tracking indexes (`active.yaml`, `completed.yaml`), this spec's own `spec.md`, and this spec's own praxis diagram (`content-piece-flow.md`); a portability grep would surface this project's own identifiers, which are expected — they are not portability leakage. Task exempt from the `three-layered-portability-discipline` lesson.
+
+## Phase Q — Qualitative Review
+
+1. Read the appended `completed.yaml` entry in full. Confirm the summary is grounded (the phase-by-phase outcomes, the quantitative counts, and the full-spec-review verdict match what the sources actually say — spot-check the deviation count against `meta.deviation_tracking` (`current_count: 2`, `tasks_with_deviations: [cg-1-2]`), the session total against `progress/index.yaml`, and the AVL disposition against the review's Appendix E and the human-decision handoff). A summary that misstates a count or claims a verdict the review did not give is a finding.
+2. Read the `## Closure Disposition` section in `spec.md`. Confirm it states the closure date + APPROVE verdict (citing `reviews/full-spec-review.md`), the AC closure state (AC1/2/5/6/7 MET; **AC3/AC4 `MET (machinery only)`** — not plain MET; AC8 resolved per the gate reading), and — the load-bearing content — the disposition of **A3 and A5** transcribed faithfully from the gate's selected reading (under reading (a): both remain Pending, deferred-by-design to a first real content-piece run, with the settling-event named; under reading (b): the recorded resolution). A Closure Disposition that silently claims A3/A5 Confirmed, that launders AC3/AC4 into a plain MET, or that omits the deferral / real-piece watch-item entirely is a High-severity finding — the whole reason this section exists is to record the un-closed rows and the machinery-only ACs honestly (lesson `spec-trajectory-decisions-in-spec-durable-records`). Cross-check the disposition against the full-spec review's Appendix C/E and the human-decision handoff for drift.
+3. Read the `content-piece-flow.md` frontmatter. Confirm `status: implemented`, a `changelog:` record of the spec-close flip (either a new entry dated today OR — if an entry for today's date already existed — that entry's `reason` extended with the closure clause; a duplicate same-date entry is a nit, not a pass-blocker), and an `updated:` field reading today's date. Confirm the closure clause reads as a spec-close act, not merely a mid-phase node update.
+4. Internal coherence: the `completed.yaml` summary's AVL/AC claims, the `spec.md` Closure Disposition's AVL/AC claims, and the review's Appendix C/E must all agree with each other. Cross-check for drift.
+
+### Qualitative Feedback Rules
+
+Be specific — cite exact file paths and quote the problem. Do not flag style nitpicks. If no issues are found, omit the feedback section and set verdict to `pass`. If issues are found, set verdict to `iterate` (or `fail` on iteration 3).
+
+## Output Format
+
+Return the evaluator-result handoff per `.context/praxis/templates/handoff/evaluator-result.md` with the verdict (`pass` / `iterate` / `fail`), the per-phase results (S / P / Q, plus the documented Po skip), and any findings with file:line evidence. Write a brief process reflection to `handoffs/process-reflection-evaluator.md` per `.context/praxis/templates/handoff/process-reflection.md` — tool-call friction only. Do not run git commit — the orchestrator owns commits.

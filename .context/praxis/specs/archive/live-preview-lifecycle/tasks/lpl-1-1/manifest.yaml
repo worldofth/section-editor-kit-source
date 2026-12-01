@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/config-file-edit.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "generator/prompt.md combines config-file-edit.md's inline-literal-edits contract (the free.yaml flag flip and the feature-flags.test.ts assertion flip carry exact old/new shapes) with the Vitest-mocking discipline from react-component.md's non-JSX edge-case guidance (module-import-time const evaluation, vi.resetModules() + dynamic import, stub restoration) for the one non-config deliverable: the new Yoast debounce rider test. The full react-component template was not pulled in — its hooks/JSX/component-test patterns would be carried noise."
+    - "The validations array is a documented deviation from config-file-edit.md's usual [type-check, lint] subset: the flag un-tree-shakes App.tsx editor branches into the free bundle, so the full gate set (both builds, both test suites, config lint, browser smoke) runs per the spec's Phase 1 note."
+    - "evaluator/prompt.md keeps the full mechanical suite plus a free-site agent-browser smoke; the Playwright-Dispatch Variant is omitted (no e2e specs in scope); the bundle-freshness check is included because the browser executes the compiled free bundle whose content this task changes."
+    - "Empty context arrays: the prompt carries an annotated runtime-read list (self-contained-prompt convention); the free-tier-surface.md research artefact is referenced at its stable path rather than staged as a snapshot."

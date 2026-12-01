@@ -1,0 +1,203 @@
+---
+title: "Field-types catalogue"
+description: "The generated catalogue of every field type and its valid config options."
+---
+
+import TextOptions from '../../../lib/field-reference/_generated/text.mdx';
+import EmailOptions from '../../../lib/field-reference/_generated/email.mdx';
+import PasswordOptions from '../../../lib/field-reference/_generated/password.mdx';
+import UrlOptions from '../../../lib/field-reference/_generated/url.mdx';
+import TextareaOptions from '../../../lib/field-reference/_generated/textarea.mdx';
+import NumberOptions from '../../../lib/field-reference/_generated/number.mdx';
+import RangeOptions from '../../../lib/field-reference/_generated/range.mdx';
+import HiddenOptions from '../../../lib/field-reference/_generated/hidden.mdx';
+import AutoUuidOptions from '../../../lib/field-reference/_generated/auto-uuid.mdx';
+import ShortcodeOptions from '../../../lib/field-reference/_generated/shortcode.mdx';
+import SelectOptions from '../../../lib/field-reference/_generated/select.mdx';
+import RadioOptions from '../../../lib/field-reference/_generated/radio.mdx';
+import CheckboxOptions from '../../../lib/field-reference/_generated/checkbox.mdx';
+import SwitchOptions from '../../../lib/field-reference/_generated/switch.mdx';
+import ButtonGroupOptions from '../../../lib/field-reference/_generated/button-group.mdx';
+import IconOptions from '../../../lib/field-reference/_generated/icon.mdx';
+import CalendarOptions from '../../../lib/field-reference/_generated/calendar.mdx';
+import TimeOptions from '../../../lib/field-reference/_generated/time.mdx';
+import DatetimeOptions from '../../../lib/field-reference/_generated/datetime.mdx';
+import DateRangeOptions from '../../../lib/field-reference/_generated/date-range.mdx';
+import TabsOptions from '../../../lib/field-reference/_generated/tabs.mdx';
+import TabOptions from '../../../lib/field-reference/_generated/tab.mdx';
+import RepeaterOptions from '../../../lib/field-reference/_generated/repeater.mdx';
+import SectionsOptions from '../../../lib/field-reference/_generated/sections.mdx';
+import ChildrenOptions from '../../../lib/field-reference/_generated/children.mdx';
+import SectionPickerOptions from '../../../lib/field-reference/_generated/section-picker.mdx';
+import GlobalSectionOptions from '../../../lib/field-reference/_generated/global-section.mdx';
+import MigrationPathOptions from '../../../lib/field-reference/_generated/migration-path.mdx';
+import BlockPaddingOptions from '../../../lib/field-reference/_generated/block-padding.mdx';
+import LinkOptions from '../../../lib/field-reference/_generated/link.mdx';
+import AddressOptions from '../../../lib/field-reference/_generated/address.mdx';
+import MapOptions from '../../../lib/field-reference/_generated/map.mdx';
+import LocationOptions from '../../../lib/field-reference/_generated/location.mdx';
+import ImageOptions from '../../../lib/field-reference/_generated/image.mdx';
+import FileOptions from '../../../lib/field-reference/_generated/file.mdx';
+import GalleryOptions from '../../../lib/field-reference/_generated/gallery.mdx';
+import PostObjectOptions from '../../../lib/field-reference/_generated/post-object.mdx';
+import TaxonomyOptions from '../../../lib/field-reference/_generated/taxonomy.mdx';
+import UserOptions from '../../../lib/field-reference/_generated/user.mdx';
+import MenuOptions from '../../../lib/field-reference/_generated/menu.mdx';
+import WysiwygOptions from '../../../lib/field-reference/_generated/wysiwyg.mdx';
+import OembedOptions from '../../../lib/field-reference/_generated/oembed.mdx';
+import ColorOptions from '../../../lib/field-reference/_generated/color.mdx';
+
+Every field type SEK ships, grouped for navigability, with its options
+table generated straight from `section.schema.json`. See [JSON-Schema
+notes](/reference/json-schema/) for how. **43 field types at the time of
+writing**. A table with no rows means that type accepts nothing beyond the
+shared base every field has. See [the field-types
+guide](/defining-sections/field-types/) for what that base is and how to
+read a table's four columns.
+
+## Text & input
+
+<TextOptions />
+
+<EmailOptions />
+
+<PasswordOptions />
+
+<UrlOptions />
+
+<TextareaOptions />
+
+<NumberOptions />
+
+<RangeOptions />
+
+<HiddenOptions />
+
+<AutoUuidOptions />
+
+<ShortcodeOptions />
+
+## Choice & selection
+
+<SelectOptions />
+
+`select`'s default dropdown mode in the editor, representing the
+closed-choice field types:
+
+![The `select` field in its default dropdown mode in the editor, representing the closed-choice field types.](../../../assets/screenshots/field-ux-select.png)
+
+<RadioOptions />
+
+<CheckboxOptions />
+
+<SwitchOptions />
+
+<ButtonGroupOptions />
+
+<IconOptions />
+
+## Date & time
+
+<CalendarOptions />
+
+<TimeOptions />
+
+<DatetimeOptions />
+
+<DateRangeOptions />
+
+## Structural & layout
+
+These types hold other sections or fields rather than a scalar value. See
+[Nesting: children and sections](/defining-sections/config-and-yaml/#nesting-children-and-sections).
+
+<TabsOptions />
+
+What a `tabs` field looks like expanded in the editor. Here's the tab strip
+plus the active tab's nested fields:
+
+![A `tabs` field expanded in the editor, showing the tab strip and the active tab's nested fields.](../../../assets/screenshots/editor-nesting-tabs.png)
+
+<TabOptions />
+
+<RepeaterOptions />
+
+What a `repeater` field looks like expanded in the editor. Here are several
+rows plus add-row / remove-row controls:
+
+![A `repeater` field expanded in the editor, showing several rows and the add-row / remove-row controls.](../../../assets/screenshots/editor-nesting-repeater.png)
+
+<SectionsOptions />
+
+<ChildrenOptions />
+
+What a `children` field looks like expanded in the editor. Here's a nested
+list of the sub-sections/fields it contains:
+
+![A `children` field expanded in the editor, showing a nested list of sub-sections/fields it contains.](../../../assets/screenshots/editor-nesting-children.png)
+
+<SectionPickerOptions />
+
+<GlobalSectionOptions />
+
+<MigrationPathOptions />
+
+## Compound
+
+Structured values stored as real objects (or, for `block-padding`, an
+array) rather than a plain string.
+
+<BlockPaddingOptions />
+
+<LinkOptions />
+
+<AddressOptions />
+
+<MapOptions />
+
+<LocationOptions />
+
+## Media (WordPress)
+
+<ImageOptions />
+
+<FileOptions />
+
+<GalleryOptions />
+
+## Relational (WordPress)
+
+<PostObjectOptions />
+
+`post-object`'s search-and-select picker in the editor, representing the
+relational/compound field types:
+
+![The `post-object` field's search-and-select picker in the editor, representing the relational/compound field types.](../../../assets/screenshots/field-ux-post-object.png)
+
+<TaxonomyOptions />
+
+<UserOptions />
+
+<MenuOptions />
+
+## Content & other
+
+<WysiwygOptions />
+
+`wysiwyg` with its Visual tab active in the editor, representing the
+rich-text field types:
+
+![The `wysiwyg` field with its Visual tab active in the editor, representing the rich-text field types.](../../../assets/screenshots/field-ux-wysiwyg.png)
+
+<OembedOptions />
+
+<ColorOptions />
+
+## Where to go next
+
+- [Field-types guide](/defining-sections/field-types/): the shared base
+  every type extends, and how to read one of these tables.
+- [Config & YAML reference](/defining-sections/config-and-yaml/): how a
+  field entry fits inside a section's `fields:` list.
+- [JSON-Schema notes](/reference/json-schema/): the schema this whole page
+  is generated from.

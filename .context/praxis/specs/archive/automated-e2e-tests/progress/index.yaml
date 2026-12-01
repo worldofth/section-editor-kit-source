@@ -1,0 +1,287 @@
+spec: automated-e2e-tests
+total_sessions: 34
+last_session: 34
+
+# Example session entry:
+#   - number: 1
+#     timestamp: 2026-01-01T00:00:00Z
+#     task_id: e2e-1-1
+#     task_title: "Task title"
+#     status: passed
+#     type: standard  # Valid types: standard, deviation, retry, review-fix
+#     file: session-001.md
+#     lessons_applied: [lesson-id-1]
+
+sessions:
+  - number: 1
+    timestamp: 2026-05-07T12:54:15Z
+    task_id: e2e-1-1
+    task_title: "Install Playwright deps + scaffold tests/e2e tree + Vitest exclude + base playwright.config.ts + gitignore"
+    status: passed
+    type: standard
+    file: session-001.md
+    lessons_applied: [parallel-mode-debt-vitest-globs]
+  - number: 2
+    timestamp: 2026-05-07T13:15:00Z
+    task_id: e2e-1-2
+    task_title: "wpce/theme_directory filter on free plugin entry + thread through ConfigLoader and ConfigFileManager constructors"
+    status: passed
+    type: standard
+    file: session-002.md
+    lessons_applied: [cross-source-schema-parity, premium-suite-default-test]
+  - number: 3
+    timestamp: 2026-05-07T16:30:00Z
+    task_id: e2e-1-review
+    task_title: "Phase 1 review — infrastructure scaffold"
+    status: passed
+    type: review-fix
+    file: session-003.md
+    lessons_applied: []
+  - number: 4
+    timestamp: 2026-05-07T16:15:38Z
+    task_id: e2e-2-1
+    task_title: "Auth setup specs (REST-based login) + four-project topology + per-environment storageState writers"
+    status: passed
+    type: standard
+    file: session-004.md
+    lessons_applied: [cross-source-schema-parity]
+  - number: 5
+    timestamp: 2026-05-07T17:40:00Z
+    task_id: e2e-2-review
+    task_title: "Phase 2 review — auth setup + project topology"
+    status: passed
+    type: review-fix
+    file: session-005.md
+    lessons_applied: [test-failures-never-out-of-scope, cross-source-schema-parity]
+  - number: 6
+    timestamp: 2026-05-08T00:00:00Z
+    task_id: e2e-3-1
+    task_title: "Test-only mu-plugin (env-gated WCE_E2E_FIXTURES, register wce_e2e_test post type, override theme_directory filter, addLocation on FileViewFinder)"
+    status: passed
+    type: standard
+    file: session-006.md
+    lessons_applied: [fixture-isolation-for-round-trip-tests]
+  - number: 7
+    timestamp: 2026-05-08T12:00:00Z
+    task_id: e2e-3-2
+    task_title: "Fixture tree (.wce.yml + starter sections + post-types + generic _test-data-dump.blade.php partial)"
+    status: passed
+    type: standard
+    file: session-007.md
+    lessons_applied: [data-layer-context-flow]
+  - number: 8
+    timestamp: 2026-05-08T14:30:00Z
+    task_id: e2e-3-3
+    task_title: "globalSetup/globalTeardown TS scripts copy-mounting mu-plugin + lifecycle integration into playwright.config.ts"
+    status: passed
+    type: standard
+    file: session-008.md
+    lessons_applied: [fixture-isolation-for-round-trip-tests, cross-source-schema-parity]
+  - number: 9
+    timestamp: 2026-05-08T16:30:00Z
+    task_id: e2e-3-review
+    task_title: "Phase 3 review — fixture infrastructure"
+    status: passed
+    type: review-fix
+    file: session-009.md
+    lessons_applied: []
+  - number: 10
+    timestamp: 2026-05-08T18:00:00Z
+    task_id: e2e-4-1
+    task_title: "Author .frameworks/praxis/routes/run-e2e/SKILL.md + register in routes.md"
+    status: passed
+    type: standard
+    file: session-010.md
+    lessons_applied: [cross-source-schema-parity, acceptance-criteria]
+  - number: 11
+    timestamp: 2026-05-08T18:15:00Z
+    task_id: e2e-4-review
+    task_title: "Phase 4 review — praxis route authoring"
+    status: passed
+    type: review-fix
+    file: session-011.md
+    lessons_applied: []
+  - number: 12
+    timestamp: 2026-05-08T14:00:00Z
+    task_id: e2e-5-1
+    task_title: "Implement triage-summariser.ts pwtrace wrapper + Vitest tests + commit a known-failing trace fixture"
+    status: passed
+    type: standard
+    file: session-012.md
+    lessons_applied: [acceptance-criteria]
+  - number: 13
+    timestamp: 2026-05-08T20:30:00Z
+    task_id: e2e-5-2
+    task_title: "Integrate triage-summariser into run-e2e SKILL.md + scope-change-vs-regression heuristic prose"
+    status: passed
+    type: standard
+    file: session-013.md
+    lessons_applied: [acceptance-criteria, handoff-runtime-read]
+  - number: 14
+    timestamp: 2026-05-08T12:42:00Z
+    task_id: e2e-5-review
+    task_title: "Phase 5 review — triage summariser"
+    status: passed
+    type: review-fix
+    file: session-014.md
+    lessons_applied: [handoff-runtime-read, cross-source-schema-parity]
+  - number: 15
+    timestamp: 2026-05-08T20:30:00Z
+    task_id: e2e-6-1
+    task_title: "Author 4–6 spot-checks across free + premium covering save round-trip, live-preview fragment update, clipboard"
+    status: passed
+    type: standard
+    file: session-015.md
+    lessons_applied: [data-layer-context-flow, fixture-isolation-for-round-trip-tests, wp-apifetch-parse-false-rejects, out-of-scope-validation, acceptance-criteria]
+  - number: 16
+    timestamp: 2026-05-08T21:00:00Z
+    task_id: e2e-6-review
+    task_title: "Phase 6 review — spot-check suite v1"
+    status: passed
+    type: review-fix
+    file: session-016.md
+    lessons_applied: [host-vs-container-path-discipline, playwright-spec-multi-layer-assertion-shape]
+  - number: 17
+    timestamp: 2026-05-09T10:15:00Z
+    task_id: e2e-7-1
+    task_title: "Author the kitchen-sink scenario across six describe.serial chains (sections, post-type, page+live preview, publish+render, global sections, clipboard) for both environments"
+    status: passed
+    type: deviation
+    file: session-017.md
+    lessons_applied: [data-layer-context-flow, fixture-isolation-for-round-trip-tests, wp-apifetch-parse-false-rejects, browser-crash-fallback-via-analysis]
+  - number: 18
+    timestamp: 2026-05-09T10:45:00Z
+    task_id: e2e-7-2
+    task_title: "Deliberate-regression sanity test — introduce known PHP-WP-React-PHP regression on throwaway branch, run kitchen-sink, verify catch within one run, restore"
+    status: passed
+    type: deviation
+    file: session-018.md
+    lessons_applied: [fixture-isolation-for-round-trip-tests, browser-crash-fallback-via-analysis, acceptance-criteria]
+  - number: 19
+    timestamp: 2026-05-09T10:42:12Z
+    task_id: e2e-7-review
+    task_title: "Phase 7 review — kitchen-sink scenario v1"
+    status: passed
+    type: review-fix
+    file: session-019.md
+    lessons_applied: [data-layer-context-flow, playwright-spec-multi-layer-assertion-shape]
+  - number: 20
+    timestamp: 2026-05-09T11:25:00Z
+    task_id: e2e-7.5-1
+    task_title: "Activate Sage theme on free Docker site (close H1 architectural gap)"
+    status: passed
+    type: standard
+    file: session-020.md
+    lessons_applied: [docker-runner-env-var-propagation-is-three-layers]
+  - number: 21
+    timestamp: 2026-05-09T12:30:00Z
+    task_id: e2e-7.5-2
+    task_title: "Fix mu-plugin view-finder singleton binding; un-skip Chain 4.2 Layer 3 in both spec files; resolve C2"
+    status: passed
+    type: retry
+    file: session-021.md
+    lessons_applied: [browser-crash-fallback-via-analysis, fixture-isolation-for-round-trip-tests]
+  - number: 22
+    timestamp: 2026-05-09T13:00:00Z
+    task_id: e2e-7.5-3
+    task_title: "Author tests/e2e/fixtures/post-types/global.yaml + verify premium PHPUnit compatibility; un-skip Chain 5 globals (premium); resolve C1"
+    status: passed
+    type: standard
+    file: session-022.md
+    lessons_applied: [fixture-isolation-for-round-trip-tests, cross-source-schema-parity, data-layer-context-flow]
+  - number: 23
+    timestamp: 2026-05-09T13:30:00Z
+    task_id: e2e-7.5-4
+    task_title: "Author Chain 4.3: React reconciliation path with existing data (regression-net for pa-8.5-2 silent-data-loss class)"
+    status: passed
+    type: standard
+    file: session-023.md
+    lessons_applied: [data-layer-context-flow, playwright-spec-multi-layer-assertion-shape, fixture-isolation-for-round-trip-tests, wp-apifetch-parse-false-rejects]
+  - number: 24
+    timestamp: 2026-05-09T14:00:00Z
+    task_id: e2e-7.5-5
+    task_title: "Investigate [SectionEditor] Container 0: Missing required elements warning — diagnose source call site and either fix root cause or document workaround + Phase 8 follow-up; do NOT silently guard"
+    status: passed
+    type: deviation
+    file: session-024.md
+    lessons_applied: [out-of-scope-validation, browser-crash-fallback-via-analysis]
+  - number: 25
+    timestamp: 2026-05-09T15:00:00Z
+    task_id: e2e-7.5-6
+    task_title: "Re-run e2e-7-2 audit: re-introduce pa-8.5-2 via surgical Edit fallback, dispatch full kitchen-sink, verify catch within one run on Chain 4.3 or Chain 5; restore byte-identical; update spec.md A10 from Invalidated to Confirmed"
+    status: passed
+    type: deviation
+    file: session-025.md
+    lessons_applied: [acceptance-criteria, fixture-isolation-for-round-trip-tests, browser-crash-fallback-via-analysis]
+  - number: 26
+    timestamp: 2026-05-09T15:45:00Z
+    task_id: e2e-7.5-review
+    task_title: "Phase 7.5 review — chain-coverage gap closure + A10 validation"
+    status: passed
+    type: review-fix
+    file: session-026.md
+    lessons_applied: []
+  - number: 27
+    timestamp: 2026-05-09T16:00:00Z
+    task_id: e2e-7.6-1
+    task_title: "Update playwright-deliberate-regression-audit.md template to require bundle rebuild and sweep orphan --output patterns"
+    status: passed
+    type: standard
+    file: session-027.md
+    lessons_applied: [acceptance-criteria, cross-source-schema-parity]
+  - number: 28
+    timestamp: 2026-05-09T16:30:00Z
+    task_id: e2e-7.6-2
+    task_title: "Author Chain 4.4 in both kitchen-sink spec files (regression-net for pa-8.5-2 else branch)"
+    status: passed
+    type: standard
+    file: session-028.md
+    lessons_applied: [data-layer-context-flow, playwright-spec-multi-layer-assertion-shape, fixture-isolation-for-round-trip-tests]
+  - number: 29
+    timestamp: 2026-05-09T17:00:00Z
+    task_id: e2e-7.6-3
+    task_title: "Re-run pa-8.5-2 audit (third attempt, with bundle rebuild); surface C5 finding; A10 remains Invalidated"
+    status: passed
+    type: standard
+    file: session-029.md
+    lessons_applied: [acceptance-criteria, fixture-isolation-for-round-trip-tests, browser-crash-fallback-via-analysis]
+  - number: 30
+    timestamp: 2026-05-09T19:30:00Z
+    task_id: e2e-7.6-review
+    task_title: "Phase 7.6 review — bundle-rebuild + Chain 4.4 (close C3+C4 from Phase 7.5 review; A10 remains Invalidated)"
+    status: passed
+    type: review
+    file: session-030.md
+    lessons_applied: []
+  - number: 31
+    timestamp: 2026-05-10T00:00:00Z
+    task_id: e2e-8-1
+    task_title: "Capture phase 1–7.6 lessons + audit Assumption Validation Log A2/A8/A10"
+    status: passed
+    type: standard
+    file: session-031.md
+    lessons_applied: [acceptance-criteria, cross-source-schema-parity]
+  - number: 32
+    timestamp: 2026-05-10T00:00:00Z
+    task_id: e2e-8-review
+    task_title: "Phase 8 review — documentation + lessons capture"
+    status: passed
+    type: review
+    file: session-032.md
+    lessons_applied: []
+  - number: 33
+    timestamp: 2026-05-10T11:58:00Z
+    task_id: e2e-review-full
+    task_title: "Full-spec review — documentation step"
+    status: passed
+    type: review
+    file: session-033.md
+    lessons_applied: []
+  - number: 34
+    timestamp: 2026-05-10T11:59:00Z
+    task_id: e2e-final
+    task_title: "Spec completion — remove from active, add to completed"
+    status: passed
+    type: documentation
+    file: session-034.md
+    lessons_applied: []

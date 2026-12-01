@@ -1,0 +1,161 @@
+---
+// DIRECTION CONTRACT — website/home — design variant B (refined, card-forward)
+// thesis: A uniform warm cream field, quiet throughout, with the emphasis moments
+//         (the starter-kit CTA and the payoff) lifted onto brand-anchor GREEN cards
+//         (#1B3629, the brand seed) with cream text — the landing surfaces are saturated
+//         with brand identity; the action inverts to a cream pill so it pops on the green.
+//         The same floating-card language the compare page uses.
+// colour language (grounded in rules.json + syntheses/system.md, visual.md; invariant I6):
+//   - green (primary):      identity + the one forward action (CTA); the warm-leaning saturation
+//                           spike at the moment of action; never a state, never decoration
+//   - lavender (secondary): the brand's cool POP colour — it lifts on dark surfaces (the action
+//                           pill on brand-anchor cards, near-complementary to the green), carries
+//                           INTERACTION state (hover/focus/selection/info), and holds the 40-45
+//                           temperature coordinate. Maker-intended dark-surface use; the "contained
+//                           to focus/selection/info" reading is app-scoped (system.md flags marketing
+//                           surfaces as unverified/open — being defined here).
+//   - amber (tertiary):     the warmth CEILING (I6) — accents NEVER reach amber; the tertiary token
+//                           is deliberately unconsumed, so amber appears nowhere as surface or accent
+//   - brand-anchor green:   the seed (#1B3629) as the emphasis/landing surface — deep brand
+//                           identity where the argument lands (CTA card, payoff card, footer)
+//   - warm neutrals:        the source of warmth (warmth is the material): cream field, warm
+//                           surface-variant cards; the action inverts to a cream pill on green
+//   - red (error):          consequence only (absent here)
+// budget-profile:
+//   color-strategy:          considered   (one warm-neutral field; primary green for action, brand-anchor green (seed) for the emphasis/landing cards, cream inverted pill on them; amber absent per I6; no cool mint, no invented hue)
+//   typographic-expression:  considered   (4xl Bitter display, tracked eyebrows, a Bitter-italic pull phrase, against md Manrope body with a deliberate mid-ramp gap)
+//   depth-materiality:       considered   (content-width cards on a flat cream field: 4px radius, border + tint grouping, light shadow, hover-lift; pill on the primary action)
+//   motion:                  considered   (functional hover/focus transitions on the CTA, links, and card lift; token durations/easings; one element's state at a time)
+//   delight:                 considered   (composed moments held to functional surfaces: quiet numbered markers, the accent rule, the warm-dark emphasis cards, the editorial article card)
+// variant-basis: in-box
+// BUTTON RULE: the primary action is always a saturated pill; its colour adapts to surface —
+//   green on light (cream) surfaces, LAVENDER on the dark brand-anchor cards (near-complementary,
+//   pops). This is the maker-intended lavender use (the brand's dark-surface pop colour), not a
+//   deviation. One primary per surface, pill radius always. Green never decorates (hero rule + CTA).
+// INTERACTIVITY: none assumed — hover/focus are pure CSS state, no JS islands, no client:*.
+// Static subset: plain class="...", real markup, no className/class:list/{expr}/client:*.
+import '../../../../../../playground.css'
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <style is:inline>@import url('https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap');</style>
+    <title>home — design variant B (considered system)</title>
+  </head>
+  <body class="bg-surface text-on-surface text-[length:var(--sek-font-size-md)]">
+    <header class="border-b border-[var(--sek-color-outline-variant)]">
+      <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+        <span class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-lg)] font-semibold tracking-tight">SEK</span>
+        <a href="#" class="rounded-full bg-primary px-5 py-2 text-[length:var(--sek-font-size-sm)] font-semibold text-on-primary transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:bg-[var(--sek-color-green-30)]">Get the starter kit</a>
+      </div>
+    </header>
+
+    <!-- 1. HERO: warm field, tracked eyebrow, primary accent rule, Bitter display -->
+    <section>
+      <div class="mx-auto max-w-3xl px-6 py-28 text-center">
+        <p class="text-[length:var(--sek-font-size-sm)] font-semibold uppercase tracking-[0.18em] text-primary">Section Editor Kit</p>
+        <div class="mx-auto mt-5 h-px w-10 bg-primary"></div>
+        <h1 class="mt-7 font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-4xl)] font-semibold leading-[1.08] tracking-tight">A section editor for WordPress</h1>
+        <p class="mx-auto mt-6 max-w-xl text-[length:var(--sek-font-size-lg)] leading-relaxed text-[color:var(--sek-color-on-surface-variant)]">Define your sections once, in config that lives in git, and compose them into pages.</p>
+      </div>
+    </section>
+
+    <!-- 2. PRIMARY CTA: warm-dark content-width card, cream text, inverted cream pill -->
+    <section>
+      <div class="mx-auto max-w-4xl px-6 pb-16">
+        <div class="rounded-[4px] bg-[var(--sek-color-brand-anchor)] px-8 py-16 text-center shadow-md">
+          <p class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-2xl)] font-semibold leading-snug text-[color:var(--sek-color-surface)]">Run it before you read a word of docs.</p>
+          <a href="#" class="mt-7 inline-block rounded-full bg-secondary px-8 py-3 text-[length:var(--sek-font-size-md)] font-semibold text-on-secondary shadow-sm transition-all duration-[250ms] ease-[var(--sek-ease-out)] hover:bg-[var(--sek-color-lavender-30)] hover:shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-[var(--sek-color-brand-anchor)] focus:ring-[color:var(--sek-color-secondary-container)]">Get the starter kit</a>
+          <p class="mx-auto mt-5 max-w-md text-[length:var(--sek-font-size-sm)] leading-relaxed text-[color:var(--sek-color-outline-variant)]">The starter kit installs SEK into a real theme, so you can define a section and watch it work.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. THE IDEA: the page's signature moment — Bitter, scaled up, italic pull phrase -->
+    <section>
+      <div class="mx-auto max-w-3xl px-6 py-20 text-center">
+        <p class="text-[length:var(--sek-font-size-sm)] font-semibold uppercase tracking-[0.18em] text-[color:var(--sek-color-on-surface-variant)]">The idea</p>
+        <p class="mt-6 font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-3xl)] font-medium leading-[1.2]">Meaning is the <em class="italic">carrier of value</em>. The more meaning a section holds, the more value it carries.</p>
+        <p class="mx-auto mt-6 max-w-xl text-[length:var(--sek-font-size-md)] leading-relaxed text-[color:var(--sek-color-on-surface-variant)]">Keep that meaning in one place and it survives; let it scatter across templates, exports, and databases, and it fades.</p>
+      </div>
+    </section>
+
+    <!-- 4. HOW IT WORKS: 2x2 grid on the cream field, quiet neutral numbered markers, hover-lift cards -->
+    <section>
+      <div class="mx-auto max-w-5xl px-6 py-28">
+        <p class="text-[length:var(--sek-font-size-sm)] font-semibold uppercase tracking-[0.18em] text-[color:var(--sek-color-on-surface-variant)]">The mechanism</p>
+        <h2 class="mt-3 font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-2xl)] font-semibold tracking-tight">How it works</h2>
+        <div class="mt-10 grid gap-5 md:grid-cols-2">
+          <div class="group rounded-[4px] border border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-surface-variant)] p-7 shadow-sm transition-all duration-[250ms] ease-[var(--sek-ease-out)] hover:-translate-y-1 hover:shadow-md">
+            <span class="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--sek-color-outline)] bg-surface font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-md)] font-semibold text-on-surface">01</span>
+            <p class="mt-5 font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-lg)] font-semibold">Co-located config</p>
+            <p class="mt-2 text-[length:var(--sek-font-size-sm)] leading-relaxed text-[color:var(--sek-color-on-surface-variant)]">A section is a YAML file plus a Blade template, side by side.</p>
+            <a href="#" class="mt-5 inline-block text-[length:var(--sek-font-size-sm)] font-semibold text-[color:var(--sek-color-on-surface-variant)] transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:text-secondary hover:underline">How it works &rarr;</a>
+          </div>
+          <div class="group rounded-[4px] border border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-surface-variant)] p-7 shadow-sm transition-all duration-[250ms] ease-[var(--sek-ease-out)] hover:-translate-y-1 hover:shadow-md">
+            <span class="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--sek-color-outline)] bg-surface font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-md)] font-semibold text-on-surface">02</span>
+            <p class="mt-5 font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-lg)] font-semibold">Source of truth in version control</p>
+            <p class="mt-2 text-[length:var(--sek-font-size-sm)] leading-relaxed text-[color:var(--sek-color-on-surface-variant)]">Your sections live in git, reviewable in a pull request, portable across sites.</p>
+            <a href="#" class="mt-5 inline-block text-[length:var(--sek-font-size-sm)] font-semibold text-[color:var(--sek-color-on-surface-variant)] transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:text-secondary hover:underline">How it works &rarr;</a>
+          </div>
+          <div class="group rounded-[4px] border border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-surface-variant)] p-7 shadow-sm transition-all duration-[250ms] ease-[var(--sek-ease-out)] hover:-translate-y-1 hover:shadow-md">
+            <span class="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--sek-color-outline)] bg-surface font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-md)] font-semibold text-on-surface">03</span>
+            <p class="mt-5 font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-lg)] font-semibold">Schema-evolution safety</p>
+            <p class="mt-2 text-[length:var(--sek-font-size-sm)] leading-relaxed text-[color:var(--sek-color-on-surface-variant)]">Change a section's config and reconciliation re-shapes saved data to match, so a config change never breaks a saved page.</p>
+            <a href="#" class="mt-5 inline-block text-[length:var(--sek-font-size-sm)] font-semibold text-[color:var(--sek-color-on-surface-variant)] transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:text-secondary hover:underline">How it works &rarr;</a>
+          </div>
+          <div class="group rounded-[4px] border border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-surface-variant)] p-7 shadow-sm transition-all duration-[250ms] ease-[var(--sek-ease-out)] hover:-translate-y-1 hover:shadow-md">
+            <span class="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--sek-color-outline)] bg-surface font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-md)] font-semibold text-on-surface">04</span>
+            <p class="mt-5 font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-lg)] font-semibold">Lost values</p>
+            <p class="mt-2 text-[length:var(--sek-font-size-sm)] leading-relaxed text-[color:var(--sek-color-on-surface-variant)]">Remove a field and its value moves to Inactive Fields, recoverable, never dropped.</p>
+            <a href="#" class="mt-5 inline-block text-[length:var(--sek-font-size-sm)] font-semibold text-[color:var(--sek-color-on-surface-variant)] transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:text-secondary hover:underline">How it works &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. VALUE PRESERVED UPWARD: warm-dark payoff card, the separator between mechanism and writing -->
+    <section>
+      <div class="mx-auto max-w-4xl px-6 py-16">
+        <div class="rounded-[4px] bg-[var(--sek-color-brand-anchor)] px-10 py-16 text-center shadow-md">
+          <p class="text-[length:var(--sek-font-size-sm)] font-semibold uppercase tracking-[0.18em] text-[color:var(--sek-color-outline-variant)]">The payoff</p>
+          <h2 class="mt-4 font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-2xl)] font-semibold tracking-tight text-[color:var(--sek-color-surface)]">Value preserved upward</h2>
+          <p class="mx-auto mt-6 max-w-2xl text-[length:var(--sek-font-size-md)] leading-relaxed text-[color:var(--sek-color-outline-variant)]">The value your discovery and design work created deserves to land with the client, not erode in the tooling. Sections that carry their meaning get used, understood, and maintained. The work the team put in survives into the site's daily life instead of fading across the next handover.</p>
+          <a href="#" class="mt-7 inline-block text-[length:var(--sek-font-size-sm)] font-semibold text-[color:var(--sek-color-outline-variant)] transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:text-[color:var(--sek-color-surface)] hover:underline underline-offset-4">How it works &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ARTICLES teaser: editorial two-column card on the cream field -->
+    <section>
+      <div class="mx-auto max-w-4xl px-6 pb-28">
+        <p class="text-[length:var(--sek-font-size-sm)] font-semibold uppercase tracking-[0.18em] text-[color:var(--sek-color-on-surface-variant)]">Writing</p>
+        <h2 class="mt-3 font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-2xl)] font-semibold tracking-tight">The reasoning, given away</h2>
+        <a href="#" class="group mt-8 grid gap-0 overflow-hidden rounded-[4px] border border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-surface-variant)] shadow-sm transition-all duration-[250ms] ease-[var(--sek-ease-out)] hover:shadow-md md:grid-cols-2">
+          <div class="flex min-h-44 items-center justify-center bg-[var(--sek-color-outline-variant)] text-[length:var(--sek-font-size-xs)] text-[color:var(--sek-color-on-surface-variant)]">craft-register lead image</div>
+          <div class="p-8">
+            <p class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-xl)] font-semibold leading-tight">The reasoning that produced SEK</p>
+            <p class="mt-3 text-[length:var(--sek-font-size-sm)] leading-relaxed text-[color:var(--sek-color-on-surface-variant)]">Given away as craft value: useful to your thinking whether or not you adopt the tool.</p>
+            <span class="mt-5 inline-block text-[length:var(--sek-font-size-sm)] font-semibold text-[color:var(--sek-color-on-surface-variant)] transition-colors duration-[250ms] ease-[var(--sek-ease-out)] group-hover:text-secondary group-hover:underline">Read the writing &rarr;</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 7. FOOTER -->
+    <footer class="bg-[var(--sek-color-brand-anchor)] text-[color:var(--sek-color-surface)]">
+      <div class="mx-auto max-w-2xl px-6 py-16 text-center">
+        <p class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-lg)] font-semibold">Section Editor Kit</p>
+        <div class="mt-6 flex flex-wrap justify-center gap-6 text-[length:var(--sek-font-size-sm)]">
+          <a href="#" class="underline decoration-[var(--sek-color-outline)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:decoration-[var(--sek-color-surface)]">Compare free and paid</a>
+          <a href="#" class="underline decoration-[var(--sek-color-outline)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:decoration-[var(--sek-color-surface)]">Read the docs</a>
+        </div>
+        <a href="#" class="mt-8 inline-block rounded-full bg-secondary px-8 py-3 text-[length:var(--sek-font-size-md)] font-semibold text-on-secondary transition-all duration-[250ms] ease-[var(--sek-ease-out)] hover:bg-[var(--sek-color-lavender-30)] hover:-translate-y-0.5">Get the starter kit</a>
+      </div>
+    </footer>
+  </body>
+</html>

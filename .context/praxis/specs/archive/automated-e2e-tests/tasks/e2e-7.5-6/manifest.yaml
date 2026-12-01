@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/playwright-deliberate-regression-audit.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator uses generator/playwright-deliberate-regression-audit.md verbatim — the same template e2e-7-2 used. The four-step procedure (candidate select → revert → dispatch → restore + verify) is re-executed against the evolved Phase 7.5 kitchen-sink with two new regression-net surfaces (Chain 4.3 React-mode + Chain 5.1 CMS-mode)."
+    - "Static context file generator/audit-procedure.md is adapted from e2e-7-2's audit-procedure.md with three substitutions: (1) candidate is mandated as pa-8.5-2 (no choice — re-run targets the same regression class); (2) revert mechanism is mandated as surgical Edit to src/lib/sectionsDataLayer.ts (standard git revert produces conflicts); (3) catch expectation flipped from MISSED-acceptable to CAUGHT-required."
+    - "Deliverable is a NEW file at tests/e2e/shared/regression-test-evidence-rerun.md (the original e2e-7-2 deliverable is preserved as the Phase 7 record); plus a spec.md edit flipping A10 from Invalidated to Confirmed (or PARTIALLY CONFIRMED if catch verdict is partial)."
+    - "Evaluator strips Phase 1 mechanical checks from full breadth; runs only type-check + lint per validations array as a restored-tree regression check. Phase 2 verifies the audit was executed correctly (re-run-after-restore clean, deliverable verdict matches reality, spec.md A10 edit applied)."

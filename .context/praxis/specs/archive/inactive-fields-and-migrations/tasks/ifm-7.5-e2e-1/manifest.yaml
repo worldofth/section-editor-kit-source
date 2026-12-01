@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: .context/praxis/templates/generator/playwright-spec-multi-layer.md
+    evaluator: .context/praxis/templates/evaluator/prompt.md
+    documentation: .context/praxis/templates/documentation/standard.md
+  customisations:
+    - "Substituted advisory generator template (generator/general.md) with generator/playwright-spec-multi-layer.md. The task authors a Playwright regression spec; the multi-layer template encodes the exact patterns iter-3 of ifm-7.5-1 got wrong (independent-spec discipline, fixture-isolation runtime invariant, beforeAll fixture-scope error). The advisory was set when the carve-out was registered before this template catalogue surface was top-of-mind; the substitution is recorded so future audits see the deliberate departure."
+    - "Evaluator prompt appended a reference to templates/evaluator/playwright-failure-taxonomy.md so iter-N triage can classify Playwright dispatch failures against the catalogue (esp. the iter-3 'page/context fixtures not supported in beforeAll' shape) rather than open a fresh debugging session."
+    - "Generator prompt hard-pins six decisions inside the body (seeded vs live posts, spec file location, fixture topology, beforeAll discipline, two-test contract surface, cleanup invariant). Pre-pinning these prevents the iter-1 → iter-3 drift from recurring."
+    - "Static context files include a verbatim predecessor-output slice covering the ifm-7.5-1 deviation (Playwright spec carved out, agent-browser was the substitute browser-gate) AND the ifm-7.5-2 SectionDescent surface. The spec asserts both contract surfaces end-to-end; both predecessor handoffs are load-bearing."

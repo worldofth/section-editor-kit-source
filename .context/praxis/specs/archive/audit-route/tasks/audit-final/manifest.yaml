@@ -1,0 +1,156 @@
+task_id: audit-final
+created: 2026-05-12T00:00:00Z
+
+base_pipeline_template: standard-pipeline.yaml
+
+generator_template: generator/general.md
+evaluator_template: evaluator/prompt-markdown-only.md
+documentation_template: documentation/standard.md
+
+template_approach: adapting
+
+customisations:
+  - section: generator
+    notes: |
+      Adapted templates/generator/general.md with surgical-edit framing — two
+      localised YAML edits paralleling the e2e-final and pa-final precedents:
+      remove the audit-route entry from .context/praxis/specs/active.yaml, append
+      a completed-shape entry to .context/praxis/specs/completed.yaml. The prompt
+      embeds the target schema by citing the five most-recent completed entries
+      (config-editor-v2, config-editor-fixes, frameworks-and-routes,
+      discovery-framework, premium-architecture-and-section-tools,
+      automated-e2e-tests if completed by then) as the modern shape (name, path,
+      status: completed, completed: YYYY-MM-DD, summary).
+
+      Path discipline cited: .context/praxis/specs/<name> with leading dot — the
+      modern entries' shape, NOT site-relative paths and NOT the
+      .context/praxis/specs/archive/ shape used by older archives.
+
+      Sequencing pre-check is explicit: halt if audit-review-full's status in
+      tasks/index.yaml is not passed OR reviews/full-spec-review.md does not exist.
+      Closure must not proceed against an unresolved review. Both halt cases
+      surface as out-of-scope blockers per the out-of-scope-validation lesson.
+
+      Generator predecessor-handoff runtime-read: the prompt directs reading
+      audit-review-full's review-result-1.md and (if review-fix ran)
+      review-fix-result-1.md handoffs at runtime so the summary aligns with the
+      spec's actual final outcome — including any spec amendments review-fix
+      applied (e.g., A9 closure, Phase 7 closure note, follow-up.md authoring).
+
+      Summary content guidance — three load-bearing claims to capture for
+      audit-route:
+      (1) New praxis route `audit` orchestrating a multi-agent nine-phase pipeline
+          (deterministic baseline → recon + step2-decision gate → per-area-per-
+          category finder waves with deterministic pre-filters → verifier pass →
+          vertical-then-horizontal synthesis → synthesis-review gate → overview
+          with three-section spine mirroring phase-review.md);
+      (2) Read-only-on-source invariant with all output written under
+          .context/praxis/audit/{YYYY-MM-DD}-{n}/; lean orchestrator never reads
+          handoff content; on-disk manifest re-read as needed; catalogue at
+          .frameworks/praxis/routes/audit/categories/ shipping 14 starter
+          categories (including two project-aware first-class entries:
+          lessons-compliance, diagram-drift);
+      (3) Three-section overview spine (Code Findings / Lesson Recommendations /
+          Template Catalogue Recommendations) mirrors phase-review.md's shape so
+          existing review-fix machinery can consume audit output directly.
+
+      Optional fourth sentence: validated by Phase 5's full-codebase reality-test
+      (.context/praxis/audit/2026-05-12-2/ — 55-entry manifest, 5 areas × ~4
+      categories, 8 horizontal syntheses, overview produced, A1–A3, A5–A8, A10
+      Confirmed; A4 Refined; A9 closure per audit-review-full's verdict).
+
+      Calibrate length against recent completed entries: discovery-framework is
+      roughly five sentences; premium-architecture-and-section-tools is roughly
+      six sentences; this spec shipped 6 implementation phases plus three
+      load-bearing architectural claims, so 3–4 sentences is appropriate.
+
+      Stale-path discipline: confirmatory rg post-edit verifies zero hits in
+      active.yaml and exactly one logical entry in completed.yaml. Per the
+      e2e-final / pa-final precedents.
+
+  - section: evaluator
+    notes: |
+      Adapted templates/evaluator/prompt-markdown-only.md with all mechanical
+      checks (type-check, lint, test, build) stripped — task touches only two
+      YAML files. Substitute YAML-parse checks via python yaml.safe_load. Browser
+      testing phase removed (no UI surface).
+
+      Phase A — Two-Pass Acceptance Audit enabled per the acceptance-criteria
+      pattern (the task has 6 acceptance criteria in manifest.yaml). The
+      evaluator reads the generator handoff Acceptance Reasoning section first
+      (Pass 1) then independently verifies each criterion against the resulting
+      active.yaml + completed.yaml state (Pass 2).
+
+      Qualitative review focuses on:
+      (a) schema consistency between the new completed.yaml entry and the
+          modern-shape precedents (config-editor-v2, frameworks-and-routes,
+          discovery-framework, premium-architecture-and-section-tools);
+      (b) summary faithfulness against the three load-bearing claims;
+      (c) summary length calibration against the recent completed entries
+          (3–4 sentences appropriate for this spec's 6-phase / 3-claim scale);
+      (d) scope-containment (exactly two modified files: active.yaml +
+          completed.yaml);
+      (e) predecessor-handoff coherence (summary aligns with full-spec-review.md
+          Executive Summary and any review-fix amendments — especially the A9
+          closure verdict and any Phase 7 Closure Note);
+      (f) sequencing pre-check honoured (generator halted-and-reported if
+          audit-review-full was not passed OR reviews/full-spec-review.md was
+          missing).
+
+      Phase Po — Skipped per the markdown-only template's per-section skip
+      rationale: the closure summary is project-local context (names this
+      project's spec by name); a portability grep would flood findings with the
+      project's own identifiers.
+
+      Working directory substituted with the literal /data/projects/wp-component-editor.
+
+  - section: documentation
+    notes: |
+      Adapted templates/documentation/standard.md for spec closure:
+      - Records the final session of the audit-route spec (the closure session)
+      - Sets tasks/index.yaml's audit-final entry to passed
+      - Leaves current_phase at 999 (already there from audit-review-full's
+        documentation step)
+      - Sets next_task to null (spec complete)
+      - Step 3a Assumption Validation Log audit reframed from a flat SKIP to a
+        defensive VERIFICATION-ONLY pass: the documentation step reads spec.md
+        and verifies each A1–A10 row reached a final state (Confirmed / Refined-
+        with-qualifier / Invalidated-with-qualifier / Carried-forward-to-post-v1
+        or successor-spec), flagging any bare-Pending row as a Critical post-fix
+        gap. Especially A9 (the only Pending row at review entry) must now show
+        a final closure per audit-review-full's verdict.
+      - The documentation step does NOT edit spec.md regardless of findings
+        (audit-trail immutability); its job is to surface the gap, not to
+        remediate it.
+      - Step 3b deviation meta-counter update (audit-final is unlikely to
+        produce deviations; if any surface, the standard discipline applies)
+      - Skips diagram evaluation (task's diagrams array is empty)
+      - Type for progress index entry is `implementation`
+      - Commit message follows [audit-final]: chore - Close audit-route spec
+        pattern, with current_phase / next_task transitions documented
+        (current_phase: 999 unchanged; next_task: audit-final → null)
+      - Final session's prose explicitly notes the spec is complete and the
+        next step is no further action (the spec lives in completed.yaml going
+        forward).
+
+context_files: []
+
+predecessor_tasks:
+  - audit-review-full
+
+scope_boundaries:
+  - "MUST modify exactly two files: .context/praxis/specs/active.yaml (entry removed) AND .context/praxis/specs/completed.yaml (entry appended)"
+  - "MUST NOT modify spec.md, project-plan.md, tasks/, progress/, reviews/, follow-up.md, or any handoff under tasks/*/handoffs/ — closure bookkeeping only modifies the two index files at .context/praxis/specs/"
+  - "MUST NOT re-order or modify archive entries in completed.yaml; preserve historical shape"
+  - "MUST NOT modify any source code under src/ or tests/"
+  - "MUST NOT modify the audit route's SKILL.md, README.md, or any audit template file under .context/praxis/templates/ or .frameworks/praxis/routes/audit/"
+  - "MUST NOT modify any audit folder under .context/praxis/audit/ — the closure-time reality-test folder (produced by audit-review-full's D8) is part of the spec's evidence, not audit-final's scope"
+  - "MUST honour sequencing pre-check: halt if audit-review-full status is not passed OR reviews/full-spec-review.md does not exist"
+
+acceptance_criteria:
+  - "Sequencing pre-check completed before edits: audit-review-full status verified as passed in tasks/index.yaml AND reviews/full-spec-review.md verified to exist"
+  - "audit-route entry removed from .context/praxis/specs/active.yaml (verified by zero-hits rg confirmation)"
+  - "New entry appended to .context/praxis/specs/completed.yaml with the modern shape (name, path, status: completed, completed: YYYY-MM-DD, summary) matching the recent precedents (config-editor-v2, config-editor-fixes, frameworks-and-routes, discovery-framework, premium-architecture-and-section-tools)"
+  - "Completion date populated via runtime `date -I` (or equivalent) — NOT hardcoded; matches today's ISO date"
+  - "Summary text captures the three load-bearing claims (new audit route orchestrating nine-phase multi-agent pipeline; read-only-on-source invariant with 14-category catalogue; three-section overview spine mirroring phase-review.md) in 3–4 sentences"
+  - "Scope-containment verified: exactly two files modified (.context/praxis/specs/active.yaml + .context/praxis/specs/completed.yaml); no other files touched"

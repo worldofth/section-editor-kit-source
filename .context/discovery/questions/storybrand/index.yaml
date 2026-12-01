@@ -1,0 +1,70 @@
+total_questions: 8
+weight_scale: "1-5 (1=emerging, 2=repeated, 3=established, 4=core, 5=fundamental)"
+
+framework_id: storybrand
+framework_category: messaging
+coverage_lenses:
+  - character
+  - problem
+  - guide
+  - plan
+  - call-to-action
+  - avoiding-failure
+  - achieving-success
+
+questions:
+  - id: what-does-your-customer-want-most
+    weight: 2
+    lens: character
+    status: active
+    summary: "Surfaces the customer's primary desired outcome — the single want that places the customer in the hero-seat of the brand's narrative"
+    file: what-does-your-customer-want-most.md
+
+  - id: what-barrier-stands-between-your-customer-and-what-they-want
+    weight: 3
+    lens: problem
+    status: active
+    summary: "Probes the external problem (tangible barrier) and the internal problem (emotional frustration it produces) — the two most practically important problem layers"
+    file: what-barrier-stands-between-your-customer-and-what-they-want.md
+
+  - id: what-makes-this-problem-bigger-than-just-a-practical-inconvenience
+    weight: 3
+    lens: problem
+    status: active
+    summary: "Surfaces the philosophical problem layer — the moral or fairness claim that makes the customer's situation feel like it should not have to be this way"
+    file: what-makes-this-problem-bigger-than-just-a-practical-inconvenience.md
+
+  - id: how-do-you-show-your-customer-you-understand-their-situation
+    weight: 2
+    lens: guide
+    status: active
+    summary: "Probes the guide element's two components — empathy (the brand recognises the customer's experience) and authority (the brand has the competence to help)"
+    file: how-do-you-show-your-customer-you-understand-their-situation.md
+
+  - id: what-simple-steps-does-the-customer-take-to-engage-with-you
+    weight: 2
+    lens: plan
+    status: active
+    summary: "Surfaces the process plan (steps the customer takes to engage) and the agreement plan (commitments the brand makes about how they will be treated)"
+    file: what-simple-steps-does-the-customer-take-to-engage-with-you.md
+
+  - id: what-are-you-directly-asking-your-customer-to-do
+    weight: 2
+    lens: call-to-action
+    status: active
+    summary: "Names the direct CTA (transactional ask) and the transitional CTA (low-stakes invitation that builds relationship before the direct ask)"
+    file: what-are-you-directly-asking-your-customer-to-do.md
+
+  - id: what-does-the-customer-risk-by-not-acting
+    weight: 2
+    lens: avoiding-failure
+    status: active
+    summary: "Surfaces the stakes of inaction — the realistic costs the customer continues to bear without the brand's help, proportionate not alarmist"
+    file: what-does-the-customer-risk-by-not-acting.md
+
+  - id: what-does-life-look-like-for-the-customer-after-they-succeed
+    weight: 2
+    lens: achieving-success
+    status: active
+    summary: "Describes the aspirational resolution — the specific, legible transformation the customer achieves, mapped to one of Miller's three success archetypes"
+    file: what-does-life-look-like-for-the-customer-after-they-succeed.md

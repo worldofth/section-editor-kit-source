@@ -1,0 +1,33 @@
+task_id: e2e-7.6-1
+title: "Update playwright-deliberate-regression-audit.md template with bundle-rebuild step + Preconditions section; sweep + fix orphan --output test-results-{name} patterns at five sites"
+phase: 7.6
+
+pipeline:
+  - step: generator
+    prompt: generator/prompt.md
+    model: sonnet
+    context:
+      - generator/c3-c4-context.md
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    prompt: evaluator/prompt.md
+    model: sonnet
+    dynamic:
+      handoffs: from:generator
+    handoff: handoffs/evaluator-result.md
+
+  - step: documentation
+    prompt: documentation/prompt.md
+    model: haiku
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

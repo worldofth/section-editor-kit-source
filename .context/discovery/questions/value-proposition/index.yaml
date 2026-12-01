@@ -1,0 +1,62 @@
+total_questions: 7
+weight_scale: "1-5 (1=emerging, 2=repeated, 3=established, 4=core, 5=fundamental)"
+
+framework_id: value-proposition
+framework_category: messaging
+coverage_lenses:
+  - customer-jobs
+  - customer-pains
+  - customer-gains
+  - products-services
+  - pain-relievers
+  - gain-creators
+
+questions:
+  - id: what-tasks-is-the-customer-trying-to-get-done
+    weight: 2
+    lens: customer-jobs
+    status: active
+    summary: "Surfaces all three job types — functional (what they do), social (how they want to be seen doing it), emotional (how they want to feel) — with emphasis on the under-explored social and emotional layers"
+    file: what-tasks-is-the-customer-trying-to-get-done.md
+
+  - id: what-frustrates-or-blocks-the-customer-before-during-or-after
+    weight: 2
+    lens: customer-pains
+    status: active
+    summary: "Identifies specific, named customer pains across three categories — obstacles, negative outcomes, and risks — and ranks them by intensity"
+    file: what-frustrates-or-blocks-the-customer-before-during-or-after.md
+
+  - id: what-outcomes-would-make-the-customer-consider-the-job-well-done
+    weight: 2
+    lens: customer-gains
+    status: active
+    summary: "Surfaces the customer's gains spectrum from required (baseline expectations) through desired (aspirations) to unexpected (delighters), with emphasis on desired gains where differentiation lives"
+    file: what-outcomes-would-make-the-customer-consider-the-job-well-done.md
+
+  - id: what-do-you-actually-offer-that-helps-customers-get-their-job-done
+    weight: 2
+    lens: products-services
+    status: active
+    summary: "Produces a specific inventory of deliverables, capabilities, and service components — the raw material for the pain-reliever and gain-creator mapping questions"
+    file: what-do-you-actually-offer-that-helps-customers-get-their-job-done.md
+
+  - id: how-does-your-offering-address-the-specific-pains-you-named
+    weight: 2
+    lens: pain-relievers
+    status: active
+    summary: "Maps specific offering elements to specific customer pains — one-to-one, mechanism-level mapping rather than generic relief claims"
+    file: how-does-your-offering-address-the-specific-pains-you-named.md
+
+  - id: how-does-your-offering-produce-the-gains-the-customer-wants
+    weight: 2
+    lens: gain-creators
+    status: active
+    summary: "Maps specific offering elements to specific customer gains — mechanism-level description of how the offering produces the gains customers most care about"
+    file: how-does-your-offering-produce-the-gains-the-customer-wants.md
+
+  - id: where-does-the-fit-hold-and-where-does-it-break-down
+    weight: 2
+    lens: pain-relievers
+    status: active
+    summary: "Integrative fit-audit question — surfaces which customer pains and gains have genuine Value Map coverage and which are assumed or aspirational, identifying where messaging needs recalibration"
+    file: where-does-the-fit-hold-and-where-does-it-break-down.md

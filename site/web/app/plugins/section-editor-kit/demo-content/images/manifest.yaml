@@ -1,0 +1,100 @@
+# Fieldwork showcase demo image set — manifest
+#
+# Determinism contract: every `source_url` below uses Picsum's pinned-by-id form
+# (`https://picsum.photos/id/{id}/{w}/{h}.jpg`), never the random form
+# (`https://picsum.photos/{w}/{h}`). The same `id` always resolves to the same
+# photo, so re-fetching any URL in this manifest at any future date reproduces
+# this exact file byte-for-byte-equivalent (same source photo, same crop/size).
+# This is what makes the showcase screenshot-reproducible and lets Phase 7's
+# importer sideload a fixed, known image set.
+#
+# Roles trace to the canonical field map in
+# `.context/praxis/specs/starterkit-themes/vocabulary/fieldwork-vocabulary.md`
+# (block handle + field handle + the placeholder attachment id used in that
+# doc's demo `_sekeditor_data` JSON). Phase 7's importer maps filename -> sideloaded
+# attachment -> the placeholder id shown here inside `_sekeditor_data`.
+
+images:
+  - file: hero.jpg
+    source_url: "https://picsum.photos/id/1015/1600/900.jpg"
+    picsum_id: 1015
+    width: 1600
+    height: 900
+    role: "block-1 hero — backdropImage field (attachment id placeholder 101 in vocabulary demo content)"
+
+  - file: gallery-01.jpg
+    source_url: "https://picsum.photos/id/1016/800/600.jpg"
+    picsum_id: 1016
+    width: 800
+    height: 600
+    role: "block-3 showreel — gallery field, shot 1 of 6 (\"Ridgeline Coffee\", placeholder id 201)"
+
+  - file: gallery-02.jpg
+    source_url: "https://picsum.photos/id/1018/800/600.jpg"
+    picsum_id: 1018
+    width: 800
+    height: 600
+    role: "block-3 showreel — gallery field, shot 2 of 6 (\"Atlas Bikes\", placeholder id 202)"
+
+  - file: gallery-03.jpg
+    source_url: "https://picsum.photos/id/1059/800/600.jpg"
+    picsum_id: 1059
+    width: 800
+    height: 600
+    role: "block-3 showreel — gallery field, shot 3 of 6 (\"Bench Works\", placeholder id 203)"
+
+  - file: gallery-04.jpg
+    source_url: "https://picsum.photos/id/1025/800/600.jpg"
+    picsum_id: 1025
+    width: 800
+    height: 600
+    role: "block-3 showreel — gallery field, shot 4 of 6 (\"Marlow & Co\", placeholder id 204)"
+
+  - file: gallery-05.jpg
+    source_url: "https://picsum.photos/id/1035/800/600.jpg"
+    picsum_id: 1035
+    width: 800
+    height: 600
+    role: "block-3 showreel — gallery field, shot 5 of 6 (\"Hearth Studio\", placeholder id 205)"
+
+  - file: gallery-06.jpg
+    source_url: "https://picsum.photos/id/1043/800/600.jpg"
+    picsum_id: 1043
+    width: 800
+    height: 600
+    role: "block-3 showreel — gallery field, shot 6 of 6 (\"Northfield Timber\", placeholder id 206)"
+
+  - file: showreel-poster.jpg
+    source_url: "https://picsum.photos/id/1050/800/450.jpg"
+    picsum_id: 1050
+    width: 800
+    height: 450
+    role: "block-3 showreel — posterImage field, 16:9 reel poster/thumbnail (placeholder id 208)"
+
+  - file: testimonial-priya.jpg
+    source_url: "https://picsum.photos/id/1027/400/400.jpg"
+    picsum_id: 1027
+    width: 400
+    height: 400
+    role: "block-4 testimonial — portrait field, Priya Nandakumar (placeholder id 301)"
+
+  - file: team-sam.jpg
+    source_url: "https://picsum.photos/id/1005/400/400.jpg"
+    picsum_id: 1005
+    width: 400
+    height: 400
+    role: "block-5 team — members[0].headshot field, Sam Ellery / Design lead (placeholder id 401)"
+
+  - file: team-marco.jpg
+    source_url: "https://picsum.photos/id/1012/400/400.jpg"
+    picsum_id: 1012
+    width: 400
+    height: 400
+    role: "block-5 team — members[1].headshot field, Marco Reyes / Engineering (placeholder id 402)"
+
+  - file: team-jen.jpg
+    source_url: "https://picsum.photos/id/1074/400/400.jpg"
+    picsum_id: 1074
+    width: 400
+    height: 400
+    role: "block-5 team — members[2].headshot field, Jen Okafor / Support (placeholder id 403)"

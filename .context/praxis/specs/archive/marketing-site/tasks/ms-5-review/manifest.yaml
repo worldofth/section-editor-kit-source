@@ -1,0 +1,15 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md as a phase-specific overlay: it defers the three-section spine and output-format scaffold to the base template (loaded via the 'adapts' reference) and layers Phase-5 focus areas (legal-content completeness per research §4; MIT-download vs GPL-plugin license distinction; footer identity+contact+legal links site-wide; cookieless + Cloudflare-cookie disclosure; external-link disclaimer; voice gate still green via independent re-enumeration; the human-legal-review flag was surfaced not silently passed; scope discipline + external-URL zero-sweep) plus ONE appendix after Section 3 (Legal-Layer Content & Conformance Audit, per-page MET/UNMET). Mirrors the ms-1/2/3/4-review structure (spine-preserving overlay + appendix)."
+    - "Single appendix (not two): Phase 5's acceptance surface is one cluster (legal-layer content + conformance). The appendix carries per-page MET/UNMET verdicts the human-decision step gates on."
+    - "The review prompt directs the reviewer to independently re-run the enumerate-then-reconcile 19-term distinct-token sweep over the new files rather than trusting ms-5-1's reconciliation table (enumerate-then-reconcile-for-completeness-contracts, weight 3, review-as-last-gate clause), and to confirm the external-URL zero-sweep (`rg 'https?://' marketing-site/src -g '!**/config/*'` → 0) still holds after any urls.ts export ms-5-1 added."
+    - "Legal-correctness is explicitly NOT the reviewer's to certify: the license + no-warranty clauses are flagged for HUMAN legal review. The reviewer confirms the flag was raised and routes it to the human-decision gate (Decision 1), where the human can act on it; the reviewer verifies presence + voice + scope, not legal adequacy."
+    - "review-fix.md instructs the subagent to honour the human-decision handoff's recorded scope rather than re-scoping interactively (compensating for the known template/pipeline drift), to REPLACE not work around (reword banned prose rather than over-allowlisting; author a missing legal section rather than patching around it; thread a contact URL through urls.ts rather than hardcoding), and to re-run the gate (marketing-test) + the Appendix conformance audit after any fix. No browser re-test: the legal pages have no interaction surface (consistent with ms-5-1 carrying no `browser` validation)."
+    - "documentation uses documentation/review.md; this is the phase-5 boundary, so it advances current_phase to 6 and next_task to ms-6-1 on pass (ms-6-1 depends on ms-3-2, already passed; ms-6-1 requires_human_review: true, default_model: sonnet)."
+    - "Models: review=opus, human-decision=(none; runs in the main thread), review-fix=opus, documentation=haiku. Validations [] (review convention)."

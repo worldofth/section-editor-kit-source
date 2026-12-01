@@ -1,0 +1,24 @@
+page: "home"
+altitude: "section"
+variant-basis: "in-box"
+interactivity-flags: []
+provenance:
+  - ".context/brand/subjects/wp-component-editor/system/tokens.json"
+  - ".context/brand/subjects/wp-component-editor/system/voice.yaml"
+  - ".context/brand/subjects/wp-component-editor/system/rules.json"
+  - ".context/frontend/subjects/wp-component-editor/targets/website/sitemap.md"
+  - ".context/frontend/subjects/wp-component-editor/targets/website/section-families.md"
+  - ".context/frontend/subjects/wp-component-editor/targets/website/pages/home/content-hierarchy.md"
+  - ".context/marketing/subjects/wp-component-editor/cycles/2026-h2/sessions/pillar-cluster-architecture-v1.md"
+  - ".context/frontend/subjects/wp-component-editor/design-contract.md"
+budget-profile:
+  color-strategy: "considered"
+  typographic-expression: "considered"
+  depth-materiality: "considered"
+  motion: "considered"
+  delight: "considered"
+child-references:
+  - altitude: "element"
+    id: "starter-kit-element-01"
+    variant: "default"
+render-link: "pages/website/sections/mechanism-grid.astro"

@@ -1,0 +1,173 @@
+audit: "2026-05-12-2"
+scope: "full codebase"
+sample_selection_rationale: >
+  Baseline file-inventory shows 521 project source files (TS/TSX/PHP, excluding
+  node_modules, vendor, dist, site/web/wp, and .claude/ worktrees; the raw
+  inventory contains 898 lines due to a stale wt-discovery worktree under .claude/
+  that the baseline find command does not exclude — recorded in out_of_scope_observations).
+  Sampled 9 files spanning five primary functional areas, consistent with the
+  2026-05-12-1 recon session which established the area boundaries: (1)
+  src/lib/sectionsDataLayer.ts — the largest non-test lib file (1121 lines), high
+  churn across pa-8.5-2/pa-9-5 commits; (2) src/components/fields/LocationField.tsx
+  — the largest field component (447 lines); (3) src/contexts/EditorStateContext.tsx
+  — the core context layer; (4) src/hooks/useGlobalSectionOrphanReconciliation.ts —
+  post-mount async reconciliation hook (recent lesson); (5)
+  site/web/app/plugins/wp-component-editor/includes/ConfigTransformer.php —
+  most-referenced PHP class across the recent git log; (6)
+  site/web/app/plugins/wp-component-editor/includes/RestController.php — the
+  HTTP boundary; (7)
+  site/web/app/plugins/wp-component-editor-pro/includes/GlobalSectionsRepository.php
+  — cross-plugin contract site of the e2e-7.5-3 production bug; (8) src/App.tsx —
+  the application entry point; (9) src/components/fields/FieldRenderer.test.tsx
+  — the largest test file (4301 lines), signals test density.
+
+areas:
+  - name: react-editor-fields
+    path: src/components/fields/
+    category_set:
+      - dead-code
+      - premature-abstraction-and-overengineering
+      - inconsistent-patterns
+      - error-handling-theater
+      - barrel-files
+    cross_cutting: true
+    effort: high
+    reasoning: >
+      90 TypeScript/TSX files in src/components/fields/, with FieldRenderer.test.tsx
+      at 4301 lines (the project's largest test file). The git log shows multiple
+      data-layer fixes targeting field components (pa-8.5-2, pa-9-5 commits).
+      Inconsistent patterns and premature abstraction are high-probability signals:
+      the directory contains 32+ distinct field-type components sharing a structural
+      pattern; deviation from that pattern (error handling, prop drilling, component
+      decomposition) is a common source of debt at this scale. barrel-files is
+      relevant because a prior lesson (weight 3) named it as a risk in the field
+      layer. cross_cutting: true because FieldRenderer.tsx cross-cuts into the
+      editor-core area through its category-based dispatch mechanism.
+
+  - name: react-editor-core
+    path: src/
+    category_set:
+      - dead-code
+      - entry-point-audit
+      - comments
+      - inconsistent-patterns
+      - lessons-compliance
+    cross_cutting: true
+    effort: medium
+    reasoning: >
+      Covers src/ root (App.tsx, main.tsx) plus src/contexts/, src/hooks/, src/lib/,
+      src/types/, src/admin/, src/preview/ — approximately 80 TypeScript files
+      outside the fields subdirectory. sectionsDataLayer.ts at 1121 lines is the
+      project's data-layer core; its test file (CompoundFields.integration.test.tsx
+      + Reconciliation.integration.test.tsx + others) signals high complexity.
+      entry-point-audit covers module entry points (App.tsx, main.tsx, admin entry)
+      and primary lib exports — ensuring the public surface is intentional and
+      internal-only exports are not accidentally exposed. lessons-compliance covers
+      the 48 codified lessons, several of which (handoff-runtime-read, cross-source-schema-parity,
+      data-layer-context-flow) directly govern this layer. cross_cutting: true because
+      patterns here (context API shape, hook naming, lib exports) ripple into the
+      fields layer.
+
+  - name: php-free-plugin
+    path: site/web/app/plugins/wp-component-editor/includes/
+    category_set:
+      - error-handling-theater
+      - inconsistent-patterns
+      - documentation-code-mismatch
+      - comments
+    cross_cutting: false
+    effort: medium
+    reasoning: >
+      14 PHP files in the free plugin's includes/ directory, including
+      ConfigTransformer.php and RestController.php which appear frequently in recent
+      commits (pa-8.5, pa-9-2). The free plugin implements the REST API boundary,
+      config file management, meta-box rendering, and section rendering.
+      error-handling-theater covers the PHP side of the HTTP contract — WP REST
+      API error returns are a source of ambiguous handling (documented in the
+      wp-apifetch-parse-false-rejects lesson). documentation-code-mismatch covers
+      PHPDoc annotations and inline comments that may have drifted from actual
+      RestController behaviour. cross_cutting: false — the free plugin is a bounded
+      PHP layer; findings do not directly cross to the pro plugin or to TS.
+
+  - name: php-pro-plugin
+    path: site/web/app/plugins/wp-component-editor-pro/includes/
+    category_set:
+      - error-handling-theater
+      - documentation-code-mismatch
+      - inconsistent-patterns
+      - comments
+    cross_cutting: false
+    effort: low
+    reasoning: >
+      11 PHP files in the pro plugin's includes/ directory. Focused on global sections
+      (GlobalSectionsRepository, GlobalSectionsTable, SectionWalker) and usage indexing
+      (UsageIndexer, UsageTable). The GlobalSectionsRepository was the site of a
+      production bug fixed in e2e-7.5-3 (no-op classification); its comments may be
+      stale relative to the fix. documentation-code-mismatch covers PHPDoc annotations
+      on contract-implementing classes (GlobalSectionsTableContract, UsageTableContract)
+      that may have drifted from actual method implementations. cross_cutting: false
+      — the pro plugin's PHP layer is bounded; findings are self-contained.
+
+  - name: project-aware
+    path: .
+    category_set:
+      - lessons-compliance
+      - diagram-drift
+    cross_cutting: false
+    effort: low
+    reasoning: >
+      Project-aware categories apply once to the full project, not per-area.
+      lessons-compliance: the project has 48 codified lessons; the audit checks
+      whether recently added code patterns violate high-weight lessons (barrel-files
+      weight 3, handoff-runtime-read weight 5, data-layer-context-flow weight 5).
+      diagram-drift: diagrams in .context/praxis/diagrams/ are drift-checkable
+      against source. Both categories are project-aware and run as singleton
+      dispatches. cross_cutting: false — project-aware categories are singleton
+      dispatches, not cross-area synthesis targets.
+
+out_of_scope_observations:
+  - >
+    Baseline type-check output is clean (no errors) — healthy TypeScript baseline.
+    Not an audit finding; confirms the TS surface is currently type-safe.
+  - >
+    Baseline lint output shows 3 problems (2 errors, 1 warning) in
+    .claude/parallel-worktrees/wt-discovery/ paths — these are stale parallel
+    worktree artefacts, not production code. The wt-discovery worktree files are
+    under .claude/ which is not excluded by the Phase 0 find command or the ESLint
+    config. This is an infrastructure observation, not a production code finding.
+    Recommended Phase 0 fix: add -not -path '*/.claude/*' to the file-inventory
+    find command, and verify ESLint's .eslintignore or eslint.config.js excludes
+    .claude/. Lint errors in wt-discovery/src/components/ui/button.tsx are a
+    fast-refresh rule violation; errors in wt-discovery/site/.../wce.js are
+    @typescript-eslint rule configuration issues. Neither is a production finding.
+  - >
+    Baseline build output shows both free and premium bundles succeeding cleanly.
+    Premium bundle: main-BomnoWPA.js at 489 kB (gzip 101 kB). Bundle size is not
+    in any current audit category but may warrant future catalogue addition as a
+    bundle-size category.
+  - >
+    Baseline file-inventory.txt reports 898 files but the actual project source
+    (excluding .claude/ worktrees) has approximately 521 files. The discrepancy is
+    caused by the stale wt-discovery worktree under .claude/parallel-worktrees/
+    which the Phase 0 find command does not exclude. The SKILL.md Phase 0 exclusion
+    set (node_modules, vendor, dist, site/web/wp) does not include .claude/.
+    Recommended SKILL.md in-scope fix: add -not -path '*/.claude/*' to the Phase 0
+    file-inventory find command.
+  - >
+    dependency-direction is not in the 14-entry catalogue. Would cover TypeScript
+    import-graph violations (circular imports, reversed-layer imports) in react-editor-core.
+    Removed; replaced with entry-point-audit. Recommended future catalogue addition
+    via the overview Section 3 path.
+  - >
+    boundary-contract-drift (language: ts) is not applicable to PHP areas. The
+    TypeScript-PHP REST contract drift concern is real (documented in
+    wp-apifetch-parse-false-rejects lesson) but the catalogue entry scopes
+    boundary-contract-drift to TypeScript surfaces only. Partially captured by
+    documentation-code-mismatch in both PHP areas. Recommended future catalogue
+    revision: extend boundary-contract-drift applicability to language-agnostic.
+  - >
+    dead-code (language: ts) is not applicable to PHP areas. The concern about
+    unused methods in contract-implementing classes is real but the catalogue entry
+    scopes dead-code to TypeScript surfaces via TS compiler tooling. Partially
+    captured by documentation-code-mismatch. Recommended future catalogue addition:
+    a PHP-specific or language-agnostic dead-code category.

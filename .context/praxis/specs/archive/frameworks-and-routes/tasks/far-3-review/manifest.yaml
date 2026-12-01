@@ -1,0 +1,14 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Review prompt adapted from review/phase-review.md: Phase 3-specific focus areas layered into Analysis Dimensions — preamble clarity in Claude's voice (not user-onboarding), disambiguation quality across the three adjacent-route pair sets (manage-progress/review-progress, generate-diagram/mermaid-diagram, create-spec/create-plan/create-tasks), init Bootstrap-group placeholder presence and wording, independent stale-path grep sweep, frontmatter-description fidelity check, skills-reference information-loss audit. Three-section report structure (Code Findings, Lesson Recommendations, Template Catalogue Recommendations) and severity-numbered finding convention preserved."
+    - "Human-decision prompt: near-verbatim from review/human-decision.md. Three-decision-gate structure preserved. Placeholders for specific findings/recommendations filled by the orchestrator at dispatch time from the review report."
+    - "Review-fix prompt: near-verbatim from review/review-fix.md. Semantic-drift note carried forward from Phase 1 and Phase 2: the review-fix template predates the human-decision step as a separate pipeline stage; honour the human-decision handoff's scope rather than re-asking."
+    - "Documentation prompt: documentation/review.md (the review-variant, correct choice — review tasks have review_handoff, human_decision_handoff, review_fix_handoff, and task_status_intent context fields that standard.md does not handle). Specialised with this spec's paths and the next_task transition (Phase 3 → Phase 4, next_task becomes far-4-1)."
+    - "Validations array empty: review tasks do not run mechanical checks on source code. If review-fix touches the template catalogue or lessons, those are handled dynamically at review-fix time per the template."
+    - "No static context files: review prompt's Context Loading Procedure reads everything at runtime (task-index, progress sessions, far-3-1 task-creation handoff, generator/evaluator/documentation handoffs, git history, git diff, lessons index, commands config, previous Phase 1 and Phase 2 review reports for carry-over signals)."

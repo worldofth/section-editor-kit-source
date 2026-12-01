@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Review prompt adapts phase-review.md by layering two Phase 3-specific appendices after Section 3 and before the Recommendation: Appendix A (Sweep Verification Grep Audit — re-runs the bare-form and namespaced-form greps across praxis docs, praxis routes, and discovery routes) and Appendix B (Lesson Authoring Verification — confirms the new deterministic-dispatch-vs-dynamic-execution lesson detail file and index entry land cleanly). The three-section spine (Code Findings / Lesson Recommendations / Template Catalogue Recommendations) is preserved verbatim."
+    - "human-decision.md omits the Closure-Phase Sidebar (Phase 3 is not a closure phase). The three decision gates (code findings, lessons, template catalogue) survive intact."
+    - "review-fix.md uses the template generically; the orchestrator passes the human-decision handoff at dispatch time per the semantic-drift compensation pattern."
+    - "documentation/prompt.md adapts documentation/review.md to advance current_phase from 3 to 999 on APPROVE (Phase 3 is the last implementation phase before scd-review-full and scd-final in Phase 999) and to set next_task to scd-review-full."
+    - "Working-directory placeholder substituted with literal /data/projects/wp-component-editor/."

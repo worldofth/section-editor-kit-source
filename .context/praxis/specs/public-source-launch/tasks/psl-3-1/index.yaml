@@ -1,0 +1,37 @@
+task_id: psl-3-1
+title: "Channel-aware free packager and check gate (github: Update URI + updater dir; wporg: neither, no updater code patterns); build/<channel>/ outputs (P4)"
+phase: 3
+
+pipeline:
+  - step: generator
+    optional: false
+    model: opus   # task default_model opus: 8hr release-gate change across two scripts, both tests and every consumer
+    prompt: generator/prompt.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    optional: false
+    model: sonnet
+    prompt: evaluator/prompt.md
+    context: []
+    dynamic:
+      handoffs: from:generator
+    handoff: handoffs/evaluator-result.md
+
+  - step: documentation
+    optional: false
+    model: sonnet   # register work: emits [psl-3-1 → psl-3-4] notes (requiredPaths forward reference, operations/ hits); records A3 watch points
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

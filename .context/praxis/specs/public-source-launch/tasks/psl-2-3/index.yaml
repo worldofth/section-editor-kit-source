@@ -1,0 +1,37 @@
+task_id: psl-2-3
+title: "Rename slice 2: functions, constants, $GLOBALS slots, starter globals, theme-owned helpers (P8), hard-coded tooling regexes and runbook seds"
+phase: 2
+
+pipeline:
+  - step: generator
+    optional: false
+    model: sonnet
+    prompt: generator/prompt.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    optional: false
+    model: sonnet
+    prompt: evaluator/prompt.md
+    context: []
+    dynamic:
+      handoffs: from:generator
+    handoff: handoffs/evaluator-result.md
+
+  - step: documentation
+    optional: false
+    model: haiku   # maker decision 2026-11-25: no AVL flip here (A8 evidence is recorded for psl-2-7)
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

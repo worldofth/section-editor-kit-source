@@ -1,0 +1,16 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Review: adapted phase-review.md with phase_number=4 and the phase's two implementation tasks (mwpr-4-1, mwpr-4-2) in scope. The three-section spine (Code Findings, Lesson Recommendations, Template Catalogue Recommendations) is preserved verbatim per the template's non-negotiable contract"
+    - "Review: phase-specific focus areas layered as a Phase 4-Specific Analyses appendix AFTER Section 3 and BEFORE the Recommendation — Excision Completeness Verdict, Cross-Grep Sanity Audit, Diagram Coherence Verification, Lessons Corpus Integrity. The appendix shape is the canonical worked example from Phase 4 of other specs; surfacing the verification evidence in an appendix rather than as a peer of Section 1 preserves the three-section spine"
+    - "Review: 15 verification commands codified explicitly (7 from mwpr-4-1's cut-list + 8 from mwpr-4-2's lesson-deletion-checklist) so the reviewer's re-run is a deterministic spot-check rather than a re-derived audit"
+    - "Review: cold-read confirmation of work-next/SKILL.md and orchestrator-control-flow.md framed as a Phase 4-Specific Analyses surface — parallel mode must be UNDETECTABLE (not merely 'removed'); vestigial framing (e.g., 'Sequential Merge' as the surviving variant despite no parallel-mode counterpart) is a finding"
+    - "Review: cross-grep Archive vs Live classification is re-verified by the reviewer (the reviewer's classification is independent of the generators' claims)"
+    - "Human-decision: standard three-gate template; no phase-specific adaptations needed"
+    - "Review-fix: standard template; remediation typically re-applies missed cuts or re-runs a verification check. The semantic drift note (review-fix template assumes it handles scoping; human-decision step handles scoping separately) is acknowledged — the human-decision handoff is passed to review-fix as additional dynamic context at dispatch time so the subagent honours recorded decisions"
+    - "Documentation: review.md (NOT standard or deviation). Review tasks have a different shape — the inputs are review/human-decision/review-fix handoffs, not generator/evaluator pair. The documentation step is the single writer of the review task's status to tasks/index.yaml and the progress session to progress/index.yaml"

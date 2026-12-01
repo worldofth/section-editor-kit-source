@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapts general.md for an asset-bundling task: fetch a pinned Picsum demo image set (deterministic /id/{id}/{w}/{h}.jpg URLs) into a shared spec-level fixtures dir (.context/praxis/specs/starterkit-themes/assets/demo-images/) and record a manifest.yaml mapping each file to its source URL, dimensions, and showcase role. The set covers the showcase's image needs: hero backdrop, six-image project gallery (block 3), testimonial portrait (block 4), team headshots (block 5), plus any other image/gallery usages the vocabulary names. Phases 5/6 copy these into each theme; Phase 7's importer sideloads them."
+    - "Determinism is the contract (spec assumption A4 / research §4): Picsum /id/{id}/... URLs are pinned so re-fetching yields byte-stable images. The generator records the exact URL per file so the set is reproducible."
+    - "Network-fetch risk: if the generator's sandbox cannot reach picsum.photos to curl the images, that is a BLOCKER to surface (out-of-scope-validation), not a silent skip or a fabricated set. The prompt directs the generator to flag it rather than invent placeholder binaries."
+    - "Evaluator uses prompt-markdown-only.md (validations: []). Phase S verifies the files exist, are valid JPEGs, and the manifest records deterministic URLs; Phase Po skipped (spec-internal shared fixtures, not a portable artefact); no Phase C/A. committed-binary-fixture-redaction-discipline is low-risk here (public Picsum stock photos, no credentials) but the evaluator confirms no non-image files slipped in."
+    - "Documentation uses standard.md — mechanical pinning/bundling, no design departure. Commit type chore (fixtures/assets)."

@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Phase-review prompt preserves the three-section spine verbatim (Code Findings / Lesson Recommendations / Template Catalogue Recommendations) and layers four Phase 1-specific verifications as a `## Phase 1-Specific Analyses` appendix block after Section 3, before the final Recommendation: Appendix A (Dispatch Surface Conformance — bcf-1-1's SKILL + routes.md); Appendix B (Category Templates + Init Registry Cross-Consistency — bcf-1-2 and bcf-1-3's File 1 framework registry must agree on the 24 framework ids across the three categories); Appendix C (Cross-Source Schema Parity Verification — bcf-1-3's File 2 session-template YAML appendix schema vs the spec's Data Models / Session artefact section); Appendix D (Acceptance Criteria Closure for AC2 routes catalogue, AC3 pre-init refusal, AC9 question corpus seeded with 24 entries)."
+    - "Human-decision prompt is structurally unchanged from the template — three decision gates (code findings, lessons, template catalogue) presented sequentially. No closure-phase sidebar (this is a phase review, not a full-spec review)."
+    - "Review-fix prompt is structurally unchanged from the template — generic remediation flow honouring human-decision scoping. Honours the recorded decisions rather than re-running the dialogue."
+    - "Documentation prompt adapts review.md to capture Phase 1 closure (mark bcf-1-review passed; advance current_phase to 2; set next_task to bcf-2-1; walk Assumption Validation Log rows A1 / A2 / A10 noting Phase 1's structural supporting evidence without advancing the rows from Pending)."

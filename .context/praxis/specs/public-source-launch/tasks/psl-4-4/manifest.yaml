@@ -1,0 +1,24 @@
+task_id: psl-4-4
+created_from:
+  base: templates/base/irreversible-operation-pipeline.yaml
+  steps:
+    generator: templates/generator/node-build-script.md
+    evaluator: templates/evaluator/prompt.md
+    execute: "(main-thread type: human execute gate, rule (f) of the base; record per templates/handoff/runbook-result.md; shape from psl-3-6's execute prompt)"
+    verify: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Fourth composition of the irreversible-operation pipeline (ms-8-2, gl-7-2, psl-3-6, now psl-4-4): the first push of a new public repo. Worked provenance: tasks/psl-3-6/ (rehearse-release.sh, execute and verify prompts) and archive/go-live/tasks/gl-7-2/ (first push to an empty public repo)."
+    - "Runbook is the chapter (rule (b)): operations/accounts.md Block J2 then operations/publish-source.md Blocks A to F, both written by psl-4-3 (maker decision 2026-11-27 moved J2 from this task to psl-4-3). The generator writes no chapter text and no code; a needed script or chapter fix stops with decision: needed (an inserted sibling task)."
+    - "Rehearsal (handoffs/rehearse-publish.sh): Blocks C and D's first-run branch in an asserted scratch working copy (git init -b main, throwaway unsigned identity), the publish mode re-running every gate, add -A with the !! and tracked-count checks, a commit, an idempotent second publish, presence and absence checks; prints identity-independent values (files, tree hash, git tree, tracked, executables, dist_equal, privacy and dangling totals) plus rehearsal_head and the remote's state as found."
+    - "Snapshot-sensitivity rule written into every step: the export includes this spec's tracked records, so the values hold only for the evaluator's e_head; the handoffs are not committed before Block D, and a blocked record commit forces a re-rehearsal on resume (rule (a))."
+    - "Rule (d) mapped: tracked-set and ignore parity (the export's own gate plus the add -A checks), scratch-clean; two-artefact parity and the repeat-release checks recorded as not applicable to a first push of one artefact (they apply to psl-6-5's closure re-export)."
+    - "Execute gate: decisions execute | blocked | abort; comparisons after Block B and Block D, both before the push; block files and logs in build/release-run/psl-4-4/ (rule (f), psl-3-review Rec 5); maker-run fences as one bash <file> line."
+    - "Verifier (rule (g)): the API (public, features off, one parentless commit, noreply-only, verified recorded), ls-remote (main only, no tags), a fresh clone whose tree, tracked and executable counts equal the rehearsal's, presence and absence checks (plan's list), the export's privacy scan re-run in process over the clone, a self-match-proof shape sweep, and an a5_privacy line for the A5 flip. A published defect closes the task failed with a new-snapshot forward fix; an exposed value is fail/stop-no-commit."
+    - "Documentation: standard.md (runtime switch over generator and execute records), Step 3f for both chapters (publish-source.md stays unproven until psl-6-5 runs the re-export branch and marks it proven; unrun_blocks per the record), A5 flipped (expected Refined with the scan's two limits: unlisted values and text in pixels), A2/A6 confirmed terminal, notes to psl-5-2 and psl-6-5, release-pipeline.md's source-export branch."
+    - "Lessons widened at authoring: pipefail-early-exit-reader (the rehearsal and verify fences) and runbook-corrections-follow-the-record (documentation applies the record's corrections), as at psl-3-6."
+    - "Validations: [export-source] (plan)."
+    - "Models: generator, evaluator and verify sonnet; documentation sonnet (register work)."
+    - "Context delivery: Mode B (empty context[]); the chapters, predecessor records and psl-3-6's provenance are read at runtime."
+    - "Round-1 fixes (task-creation-review-1.md, maker: fix all until APPROVE, 2026-11-27): H6 key-presence reads use cut -d: -f1,2; H10 the tracked handoffs/index.yaml is expected modified (warned, never staged before Block D; the publish mode refuses only staged bytes); M3 the verifier re-scans the clone with --privacy-scan; L8 absolute chapter paths in dispatched steps."
+    - "Round-2 fixes (task-creation-review-2.md, maker: fix all until APPROVE): R2-L7 the expected dry-run warning named as psl-4-1 defines it (the dirty-tree WARNING naming only handoffs/index.yaml)."

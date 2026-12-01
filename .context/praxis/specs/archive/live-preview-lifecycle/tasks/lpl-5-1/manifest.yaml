@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "generator/general.md reshaped as a documentation-authoring brief: the deliverables are product docs (theme-author guide), a README section, two diagram refreshes, and spec.md closure edits — no code; the coding disciplines that don't apply (composer, npm-install, Playwright authoring, schema pipeline) are stripped and a truthfulness pin (every claim traced to shipped code / Phase 3-4 handoffs) substitutes"
+    - "evaluator base is prompt-markdown-only.md despite validations [lint] (non-empty): the deliverable is markdown-only and the variant's Phase S/P/A/Q set is the substance; the single lint gate is composed on top as Phase 0 (Mechanical), a documented override of the variant's empty-validations precondition rather than adopting the full standard evaluator whose suite would be vacuous here"
+    - "Phase A (two-pass acceptance audit) runs per the prescribed two-pass-acceptance-audit lesson; Pass 2 verifies documented signatures/events/ordering against shipped code (app.js, preview.ts, PreviewController.php, blade partials), not just against the handoff"
+    - "Static context generator/predecessor-output.md distills the shipped lifecycle API surface from lpl-3-1/lpl-4-1 handoffs verbatim plus the Phase 4 review's L1/L2 documentation obligations and the wce->sek rename-sweep table for the diagram refresh"
+    - "documentation/deviation.md chosen over standard.md: the guide/diagram authoring carries prose latitude and the handoffs-win-over-spec adjudication may surface deviations; diagrams array is non-empty so the diagram-disposition step verifies both preview diagrams flipped to status: current"

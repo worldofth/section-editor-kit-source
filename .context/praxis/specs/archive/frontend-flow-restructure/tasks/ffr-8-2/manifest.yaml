@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/praxis-route-update.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts praxis-route-update.md's targeted-edit discipline (sections-to-touch / sections-not-to-touch, surgical-diff scope-containment, predecessor runtime-read of ffr-8-1) for a narrow touch-up. Surface is small enough that the anchor set is inline in the prompt body; a single static context file (generator/sections-to-touch.md) carries the scope discipline. No companion anchors file (unlike ffr-8-1)."
+    - "NO frontmatter override: sitemap's nature is unchanged (whole-site IA authorship). name / description / argument-hint / user-invocable / model / effort and all trigger phrases preserved verbatim per praxis-route-update.md's default no-frontmatter-change rule."
+    - "Bundled stale-ref fix approved at task creation: the sitemap Pre-init Refusal recovery text names the retired flat 'wireframes/ and library/' directories that ffr-7-1 replaced with the pages/sections/elements altitude collection folders. This altitude-structure drift lives in sitemap's OWN file and is squarely part of 'reconcile sitemap to the new altitude structure', so it is fixed in-scope and recorded as a pre-approved deviation. The stale init-entry in routes.md (line ~15) is OUT of scope (different file) and is surfaced as a COORDINATION-NOTE for Phase 9 reconciliation, not fixed here."
+    - "Evaluator uses prompt-markdown-only.md (validations []). No Phase 0 mechanical guard — pure markdown, touches no real code/scripts. Phase Po skipped (praxis-framework content). Load-bearing Q checks: page-id -> pages/{page}/ keying present in Element 4 and consistent with the altitude vocabulary + the ffr-8-1 library read-location; the stale wireframes/library ref reconciled; page stays the load-bearing downstream cross-reference key; frontmatter verbatim."
+    - "Documentation uses deviation.md: records the bundled stale-ref fix and any page-id-keying language the plan left unlocked as pre-approved latitude; records the explicit 'no AVL row closes this phase' disposition (A5 is closed by ffr-8-1, not this task)."

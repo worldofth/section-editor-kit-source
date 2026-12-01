@@ -1,0 +1,24 @@
+preview: true
+fields:
+  - label: Section Content
+    handle: content
+    type: sections
+    sections:
+      - kitchen-sink-free
+      - kitchen-sink-premium
+      - migrations-top-of-page-test
+  - label: Migrated Field
+    handle: newHandle
+    type: text
+    description: Target field for migration tests (ifm-3-2)
+  - label: Mass Migrated Field
+    handle: massNewHandle
+    type: text
+    description: Target field for mass-migration REST tests (ifm-7.6-1)
+migrations:
+  - from: ifm_migrate_ok
+    to: newHandle
+  - from: ifm_migrate_fail
+    to: nonexistent_path
+  - from: ifm_mass_migrate_ok
+    to: massNewHandle

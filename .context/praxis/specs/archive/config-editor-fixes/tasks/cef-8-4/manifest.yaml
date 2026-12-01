@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/audit.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts audit.md for a verification-pass shape mirroring cef-7-7's successful pattern. Deliverable is arc-b-verification.md recording per-field verdicts against the cef-7-7 baseline. No-fix discipline for surfaced bugs (cef-8-5+ seeding). Paired verification-procedure.md runbook walks the author-page → populate-fields → save → render → DOM-verify sequence. Preserved audit.md's scope-containment + restore-fixtures-on-exit discipline."
+    - "Generator prompt explicitly compares cef-8-4 verdicts against cef-7-7's baseline (the Arc-A verification pass). A field that passed in cef-7-7 but failed in cef-8-4 is an Arc-B-specific regression (authoring through the UI produced a YAML shape the content-edit path rejects). The prompt flags these as the most important findings — they are the exact bugs the spec was created to catch."
+    - "Evaluator adapts prompt.md with scope-containment + deliverable-completeness + verdict-accuracy-vs-cef-7-7 sub-phases. validations: [browser] only. Phase 1 mechanical is skipped. Phase 2 browser can include a re-run of 1-2 failing fields for cross-verification."
+    - "Documentation uses deviation.md because verification tasks surface findings that inform cef-8-5+ scoping. Session includes headline counts, Arc-B-specific regressions, and aggregate complexity estimate for cef-8-5+."
+    - "Fixture-isolation applies: the page created for testing is trashed at the end (per cef-7-7 precedent); the Arc-B YAML kitchen-sink-arc-b.yaml is read-only for this task (cef-8-3 authored it; cef-8-4 must not mutate it via any test-bed save). If cef-8-4 needs a mutable YAML for some reason, strategy is scratch-copy."

@@ -1,0 +1,9 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapted for spec lifecycle housekeeping — YAML metadata moves only, no source code"
+    - "Evaluator stripped to empty validations — no code changes to validate"

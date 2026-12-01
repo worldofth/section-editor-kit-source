@@ -1,0 +1,9 @@
+preview: true
+previewDebounce: 500
+fields:
+  - label: Page Sections
+    handle: content
+    type: sections
+    sections:
+      - sek-hero
+      - sek-feature-highlights

@@ -1,0 +1,37 @@
+task_id: ds-9.5-6
+title: "Screenshot wiring — dev track + reference + premium; embed config-editor / field-types / field-types-catalogue / render-pipeline / global-sections / mass-migration / usage-list shots with explanatory prose, reconcile the stale field-ux consumedBy onto field-types-catalogue, and update consumedBy as wiring lands"
+phase: 9.5
+
+pipeline:
+  - step: generator
+    optional: false
+    model: sonnet
+    prompt: generator/prompt.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    optional: false
+    model: sonnet
+    prompt: evaluator/prompt.md
+    context: []
+    dynamic:
+      handoffs: from:generator
+    handoff: handoffs/evaluator-result.md
+
+  - step: documentation
+    optional: false
+    model: haiku
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

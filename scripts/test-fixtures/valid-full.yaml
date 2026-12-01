@@ -1,0 +1,99 @@
+label: Full Feature Section
+handle: full_feature
+templatePath: sections.full_feature
+category: examples
+icon: layout
+fields:
+  # Text field with validation
+  - label: Heading
+    handle: heading
+    type: text
+    description: Main heading for this section
+    validation:
+      - type: required
+        message: Heading is required
+
+  # Select field with options
+  - label: Layout Style
+    handle: layoutStyle
+    type: select
+    description: Choose how content is arranged
+    options:
+      options:
+        - label: Single Column
+          value: single
+        - label: Two Columns
+          value: two-col
+
+  # Field with showWhen
+  - label: Column Gap
+    handle: columnGap
+    type: number
+    description: Gap between columns in pixels
+    showWhen:
+      field: layoutStyle
+      value: two-col
+
+  # Field with adornment
+  - label: Price
+    handle: price
+    type: number
+    description: Product price
+    adornment:
+      pre:
+        icon: pound-sterling
+      post:
+        text: GBP
+
+  # Tabs field with tab sub-fields
+  - label: Settings
+    handle: settings
+    type: tabs
+    options:
+      showTitle: false
+    fields:
+      - label: Content
+        handle: content
+        type: tab
+        fields:
+          - label: Body Text
+            handle: bodyText
+            type: textarea
+      - label: Appearance
+        handle: appearance
+        type: tab
+        fields:
+          - label: Background Color
+            handle: bgColor
+            type: color
+
+  # Repeater field with sub-fields
+  - label: Links
+    handle: links
+    type: repeater
+    options:
+      maxEntries: 5
+    fields:
+      - label: Link Text
+        handle: linkText
+        type: text
+      - label: Link URL
+        handle: linkUrl
+        type: url
+
+  # Children field with sections
+  - label: Items
+    handle: items
+    type: children
+    multiple: true
+    sections:
+      - label: Card
+        handle: card
+        category: content
+        fields:
+          - label: Card Title
+            handle: cardTitle
+            type: text
+          - label: Card Link
+            handle: cardLink
+            type: url

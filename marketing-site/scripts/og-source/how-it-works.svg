@@ -1,0 +1,12 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <!-- How it works (/how-it-works) OG share card — ms-7-2. Same
+       template/colour contract as home.svg (see that file's header
+       comment); only the eyebrow/title/subtitle copy differs. -->
+  <rect width="1200" height="630" fill="#1B3629"/>
+  <text x="80" y="176" font-family="Manrope" font-weight="700" font-size="28" letter-spacing="4" fill="#CBEAD7">HOW IT WORKS</text>
+  <rect x="80" y="202" width="40" height="3" fill="#486455"/>
+  <text x="78" y="326" font-family="Bitter" font-weight="700" font-size="66" fill="#F4F0E9">Four properties, one decision</text>
+  <text x="80" y="402" font-family="Manrope" font-weight="400" font-size="29" fill="#CEC5B6">Config in version control. Schema evolves safely.</text>
+  <rect x="1082" y="566" width="16" height="16" rx="3" fill="#486455"/>
+  <text x="1120" y="580" font-family="Manrope" font-weight="800" font-size="32" letter-spacing="1" fill="#F4F0E9" text-anchor="end">SEK</text>
+</svg>

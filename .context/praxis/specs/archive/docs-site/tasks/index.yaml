@@ -1,0 +1,967 @@
+spec: docs-site
+created: 2026-09-11T00:00:00Z
+current_phase: 999
+next_task: null
+
+meta:
+  total_tasks: 45
+  phases:
+    - phase: 1
+      title: Scaffold + skin + deploy
+    - phase: 2
+      title: IA + navigation shell
+    - phase: 3
+      title: Field-types reference generator
+    - phase: 4
+      title: Screenshot manifest + capture
+    - phase: 5
+      title: Content — Getting Started + Core Concepts
+    - phase: 6
+      title: Content — Defining Sections (dev track)
+    - phase: 7
+      title: Content — Editing (editor track)
+    - phase: 8
+      title: Content — Schema Evolution + Reference
+    - phase: 9
+      title: Changelog + consistency + deploy
+    - phase: 9.5
+      title: Post-review content completion — home page, images, CLI packaging, code tabs, scope hygiene
+    - phase: 10
+      title: Post-review remediation — opt-in fix, global-sections depth, image UX, CLI + REST cleanup
+    - phase: 11
+      title: Post-closure content polish — dedupe redundant render image, expand Mass Migration examples
+    - phase: 999
+      title: Review & closure
+  rules:
+    - Avoid deleting or editing tests without understanding their purpose
+    - Do not mark passes without actually running validation
+    - Update status immediately after completing task
+    - When reality pushes back, explore before correcting
+    - Tasks can be restructured if learning reveals better approach
+    - docs-build and docs-test tokens resolve to `cd docs-site && npm run build|test`; ds-1-1 registers them in commands.json
+  deviation_tracking:
+    expected_per_10_tasks: 4
+    current_count: 3
+    tasks_with_deviations: [ds-3-1, ds-4-2, ds-6-1]
+
+tasks:
+  - id: ds-1-1
+    title: Scaffold docs-site/ as an isolated Astro + Starlight sub-package (own package.json/vitest, Starlight version-aligned vs astro@6.4.8, root docs:build/docs:test delegates + commands.json tokens)
+    phase: 1
+    default_model: sonnet
+    complexity: 2hr
+    status: passed
+    dependencies: []
+    validations: [docs-build, docs-test]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [astro-underscore-prefix-excludes-pages-routing]
+    deviations:
+      - description: "Version Gate A5 resolved to isolated Astro (astro@7.3.2 / @astrojs/starlight@0.42.0), not aligned to root's astro@6.4.8; peer-dependency gap is acceptable because docs-site is isolated."
+        pre_approved: true
+        budget_counted: false
+        notes: "A5 explicitly anticipated this branch per task's own Version Gate instructions. Starlight's peer range (^7.2.10) excludes root's astro@6.4.8; docs-site carries isolated node_modules, zero root package.json changes."
+    folder: tasks/ds-1-1/
+
+  - id: ds-1-2
+    title: Brand skin — import the committed tokens.generated.css and map Starlight --sl-* onto --sek-*
+    phase: 1
+    default_model: sonnet
+    complexity: 2hr
+    status: passed
+    dependencies: [ds-1-1]
+    validations: [docs-build]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+    folder: tasks/ds-1-2/
+
+  - id: ds-1-3
+    title: Netlify deploy pipeline (netlify.toml, base dir, build command, placeholder subdomain; custom domain deferred)
+    phase: 1
+    default_model: sonnet
+    complexity: 1hr
+    status: passed
+    dependencies: [ds-1-1]
+    validations: [docs-build]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+    folder: tasks/ds-1-3/
+
+  - id: ds-1-review
+    title: Phase 1 review (scaffold + skin + deploy)
+    phase: 1
+    default_model: opus
+    complexity: 1hr
+    status: passed
+    dependencies: [ds-1-1, ds-1-2, ds-1-3]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [test-failures-never-out-of-scope, verify-framework-specifics-against-installed-source]
+    deviations: []
+    folder: tasks/ds-1-review/
+
+  - id: ds-2-1
+    title: Starlight sidebar for the 7-part spine with the dev/editor fork, plus stub pages for every part
+    phase: 2
+    default_model: sonnet
+    complexity: 2hr
+    status: passed
+    dependencies: [ds-1-1]
+    validations: [docs-build]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [astro-underscore-prefix-excludes-pages-routing]
+    deviations: []
+    folder: tasks/ds-2-1/
+
+  - id: ds-2-2
+    title: Reusable Premium badge/aside component (product-tier label only)
+    phase: 2
+    default_model: sonnet
+    complexity: 1hr
+    status: passed
+    dependencies: [ds-1-1]
+    validations: [docs-build]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+    folder: tasks/ds-2-2/
+
+  - id: ds-2-review
+    title: Phase 2 review (IA + navigation shell)
+    phase: 2
+    default_model: opus
+    complexity: 1hr
+    status: passed
+    dependencies: [ds-2-1, ds-2-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+    folder: tasks/ds-2-review/
+
+  - id: ds-3-1
+    title: Field-reference generator — Astro integration wrapping a pure unit-tested module reading section.schema.json (oneOf), walking arms minus BaseFieldConfig, handling non-options props, premium allowlist for global-section, emitting _generated MDX; plus a freshness check
+    phase: 3
+    default_model: opus
+    complexity: 4hr
+    status: passed
+    dependencies: [ds-1-1]
+    validations: [docs-build, docs-test]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [schema-generation-invariant, enumerate-then-reconcile-for-completeness-contracts]
+    deviations:
+      - description: "Integration hook: verified `astro:config:setup` against installed source, confirmed it fires on `dev|build|preview|sync`; this is the correct single hook for dual-mode emission of field-type fragments."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The prompt left the exact hook to verification. Generator verified against docs-site/node_modules/astro/dist/types/public/integrations.d.ts (lines 316–331), confirmed the hook receives logger, addWatchFile, and runs on all commands. A green build log confirmed emission: `[sek-field-reference] emitted 43 field-type fragment(s)`."
+      - description: "Completeness correction: static context claimed `null` as a field type and `tab` not top-level; live schema shows the bare-`$ref` arm (index 20) resolves to TabFieldConfig with type.const='tab'. The 43rd distinct type, yielding zero symmetric difference vs ALL_KNOWN_FIELD_TYPES."
+        pre_approved: false
+        budget_counted: false
+        notes: "Research finding that corrected upstream assumptions. Live schema is authoritative per spec doctrine; this is not a scope expansion but a completeness verification that revealed the static snapshot was wrong."
+      - description: "Added two package.json scripts (`generate:field-reference`, `check:field-reference`) so the do-not-edit header and freshness-check message reference runnable, actionable commands."
+        pre_approved: true
+        budget_counted: false
+        rationale: "In-scope wiring. The scripts wire the do-not-edit header's regenerate message and the freshness check's recovery message to real commands that users can run. Not a scope expansion — makes the deliverable actionable."
+      - description: "Type-check infrastructure fix (iteration 2): six TS7053 implicit-'any' index errors in generate.test.ts hidden by vitest's lack of type-checking. Fixed by adding JSDoc `@returns {Record<string, string>}` to `computeFragments` and `generateFromSchema` in generate.mjs, AND added @astrojs/check + typescript devDependencies + type-check script to docs-site to stand up reproducible first-class type-check gate."
+        pre_approved: false
+        budget_counted: true
+        rationale: "Validation failure deviation. Evaluator identified red type surface that iteration-1's self-check missed because vitest does not type-check. Per load-bearing project rule (test-failures-never-out-of-scope, weight 5), type-check failures are never out-of-scope. Fix applied at source (JSDoc) AND infrastructure stood up so the gate can never again hide behind an out-of-band surface. Validates assumption A1."
+    folder: tasks/ds-3-1/
+
+  - id: ds-3-2
+    title: Field-type page template that includes a generated fragment under hand prose (include-mechanism spike + one worked page)
+    phase: 3
+    default_model: sonnet
+    complexity: 2hr
+    status: passed
+    dependencies: [ds-3-1, ds-2-1]
+    validations: [docs-build]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations:
+      - description: "Include-mechanism resolution — component import of generated MDX, not content-collection reference. The spike resolved the MDX-include unknown by verifying that component imports work for `.mdx` files anywhere in the project, independent of the docs content collection's glob scope. The fragments live outside the `docs` collection's `src/content/docs/**` glob, making a content-collection reference architecturally unavailable."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The plan anticipated a spike would settle this. This is not a preference but a structural necessity. Component-import mechanism works because @astrojs/starlight transitively includes @astrojs/mdx (v8.0.1, confirmed in installed node_modules), supporting plain ESM imports of .mdx files anywhere in the project — the same mechanism ds-2-2 proved for .astro components."
+      - description: "Slug/sidebar decision — option (b), unlinked standalone page at the plan's named path, deliberately not wired into astro.config.mjs sidebar. Mirrors ds-2-2 precedent. Keeps diff single-purpose (net-new file only, zero edits to existing stubs) and gives ds-6-1/ds-8-1 a live buildable reference they can read, copy, and either promote or delete once the pattern is active."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The task prompt's Slug/sidebar decision section explicitly sanctions either option a or b. Rationale for b: editing the stub would create merge surface for ds-6-1; option b defers incorporation to that phase."
+      - description: "Include-recipe authored as visible Markdown prose, not JSX comment block. First attempt broke the build (mdx-jsx:unexpected-character) because the recipe needed to describe the fragment's JSX-comment delimiter as an example, and quoting {/* ... */} inside the outer comment closed the outer comment early. Rewrote as normal Markdown section (headings + fenced code sample)."
+        pre_approved: false
+        budget_counted: false
+        notes: "Bug-avoidance fix within the deliverable, not a scope expansion. Visible prose is also a quality improvement — content authors will read rendered preview, not raw source."
+      - description: "No friction with ds-3-1 output — extension and fragment shape matched exactly. ds-3-1 emits .mdx (verified by reading live _generated/select.mdx), and component-import mechanism requires exactly that extension. Had it emitted .md, the do-not-edit header would leak literally (plain Markdown has no JSX-comment suppression)."
+        pre_approved: true
+        budget_counted: false
+    folder: tasks/ds-3-2/
+
+  - id: ds-3-review
+    title: Phase 3 review (field-types reference generator)
+    phase: 3
+    default_model: opus
+    complexity: 1hr
+    status: passed
+    dependencies: [ds-3-1, ds-3-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+    folder: tasks/ds-3-review/
+
+  - id: ds-4-1
+    title: Screenshot manifest schema + reproducible-recipe doc
+    phase: 4
+    default_model: sonnet
+    complexity: 1hr
+    status: passed
+    dependencies: [ds-1-1]
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+    folder: tasks/ds-4-1/
+
+  - id: ds-4-2
+    title: First capture pass against both showcase stacks (agent-browser, reduced-motion first, absolute paths)
+    phase: 4
+    default_model: sonnet
+    complexity: 4hr
+    status: passed
+    dependencies: [ds-4-1]
+    validations: [browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [live-user-reproductions-belong-to-agent-browser-not-playwright]
+    deviations:
+      - description: "Data gap — premium usage index records nothing. The usage-detection surfaces (premium-section-usage-list and premium-mass-migration-admin) were captured correctly but carry an empty data region. GET /wp-json/sek/v1/usage/sections-ranked returns {\"sections\":[]} despite rebuild returning 200 and complete:true. The seeded showcase's post _sek_data carries no usage-rankable sections."
+        pre_approved: false
+        budget_counted: true
+        notes: "Runtime finding. Captured surfaces are usable as empty-state first-pass images; populated-data states deferred to top-up pass. Usage-detection format may not match showcase data structure — worth follow-up investigation."
+      - description: "Deferred — editor-inactive-fields-panel. The seeded demo has no orphaned/lost values in the page editor, so the Inactive Fields panel never appears. Manufacturing orphaned values would require committed section-config fixture edit (disallowed per fixture-isolation lesson) or defeating JSON validation (attempted; React reverted)."
+        pre_approved: true
+        budget_counted: false
+        notes: "Deferral sanctioned by task's Deferred-shots clause. Later pass needs importer to seed section with deliberately orphaned value, or dedicated test-fixture showcase."
+      - description: "Deferred — premium-global-sections-list. The Global Sections admin page is not available in the current seeded premium showcase: does not appear in Config Editor submenu; its URL returns HTTP-level 'Sorry, you are not allowed to access this page.' error. Error-page PNG deleted, not left as misleading shot."
+        pre_approved: true
+        budget_counted: false
+        notes: "Deferral sanctioned by task's Deferred-shots clause. Later pass needs premium showcase seeded so Global Sections list page is reachable and populated."
+    folder: tasks/ds-4-2/
+
+  - id: ds-4-review
+    title: Phase 4 review (screenshot manifest + capture)
+    phase: 4
+    default_model: opus
+    complexity: 1hr
+    status: passed
+    dependencies: [ds-4-1, ds-4-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [capture-evidence-verified-not-re-run-for-asset-gates]
+    deviations: []
+    folder: tasks/ds-4-review/
+
+  - id: ds-5-1
+    title: Content — Getting Started + Core Concepts; getting-started walkthrough validated live against starterkit-classic (fixture reverted)
+    phase: 5
+    default_model: sonnet
+    complexity: 4hr
+    status: passed
+    dependencies: [ds-2-1]
+    validations: [docs-build, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [fixture-isolation-for-round-trip-tests, live-user-reproductions-belong-to-agent-browser-not-playwright, test-failures-never-out-of-scope, spec-assumption-verification]
+    deviations: []
+    folder: tasks/ds-5-1/
+
+  - id: ds-5-review
+    title: Phase 5 review (Getting Started + Core Concepts)
+    phase: 5
+    default_model: opus
+    complexity: 1hr
+    status: passed
+    dependencies: [ds-5-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [review-fix-all-scope, fixture-isolation-for-round-trip-tests, live-user-reproductions-belong-to-agent-browser-not-playwright, test-failures-never-out-of-scope]
+    deviations: []
+    folder: tasks/ds-5-review/
+
+  - id: ds-6-1
+    title: Content — Defining Sections (dev track) incl. field-type pages wrapping generated tables, render pipeline, .sek.yml, global-sections authoring (Premium), CLI, Config Editor admin UI
+    phase: 6
+    default_model: sonnet
+    complexity: 8hr
+    status: passed
+    dependencies: [ds-2-1, ds-3-1]
+    validations: [docs-build]
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [schema-generation-invariant, spec-assumption-verification, test-failures-never-out-of-scope]
+    deviations:
+      - description: "Research finding corrected upstream assumption about base field properties: task prompt and dev-track-sources.md pointed at `COMMON_OPTION_HANDLES` in FieldRenderer.tsx; live generator code (generate.mjs `deriveBaseProperties()`) computes base-property set from schema via ≥90%-of-arms frequency threshold, yielding {adornment, description, handle, label, showWhen, triggersPreviewRefresh, type, validation}. Generator's own doc comment warns against the FieldRenderer.tsx source ('those are editor-FORM handles, not schema property names'). Content page uses correct schema-derived base-property set."
+        pre_approved: false
+        budget_counted: true
+        notes: "Research task verification corrected the upstream prompt's pointer drift. Schema is authoritative per spec doctrine; the live generator is the source of truth."
+      - description: "Iteration 2 fix: config-editor.mdx exposed internal `global.yaml`-gating mechanism for Global Sections submenu, violating Premium tier-label discipline (badge answers only 'free or premium', never build-flag/feature-flag/cross-plugin gating mechanics). Evaluator finding in iteration 1. Generator removed gating clause from Global Sections bullet in iteration 2; ran confirmatory grep across all seven pages per evaluator suggestion; only instance was the already-identified one. Build re-verified clean."
+        pre_approved: false
+        budget_counted: false
+        notes: "Iteration fix, not a scope expansion. Evaluator requirement that landed cleanly in iteration 2."
+    folder: tasks/ds-6-1/
+
+  - id: ds-6-review
+    title: Phase 6 review (Defining Sections dev track)
+    phase: 6
+    default_model: opus
+    complexity: 1hr
+    status: passed
+    dependencies: [ds-6-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+    folder: tasks/ds-6-review/
+
+  - id: ds-7-1
+    title: Content — Editing (editor track) — composing pages, editing values + conditional visibility, undo/redo + source view + clipboard, lost values, live preview
+    phase: 7
+    default_model: sonnet
+    complexity: 4hr
+    status: passed
+    dependencies: [ds-2-1, ds-4-2]
+    validations: [docs-build]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [spec-assumption-verification, test-failures-never-out-of-scope]
+    deviations:
+      - description: "Prose-only / deferred screenshot wiring (expected, per prompt). All five pages are prose with no embedded images, per the hard rule. Editor-track screenshot wiring and the deferred editor-inactive-fields-panel shot remain carried forward to ds-9-1 per explicit instruction."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The prompt's hard rule mandates prose-only pages. The screenshot carry-forward (editor-track wiring + deferred editor-inactive-fields-panel shot) was explicitly pre-approved at task creation as the convention established by ds-5-1/ds-6-1 (no content page embeds screenshots). This is not a runtime divergence — the generator followed the approved convention as written."
+    folder: tasks/ds-7-1/
+
+  - id: ds-7-review
+    title: Phase 7 review (Editing editor track)
+    phase: 7
+    default_model: opus
+    complexity: 1hr
+    status: passed
+    dependencies: [ds-7-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+    folder: tasks/ds-7-review/
+
+  - id: ds-8-1
+    title: Content — Schema Evolution + Reference — safe config change, migration + dotted-path scheme, reconciliation in depth, Mass Migration (Premium), configuration reference, generated catalogue, JSON-Schema notes, .sek.yml reference, CLI reference, REST endpoints (free + premium badged)
+    phase: 8
+    default_model: sonnet
+    complexity: 4hr
+    status: passed
+    dependencies: [ds-2-1, ds-3-1]
+    validations: [docs-build]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [spec-assumption-verification, enumerate-then-reconcile-for-completeness-contracts, test-failures-never-out-of-scope]
+    deviations: []
+    folder: tasks/ds-8-1/
+
+  - id: ds-8-review
+    title: Phase 8 review (Schema Evolution + Reference)
+    phase: 8
+    default_model: opus
+    complexity: 1hr
+    status: passed
+    dependencies: [ds-8-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+    folder: tasks/ds-8-review/
+
+  - id: ds-9-1
+    title: Changelog page (hand-curated) + badging/consistency sweep across all parts + production deploy verification
+    phase: 9
+    default_model: sonnet
+    complexity: 2hr
+    status: passed
+    dependencies: [ds-5-1, ds-6-1, ds-7-1, ds-8-1]
+    validations: [docs-build, browser]
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [spec-assumption-verification, enumerate-then-reconcile-for-completeness-contracts, test-failures-never-out-of-scope]
+    deviations: []
+    folder: tasks/ds-9-1/
+
+  - id: ds-9-review
+    title: Phase 9 review (changelog + consistency + deploy)
+    phase: 9
+    default_model: opus
+    complexity: 1hr
+    status: passed
+    dependencies: [ds-9-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [enumerate-then-reconcile-for-completeness-contracts]
+    deviations: []
+    folder: tasks/ds-9-review/
+
+  - id: ds-9.5-1
+    title: CLI packaging + invocation docs — add a repo-root npm script so the project-specific sek CLI runs via `npm run` (and documented inline `node` invocation), explicitly NOT installed to bin/PATH; rewrite defining-sections/cli.mdx + reference/cli.mdx to drop the bare-`sek` global-binary framing and the build:cli/test:cli + bundled-path dev-tooling leaks, and document the cwd→.sek.yml theme resolution
+    phase: 9.5
+    default_model: sonnet
+    complexity: 2hr
+    status: passed
+    dependencies: []
+    validations: [docs-build]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [spec-assumption-verification, test-failures-never-out-of-scope]
+    deviations:
+      - description: "Bare-`sek` global-binary framing corrected to `npm run sek -- <command>` (for help only, from repo root) and inline `node cli/bin.js <command>` (primary form, from theme directory). Rewrote both CLI pages (defining-sections/cli.mdx, reference/cli.mdx) to drop the bare shell prompts, remove the `npm run build:cli`/`test:cli` dev-tooling block, and document the upward `.sek.yml` search behaviour from cli/lib/config.js."
+        pre_approved: true
+        budget_counted: false
+        rationale: "This is the correction the task was explicitly created to fix—an upstream assumption from the earlier content phase. The prompt's Scope section designates it pre-approved and budget-uncounted (it corrects an upstream assumption, not a runtime scope expansion). Verified against live source: cli/bin.js, cli/lib/strings.js (cliStrings.usage byte-identical to both pages' help block), and cli/lib/config.js (resolveConfig/findConfigFile walk behaviour documented exactly as implemented)."
+      - description: "npm-cwd-pinning limitation documented as a lived-verified runtime constraint on the `npm run sek --` invocation form. Upward `.sek.yml` search from pinned repo root finds no config (themes are descendants, not ancestors). Working form requires `cd` into theme and inline `node cli/bin.js <command>`. Both pages now state this plainly; `npm run sek --` is shown for `--help` only; worked examples use inline `node` form from theme directory."
+        pre_approved: true
+        budget_counted: false
+        rationale: "A research finding that corrects an upstream assumption baked into the task's own framing (the 'from the repo root' canonical form). Verified end-to-end: attempted `npm run sek -- add-section <handle>` from repo root against starterkit-classic (fails: 'Could not find .sek.yml'); then `cd site/web/app/themes/starterkit-classic && node ../../../../../cli/bin.js add-section <handle>` (succeeds, scaffolds correctly). This is not a scope expansion but a truthfulness pin correction—every invocation form must be verified against live behaviour. Per template guidance (Distinguish a research finding from a scope deviation), the correction is the task's deliverable, not a divergence from it; recorded pre-approved and budget-uncounted."
+    folder: tasks/ds-9.5-1/
+
+  - id: ds-9.5-2
+    title: Getting-started scope hygiene — remove the "Local development with Docker" section, the `make … SITE=free/premium` commands, the README-rebuild pointer and Bedrock reference-env framing from install.mdx + your-first-section.mdx; fix `site/web/app/themes/…` example paths to `wp-content/themes/…`
+    phase: 9.5
+    default_model: sonnet
+    complexity: 2hr
+    status: passed
+    dependencies: []
+    validations: [docs-build]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [spec-assumption-verification]
+    deviations: []
+    folder: tasks/ds-9.5-2/
+
+  - id: ds-9.5-3
+    title: Blade/PHP synced code tabs — introduce the Starlight <Tabs syncKey="theme-lang"> / <TabItem> pattern and convert every paired plain-PHP/Blade example (handles-and-blade.mdx, render-pipeline.mdx, your-first-section.mdx, and any others) into synced tab sets that persist the choice site-wide in localStorage
+    phase: 9.5
+    default_model: sonnet
+    complexity: 2hr
+    status: passed
+    dependencies: [ds-9.5-2]
+    validations: [docs-build, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [verify-framework-specifics-against-installed-source]
+    deviations:
+      - description: "render-pipeline.mdx no-pair finding — verified the live file carries no PHP/Blade section-template code block (prose contrast + one js lifecycle snippet only); no tabs added per task scope rule. Exhaustive enumeration (anchored + un-anchored + indented-fence sweep) confirmed zero additional PHP/Blade blocks exist anywhere in docs-site/src/content/docs/."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Finding-corrects-assumption per spec-assumption-verification. The task prompt named render-pipeline.mdx as a target; live-file read at task-creation time corrected this. The generator's enumeration independently confirmed the three-hit completeness claim despite the no-pair finding."
+      - description: "Authored Blade twin for your-first-section.mdx promo template — the page showed only PHP; the task's Step 2 instruction says 'wrap it in the same synced <Tabs> and author the missing twin.' Generator authored a faithful Blade translation following the truthfulness pin (Step 3): same structure, fields, classes, layout; only templating syntax differs. Mirrors handles-and-blade.mdx's Blade reference exactly in convention ($sekAttr unescaped, guard dropped in Blade form)."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Sanctioned at task creation per the task prompt's Step 2 instructions. Authoring per spec-assumption-verification truthfulness-pin discipline."
+    folder: tasks/ds-9.5-3/
+
+  - id: ds-9.5-4
+    title: Capture completion — seed the free showcase with an orphaned value and capture editor-inactive-fields-panel; seed the premium showcase so Global Sections is reachable+populated and capture premium-global-sections-list; seed usage-rankable sections and re-capture a populated premium-section-usage-list; re-shoot the WP_DEBUG_DISPLAY-bannered admin PNGs at production quality; update the manifest so no shot remains deferred
+    phase: 9.5
+    default_model: sonnet
+    complexity: 4hr
+    status: passed
+    dependencies: []
+    validations: [browser]
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [live-user-reproductions-belong-to-agent-browser-not-playwright, capture-evidence-verified-not-re-run-for-asset-gates, fixture-isolation-for-round-trip-tests]
+    deviations:
+      - description: "Iteration-1 evaluator returned iterate on documentation-completeness: five of six capture commands lacked verbatim `agent-browser screenshot <absolute-path>` transcripts in validation-evidence.md. Iteration-2 generator added the missing command blocks (reconstructed from session history, not re-run) and converted all 6 on-disk restatements to absolute-path form. Evaluator reconfirmed and returned pass on iteration 2."
+        pre_approved: true
+        budget_counted: false
+        notes: "Two-iteration cycle: generator (iter-1) produced all 6 PNGs + manifest + evidence; evaluator (iter-1) found documentation gap; generator (iter-2) filled in transcripts without re-runs; evaluator (iter-2) passed. Core deliverable (PNGs + manifest) unchanged; only evidence documentation improved."
+    folder: tasks/ds-9.5-4/
+
+  - id: ds-9.5-5
+    title: Screenshot wiring — editor track + getting-started + core-concepts; embed each shot named by its manifest consumedBy into the page with surrounding prose that explains what the image shows, and update consumedBy as wiring lands
+    phase: 9.5
+    default_model: sonnet
+    complexity: 4hr
+    status: passed
+    dependencies: [ds-9.5-3, ds-9.5-4]
+    validations: [docs-build, browser]
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [capture-evidence-verified-not-re-run-for-asset-gates, enumerate-then-reconcile-for-completeness-contracts, live-user-reproductions-belong-to-agent-browser-not-playwright]
+    deviations:
+      - description: "Manifest `consumedBy` reconciliation was a no-op finding — the task prompt frames Step 4 as an active reconciliation step. Running the independent enumerate-then-reconcile audit found the manifest already accurate for every shot in the task's tracks (no stale routes, no under/over-wiring). No manifest file edit was made."
+        pre_approved: true
+        budget_counted: false
+        rationale: "This finding corrects the task's implicit assumption that a reconciliation edit would be needed. The reconciliation discipline was still run in full (independent grep enumeration + row-by-row disposition table), it simply concluded no change rather than producing a diff. The audit confirmed: 13 distinct shots wired across 18 embedded (shot, page) pairs, matching the manifest's in-track consumedBy count exactly (verified via independent rg enumeration)."
+    folder: tasks/ds-9.5-5/
+
+  - id: ds-9.5-6
+    title: Screenshot wiring — dev track + reference + premium; embed config-editor / field-types / field-types-catalogue / render-pipeline / global-sections / mass-migration / usage-list shots with explanatory prose, reconcile the stale field-ux consumedBy onto field-types-catalogue, and update consumedBy as wiring lands
+    phase: 9.5
+    default_model: sonnet
+    complexity: 4hr
+    status: passed
+    dependencies: [ds-9.5-3, ds-9.5-4, ds-9.5-5]
+    validations: [docs-build, browser]
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [capture-evidence-verified-not-re-run-for-asset-gates, enumerate-then-reconcile-for-completeness-contracts]
+    deviations:
+      - description: "Stale field-ux `consumedBy` routes corrected — per the task's explicit 'Known reconciliation' section, confirmed reference/field-types/post-object, reference/field-types/wysiwyg, reference/field-types/select do not exist (live directory list of docs-site/src/content/docs/reference/ lists only 6 files, none matching) and reconciled all three onto reference/field-types-catalogue, embedding the three field-ux shots there with prose tied to each type's existing generated-options table."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Sanctioned reconciliation named explicitly in the task prompt. This is a finding-corrects-assumption shape (the three routes in the manifest never existed as live pages), not a runtime scope expansion."
+      - description: "Premium-section-usage-list wired into its pinned home — per the task's explicit 'premium-section-usage-list — currently unconsumed (pinned home)' section, wired the shot into defining-sections/config-editor.mdx (the page that already names 'Section Usage <Premium/> — a rebuild-index button and a ranked table' among its admin surfaces) and set consumedBy to [defining-sections/config-editor], per explicit prohibition of alternative routes like rest-endpoints."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Sanctioned reconciliation named explicitly in the task prompt. The pinned-home decision is pre-approved; the reconciliation is finding-corrects-assumption (consumedBy was [], now matched to its correct home)."
+    folder: tasks/ds-9.5-6/
+
+  - id: ds-9.5-7
+    title: Home landing page — replace the index.mdx stub ("Real content is authored in later docs-site tasks") with a real landing page (hero, the seven-part spine, the dev/editor fork entry points, and an install CTA)
+    phase: 9.5
+    default_model: sonnet
+    complexity: 2hr
+    status: passed
+    dependencies: []
+    validations: [docs-build]
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [spec-assumption-verification]
+    deviations:
+      - description: "Spec out-of-scope-vs-phase-9.5 tension — the v1 'Out of scope' list explicitly excluded 'a dedicated docs landing/marketing page', and this phase-9.5 task deliberately supersedes that line for a lightweight docs-home orientation page (not the marketing/conversion landing the out-of-scope line was written to exclude)."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The narrowly-scoped orientation surface (hero, fork, spine, install CTA, no pricing/persuasion copy) is materially different from a marketing landing. The phase-9.5 framework authorized this reframing at task-creation time as a sanctioned scope decision, not a runtime expansion. Recorded pre-approved and budget-uncounted because the supersession was a planned scope boundary modification at phase insertion, not a generator-discovered deviation."
+    folder: tasks/ds-9.5-7/
+
+  - id: ds-9.5-8
+    title: Source-path & build-internal scrub — across defining-sections (config-and-yaml, sek-yml, field-types) + reference (configuration, field-types-catalogue, json-schema, rest-endpoints) + schema-evolution (all), reframe internal src/scripts/main.tsx/cli/README citations as behaviour, drop the docs-self-edit ("never hand-edit _generated") notes, fix repo example paths, and remove the "verified live values" showcase-theme table; PRESERVE the genuine public API surface (REST routes, .sek.yml keys, hook/filter names, sek_text()/sek_image()/icon() helpers)
+    phase: 9.5
+    default_model: sonnet
+    complexity: 4hr
+    status: passed
+    dependencies: []
+    validations: [docs-build]
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [enumerate-then-reconcile-for-completeness-contracts, test-failures-never-out-of-scope]
+    deviations:
+      - description: "Finding-corrects-assumption: `reference/sek-yml.mdx` edited (not on original target-page list) to remove the 'Verified live values' showcase-theme table. The task prompt's disposition table explicitly names this table for removal, and a repo-wide search found it in exactly one place: this page. Page is a natural sibling of two named targets (defining-sections/sek-yml.mdx, reference/configuration.mdx, same reference pattern) and not in the explicit out-of-scope list (CLI/getting-started/core-concepts). Edit was correct: removed only the heading, table, and explanatory paragraph; no other content touched."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The target-page list omission was a bookkeeping gap, not deliberate exclusion. The disposition instruction is unambiguous about locating and removing this specific table; no other page in the repo contains it. The generator's read-all-pages discipline (per enumerate-then-reconcile-for-completeness-contracts lesson) correctly surfaced the page as the sole location and treated the omission as a scope bookkeeping gap rather than a deliberate boundary. Recording pre-approved and budget-uncounted because the edit was sanctioned by the task's own disposition instruction."
+    folder: tasks/ds-9.5-8/
+
+  - id: ds-9.5-review
+    title: Phase 9.5 review (post-review content completion)
+    phase: 9.5
+    default_model: opus
+    complexity: 1hr
+    status: passed
+    dependencies: [ds-9.5-1, ds-9.5-2, ds-9.5-3, ds-9.5-4, ds-9.5-5, ds-9.5-6, ds-9.5-7, ds-9.5-8]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+    folder: tasks/ds-9.5-review/
+
+  - id: ds-10-1
+    title: Plugin fix — gate the edit-screen takeover (remove_post_type_support, use_block_editor_for_post disable, meta-box render) on hasConfig() so an unconfigured post type keeps its native editor when no catch-all main.yaml is present; main.yaml stays valid as a deliberate apply-to-all; paired positive/negative PHPUnit regression test
+    phase: 10
+    default_model: opus
+    complexity: 4hr
+    status: passed
+    dependencies: []
+    validations: [php-test, browser]
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [negative-enqueue-assertion-discipline, config-enablement, spec-assumption-verification, test-failures-never-out-of-scope, live-user-reproductions-belong-to-agent-browser-not-playwright, fixture-isolation-for-round-trip-tests, handoff-runtime-read, agent-git-discipline]
+    deviations:
+      - description: "Empty-state reachability correction: verified against live ConfigLoader source that empty-state fires only for truly-unconfigured types (no per-type file AND no main.yaml), not 'configured types whose config assembles to zero sections'; the prompt's characterisation was inaccurate."
+        pre_approved: true
+        budget_counted: false
+        rationale: "This is a finding-corrects-assumption deviation. The generator's source-code read verified the actual gate location and conditions. The empty-state and its tests remain unchanged, correctly targeting only truly-unconfigured post types."
+      - description: "Block-editor decision extracted to MetaBox::shouldUseBlockEditor method for single config-presence source and direct unit-testability; consulsts same hasConfig() used by register() and render()."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Structural improvement satisfying single-source-of-truth principle. Eliminates risk of a second config-resolution path. Method implementation mirrors the allowed closure pattern while improving testability."
+    folder: tasks/ds-10-1/
+
+  - id: ds-10-2
+    title: Docs — make per-post-type opt-in explicit across the pages that describe it (they currently only allude to it); reconcile any prose that implies a blanket/always-on takeover
+    phase: 10
+    default_model: sonnet
+    complexity: 2hr
+    status: passed
+    dependencies: [ds-10-1]
+    validations: [docs-build]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [spec-assumption-verification, enumerate-then-reconcile-for-completeness-contracts]
+    deviations:
+      - description: "Second regex pass required to catch a line-wrapped target; completeness-contract sweep should account for line-wrap-spanning phrases."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The prompt's prescribed regex does not match install.mdx:49-51's 'The SEK editor replaces the\\n   default editor…' because the phrase spans a source line-wrap, and rg matches per physical line. The prompt explicitly named this line range as a target, so the gap was caught by the explicit-target list — but the enumeration step needed a second regex pass to independently surface it. This is a task-creation-assumption correction for future MDX-content tasks to account for line-wrap-spanning phrases rather than assuming the prose regex captures logical sentences intact."
+      - description: "Cross-references added use in-page anchors, not new headings; reused existing #post-type-configs anchor from defining-sections/sek-yml.mdx."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The task's 'additive and minimal' boundary ruled out adding new headings just to have an anchor target. All three edits link to the existing ## Post-type configs heading (Starlight's auto-generated slug #post-type-configs, confirmed present and unchanged) rather than introducing new subsections. The anchor was verified to resolve via the green Starlight build."
+    folder: tasks/ds-10-2/
+
+  - id: ds-10-3
+    title: Global sections content depth — document the global.yaml-in-theme's-post-types-folder enablement, show the global-section edit screen with at least two nested sections, and show the global-section field type in action in a page edit; includes new seeded captures
+    phase: 10
+    default_model: sonnet
+    complexity: 4hr
+    status: passed
+    dependencies: []
+    validations: [docs-build, browser]
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [spec-assumption-verification, config-enablement, fixture-isolation-for-round-trip-tests, live-user-reproductions-belong-to-agent-browser-not-playwright, capture-evidence-verified-not-re-run-for-asset-gates]
+    deviations:
+      - description: "The global-section field type has two distinct entry points in the running app; the docs' existing example only describes one. The pre-existing prose (promo-band.yaml) frames it as a field placed inside a custom section's fields list. Reading the React source surfaced a second, fully-implemented entry point: the Add Section picker's 'Global Sections' tab. Rather than silently picking whichever shape was easier to capture, added a paragraph naming both entry points and captured the actually-used one (wrapper-section via Add Section tab), which is more representative of how editors reference global sections in production."
+        pre_approved: true
+        budget_counted: false
+      - description: "Net-new documentation filling a documented gap, not a correction. The entire 'Enabling global sections in a theme' section is additive prose grounded in config-enablement source verification, recorded as a deviation for audit-trail completeness per task instruction."
+        pre_approved: true
+        budget_counted: false
+      - description: "Cosmetic page-title/slug cleanup mid-capture. The throwaway page was initially titled 'Global Section Field Demo (throwaway)'; renamed to 'About' (slug 'about') before the final screenshot so the committed, permanent documentation image doesn't visibly read 'throwaway' in the permalink. No functional effect—same throwaway page, hard-deleted afterward either way."
+        pre_approved: true
+        budget_counted: false
+    folder: tasks/ds-10-3/
+
+  - id: ds-10-4
+    title: Image lightbox/zoom — click any docs image to open a readable popup (Starlight/MDX component or rehype wrapper, verified against installed source)
+    phase: 10
+    default_model: sonnet
+    complexity: 2hr
+    status: passed
+    dependencies: []
+    validations: [docs-build, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [verify-framework-specifics-against-installed-source, spec-assumption-verification, test-failures-never-out-of-scope]
+    deviations:
+      - description: "Mechanism decision — verified both named routes (Starlight component override, rehype plugin) exist in installed source but neither is sufficient on its own; used Astro core's injectScript('page', …) integration hook instead (verified against integrations.d.ts:305,324 and traced through build pipeline)."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The task's two-route framing was accurate about the routes' existence but incomplete about their sufficiency. The override has no per-image slot, and the rehype route only marks up the AST. The chosen mechanism is grounded in installed source and is the cleanest fit for 'every image, every page' handler."
+      - description: "Focus restoration tabindex cleanup deferred to blur event instead of synchronous removal, verified live to prevent un-focusing the element."
+        pre_approved: true
+        budget_counted: false
+      - description: "Popup image sizing changed from centered-and-height-capped to width-first-and-scrollable; verified live that tall images (e.g., 1920×2844 WP-admin screenshot) now render wider in popup (~1063px) than inline (~630px) with scrollable viewport."
+        pre_approved: true
+        budget_counted: false
+    folder: tasks/ds-10-4/
+
+  - id: ds-10-5
+    title: Recapture pass — tighter/more-targeted crops on the too-broad shots, fix the "content above the WP topbar" artifact, add the add-section-modal clipboard shot and wire it into the clipboard page, and reconcile the manifest
+    phase: 10
+    default_model: sonnet
+    complexity: 4hr
+    status: passed
+    dependencies: []
+    validations: [browser, docs-build]
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [capture-evidence-verified-not-re-run-for-asset-gates, live-user-reproductions-belong-to-agent-browser-not-playwright, fixture-isolation-for-round-trip-tests, enumerate-then-reconcile-for-completeness-contracts]
+    deviations:
+      - description: "Manifest `selector` discrepancy fix on `editor-inactive-fields-panel` — PNG was already correct focused-viewport capture; only the `selector: full` field was stale, contradicting its own descriptive comment. Fixed to `selector: viewport` with metadata-only change, no re-capture."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Task's explicit instruction. Pixel inspection confirmed the PNG was already an artifact-free focused-viewport capture; the discrepancy was metadata-only. Task recipe permits updating `selector` alongside `description` when framing changes; treating a metadata contradiction as a metadata fix."
+      - description: "`editor-duplicate-remove-confirm` description correction — old description called the interaction 'the confirmation dialog shown when removing a section' (modal framing). Live reproduction showed it is an inline check/cancel swap on the section card's action-icon row, not a modal. Corrected description to match actual UI."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Task recipe permits updating `description` when framing changes. Factual accuracy correction of prose; zero-impact on PNG or deliverable surface."
+      - description: "New `selector: viewport` literal introduced — agent-browser has no native selector-scoped screenshot mode. Some recrops were manually pixel-cropped to rendered bounds via PIL. Introduced `viewport` as manifest-local convention and documented in manifest header comment block (RECIPE.md itself not touched — out of scope)."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Mechanical naming choice for real capture-method constraint discovered at task-creation. Agent-browser limitation documented in task prompt; PIL workaround already applied during generator pass. Introducing a standard literal for this case is metadata discipline, not runtime deviation."
+    folder: tasks/ds-10-5/
+
+  - id: ds-10-6
+    title: CLI entrypoint rename bin.js → sek-cli.js (git mv + vite.config entry + package.json "sek" script + all doc references + README + optional strings.js comments)
+    phase: 10
+    default_model: sonnet
+    complexity: 1hr
+    status: passed
+    dependencies: []
+    validations: [cli-test, docs-build]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [enumerate-then-reconcile-for-completeness-contracts, test-failures-never-out-of-scope]
+    deviations: []
+    folder: tasks/ds-10-6/
+
+  - id: ds-10-7
+    title: Remove the app-internal REST reference docs page and reconcile sidebar/links so nothing dangles (security hardening deferred to plans/rest-security-hardening.md for a future spec)
+    phase: 10
+    default_model: sonnet
+    complexity: 1hr
+    status: passed
+    dependencies: []
+    validations: [docs-build]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [enumerate-then-reconcile-for-completeness-contracts, spec-assumption-verification]
+    deviations:
+      - description: "Link-reconcile judgement — for both render-pipeline.mdx:151 and mass-migration.mdx:96, the linked facts already survive elsewhere in-page (render-content route documented at line 27 in render-pipeline.mdx; request/response detail documented at lines 35/59/67 in mass-migration.mdx) and there is no successor reference page to relink to in this phase. Both bullets removed rather than relinking. Corrects task-creation assumption that a relink target might exist."
+        pre_approved: true
+        budget_counted: false
+      - description: "Security-hardening-deferral verification — plans/rest-security-hardening.md exists and carries a fully-scoped future-spec plan with explicit Status and Origin lines naming this exact docs/code split ('REST *reference docs*' vs '*code* hardening'). No pointer edit was needed since the rationale is durable and already closes the loop in the other direction. Corrects task-creation assumption that a pointer edit was likely needed."
+        pre_approved: true
+        budget_counted: false
+    folder: tasks/ds-10-7/
+
+  - id: ds-10-review
+    title: Phase 10 review (post-review remediation)
+    phase: 10
+    default_model: opus
+    complexity: 1hr
+    status: passed
+    dependencies: [ds-10-1, ds-10-2, ds-10-3, ds-10-4, ds-10-5, ds-10-6, ds-10-7]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+    folder: tasks/ds-10-review/
+
+  - id: ds-11-1
+    title: "handles-and-blade — remove the redundant second frontend-render image (both the plain-PHP and Sage/Blade themes produce identical frontend output; the difference is the code, not the render), reword the surrounding prose to make the identical-output point in words, and reconcile the manifest consumedBy for the dropped embed. Keep frontend-render-free-hero; remove the frontend-render-premium-cta embed on this page only (the PNG survives — it is still consumed by render-pipeline.mdx). Do NOT delete the PNG."
+    phase: 11
+    default_model: sonnet
+    complexity: 1hr
+    status: passed
+    dependencies: []
+    validations: [docs-build]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [enumerate-then-reconcile-for-completeness-contracts, spec-assumption-verification]
+    deviations: []
+    folder: tasks/ds-11-1/
+
+  - id: ds-11-2
+    title: "Mass Migration examples in action — add seeded captures of the premium Mass Migration interface showing what migrations you can run (scope/operation picker, a preview diff, per-row actions, apply-all), embed each with explanatory prose into schema-evolution/mass-migration.mdx, and reconcile the manifest. Seed real usage data with fixture isolation (the ds-10-review M1 UsageIndexer fix now indexes editor-saved posts, so the interface shows real migration targets); revert every fixture and confirm git status --porcelain -- site/ docker/ is empty. agent-browser is the browser-gate (live premium admin, reduced-motion first, absolute paths)."
+    phase: 11
+    default_model: sonnet
+    complexity: 4hr
+    status: passed
+    dependencies: []
+    validations: [docs-build, browser]
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [capture-evidence-verified-not-re-run-for-asset-gates, live-user-reproductions-belong-to-agent-browser-not-playwright, fixture-isolation-for-round-trip-tests, config-enablement, enumerate-then-reconcile-for-completeness-contracts, spec-assumption-verification, test-failures-never-out-of-scope, handoff-runtime-read, agent-git-discipline]
+    deviations:
+      - description: "Wrong-theme false start, self-corrected before capture. The task prompt cited sage theme's mass-migration-test.blade.php; file exists but sage is inactive (starterkit is active). Generator registered section in sage config first, saw it did not appear in live picker, diagnosed via wp theme list, reverted sage edits completely (git status clean), and re-seeded against starterkit with byte-identical Blade markup. Both attempts fully reverted with fixture isolation maintained."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Finding-corrects-assumption per spec-assumption-verification. The prompt's citation of the Blade file's location was verified against live theme-activation state rather than assumed. Assumption failure caught before any capture; both false-start and correct attempts reverted under fixture-isolation discipline."
+    folder: tasks/ds-11-2/
+
+  - id: ds-11-review
+    title: Phase 11 review (post-closure content polish)
+    phase: 11
+    default_model: opus
+    complexity: 1hr
+    status: passed
+    dependencies: [ds-11-1, ds-11-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+    folder: tasks/ds-11-review/
+
+  - id: ds-review-full
+    title: Full-spec review
+    phase: 999
+    default_model: opus
+    complexity: 2hr
+    status: passed
+    dependencies: [ds-1-review, ds-2-review, ds-3-review, ds-4-review, ds-5-review, ds-6-review, ds-7-review, ds-8-review, ds-9-review, ds-9.5-review, ds-10-review, ds-11-review]
+    validations: []
+    advisory_template: review/full-spec-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+    folder: tasks/ds-review-full/
+
+  - id: ds-final
+    title: Spec completion — remove from active, add to completed
+    phase: 999
+    default_model: sonnet
+    complexity: 15min
+    status: passed
+    dependencies: [ds-review-full]
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+    folder: tasks/ds-final/

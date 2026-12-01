@@ -1,0 +1,16 @@
+task_id: psl-4-2b
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Inserted during psl-4-2's pipeline (maker-approved, 2026-12-01) at decision item 2 of psl-4-2's generator iteration 1: FREE/demo-content/images/gallery-03.jpg (and its byte-identical archive copy under .context/praxis/specs/archive/starterkit-themes/assets/demo-images/) is Picsum id 1024, whose Picsum record links nikovirtanen.com rather than an unsplash.com/photos page, so its licence cannot be established. The maker chose option (b): replace it. The file ships in the published free 1.0.1 ZIP; the replacement lands in source now and ships with the next free release, so the public source export never carries the unverified photo."
+    - "Generator: pick a replacement Picsum id whose /id/<id>/info record links an unsplash.com/photos page, not already used by the demo set, landscape and suitable for the 'Bench Works project shot' gallery role (viewed with the Read tool against the other five gallery shots); fetch https://picsum.photos/id/<id>/800/600.jpg (the manifest's pinned-by-id determinism contract) into both copies; update both manifests' source_url and picsum_id. Filename, token (@@att:gallery-03), title and alt stay, so DemoImporter, DemoDescriptor and the fixture need no change."
+    - "Validations: [test, check-prefix] (the plugin manifest is in check:prefix's domain; the suite guards the demo importer)."
+    - "Models: generator sonnet, evaluator sonnet, documentation sonnet."
+    - "Maker visibility: requires_human_review true; the maker sees the new photo when psl-4-2's resumed generator returns to its decision gate (item 1, EXPORT_PRIVACY_VALUES, is still open there)."
+    - "Shared tree: psl-4-2's uncommitted work and release-source/THIRD-PARTY.md (psl-4-2's) are untouched; the THIRD-PARTY.md row is carried as [psl-4-2b → psl-4-2]."
+    - "Correction after generator iteration 1 (orchestrator, 2026-12-01): the brief said the importer needs no change, but FREE/includes/DemoImporter.php:384 carries the image's Picsum source URL (stored as the attachment's _source_url). The generator flagged it and stayed in bounds. The boundary was widened to that one string, php-test added to validations, and the generator re-dispatched as iteration 2 (not an evaluator iterate; failure_count unchanged). Within the maker's option (b) decision: keeping the importer consistent with the replaced image is part of replacing it."
+    - "No task-creation review rounds: inserted mid-pipeline for a maker-chosen fix with a mechanical acceptance."

@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Adapted phase-review.md with Phase 6-specific focus areas (F1 scope-manifest file-presence reality audit, F2 path-rewrite completeness sweep at review level, F3 archive-preservation correctness audit, F4 YAML/JSON parse integrity AND stub-overwrite cleanliness at review level, F5 sweep-table-in-handoff discipline audit, F6 two-pass acceptance audit at review level, F7 Phase 7 readiness). The F-areas adapt the reviewer's lens for a 57-file copy-with-path-rewrite phase rather than a prose-or-scaffold deliverable, and set clear expectations for what counts as a path-rewrite miss vs an archive-preservation success."
+    - "human-decision.md adapted near-verbatim with Phase 6-specific rationale on each decision option: APPROVE notes Phase 7 entry is gated on this pass (CLAUDE.md rewrite points at context/praxis/config/commands.json and must not land against a stub), REQUEST_CHANGES notes path-rewrite misses caught here are cheaper than compound leaks across the README write, BLOCK notes archive-reference corruption as a candidate triggering concern (archived specs staying addressable is a spec invariant). Three-gate structure preserved verbatim."
+    - "review-fix.md adapted with the same semantic-drift compensation as far-4-review and far-5-review (human-decision has already scoped, review-fix reads handoff and does NOT re-ask), plus Phase 6-specific guardrails: path-rewrite misses are fixed in place in the destination file; file-presence misses are resolved by copying the missing file(s) from .claude/ with rewrites applied; archive-reference corruption is fixed by restoring the archive path byte-for-byte from .claude/specs/completed.yaml. Inline-fix path is the expected case (even 57 files is tractable inline)."
+    - "documentation/review.md adapted near-verbatim with this spec's paths and Phase 6 specifics: next_task after pass becomes far-7-1; current_phase advances to 6."
+    - "Empty validations array — review tasks run validation commands inline as part of analysis, not as orchestrator gates. No prescribed lessons (review tasks analyse lessons in the work under review, do not embed lessons in their own execution)."

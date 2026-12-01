@@ -1,0 +1,14 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Added generator/predecessor-output.md naming the ifm-7.5-1 TS-side intentional skip (migrateSections.ts:82-90 documents orphaned section instances are left untouched) and the ifm-7.5-2 PHP-side SectionDescent::collectSectionInstances contract."
+    - "Added generator/robustness-target.md naming the open question: when _wce_data contains a section instance whose handle is NOT in the current resolved post-type config tree, does SectionDescent enumerate it cleanly (skip), crash, or include it as a pending change?"
+    - "Added generator/integration-sites.md naming the test sites (Vitest for TS-side intentional-skip; PHPUnit for SectionDescent; PHPUnit for RestController preview handler; Playwright for end-to-end seed)."
+    - "Evaluator Phase 1 keeps all six gates. Docker preflight before php-test."
+    - "Evaluator Phase 2 engages Playwright-Dispatch Variant on premium project."
+    - "Evaluator qualitative review focuses on robustness audit (no crashes on orphaned instances), parity audit (TS and PHP behaviour matches), no leak of orphaned instance into pending changes."
+    - "Documentation prompt is deviation-variant — orphaned-instance behaviour may surface a robustness fix in SectionDescent or RestController if currently fragile."

@@ -1,0 +1,57 @@
+---
+// S3 — article reading body (article signature). The long-form give-away essay
+// column, designed ONCE here and reused across every future article instance. A
+// quiet centred reading column at a comfortable measure (max-w-2xl), Bitter
+// subheads over a legible on-surface Manrope body, kept as calm as the wireframe's
+// pruned variant-a even inside the editorial chrome — the give-away essay is the
+// point. Its two editorial moments are an opening drop-cap (on-token primary, via a
+// component-scoped ::first-letter) and a single set-off pull-quote; neither harms
+// the reading measure, contrast, or legibility. Extracted from the article page
+// design (article-page-01, variant C, out-of-box) so future articles reference this
+// body treatment rather than re-authoring it.
+//
+// Content is baked as representative structure (four subhead movements) since this
+// is the article template's launch instance; a production port fills the real
+// long-form writing per article. Placement (the article wrapper + rhythm) is baked.
+// Static subset: plain class, real markup, no className / class:list / {expr} /
+// client:*. Tokens resolve through the importing page's playground.css.
+---
+<article class="mx-auto max-w-2xl px-6">
+  <section>
+    <h2 class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-xl)] font-semibold leading-tight">Where section meaning goes to die</h2>
+    <p class="article-dropcap mt-4 text-[length:var(--sek-font-size-md)] leading-[1.7]">A section's meaning is split across a template file, a JSON export, the database, and the editor UI, so no single place holds what the section is actually for. Each handover from designer to frontend to backend to editor drops a little more of it.</p>
+    <p class="mt-5 text-[length:var(--sek-font-size-md)] leading-[1.7]">Nobody decides to lose it. It just leaks, one technology boundary at a time, until the section nobody understands gets under-used, then deleted out of confusion.</p>
+  </section>
+
+  <!-- pull-quote: a single editorial set-off moment mid-read -->
+  <blockquote class="my-12 border-l-2 border-primary pl-6">
+    <p class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-2xl)] font-medium italic leading-snug text-on-surface">It just leaks, one technology boundary at a time.</p>
+  </blockquote>
+
+  <section>
+    <h2 class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-xl)] font-semibold leading-tight">What frontend developers already do</h2>
+    <p class="mt-4 text-[length:var(--sek-font-size-md)] leading-[1.7]">Frontend work long ago stopped splitting by technology and started splitting by section: one unit that holds its own concern — its markup, its logic, its style — together. The discipline is not new. It has just never reached the place where WordPress sections are defined.</p>
+  </section>
+  <section class="mt-12">
+    <h2 class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-xl)] font-semibold leading-tight">Config as the one place</h2>
+    <p class="mt-4 text-[length:var(--sek-font-size-md)] leading-[1.7]">Bring that discipline across and a section becomes a YAML config plus a Blade template, kept side by side in version control. The definition is the source of truth: reviewable in a pull request, diffable across changes, portable to another site by copying the files.</p>
+    <p class="mt-5 text-[length:var(--sek-font-size-md)] leading-[1.7]">The database still holds what an editor typed. It no longer holds the definition, so the definition cannot drift.</p>
+  </section>
+  <section class="mt-12">
+    <h2 class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-xl)] font-semibold leading-tight">Meaning is the carrier of value</h2>
+    <p class="mt-4 text-[length:var(--sek-font-size-md)] leading-[1.7]">The more meaning a section keeps in one place, the more of the value your discovery and design work created survives into the client's daily use. That is the whole point: not faster section-building, but meaning that lands and stays.</p>
+  </section>
+</article>
+<style>
+  /* Drop-cap: an editorial delight moment on the essay's opening paragraph. On
+     token type, high contrast, no fundamentals cost. */
+  .article-dropcap::first-letter {
+    font-family: var(--sek-font-family-display);
+    font-weight: 600;
+    float: left;
+    line-height: 0.8;
+    font-size: 3.4em;
+    padding-right: 0.08em;
+    color: var(--sek-color-primary);
+  }
+</style>

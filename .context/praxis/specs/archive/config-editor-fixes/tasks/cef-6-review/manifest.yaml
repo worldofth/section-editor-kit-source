@@ -1,0 +1,46 @@
+task_id: cef-6-review
+title: "Phase 6 review — Two-tab field editor UX"
+phase: 6
+
+base_pipeline: templates/base/review-pipeline.yaml
+
+review_template:
+  source: templates/review/phase-review.md
+  approach: adapting
+  customisations:
+    - "Phase-6-specific focus: implicit-grouping architectural discipline — verify no special-case for tab/tabs/sections was added to the partition logic, since the spec mandates data-driven grouping"
+    - "Handle-accuracy check: cef-6-1's COMMON_OPTION_HANDLES must contain exactly the 5 handles declared in text.yaml (showWhenField, showWhenValue, validation, adornment, triggersPreviewRefresh). The plan's informal '4 options' wording is a known trap; verify the resolution is correct"
+    - "Integration-site assessment: cef-6-2's partition placement between ComponentBody / TopLevelFields / shared-helper — the generator was instructed to trace the config-editor render path. Assess whether the chosen site was the right layer and whether any duplicated partition logic exists across multiple sites"
+    - "Lesson alignment for portal-container-radix: verify the generator actually ran the TabsContent-is-inline check (rg for TabsPrimitive.Content vs TabsPrimitive.Portal in src/components/ui/tabs.tsx) rather than claiming the lesson applied as a no-op without evidence"
+    - "Lesson alignment for premature-abstraction: verify no new utility files, no 'options-grouping' primitive, no per-field-type override mechanism. If a small internal component was introduced (e.g., FieldTabs), verify the handoff justifies it with concrete duplication evidence across multiple sites"
+    - "Acceptance criteria split-check: spec's '[field editor] shows Content + Options tabs for common-options field types; shows single view for tab/tabs/sections' has two halves — verify browser test evidence covers BOTH halves, not just the positive case"
+    - "Adornment nested-tabs UX: verify the evaluator's Scenario A step 6 (nested Pre/Post inside Options) produced a clean screenshot without tab-layer collision or portal misbehaviour"
+    - "Fixture isolation in Scenario F: the round-trip save test must have cloned the fixture or used git stash — a scenario that committed mutations to src/dev/configs/showcase.yaml or site/web/app/themes/sage/resources/views/blocks/*.yaml is a hard finding per the Phase 5 precedent"
+    - "Template catalogue assessment: the existing react-component.md template covers partition-style work well; likely no catalogue change needed. However, if Phase 6 surfaced a pattern worth codifying (e.g., 'implicit grouping via handle membership'), propose it as a catalogue finding"
+
+human_decision_template:
+  source: templates/review/human-decision.md
+  approach: adapting
+  customisations:
+    - "Standard three-gate structure preserved (Code findings / Lessons / Templates)"
+    - "Code-findings severity calibration tuned to Phase 6's render-layer scope: data-loss and crash risk are low (no transformer change); UX regressions and implicit-grouping-rule violations are the primary concerns"
+    - "Lesson gate likely has low activity: both prescribed lessons are well-established and unlikely to warrant weight changes. Candidate new lesson: 'Implicit grouping beats explicit layout-type fencing' if the review surfaces that the generator resisted adding a tab/tabs/sections special-case"
+    - "Template gate likely minimal: react-component.md already covers this work shape. If the review recommends template-level changes, human should weigh inline-scope vs standalone template-update task"
+
+review_fix_template:
+  source: templates/review/review-fix.md
+  approach: as-is
+  notes: "Generic remediation template; no Phase-6-specific adaptation needed. Likely scope of remediation: removing a stray special-case branch, relocating the partition to the right component layer, removing a premature utility file, or adjusting the integration-site choice between ComponentBody / TopLevelFields. All inline fixes, not new-task remediations."
+
+documentation_template:
+  source: templates/documentation/review.md
+  approach: as-is
+  notes: "Review variant handles review / human-decision / review-fix handoff inputs natively — used successfully in cef-5-review"
+
+context_files: []  # review reads handoffs from cef-6-1 and cef-6-2 via dynamic context
+
+validations: []  # review tasks have no automated validation
+
+lessons_applied: []
+
+diagrams: []

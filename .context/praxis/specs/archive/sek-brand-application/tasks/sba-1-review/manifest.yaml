@@ -1,0 +1,14 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md for a single-task markdown-only phase (sba-1-1's rename ledger). The three-section spine and four pre-spine headers are preserved verbatim; Phase 1 specifics are layered as a `## Phase 1-Specific Analyses` appendix after Section 3, NOT as top-level peers of the spine."
+    - "Validation Results table adapted for a markdown-only phase: type-check/lint/test/build recorded N/A with reason (no code changed; validations []); replaced by a phase-diff scope check (any source-code change in the Phase 1 diff is a no-rename breach, Critical) and reproducibility re-runs of the ledger's recorded commands."
+    - "Phase 1-Specific Analyses appendix items: independent completeness re-sweep with per-form reconciliation table (unaccounted-for legacy forms are High findings — this review is the last gate before Phase 2 executes the rename against the ledger); atomic-change-group audit against the live pro-plugin handshake file (intentional guard duplication preserved); task-assignment sanity incl. OPEN-row enumeration (each OPEN row at minimum Medium); keep-forever audit against the third-party plugin trees (wordpress-seo, contact-form-7) plus a src/integrations/yoast/index.ts mount-class-consumer check (the file is a rename consumer the plan's list omits, not a keep-forever source — corrected per phase-review finding H1); A1 disposition check (clean ledger → Pending is correct, NOT a finding; collisions → must read Challenged, review trigger)."
+    - "review/human-decision.md keeps the three decision gates intact and adds an explicit OPEN-row sub-gate under Decision 1: each undecided target name is a maker decision resolved inline at the gate, recorded verbatim in the handoff, and applied by review-fix; undecided OPEN rows block Phase 2 dispatch for those forms. No closure-phase live-regression sidebar (phase review, not full-spec closure)."
+    - "review/review-fix.md adapts review-fix.md with the human-decision-handoff-first scoping directive; inline path default (one markdown file); extends the no-rename discipline to the review-fix agent itself — a finding whose remediation appears to require source-code changes is Phase 2 scope leaking and gets a ledger note + deferral, never an edit; likely fix shapes enumerated (missed rows, OPEN-row resolution, assignment corrections, group-flag fixes, keep-forever moves) with a frontmatter-changelog append requirement."
+    - "documentation/prompt.md adapts documentation/review.md; AVL step scoped to an A1 consistency re-check (sba-1-1's documentation step owns the primary disposition); current_phase advances to 2 on pass; next_task computes to sba-2-1."

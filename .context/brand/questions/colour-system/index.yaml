@@ -1,0 +1,46 @@
+total_questions: 5
+weight_scale: "1-5 (1=emerging, 2=repeated, 3=established, 4=core, 5=fundamental)"
+
+framework_id: colour-system
+framework_category: system
+coverage_lenses:
+  - seed-and-brand-relevance
+  - role-override-rationale
+  - expression-axes
+  - wcag-pairings
+
+questions:
+  - id: seed-colour-and-brand-positioning-rationale
+    weight: 3
+    lens: seed-and-brand-relevance
+    status: active
+    summary: "Names the seed colour value and the multi-source brand-positioning rationale — Aaker dimension, archetype, competitor distinction — anchoring the choice"
+    file: seed-colour-and-brand-positioning-rationale.md
+
+  - id: harmony-shape-completion-check
+    weight: 2
+    lens: seed-and-brand-relevance
+    status: active
+    summary: "Runs a colour-harmony analysis on the seed and checks the derived role set against it — does the palette complete a harmony shape, and which roles fill the remaining points"
+    file: harmony-shape-completion-check.md
+
+  - id: role-override-candidates-and-rationale
+    weight: 2
+    lens: role-override-rationale
+    status: active
+    summary: "Names which derived roles warrant override and the per-role rationale for why the algorithmically generated value conflicts with brand direction"
+    file: role-override-candidates-and-rationale.md
+
+  - id: expression-axis-settings-per-role
+    weight: 2
+    lens: expression-axes
+    status: active
+    summary: "Names the productive and expressive variant settings per role where the Carbon-style expression axis applies"
+    file: expression-axis-settings-per-role.md
+
+  - id: wcag-pairing-assertions-and-exceptions
+    weight: 2
+    lens: wcag-pairings
+    status: active
+    summary: "Asserts the required contrast-ratio pairings and documents any intentional exceptions where brand constraint overrides the minimum"
+    file: wcag-pairing-assertions-and-exceptions.md

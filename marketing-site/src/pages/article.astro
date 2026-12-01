@@ -1,0 +1,114 @@
+---
+// Article (/article) - design variant C (out-of-box, editorial max) reproduction
+// (ms-3-3). Composes the Phase-2/3 elements library under the shared BaseLayout:
+// SiteHeader, the signature ArticleHero + ArticleReadingBody (already lifted to
+// components/sections/ at ms-2-5), the shared CtaBand invitation, a page-owned
+// "keep reading" ContentCard row, and Footer.
+//
+// Lifted from
+// playground/src/pages/website/pages/article/designs/variant-c.astro, dropping
+// the static-subset artefacts BaseLayout now owns: the `<!doctype>`/`<head>`
+// shell, the Google-Fonts `@import`, and the `playground.css` import. No
+// page-owned <style> tag: unlike Home's page-owned hero, this page composes
+// ArticleHero and ArticleReadingBody fully by reference - both already carry
+// their own entrance motion and prefers-reduced-motion collapse in their own
+// scoped <style> (see those files), so this page needs none of its own, exactly
+// matching the playground source's own shape (no page-level <style>).
+//
+// UNLINKED + NOINDEXED PRE-LAUNCH (ms-3-3 boundary): this route is built and
+// hardened, but nothing in the nav/footer/other pages links to it. Its
+// indexability is gated on the single SHOW_ARTICLES flag
+// (src/config/features.ts) via BaseLayout's `noindex` prop: noindex while the
+// flag is false, indexable once the later content spec flips it to true. The
+// same flag also gates every OUTWARD-facing article surface elsewhere on the
+// site (the Home ArticlesTeaser composition in index.astro, the How-it-works
+// MechanismSpine "Read the article" links) - this page's own internal "keep
+// reading" row below is exempt from that gate (see its own comment): the whole
+// page is already unlinked and noindexed while the flag is false, so there is
+// no stray outward-facing surface to additionally gate inside it.
+//
+// No Lightbox mount - BaseLayout already provides the one shared dialog
+// (ms-2-review M1); this page has no screenshot-enlargement trigger.
+import BaseLayout from '../layouts/BaseLayout.astro'
+import SiteHeader from '../components/sections/SiteHeader.astro'
+import ArticleHero from '../components/sections/ArticleHero.astro'
+import ArticleReadingBody from '../components/sections/ArticleReadingBody.astro'
+import CtaBand from '../components/sections/CtaBand.astro'
+import ContentCard from '../components/elements/ContentCard.astro'
+import Footer from '../components/sections/Footer.astro'
+import { SHOW_ARTICLES } from '../config/features'
+import { docsUrl } from '../config/urls'
+---
+
+<BaseLayout
+  title="Split by section, not by technology - Section Editor Kit"
+  description="A discipline frontend developers already trust, brought to WordPress: keep a section's meaning in one place, and it survives every handover."
+  noindex={!SHOW_ARTICLES}
+>
+  <SiteHeader />
+
+  <main id="main">
+
+  <!-- 1. HERO (F5 editorial, maxed) - ArticleHero (components/sections/ArticleHero.astro),
+       section pin article-section-01. Bakes the header + entrance motion. -->
+  <section class="section">
+    <ArticleHero />
+  </section>
+
+  <!-- 2. READING BODY (S3 signature) - ArticleReadingBody
+       (components/sections/ArticleReadingBody.astro), section pin article-section-02.
+       Bakes the four movements + drop-cap + pull-quote. -->
+  <section class="section">
+    <ArticleReadingBody />
+  </section>
+
+  <!-- 3. THE INVITATION (F2 CtaBand, shared) - late, the page's one dark moment. -->
+  <section class="section">
+    <div class="mx-auto max-w-6xl px-6">
+      <CtaBand>
+        <Fragment slot="framing">If this way of thinking fits how you work, try it in a real theme.</Fragment>
+        <Fragment slot="support">The starter kit is a real theme wired for SEK, so you can define a section and watch it work. No sign-up, no push - the reasoning above is yours either way.</Fragment>
+      </CtaBand>
+    </div>
+  </section>
+
+  <!-- 4. KEEP READING (F4, launch-light) - two destinations via the shared E2
+       ContentCard, authored to grow into a fuller row as more articles ship. No
+       OTHER article exists at launch (this page IS the only article), so both cards
+       keep ContentCard's own "#" default href rather than threading a destination
+       that does not exist yet - the one deliberate remaining placeholder this task
+       leaves un-threaded (see the generator handoff). It is exempt from
+       Deliverable 3's must-be-zero external-host bar, which covers external
+       destinations only, and it does not need SHOW_ARTICLES gating either: the
+       whole page is already unlinked and noindexed while the flag is false (see
+       the header comment above). -->
+  <section class="section background-strip bg-[var(--sek-color-surface-variant)] [--sek-card-surface:var(--sek-color-surface)]">
+    <div class="mx-auto max-w-6xl px-6">
+      <p class="text-[length:var(--sek-font-size-sm)] font-semibold uppercase tracking-[0.18em] text-[color:var(--sek-color-on-surface-variant)]">Keep reading</p>
+      <div class="mt-8 grid gap-6 md:grid-cols-2">
+        <ContentCard>
+          <Fragment slot="image">craft-register lead image</Fragment>
+          <Fragment slot="title">Config as the source of truth</Fragment>
+          <Fragment slot="description">Why a section's definition belongs in version control, not the database.</Fragment>
+          <Fragment slot="cta">Read the writing</Fragment>
+        </ContentCard>
+        <ContentCard>
+          <Fragment slot="image">mechanism diagram</Fragment>
+          <Fragment slot="title">How SEK works</Fragment>
+          <Fragment slot="description">The four moves that keep a section's meaning intact across every handover.</Fragment>
+          <Fragment slot="cta">See the mechanism</Fragment>
+        </ContentCard>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- 5. FOOTER (F1 shared base); article projects its own exit links -->
+  <Footer>
+    <Fragment slot="links">
+      <a href="/how-it-works/" class="underline decoration-[var(--sek-color-outline)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:decoration-[var(--sek-color-surface)]">How it works</a>
+      <a href={docsUrl} class="underline decoration-[var(--sek-color-outline)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:decoration-[var(--sek-color-surface)]">Read the docs</a>
+    </Fragment>
+  </Footer>
+</BaseLayout>

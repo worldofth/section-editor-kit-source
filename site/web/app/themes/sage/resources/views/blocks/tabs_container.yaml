@@ -1,0 +1,31 @@
+label: Tabs Container
+handle: tabs_container
+templatePath: sections.tabs
+category: layout
+icon: columns
+fields:
+  - label: Container Title
+    handle: title
+    type: text
+    description: Title displayed above the tabs
+
+  - label: Tabs
+    handle: tabs
+    type: children
+    multiple: true
+    description: Add tabs to this container
+    sections:
+      - label: Tab
+        handle: tab
+        category: layout
+        fields:
+          - label: Tab Title
+            handle: tab_title
+            type: text
+            validation:
+              - type: required
+                message: Tab title is required
+          - label: Tab Content
+            handle: tab_content
+            type: text
+            description: Content displayed when this tab is active

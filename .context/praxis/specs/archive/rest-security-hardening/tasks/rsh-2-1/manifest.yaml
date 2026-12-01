@@ -1,0 +1,16 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator: empty runtime-read context (general.md Mode-B) for the large canonical descent-reference files (DemoImporter.php, SectionDescent.php, sectionsDataLayer.ts, ConfigLoader.php) whose line numbers drift, PLUS one static context file generator/field-type-coverage.md carrying the authoritative field-type set + field-type->neutralizer mapping."
+    - "Plan-assumption correction baked into field-type-coverage.md: the plan pointed the generator at ConfigTransformer.php:448-1189 for 'authoritative field-type values', but recon (2026-09-25) found those case labels are an options/nesting registry that OMITS simple text-bearing types (text/url/email/password). The authoritative type set is sectionsDataLayer.ts COMPOUND_OBJECT_TYPES (16-19) + COMPOUND_ARRAY_TYPES (25-27) + the scalar/structural union. A match() built from ConfigTransformer alone would miss the exact types an XSS sanitizer most cares about."
+    - "Generator embeds section-callsites-must-mirror-reconciliations-recursive-descent (weight 5): the sanitizer recurses the config tree by discriminator (sections/children/tabs/repeater), mirroring reconcileFields' branch order, and must NOT enumerate paths-to-sections. Descent shape modelled on DemoImporter::remapFields (line 599)."
+    - "Generator embeds shared-helper-vs-inline-decision-rationale-for-cross-callsite-descents (weight 3): N>=3 PHP callsites (PostMeta::save, writePostData apply/apply-all, GlobalSectionsRepository create/update) -> factor once into a shared free-plugin helper; cite the callsites inline at the helper module."
+    - "Pure-transform discipline: the unfiltered_html gate is kept at the CALLSITE (rsh-2-2), so the recursion is a pure, fully unit-testable transform. This is a deliberate design constraint carried in the prompt."
+    - "Generator embeds premium-suite-default-test (weight 2) + test-failures-never-out-of-scope (weight 5)."
+    - "Evaluator: stripped type-check/lint/build (no TypeScript touched - A5); retained php-test (make test, both suites). NO browser phase (validations [php-test]; integration/browser reality-test lands in rsh-2-2). Qualitative review tuned to descent parity, field-type coverage completeness, pure-transform discipline, nested-depth test presence, orphan-skip semantics."
+    - "Documentation: standard.md variant (well-specified build against a defined mapping + defined test contract, not exploratory). AVL note: A1/A2/A3 are validated downstream in rsh-2-2, not here; this task builds the pure transform only."
+    - "Model override: generator=opus (task default_model=opus; highest-regression-risk phase), evaluator=sonnet (unit-test-only mechanical gate), documentation=haiku. Departs from the skill's generic sonnet-generator default per the task's explicit opus designation."

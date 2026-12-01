@@ -1,0 +1,14 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Spine verified against the canonical phase-review.md at authoring time (phase-review-format-drift lesson) — not inherited from the mf-4-review predecessor; the three-appendix machinery is carried because it worked twice, with Appendix C re-purposed"
+    - "Appendix C is the phase's substantive addition: a three-seam producer-consumer walk (log→orchestrator headings, review→log completed:-keyed close, review→new-cycle Decisions grammar) replacing Phase 4's A1 re-check — no spec review trigger fires after Phase 5 and no AVL row is expected to move"
+    - "human-decision has no standing ratification element; a conditional AVL-call clause covers the case where the review nonetheless recommends a status change (explicit ratification at Decision 1, never implicit in APPROVE)"
+    - "review-fix declares dynamic handoffs: all with the inline departure comment (spec's settled convention); Phase 5 remediation notes make the landed Phase 4 SKILLs, init File blocks, definition files, and spec Data Models escalation surfaces — the fix surface is the two Phase 5 routes"
+    - "documentation stays at the template default haiku (Phase 4's raise to sonnet was specific to the ratified-A1 AVL transcription; Phase 5 expects a no-row-closes walk)"
+    - "Boundary mechanics: current_phase advances to 6, next_task to mf-6-1 on a pass"

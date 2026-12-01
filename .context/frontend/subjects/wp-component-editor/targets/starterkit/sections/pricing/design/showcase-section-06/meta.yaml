@@ -1,0 +1,25 @@
+# Pin metadata — showcase-section-06/meta.yaml
+# Extracted from page design showcase-page-01 (variant-b "editorial"). Eight
+# keys, byte-symmetric across the six parity sources.
+
+page: "showcase"
+altitude: "section"
+variant-basis: "in-box"
+interactivity-flags:
+  - "pricing period toggle: a Per project / Monthly retainer button-group in the section header; rendered statically in the Per project selected state, needs a JS toggle at production-port time to switch the displayed prices."
+provenance:
+  - ".context/brand/subjects/wp-component-editor/system/tokens.json"
+  - ".context/brand/subjects/wp-component-editor/system/voice.yaml"
+  - ".context/brand/subjects/wp-component-editor/system/rules.json"
+  - ".context/frontend/subjects/wp-component-editor/design-contract.md"
+  - ".context/frontend/subjects/wp-component-editor/targets/starterkit/sitemap.md"
+  - ".context/frontend/subjects/wp-component-editor/targets/starterkit/pages/showcase/content-hierarchy.md"
+  - ".context/frontend/subjects/wp-component-editor/targets/starterkit/pages/showcase/wireframes/notes.md"
+budget-profile:
+  color-strategy: "restrained"
+  typographic-expression: "considered"
+  depth-materiality: "considered"
+  motion: "restrained"
+  delight: "restrained"
+child-references: []
+render-link: "pages/starterkit/sections/pricing.astro"

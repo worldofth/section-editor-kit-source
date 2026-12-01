@@ -1,0 +1,37 @@
+task_id: ds-9.5-4
+title: "Capture completion — seed the free showcase with an orphaned value and capture editor-inactive-fields-panel; seed the premium showcase so Global Sections is reachable+populated and capture premium-global-sections-list; seed usage-rankable sections and re-capture a populated premium-section-usage-list; re-shoot the WP_DEBUG_DISPLAY-bannered admin PNGs at production quality; update the manifest so no shot remains deferred"
+phase: 9.5
+
+pipeline:
+  - step: generator
+    optional: false
+    model: sonnet
+    prompt: generator/prompt.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    optional: false
+    model: sonnet
+    prompt: evaluator/prompt.md
+    context: []
+    dynamic:
+      handoffs: from:generator
+    handoff: handoffs/evaluator-result.md
+
+  - step: documentation
+    optional: false
+    model: haiku
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

@@ -1,0 +1,40 @@
+---
+// Icon (shared element). Renders a single symbol from the external, browser-
+// cacheable sprite that scripts/build-icons.mjs builds into
+// public/icons/sprite.svg. The reference is EXTERNAL (`<use href="sprite.svg#…">`)
+// on purpose: the sprite stays one separately-cached file instead of being
+// inlined into every page's DOM, which keeps the document light.
+//
+// Lifted from playground/src/components/elements/Icon.astro (E4) verbatim - same
+// markup and props; the sprite build (marketing-site/scripts/build-icons.mjs) and
+// its manifest (marketing-site/src/icons/manifest.json) are a marketing-site-local
+// port of the playground/root mechanism (scripts/build-icons.mjs), so this element
+// stays self-contained inside the marketing-site tree per the lift-and-supersede
+// task boundary.
+//
+// SANCTIONED {expr} EXCEPTION: the static-subset fence forbids `{expr}` in design
+// variants because class strings must port near-mechanically. This element is
+// deliberately outside that fence - `name` and the cache-buster `version` are
+// asset-reference DATA, not design markup. The visual surface (size, colour) is
+// still driven by literal Tailwind classes the caller passes, so the design
+// intent still ports as literal strings; only the sprite URL is dynamic.
+//
+// COLOUR is currentColor - the icon symbols fill with currentColor, so an icon
+// inherits the text colour of wherever it sits (text-primary, text-secondary,
+// on-* colours). SIZE + placement are the caller's job via `class`, defaulting to a
+// text-sized (1em) non-shrinking glyph with a 1.25px downward optical nudge - the
+// source glyphs sit a touch high in their viewBox, so the default (used by the
+// inline text-arrows) is nudged down to read centred against the text. Sized/marked
+// icons (a matrix check, the spine badge) pass their own class and so skip the nudge.
+// VERTICAL ALIGNMENT is owned by the caller's
+// container: put the icon and its text label in an `inline-flex items-center gap-1`
+// wrapper (a link, a label) so the icon centres on the text cap-height rather than
+// sitting on the baseline; centre standalone marks (e.g. a matrix cell) with the
+// cell's own `flex items-center justify-center`.
+//
+// `name` is the source filename without extension (arrow-right → icon-arrow-right).
+import { iconSpriteVersion } from '../../generated/icon-version.js'
+
+const { name, class: className = 'inline-block h-[1em] w-[1em] shrink-0 translate-y-[1.25px]' } = Astro.props
+---
+<svg class={className} aria-hidden="true" focusable="false"><use href={`/icons/sprite.svg?v=${iconSpriteVersion}#icon-${name}`} /></svg>

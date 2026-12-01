@@ -1,0 +1,31 @@
+task_id: cef-7-review
+base_pipeline: base/review-pipeline.yaml
+review_template: review/phase-review.md
+human_decision_template: review/human-decision.md
+review_fix_template: review/review-fix.md
+documentation_template: documentation/review.md
+
+customisations:
+  - review: |
+      Adapted phase-review.md for Phase 7's specific shape: four
+      execution tasks (cef-7-0 catalogue housekeeping, cef-7-1
+      field-type inventory audit, cef-7-2 kitchen-sink + Blade +
+      main.yaml registration, cef-7-3 browser validation) plus any
+      cef-7-fix-N tasks created from cef-7-3's findings. Specific
+      focus areas: did the catalogue housekeeping land cleanly; did
+      the audit accurately enumerate field types; did the kitchen-sink
+      cover the right field types; did the browser validation verify
+      each field round-trip; was the hidden-field headline test passed;
+      should the kitchen-sink be retained as a long-term regression
+      canary.
+  - human-decision: |
+      Standard 3-gate template. The decision shape is the same as
+      every other phase review in this spec.
+  - review-fix: |
+      Standard template. Conditional on REQUEST_CHANGES verdict from
+      human-decision step.
+  - documentation: |
+      Standard review.md variant. The documentation step is the single
+      writer of cef-7-review's status to tasks/index.yaml. With
+      cef-7-review passed, cef-final becomes eligible (its dependencies
+      are cef-review-full and cef-7-review — both then satisfied).

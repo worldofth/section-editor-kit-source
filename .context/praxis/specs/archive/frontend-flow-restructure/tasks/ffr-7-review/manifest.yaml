@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Single-phase review of Phase 7 (init route rework). review/prompt.md adapts phase-review.md's non-negotiable three-section spine (Section 1 Code Findings / Section 2 Lesson Recommendations / Section 3 Template Catalogue Recommendations) with the four pre-spine headers, and injects Phase-7-specific focus as an appendix after Section 3 (never as top-level peers of the spine): a Mirror-Parity Re-Audit + Coordination-Note Closure Verification appendix."
+    - "Phase-specific focus areas injected: (1) independent re-run of the mirror-parity audit (each inline mirror body vs its real committed source, drift-guard reciprocity both ways) — the reviewer re-runs the diffs rather than trusting the ffr-7-1 evaluator's pass; (2) verification that the two COORDINATION-NOTE (open) blocks in scripts/generate-playground-nav.mjs were correctly flipped to (closed: ffr-7-1) with faithful origin descriptions (Carry-Forward Integrity Check); (3) confirmation the inert playground/vite.config.ts was deleted and astro.config.mjs/PlaceholderCard.astro/.gitignore gained reciprocal drift-guards; (4) the open-coordination-note sweep required by phase-review.md Context Loading step 9."
+    - "documentation uses documentation/review.md (not standard/deviation) — the review pipeline's context contract (review_handoff / human_decision_handoff / review_fix_handoff / task_status_intent) differs from the standard doc step."
+    - "review-fix is conditional (optional: true) — skipped on APPROVE/BLOCK; the orchestrator routes on the human-decision handoff. The human-decision handoff is also passed to review-fix at dispatch so the subagent honours the recorded scope rather than re-asking (the known review-fix.md semantic-drift compensation)."

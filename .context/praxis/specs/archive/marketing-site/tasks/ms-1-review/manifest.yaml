@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md as a phase-specific overlay: it defers the three-section spine and output-format scaffold to the base template (loaded via the 'adapts' reference) and layers Phase-1 focus areas (self-containment, astro pin, fonts self-hosting A2, token internalization A4, brand-gate completeness A3) plus two appendices (Self-Containment & Token-Internalization Audit; Fonts Self-Hosting Audit) after Section 3."
+    - "review-fix.md instructs the subagent to honour the human-decision handoff's recorded scope rather than re-scoping interactively (compensating for the known template/pipeline drift), and to re-run the Appendix A/B verifications if a fix touches fonts or the token layer."
+    - "documentation uses documentation/review.md; this is the phase boundary, so it advances current_phase to 2 and next_task to ms-2-1 on pass."
+    - "Models: review=opus, human-decision=(none; runs in the main thread), review-fix=opus, documentation=haiku."

@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md (single-phase). The three-section spine (Section 1 Code Findings / Section 2 Lesson Recommendations / Section 3 Template Catalogue Recommendations) is preserved verbatim; Phase-5-specific focus areas are layered onto Section 1's dimensions, not as peer top-level sections."
+    - "One discipline-gated appendix — `Appendix A — Behavioural-Evidence Reconciliation` — scoped to qfb-5-1 (a behavioural-validation task), drawn from phase-review.md's own 'Four-Appendix Pattern for Behavioural-Validation Phases' worked example, NOT pattern-matched from qfb-4-review's appendix. Phase 5 is not a designated review trigger and carries no parity/reality-test appendix; the single behavioural-evidence appendix is discipline-gated (any behavioural-validation phase) per `conversational-skill-validation-discipline` Layer 3."
+    - "human-decision.md keeps the three-gate structure; surfaces Appendix A's verdict alongside Decision 1, as qfb-4-review did."
+    - "review-fix.md is scope-pre-decided (the human-decision handoff is passed at dispatch, honouring the known review-fix/human-decision drift); the first-sub-agent-dispatch / boundary-reconciliation and sharpens-not-gates disciplines are foregrounded so remediation stays inside the design-only + first-level-Task boundary."
+    - "documentation/prompt.md adapts documentation/review.md (review pipeline shape). Models: review opus, review-fix opus (explicit task-level override so remediation runs at the review tier rather than inheriting sonnet), documentation haiku, human-decision main-thread (no model). validations []."

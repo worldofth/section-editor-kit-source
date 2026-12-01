@@ -1,0 +1,15 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/session-skill.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts session-skill.md on the bcf-6-1 synthesis branch: three gated phases (Load → Draft Proposal → Human Acceptance + Write) with the three verbatim gate sentences, mirroring the brand synthesise-system donor compressed from a nine-file bundle to the single plan.md — the donor's Five-Element Contract carries over with Transform-Not-Author kept first-class"
+    - "Sources posture human-ratified at task creation: session artefacts are the REQUIRED source, category syntheses an enrichment read when present (nothing guarantees syntheses exist before a first synthesise-plan run); an active cycle with zero session artefacts refuses ('nothing to synthesise'), a partially-sourced plan is valid with honest named-gap lines ('run the {workshop}'), an invented section is not"
+    - "Derivation map pinned: each of init File 13's seven H2 sections mapped to its named read surface (kpis.yaml → Objectives; strategy sessions → Strategy summary; channel-plan instances → Channel roles; strategy+campaign sessions → Quarterly themes; campaign-plan instances → Campaign calendar; cycle.yaml capacity → Capacity allocation; cycle.yaml cadences → Review schedule)"
+    - "Instance-aware reads: channel-plan/campaign-plan artefacts resolved via the runner's {framework-id}--{instance-id}-v{n}.md grammar, latest version per instance; A1 is Confirmed — cite, do not re-test"
+    - "Refusals: settled four branches (foundation → tree → subject → no active cycle) plus the donor's insufficient-sources refusal adapted to zero-sessions; closing sentence 'No plan file was written.'"
+    - "Regeneration Preservation: plan.md regenerated never hand-edited, re-runs overwrite without asking to merge, frontmatter (cycle-id, generated, source: synthesise-plan) and per-section provenance walkable to named session files"
+    - "Evaluator Phase P byte-checks the seven File 13 H2 section names, frontmatter keys, instance grammar, and the three gate sentences (donor-parity count = 3, negation-prose aware); anti-greps brand bundle residue (voice.yaml/tokens.json/rules.json/llms.txt/DTCG/Zeroheight/theme.json); Phase Po ACTIVE"
+    - "Documentation adapts deviation.md with standard-variant fallback; Step 3a expects 'no row closes' with A6 accumulating (first cycle-scoped synthesis consumer); A1 untouched (already Confirmed)"

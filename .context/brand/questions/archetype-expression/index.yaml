@@ -1,0 +1,53 @@
+total_questions: 6
+weight_scale: "1-5 (1=emerging, 2=repeated, 3=established, 4=core, 5=fundamental)"
+
+framework_id: archetype-expression
+framework_category: verbal
+coverage_lenses:
+  - archetype-pair
+  - voice-behaviours
+  - interaction-patterns
+  - discovery-handoff
+
+questions:
+  - id: archetype-pair-identification
+    weight: 3
+    lens: archetype-pair
+    status: active
+    summary: "Surfaces the primary and secondary archetype pair using the JBR 2022 pair-allowance discipline to prevent archetype collapse"
+    file: archetype-pair-identification.md
+
+  - id: archetype-preventing-stereotype
+    weight: 2
+    lens: archetype-pair
+    status: active
+    summary: "Identifies the secondary archetype that prevents the primary from collapsing into its stereotype"
+    file: archetype-preventing-stereotype.md
+
+  - id: archetype-sentence-rhythm-word-choice
+    weight: 2
+    lens: voice-behaviours
+    status: active
+    summary: "Surfaces how the archetype pair shows up in specific sentence-level language choices"
+    file: archetype-sentence-rhythm-word-choice.md
+
+  - id: error-state-voice-under-archetype
+    weight: 2
+    lens: interaction-patterns
+    status: active
+    summary: "Tests archetype expression under stress by asking what the brand sounds like when a customer is in difficulty"
+    file: error-state-voice-under-archetype.md
+
+  - id: onboarding-voice-under-archetype
+    weight: 2
+    lens: interaction-patterns
+    status: active
+    summary: "Surfaces how the archetype pair behaves in the onboarding interaction type — the highest-stakes first-impression context"
+    file: onboarding-voice-under-archetype.md
+
+  - id: discovery-artefact-archetype-divergence
+    weight: 2
+    lens: discovery-handoff
+    status: active
+    summary: "Flags where the discovery artefact's archetype reading and this framework's brand-specific application diverge and why"
+    file: discovery-artefact-archetype-divergence.md

@@ -1,0 +1,20 @@
+page: "home"
+altitude: "section"
+variant-basis: "in-box"
+interactivity-flags: []
+provenance:
+  - ".context/brand/subjects/wp-component-editor/system/tokens.json"
+  - ".context/brand/subjects/wp-component-editor/system/voice.yaml"
+  - ".context/brand/subjects/wp-component-editor/system/rules.json"
+  - ".context/frontend/subjects/wp-component-editor/targets/website/sitemap.md"
+  - ".context/frontend/subjects/wp-component-editor/targets/website/section-families.md"
+  - ".context/frontend/subjects/wp-component-editor/targets/website/pages/home/content-hierarchy.md"
+  - ".context/frontend/subjects/wp-component-editor/design-contract.md"
+budget-profile:
+  color-strategy: "considered"
+  typographic-expression: "considered"
+  depth-materiality: "considered"
+  motion: "considered"
+  delight: "considered"
+child-references: []
+render-link: "pages/website/sections/payoff.astro"

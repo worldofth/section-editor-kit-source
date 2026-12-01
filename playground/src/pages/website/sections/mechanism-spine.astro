@@ -1,0 +1,32 @@
+---
+// Isolation render surface for the S2 mechanism-spine section pin
+// (how-it-works-section-01). Serves components/sections/MechanismSpine.astro alone
+// at
+//   http://localhost:5173/website/sections/mechanism-spine.html
+// so the how-it-works signature spine can be screenshotted, floor-checked, and
+// browsed in the library outside its page context. render-link target for the pin.
+//
+// MechanismSpine bakes the origin node, the four mechanisms, the terminal payoff
+// node, and its own placement + entrance motion, so this harness only wraps it in a
+// <section>. Imports playground.css to thread the --sek-* token + determinism layer,
+// and loads the brand fonts via the @import pattern the page variants use. Static
+// subset only.
+import '../../../../playground.css'
+import MechanismSpine from '../../../components/sections/MechanismSpine.astro'
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <style is:inline>@import url('https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap');</style>
+    <title>S2 mechanism spine — section signature (how-it-works-section-01)</title>
+  </head>
+  <body class="bg-surface text-on-surface text-[length:var(--sek-font-size-md)]">
+    <section>
+      <MechanismSpine />
+    </section>
+  </body>
+</html>

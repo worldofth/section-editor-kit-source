@@ -1,0 +1,42 @@
+---
+// live-preview — product-showcase section for the starter-kit page (new §2b, "See it in
+// the editor"). Centres a short intro over a framed MID-EDIT editor screenshot with two
+// annotation pills naming the panes: the Hero headline being typed on the left, the same
+// words rendering live in the page preview on the right — so the frame shows the causal
+// edit->render link, not just two panes side by side.
+//
+// Authored for a LIGHT band (plain surface or tinted surface-variant): the composing context
+// (isolation render + starter-kit page) wraps this in a <section class="section [band]">, and
+// the intro text uses on-light colours (primary eyebrow, on-surface heading, on-surface-variant
+// body). Placement (max-w, px; py on the wrapper) + the figure, pills, and entrance animation
+// are baked here. The two pills sit over the LIGHT screenshot, so their backgrounds read against
+// the image regardless of the band beneath the section.
+// Carries the bespoke capture at /screenshots/editor-live-preview-midedit.png (public/).
+// Static subset: plain class, real markup, no className / class:list / {expr} / client:*.
+---
+<div class="mx-auto max-w-5xl px-6 text-center">
+  <p class="sek-in text-[length:var(--sek-font-size-sm)] font-semibold uppercase tracking-[0.18em] text-primary">In the editor</p>
+  <h2 class="sek-in-slow sek-d1 mx-auto mt-4 max-w-2xl font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-3xl)] font-semibold leading-[1.1] tracking-tight">Edit on the left, watch it render on the right.</h2>
+  <p class="sek-in-slow sek-d2 mx-auto mt-6 max-w-2xl text-[length:var(--sek-font-size-md)] leading-relaxed text-[color:var(--sek-color-on-surface-variant)]">Activate the theme and the kit's example sections are already composed onto a page. Edit the content and it renders live beside it — you're seeing exactly what ships as you work, not a preview you reload.</p>
+</div>
+<figure class="sek-in-slow sek-d3 relative mx-auto mt-12 max-w-6xl px-6">
+  <div class="relative overflow-hidden rounded-[4px] border border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-surface)] shadow-lg">
+    <img src="/screenshots/editor-live-preview-midedit.png" alt="The SEK editor mid-edit: the Hero headline being typed on the left, the same words rendering live in the page preview on the right." class="block h-auto w-full" />
+    <span class="absolute bottom-[27%] left-4 rounded-full bg-[var(--sek-color-brand-anchor)] px-3 py-1 text-[length:var(--sek-font-size-xs)] font-semibold text-[color:var(--sek-color-surface)] shadow-md">You edit here</span>
+    <span class="absolute right-4 top-4 rounded-full bg-[var(--sek-color-secondary-container)] px-3 py-1 text-[length:var(--sek-font-size-xs)] font-semibold text-[color:var(--sek-color-on-secondary-container)] shadow-md">It renders here, live</span>
+  </div>
+</figure>
+<style>
+  @keyframes sekFadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .sek-in { animation-name: sekFadeUp; animation-duration: var(--sek-duration-short); animation-timing-function: var(--sek-ease-out-expo); animation-fill-mode: both; }
+  .sek-in-slow { animation-name: sekFadeUp; animation-duration: var(--sek-duration-mid); animation-timing-function: var(--sek-ease-out-expo); animation-fill-mode: both; }
+  .sek-d1 { animation-delay: var(--sek-motion-stagger-sm); }
+  .sek-d2 { animation-delay: var(--sek-motion-stagger-md); }
+  .sek-d3 { animation-delay: var(--sek-motion-stagger-lg); }
+  @media (prefers-reduced-motion: reduce) {
+    .sek-in, .sek-in-slow { animation-duration: 1ms; animation-delay: 0ms; }
+  }
+</style>

@@ -1,0 +1,137 @@
+---
+// DIRECTION CONTRACT — website/article — design variant A (in-box, considered)
+// thesis: The wireframe-c "editorial wide header" brought to full design as a calm
+//         publication page. A centred full-width header band (eyebrow, Bitter display
+//         title, standfirst, a person-forward byline, a warm material-register lead
+//         image), then a quiet centred reading column at a comfortable measure — the
+//         give-away essay kept as calm as pruned variant-a. The invitation is the
+//         shared F2 CtaBand placed LATE and small so it reads as an invitation, not a
+//         close. Keep-reading launches light (two real destinations via the shared
+//         E2 ContentCard), footer is the shared F1. Considered across every axis: the
+//         article inherits the settled system unchanged and spends nothing loud.
+// budget-profile:
+//   color-strategy:          considered   (warm neutral field; green reserved for the starter-kit CTA; one brand-anchor invitation card; lavender on-dark; amber absent per I6)
+//   typographic-expression:  considered   (Bitter display header vs. Manrope reading body — a clear two-tier split, no maxed display moment; body single-weight and quiet)
+//   depth-materiality:       considered   (4px framed lead image + the brand-anchor invitation card + bordered cards; 4px/pill radius grid, no middle band)
+//   motion:                  considered   (hover/focus transitions on the token ladder; no hero orchestration — the reading experience stays still)
+//   delight:                 considered   (the person-forward byline and the framed material lead image; nothing beyond)
+// variant-basis: in-box
+// Composes shared sections by reference: F2 CtaBand (invitation), E2 ContentCard
+// (keep-reading), F1 Footer. The editorial hero (F5) and reading body (S3) are the
+// page's two signatures, authored inline here. A restyle of any composed component
+// propagates by reference. Static subset: plain class="...", real <slot>, no
+// className / class:list / {expr} / client:*.
+import '../../../../../../playground.css'
+import Button from '../../../../../components/elements/Button.astro'
+import CtaBand from '../../../../../components/sections/CtaBand.astro'
+import ContentCard from '../../../../../components/elements/ContentCard.astro'
+import Footer from '../../../../../components/sections/Footer.astro'
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <style is:inline>@import url('https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap');</style>
+    <title>article — design variant A (in-box, considered)</title>
+  </head>
+  <body class="bg-surface text-on-surface text-[length:var(--sek-font-size-md)]">
+    <header>
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-4 [--sek-btn-bg:var(--sek-color-primary)] [--sek-btn-fg:var(--sek-color-on-primary)] [--sek-btn-bg-hover:var(--sek-color-green-30)]">
+        <span class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-lg)] font-semibold tracking-tight">SEK</span>
+        <nav class="hidden items-center gap-8 md:flex">
+          <a href="#" class="text-[length:var(--sek-font-size-sm)] font-medium text-[color:var(--sek-color-on-surface-variant)] transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:text-secondary">How it works</a>
+          <a href="#" class="text-[length:var(--sek-font-size-sm)] font-medium text-[color:var(--sek-color-on-surface-variant)] transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:text-secondary">Compare</a>
+          <a href="#" class="text-[length:var(--sek-font-size-sm)] font-medium text-[color:var(--sek-color-on-surface-variant)] transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:text-secondary">Docs</a>
+        </nav>
+        <Button>Get the starter kit</Button>
+      </div>
+    </header>
+
+    <!-- 1. HERO (F5 editorial, centred) — eyebrow, Bitter display title, standfirst,
+         person-forward byline, warm material-register lead image -->
+    <section>
+      <div class="mx-auto max-w-3xl px-6 pt-20 pb-10 text-center">
+        <p class="text-[length:var(--sek-font-size-sm)] font-semibold uppercase tracking-[0.18em] text-primary">The reasoning, given away</p>
+        <h1 class="mx-auto mt-6 max-w-2xl font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-4xl)] font-semibold leading-[1.1] tracking-tight">Split by section, not by technology</h1>
+        <p class="mx-auto mt-6 max-w-xl text-[length:var(--sek-font-size-lg)] leading-relaxed text-[color:var(--sek-color-on-surface-variant)]">A discipline frontend developers already trust, brought to WordPress: keep a section's meaning in one place, and it survives every handover.</p>
+        <!-- byline: a person thinking, not a brand broadcasting (placeholder identity) -->
+        <div class="mt-8 flex items-center justify-center gap-3">
+          <span class="h-9 w-9 rounded-full bg-[var(--sek-color-surface-variant)] ring-1 ring-[var(--sek-color-outline-variant)]"></span>
+          <p class="text-[length:var(--sek-font-size-sm)] text-[color:var(--sek-color-on-surface-variant)]"><span class="font-semibold text-on-surface">Tom Hirst</span> &middot; August 2026 &middot; 6 min read</p>
+        </div>
+      </div>
+      <!-- lead image: material-warmth register (wood / craft / natural light), not stock -->
+      <div class="mx-auto max-w-5xl px-6 pb-16">
+        <div class="flex h-72 w-full items-center justify-center overflow-hidden rounded-[4px] border border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-surface-variant)] text-[length:var(--sek-font-size-xs)] text-[color:var(--sek-color-on-surface-variant)]">lead image — material-warmth register (wood, craft, natural light)</div>
+      </div>
+    </section>
+
+    <!-- 2. READING BODY (S3 signature) — quiet centred reading column, kept as calm as
+         pruned wireframe variant-a even inside the editorial chrome. Bitter subheads,
+         Manrope body at a comfortable measure, on-surface for reading legibility. -->
+    <article class="mx-auto max-w-2xl px-6 pb-20">
+      <section>
+        <h2 class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-xl)] font-semibold leading-tight">Where section meaning goes to die</h2>
+        <p class="mt-4 text-[length:var(--sek-font-size-md)] leading-[1.7]">A section's meaning is split across a template file, a JSON export, the database, and the editor UI, so no single place holds what the section is actually for. Each handover from designer to frontend to backend to editor drops a little more of it.</p>
+        <p class="mt-5 text-[length:var(--sek-font-size-md)] leading-[1.7]">Nobody decides to lose it. It just leaks, one technology boundary at a time, until the section nobody understands gets under-used, then deleted out of confusion.</p>
+      </section>
+      <section class="mt-12">
+        <h2 class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-xl)] font-semibold leading-tight">What frontend developers already do</h2>
+        <p class="mt-4 text-[length:var(--sek-font-size-md)] leading-[1.7]">Frontend work long ago stopped splitting by technology and started splitting by section: one unit that holds its own concern — its markup, its logic, its style — together. The discipline is not new. It has just never reached the place where WordPress sections are defined.</p>
+      </section>
+      <section class="mt-12">
+        <h2 class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-xl)] font-semibold leading-tight">Config as the one place</h2>
+        <p class="mt-4 text-[length:var(--sek-font-size-md)] leading-[1.7]">Bring that discipline across and a section becomes a YAML config plus a Blade template, kept side by side in version control. The definition is the source of truth: reviewable in a pull request, diffable across changes, portable to another site by copying the files.</p>
+        <p class="mt-5 text-[length:var(--sek-font-size-md)] leading-[1.7]">The database still holds what an editor typed. It no longer holds the definition, so the definition cannot drift.</p>
+      </section>
+      <section class="mt-12">
+        <h2 class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-xl)] font-semibold leading-tight">Meaning is the carrier of value</h2>
+        <p class="mt-4 text-[length:var(--sek-font-size-md)] leading-[1.7]">The more meaning a section keeps in one place, the more of the value your discovery and design work created survives into the client's daily use. That is the whole point: not faster section-building, but meaning that lands and stays.</p>
+      </section>
+    </article>
+
+    <!-- 3. THE INVITATION (F2 CtaBand, shared) — placed late and at a measured width so
+         it reads as an invitation after the give-away, not a hard close. -->
+    <section>
+      <div class="mx-auto max-w-3xl px-6 pb-20">
+        <CtaBand>
+          <Fragment slot="framing">If this way of thinking fits how you work, try it in a real theme.</Fragment>
+          <Fragment slot="support">The starter kit installs SEK into a real theme, so you can define a section and watch it work. No sign-up, no push — the reasoning above is yours either way.</Fragment>
+        </CtaBand>
+      </div>
+    </section>
+
+    <!-- 4. KEEP READING (F4, launch-light) — two real destinations via the shared E2
+         ContentCard, authored to grow into a fuller row as more articles ship. -->
+    <section class="bg-[var(--sek-color-surface-variant)] [--sek-card-surface:var(--sek-color-surface)]">
+      <div class="mx-auto max-w-5xl px-6 py-16">
+        <p class="text-[length:var(--sek-font-size-sm)] font-semibold uppercase tracking-[0.18em] text-[color:var(--sek-color-on-surface-variant)]">Keep reading</p>
+        <div class="mt-8 grid gap-6 md:grid-cols-2">
+          <ContentCard>
+            <Fragment slot="image">craft-register lead image</Fragment>
+            <Fragment slot="title">Config as the source of truth</Fragment>
+            <Fragment slot="description">Why a section's definition belongs in version control, not the database.</Fragment>
+            <Fragment slot="cta">Read the writing &rarr;</Fragment>
+          </ContentCard>
+          <ContentCard>
+            <Fragment slot="image">mechanism diagram</Fragment>
+            <Fragment slot="title">How SEK works</Fragment>
+            <Fragment slot="description">The four moves that keep a section's meaning intact across every handover.</Fragment>
+            <Fragment slot="cta">See the mechanism &rarr;</Fragment>
+          </ContentCard>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FOOTER (F1 shared base); article projects its own exit links -->
+    <Footer>
+      <Fragment slot="links">
+        <a href="#" class="underline decoration-[var(--sek-color-outline)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:decoration-[var(--sek-color-surface)]">How it works</a>
+        <a href="#" class="underline decoration-[var(--sek-color-outline)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:decoration-[var(--sek-color-surface)]">Read the docs</a>
+      </Fragment>
+    </Footer>
+  </body>
+</html>

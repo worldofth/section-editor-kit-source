@@ -1,0 +1,277 @@
+---
+// DIRECTION CONTRACT — website/compare — design variant C (out-of-box, maxed)
+// thesis: Push the comparison to its expressive ceiling while keeping the argument
+//         honest. The boundary bar is the page's hero signature — a full continuum
+//         that fills in a staggered sweep on load — and the whole matrix sits in one
+//         elevated composed panel under a Bitter display statement ("Nearly
+//         everything is free."). The Free column is carried as the-whole-product in
+//         primary-container; group cards reveal in a stagger; Paid stays deliberately
+//         secondary. Maxed budget, fundamentals intact: AA contrast, on-token colour,
+//         0/2/4/pill radii, ease-out family, reduced-motion collapse.
+// budget-profile:
+//   color-strategy:          maxed
+//   typographic-expression:  maxed
+//   depth-materiality:       maxed
+//   motion:                  maxed
+//   delight:                 maxed
+// variant-basis: out-of-box
+//
+// COMPOSED BY REFERENCE: header nav inline; intro (F3) via ProseBand, try-first CTA
+// (F2 mid-page secondary) via CtaBand, which-tier chooser (F4 2-up) via the shared
+// Card element in an inline 2-col grid, footer (F1) via Footer. The S1 feature matrix
+// + E5 boundary bar are the page's ONE signature and where the whole expressive budget
+// is spent, authored inline. Motion lives in an is:global block with reduced-motion
+// collapse, mirroring CardGrid's pattern. Static subset: plain class="...", real
+// <slot>, no className / class:list / {expr} / client:*.
+import '../../../../../../playground.css'
+import ProseBand from '../../../../../components/sections/ProseBand.astro'
+import CtaBand from '../../../../../components/sections/CtaBand.astro'
+import Card from '../../../../../components/elements/Card.astro'
+import Footer from '../../../../../components/sections/Footer.astro'
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <style is:inline>@import url('https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap');</style>
+    <title>compare — design variant C (out-of-box, maxed)</title>
+  </head>
+  <body class="bg-surface text-on-surface text-[length:var(--sek-font-size-md)]">
+    <header>
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-4">
+        <span class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-lg)] font-semibold tracking-tight">SEK</span>
+        <nav class="hidden items-center gap-8 md:flex">
+          <a href="#" class="text-[length:var(--sek-font-size-sm)] font-medium text-[color:var(--sek-color-on-surface-variant)] transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:text-secondary">How it works</a>
+          <a href="#" class="text-[length:var(--sek-font-size-sm)] font-semibold text-on-surface" aria-current="page">Compare</a>
+          <a href="#" class="text-[length:var(--sek-font-size-sm)] font-medium text-[color:var(--sek-color-on-surface-variant)] transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:text-secondary">Docs</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- 1. INTRO — F3 ProseBand (shared base) -->
+    <section>
+      <div class="mx-auto max-w-6xl px-6 pt-20 pb-14">
+        <ProseBand>
+          <Fragment slot="eyebrow">Free and paid</Fragment>
+          <Fragment slot="statement">SEK's free tier is a complete, usable product — not a trial.</Fragment>
+          <Fragment slot="support">This page lists every feature, grouped by what it does, and marks each one free or paid, so you can see exactly where the boundary sits and pick the tier that fits — no sales push. Whichever you choose, the fastest way in is the starter kit.</Fragment>
+        </ProseBand>
+      </div>
+    </section>
+
+    <!-- 2. FEATURE MATRIX — S1 signature + E5 boundary bar (authored inline, maxed) -->
+    <section class="bg-[var(--sek-color-surface-variant)]">
+      <div class="mx-auto max-w-5xl px-6 py-20">
+        <!-- Display statement — the argument, in Bitter at the top of the ramp -->
+        <div class="mx-auto max-w-3xl text-center">
+          <p class="text-[length:var(--sek-font-size-sm)] font-semibold uppercase tracking-[0.18em] text-primary">The boundary</p>
+          <h2 class="mt-4 font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-4xl)] font-semibold leading-[1.05]">Nearly everything is free.</h2>
+        </div>
+
+        <!-- E5 boundary bar — the page's hero signature; fills in a staggered sweep on load -->
+        <div class="mx-auto mt-10 max-w-3xl">
+          <div class="flex h-4 w-full items-stretch overflow-hidden rounded-[2px] shadow-sm ring-1 ring-[var(--sek-color-outline-variant)]">
+            <div class="sek-boundary-free w-4/5 origin-left bg-primary"></div>
+            <div class="w-1 bg-[var(--sek-color-on-surface)]"></div>
+            <div class="sek-boundary-paid w-1/5 origin-left bg-[var(--sek-color-tertiary)]"></div>
+          </div>
+          <div class="mt-3 flex justify-between text-[length:var(--sek-font-size-sm)] font-semibold">
+            <span class="text-primary">Free scope — the whole product</span>
+            <span class="text-[color:var(--sek-color-tertiary)]">Paid extends</span>
+          </div>
+        </div>
+
+        <!-- Matrix, in one elevated composed panel -->
+        <div class="mx-auto mt-10 overflow-hidden rounded-[4px] bg-surface shadow-md ring-1 ring-[var(--sek-color-outline-variant)]">
+          <!-- download / column header, aligned to the matrix columns -->
+          <div class="grid grid-cols-[1fr_8.5rem_8.5rem] items-end gap-x-0 border-b border-[var(--sek-color-outline-variant)] px-2 pt-6">
+            <div class="px-5 pb-4">
+              <p class="text-[length:var(--sek-font-size-sm)] font-medium text-[color:var(--sek-color-on-surface-variant)]">Every feature, grouped by what it does.</p>
+            </div>
+            <div class="rounded-t-[4px] bg-[var(--sek-color-primary-container)] px-3 pt-4 pb-5 text-center">
+              <p class="text-[length:var(--sek-font-size-md)] font-semibold text-[color:var(--sek-color-on-primary-container)]">Free</p>
+              <a href="#" class="mt-2 block rounded-full bg-primary px-4 py-2 text-[length:var(--sek-font-size-xs)] font-semibold text-on-primary shadow-sm transition-all duration-[250ms] ease-[var(--sek-ease-out)] hover:bg-[var(--sek-color-green-30)] hover:-translate-y-0.5">Free plugin</a>
+              <p class="mt-1.5 text-[length:var(--sek-font-size-xs)] text-[color:var(--sek-color-on-primary-container)]">wp.org / freemium</p>
+            </div>
+            <div class="px-3 pb-5 pt-4 text-center">
+              <p class="text-[length:var(--sek-font-size-md)] font-semibold">Paid</p>
+              <a href="#" class="mt-2 block rounded-full border border-[var(--sek-color-outline)] px-4 py-2 text-[length:var(--sek-font-size-xs)] font-semibold text-on-surface transition-all duration-[250ms] ease-[var(--sek-ease-out)] hover:bg-[var(--sek-color-surface-variant)] hover:-translate-y-0.5">Paid tier</a>
+              <p class="mt-1.5 text-[length:var(--sek-font-size-xs)] text-[color:var(--sek-color-on-surface-variant)]">freemium</p>
+            </div>
+          </div>
+
+          <!-- grouped feature rows; staggered reveal -->
+          <div class="sek-matrix-reveal">
+            <!-- Defining sections -->
+            <div class="border-b border-[var(--sek-color-outline-variant)]">
+              <div class="flex items-center justify-between px-6 pt-6 pb-3">
+                <h3 class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-xl)] font-semibold">Defining sections</h3>
+                <a href="#" class="text-[length:var(--sek-font-size-sm)] font-medium text-primary underline decoration-transparent underline-offset-4 transition-all duration-[250ms] ease-[var(--sek-ease-out)] hover:decoration-primary">docs &rarr;</a>
+              </div>
+              <div class="grid grid-cols-[1fr_8.5rem_8.5rem] text-[length:var(--sek-font-size-sm)]">
+                <div class="px-6 py-3">Define section types in YAML config</div>
+                <div class="border-l border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-primary-container)] px-3 py-3 text-center font-semibold text-[color:var(--sek-color-on-primary-container)]">&#10003;</div>
+                <div class="border-l border-[var(--sek-color-outline-variant)] px-3 py-3 text-center font-semibold text-primary">&#10003;</div>
+                <div class="px-6 py-3">The field types — around thirty, all one field class</div>
+                <div class="border-l border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-primary-container)] px-3 py-3 text-center font-semibold text-[color:var(--sek-color-on-primary-container)]">&#10003;</div>
+                <div class="border-l border-[var(--sek-color-outline-variant)] px-3 py-3 text-center font-semibold text-primary">&#10003;</div>
+                <div class="px-6 py-3 pb-5">Blade templates, handles, global sections</div>
+                <div class="border-l border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-primary-container)] px-3 py-3 pb-5 text-center font-semibold text-[color:var(--sek-color-on-primary-container)]">&#10003;</div>
+                <div class="border-l border-[var(--sek-color-outline-variant)] px-3 py-3 pb-5 text-center font-semibold text-primary">&#10003;</div>
+              </div>
+            </div>
+
+            <!-- Editing -->
+            <div class="border-b border-[var(--sek-color-outline-variant)]">
+              <div class="flex items-center justify-between px-6 pt-6 pb-3">
+                <h3 class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-xl)] font-semibold">Editing</h3>
+                <a href="#" class="text-[length:var(--sek-font-size-sm)] font-medium text-primary underline decoration-transparent underline-offset-4 transition-all duration-[250ms] ease-[var(--sek-ease-out)] hover:decoration-primary">docs &rarr;</a>
+              </div>
+              <div class="grid grid-cols-[1fr_8.5rem_8.5rem] text-[length:var(--sek-font-size-sm)]">
+                <div class="px-6 py-3">Compose pages from sections, edit values</div>
+                <div class="border-l border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-primary-container)] px-3 py-3 text-center font-semibold text-[color:var(--sek-color-on-primary-container)]">&#10003;</div>
+                <div class="border-l border-[var(--sek-color-outline-variant)] px-3 py-3 text-center font-semibold text-primary">&#10003;</div>
+                <div class="px-6 py-3">Live preview</div>
+                <div class="border-l border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-primary-container)] px-3 py-3 text-center font-semibold text-[color:var(--sek-color-on-primary-container)]">&#10003;</div>
+                <div class="border-l border-[var(--sek-color-outline-variant)] px-3 py-3 text-center font-semibold text-primary">&#10003;</div>
+                <div class="px-6 py-3 pb-5">Inactive fields and lost values</div>
+                <div class="border-l border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-primary-container)] px-3 py-3 pb-5 text-center font-semibold text-[color:var(--sek-color-on-primary-container)]">&#10003;</div>
+                <div class="border-l border-[var(--sek-color-outline-variant)] px-3 py-3 pb-5 text-center font-semibold text-primary">&#10003;</div>
+              </div>
+            </div>
+
+            <!-- Schema evolution -->
+            <div class="border-b border-[var(--sek-color-outline-variant)]">
+              <div class="flex items-center justify-between px-6 pt-6 pb-3">
+                <h3 class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-xl)] font-semibold">Schema evolution</h3>
+                <a href="#" class="text-[length:var(--sek-font-size-sm)] font-medium text-primary underline decoration-transparent underline-offset-4 transition-all duration-[250ms] ease-[var(--sek-ease-out)] hover:decoration-primary">docs &rarr;</a>
+              </div>
+              <div class="grid grid-cols-[1fr_8.5rem_8.5rem] text-[length:var(--sek-font-size-sm)]">
+                <div class="px-6 py-3">Reconciliation on load</div>
+                <div class="border-l border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-primary-container)] px-3 py-3 text-center font-semibold text-[color:var(--sek-color-on-primary-container)]">&#10003;</div>
+                <div class="border-l border-[var(--sek-color-outline-variant)] px-3 py-3 text-center font-semibold text-primary">&#10003;</div>
+                <div class="px-6 py-3 pb-5">Migration rules — safe config changes that never break a saved page</div>
+                <div class="border-l border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-primary-container)] px-3 py-3 pb-5 text-center font-semibold text-[color:var(--sek-color-on-primary-container)]">&#10003;</div>
+                <div class="border-l border-[var(--sek-color-outline-variant)] px-3 py-3 pb-5 text-center font-semibold text-primary">&#10003;</div>
+              </div>
+            </div>
+
+            <!-- Source of truth and portability -->
+            <div class="border-b border-[var(--sek-color-outline-variant)]">
+              <div class="flex items-center justify-between px-6 pt-6 pb-3">
+                <h3 class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-xl)] font-semibold">Source of truth and portability</h3>
+                <a href="#" class="text-[length:var(--sek-font-size-sm)] font-medium text-primary underline decoration-transparent underline-offset-4 transition-all duration-[250ms] ease-[var(--sek-ease-out)] hover:decoration-primary">docs &rarr;</a>
+              </div>
+              <div class="grid grid-cols-[1fr_8.5rem_8.5rem] text-[length:var(--sek-font-size-sm)]">
+                <div class="px-6 py-3">Config in git, pull-request review</div>
+                <div class="border-l border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-primary-container)] px-3 py-3 text-center font-semibold text-[color:var(--sek-color-on-primary-container)]">&#10003;</div>
+                <div class="border-l border-[var(--sek-color-outline-variant)] px-3 py-3 text-center font-semibold text-primary">&#10003;</div>
+                <div class="px-6 py-3">Portable across sites</div>
+                <div class="border-l border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-primary-container)] px-3 py-3 text-center font-semibold text-[color:var(--sek-color-on-primary-container)]">&#10003;</div>
+                <div class="border-l border-[var(--sek-color-outline-variant)] px-3 py-3 text-center font-semibold text-primary">&#10003;</div>
+                <div class="px-6 py-3 pb-5">Data and frontend separation</div>
+                <div class="border-l border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-primary-container)] px-3 py-3 pb-5 text-center font-semibold text-[color:var(--sek-color-on-primary-container)]">&#10003;</div>
+                <div class="border-l border-[var(--sek-color-outline-variant)] px-3 py-3 pb-5 text-center font-semibold text-primary">&#10003;</div>
+              </div>
+            </div>
+
+            <!-- Teams and scale (paid, provisional) — deliberately secondary -->
+            <div class="bg-[var(--sek-color-surface-variant)]">
+              <div class="flex items-center justify-between px-6 pt-6 pb-3">
+                <h3 class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-lg)] font-semibold text-[color:var(--sek-color-on-surface-variant)]">Teams and scale <span class="text-[length:var(--sek-font-size-sm)] font-normal text-[color:var(--sek-color-on-surface-variant)]">(provisional)</span></h3>
+                <a href="#" class="text-[length:var(--sek-font-size-sm)] font-medium text-[color:var(--sek-color-on-surface-variant)] underline decoration-transparent underline-offset-4 transition-all duration-[250ms] ease-[var(--sek-ease-out)] hover:decoration-[var(--sek-color-outline)]">docs &rarr;</a>
+              </div>
+              <div class="grid grid-cols-[1fr_8.5rem_8.5rem] text-[length:var(--sek-font-size-sm)]">
+                <div class="px-6 py-3 text-[color:var(--sek-color-on-surface-variant)]">Team and multi-site maintenance</div>
+                <div class="border-l border-[var(--sek-color-outline-variant)] px-3 py-3 text-center text-[color:var(--sek-color-outline)]">&ndash;</div>
+                <div class="border-l border-[var(--sek-color-outline-variant)] px-3 py-3 text-center font-semibold text-[color:var(--sek-color-tertiary)]">&#10003;</div>
+                <div class="px-6 py-3 pb-6 text-[color:var(--sek-color-on-surface-variant)]">Support</div>
+                <div class="border-l border-[var(--sek-color-outline-variant)] px-3 py-3 pb-6 text-center text-[color:var(--sek-color-outline)]">&ndash;</div>
+                <div class="border-l border-[var(--sek-color-outline-variant)] px-3 py-3 pb-6 text-center font-semibold text-[color:var(--sek-color-tertiary)]">&#10003;</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PREFER TO TRY FIRST — F2 CtaBand (mid-page secondary) -->
+    <section>
+      <div class="mx-auto max-w-6xl px-6 py-16">
+        <CtaBand>
+          <Fragment slot="framing">Prefer to try first? The starter kit is the fastest way in.</Fragment>
+          <Fragment slot="support">It has SEK running in a real theme in minutes, and installing it installs the plugin. It stays the primary door whichever tier you land on.</Fragment>
+        </CtaBand>
+      </div>
+    </section>
+
+    <!-- 4. WHICH TIER FITS — F4 2-up chooser (shared Card element, inline 2-col grid) -->
+    <section class="bg-[var(--sek-color-surface-variant)] [--sek-card-surface:var(--sek-color-surface)]">
+      <div class="mx-auto max-w-4xl px-6 py-20">
+        <p class="text-[length:var(--sek-font-size-sm)] font-semibold uppercase tracking-[0.18em] text-primary">Which tier fits</p>
+        <h2 class="mt-3 max-w-xl font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-3xl)] font-semibold leading-tight">A prediction, not a pitch.</h2>
+        <div class="mt-8 grid gap-6 md:grid-cols-2">
+          <Card>
+            <Fragment slot="title">Solo, or a first project</Fragment>
+            <Fragment slot="body">Free is the whole product. Start there — there's nothing held back to unlock later.</Fragment>
+          </Card>
+          <Card>
+            <Fragment slot="title">A team, or many sites</Fragment>
+            <Fragment slot="body">Paid's additions are aimed at more than one person maintaining the sections — once they firm up.</Fragment>
+          </Card>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. DOCS AND EXITS — F1 Footer (shared base); compare projects its exit links -->
+    <Footer>
+      <Fragment slot="links">
+        <a href="#" class="underline decoration-[var(--sek-color-outline)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:decoration-[var(--sek-color-surface)]">Read the docs</a>
+        <a href="#" class="underline decoration-[var(--sek-color-outline)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:decoration-[var(--sek-color-surface)]">Get the plugin on wp.org</a>
+      </Fragment>
+    </Footer>
+
+    <style is:global>
+      @keyframes sekBoundaryFill {
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
+      }
+      @keyframes sekFadeUp {
+        from { opacity: 0; transform: translateY(18px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .sek-boundary-free {
+        animation-name: sekBoundaryFill;
+        animation-duration: var(--sek-duration-mid);
+        animation-timing-function: var(--sek-ease-out-expo);
+        animation-fill-mode: both;
+      }
+      .sek-boundary-paid {
+        animation-name: sekBoundaryFill;
+        animation-duration: var(--sek-duration-short);
+        animation-delay: var(--sek-duration-mid);
+        animation-timing-function: var(--sek-ease-out-expo);
+        animation-fill-mode: both;
+      }
+      .sek-matrix-reveal > * {
+        animation-name: sekFadeUp;
+        animation-duration: var(--sek-duration-short);
+        animation-timing-function: var(--sek-ease-out-expo);
+        animation-fill-mode: both;
+      }
+      .sek-matrix-reveal > *:nth-child(1) { animation-delay: var(--sek-motion-stagger-sm); }
+      .sek-matrix-reveal > *:nth-child(2) { animation-delay: var(--sek-motion-stagger-md); }
+      .sek-matrix-reveal > *:nth-child(3) { animation-delay: var(--sek-motion-stagger-lg); }
+      .sek-matrix-reveal > *:nth-child(4) { animation-delay: calc(var(--sek-motion-stagger-lg) + var(--sek-motion-stagger-xs)); }
+      .sek-matrix-reveal > *:nth-child(5) { animation-delay: calc(var(--sek-motion-stagger-lg) + var(--sek-motion-stagger-sm)); }
+      @media (prefers-reduced-motion: reduce) {
+        .sek-boundary-free,
+        .sek-boundary-paid,
+        .sek-matrix-reveal > * { animation-duration: 1ms; animation-delay: 0ms; }
+      }
+    </style>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/product-docs-content.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts product-docs-content.md as a construction-aware voice-remediation LINE-EDIT: keeps truthfulness pin, Discipline 5, prose-only conventions; drops screenshot-manifest + source-of-definition disciplines. Cites sba-7-1's glyph-vs-prose discriminator (composition-diagram.md:177)."
+    - "Empty context[] + Mode-B runtime-read list (the four schema-evolution pages, voice-rulebook.md, voice.yaml, research §3/§4, base template). Line numbers/counts are hypotheses located live."
+    - "Special sites: mass-migration.mdx genuine feature/button labels (Mass Migration, Apply All, Rebuild Index) kept capitalized under A4; the `Scope: section or content type` heading gets the content type -> post type fix. Adds a second completeness gate rg -c 'content type' = 0."
+    - "Evaluator uses prompt-markdown-only.md with docs-build as Phase 0 (documented override; lpl-5-1 precedent). Phase E runs TWO inventory-independent sweeps (em dash + content type). Phase Q carries the meaning-preservation read (A1), the terminology check, and the A4 feature-label check. Phase Po skipped with rationale. Working-directory literal: /data/projects/wp-component-editor/."
+    - "Documentation uses deviation.md; AVL Step 3a appends partial A1 evidence and records grounded A4 evidence (both stay Pending). Coordination-Note register available for a generated-fragment em dash."

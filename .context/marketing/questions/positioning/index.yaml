@@ -1,0 +1,58 @@
+framework-id: positioning
+framework-category: strategy
+coverage-lenses:
+  - differentiation-check
+  - audience-fit
+  - category-framing
+  - emphasis-selection
+  - consistency-guard
+
+questions:
+  - id: differentiation-against-current-competitor
+    weight: 3
+    lens: differentiation-check
+    status: active
+    summary: "Re-tests the inherited positioning against what the landscape scan just found a competitor claiming"
+    file: differentiation-against-current-competitor.md
+
+  - id: audience-fit-check
+    weight: 3
+    lens: audience-fit
+    status: active
+    summary: "Checks whether the inherited position lands the same way across every audience tier or needs translating for one"
+    file: audience-fit-check.md
+
+  - id: category-still-clear
+    weight: 3
+    lens: category-framing
+    status: active
+    summary: "Tests whether the claimed market category still reads clearly in the audience's own words"
+    file: category-still-clear.md
+
+  - id: what-to-lead-with-this-cycle
+    weight: 3
+    lens: emphasis-selection
+    status: active
+    summary: "Selects the one facet of a multi-faceted position this cycle's marketing should lead with"
+    file: what-to-lead-with-this-cycle.md
+
+  - id: multi-facet-position-priority
+    weight: 3
+    lens: emphasis-selection
+    status: active
+    summary: "Forces a single protected priority when only one part of the position can land this cycle"
+    file: multi-facet-position-priority.md
+
+  - id: emphasis-vs-position-change
+    weight: 3
+    lens: consistency-guard
+    status: active
+    summary: "Distinguishes a cycle-specific emphasis from a genuine change to the underlying position"
+    file: emphasis-vs-position-change.md
+
+  - id: drift-signal-check
+    weight: 3
+    lens: consistency-guard
+    status: active
+    summary: "Surfaces a felt desire to revisit the position itself rather than just its application this cycle"
+    file: drift-signal-check.md

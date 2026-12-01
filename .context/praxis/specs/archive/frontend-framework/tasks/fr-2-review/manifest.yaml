@@ -1,0 +1,29 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md for a single-phase (Phase 2, Playground infrastructure)
+       review. The three-section spine (Section 1 Code Findings / Section 2 Lesson Recommendations /
+       Section 3 Template Catalogue Recommendations) is preserved verbatim. Phase-specific concerns are
+       layered as a '## Phase 2-Specific Analyses' appendix AFTER Section 3: (A) Build-Isolation
+       Verification (npm run build AND build:free unaffected; playground config fully separate); (B)
+       Token-Inheritance & Tailwind-Scoping Verification (the load-bearing reality-test — --sek-* resolves
+       on a plain body, raw Tailwind utilities apply, src/index.css NOT imported); (C) Nav Dual-Consumer &
+       Determinism (A3). This is a runtime-code phase, so unlike fr-1-review there is no portability sweep."
+    - "review/human-decision.md adapts human-decision.md; the three decision gates are intact, plus a
+       Phase-2 sidebar (modelled on fr-1-review's sidebar shape) requiring the human to resolve the
+       build-isolation + token-scoping reality-test as part of Decision 1 before APPROVE — a red build or
+       an unstyled playground body must not APPROVE."
+    - "review/review-fix.md adapts review-fix.md (minimal — the template is generic); notes that the
+       human-decision step owns scoping, that this is runtime code (re-run type-check/lint/build +
+       agent-browser after fixes, not markdown re-read), and that portability is not applicable
+       (playground is project-local, not the portable .frameworks/ tree)."
+    - "documentation/prompt.md adapts documentation/review.md (the review-pipeline context contract:
+       review_handoff, human_decision_handoff, review_fix_handoff, task_status_intent) with an injected
+       AVL audit whose headline rows are A3 (nav dual-consumer) and A6 (raw-Tailwind port hypothesis) —
+       the two rows the spec's Review Triggers name as first-exercised at Phase 2 — and a next_task
+       recompute to fr-3-1 (Phase 3 depends on Phases 1 AND 2, both complete once this review passes)."

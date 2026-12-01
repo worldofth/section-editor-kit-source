@@ -1,0 +1,98 @@
+task_id: e2e-8-review
+created: 2026-05-10T00:00:00Z
+
+base_pipeline_template: review-pipeline.yaml
+
+review_template: phase-review.md
+human_decision_template: human-decision.md
+review_fix_template: review-fix.md
+documentation_template: review.md
+
+template_approach: adapting
+
+customisations:
+  - section: review
+    notes: |
+      Adapted templates/review/phase-review.md for Phase 8 — documentation + lessons capture.
+      Phase 8-specific concerns appendix (rendered as `## Phase 8-Specific Analyses` after
+      Section 3, before the Recommendation, per the canonical worked-example pattern in
+      Phase 4's review prompt) covers:
+      (1) Lesson-quality audit — verify each new lesson follows the six-section structure,
+          carries handoff-path citations, and is meaningfully distinct from existing lessons
+          (no duplicates, no "fold-in candidates" that should have been folded);
+      (2) Assumption Validation Log audit verification — A2 / A8 / A10 in spec.md reflect
+          the audit decisions the generator documented, with Validated When / Validation
+          Method / Outcome populated where status changed;
+      (3) Phase 7.6 carry-forward closure verification — the three carry-forwards (pa-8.5-2
+          verify-or-retire, A2+A8 audit, review-driven phase carve-out lesson) explicitly
+          addressed in the generator handoff Acceptance Reasoning section;
+      (4) Defer-with-rationale audit — optional run-e2e reference docs (report-shape.md,
+          cleanup-contract.md, docker-preflight.md) were either deferred (the orchestrator
+          default) with rationale, or authored with override rationale; silent omission
+          is a finding;
+      (5) Diagram no-op vs update audit — the `architecture/overall-architecture.md` decision
+          is documented (no-op with rationale OR updated with five-layer testing-ecology row).
+
+      The base template's three-section spine (Section 1: Code Findings, Section 2: Lesson
+      Recommendations, Section 3: Template Catalogue Recommendations) is preserved verbatim.
+      Section 1's "Code Findings" framing in this task is "lesson-content findings" since
+      there is no source code — the spine is preserved structurally, content is adapted.
+
+  - section: human-decision
+    notes: |
+      Adapted templates/review/human-decision.md. Three-decision spine preserved verbatim:
+      Decision 1 — Code/Lesson-content findings + carry-forward acknowledgement;
+      Decision 2 — Lesson catalogue recommendations (any new candidates the review surfaces
+        that weren't in Phase 8's authoring scope);
+      Decision 3 — Template catalogue recommendations (any template improvements observed
+        from Phase 8's experience).
+      Defaults framed for Phase 8's small carve-out: APPROVE if all acceptance criteria met;
+      REQUEST_CHANGES (inline fixes only) for missing audit application or section drift;
+      BLOCK reserved for genuine architectural questions that warrant Phase 9 escalation.
+
+  - section: review-fix
+    notes: |
+      Adapted templates/review/review-fix.md. Phase 8-specific adaptation:
+      MUST NOT scaffold a Phase 8.5 carve-out (forbidden by Phase 7.6 review-fix precedent
+      and project-memory's review-driven carve-out conservatism). Any architectural
+      questions surfaced (especially around A10 / C5) route to Phase 9 full-spec review,
+      which is itself a review pipeline with its own human-decision step.
+
+      Inline lesson detail file edits are the expected scope: section additions to bring
+      a file up to the six-section template, citation additions, summary refinement to
+      improve faithful condensation, cross-source-schema-parity fixes between detail files
+      and index entries.
+
+  - section: documentation
+    notes: |
+      Adapted templates/documentation/review.md (review variant — its inputs are review,
+      human-decision, and review-fix handoffs rather than a generator/evaluator pair).
+      Verifies the review file lives in BOTH paths per dual-write discipline e2e-7.6-review
+      codified:
+      - reviews/phase-8-review.md (the canonical reviews/ directory)
+      - tasks/e2e-8-review/handoffs/review-result-1.md (the handoff path)
+      Documentation step writes the progress session to progress/, updates tasks/index.yaml
+      to mark e2e-8-review passed and advance current_phase to 999 + next_task to
+      e2e-review-full.
+
+context_files: []
+
+predecessor_tasks:
+  - e2e-8-1
+
+scope_boundaries:
+  - "MUST NOT modify Phase 8 implementation handoffs (audit trail preservation)"
+  - "MUST NOT scaffold a Phase 8.5 carve-out — forbidden by Phase 7.6 review-fix precedent"
+  - "MUST NOT autonomously invoke create-tasks for Phase 9 — Phase 9 is conversational task creation; flag to human for manual execution"
+  - "MUST NOT modify any source code under src/ or tests/"
+  - "MAY modify .context/praxis/lessons/ entries (detail files, index.yaml) per inline review-fix scope"
+  - "MAY modify spec.md Assumption Validation Log if the review surfaces a row update e2e-8-1 missed"
+  - "MUST write the review file to BOTH .context/praxis/specs/automated-e2e-tests/reviews/phase-8-review.md AND tasks/e2e-8-review/handoffs/review-result-1.md (dual-write discipline)"
+
+acceptance_criteria:
+  - "e2e-8-1 status verified as passed in tasks/index.yaml"
+  - "spec.md Assumption Validation Log A2 / A8 / A10 rows reflect the e2e-8-1 audit decisions (Current Status + Validated When + Validation Method + Outcome populated where status changed)"
+  - "lessons index coherence: total_lessons field matches the count of lesson detail files under .context/praxis/lessons/; each new entry has all five required fields with byte-identical id / category / weight / file across detail and index"
+  - "Three Phase 7.6 carry-forwards (pa-8.5-2 verify-or-retire, A2+A8 audit, review-driven phase carve-out lesson) explicitly addressed in e2e-8-1's handoff Acceptance Reasoning section — each marked folded / deferred / no-op with rationale"
+  - "Review file written to BOTH reviews/phase-8-review.md AND handoffs/review-result-1.md (dual-write discipline per e2e-7.6-review precedent)"
+  - "current_phase advanced to 999 and next_task advanced to e2e-review-full in tasks/index.yaml"

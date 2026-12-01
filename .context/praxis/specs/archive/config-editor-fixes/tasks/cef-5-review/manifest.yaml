@@ -1,0 +1,41 @@
+task_id: cef-5-review
+title: "Phase 5 review — Inline nested-section editor UI"
+phase: 5
+
+base_pipeline: templates/base/review-pipeline.yaml
+
+review_template:
+  source: templates/review/phase-review.md
+  approach: adapting
+  customisations:
+    - "Phase-5-specific focus: spike-to-implementation coherence — did cef-5-2 faithfully implement cef-5-1's recommendations, or did it silently depart"
+    - "Cross-surface picker-exclusion verification: the sweep table in cef-5-2's handoff must match cef-5-1's Q2 picker-surface enumeration one-for-one"
+    - "Template catalogue review: cef-5-2 invalidated add-field-type-yaml.md's default rule ('all YAMLs appear in the picker') — propose an update to that template as a template-catalogue finding"
+    - "Lessons assessed: spec-category-assumption-verification (cef-5-2's cross-surface discipline); evaluate whether a new lesson about spike-deliverables-as-design-input is worth catalogueing"
+    - "Back-compat coherence: the existing hidden childrenSections entry upgrade must be in-place and round-trip must be verified across pre-Phase-5 saved configs"
+    - "Diagram status for architecture/recursive-nesting.md: verify the documentation agent's diagram decision was correct"
+
+human_decision_template:
+  source: templates/review/human-decision.md
+  approach: adapting
+  customisations:
+    - "Standard three-gate structure preserved (Code findings / Lessons / Templates)"
+    - "Template gate will likely have a substantive finding (the add-field-type-yaml.md default-rule update); human should weigh whether to scope it into review-fix or spawn a standalone template-update task"
+
+review_fix_template:
+  source: templates/review/review-fix.md
+  approach: as-is
+  notes: "Generic remediation template; no Phase-5-specific adaptation needed"
+
+documentation_template:
+  source: templates/documentation/review.md
+  approach: as-is
+  notes: "Review variant handles review/human-decision/review-fix handoff inputs natively"
+
+context_files: []  # review reads handoffs from cef-5-1 and cef-5-2 via dynamic context
+
+validations: []  # review tasks have no automated validation
+
+lessons_applied: []
+
+diagrams: []

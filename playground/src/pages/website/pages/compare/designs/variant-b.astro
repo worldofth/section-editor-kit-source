@@ -1,0 +1,109 @@
+---
+// DIRECTION CONTRACT — website/compare — design variant B (in-box, considered)
+// thesis: The matrix as a deliberately-composed comparison surface. The boundary
+//         bar is a legible signature device — a labelled continuum whose Free span
+//         fills on load (one element, token motion) — and the Free column is tinted
+//         primary-container so "free is the whole product" reads at a glance without
+//         a sales voice. One full-width aligned grid, group bands as internal
+//         dividers, Free/Paid download headers mirrored top and bottom. Considered
+//         across the board: present, disciplined, quiet.
+// budget-profile:
+//   color-strategy:          considered
+//   typographic-expression:  considered
+//   depth-materiality:       considered
+//   motion:                  considered
+//   delight:                 considered
+// variant-basis: in-box
+//
+// COMPOSED BY REFERENCE (post-extraction): every section is composed, not authored
+// inline. The S1 feature matrix + E5 boundary bar — the page's ONE signature — were
+// extracted to CompareMatrix (components/sections/CompareMatrix.astro), which bakes
+// its own content, placement, and boundary-fill motion; the intro (F3) is ProseBand,
+// the try-first CTA (F2 mid-page secondary) is CtaBand, the which-tier chooser (F4
+// 2-up) composes the shared Card element in an inline 2-col grid, and the footer (F1)
+// is Footer. Only the header nav and the 2-up chooser grid remain inline connective
+// tissue. A restyle of CompareMatrix propagates here by reference. See the section pin
+// (compare-section-01) and the page pin (compare-page-01). Static subset: plain
+// class="...", real <slot>, no className / class:list / {expr} / client:*.
+import '../../../../../../playground.css'
+import SiteHeader from '../../../../../components/sections/SiteHeader.astro'
+import ProseBand from '../../../../../components/sections/ProseBand.astro'
+import CompareMatrix from '../../../../../components/sections/CompareMatrix.astro'
+import CtaBand from '../../../../../components/sections/CtaBand.astro'
+import Card from '../../../../../components/elements/Card.astro'
+import Footer from '../../../../../components/sections/Footer.astro'
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <style is:inline>@import url('https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap');</style>
+    <title>compare — design variant B (in-box, considered)</title>
+  </head>
+  <body class="bg-surface text-on-surface text-[length:var(--sek-font-size-md)]">
+    <SiteHeader />
+
+    <!-- 1. INTRO — F3 ProseBand (shared base) -->
+    <section class="section">
+      <div class="mx-auto max-w-6xl px-6">
+        <ProseBand>
+          <Fragment slot="eyebrow">Free and paid</Fragment>
+          <Fragment slot="statement">SEK's free tier is a complete, usable product. Not a trial.</Fragment>
+          <Fragment slot="support">This page lists every feature, grouped by what it does, and marks each one free or paid, so you can see exactly where the boundary sits and pick the tier that fits, with no sales push. Whichever you choose, the fastest way in is the starter kit.</Fragment>
+        </ProseBand>
+      </div>
+    </section>
+
+    <!-- 2. FEATURE MATRIX — S1 compare signature (extracted).
+         components/sections/CompareMatrix.astro bakes the boundary bar, the five
+         capability groups, the mirrored download headers, its placement, and its
+         own boundary-fill motion; the instance sets only the section band. See the
+         section pin (compare-section-01) and the page pin (compare-page-01). -->
+    <section class="section background-strip bg-[var(--sek-color-surface-variant)]">
+      <CompareMatrix />
+    </section>
+
+    <!-- 3. PREFER TO TRY FIRST — F2 CtaBand (mid-page secondary). Band shares the
+         darker-cream surface-variant of the matrix above and the chooser below, so
+         the dark brand-anchor card sits directly on the section colour rather than
+         inside a separate lighter zone (no doubled container). -->
+    <section class="section background-strip bg-[var(--sek-color-surface-variant)]">
+      <div class="mx-auto max-w-6xl px-6">
+        <CtaBand>
+          <Fragment slot="framing">Prefer to try first? The starter kit is the fastest way in.</Fragment>
+          <Fragment slot="support">It has SEK running in a real theme in minutes, and installing it installs the plugin. It stays the primary door whichever tier you land on.</Fragment>
+        </CtaBand>
+      </div>
+    </section>
+
+    <!-- 4. WHICH TIER FITS — F4 2-up chooser (shared Card element, inline 2-col grid) -->
+    <section class="section background-strip bg-[var(--sek-color-surface-variant)] [--sek-card-surface:var(--sek-color-surface)]">
+      <div class="mx-auto max-w-6xl px-6">
+        <p class="text-[length:var(--sek-font-size-sm)] font-semibold uppercase tracking-[0.18em] text-primary">Which tier fits</p>
+        <h2 class="mt-3 max-w-xl font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-2xl)] font-semibold leading-tight">A prediction, not a pitch.</h2>
+        <div class="mt-8 grid gap-6 md:grid-cols-2">
+          <Card>
+            <Fragment slot="title">Solo, or a first project</Fragment>
+            <Fragment slot="body">Free is the whole product. Start there. Nothing is held back to unlock later.</Fragment>
+          </Card>
+          <Card>
+            <Fragment slot="title">A team, or many sites</Fragment>
+            <Fragment slot="body">Paid's additions are aimed at more than one person maintaining the sections, once they firm up.</Fragment>
+          </Card>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. DOCS AND EXITS — F1 Footer (shared base); compare projects its exit links -->
+    <Footer>
+      <Fragment slot="links">
+        <a href="#" class="underline decoration-[var(--sek-color-outline)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:decoration-[var(--sek-color-surface)]">Read the docs</a>
+        <a href="#" class="underline decoration-[var(--sek-color-outline)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:decoration-[var(--sek-color-surface)]">Get the plugin on wp.org</a>
+      </Fragment>
+    </Footer>
+
+  </body>
+</html>

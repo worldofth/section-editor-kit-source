@@ -1,0 +1,16 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Review prompt adapts phase-review.md preserving the non-negotiable three-section spine (Section 1 Code Findings / Section 2 Lesson Recommendations / Section 3 Template Catalogue Recommendations). Phase 2-specific verifications layer as four appendices after Section 3 and before the final Recommendation."
+    - "Appendix A — Verbal Framework Definition Structural Conformance: per-framework H1 + Purpose + Coverage map + Facilitator notes + Primary sources verification across the nine bcf-2-1 deliverables; intellectual-lineage spot-check; primary-source citation specificity."
+    - "Appendix B — Coverage-Lens Cross-Source Parity (load-bearing): paired-grep audit for each of the nine corpus coverage_lenses[] arrays against the corresponding framework definition's Coverage map lens ids; voice-system five-lens consolidation verbatim verification; ai-voice three-lens output-driven verification. This appendix is the dedicated audit for the cross-source-schema-parity lesson (weight 5) that bcf-2-2 was prescribed."
+    - "Appendix C — Init-Registry Reverse-Reference Check: each of bcf-2-1's nine file slugs and each of bcf-2-2's nine corpus directory names must match a file: entry in bcf-1-3's init SKILL File 1 (framework registry), with the correct category: verbal."
+    - "Appendix D — Acceptance Criteria Closure: AC9 advances from 0/24 → 9/24 at Phase 2 close (Verbal complete; Visual Phase 3, System Phase 4); voice-system consolidation realised across framework definition + corpus; ai-voice smaller-scope realised across framework definition + corpus; cross-spec residue check for any v1 discovery-specific fields."
+    - "Human-decision prompt adapts the standard three-decision-gate script unchanged."
+    - "Review-fix prompt adapts the standard review-fix template unchanged."
+    - "Documentation prompt uses templates/documentation/review.md (the review-task variant), reading review + human-decision + (optional) review-fix handoffs to record the phase-review outcome and update task status."

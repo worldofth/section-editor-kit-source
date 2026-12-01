@@ -1,0 +1,27 @@
+label: Hero Section
+handle: hero
+templatePath: blocks.header-5
+category: heroes
+icon: layout
+fields:
+  - label: Heading
+    handle: heading
+    type: text
+    description: Main heading displayed prominently at the top
+    validation:
+      - type: required
+        message: Heading is required
+
+  - label: Subheading
+    handle: subheading
+    type: text
+    description: Secondary text beneath the heading
+
+  - label: Contact Email
+    handle: email
+    type: email
+    description: Email address shown in the hero section
+    validation:
+      - type: required
+      - type: email
+        message: Please enter a valid email address

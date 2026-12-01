@@ -1,0 +1,21 @@
+entries:
+  - step: generator
+    file: generator-result.md
+    status: complete
+    context_stats:
+      tokens_used: 115243
+    timestamp: 2026-04-03T10:30:00Z
+
+  - step: evaluator
+    file: evaluator-result.md
+    status: complete
+    context_stats:
+      tokens_used: 52823
+    timestamp: 2026-04-03T10:45:00Z
+
+  - step: documentation
+    file: documentation-result.md
+    status: complete
+    context_stats:
+      tokens_used: 40996
+    timestamp: 2026-04-03T11:00:00Z

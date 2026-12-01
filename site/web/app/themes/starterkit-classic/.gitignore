@@ -1,0 +1,8 @@
+/node_modules
+.env
+npm-debug.log
+
+# NOTE: unlike the Blade `starterkit` theme's `/public/*` blanket exclusion,
+# this theme ships PRE-COMPILED assets (spec A5 — build-optional, no build
+# step required to run). public/css/app.css, public/js/app.js, and
+# public/icons/sprite.svg are committed on purpose. Do not add /public/* here.

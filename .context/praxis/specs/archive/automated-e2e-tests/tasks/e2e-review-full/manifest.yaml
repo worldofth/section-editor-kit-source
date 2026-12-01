@@ -1,0 +1,213 @@
+task_id: e2e-review-full
+created: 2026-05-10T00:00:00Z
+
+base_pipeline_template: review-pipeline.yaml
+
+review_template: full-spec-review.md
+human_decision_template: human-decision.md
+review_fix_template: review-fix.md
+documentation_template: review.md
+
+template_approach: adapting
+
+customisations:
+  - section: review
+    notes: |
+      Adapted templates/review/full-spec-review.md for the automated-e2e-tests full-spec
+      review. The base template's three-section spine (Section 1: Code Findings,
+      Section 2: Lesson Recommendations, Section 3: Template Catalogue Recommendations)
+      is preserved verbatim. The base template's nine holistic dimensions are loaded by
+      reference from full-spec-review.md and not re-stated. E2E-specific concerns appear
+      as an appendix (## Automated-E2E-Tests-Specific Analyses, H2-level peer to the
+      three sections) after Section 3 and before the Recommendation, per the canonical
+      worked-example pattern from pa-review-full and the Phase 4 phase-review.
+
+      Appendix dimensions (D1–D9):
+        D1 — Acceptance criteria coverage against spec.md's 10-criteria list
+             (kitchen-sink <10min total wall-clock, spot-check <2min/env, triage
+              summariser <5s on trace.zip, route invokable from any task/phase boundary
+              with fix-actionable failure report, no test commits a file [git status
+              post-run], no theme leak [git diff site/web/app/themes/], free vs premium
+              build separation, filter default-preserves-behaviour, vitest+playwright
+              parallel-worktrees exclude, deliberate-regression catch within one run);
+        D2 — A10/C5 architectural verdict — Phase 8 explicitly carried forward the
+             pa-8.5-2 question (retire as regression candidate vs redesign chain to
+             reach a different code path vs accept-Invalidated-with-rationale). This
+             review must produce a binding verdict on what to do about the unreachable
+             else-branch architectural finding (PHP ConfigLoader::resolveHandles()
+             pre-resolves all handles to inline objects, making the regressed condition
+             resolvedSections.length === 0 unreachable from the browser);
+        D3 — Assumption Validation Log final-status sweep across A1–A10 — close out
+             every Pending row OR explicitly capture as a future-spec carry-forward;
+             Step 3a checklist discipline at full-spec scope;
+        D4 — Deliberate-regression catch outcome (three consecutive MISSED verdicts
+             across e2e-7-2, e2e-7.5-6, e2e-7.6-3 against pa-8.5-2 candidate; review
+             must judge whether the spec demonstrated regression-net function — and
+             if not, what the closure verdict means for the spec's primary acceptance
+             criterion);
+        D5 — Fixture-isolation invariant verification (git diff post-test-run for
+             site/web/app/themes/, site/web/app/mu-plugins/, plus git status check for
+             playwright/.auth/, tests/e2e/test-results/, test-results/);
+        D6 — Dependency-risk audit (pwtrace single-maintainer health check;
+             @wordpress/e2e-test-utils-playwright v0.x stability since spec authoring;
+             lockfile pin discipline for both);
+        D7 — Spec-fidelity audit — Phase 7.5 and Phase 7.6 are carve-out phases created
+             post-plan via review-fix sub-phase creation. Confirm spec.md and
+             project-plan.md were realigned where appropriate (the original plan had
+             only Phases 1–9 with Phase 9 as the full-spec review; the carve-outs
+             expanded that to 11 phases with 999 as the closure phase);
+        D8 — Predecessor-deviations review — 8 budget-counted deviations recorded
+             across 6 tasks (current_count: 8, expected_per_10_tasks: 4, total tasks: 34
+             → expected ~14, actual 8 — well under budget). Review whether the cluster
+             on Phase 6 / 7 / 7.5 indicates healthy exploration or runaway scope
+             expansion (8 of the 8 are in scope-expansion-via-out-of-scope-validation
+             pattern; the lesson `discovery-first-scope-expansion-vs-phase-boundary-deferral`
+             codifies this as the correct pattern);
+        D9 — Deferred-work capture into reviews/follow-up.md — spec lists six explicit
+             deferrals (custom trace heuristics, per-field-type spot-checks, visual
+             regression, performance metrics, flaky-test reporter, CI artefact upload).
+             Plus carry-forwards from phase reviews (Phase 7.5 review M4 docker-exec
+             container-name hardcoding extraction; Phase 7.6 review-fix lines 153–163's
+             three carry-forwards if any remain open after Phase 8). Propose the stub's
+             content in the appendix; review-fix writes the file IF the human approves.
+
+      Predecessor-deviations explicit list — review prompt names each of the 8 deviations
+      so the reviewer can read each deviations array entry without re-discovery:
+        - e2e-2-1: 3 deviations (storageStatePath API parameter, /wp/ baseURL trailing
+          slash, WP_BASE_URL env var ordering)
+        - e2e-3-2: 1 deviation (.wce.yml sections key value)
+        - e2e-3-3: 1 deviation (mu-plugin path-parity at mounted location)
+        - e2e-5-1: 1 deviation (unzip -p vs adm-zip)
+        - e2e-7-2: 1 deviation (MISSED verdict — runtime-discovered regression-net gap)
+        - e2e-7.5-6: 1 deviation (second consecutive MISSED verdict)
+
+      Working directory substituted with the literal /data/projects/wp-component-editor
+      throughout the four prompts.
+
+      Mechanical Verification at HEAD section names exact commands (npm run type-check,
+      npm run lint, npm run test --, make test, npm run build:free, npm run build:premium)
+      per .context/praxis/config/commands.json. The make test invocation is load-bearing
+      per the premium-suite-default-test lesson.
+
+      Tests-never-commit invariant grep is mandatory: review prompt names the four paths
+      that must show empty git diff or git status post-test-run, plus the mu-plugin
+      copy-mount lifecycle verification per the playwright-globalsetup-failure-skips-
+      globalteardown lesson.
+
+  - section: human-decision
+    notes: |
+      Adapted templates/review/human-decision.md. Three-decision spine preserved verbatim:
+      Decision 1 — Code Findings (with explicit framing for the A10/C5 architectural
+        verdict — the human's choice on retire vs redesign vs accept-Invalidated determines
+        whether review-fix amends spec.md or routes to a successor spec at create-spec time);
+      Decision 2 — Lesson Recommendations (likely "No new lessons" since Phase 8 was the
+        capture phase, but the section spine is preserved with explicit invitation to
+        surface meta-patterns the spec missed);
+      Decision 3 — Template Catalogue Recommendations (likely candidates: orchestrator-
+        research-briefing pattern proven viable in Phase 8; dual-write discipline that
+        emerged in Phase 7.6 review).
+
+      Defaults framed for spec-closure scale: APPROVE if all 10 acceptance criteria met
+      and architectural verdict on A10 is clear; REQUEST_CHANGES with inline scope for
+      missing audits or section drift; BLOCK reserved for the case where A10/C5 reveals
+      a deeper architectural issue requiring a successor spec rather than inline closure.
+
+      Phase 9.5 carve-out is FORBIDDEN per project-memory's review-driven carve-out
+      conservatism. Any architectural questions surfaced route to: (a) spec.md follow-up.md
+      note authored by review-fix, OR (b) flag for human to invoke create-spec for a
+      successor spec — never autonomous task scaffolding.
+
+  - section: review-fix
+    notes: |
+      Adapted templates/review/review-fix.md. Phase-9-specific adaptation focuses the
+      in-scope/out-of-scope boundary:
+
+      In-scope (review-fix executes):
+        - spec.md Assumption Validation Log row updates per Decision 1 (A1–A10 final
+          statuses; A2/A8/A10 closeouts — most are still Pending or Invalidated)
+        - reviews/follow-up.md authoring per D9 with the proposed stub content from the
+          review report
+        - Inline lesson detail file edits or new lesson authoring per Decision 2 verdicts
+          (Approve and author NOW vs Approve and defer)
+        - Template catalogue file edits per Decision 3 verdicts (Approve and apply vs
+          Approve and defer); composition-diagram.md sync per the parent template's
+          mandate
+        - Light spec.md amendment notes (e.g., a "Phase 9 closure note" subsection) IF
+          the human approves; never silent rewrites of spec content
+
+      Out-of-scope (review-fix MUST NOT):
+        - Scaffold a Phase 9.5 carve-out (project-memory codifies this prohibition)
+        - Autonomously invoke create-spec for a successor spec (Conversational Task
+          Delegation rule — flag to human only)
+        - Modify any phase-N-review.md report or any task's generator-result/evaluator-
+          result/documentation-result handoff (audit trail preservation)
+        - Modify source code under src/ or tests/ (the spec's source code is frozen
+          at closure time; any code finding triggers either a successor spec at
+          create-spec time or BLOCK escalation)
+
+      Critical-finding vs inline-fixable boundary load-bearing — adapted from e2e-8-review's
+      review-fix prompt to anchor: missing addressing of carry-forwards in already-passed
+      task handoffs IS NOT inline-fixable; the correct disposition is route via spec.md
+      follow-up.md note with rationale OR BLOCK escalation.
+
+  - section: documentation
+    notes: |
+      Adapted templates/documentation/review.md (review variant — its inputs are review,
+      human-decision, and review-fix handoffs rather than a generator/evaluator pair).
+      Documentation step:
+      - Verifies the review file lives in BOTH paths per dual-write discipline
+        e2e-7.6-review codified:
+          1. reviews/full-spec-review.md (the canonical reviews/ directory)
+          2. tasks/e2e-review-full/handoffs/review-result-1.md (the handoff path)
+      - Writes the progress session to progress/, registers in progress/index.yaml
+      - Updates tasks/index.yaml: e2e-review-full status to passed (or failed/blocked
+        per task_status_intent), current_phase stays 999, next_task advances to e2e-final
+      - Records review-fix outcomes including any spec.md amendments, follow-up.md
+        authoring, lesson catalogue changes, template catalogue changes
+      - Step 3a Assumption Validation Log audit at full-spec scope — confirms post-fix
+        state of A1–A10 rows; documents any rows still Pending with explicit carry-
+        forward rationale into a successor spec
+      - Diagram step typically no-op (no diagrams listed on this task), but if review-fix
+        touched .context/praxis/diagrams/architecture/* the documentation step assesses
+        impact
+      - Commit message follows the canonical [task-id]: chore - Phase N review
+        {APPROVED | REQUEST_CHANGES applied | BLOCKED} pattern with current_phase /
+        next_task transitions documented
+
+context_files: []
+
+predecessor_tasks:
+  - e2e-1-review
+  - e2e-2-review
+  - e2e-3-review
+  - e2e-4-review
+  - e2e-5-review
+  - e2e-6-review
+  - e2e-7-review
+  - e2e-7.5-review
+  - e2e-7.6-review
+  - e2e-8-review
+
+scope_boundaries:
+  - "MUST NOT modify any source code under src/ or tests/ — the spec's code is frozen at closure"
+  - "MUST NOT modify any phase-N-review.md report or any task's generator-result / evaluator-result / documentation-result handoff (audit trail preservation)"
+  - "MUST NOT scaffold a Phase 9.5 carve-out — forbidden by project-memory's review-driven carve-out conservatism"
+  - "MUST NOT autonomously invoke create-spec for a successor spec — Conversational Task Delegation rule, flag to human"
+  - "MUST NOT autonomously invoke create-tasks for any successor work — flag to human"
+  - "MAY modify spec.md's Assumption Validation Log rows (A1–A10 final-status closures) per Decision 1 / D3 verdict"
+  - "MAY author reviews/follow-up.md per D9 with proposed stub content the review report contained"
+  - "MAY modify .context/praxis/lessons/ entries (detail files, index.yaml) per Decision 2 verdicts"
+  - "MAY modify template catalogue files (.context/praxis/templates/*) per Decision 3 verdicts; composition-diagram.md sync mandatory if templates added/removed/material-change"
+  - "MUST write the review file to BOTH .context/praxis/specs/automated-e2e-tests/reviews/full-spec-review.md AND tasks/e2e-review-full/handoffs/review-result-1.md (dual-write discipline per e2e-7.6-review precedent)"
+
+acceptance_criteria:
+  - "Review report written to BOTH reviews/full-spec-review.md AND handoffs/review-result-1.md (dual-write discipline)"
+  - "Three-section spine preserved verbatim (Section 1: Code Findings; Section 2: Lesson Recommendations; Section 3: Template Catalogue Recommendations) with all severity buckets and base-template subsections present even when empty"
+  - "Automated-E2E-Tests-Specific Analyses appendix layered AFTER Section 3 and BEFORE the Recommendation, with all nine dimensions D1–D9 addressed (each as an H3 subsection) and findings routed back into Section 1 / 2 / 3 by severity"
+  - "All 10 spec.md acceptance criteria assessed in D1 with concrete evidence (test name, runtime measurement, git diff output, file path) and a per-criterion verdict (Met / Partially Met / Unmet / Out of Scope at Closure)"
+  - "A10 / C5 architectural verdict produced in D2: one of {retire pa-8.5-2, redesign chain to reach a different code path, accept Invalidated with rationale} with reasoning grounded in the C5 finding (PHP ConfigLoader::resolveHandles() pre-resolution making the else-branch architecturally unreachable from the browser)"
+  - "Assumption Validation Log A1–A10 final-status sweep complete in D3: every row has a final status (Confirmed / Invalidated / Refined / Carried-forward-to-successor-spec) with rationale; no row left at bare Pending without explicit carry-forward"
+  - "Mechanical verification at HEAD passes for all six commands (npm run type-check, npm run lint, npm run test --, make test, npm run build:free, npm run build:premium); any failure surfaces as a Critical finding"
+  - "Tests-never-commit invariant grep verified: git diff site/web/app/themes/ + site/web/app/mu-plugins/ + git status playwright/.auth/ + tests/e2e/test-results/ + test-results/ all empty post-test-run"
+  - "All 8 budget-counted predecessor deviations assessed individually (e2e-2-1 ×3, e2e-3-2, e2e-3-3, e2e-5-1, e2e-7-2, e2e-7.5-6) with verdict on each (clean-resolved / cascaded / amendment-captured / carry-forward-to-successor)"
+  - "Recommendation produced (APPROVE / REQUEST_CHANGES / BLOCK) with rationale grounded in the appendix verdicts"

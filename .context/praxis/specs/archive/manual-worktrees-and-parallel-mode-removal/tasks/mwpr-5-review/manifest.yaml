@@ -1,0 +1,17 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Review: adapted phase-review.md with phase_number=5 and the phase's single implementation task (mwpr-5-1) in scope. The three-section spine (Code Findings, Lesson Recommendations, Template Catalogue Recommendations) is preserved verbatim per the template's non-negotiable contract"
+    - "Review: phase-specific focus areas layered as a Phase 5-Specific Analyses appendix AFTER Section 3 and BEFORE the Recommendation, mirroring the canonical Phase 4 pattern. Four appendix surfaces: Memory-Tree Cleanup Verdict, Detail-File Classification Audit (independent re-classification with critical-severity flag for over-deletion), Spec-Level Acceptance Closure (criterion #12), Not-Git-Tracked Audit Trail Verification"
+    - "Review: independent re-classification of detail files is the load-bearing check. The user's auto-memory tree is not git-tracked, so the reviewer's re-run of the three-bucket framework is the final defence against an over-deletion that destroyed forward-meaningful user-preference guidance. The Critical-severity classification for over-deletion reflects the unrecoverability of the underlying action"
+    - "Review: cross-grep sanity gate (`rg -i 'parallel.worktree|parallel mode'` over the memory tree) is re-run by the reviewer independent of the generator's claim. Any hit is Live (the memory tree has no archive content by design)"
+    - "Review: spec-level closure surfaces — verify acceptance criterion #12 is met and check for any residual parallel-mode references elsewhere in the spec tree that would indicate the demolition arc is incomplete. After Phase 5, the only remaining phase-999 tasks are mwpr-review-full (full-spec review) and mwpr-final (move to completed.yaml)"
+    - "Review: validation commands (type-check, lint, test, build) run as part of the review prompt's standard procedure. Phase 5 changes do not touch source code, but the review confirms there is no regression introduced by surrounding work"
+    - "Human-decision: standard three-gate template; no phase-specific adaptations needed"
+    - "Review-fix: standard template. Remediation typically re-applies a missed edit (a detail file that should have been deleted but was left, or a surgical edit that left a stray reference) or re-runs the cross-grep gate. The semantic drift note (review-fix template assumes it handles scoping; human-decision step handles scoping separately) is acknowledged — the human-decision handoff is passed to review-fix as additional dynamic context at dispatch time so the subagent honours recorded decisions"
+    - "Documentation: review.md (NOT standard or deviation). Review tasks have a different shape — the inputs are review/human-decision/review-fix handoffs, not generator/evaluator pair. The documentation step is the single writer of the review task's status to tasks/index.yaml and the progress session to progress/index.yaml. Since mwpr-5-review is the last review before mwpr-review-full and mwpr-final in phase 999, the documentation step advances current_phase appropriately and selects next_task as mwpr-review-full"

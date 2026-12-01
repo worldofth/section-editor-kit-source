@@ -1,0 +1,34 @@
+---
+// F2  -  CTA / invitation band (shared base). A brand-anchor landing card carrying a
+// warm framing line and the shared starter-kit CTA (E3). The "Centred
+// monument" treatment (pin home-section-02, design variant A): a full-width dark card
+// with its contents centred - one monumental Bitter framing line, a single support line,
+// and one centred action - so the band reads as a deliberate held-high invitation rather
+// than a left/right utility split. The centred composition
+// fills the standard full width (the instance's max-w-6xl wrapper) honestly, with no
+// dead centre - one band treatment, one width, site-wide.
+//
+// The per-page variation is the framing/support copy, projected via the `framing` and
+// `support` named slots. The band's page-level placement (its section wrapper and
+// vertical rhythm) stays on the instance. F2's weight varies by page (primary-and-high
+// on home, soft-and-late on article) via that placement, not this base.
+//
+// Composes the shared Button element (E3) as the action, projecting the "Get the
+// starter kit" label; the Button reads the default on-dark lavender palette on the
+// brand-anchor field, so no palette override is needed here. Static subset only: plain
+// class, real <slot>, no className / class:list / {expr} / client:*. Tokens resolve
+// through the importing page's global.css.
+//
+// Lifted from playground/src/components/sections/CtaBand.astro verbatim - same
+// markup, classes, and slots (ms-2-2). Button's href is now threaded to the
+// in-site /starter-kit route (ms-3-3, the site-wide URL-threading pass) -
+// there is no external URL in this section to route through src/config/urls.ts.
+import Button from '../elements/Button.astro'
+---
+<div class="rounded-[4px] bg-[var(--sek-color-brand-anchor)] px-10 py-14 text-center shadow-md">
+  <p class="mx-auto max-w-2xl font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-3xl)] font-semibold leading-snug text-[color:var(--sek-color-surface)]"><slot name="framing" /></p>
+  <p class="mx-auto mt-4 max-w-md text-[length:var(--sek-font-size-sm)] leading-relaxed text-[color:var(--sek-color-outline-variant)]"><slot name="support" /></p>
+  <div class="mt-8">
+    <Button href="/starter-kit/">Get the starter kit</Button>
+  </div>
+</div>

@@ -1,0 +1,34 @@
+spec: praxis-v2-test
+created: 2026-03-18T00:00:00Z
+current_phase: 1
+
+meta:
+  total_tasks: 1
+  phases:
+    - phase: 1
+      title: Test Pipeline Execution
+  rules:
+    - Avoid deleting or editing tests without understanding their purpose
+    - Do not mark passes without actually running validation
+    - Update status immediately after completing task
+    - When reality pushes back, explore before correcting
+    - Tasks can be restructured if learning reveals better approach
+  deviation_tracking:
+    expected_per_10_tasks: 3
+    current_count: 0
+    tasks_with_deviations: []
+
+tasks:
+  - id: test-1-1
+    title: "Add JSDoc comment to cn utility function"
+    phase: 1
+    status: pending
+    complexity: 30min
+    dependencies: []
+    validations: [type-check]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []

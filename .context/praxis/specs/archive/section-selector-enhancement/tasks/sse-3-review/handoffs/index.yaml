@@ -1,0 +1,6 @@
+entries:
+  - agent: review
+    file: review-result.md
+    timestamp: 2026-04-01T00:00:00Z
+    status: complete
+    recommendation: approve

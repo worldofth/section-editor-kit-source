@@ -1,0 +1,37 @@
+task_id: psl-3-4a
+title: "Yoast bridge registers when YoastSEO.app becomes available (the bootstrap no longer bails before Yoast is ready), with Vitest cases and a live Yoast-active check (closes [psl-2-review → psl-3 task creation])"
+phase: 3
+
+pipeline:
+  - step: generator
+    optional: false
+    model: sonnet
+    prompt: generator/prompt.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    optional: false
+    model: sonnet
+    prompt: evaluator/prompt.md
+    context: []
+    dynamic:
+      handoffs: from:generator
+    handoff: handoffs/evaluator-result.md
+
+  - step: documentation
+    optional: false
+    model: sonnet   # register work: closes the [psl-2-review → psl-3 task creation] note, emits [psl-3-4a → psl-3-5]
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

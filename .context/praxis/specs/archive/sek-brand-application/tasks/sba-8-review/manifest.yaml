@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts templates/review/phase-review.md, mirroring the approved sba-4/5/6/7-review shape: the three-section spine and pre-spine headers are preserved verbatim; four phase-specific appendices land under '## Phase 8-Specific Analyses' after Section 3 and before the Recommendation — A (brand write-back verification + independent re-read of the four-principles/temperature/amber verdicts against the committed screenshots, not a rubber-stamp of sba-8-1's evaluator), B (maker-gate audit-trail reconciliation: human-decision recorded verbatim, write-back applied exactly the approved set, no unapproved brand edit, Phase 7 hand-forwards closed), C (closure completeness: zero-grep dry + A1-A8 terminal in spec.md + phases-table flipped + acceptance criteria met), D (the phase-exit gate set confirming sba-8-2's closure held)."
+    - "review/human-decision.md keeps the three-gate structure; Phase 8 note that this is the last phase review before the full-spec review, and that live agent-browser verification was already performed in sba-8-1 (the full-spec review inherits it — flag so the closure-phase live-regression sidebar there is resolvable)."
+    - "review/review-fix.md adapts templates/review/review-fix.md minimally, restating the standing semantic-drift compensation (scoping arrives decided) and pinning brand-write-back fix discipline (a corrected write-back re-verifies against the maker decision; a spec.md AVL/phases correction re-runs git diff -- spec.md)."
+    - "documentation/prompt.md uses documentation/review.md with pass-path routing to sba-review-full (the next pending task once Phase 8 including this review is passed) and an over-claim guard on the acceptance criteria (maker sign-off on brand write-backs is met only if sba-8-1's gate actually approved edits or confirmed no-change)."

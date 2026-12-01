@@ -1,0 +1,9 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Review prompt includes phase-specific focus areas for the mixed PHP/React/YAML/CSS fix phase"
+    - "Cross-cutting concerns section added for section editor regression, ConfigTransformer coherence, and test coverage"

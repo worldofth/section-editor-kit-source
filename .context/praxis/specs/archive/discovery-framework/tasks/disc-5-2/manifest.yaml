@@ -1,0 +1,10 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/session-skill.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Adapted session-skill.md for the audience category (frameworks: ideal-client, empathy-map, cx-journey)."
+    - "Two static context files: generator/predecessor-output.md (canonical Element 4 schema from discovery-identity, with disc-5-1 noted as a secondary canonical reference if it landed cleanly) and generator/category-context.md (audience frameworks, default sequence rationale, trigger phrases, facilitator-note seeds; calls out the user's UX/CX background as licence to push deeper on cx-journey)."
+    - "Same evaluator adaptation as disc-5-1: cross-source schema parity grep against discovery-identity (and disc-5-1 if available) plus stale-identity-reference grep."

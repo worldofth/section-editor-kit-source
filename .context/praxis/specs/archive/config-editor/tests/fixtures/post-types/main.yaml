@@ -1,0 +1,45 @@
+preview: true
+previewDebounce: 500
+fields:
+  - label: Page Layout
+    handle: page_tabs
+    type: tabs
+    fields:
+      - label: Content
+        handle: content_tab
+        type: tab
+        fields:
+          - label: Page Sections
+            handle: content
+            type: sections
+            sections:
+              - hero
+              - tabs_container
+              - cta
+              - showcase
+              - header-5
+              - cta-1
+              - content-22
+              - feature-layout-3
+      - label: Settings
+        handle: settings_tab
+        type: tab
+        fields:
+          - label: Background Color
+            handle: bg_color
+            type: select
+            triggersPreviewRefresh: true
+            options:
+              options:
+                - label: White
+                  value: bg-white
+                - label: Slate 50
+                  value: bg-slate-50
+                - label: Slate 100
+                  value: bg-slate-100
+                - label: Zinc 50
+                  value: bg-zinc-50
+                - label: Stone 50
+                  value: bg-stone-50
+                - label: Blue 50
+                  value: bg-blue-50

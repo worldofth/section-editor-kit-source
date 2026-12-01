@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/skill-implementation.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator template adapted from skill-implementation.md and tuned toward content-corpus assembly (translate-to-angle) rather than skill/agent-file authoring: the prompt carries a corpus read-bundle, an altitude-rule citation discipline, a three-seam reconciliation rule (marketing cycle briefing authoritative), and an angle-artefact cross-source schema-parity self-check."
+    - "Evaluator uses the markdown-only variant (validations: []). Phase C (Source-Citation Spot-Check) is active because spec-assumption-verification is prescribed; cross-source-schema-parity is exercised via a Phase S extension + Phase P angle-artefact-vs-corpus parity check. Phase Po is skipped with documented rationale (praxis-framework content authored AT this project FOR this project's workflow)."
+    - "Documentation uses the deviation.md variant rather than standard.md: the task involves genuine design decisions (angle-artefact schema shape, corpus-bundle selection, seam-reconciliation and ./content layout) where the generator has latitude to diverge from the plan's sketch."
+    - "No static context/ files: the generator step's context array is empty by design and paired with an annotated runtime-read list in the prompt (the eight corpus source paths plus the two Phase-1 artefacts). Staging copies of live corpus files would go stale; the live files are authoritative."

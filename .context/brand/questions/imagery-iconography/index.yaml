@@ -1,0 +1,52 @@
+total_questions: 6
+weight_scale: "1-5 (1=emerging, 2=repeated, 3=established, 4=core, 5=fundamental)"
+
+framework_id: imagery-iconography
+framework_category: system
+coverage_lenses:
+  - photographic-illustration-style
+  - icon-grammar
+  - asset-usage-rules
+
+questions:
+  - id: affirmative-style-direction-from-references
+    weight: 2
+    lens: photographic-illustration-style
+    status: active
+    summary: "Names the affirmative photographic or illustrative style direction with tone and treatment, derived from the aspirational reference collection"
+    file: affirmative-style-direction-from-references.md
+
+  - id: anti-direction-and-failure-example
+    weight: 2
+    lens: photographic-illustration-style
+    status: active
+    summary: "Names the explicit anti-direction — what the brand's imagery is not — anchored in a specific rejected reference"
+    file: anti-direction-and-failure-example.md
+
+  - id: icon-stroke-style-and-grid-spec
+    weight: 2
+    lens: icon-grammar
+    status: active
+    summary: "Names the icon stroke weight, stroke cap, stroke join, and grid size with the Aaker-dimension rationale"
+    file: icon-stroke-style-and-grid-spec.md
+
+  - id: icon-set-reference-and-custom-extension-rules
+    weight: 2
+    lens: icon-grammar
+    status: active
+    summary: "Names the icon set reference or custom-set specification and the rules for when custom icons may extend the base set"
+    file: icon-set-reference-and-custom-extension-rules.md
+
+  - id: imagery-vs-illustration-substitution-context
+    weight: 2
+    lens: asset-usage-rules
+    status: active
+    summary: "Names the contexts where photography and illustration are each the preferred asset type and the rule governing substitution between them"
+    file: imagery-vs-illustration-substitution-context.md
+
+  - id: decorative-vs-informational-asset-accessibility
+    weight: 2
+    lens: asset-usage-rules
+    status: active
+    summary: "Names the criteria for classifying an asset as decorative or informational and the accessibility requirements that follow from each classification"
+    file: decorative-vs-informational-asset-accessibility.md

@@ -1,0 +1,14 @@
+{
+  "yaml.validate": true,
+  "yaml.schemas": {
+    "site/web/app/plugins/section-editor-kit/schemas/section.schema.json": [
+      "src/dev/configs/*.yaml",
+      "site/web/app/themes/sage/resources/views/blocks/**/*.yaml",
+      "site/web/app/themes/sage/resources/views/blocks/**/*.yml"
+    ],
+    "site/web/app/plugins/section-editor-kit/schemas/post-type.schema.json": [
+      "site/web/app/themes/sage/config/post-types/*.yaml",
+      "site/web/app/themes/sage/config/post-types/*.yml"
+    ]
+  }
+}

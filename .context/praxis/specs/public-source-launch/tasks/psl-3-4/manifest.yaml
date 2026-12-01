@@ -1,0 +1,20 @@
+task_id: psl-3-4
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/node-build-script.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Combining: node-build-script.md for scripts/build-update-json.mjs (disciplines 1, 2, 4; the throwaway-build and input-set sections do not apply: it reads the finished github artifact) plus the operations/README.md block contract for the chapter edits in the same task (plan: 'with the chapter edits in the same task'). The general.md release-gate exception applies."
+    - "update.json is byte-deterministic per plugin tree: last_updated is the committer date of the last commit touching the plugin (a documented git log subprocess), never the wall clock, because psl-3-6's rehearsal compares its sha256 with the maker's real run (lesson rehearse-by-identity-independent-values)."
+    - "Fixture-driven parity: the JS validator is a port of psl-3-3's PHP validator with the same reason codes, driven over psl-3-3's FREE/tests/fixtures/update-json/cases.json; the generated file is also validated by the PHP class itself in the container."
+    - "Departure from the plan (create-next-tasks, 2026-11-26): this task, not psl-3-3, adds includes/Updater/GitHubUpdater.php to channelRules('github').requiredPaths (psl-3-1 manifest), with a live control on a scratch github copy."
+    - "Scope widened beyond the plan (maker-approved proposal, 2026-11-26): besides release-free.md Blocks F, G, I, N, P, the build-path sweep covers release-pro.md (Block F and its opening), release-wporg-svn.md (the wporg build) and operations/README.md:27, from psl-3-1's consumer table; the stale archive path in release-free.md's placeholder table is fixed; every edited block re-enters unrun_blocks per the block contract, status unchanged (psl-3-6's run proves the text)."
+    - "Evaluator adapts evaluator/prompt.md (type-check and lint present) plus prompt-markdown-only.md Phase Rb on the edited blocks only (bash -n, contract checks, pipefail sweep, never a whole block executed); browser phase stripped; Block P's update.json checks run against the local file as a stand-in."
+    - "Validations: the plan's [type-check, lint, test, php-test, release-free]; a new commands.json token build-update-json is added by the generator (not listed in validations, because release:free runs it)."
+    - "Models: generator sonnet, evaluator sonnet, documentation sonnet (register work: closes the psl-3-1/psl-3-3 notes, emits [psl-3-4 → psl-3-6])."
+    - "Context delivery: Mode B (empty context[]); predecessors' handoffs and the chapters are read live."
+    - "Round-1 fixes (task-creation-review-1.md, maker: fix all): H3 the full release-wporg-svn.md line list (:549 stays as a dated measurement) and three unzip -Z1 lines; H4 sweeps corrected for fixed-string semantics (rg -v Pro paths; channel paths by regex); M4 the operations/README.md Chapters table copies each edited chapter's status and unrun_blocks, and Block H's Record stale specs/go-live path is fixed with a chapter-wide sweep."
+    - "Round-2 fixes (task-creation-review-2.md, maker: fix all): R2-H1 (M4 regression) the specs/go-live/ sweep and gate scoped to operations/release-free.md, the other chapters' stale paths (launch.md, release-pro.md, accounts.md) routed in a For psl-3-review: line; R2-L9 the anchored legacy-path regex replaces the rg -v filter."
+    - "Round-3 fixes (task-creation-review-3.md, maker: fix all): R3-L2 the generator's output list includes the For psl-3-review: line for out-of-scope stale paths."

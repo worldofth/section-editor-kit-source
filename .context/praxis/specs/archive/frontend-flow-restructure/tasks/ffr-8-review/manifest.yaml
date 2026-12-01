@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Single-phase review of Phase 8 (support routes — library + sitemap). review/prompt.md adapts phase-review.md's non-negotiable three-section spine (Section 1 Code Findings / Section 2 Lesson Recommendations / Section 3 Template Catalogue Recommendations) with the four pre-spine headers, and injects Phase-8-specific focus as an appendix after Section 3 (never as top-level peers of the spine): a Producer/Consumer Read-Path Parity + Schema-Block Preservation Re-Audit appendix."
+    - "Phase-specific focus areas injected: (1) independent re-verification that library's reworked read glob (pages|sections|elements /design/*/meta.yaml) mirrors design's altitude write path from ffr-6-1 — the pins must be discoverable, the central producer/consumer gap this phase closes; (2) independent re-run of the schema-block preservation check (library/SKILL.md Element 3's eight-key block byte-unchanged — the byte-symmetric parity source must NOT have drifted), not trusting the ffr-8-1 evaluator's recorded pass; (3) sitemap page-id -> pages/{page}/ keying present + consistent with library's altitude vocabulary, and the Pre-init Refusal stale flat-folder fix; (4) coordination-note closure verification (the [ffr-6-1] note flipped to closed: ffr-8-1; the [ffr-8-2] routes.md note legitimately open, deferred to Phase 9) via the open-coordination-note sweep required by phase-review.md Context Loading step 9; (5) AVL A5 closure verification (ffr-8-1 closed it with grounded evidence, not a false claim)."
+    - "documentation uses documentation/review.md (not standard/deviation) — the review pipeline's context contract (review_handoff / human_decision_handoff / review_fix_handoff / task_status_intent) differs from the standard doc step. This review task advances current_phase to 9 on pass."
+    - "review-fix is conditional (optional: true) — skipped on APPROVE/BLOCK; the orchestrator routes on the human-decision handoff. The human-decision handoff is also passed to review-fix at dispatch so the subagent honours the recorded scope rather than re-asking (the known review-fix.md semantic-drift compensation)."

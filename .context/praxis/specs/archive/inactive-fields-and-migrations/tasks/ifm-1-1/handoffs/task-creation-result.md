@@ -1,0 +1,46 @@
+# Task Creation Result — ifm-1-1
+
+## Task overview
+
+ifm-1-1 is the foundation task of Phase 1 of the inactive-fields-and-migrations spec — the data-model and schema groundwork that the rest of the spec depends on. The task adds a `MigrationRule` discriminated union and an optional `migrations?: MigrationRule[]` field to both the section config and the post-type config interfaces, tightens the `handle` field in both JSON schemas to the pattern `^[a-zA-Z_][a-zA-Z0-9_-]*$` (reserving `.` as the dotted-path delimiter that ifm-1-2's path utility and ifm-3-1's migration runner consume), and ships a one-shot `scripts/lint-handle-pattern.js` to discover-first whether any existing YAML config violates the new pattern. The task closes by regenerating both JSON schemas via `npm run generate:schema` so the committed schemas match generator output, satisfying the `scripts/lint-config.test.ts > schema freshness` invariant.
+
+The task exists in this position because every other Phase 1 task (and every later phase) consumes either the type, the schema, or the dotted-path discipline. Without ifm-1-1, ifm-1-2 has no `MigrationRule` to import, ifm-1-4 has no migrations array to round-trip through ConfigTransformer, and the entire dotted-path utility rests on an unenforced naming convention.
+
+## Template catalogue patterns referenced
+
+The generator prompt adapts `templates/generator/general.md` — TypeScript types + JSON schema post-processor + Node lint script + schema regeneration. The "adapt, don't combine" choice fits because the work is single-language and infrastructural; no React component shape is involved, no parallel pattern fits better. The generator template's "Default to action" / "Read before writing" / "Prefer surgical edits" / "Keep it minimal" stance carries through unchanged; the task-specific prompt adds the order-of-operations checklist (lint script first, then schema regen, then re-lint), the discriminated-union vs interface-with-optional-fields distinction, and the `PostTypeConfig` / `PageTypeConfig` naming reconciliation note (the codebase exports one name, the generator script consumes another — verify before editing).
+
+The evaluator prompt adapts `templates/evaluator/prompt.md` with two task-specific audits added after Phase 1 (mechanical) and before Phase 3 (qualitative): a handle-pattern lint coverage audit and a schema parity grep audit. Both are codified directly in the evaluator prompt rather than as separate context files because they are small and tightly bound to this task's specific deliverables — pulling them into a shared file would dilute their context. The mechanical checks include `lint-config`, which is the canonical "did the new constraint break any shipped YAML?" gate; the generator must clear it before passing.
+
+The documentation prompt is `templates/documentation/standard.md` (the deviation variant is unnecessary here — the planned approach is concrete and bounded). It adds two task-specific notes: a schema-freshness-signal note (surface the green test in the session prose as the canonical `schema-generation-invariant` honour signal) and an Assumption Validation Log update for A1 (handle-pattern compatibility) — this task is the canonical place to update A1 because it carries out the validation lint. Commit message template uses `feat` for the success path and `chore` for the lint-violation-discovered failure path.
+
+## Validations rationale
+
+The validations array is `[type-check, lint, test, lint-config]`.
+
+- **`type-check`**: The generator adds a new TypeScript type (`MigrationRule`) and modifies two existing interfaces (`SectionConfig`, `PostTypeConfig`/`PageTypeConfig`). Type-check confirms the discriminated union compiles cleanly. Without it, a careless `delete?: true` field that allows both `to` and `delete` simultaneously would type-check but produce a useless `oneOf` in the JSON schema. Command exists in `config/commands.json`.
+- **`lint`**: The new `scripts/lint-handle-pattern.js` is a Node script that ESLint touches. The project's ESLint runs across the repo by default. Command exists in `config/commands.json`.
+- **`test`**: The `scripts/lint-config.test.ts > schema freshness` test is what enforces `schema-generation-invariant`. If the generator hand-edits a schema or skips `generate:schema`, this test fails. The broader Vitest suite also covers any unit test that may indirectly exercise the new types (none directly, but the safety net is cheap). Command exists in `config/commands.json`.
+- **`lint-config`**: Validates every shipped YAML config against the freshly-regenerated schemas. This is the canonical gate for "did the tightened handle pattern break an existing config?" — if any existing config violates, this is where it surfaces. Command exists in `config/commands.json` as `npm run lint:config`.
+
+`build`, `php-test`, and `browser` are deliberately excluded: no source under `src/components/` is touched (no bundle implication beyond type-check), no PHP files are touched (the PHP side comes in ifm-1-4), and no UI surface exists (the migrations editor UI lands in Phase 4). Including those checks would burn iterations on irrelevant validation.
+
+## Prompt design choices
+
+The generator prompt is optimised for **doing the right thing in the right order**. The order-of-operations checklist is load-bearing: if the generator regenerates schemas BEFORE running the handle-pattern lint, and an existing config violates the new pattern, the regenerated schemas will reject the violating config at `lint:config` time, and the failure will surface mid-task rather than as a discovery-first finding. The checklist also names the `PostTypeConfig` / `PageTypeConfig` reconciliation explicitly — the brief from the live code verification flagged that the type interface uses one name and the schema generator targets the other, so the generator should grep and reconcile before editing.
+
+The prompt embeds both prescribed lessons in-context, not as out-of-band reading: `schema-generation-invariant` codifies the regen-not-hand-edit rule (the schema freshness test is the canary), and `data-layer-context-flow` applies obliquely here as "the type must reach every data-layer entry point" (schemas + types, two surfaces synchronised by the generator script). Neither lesson is copied verbatim — the generator gets the rule in task-specific terms.
+
+The evaluator prompt is optimised for **catching the two specific drift symptoms** this task produces: hand-edited schemas (caught by Phase 2 Audit B's parity grep, which surfaces when only one schema has the new identifier) and discovery-first-skipped configs (caught by Phase 2 Audit A's separate lint script run, which surfaces violations even when `lint-config` somehow happens to pass against the regenerated schemas). The audits are placed after mechanical checks and before qualitative review because they are deterministic — they either find drift or don't — and don't need qualitative judgement.
+
+No static context files are placed in the task folder. The prompt names the file paths and line ranges explicitly, the lessons are read via the orchestrator's dynamic lessons-path injection, and the briefing from the code-state verification is small enough to inline in the prompt itself. Adding a static context file would duplicate the prompt content.
+
+## Concerns and risks
+
+The biggest concern is the `PostTypeConfig` / `PageTypeConfig` naming inconsistency the code-state verification surfaced — the codebase exports `PageTypeConfig` at lines 1163–1171, but `scripts/generate-schema.js` references `PostTypeConfig`. One of two things is true: (a) the generator script is broken (referencing a non-existent type, which would mean the post-type schema is somehow generated by a different path or is stale), or (b) the export name in the briefing was wrong and the actual export is `PostTypeConfig`. The generator's first action — grep before edit — should reconcile this; the prompt names the discrepancy explicitly so the generator doesn't blindly add `migrations?` to the wrong interface.
+
+A secondary concern: the handle-pattern lint script depends on the YAML config layout. If a future contributor adds a new directory of YAML configs that this script doesn't scan, the script's "all compliant" signal will be falsely green. The prompt names the three known config directories and instructs the script to print which directories it scanned, so future readers can audit at a glance. The evaluator's Audit A also re-runs the script and reads its output for the directory list.
+
+Validation coverage feels right for the deliverable's shape — pure types + Node scripts + JSON schemas with no UI implication. Browser testing or full builds at this stage would burn cycles. The schema-freshness test is the canonical regression net; once it goes green, the type→schema synchrony is locked in until the next type-change task.
+
+If the handle-pattern lint surfaces violations in existing configs, the task ends with verdict `iterate` and an explicit "human decision needed: which handles to rename" surface — that's the discovery-first behaviour the spec's Assumption Validation Log A1 was designed to support. The task plan budgeted for this possibility; if it triggers, it counts as one of the deviation budget's expected discovery-first divergences.

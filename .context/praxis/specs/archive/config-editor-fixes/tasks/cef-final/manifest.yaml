@@ -1,0 +1,41 @@
+task_id: cef-final
+title: "Spec completion — remove from active, add to completed"
+phase: 999
+
+base_pipeline: templates/base/standard-pipeline.yaml
+
+generator_template:
+  source: templates/generator/general.md
+  approach: adapting
+  customisations:
+    - "Two concrete YAML edits: (a) delete the config-editor-fixes block from .claude/specs/active.yaml; (b) append a new entry for config-editor-fixes at the end of .claude/specs/completed.yaml, matching the shape of the most recent completed entries (config-editor-v2)"
+    - "Path preservation rule: spec folder STAYS at .claude/specs/config-editor-fixes/ — do NOT move to archive. Precedent: config-editor-v2 entry in completed.yaml is at its original path, not archived. This matches the current convention"
+    - "Summary text sourced from spec.md's Problem Statement + acceptance criteria, one sentence, mirrors the style of config-editor-v2's summary entry"
+    - "Completion date: 2026-04-17 (today — the generator must use the current date at execution time, not hardcode)"
+    - "Scope fence: no source code changes, no touching of any file outside active.yaml and completed.yaml, no spec folder moves, no archive operations"
+
+evaluator_template:
+  source: templates/evaluator/prompt.md
+  approach: adapting
+  customisations:
+    - "All mechanical checks (type-check, lint, test, build, php-test, lint-config, lint-config-field-types) stripped — task touches no source code"
+    - "Browser section stripped — no UI"
+    - "Qualitative review focused on YAML-integrity and completion correctness: (a) active.yaml block removed cleanly (no orphaned keys, file is valid YAML after edit); (b) completed.yaml entry added in the correct position (end of file) with the correct shape (name, path, status, completed, summary); (c) summary text accurately describes the spec's scope from spec.md; (d) completed date is a valid ISO date matching the execution day; (e) path field points at .claude/specs/config-editor-fixes (NOT an archive path)"
+    - "Scope containment check is first-class: git status must show ONLY active.yaml and completed.yaml as modified. Any source-code file, spec folder, or other live file in the modified list is a hard finding"
+    - "Cross-reference with cef-review-full handoffs: verify the full-spec review's Gate 4 verdict was READY before the task ran. If the review handoff shows NOT_READY or BLOCK, the task should not have run and the evaluator must flag this as a workflow violation"
+
+documentation_template:
+  source: templates/documentation/standard.md
+  approach: as-is
+  notes: >-
+    Standard documentation flow. Final session for the spec — progress index advances by one,
+    cef-final's status becomes passed, top-level next_task becomes null (no more tasks).
+    Commit message records spec closure.
+
+context_files: []  # all reads at runtime: active.yaml, completed.yaml, spec.md, cef-review-full handoffs
+
+validations: []  # task is spec-closure bookkeeping; no automated validation applies
+
+lessons_applied: []
+
+diagrams: []

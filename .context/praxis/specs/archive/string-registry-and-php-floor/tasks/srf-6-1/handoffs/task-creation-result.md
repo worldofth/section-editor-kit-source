@@ -1,0 +1,35 @@
+# Task Creation Result: srf-6-1
+
+## Task overview
+
+srf-6-1 is the first (implementation) task of Phase 6, "Harden + verify," in the `string-registry-and-php-floor` spec. It builds `check-pot`: a freshness guard that regenerates both plugins' `.pot` files and fails if they differ from the committed baselines, so that any future edit which changes, drops, or mangles a translatable literal (or shifts a `__()` call's `#:` source location) without regenerating the `.pot` is caught by a single runnable command. It also confirms — as a no-new-code certification — that the canonical `make test` gate already runs both the free and premium PHPUnit suites by default.
+
+This task closes the spec's testing strategy. Phases 2–5 established the `.pot` baseline (srf-2-2) and gated each reshape on a manual, per-task `.pot` diff. srf-6-1 converts that manual discipline into a permanent invariant (`check-pot`) and certifies the both-suite gate that has silently protected the reshape's value/render guards at every phase boundary. It is the structural inverse of srf-2-2: where srf-2-2 built `make-pot` and produced the committed baselines, srf-6-1 builds the guard that regenerates through the same recipe and diffs against those baselines. After srf-6-1, only the Phase 6 review and the Phase 999 full-spec review + closure remain.
+
+## Template catalogue patterns referenced
+
+The generator prompt is built on `generator/general.md` in its Mode-B shape (empty `context[]` + an annotated runtime-read list), directly mirroring srf-2-2's manifest — appropriate because the deliverable is Makefile/JSON tooling read against canonical live files (the `make-pot` and `test` targets, `scripts/check-schema-freshness.js`, `commands.json`, `package.json`, and the two committed `.pot` files) rather than task-specific static context that would go stale. No context files were staged; the runtime-read list carries the same signal without duplication risk.
+
+The evaluator prompt adapts `evaluator/prompt.md`, reusing srf-2-2's structure of "mechanical gate + a first-class artefact phase + qualitative review" but retargeting the middle phase from *verifying a generated artefact* (srf-2-2 counted msgids / plural pairs in the produced `.pot`) to *verifying the guard's behaviour* (does `check-pot` pass on a clean tree, refuse to write the baseline in place, fail on a drift probe, and share `make-pot`'s recipe?). This is the natural evolution: srf-2-2 produced the artefact; srf-6-1 produces the thing that checks the artefact, so the evaluator checks the checker.
+
+The documentation prompt uses `documentation/standard.md` rather than srf-2-2's `deviation.md`. srf-2-2 pre-selected the deviation variant because its one-time audit run was the plan's most probable Phase 2 deviation source; srf-6-1 has no such anticipated surprise — it is well-specified guard wiring — so the standard variant is correct, with a documented fallback to deviation only if the generator discovers the `test` target actually gates the premium suite and must fix it.
+
+## Validations rationale
+
+The `validations` array is `[php-test]`, matching the global index. `php-test` (`make test`, confirmed present in `.context/praxis/config/commands.json`) is included because the task must prove it moves no test outcome (it adds no PHP source) and because running `make test` is itself part of the both-suite-gate confirmation. `type-check`, `lint`, and `build` are excluded — the task touches no TypeScript (`Makefile`, `commands.json`, optionally root `package.json`); including them would be noise. `browser` is excluded — there is no user-facing UI surface. The `check-pot` behavioural verification is not a `validations`-array entry (there is no such canonical command) but is enforced as a first-class evaluator phase, which is where the real correctness signal for this task lives.
+
+## Prompt design choices
+
+The generator prompt is optimised around one load-bearing constraint carried forward from srf-2-2's handoff: a freshness check built on a naive `wp i18n make-pot --domain=<x> --skip-audit` invocation would silently regenerate a near-empty `.pot` (because `self::DOMAIN` is a class constant WP-CLI's `--domain=` literal filter cannot resolve) and would false-pass forever. The prompt therefore makes "share `make-pot`'s exact invocation and `POT-Creation-Date` normalisation" the central instruction, expressed through the `schema-generation-invariant` lesson ("the freshness check must run the same generator"), and pushes the generator toward factoring the shared recipe rather than copy-pasting it. It also pins the two subtle mechanics that recur in freshness checks: regenerate to a temp path (never overwrite the committed baseline in place, mirroring `check:schema`'s `mkdtemp`/`finally` shape), and use byte-identity as the freshness signal here (explicitly contrasted with the reshape phases' msgid-set-identity, so the generator does not wrongly weaken the check).
+
+The `premium-suite-default-test` lesson is framed as a confirmation, not a fix, because context loading verified the current `Makefile` `test` target already runs both suites unconditionally under `SITE ?= premium` (`WP_TESTS_LOAD_SEK_PRO=1` auto-set, only a graceful directory-not-found skip). The prompt tells the generator to document that finding with quoted recipe lines and to fix only if it finds a real opt-in gate — avoiding a spurious "fix" of already-correct code while keeping the lesson's discipline live.
+
+No static context files were selected: every file the generator needs (the two Makefile targets, the freshness-check precedent script, the config JSON, the committed `.pot` baselines) is a live canonical file better read at runtime than snapshotted. Staging copies would risk the stale-snapshot failure mode the runtime-read list exists to prevent.
+
+## Concerns and risks
+
+The single realistic failure mode is the generator authoring a `check-pot` invocation that does not byte-for-byte match `make-pot`'s (wrong flags, or omitting the `POT-Creation-Date` normalisation), which would make the guard false-fail on a clean tree. Both the generator prompt (explicit shared-recipe instruction + passing-path verification step) and the evaluator prompt (Phase 2.1 passing-path + Phase 2.4 shared-recipe check) are built to catch this, so the risk is well-contained.
+
+A secondary risk is the failing-path verification requiring a drift probe that must be reverted cleanly; both prompts instruct the probe to avoid mutating any committed `.pot` and to confirm `git diff -- '*.pot'` is empty afterward, but an evaluator running in a sandbox where `make check-pot` cannot execute will have to fall back to static inspection plus the generator's documented evidence — acceptable, and the prompt says not to fake a run.
+
+The both-suite confirmation depends on the Docker stack being up under `SITE=premium`; if it is down and `make up` is sandbox-denied, the evaluator confirms the gate statically from the recipe lines rather than a live run. No context file is missing (all predecessors have run), and the validation surface is proportionate to a tooling task.

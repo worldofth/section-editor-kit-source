@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator is general.md (Astro authoring) carrying general.md's own 'Browser-leg evidence shape' discipline: a determinism md5sum equality plus a concrete slot-swap-and-restyle diff/fix loop recorded verbatim in a validation-evidence.md."
+    - "The example is THROWAWAY per the plan's 'throwaway/example scope' wording: the generator builds a page->section->element example under the Astro src/ tree, road-tests A6 (re-pointable slot swap) and A2 (restyle-propagates-by-reference) via agent-browser, records evidence + screenshots, then cleans up the example subtree so the shared playground / generated nav stays clean. The durable deliverable is validation-evidence.md + screenshots (the proof that gates the Phase-3 schema lock)."
+    - "Browser leg runs from the pipeline (generator drives agent-browser, evaluator verifies), NOT forced to main-thread: Phase 1 (ffr-1-1) established that dispatched pipeline subagents drive the localhost:5173 Astro playground fine and produced real screenshots. This is not a live-WordPress-post reproduction, so the live-repro-belongs-to-agent-browser lesson's main-thread trigger does not apply."
+    - "Evaluator adapts the standard evaluator/prompt.md (NOT markdown-only): validations are [build, browser]. build is realised as verification of the recorded astro build of the example plus a shared-playground no-regression guard after cleanup; browser is realised as VERIFICATION of the generator's recorded agent-browser road-test evidence (slot-swap changes render; restyle propagates; determinism md5 equality; screenshots present) plus independent confirmation that the throwaway example tree was cleaned up. The evaluator does not re-run the full road-test (it may spot-check one determinism capture only if the throwaway still existed, which by design it does not)."
+    - "Documentation variant is deviation.md: the exact Astro slot mechanism (named slots vs a manifest vs an import convention) is the emergent 'What We Don't Know' that AVL A6 resolves; the doc step closes A2 and A6 in spec.md based on the live evidence."

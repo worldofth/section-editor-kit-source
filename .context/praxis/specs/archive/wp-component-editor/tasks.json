@@ -1,0 +1,1949 @@
+{
+  "spec": "wp-component-editor",
+  "created": "2026-01-27T00:00:00Z",
+  "meta": {
+    "spec_path": ".claude/specs/wp-component-editor",
+    "total_tasks": 94,
+    "completed_tasks": 38,
+    "complexity_estimate": "40hr",
+    "rules": [
+      "Avoid deleting or editing tests without understanding their purpose and impact",
+      "Do not mark passes: true without actually running validation",
+      "Update status immediately after completing task",
+      "When reality pushes back, explore before correcting",
+      "Tasks can be restructured if learning reveals better approach",
+      "Type discrepancy between spec and sectionsDataLayer must be resolved in Phase 1",
+      "Circular imports in ChildrenField recursion must be handled carefully",
+      "All field components must avoid triggering sibling re-renders"
+    ],
+    "deviation_tracking": {
+      "expected_per_10_tasks": 0.5,
+      "current_count": 1,
+      "alert_threshold_exceeded": false,
+      "tasks_with_deviations": [
+        "phase-11-1"
+      ]
+    }
+  },
+  "tasks": [
+    {
+      "id": "phase-1",
+      "title": "Project Foundation & Type System",
+      "complexity": "2hr",
+      "status": "passed",
+      "dependencies": [],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": null,
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "notes": "Establish Vite project, install dependencies, define TypeScript types. CRITICAL: Resolve type discrepancy between spec (sections?: SectionConfig[]) and sectionsDataLayer (fields?: SectionConfigField[])",
+      "children": [
+        {
+          "id": "phase-1-1",
+          "title": "Initialize Vite project with React and TypeScript",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "build"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": null,
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Run npm create vite, configure path alias, verify dev server starts",
+          "children": []
+        },
+        {
+          "id": "phase-1-2",
+          "title": "Install all required dependencies",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [
+            "phase-1-1"
+          ],
+          "validations": [],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": null,
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Install React 19.2, Immer, Radix UI, dnd-kit, Tailwind, Vitest, Testing Library",
+          "children": []
+        },
+        {
+          "id": "phase-1-3",
+          "title": "Configure Tailwind CSS",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [
+            "phase-1-2"
+          ],
+          "validations": [
+            "build"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": null,
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Initialize Tailwind, configure content paths, add CSS variables for shadcn theming",
+          "children": []
+        },
+        {
+          "id": "phase-1-4",
+          "title": "Initialize shadcn/ui configuration",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [
+            "phase-1-3"
+          ],
+          "validations": [
+            "type-check"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": null,
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Create components.json, add cn utility, install button/input/label/accordion/dialog components",
+          "children": []
+        },
+        {
+          "id": "phase-1-5",
+          "title": "Create comprehensive TypeScript type definitions",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [
+            "phase-1-1"
+          ],
+          "validations": [
+            "type-check"
+          ],
+          "requires_human_review": true,
+          "human_review_reason": "Critical type system - must resolve spec vs sectionsDataLayer discrepancy",
+          "failure_count": 0,
+          "last_failure_reason": null,
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Create src/types/index.ts with all types from spec. MUST verify children field structure matches sectionsDataLayer expectations",
+          "children": []
+        },
+        {
+          "id": "phase-1-6",
+          "title": "Integrate existing sectionsDataLayer into project",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [
+            "phase-1-5"
+          ],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": null,
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Copy sectionsDataLayer.ts and tests, update import paths, verify all tests pass",
+          "children": []
+        },
+        {
+          "id": "phase-1-7",
+          "title": "Configure Vitest for testing",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [
+            "phase-1-2"
+          ],
+          "validations": [
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": null,
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Add Vitest config to vite.config.ts, create test setup file, add test scripts to package.json",
+          "children": []
+        },
+        {
+          "id": "phase-1-8",
+          "title": "Migrate sectionsDataLayer to use SectionConfig.sections pattern",
+          "complexity": "1hr",
+          "status": "passed",
+          "dependencies": [
+            "phase-1-6"
+          ],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": true,
+          "human_review_reason": "Architectural change - removes legacy type shim, updates children field pattern from inline fields to section references",
+          "failure_count": 0,
+          "last_failure_reason": null,
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "TECHNICAL DEBT CLEANUP: Phase-1-5 created legacy compatibility types (SectionConfigLegacy, SectionConfigFieldLegacy) as a temporary bridge, but phase-1-6 never performed the actual migration. This task completes that work: (1) Update sectionsDataLayer.ts to import SectionConfig/SectionConfigField directly instead of legacy aliases, (2) Change children field handling from fields?: SectionConfigFieldLegacy[] to sections?: SectionConfig[], (3) Update all tests to use the new pattern, (4) Remove SectionConfigLegacy and SectionConfigFieldLegacy from types/index.ts, (5) Update any other code that imports the legacy types. The new pattern uses section references (sections?: SectionConfig[]) which enables true component reusability - a children field specifies which section types can be added, not inline field definitions.",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "phase-2",
+      "title": "State Management Foundation",
+      "complexity": "4hr",
+      "status": "passed",
+      "dependencies": [
+        "phase-1"
+      ],
+      "validations": [
+        "type-check",
+        "test",
+        "build"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "Core architecture - three-tier Context system is foundation for entire app",
+      "failure_count": 0,
+      "last_failure_reason": null,
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "notes": "Implement ConfigProvider, EditorStateProvider, ValidationProvider. Provider hierarchy must be Config → EditorState → Validation",
+      "children": [
+        {
+          "id": "phase-2-1",
+          "title": "Create ConfigProvider for read-only section configs",
+          "complexity": "1hr",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": null,
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Create src/contexts/ConfigContext.tsx with getSectionConfig helper (similar to sectionsDataLayer's findSectionConfigByPath)",
+          "children": []
+        },
+        {
+          "id": "phase-2-2",
+          "title": "Create EditorStateProvider for mutable sections state",
+          "complexity": "1hr",
+          "status": "passed",
+          "dependencies": [
+            "phase-2-1"
+          ],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": null,
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Wrap sectionsDataLayer CRUD operations (addSection, removeSection, duplicateSection, moveSection, updateField, reconcile)",
+          "children": []
+        },
+        {
+          "id": "phase-2-3",
+          "title": "Create ValidationProvider for validation errors",
+          "complexity": "1hr",
+          "status": "passed",
+          "dependencies": [
+            "phase-2-2"
+          ],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": null,
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Implement required and email validation, debounced validation on state change (100ms), path-based error filtering",
+          "children": []
+        },
+        {
+          "id": "phase-2-4",
+          "title": "Wire providers together in proper hierarchy",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [
+            "phase-2-3"
+          ],
+          "validations": [
+            "type-check",
+            "build"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": null,
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Update App.tsx with provider composition, add mock pageTypeConfig, create AppContent placeholder",
+          "children": []
+        },
+        {
+          "id": "phase-2-5",
+          "title": "Create HiddenInput component for JSON serialization",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [
+            "phase-2-4"
+          ],
+          "validations": [
+            "type-check",
+            "build"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": null,
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Serialize sections to JSON on every state change, add dev-mode logging with timestamps",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "phase-3",
+      "title": "Atomic Field Components",
+      "complexity": "3hr",
+      "status": "passed",
+      "dependencies": [
+        "phase-2"
+      ],
+      "validations": [
+        "type-check",
+        "test",
+        "build"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "For the human to understand the current state of the code",
+      "failure_count": 0,
+      "last_failure_reason": null,
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "notes": "Build TextField, EmailField, ChildrenField stub, FieldRenderer. ChildrenField recursion implemented in Phase 8",
+      "children": [
+        {
+          "id": "phase-3-1",
+          "title": "Create shared field component types and path utilities",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": null,
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Create src/components/fields/types.ts (BaseFieldProps) and src/lib/paths.ts (buildFieldPath helper)",
+          "children": []
+        },
+        {
+          "id": "phase-3-2",
+          "title": "Create TextField component",
+          "complexity": "1hr",
+          "status": "passed",
+          "dependencies": [
+            "phase-3-1"
+          ],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": null,
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Render shadcn Input with Label, bind onChange to updateField, bind onBlur for validation, display inline errors",
+          "children": []
+        },
+        {
+          "id": "phase-3-3",
+          "title": "Create EmailField component",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [
+            "phase-3-2"
+          ],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": null,
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Implementation identical to TextField, type='email' on Input, email-specific validation",
+          "children": []
+        },
+        {
+          "id": "phase-3-4",
+          "title": "Create ChildrenField stub (no recursion yet)",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [
+            "phase-3-1"
+          ],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": null,
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Render placeholder with label, description, dashed border. Recursion implemented in Phase 8 after ComponentList exists",
+          "children": []
+        },
+        {
+          "id": "phase-3-5",
+          "title": "Create FieldRenderer component",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [
+            "phase-3-2",
+            "phase-3-3",
+            "phase-3-4"
+          ],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": null,
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Switch on field.type to render TextField, EmailField, or ChildrenField with props from config",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "phase-4",
+      "title": "Component Card (Accordion Item)",
+      "complexity": "3hr",
+      "status": "passed",
+      "dependencies": [
+        "phase-3"
+      ],
+      "validations": [
+        "type-check",
+        "test",
+        "build"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "For the human to understand the current state of the code",
+      "failure_count": 0,
+      "last_failure_reason": null,
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "notes": "Build ComponentCard with header (icon, label, drag handle, actions) and body (fields). Path calculation critical: path to section vs path to fields within",
+      "children": [
+        {
+          "id": "phase-4-1",
+          "title": "Create ComponentHeader component",
+          "complexity": "1hr",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": null,
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Flex row with drag handle, lucide-react icon, label, action buttons (duplicate/remove). Conditional drag handle rendering",
+          "children": []
+        },
+        {
+          "id": "phase-4-2",
+          "title": "Create ComponentBody component",
+          "complexity": "1hr",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": null,
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Map sectionConfig.fields to FieldRenderer, calculate field paths with buildFieldPath, vertical stack layout",
+          "children": []
+        },
+        {
+          "id": "phase-4-3",
+          "title": "Create ComponentCard using shadcn Accordion",
+          "complexity": "1hr",
+          "status": "passed",
+          "dependencies": [
+            "phase-4-1",
+            "phase-4-2"
+          ],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": null,
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "AccordionItem with Trigger (header) and Content (body). Wire actions to duplicateSection/removeSection. basePath calculation: [...path, index]",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "phase-5",
+      "title": "Component List",
+      "complexity": "2hr",
+      "status": "passed",
+      "dependencies": [
+        "phase-4"
+      ],
+      "validations": [
+        "type-check",
+        "test",
+        "build",
+        "browser"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "For the human to understand the current state of the code",
+      "failure_count": 0,
+      "last_failure_reason": null,
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "notes": "Render multiple ComponentCards in Accordion wrapper, AddComponentButton for adding sections. First visual milestone - can see components in browser",
+      "children": [
+        {
+          "id": "phase-5-1",
+          "title": "Create AddComponentButton component",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": null,
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Auto-add if single section available, else console.log (modal integration in Phase 6). shadcn Button with Plus icon",
+          "children": []
+        },
+        {
+          "id": "phase-5-2",
+          "title": "Create ComponentList component",
+          "complexity": "1hr",
+          "status": "passed",
+          "dependencies": [
+            "phase-5-1"
+          ],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": null,
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Accordion wrapper with type='multiple', map sections to ComponentCards, render AddComponentButton at bottom. Handle missing section config with error boundary",
+          "children": []
+        },
+        {
+          "id": "phase-5-3",
+          "title": "Integrate ComponentList at root level",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [
+            "phase-5-2"
+          ],
+          "validations": [
+            "type-check",
+            "build",
+            "browser"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": null,
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Update App.tsx AppContent to render ComponentList with root sections, empty path, available sections from config. Remove JSON placeholder",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "phase-6",
+      "title": "Component Selector Modal",
+      "complexity": "5hr",
+      "status": "passed",
+      "dependencies": [
+        "phase-5"
+      ],
+      "validations": [
+        "type-check",
+        "test",
+        "build",
+        "browser"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "For the human to understand the current state of the code",
+      "failure_count": 0,
+      "last_failure_reason": null,
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "notes": "Build modal with search, category filter, grid of components. Wire into AddComponentButton. Additional UX improvements: fixed height modal with scroll, auto-expand new components, dirty-state validation, inline delete confirmation.",
+      "children": [
+        {
+          "id": "phase-6-1",
+          "title": "Create ComponentSearch component",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": null,
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Controlled Input with search icon, placeholder 'Search components...'",
+          "children": []
+        },
+        {
+          "id": "phase-6-2",
+          "title": "Create CategoryFilter component",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": null,
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Horizontal list of category badges/buttons with 'All' option, highlight selected category",
+          "children": []
+        },
+        {
+          "id": "phase-6-3",
+          "title": "Create ComponentGridItem component",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": null,
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Card with icon (top), label (middle), category badge (bottom), Tailwind grid styling with hover effect",
+          "children": []
+        },
+        {
+          "id": "phase-6-4",
+          "title": "Create ComponentSelectorModal component",
+          "complexity": "1hr",
+          "status": "passed",
+          "dependencies": [
+            "phase-6-1",
+            "phase-6-2",
+            "phase-6-3"
+          ],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": null,
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "shadcn Dialog with search, category filter, grid of items. Filter by search (case-insensitive) and category. Extract unique categories from sections",
+          "children": []
+        },
+        {
+          "id": "phase-6-5",
+          "title": "Wire modal into AddComponentButton",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [
+            "phase-6-4"
+          ],
+          "validations": [
+            "type-check",
+            "build",
+            "browser"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": null,
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Add isModalOpen state, render ComponentSelectorModal, onSelect calls onAddSection. Test full flow: click, modal opens, search/filter works, selecting adds component",
+          "children": []
+        },
+        {
+          "id": "phase-6-6",
+          "title": "Add fixed height and scrolling to ComponentSelectorModal",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [
+            "phase-6-4"
+          ],
+          "validations": [
+            "type-check",
+            "test",
+            "browser"
+          ],
+          "requires_human_review": true,
+          "human_review_reason": "Fixed: DialogContent base `grid` class was overriding `flex flex-col`. Moved flex layout to inner wrapper div so max-height and overflow scrolling work correctly.",
+          "failure_count": 1,
+          "last_failure_reason": "DialogContent uses `grid` as base class which overrides `flex flex-col`, preventing max-height constraint and scrolling from working",
+          "deviations": {
+            "count": 1,
+            "details": [
+              "Used inner wrapper div instead of classes on DialogContent to avoid grid/flex conflict"
+            ]
+          },
+          "notes": "Set fixed max-height on modal content, make the grid area scrollable with overflow-y-auto when items exceed viewport. Search and filters should remain sticky at top.",
+          "children": []
+        },
+        {
+          "id": "phase-6-7",
+          "title": "Auto-expand accordion for newly added components",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [
+            "phase-5-2"
+          ],
+          "validations": [
+            "type-check",
+            "test",
+            "browser"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": null,
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "When addSection is called, the newly created component's accordion should be expanded by default. Track expanded state in ComponentList, update when new section added. Use section's unique ID or index to control accordion value.",
+          "children": []
+        },
+        {
+          "id": "phase-6-8",
+          "title": "Implement dirty-state validation for fields",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [
+            "phase-3-2",
+            "phase-3-3"
+          ],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": null,
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Fields should not show validation errors until marked dirty (user has interacted). Track dirty state per field, only display error after blur or value change. Applies to TextField and EmailField.",
+          "children": []
+        },
+        {
+          "id": "phase-6-9",
+          "title": "Add inline delete confirmation to ComponentHeader",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [
+            "phase-4-1"
+          ],
+          "validations": [
+            "type-check",
+            "test",
+            "browser"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": null,
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Replace instant delete with inline confirmation. When delete clicked, replace delete button with confirm (tick) and cancel (X) buttons. Confirm executes delete, cancel returns to normal state. Prevents accidental deletions.",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "phase-7",
+      "title": "Drag and Drop Integration",
+      "complexity": "6hr",
+      "status": "passed",
+      "dependencies": [
+        "phase-5"
+      ],
+      "validations": [
+        "type-check",
+        "test",
+        "build",
+        "browser"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "For the human to understand the current state of the code",
+      "failure_count": 0,
+      "last_failure_reason": null,
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "notes": "Add dnd-kit for same-layer reordering. Unique IDs critical for drag operations. Prepare for nested contexts in Phase 8. Additional UX: insertion points between components, expand/collapse all controls.",
+      "children": [
+        {
+          "id": "phase-7-1",
+          "title": "Make ComponentCard draggable with useSortable",
+          "complexity": "1hr",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": null,
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Import useSortable, CSS from dnd-kit. Add id prop, apply ref/transform/transition, pass listeners to drag handle. Only if showDragHandle is true",
+          "children": []
+        },
+        {
+          "id": "phase-7-2",
+          "title": "Make ComponentList a sortable context",
+          "complexity": "1hr",
+          "status": "passed",
+          "dependencies": [
+            "phase-7-1"
+          ],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": null,
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Wrap in DndContext and SortableContext, generate items array with unique IDs, implement handleDragEnd to call moveSection with extracted indices",
+          "children": []
+        },
+        {
+          "id": "phase-7-3",
+          "title": "Test drag and drop functionality manually",
+          "complexity": "1hr",
+          "status": "passed",
+          "dependencies": [
+            "phase-7-2"
+          ],
+          "validations": [
+            "browser"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": null,
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Create dev mock with 5+ sections, verify drag reorders, visual feedback works, hidden input updates, keyboard accessibility (Space/Arrow keys)",
+          "children": []
+        },
+        {
+          "id": "phase-7-4",
+          "title": "Prepare for nested DnD contexts",
+          "complexity": "1hr",
+          "status": "passed",
+          "dependencies": [
+            "phase-7-2"
+          ],
+          "validations": [
+            "type-check"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": null,
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Document nested SortableContexts pattern, each ComponentList creates independent context preventing cross-layer dragging. Code review of nesting approach",
+          "children": []
+        },
+        {
+          "id": "phase-7-5",
+          "title": "Add insertion points between components",
+          "complexity": "1hr",
+          "status": "passed",
+          "dependencies": [
+            "phase-7-2"
+          ],
+          "validations": [
+            "type-check",
+            "test",
+            "browser"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": null,
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Show add button on hover between components (including before first). Render invisible/minimal hover targets between each ComponentCard. On hover, expand to show plus button. Clicking opens modal (or auto-adds if single section). Pass afterIndex to addSection for correct insertion position.",
+          "children": []
+        },
+        {
+          "id": "phase-7-6",
+          "title": "Add expand all / collapse all accordion controls",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [
+            "phase-5-2"
+          ],
+          "validations": [
+            "type-check",
+            "test",
+            "browser"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": null,
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Add expand all / collapse all buttons above ComponentList. Track accordion expanded state as controlled value. Expand all sets all section IDs, collapse all sets empty array. Should work for both root level and nested children fields.",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "phase-8",
+      "title": "Children Field Recursion",
+      "complexity": "4hr",
+      "status": "passed",
+      "dependencies": [
+        "phase-5",
+        "phase-7"
+      ],
+      "validations": [
+        "type-check",
+        "test",
+        "build",
+        "browser"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "Critical recursion pattern - circular imports must be handled correctly",
+      "failure_count": 0,
+      "last_failure_reason": null,
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "notes": "Complete ChildrenField with recursion for single and multiple modes. CRITICAL: Handle circular imports (ChildrenField → ComponentList → ComponentCard → FieldRenderer → ChildrenField)",
+      "children": [
+        {
+          "id": "phase-8-1",
+          "title": "Create useChildrenFieldValue hook",
+          "complexity": "1hr",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Navigate sections state using path, handle both Section and Section[], return undefined if path doesn't resolve",
+          "children": []
+        },
+        {
+          "id": "phase-8-2",
+          "title": "Implement ChildrenField for multiple: false",
+          "complexity": "1hr",
+          "status": "passed",
+          "dependencies": [
+            "phase-8-1"
+          ],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Auto-create empty section if missing, render single ComponentCard with showActions=false and showDragHandle=false, path=[...path, fieldHandle]",
+          "children": []
+        },
+        {
+          "id": "phase-8-3",
+          "title": "Implement ChildrenField for multiple: true",
+          "complexity": "1hr",
+          "status": "passed",
+          "dependencies": [
+            "phase-8-1"
+          ],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Render full ComponentList with nested sections, path=[...path, fieldHandle], availableSections from field config. ComponentList handles AddComponentButton and DnD",
+          "children": []
+        },
+        {
+          "id": "phase-8-4",
+          "title": "Test full recursion flow with integration test",
+          "complexity": "1hr",
+          "status": "passed",
+          "dependencies": [
+            "phase-8-2",
+            "phase-8-3"
+          ],
+          "validations": [
+            "test",
+            "browser"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Create mock config with 3 levels: Hero -> Tabs (multiple) -> Tab -> Button (single). Test expanding accordions, editing at each level, add/remove at nested levels, DnD at nested level",
+          "children": []
+        },
+        {
+          "id": "phase-8-fix-1",
+          "title": "Fix: Combine duplicate accordion imports",
+          "complexity": "5min",
+          "status": "passed",
+          "dependencies": [
+            "phase-8-4"
+          ],
+          "validations": [
+            "type-check"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": null,
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Review rec #2: Combine duplicate @/components/ui/accordion imports on lines 4-5 into a single statement",
+          "children": []
+        },
+        {
+          "id": "phase-8-fix-2",
+          "title": "Fix: Remove unused sections from useChildrenFieldValue return",
+          "complexity": "5min",
+          "status": "passed",
+          "dependencies": [
+            "phase-8-4"
+          ],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": null,
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Review rec #3: Remove unused sections property from useChildrenFieldValue return type",
+          "children": []
+        },
+        {
+          "id": "phase-8-fix-3",
+          "title": "Fix: Extract shared label/description/required JSX",
+          "complexity": "10min",
+          "status": "passed",
+          "dependencies": [
+            "phase-8-4"
+          ],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": null,
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Review rec #1/#3: Extract shared label/description/required-indicator JSX from SingleChildrenField and MultipleChildrenField into parent ChildrenField",
+          "children": []
+        },
+        {
+          "id": "phase-8-fix-4",
+          "title": "Fix: Reuse ComponentCard in SingleChildrenField",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [
+            "phase-8-fix-3"
+          ],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": null,
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Review rec #5: Replace custom accordion in SingleChildrenField with ComponentCard using showDragHandle={false} and showActions={false} for visual consistency",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "phase-9",
+      "title": "Source View",
+      "complexity": "2hr",
+      "status": "passed",
+      "dependencies": [
+        "phase-2"
+      ],
+      "validations": [
+        "type-check",
+        "test",
+        "build",
+        "browser"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "For the human to understand the current state of the code",
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "notes": "Toggle between visual editor and read-only JSON view. Lost values visible automatically in JSON",
+      "children": [
+        {
+          "id": "phase-9-1",
+          "title": "Create EditorToolbar with source view toggle",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Horizontal flex bar with toggle button, local state for isSourceView, button text changes based on mode",
+          "children": []
+        },
+        {
+          "id": "phase-9-2",
+          "title": "Create SourceView component",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Readonly textarea with JSON.stringify(sections, null, 2), monospace font, full height, border and padding",
+          "children": []
+        },
+        {
+          "id": "phase-9-3",
+          "title": "Wire source view into App",
+          "complexity": "1hr",
+          "status": "passed",
+          "dependencies": [
+            "phase-9-1",
+            "phase-9-2"
+          ],
+          "validations": [
+            "type-check",
+            "build",
+            "browser"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Add EditorToolbar to App, conditionally render SourceView or ComponentList, ensure HiddenInput always rendered. Test toggle, verify JSON updates",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "phase-10",
+      "title": "Validation Integration",
+      "complexity": "2hr",
+      "status": "passed",
+      "dependencies": [
+        "phase-3",
+        "phase-2"
+      ],
+      "validations": [
+        "type-check",
+        "test",
+        "build",
+        "browser"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "For the human to understand the current state of the code",
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "notes": "Wire validation to run on blur, display inline errors. Validation must not block editing or autosave",
+      "children": [
+        {
+          "id": "phase-10-1",
+          "title": "Add blur event validation trigger",
+          "complexity": "1hr",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Update TextField and EmailField with onBlur handler, ValidationProvider exposes validateSingleField, errors appear after blur not during typing",
+          "children": []
+        },
+        {
+          "id": "phase-10-2",
+          "title": "Improve error display styling",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [
+            "phase-10-1"
+          ],
+          "validations": [
+            "type-check",
+            "browser"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Add AlertCircle icon from lucide-react, error text styling, display all errors for multiple failed rules",
+          "children": []
+        },
+        {
+          "id": "phase-10-3",
+          "title": "Ensure validation runs after reconciliation",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [
+            "phase-10-1"
+          ],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "ValidationProvider exposes validateAll, EditorStateProvider calls it after reconcile, test initial load with invalid data shows errors",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "phase-11",
+      "title": "Reconciliation on Initialization",
+      "complexity": "1hr",
+      "status": "passed",
+      "dependencies": [
+        "phase-2"
+      ],
+      "validations": [
+        "type-check",
+        "test",
+        "build"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "For the human to understand the current state of the code",
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "notes": "Run reconciliation on app mount, handle JSON parse errors gracefully",
+      "children": [
+        {
+          "id": "phase-11-1",
+          "title": "Call reconcile on app mount",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check",
+            "build"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 1,
+            "details": [
+              {
+                "session_id": "session-44",
+                "timestamp": "2026-02-04T19:00:00Z",
+                "type": "implementation_approach",
+                "description": "Task described adding useEffect in App.tsx, but reconciliation was already implemented in main.tsx before React mounts. This pre-mount approach is architecturally superior, avoiding extra render cycles."
+              }
+            ]
+          },
+          "notes": "Update App.tsx with useEffect, read HiddenInput DOM value, parse JSON with try-catch (fallback empty array), call reconcile(initialSections)",
+          "children": []
+        },
+        {
+          "id": "phase-11-2",
+          "title": "Test reconciliation scenarios",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [
+            "phase-11-1"
+          ],
+          "validations": [
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Create tests: mismatched config (lost section), missing fields (empty field), lost values preserved, template path change. Create reconciliation.integration.test.tsx",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "phase-12",
+      "title": "Development Harness",
+      "complexity": "3hr",
+      "status": "passed",
+      "dependencies": [
+        "phase-1",
+        "phase-2",
+        "phase-5",
+        "phase-8"
+      ],
+      "validations": [
+        "type-check",
+        "build",
+        "browser"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "For the human to understand the current state of the code",
+      "failure_count": 0,
+      "last_failure_reason": null,
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "notes": "Create standalone dev environment with mock YAML configs, sample data, dev toolbar utilities",
+      "children": [
+        {
+          "id": "phase-12-1",
+          "title": "Create mock YAML section configs",
+          "complexity": "1hr",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Create hero.yaml (text, email), tabs.yaml (text + children array), cta.yaml (text + single button child), tab.yaml, button.yaml. Total 5 configs demonstrating all field types",
+          "children": []
+        },
+        {
+          "id": "phase-12-2",
+          "title": "Create YAML loader utility",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [
+            "phase-12-1"
+          ],
+          "validations": [
+            "type-check"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Install js-yaml, create src/dev/loadConfigs.ts, import YAML as strings with ?raw suffix, parse with yaml.load, export loadDevConfigs() returning PageTypeConfig",
+          "children": []
+        },
+        {
+          "id": "phase-12-3",
+          "title": "Create DevApp with dev toolbar",
+          "complexity": "1hr",
+          "status": "passed",
+          "dependencies": [
+            "phase-12-2"
+          ],
+          "validations": [
+            "type-check",
+            "build",
+            "browser"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Create src/dev/DevApp.tsx with toolbar: log state, reset state, load sample data, section count. Render App with loaded configs",
+          "children": []
+        },
+        {
+          "id": "phase-12-4",
+          "title": "Create sample section data",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [
+            "phase-12-1"
+          ],
+          "validations": [
+            "type-check"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Create src/dev/sampleData.ts with Section[] (2-3 root sections, nested children, variety of values, example with lost values), export getSampleData()",
+          "children": []
+        },
+        {
+          "id": "phase-12-5",
+          "title": "Enhanced HiddenInput logging for dev",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check",
+            "build"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Update HiddenInput to detect import.meta.env.DEV, add detailed logging with diff, validation errors count, reconciliation results. Use console.group",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "phase-14",
+      "title": "Documentation",
+      "complexity": "2hr",
+      "status": "passed",
+      "dependencies": [
+        "phase-13"
+      ],
+      "validations": [
+        "type-check"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "For the human to understand the current state of the code",
+      "failure_count": 0,
+      "last_failure_reason": null,
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "notes": "Write README, ARCHITECTURE.md, JSDoc comments for types, inline documentation for complex logic",
+      "children": [
+        {
+          "id": "phase-14-1",
+          "title": "Create README.md",
+          "complexity": "1hr",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Project overview, tech stack, getting started (install/dev/test/build), project structure, development workflow, testing. Concise and action-oriented",
+          "children": []
+        },
+        {
+          "id": "phase-14-2",
+          "title": "Create ARCHITECTURE.md",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Three-tier provider system, recursive component pattern, path-based navigation, sectionsDataLayer integration. Include diagrams (text-based or mermaid)",
+          "children": []
+        },
+        {
+          "id": "phase-14-3",
+          "title": "Document TypeScript type system",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Add detailed JSDoc to src/types/index.ts. Explain Section vs SectionConfig, Field union type, ValidationError structure, path matching",
+          "children": []
+        },
+        {
+          "id": "phase-14-4",
+          "title": "Audit code for inline documentation",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Ensure exported functions have JSDoc, complex logic has explanatory comments (especially path navigation), props interfaces have descriptions. Focus on WHY not WHAT",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "phase-15",
+      "title": "Final Integration & Polish",
+      "complexity": "4hr",
+      "status": "passed",
+      "dependencies": [
+        "phase-14"
+      ],
+      "validations": [
+        "type-check",
+        "test",
+        "build",
+        "browser"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "Final review before completion - manual testing checklist, performance validation, accessibility audit",
+      "failure_count": 0,
+      "last_failure_reason": null,
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "notes": "End-to-end testing, performance optimization, accessibility improvements, error handling, UI polish, final smoke test",
+      "children": [
+        {
+          "id": "phase-15-1",
+          "title": "Comprehensive manual testing checklist",
+          "complexity": "1hr",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "browser"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Test on Chrome/Firefox/Safari, mobile viewport, large dataset (50+ components, 4+ levels), keyboard interactions, screen reader, rapid state changes. Create checklist document",
+          "children": []
+        },
+        {
+          "id": "phase-15-2",
+          "title": "Performance optimization",
+          "complexity": "1hr",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "build",
+            "browser"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Profile with React DevTools Profiler, add React.memo where needed, measure DnD with 50+ items (60fps), check bundle size (<200KB gzipped), optimize imports for tree-shaking",
+          "children": []
+        },
+        {
+          "id": "phase-15-3",
+          "title": "Accessibility improvements",
+          "complexity": "1hr",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "browser"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": null,
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Audit with axe DevTools or Lighthouse, fix critical a11y issues (labels, color contrast), test keyboard-only navigation, verify ARIA on Accordion/Dialog, error messages with aria-describedby. Target Lighthouse 90+",
+          "children": []
+        },
+        {
+          "id": "phase-15-4",
+          "title": "Robust error handling",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check",
+            "build"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": null,
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Add error boundaries (ComponentList, Modal), handle JSON parse errors, handle missing section configs gracefully, user-friendly error messages. Test with malformed data",
+          "children": []
+        },
+        {
+          "id": "phase-15-5",
+          "title": "UI/UX refinements",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "browser"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": null,
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Review spacing/alignment, add empty states with helpful messages, decide on remove confirmation dialog, polish animations (accordion smooth, DnD natural). Visual review",
+          "children": []
+        },
+        {
+          "id": "phase-15-6",
+          "title": "Final smoke test",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [
+            "phase-15-1",
+            "phase-15-2",
+            "phase-15-3",
+            "phase-15-4",
+            "phase-15-5"
+          ],
+          "validations": [
+            "type-check",
+            "test",
+            "build",
+            "browser"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": null,
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Fresh install: rm -rf node_modules dist, npm install, npm run dev. Run full test suite. Build production. Preview production build. Verify no console errors",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

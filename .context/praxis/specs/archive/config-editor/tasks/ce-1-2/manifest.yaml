@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Evaluator stripped of TypeScript checks — PHP-only task with php-test as sole validation"
+    - "Evaluator qualitative review tuned to WordPress admin conventions: menu registration, WP_List_Table usage, capability checks, nonce handling, empty state rendering, plugin integration pattern"
+    - "Generator prompt includes WP_List_Table fallback guidance — the plan explicitly allows falling back to HTML table if WP_List_Table proves problematic"
+    - "No static context files — generator reads source files directly via embedded file:line references"

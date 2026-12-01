@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md (NOT content-phase-review.md — that template is tuned for a draft-de-AI co-authoring content pipeline; docs-site phases run the standard generator/evaluator pipeline where the evaluator's qualitative pass is the content gate). Consistent with ds-1-review…ds-9-review. The three-section spine + pre-spine headers are preserved verbatim; phase-9.5-specific checks are layered as a `## Phase 9.5-Specific Analyses` appendix after Section 3 (the Phase-4 appendix pattern)."
+    - "review/human-decision.md adapts the generic three-gate template (code findings / lessons / template catalogue) verbatim."
+    - "review/review-fix.md is a thin adapter over templates/review/review-fix.md: honour the human-decision handoff's scope (do not re-ask), surfaces are docs-site MDX pages / screenshot manifest / root package.json `sek` script / captured PNGs / index.mdx, docs-build is the gate, do not commit."
+    - "documentation/prompt.md adapts templates/documentation/review.md (the review-task documentation shape with review_handoff / human_decision_handoff / review_fix_handoff / task_status_intent context contract) — NOT standard.md/deviation.md."
+    - "review-fix step is conditional (skipped on APPROVE/BLOCK); the orchestrator passes the human-decision handoff to review-fix at dispatch time per the review-pipeline semantic-drift note. The documentation step always runs and is the single writer of the review task's status + progress session."

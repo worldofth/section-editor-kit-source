@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Documentation variant is deviation.md (not standard.md): the built-output tree shape this script scans is emergent from ffr-1-1, so the generator adapts to the actual dist/ layout rather than the plan's predicted shape."
+    - "Self-contained prompt with an annotated runtime-read list including a Predecessor Output section pointing at ffr-1-1's generator-result handoff; context[] left empty (canonical files read live)."
+    - "Validations widened from the plan's [test] to [type-check, lint, test] so a spec/script edit that introduces a type or lint error is caught in-task (test-failures-never-out-of-scope, weight 5)."
+    - "Evaluator adapted: vitest is the primary gate (npm run test -- scripts/), plus a bespoke npm run design:nav run against the built tree; php/browser phases stripped."

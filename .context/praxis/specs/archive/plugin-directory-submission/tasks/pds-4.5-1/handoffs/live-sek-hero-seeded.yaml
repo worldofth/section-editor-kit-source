@@ -1,0 +1,88 @@
+label: Hero
+handle: sek-hero
+templatePath: sections.sek-hero
+category: content
+icon: layout
+description: Split hero with an eyebrow, a headline, an intro, one primary button and a backdrop image.
+
+fields:
+  - label: Eyebrow
+    handle: eyebrow
+    type: text
+    description: Uppercase label above the headline
+
+  - label: Headline
+    handle: headline
+    type: text
+    description: H1 display headline
+    validation:
+      - type: required
+        message: Headline is required
+
+  - label: Intro
+    handle: intro
+    type: wysiwyg
+    description: Intro paragraph beneath the headline
+
+  - label: Backdrop Image
+    handle: backdropImage
+    type: image
+    description: Image shown opposite the text column
+
+  - label: Primary CTA
+    handle: primaryCta
+    type: link
+    description: Primary button (label + destination)
+    options:
+      types:
+        - url
+        - page
+        - anchor
+      anchors:
+        - label: Top
+          value: "#top"
+        - label: Footer
+          value: "#footer"
+
+  - label: Section Padding
+    handle: sectionPadding
+    type: block-padding
+    description: Responsive vertical section spacing
+    options:
+      breakpoints:
+        - label: Mobile
+          value: mobile
+        - label: Tablet
+          value: tablet
+        - label: Desktop
+          value: desktop
+      presets:
+        - label: None
+          value: "0"
+        - label: SM
+          value: 48px
+        - label: MD
+          value: 80px
+        - label: LG
+          value: 112px
+      defaults:
+        - breakpoint: mobile
+          start: 48px
+          end: 48px
+        - breakpoint: desktop
+          start: 80px
+          end: 80px
+
+  - label: Section ID
+    handle: sectionId
+    type: hidden
+    description: Config-set anchor id for this section instance.
+    value: sek-hero
+
+image: images/hero-preview.png
+x_custom_note: keep me
+x_custom_map:
+  owner: tom
+  tags:
+    - a
+    - b

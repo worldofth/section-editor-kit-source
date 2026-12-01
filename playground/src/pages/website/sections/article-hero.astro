@@ -1,0 +1,28 @@
+---
+// Isolation render surface for the F5 editorial-hero section pin
+// (article-section-01). Serves components/sections/ArticleHero.astro alone at
+//   http://localhost:5173/website/sections/article-hero.html
+// so the article's editorial hero can be screenshotted, floor-checked, and browsed
+// in the library outside its page context. render-link target for the pin.
+//
+// ArticleHero bakes the eyebrow, hairline rule, display title, standfirst, byline,
+// lead image, its placement, and its own entrance motion (a <section> root), so this
+// harness only threads the token + determinism layer and the brand fonts and drops
+// the component in. Static subset only.
+import '../../../../playground.css'
+import ArticleHero from '../../../components/sections/ArticleHero.astro'
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <style is:inline>@import url('https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap');</style>
+    <title>F5 editorial hero — section signature (article-section-01)</title>
+  </head>
+  <body class="bg-surface text-on-surface text-[length:var(--sek-font-size-md)]">
+    <ArticleHero />
+  </body>
+</html>

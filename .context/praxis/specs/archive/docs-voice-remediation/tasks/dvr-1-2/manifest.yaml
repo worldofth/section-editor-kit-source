@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/skill-implementation.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts skill-implementation.md for surgical edits to three praxis template files (product-docs-content.md, skill-implementation.md, prompt-markdown-only.md): applied the Verbatim-Anchor Pattern for Surgical Edits (locate-by-marker, byte-exact old_string, pre/post-Edit greps) and the Empty context[] + Live-Read Runtime List variant (the edit targets are live-drifting framework sources)."
+    - "Applied the two-level spec-assumption-verification (prescribed lesson): the prompt requires verifying each attach point against the live file at authoring time AND embedding a runtime re-read instruction into product-docs-content.md so future content tasks read live voice.yaml/rulebook rather than a frozen snapshot."
+    - "Carries a Predecessor Output section: dvr-1-2 depends on dvr-1-1's voice-rulebook.md; the prompt requires an ls existence check on the rulebook and a runtime read of dvr-1-1's generator-result handoff before the wiring edits reference it."
+    - "Evaluator uses the markdown-only variant (validations: []): Phase S confirms each of the three files carries a greppable voice reference and the 'not a voice pin' disclaimer is resolved and the truthfulness pin survives; Phase C is active (spec-assumption-verification prescribed) and confirms BOTH discipline levels; dropped mechanical checks and Phases P / Po / A / Behavioural-S/D / R."
+    - "Documentation uses deviation.md because the surgical edits may adapt to live-file drift (line numbers in the plan are hypotheses)."
+    - "Explicitly NOT routed through review/content-phase-review.md (its premise is a human-owned de-AI loop that never ran for docs-site) — the evaluator asserts this negative."

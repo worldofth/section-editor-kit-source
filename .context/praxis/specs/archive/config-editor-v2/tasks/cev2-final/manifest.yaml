@@ -1,0 +1,9 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator prompt stripped to metadata-only operations — move spec from active.yaml to completed.yaml, no code changes"
+    - "Evaluator prompt stripped to file-existence verification — no runtime validation, just verify the spec entry was moved correctly"

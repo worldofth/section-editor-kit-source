@@ -1,0 +1,159 @@
+spec: docs-voice-remediation
+total_sessions: 18
+last_session: 18
+
+# Example session entry:
+#   - number: 1
+#     timestamp: 2026-01-01T00:00:00Z
+#     task_id: dvr-1-1
+#     task_title: "Task title"
+#     status: passed
+#     type: standard  # Valid types: standard, deviation, retry, review-fix
+#     file: session-001.md
+#     lessons_applied: [lesson-id-1]
+
+sessions:
+  - number: 1
+    timestamp: 2026-09-17T00:00:00Z
+    task_id: dvr-1-1
+    task_title: "Author the condensed voice-rulebook.md under brand/system"
+    status: passed
+    type: deviation
+    file: session-001.md
+    lessons_applied: [enumerate-then-reconcile-for-completeness-contracts]
+  - number: 2
+    timestamp: 2026-09-17T00:00:00Z
+    task_id: dvr-1-2
+    task_title: "Wire voice.yaml + rulebook into product-docs-content.md, skill-implementation.md, and the markdown evaluator"
+    status: passed
+    type: deviation
+    file: session-002.md
+    lessons_applied: [spec-assumption-verification, handoff-runtime-read, enumerate-then-reconcile-for-completeness-contracts]
+  - number: 3
+    timestamp: 2026-09-17T00:00:00Z
+    task_id: dvr-1-review
+    task_title: "Phase 1 review"
+    status: passed
+    type: review-fix
+    file: session-003.md
+    lessons_applied: []
+  - number: 4
+    timestamp: 2026-09-18T00:00:00Z
+    task_id: dvr-2-1
+    task_title: "Fix generate.mjs em-dash format strings, regenerate fragments, add docs-check-field-reference token"
+    status: passed
+    type: standard
+    file: session-004.md
+    lessons_applied: [handoff-runtime-read, schema-generation-invariant, test-failures-never-out-of-scope, fix-all-errors, agent-git-discipline]
+  - number: 5
+    timestamp: 2026-09-18T00:00:00Z
+    task_id: dvr-2-review
+    task_title: "Phase 2 review"
+    status: passed
+    type: review-fix
+    file: session-005.md
+    lessons_applied: []
+  - number: 6
+    timestamp: 2026-09-18T00:00:00Z
+    task_id: dvr-3-1
+    task_title: "Remediate index.mdx + getting-started (3 pages)"
+    status: passed
+    type: deviation
+    file: session-006.md
+    lessons_applied: [enumerate-then-reconcile-for-completeness-contracts, test-failures-never-out-of-scope, handoff-runtime-read, out-of-scope-validation, fix-all-errors]
+  - number: 7
+    timestamp: 2026-09-18T00:00:00Z
+    task_id: dvr-3-2
+    task_title: "Remediate core-concepts (6 pages)"
+    status: passed
+    type: deviation
+    file: session-007.md
+    lessons_applied: [enumerate-then-reconcile-for-completeness-contracts, test-failures-never-out-of-scope, handoff-runtime-read, out-of-scope-validation, fix-all-errors]
+  - number: 8
+    timestamp: 2026-09-18T00:00:00Z
+    task_id: dvr-3-3
+    task_title: "Remediate defining-sections batch A (4 densest pages)"
+    status: passed
+    type: deviation
+    file: session-008.md
+    lessons_applied: [enumerate-then-reconcile-for-completeness-contracts, test-failures-never-out-of-scope, handoff-runtime-read, out-of-scope-validation, fix-all-errors]
+  - number: 9
+    timestamp: 2026-09-18T00:00:00Z
+    task_id: dvr-3-4
+    task_title: "Remediate defining-sections batch B (3 pages, incl. content type to post type)"
+    status: passed
+    type: standard
+    file: session-009.md
+    lessons_applied: [enumerate-then-reconcile-for-completeness-contracts, test-failures-never-out-of-scope, handoff-runtime-read, out-of-scope-validation, fix-all-errors]
+  - number: 10
+    timestamp: 2026-09-18T13:15:00Z
+    task_id: dvr-3-5
+    task_title: "Remediate editing batch (5 pages)"
+    status: passed
+    type: deviation
+    file: session-010.md
+    lessons_applied: [enumerate-then-reconcile-for-completeness-contracts, test-failures-never-out-of-scope, handoff-runtime-read, out-of-scope-validation, fix-all-errors]
+  - number: 11
+    timestamp: 2026-09-18T14:30:00Z
+    task_id: dvr-3-6
+    task_title: "Remediate schema-evolution (4 pages)"
+    status: passed
+    type: standard
+    file: session-011.md
+    lessons_applied: [enumerate-then-reconcile-for-completeness-contracts, test-failures-never-out-of-scope, handoff-runtime-read, out-of-scope-validation, fix-all-errors]
+  - number: 12
+    timestamp: 2026-09-18T14:45:00Z
+    task_id: dvr-3-7
+    task_title: "Remediate reference (5 pages) + changelog"
+    status: passed
+    type: deviation
+    file: session-012.md
+    lessons_applied: [enumerate-then-reconcile-for-completeness-contracts, test-failures-never-out-of-scope, fix-all-errors, out-of-scope-validation]
+  - number: 13
+    timestamp: 2026-09-18T15:15:00Z
+    task_id: dvr-3-review
+    task_title: "Phase 3 review REQUEST_CHANGES remediation (AVL closure + template R1/R2/R3)"
+    status: passed
+    type: review-fix
+    file: session-013.md
+    lessons_applied: []
+  - number: 14
+    timestamp: 2026-09-18T16:30:00Z
+    task_id: dvr-4-1
+    task_title: "Add vitest em-dash + banned-term detection gate across content and generated trees"
+    status: passed
+    type: deviation
+    file: session-014.md
+    lessons_applied: [handoff-runtime-read, test-failures-never-out-of-scope, spec-assumption-verification, enumerate-then-reconcile-for-completeness-contracts]
+  - number: 15
+    timestamp: 2026-09-18T17:30:00Z
+    task_id: dvr-4-review
+    task_title: "Phase 4 review REQUEST_CHANGES remediation (L1 scope widen + L2 shared-read + template R1)"
+    status: passed
+    type: review-fix
+    file: session-015.md
+    lessons_applied: []
+  - number: 16
+    timestamp: 2026-09-18T18:00:00Z
+    task_id: dvr-4-review
+    task_title: "Phase 4 review"
+    status: passed
+    type: review-fix
+    file: session-016.md
+    lessons_applied: []
+  - number: 17
+    timestamp: 2026-09-18T18:30:00Z
+    task_id: dvr-review-full
+    task_title: "Full-spec review"
+    status: passed
+    type: review-fix
+    file: session-017.md
+    lessons_applied: []
+  - number: 18
+    timestamp: 2026-09-18T19:00:00Z
+    task_id: dvr-final
+    task_title: "Spec completion — remove from active, add to completed"
+    status: passed
+    type: standard
+    file: session-018.md
+    lessons_applied: []

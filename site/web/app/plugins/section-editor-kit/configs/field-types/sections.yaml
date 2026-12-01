@@ -1,0 +1,29 @@
+label: Sections
+handle: sections
+icon: layout-list
+description: Section picker field — allows selecting from available content sections.
+category: Layout
+fields:
+  # ── Base properties ───────────────────────────────────────────────
+  - label: Label
+    handle: label
+    type: text
+    validation:
+      - type: required
+        message: Label is required
+
+  - label: Handle
+    handle: handle
+    type: text
+    validation:
+      - type: required
+        message: Handle is required
+
+  # ── Constraint list ───────────────────────────────────────────────
+  # The YAML stores allowed section handles as an array (e.g. [hero, cta]).
+  # ConfigTransformer round-trips this via values.sections. The section-picker
+  # field type lets users pick from the theme's content sections.
+  - label: Sections
+    handle: sections
+    type: section-picker
+    sections: sections

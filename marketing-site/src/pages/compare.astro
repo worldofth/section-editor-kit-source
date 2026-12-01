@@ -1,0 +1,101 @@
+---
+// Compare (/compare) - variant-b reproduction (ms-3-2). Composes the Phase-2
+// elements library under the shared BaseLayout: SiteHeader, a ProseBand
+// intro, the CompareMatrix signature section, a mid-page CtaBand, a
+// page-owned two-up tier chooser, and Footer.
+//
+// Lifted from playground/src/pages/website/pages/compare/designs/variant-b.astro,
+// dropping the static-subset artefacts BaseLayout now owns: the
+// `<!doctype>`/`<head>` shell, the Google-Fonts `@import`, and the
+// `playground.css` import.
+//
+// State-derived copy (gl-4-1): the footer plugin link follows PLUGIN_SOURCE and
+// the tier-chooser card follows PRO_AVAILABLE (src/config/features.ts); the
+// mid-page CtaBand names the GitHub release or WordPress.org by PLUGIN_SOURCE.
+// Both branches live inline so the voice gate scans both. The plugin link goes
+// through pluginDownloadUrl (src/config/urls.ts), never a hardcoded URL.
+//
+// This route's exact path is what lights up SiteHeader's active-route state
+// for the "Compare" nav item (ms-2-3's isCurrentRoute(), exact-match against
+// Astro.url.pathname).
+import BaseLayout from '../layouts/BaseLayout.astro'
+import SiteHeader from '../components/sections/SiteHeader.astro'
+import ProseBand from '../components/sections/ProseBand.astro'
+import CompareMatrix from '../components/sections/CompareMatrix.astro'
+import CtaBand from '../components/sections/CtaBand.astro'
+import Card from '../components/elements/Card.astro'
+import Footer from '../components/sections/Footer.astro'
+import { docsUrl, pluginDownloadUrl } from '../config/urls'
+import { PLUGIN_SOURCE, PRO_AVAILABLE } from '../config/features'
+---
+
+<BaseLayout
+  title="Compare free and paid - Section Editor Kit"
+  description="Every SEK feature, grouped by what it does and marked free or paid, so you can see exactly where the boundary sits and pick the tier that fits."
+  ogImage="/og/compare.png"
+>
+  <SiteHeader />
+
+  <main id="main">
+
+  <!-- 1. INTRO - F3 ProseBand (shared base) -->
+  <section class="section">
+    <div class="mx-auto max-w-6xl px-6">
+      <ProseBand as="h1">
+        <Fragment slot="eyebrow">Free and paid</Fragment>
+        <Fragment slot="statement">SEK's free tier is a complete, usable product. Not a trial.</Fragment>
+        <Fragment slot="support">This page lists every feature, grouped by what it does, and marks each one free or paid, so you can see exactly where the boundary sits and pick the tier that fits, with no sales push. Whichever you choose, the fastest way in is the starter kit.</Fragment>
+      </ProseBand>
+    </div>
+  </section>
+
+  <!-- 2. FEATURE MATRIX - S1 compare signature (extracted).
+       components/sections/CompareMatrix.astro bakes the boundary bar, the five
+       capability groups, the mirrored download headers, its placement, and its
+       own boundary-fill motion; the instance sets only the section band. -->
+  <section class="section background-strip bg-[var(--sek-color-surface-variant)]">
+    <CompareMatrix />
+  </section>
+
+  <!-- 3. PREFER TO TRY FIRST - F2 CtaBand (mid-page secondary). Band shares the
+       darker-cream surface-variant of the matrix above and the chooser below, so
+       the dark brand-anchor card sits directly on the section colour rather than
+       inside a separate lighter zone (no doubled container). -->
+  <section class="section background-strip bg-[var(--sek-color-surface-variant)]">
+    <div class="mx-auto max-w-6xl px-6">
+      <CtaBand>
+        <Fragment slot="framing">Prefer to try first? The starter kit is the fastest way in.</Fragment>
+        <Fragment slot="support">{PLUGIN_SOURCE === 'github' ? 'It has SEK running in a real theme in minutes: download the plugin from the GitHub release, then activate the kit theme. It stays the primary door whichever tier you land on.' : 'It has SEK running in a real theme in minutes: install the plugin from WordPress.org, then activate the kit theme. It stays the primary door whichever tier you land on.'}</Fragment>
+      </CtaBand>
+    </div>
+  </section>
+
+  <!-- 4. WHICH TIER FITS - F4 2-up chooser (shared Card element, inline 2-col grid,
+       page-owned - no entrance motion in source). -->
+  <section class="section background-strip bg-[var(--sek-color-surface-variant)] [--sek-card-surface:var(--sek-color-surface)]">
+    <div class="mx-auto max-w-6xl px-6">
+      <p class="text-[length:var(--sek-font-size-sm)] font-semibold uppercase tracking-[0.18em] text-primary">Which tier fits</p>
+      <h2 class="mt-3 max-w-xl font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-2xl)] font-semibold leading-tight">A prediction, not a pitch.</h2>
+      <div class="mt-8 grid gap-6 md:grid-cols-2">
+        <Card>
+          <Fragment slot="title">Sections, fields, and safe changes</Fragment>
+          <Fragment slot="body">Free is the whole product. Start there. Nothing is held back to unlock later.</Fragment>
+        </Card>
+        <Card>
+          <Fragment slot="title">Shared sections, or changes across pages</Fragment>
+          <Fragment slot="body">{PRO_AVAILABLE ? "Paid adds global sections you define once and place on many pages, and Mass Migration to roll a config change across the pages that use a section." : "Pro is coming soon. It adds global sections you define once and place on many pages, and Mass Migration to roll a config change across the pages that use a section."}</Fragment>
+        </Card>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- 5. DOCS AND EXITS - F1 Footer (shared base); compare projects its exit links -->
+  <Footer>
+    <Fragment slot="links">
+      <a href={docsUrl} class="underline decoration-[var(--sek-color-outline)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:decoration-[var(--sek-color-surface)]">Read the docs</a>
+      <a href={pluginDownloadUrl} class="underline decoration-[var(--sek-color-outline)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:decoration-[var(--sek-color-surface)]">{PLUGIN_SOURCE === 'github' ? 'Get the plugin from GitHub' : 'Get the plugin on wp.org'}</a>
+    </Fragment>
+  </Footer>
+</BaseLayout>

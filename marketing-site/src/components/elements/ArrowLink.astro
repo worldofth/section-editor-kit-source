@@ -1,0 +1,56 @@
+---
+// ArrowLink (shared element). The site's standard "go read / see more" affordance:
+// an inline text link with a trailing arrow-right. Unifies the standalone arrow
+// links that recurred across sections (compare-matrix "docs", mechanism-spine "Read
+// the article", mechanism-grid "How it works") into one element.
+//
+// Lifted from playground/src/components/elements/ArrowLink.astro (E6) verbatim
+// same markup, props, and sanctioned {expr}.
+//
+// COLOUR is currentColor. The link inherits whatever text colour the caller sets via the
+// `class` prop (default `text-primary`); the arrow (Icon, which fills with currentColor)
+// and the hover underline (decoration-current) both follow it, so one element serves every
+// palette - primary, secondary, on-surface-variant, on-* - without a props matrix. Callers
+// pass an accent as a literal Tailwind class (e.g. class="text-secondary"), so the colour
+// still ports as a literal string.
+//
+// UNDERLINE is affordance-on-hover - no rule at rest (the arrow already signals "go"), a
+// currentColor underline revealed on hover (decoration-transparent → decoration-current,
+// underline-offset-4). This canonicalises the three prior treatments (always-underlined /
+// underline-on-hover / colour-shift) to the cleanest one, matching the compare matrix.
+//
+// MOTION on hover: alongside the underline reveal, the trailing arrow slides 4px right on the
+// token 250ms / ease-out - a small directional cue. The slide lives on a wrapper <span> so the
+// Icon keeps its own optical translate-y nudge (no transform clash). The slide uses a NAMED group
+// (group/arrowlink) so it responds only to this link's own hover, never an ancestor .group (e.g. a
+// Card the link sits inside - an unnamed group-hover would fire on card-hover too). Gap is 4px.
+// Under `prefers-reduced-motion: reduce` the slide is dropped entirely: the wrapper carries
+// `motion-reduce:transition-none motion-reduce:duration-0` (no transition) plus
+// `motion-reduce:group-hover/arrowlink:translate-x-0` (no offset), so the arrow stays put
+// and only the underline reveal (a colour change, not movement) marks the hover
+// (ms-review-full H1).
+//
+// SIZE is data - the label reads `--sek-link-text` (default sm) and the arrow (Icon, sized in
+// em) scales with it, so one element serves the small inline links and a larger hero-register
+// link; a caller steps it up with `[--sek-link-text:var(--sek-font-size-md)]`. WEIGHT is baked
+// semibold. Label is content via the default <slot>, wrapped in a <span> so it and the arrow
+// centre on cap-height inside the inline-flex. href is a placeholder - the real destination is
+// wired per instance at production-port time; a caller may pass `href` to preview a real target.
+//
+// STRETCH is an optional opt-in: when a caller passes `stretch`, the anchor grows a
+// transparent `::after` overlay (absolute inset-0) so the WHOLE nearest positioned
+// ancestor becomes the link's hit area - the "stretched link" pattern. This lets a Card
+// (already `relative isolate`) turn its single read-more link into a whole-card
+// anchor without nesting a second <a> (invalid) or swallowing the arrow-slide affordance:
+// hovering anywhere over the card is hovering this link, so the arrow slides and the card
+// lifts as one. It is opt-in because most ArrowLinks are inline and must NOT stretch.
+//
+// SANCTIONED {expr}: like Icon, this shared element steps outside the design-variant static
+// subset - `class` (colour), `href`, and `stretch` are instance data, not design markup; the
+// visual treatment is still literal Tailwind that ports mechanically.
+import Icon from './Icon.astro'
+
+const { class: className = 'text-primary', href = '#', stretch = false } = Astro.props
+const stretchClass = stretch ? " after:absolute after:inset-0 after:z-10 after:content-['']" : ""
+---
+<a href={href} class={`group/arrowlink inline-flex items-center gap-1 text-[length:var(--sek-link-text,var(--sek-font-size-sm))] font-semibold underline decoration-transparent underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:decoration-current ${className}${stretchClass}`}><span><slot /></span><span class="inline-flex transition-transform duration-[250ms] ease-[var(--sek-ease-out)] group-hover/arrowlink:translate-x-[4px] motion-reduce:transition-none motion-reduce:duration-0 motion-reduce:group-hover/arrowlink:translate-x-0"><Icon name="arrow-right" /></span></a>

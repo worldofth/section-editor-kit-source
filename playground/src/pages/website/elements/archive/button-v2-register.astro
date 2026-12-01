@@ -1,0 +1,78 @@
+---
+// DIRECTION CONTRACT — website/button — element variant V2 (in-box, full register)
+// thesis: Realise every register the brand `button` rule already sanctions but the
+//         element does not yet carry — PRIMARY (pill, green), SECONDARY (non-pill 4px
+//         tonal, per "don't pill secondary buttons"), GHOST/TEXT (quiet inline action),
+//         and DESTRUCTIVE (neutral/outline at rest, red only on hover-confirm, per the
+//         rule verbatim). One-primary-per-surface holds: the action cluster pairs one
+//         pill with tonal + ghost support. This is the complete button SYSTEM, strictly
+//         inside brand convention.
+// budget-profile:
+//   color-strategy:          considered
+//   typographic-expression:  restrained
+//   depth-materiality:       considered
+//   motion:                  considered
+//   delight:                 considered
+// variant-basis: in-box
+//
+// Specimen board: the four registers on light + the on-dark cluster. Radius grid honoured
+// — pill for primary only, 4px for secondary/destructive, none for ghost. Destructive is
+// neutral-until-hover-confirm (rule: "sits neutral or outline until hover-confirm"). Inline
+// literal anchors (registers beyond the current pin). Icon = sanctioned {expr} exception.
+// Static subset: plain class="...", real markup, no className / class:list / {expr} / client:*.
+import '../../../../../playground.css'
+import Icon from '../../../../components/elements/Icon.astro'
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <style is:inline>@import url('https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap');</style>
+    <title>Button V2 — full sanctioned register (in-box)</title>
+  </head>
+  <body class="bg-surface text-on-surface text-[length:var(--sek-font-size-md)]">
+    <div class="mx-auto max-w-4xl px-6 py-16">
+      <header class="mb-10">
+        <p class="text-[length:var(--sek-font-size-xs)] font-semibold uppercase tracking-[0.14em] text-[color:var(--sek-color-on-surface-variant)]">Button · Variant 2 · in-box</p>
+        <h1 class="mt-2 font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-3xl)] font-semibold">The full sanctioned register</h1>
+        <p class="mt-2 max-w-2xl text-[length:var(--sek-font-size-sm)] leading-relaxed text-[color:var(--sek-color-on-surface-variant)]">Primary, secondary, ghost, and destructive — every register the brand button rule already licenses, at the radius each is allowed (pill only for primary).</p>
+      </header>
+
+      <section class="mb-8">
+        <p class="mb-4 text-[length:var(--sek-font-size-xs)] font-semibold uppercase tracking-[0.12em] text-[color:var(--sek-color-on-surface-variant)]">Registers · on light</p>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="#" class="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--sek-color-primary)] px-6 py-3 text-[length:var(--sek-font-size-md)] font-semibold text-[color:var(--sek-color-on-primary)] transition-all duration-[250ms] ease-[var(--sek-ease-out)] hover:bg-[var(--sek-color-green-30)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sek-color-primary)]">Get the starter kit</a>
+          <a href="#" class="inline-flex items-center justify-center gap-2 rounded-[4px] bg-[var(--sek-color-primary-container)] px-6 py-3 text-[length:var(--sek-font-size-md)] font-semibold text-[color:var(--sek-color-on-primary-container)] transition-all duration-[250ms] ease-[var(--sek-ease-out)] hover:bg-[var(--sek-color-green-80)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sek-color-primary)]">See how it works</a>
+          <a href="#" class="inline-flex items-center justify-center gap-2 rounded-[4px] px-4 py-3 text-[length:var(--sek-font-size-md)] font-semibold text-[color:var(--sek-color-primary)] transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:bg-[var(--sek-color-primary-container)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sek-color-primary)]">Compare tiers<Icon name="arrow-right" class="inline-block h-[1em] w-[1em] shrink-0" /></a>
+        </div>
+      </section>
+
+      <section class="mb-8">
+        <p class="mb-4 text-[length:var(--sek-font-size-xs)] font-semibold uppercase tracking-[0.12em] text-[color:var(--sek-color-on-surface-variant)]">Destructive · neutral at rest, red on hover-confirm</p>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="#" class="inline-flex items-center justify-center gap-2 rounded-[4px] border border-[var(--sek-color-outline)] px-6 py-3 text-[length:var(--sek-font-size-md)] font-semibold text-[color:var(--sek-color-on-surface)] transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:border-[var(--sek-color-error)] hover:bg-[var(--sek-color-error)] hover:text-[color:var(--sek-color-on-error)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sek-color-error)]">Delete section</a>
+          <span class="text-[length:var(--sek-font-size-sm)] text-[color:var(--sek-color-on-surface-variant)]">↑ hover to see the red confirm state</span>
+        </div>
+      </section>
+
+      <section class="mb-8 rounded-[4px] border border-[var(--sek-color-outline-variant)] px-8 py-8">
+        <p class="mb-4 text-[length:var(--sek-font-size-xs)] font-semibold uppercase tracking-[0.12em] text-[color:var(--sek-color-on-surface-variant)]">Action cluster · one primary per surface</p>
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="#" class="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--sek-color-primary)] px-6 py-3 text-[length:var(--sek-font-size-md)] font-semibold text-[color:var(--sek-color-on-primary)] transition-all duration-[250ms] ease-[var(--sek-ease-out)] hover:bg-[var(--sek-color-green-30)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sek-color-primary)]">Download the starter kit</a>
+          <a href="#" class="inline-flex items-center justify-center gap-2 rounded-[4px] px-4 py-3 text-[length:var(--sek-font-size-md)] font-semibold text-[color:var(--sek-color-primary)] transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:bg-[var(--sek-color-primary-container)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sek-color-primary)]">Read the guide first</a>
+        </div>
+      </section>
+
+      <section class="rounded-[4px] bg-[var(--sek-color-brand-anchor)] px-8 py-10">
+        <p class="mb-4 text-[length:var(--sek-font-size-xs)] font-semibold uppercase tracking-[0.12em] text-[color:var(--sek-color-neutral-variant-60)]">Registers · on dark (lavender primary, ghost on dark)</p>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="#" class="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--sek-color-secondary)] px-6 py-3 text-[length:var(--sek-font-size-md)] font-semibold text-[color:var(--sek-color-on-secondary)] transition-all duration-[250ms] ease-[var(--sek-ease-out)] hover:bg-[var(--sek-color-lavender-30)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sek-color-lavender-80)]">Get the starter kit</a>
+          <a href="#" class="inline-flex items-center justify-center gap-2 rounded-[4px] px-4 py-3 text-[length:var(--sek-font-size-md)] font-semibold text-[color:var(--sek-color-lavender-80)] transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:bg-[var(--sek-color-lavender-20)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sek-color-lavender-80)]">Browse the docs<Icon name="arrow-right" class="inline-block h-[1em] w-[1em] shrink-0" /></a>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

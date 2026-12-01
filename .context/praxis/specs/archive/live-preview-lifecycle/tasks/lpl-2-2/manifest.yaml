@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/refactor.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "generator/prompt.md adapts refactor.md as a frozen-inventory total migration (closest to the ledger-authorised sweep variant): the 8-file list (6 theme blades + 2 e2e fixture blades) is frozen at task creation, kitchen-sink's hardcoded data-section-id is REPLACED by the marker (refactors-replace — the double-emission fix), and the migration must be total across the inventory with a completion grep as the acceptance gate."
+    - "The prompt mandates a runtime read of lpl-2-1's latest generator-result handoff before any edit (handoff-runtime-read): the exact attr shape, the fragments payload extension, and any threading deviations are consumed from the handoff, not from this brief's authoring-time claims."
+    - "evaluator/prompt.md uses the Playwright-Dispatch Variant for the four value-asserting e2e fragment specs — sequential dispatch only (playwright-concurrent-dispatch-shared-docker-race), per-spec --output test-results/<name> dirs, project-name verification against playwright.config.ts, and the changed-value substring sweep adapted to the attribute surface (rg 'data-section-id' across tests/e2e/). The strict cross-engine root-markup parity check activates in this task (lpl-2-1's evaluator recorded the intermediate-state asymmetry)."
+    - "documentation uses the standard variant: frozen file list and a fixed marker shape leave no meaningful latitude."
+    - "Empty context arrays: annotated runtime-read list per the self-contained-prompt convention."

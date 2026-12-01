@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Review prompt adapts phase-review.md by layering two Phase 1-specific appendices after Section 3 and before the Recommendation: Appendix A (Behavioural Smoke Test Verification) and Appendix B (Cross-Source Parity Re-Audit). The three-section spine is preserved verbatim."
+    - "human-decision.md omits the Closure-Phase Sidebar (Phase 1 is not a closure phase and does not contain live-site reproduction work)."
+    - "review-fix.md uses the template generically; the orchestrator passes the human-decision handoff to review-fix at dispatch time per the semantic-drift compensation pattern."
+    - "documentation/prompt.md adapts documentation/review.md to advance current_phase from 1 to 2 on APPROVE."
+    - "Working-directory placeholder substituted with literal /data/projects/wp-component-editor/."

@@ -1,0 +1,22 @@
+# Documentation: srf-3-1 — Convert DocsLinks to array + trait
+
+You are the documentation step for task `srf-3-1` in spec `string-registry-and-php-floor`. Follow the standard documentation flow defined in `.context/praxis/templates/documentation/standard.md`. This prompt notes only the task-specific specifics; the template governs the full procedure.
+
+Spec path: `.context/praxis/specs/string-registry-and-php-floor`. You do not modify source code, run tests, or run any state-changing git command — the orchestrator owns the commit. `cat`/`sed`/`rg` do not satisfy the Read-before-Edit precondition; Read each file with the Read tool before editing it.
+
+## What happened (for grounding the session)
+
+srf-3-1 converted `SEK\DocsLinks` (`site/web/app/plugins/section-editor-kit/includes/DocsLinks.php`) from 15 `public static function`-per-slug into a single `entries()` keyed array behind the shared `SEK\Core\Support\ArrayRegistry` strict getter built in srf-2-1. The 15 keys are retained verbatim (DocsLinks is out of the naming-convention doc's scope — a container swap, not a rename); the one computed entry, `fieldTypeAnchor`, became a closure. Every consumer moved from `DocsLinks::method()` to `DocsLinks::get('method')` / `DocsLinks::get('fieldTypeAnchor', 'map')`: free `AdminPages.php`, free + pro `DocsHelpTabs.php`, `Settings.php`, the 11 docblock references inside `Strings.php`, and the four test files (`DocsLinksTest`, free + pro `DocsHelpTabsTest`, `AdminPagesTest`, `SettingsTest`). This is the pattern-setter for the larger `Strings` reshape in Phases 4–5. Ground the session in `git status` / `git diff --stat`.
+
+## Step specifics
+
+- **Step 1–2 (progress session + index)**: Write `progress/session-{NNN}.md` (next number = `last_session + 1`, from `progress/index.yaml`), then register it in `progress/index.yaml`. `type: standard`. The task's `lessons` array is `[refactors-replace, enumerate-then-reconcile-for-completeness-contracts]` — set `lessons_applied` to both, each with a one-line evidence pointer from the generator/evaluator handoffs (refactors-replace: the 15 old methods removed with no shim; enumerate-then-reconcile: the `rg -nP 'DocsLinks::(?!get\b)\w+\('` sweep 70 → 0, including the 11 Strings.php docblocks). If a universal lesson was visibly load-bearing (e.g. `test-failures-never-out-of-scope` if the gate needed attention), name it too rather than omitting it.
+- **Step 3 (task status + index fields)**: Set `srf-3-1` `status: passed` (or `failed` per `overall_status`). Update `current_phase` to 3 if it is lower. Compute `next_task`: with srf-3-1 done, the next pending task whose dependencies are satisfied is `srf-3-review` (depends on srf-3-1) — set `next_task: srf-3-review`.
+- **Step 3a (Assumption Validation Log audit)**: The spec HAS an Assumption Validation Log (A1–A6). Walk it as a checklist. This task is the first reshape but exercises no rename (A4) or render-coverage (A5) assumption, and the `.pot` byte-identity outcome reinforces rather than closes A1/A6. Most likely this task closes no row — record the explicit "no row closes this task" disposition (which rows you reviewed and why each stays as-is); do NOT skip silently, and do NOT narrate a `spec.md` row edit you did not actually make (run `git diff -- .context/praxis/specs/string-registry-and-php-floor/spec.md` to confirm any claimed edit landed).
+- **Step 3b (deviation meta-counter)**: Only if this task's `deviations` array has `budget_counted: true` entries. If the generator recorded a deviation (e.g. a discovered call site not in the plan's inventory), reflect it in the index `deviation_tracking` counter per the template.
+- **Step 4 (diagrams)**: The task's `diagrams` array is empty and the plan's Diagram Impact section confirms no diagram references DocsLinks — skip.
+- **Step 5 (commit message)**: Use type `refactor` — the deliverable replaces the method-per-value shape with the array+getter shape (`[srf-3-1]: refactor - Convert DocsLinks to keyed array behind ArrayRegistry`). Keep the first line under 72 characters; leave the `Co-Authored-By` line as the literal `{orchestrator will substitute}` placeholder.
+
+## Output
+
+Return the documentation-result handoff per `.context/praxis/templates/handoff/documentation-result.md`, and write a process reflection to `handoffs/process-reflection-documentation.md` per `.context/praxis/templates/handoff/process-reflection.md`.

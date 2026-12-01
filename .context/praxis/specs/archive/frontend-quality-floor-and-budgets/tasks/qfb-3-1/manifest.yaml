@@ -1,0 +1,10 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Evaluator composes the generative-artefact-pipeline-verification.md overlay (Phase T) on top of evaluator/prompt.md, mirroring qfb-1-1/qfb-1-2; INNER_GATE=none so T2 is skipped by contract, and T4 is augmented with a five-axis-budget structural audit plus a value-layer-byte-preservation check (Phase 1 review Recommendation 1's scripted-audit posture applied to the new budget block)."
+    - "Documentation variant is deviation.md rather than standard.md because the generator makes a genuine design decision (the leveled-value vocabulary for the five axes and its grounding in brandWeight) that may diverge from the plan's sketch."
+    - "{working-directory} substituted with the literal /data/projects/wp-component-editor/ in the evaluator prompt."

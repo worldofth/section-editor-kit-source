@@ -1,0 +1,148 @@
+<?php
+// pds-4.5-2 reproduction probes. Runs through the real \SEK\ConfigTransformer and \SEK\ConfigFormHandler.
+$GLOBALS['T'] = new \SEK\ConfigTransformer();
+function j($v) { return json_encode($v, JSON_UNESCAPED_SLASHES); }
+function strip_ids($v) {
+    if (!is_array($v)) return $v;
+    $out = [];
+    foreach ($v as $k => $x) { if ($k === '_id' || $k === 'id') { $out[$k] = '<gen>'; continue; } $out[$k] = strip_ids($x); }
+    return $out;
+}
+function sortk($v) { if (!is_array($v)) return $v; $v = array_map('sortk', $v); if (!array_is_list($v)) ksort($v); return $v; }
+function leaks($v, $path = '') {
+    // editor-only names anywhere in a written config
+    $bad = ['_id','id','__kind','lostValues','values','$sekWrapper','_filePath','_inline','showWhenField','showWhenValue','adornmentPreIcon','adornmentPreText','adornmentPostIcon','adornmentPostText','minLengthValue','maxLengthValue','childrenSections','sectionHandle'];
+    $found = [];
+    if (!is_array($v)) return $found;
+    foreach ($v as $k => $x) {
+        if (is_string($k) && (in_array($k, $bad, true) || str_contains($k, '.'))) $found[] = "$path/$k";
+        $found = array_merge($found, leaks($x, "$path/$k"));
+    }
+    return $found;
+}
+$T = $GLOBALS['T'];
+$sec = fn(array $fields) => ['label' => 'S', 'handle' => 's', 'fields' => $fields];
+
+echo "--- P1 load top-level field\n";
+$e = $T->configToEditor($sec([['label' => 'A', 'handle' => 'a', 'type' => 'text', 'x_note' => 'keep']]));
+echo j(strip_ids($e['content'][0])), "\n";
+
+echo "--- P2 load nested repeater field\n";
+$e = $T->configToEditor($sec([['label' => 'R', 'type' => 'repeater', 'handle' => 'r', 'fields' => [['label' => 'T', 'handle' => 't', 'type' => 'text', 'x_inner' => 'keep']]]]));
+echo j(strip_ids($e['content'][0]['values']['fields'][0])), "\n";
+
+echo "--- P3 load tabs > tab > field\n";
+$tabsCfg = $sec([['label' => 'Tb', 'handle' => 'tb', 'type' => 'tabs', 'fields' => [['label' => 'One', 'handle' => 'one', 'type' => 'tab', 'fields' => [['label' => 'D', 'handle' => 'd', 'type' => 'text', 'x_deep' => 'keep']]]]]]);
+$e = $T->configToEditor($tabsCfg);
+echo j(strip_ids($e['content'][0]['values']['fields'][0]['values']['fields'][0])), "\n";
+
+echo "--- P4 load children inline section field\n";
+$childCfg = $sec([['label' => 'C', 'handle' => 'c', 'type' => 'children', 'sections' => [['label' => 'Card', 'handle' => 'card', 'fields' => [['label' => 'H', 'handle' => 'h', 'type' => 'text', 'x_child' => 'keep']]]]]]);
+$e = $T->configToEditor($childCfg);
+echo j(strip_ids($e['content'][0]['values']['childrenSections'][0]['values']['fields'][0])), "\n";
+
+$entry = ['id' => 'e1', 'handle' => 'text', 'values' => ['label' => 'A', 'handle' => 'a'], 'lostValues' => ['x_note' => 'keep', 'x_map' => ['owner' => 'tom', 'tags' => ['a', 'b']]]];
+echo "--- S1 save wrapped top-level field entry lostValues\n";
+$w = $T->editorToConfig(['$sekWrapper' => true, 'values' => ['label' => 'S', 'handle' => 's', 'content' => [$entry]], 'lostValues' => ['x_top' => 1]]);
+echo j($w['fields']), "\n";
+echo "--- S2 save flat top-level field entry lostValues\n";
+$w = $T->editorToConfig(['label' => 'S', 'handle' => 's', 'content' => [$entry]]);
+echo j($w['fields']), "\n";
+
+echo "--- S3 save flat unmounted (configToEditor output as-is), every depth\n";
+$all = $sec([
+    ['label' => 'A', 'handle' => 'a', 'type' => 'text', 'x_note' => 'keep'],
+    ['label' => 'R', 'type' => 'repeater', 'handle' => 'r', 'fields' => [['label' => 'T', 'handle' => 't', 'type' => 'text', 'x_inner' => 'keep']]],
+    $tabsCfg['fields'][0],
+    $childCfg['fields'][0],
+]);
+$w = $T->editorToConfig($T->configToEditor($all));
+echo 'equal=', (sortk($w) === sortk($all) ? 'yes' : 'no'), ' ', j($w['fields']), "\n";
+
+echo "--- S4 save nested entries carrying lostValues (wrapped and flat)\n";
+$nestedEntry = fn($lv) => ['id' => 'n', 'handle' => 'text', 'values' => ['label' => 'T', 'handle' => 't'], 'lostValues' => $lv];
+$content = [
+    ['id' => 'r', 'handle' => 'repeater', 'values' => ['label' => 'R', 'handle' => 'r', 'fields' => [$nestedEntry(['x_inner' => 'keep'])]]],
+    ['id' => 'tb', 'handle' => 'tabs', 'values' => ['label' => 'Tb', 'handle' => 'tb', 'fields' => [
+        ['id' => 'one', 'handle' => 'tab', 'values' => ['label' => 'One', 'handle' => 'one', 'fields' => [$nestedEntry(['x_deep' => 'keep'])]]],
+    ]]],
+    ['id' => 'c', 'handle' => 'children', 'values' => ['label' => 'C', 'handle' => 'c', 'childrenSections' => [
+        ['_id' => 'cs', 'handle' => 'child-section', 'values' => ['label' => 'Card', 'handle' => 'card', 'category' => '', 'description' => '', 'fields' => [$nestedEntry(['x_child' => 'keep'])]], 'lostValues' => ['_inline' => true]],
+    ]]],
+];
+$wW = $T->editorToConfig(['$sekWrapper' => true, 'values' => ['label' => 'S', 'handle' => 's', 'content' => $content], 'lostValues' => ['x_top' => 1]]);
+$wF = $T->editorToConfig(['label' => 'S', 'handle' => 's', 'content' => $content]);
+echo 'wrapped ', j($wW['fields']), "\n";
+echo 'flat    ', j($wF['fields']), "\n";
+
+echo "--- L1 editor-only values never leak (every depth, both shapes)\n";
+$noisy = fn($h) => ['id' => 'x' . $h, 'handle' => 'number', 'values' => [
+    'label' => 'N', 'handle' => $h, 'description' => '', 'showWhenField' => '', 'showWhenValue' => '',
+    'validation' => [['_id' => 'v1', 'type' => 'minLength', 'message' => 'm', 'minLengthValue' => 3, 'maxLengthValue' => '']],
+    'adornment' => ['__kind' => 'tabs', 'pre' => ['adornmentPreIcon' => '', 'adornmentPreText' => ''], 'post' => ['adornmentPostIcon' => '', 'adornmentPostText' => '']],
+    'triggersPreviewRefresh' => '', 'min' => '', 'max' => '5', 'step' => '',
+]];
+$lcontent = [$noisy('n1'), ['id' => 'r', 'handle' => 'repeater', 'values' => ['label' => 'R', 'handle' => 'r', 'maxEntries' => '', 'minEntries' => '', 'collapsible' => '', 'showWhenField' => '', 'showWhenValue' => '', 'fields' => [$noisy('n2')]]]];
+foreach (['wrapped' => ['$sekWrapper' => true, 'values' => ['label' => 'S', 'handle' => 's', 'content' => $lcontent], 'lostValues' => ['x_top' => 1]], 'flat' => ['label' => 'S', 'handle' => 's', 'content' => $lcontent]] as $shape => $payload) {
+    $w = $T->editorToConfig($payload);
+    echo "$shape leaks=", j(leaks($w)), ' ', j($w['fields']), "\n";
+}
+
+echo "--- L2 form handles orphaned into an entry's lostValues (wrapped)\n";
+$l2 = ['id' => 'l2', 'handle' => 'text', 'values' => ['label' => 'A', 'handle' => 'a', 'adornment' => ['__kind' => 'tabs', 'pre' => ['adornmentPreIcon' => '', 'adornmentPreText' => ''], 'post' => ['adornmentPostIcon' => '', 'adornmentPostText' => '']]],
+    'lostValues' => ['adornment.pre.adornmentPreIcon' => 'star', 'adornment.extra.foo' => 'bar', 'min' => '3', 'placeholder' => 'p', '_id' => 'z', '__kind' => 'tabs', '_inline' => true, 'x_keep' => 'yes']];
+$w = $T->editorToConfig(['$sekWrapper' => true, 'values' => ['label' => 'S', 'handle' => 's', 'content' => [$l2]], 'lostValues' => ['x_top' => 1]]);
+echo 'leaks=', j(leaks($w)), ' ', j($w['fields']), "\n";
+
+echo "--- PREC orphan named like a transformed key\n";
+$p = ['id' => 'p', 'handle' => 'text', 'values' => ['label' => 'New', 'handle' => 'a'], 'lostValues' => ['label' => 'stale', 'type' => 'number', 'handle' => 'old']];
+$w = $T->editorToConfig(['label' => 'S', 'handle' => 's', 'content' => [$p]]);
+echo j($w['fields']), "\n";
+
+echo "--- SUB sub-object unknown keys (unmounted round trip)\n";
+$subs = [
+    'options'    => ['label' => 'N', 'handle' => 'n', 'type' => 'number', 'options' => ['min' => 1, 'x_opt' => 'keep']],
+    'validation' => ['label' => 'V', 'handle' => 'v', 'type' => 'text', 'validation' => [['type' => 'required', 'x_rule' => 'keep']]],
+    'showWhen'   => ['label' => 'W', 'handle' => 'w', 'type' => 'text', 'showWhen' => ['field' => 'f', 'value' => 'v', 'x_sw' => 'keep']],
+    'adornment'  => ['label' => 'D', 'handle' => 'd', 'type' => 'text', 'adornment' => ['pre' => ['icon' => 'i', 'x_adorn' => 'keep']]],
+    'inline'     => ['label' => 'C', 'handle' => 'c', 'type' => 'children', 'sections' => [['label' => 'Card', 'handle' => 'card', 'x_sect' => 'keep', 'fields' => [['label' => 'H', 'handle' => 'h', 'type' => 'text']]]]],
+];
+foreach ($subs as $name => $f) {
+    $w = $T->editorToConfig($T->configToEditor($sec([$f])));
+    echo "$name: in=", j($f), "\n        out=", j($w['fields'][0]), "\n";
+}
+
+echo "--- X1 shortcode placeholder (schema-valid ShortcodeField key; form handle)\n";
+$sc = ['label' => 'SC', 'handle' => 'sc', 'type' => 'shortcode', 'placeholder' => 'Pick one'];
+$e = $T->configToEditor($sec([$sc]));
+echo 'load=', j(strip_ids($e['content'][0])), "\n";
+$w = $T->editorToConfig(['label' => 'S', 'handle' => 's', 'content' => [['id' => 'q', 'handle' => 'shortcode', 'values' => ['label' => 'SC', 'handle' => 'sc', 'placeholder' => 'Typed in the editor']]]]);
+echo 'save(values.placeholder)=', j($w['fields']), "\n";
+
+echo "--- X2 keys a type's form has no input for, as reconcile leaves them (tabs description, hidden showWhen)\n";
+$x2 = [
+    ['id' => 'tb', 'handle' => 'tabs', 'values' => ['label' => 'Tb', 'handle' => 'tb', 'showTitle' => '', 'fields' => []], 'lostValues' => ['description' => 'Tabs help']],
+    ['id' => 'hd', 'handle' => 'hidden', 'values' => ['label' => 'H', 'handle' => 'h', 'description' => '', 'value' => 'v'], 'lostValues' => ['showWhenField' => 'mode', 'showWhenValue' => 'on', 'triggersPreviewRefresh' => 'true']],
+];
+$w = $T->editorToConfig(['label' => 'S', 'handle' => 's', 'content' => $x2]);
+echo j($w['fields']), "\n";
+
+echo "--- R1 corpus round trip\n";
+$root = '/var/www/html/web/app';
+$files = array_merge(
+    glob("$root/themes/sage/resources/views/blocks/*.yaml"),
+    glob("$root/themes/starterkit/resources/views/blocks/*.yaml"),
+    glob("$root/themes/starterkit-classic/blocks/*.yaml"),
+    glob("$root/plugins/section-editor-kit/starter/sections/*.yaml"),
+);
+$pt = array_merge(glob("$root/themes/*/config/post-types/*.yaml"), glob("$root/plugins/section-editor-kit/starter/post-types/*.yaml"));
+$eq = 0; $df = []; $loose = 0;
+foreach ([['section', $files], ['content-type', $pt]] as [$type, $list]) {
+    foreach ($list as $f) {
+        $y = \Symfony\Component\Yaml\Yaml::parseFile($f);
+        $w = $T->editorToConfig($T->configToEditor($y, $type), $type);
+        if (sortk($w) === sortk($y)) $eq++; else $df[] = str_replace($root . '/', '', $f);
+        if ($w == $y) $loose++;
+    }
+}
+echo 'files=', count($files) + count($pt), " strict_equal=$eq loose_equal=$loose differ=", j($df), "\n";

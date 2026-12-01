@@ -1,0 +1,7 @@
+/node_modules
+/vendor
+/public/*
+!/public/.gitkeep
+!/public/icons/
+.env
+npm-debug.log

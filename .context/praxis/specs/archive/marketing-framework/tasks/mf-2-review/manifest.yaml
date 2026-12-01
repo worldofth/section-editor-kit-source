@@ -1,0 +1,15 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Review prompt layers Phase-2 focus areas into Section 1 and two appendices (Appendix A schema-parity re-run against init SKILL Files 1/2/5/6; Appendix B lens-reconciliation audit) after Section 3 — the spine, pre-spine headers, and severity scheme are the base template's and are not restated; spine verified against the canonical template at authoring time, not against the Phase 1 precedent"
+    - "Validation Results adapted: N/A for the product npm/PHP suite (markdown-only phase, validations [] per plan); the parity/lens re-runs are the mechanical verification surface"
+    - "human-decision.md near-verbatim from template; three gates intact; presenter note routes appendix findings into Decision 1 with provenance"
+    - "review-fix.md minimal adaptation; lead section carries the semantic-drift compensation (scoping already decided in the human-decision handoff — honour verbatim, never re-ask)"
+    - "review-fix declares dynamic handoffs: all (phase-review fix, 2026-07-20) — a deliberate departure from the template's historical from:review convention, so the human-decision handoff reaches review-fix mechanically per the task-folder schema rather than via an out-of-band orchestrator instruction; the schema's 'all' passes every completed prior-step handoff (review + human-decision)"
+    - "documentation adapts the review.md variant with Phase-2 boundary mechanics: on pass, current_phase advances to 3 and next_task computes to mf-3-1"
+    - "human-decision step carries no model field — it runs in the orchestrator's main conversation thread"

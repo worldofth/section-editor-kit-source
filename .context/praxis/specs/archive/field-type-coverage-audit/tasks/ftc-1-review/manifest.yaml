@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Review prompt adapts phase-review.md by layering one Phase 1-specific appendix after Section 3 and before the final Recommendation: Appendix A (Coverage Table Reality-Audit) — independently re-walks every row's cells against the source-of-truth files the table cites, with a load-bearing focus on the misplacement-annotation count (11 'should be pro' hits expected) and the global-section gap (1 'missing' hit expected). The three-section spine (Code Findings / Lesson Recommendations / Template Catalogue Recommendations) is preserved verbatim and each is equally prominent."
+    - "human-decision.md omits the Closure-Phase Sidebar (Phase 1 is not a closure phase; there is no live-site agent-browser verification deferral to resolve). The three decision gates (code findings, lessons, template catalogue) survive intact; Appendix A feeds Decision 1 with the load-bearing coverage-table reality-audit."
+    - "review-fix.md uses the template generically; the orchestrator passes the human-decision handoff at dispatch time per the semantic-drift compensation pattern documented in the create-next-tasks skill. Phase 1 review-fix scope is bounded: likely findings are (a) a row's cell value contradicting its source-of-truth (annotation correction), (b) a missing 'should be pro' annotation on one or more of the 11 misplaced handles, (c) a frontmatter shape drift from the canonical pattern, (d) a missing or stale legend / 'Known gaps' section. Inline fixes are the default; no task creation expected."
+    - "documentation/prompt.md adapts documentation/review.md to advance current_phase from 1 to 2 on APPROVE and to set next_task to ftc-2-1 (Phase 2 authors the prevention diagram, which depends on ftc-1-1's coverage table). On BLOCK, current_phase stays at 1 and ftc-1-1's status is reverted to failed with the blocking finding cited."
+    - "Working-directory placeholder substituted with literal /data/projects/wp-component-editor/."

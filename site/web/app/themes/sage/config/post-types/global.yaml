@@ -1,0 +1,11 @@
+fields:
+  - label: Section Content
+    handle: content
+    type: sections
+    sections:
+      - hero
+      - cta-1
+      - cta
+      - header-5
+      - content-22
+      - feature-layout-3

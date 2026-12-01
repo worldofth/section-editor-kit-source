@@ -1,0 +1,10 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/audit.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator uses generator/audit.md as the pure-audit shape (deliverable IS a markdown findings document; no-fix discipline default). The prompt extends this with a small-fix exception (< 30min, < 5 files) for cases where diagnosis converges on a clearly-bounded fix; the exception is opt-in and gated by deliverable-first ordering."
+    - "Evaluator uses prompt-markdown-only.md as the starting point because the primary deliverable is markdown. Phase 1 mechanical checks run only if the generator chose the small-fix path; otherwise marked not-applicable. Phase 2 dispatches Chain 4.3 (or kitchen-sink subset that exercises SectionEditor mount) to confirm the warning's pre-fix presence or post-fix absence."
+    - "Added static context file generator/m2-finding-and-investigation-runbook.md quoting M2 finding verbatim, listing the four candidate warn sites in src/main.tsx (hiddenInput/rootElement, configScript, cmsScript, field-types), naming the forbidden silent-guard resolutions, and providing the audit deliverable structure."

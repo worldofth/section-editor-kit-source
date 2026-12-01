@@ -1,0 +1,23 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md is a spine-preserving overlay on phase-review.md (same shape as pds-3/4/5-review): the three-section spine and output scaffold are deferred to the base template. Phase-6 focus areas: the domain swap with an independent link re-curl; release:free and the harness re-run; what was released (svn export or HTTPS fallback of tags/1.2.0 and trunk diffed against a fresh build, Stable tag, assets/, Contributors); the runbook against what pds-6-3 recorded; reviewer emails mapped to reply-only items or passed siblings, siblings reviewed as code; the starter-kit ZIP; regression surface; the release-pipeline diagram; AVL A1/A3/A5/A7 terminal; two earlier-phase items re-checked now the plugin is public (the docs `sek` CLI fix from pds-4-review L3 as a regression check; the Bedrock notice in screenshots 2 and 4, accepted at pds-4-3 gate 1, re-confirmed)."
+    - "One appendix after Section 3: A — Submission and Release Acceptance Closure (AC 2 docs clause, AC 7, Success Criteria lines, the Phase 6 goal, and the 'Full-spec review before submission' trigger recorded as OVERRIDDEN by the maker's pds-5-review sign-off)."
+    - "Decided scope listed: pds-6-1's domains gate and the pds-6-2 dependency; the runbook location and sourcing rule; pds-6-3's re-presented gate, progress decision, inserted siblings via create-next-tasks, maker-run SVN and the narrow commit exception; full-spec review last; urls.ts WP_ORG_URL and docs-site content out of scope."
+    - "Coordination notes listed from the register at authoring time (Step 3r rule): 18 open notes in session-032.md:107-124 (11 addressed to Phase 6 incl. inbound ms-6-2, 7 to pds-review-full); phrased record-as-found; the marketing-site register's [ms-6-2] copy included."
+    - "Sign-off points: runbook corrections; re-confirming the accepted screenshots now public (6.5 retake route); readiness for the full-spec review (hold → 6.5 phase that pds-review-full depends on), carrying the recorded pds-review-full dependency gap."
+    - "human-decision.md keeps the three-gate structure, asks inline, with the routing rule that file-changing or task-creating sign-off answers make Decision 1 REQUEST_CHANGES; review-fix.md never runs svn and states that post-listing code fixes reach users only through the maker's next release (runbook Block I (Later releases))."
+    - "Documentation: documentation/review.md; on pass current_phase → 999 and next_task recomputed (expect pds-review-full), or 6.5 if review-fix created a phase."
+    - "Models: review=opus, human-decision=(main thread), review-fix=opus, documentation=sonnet (register work rule). Validations [] (review convention)."
+    - "Post-review (fix all): blocks cited by fixed letter + name and their headings checked intact (H1); submission-result machine-readable lines used for listing_url, slug and submitted_sha256 (M3); curl -g for the plugins API (M4); the two carry-forwards reframed as a regression check and a re-confirmation, since both were already handled at Phase 4 (M8); [pds-6-3] narrow-exception commits are in-pipeline; the Section 2/3 considerations moved above the appendix (L14); fresh ZIP sha256 compared with submitted_sha256 (L15); the pds-review-full dependency gap (no pds-2.5-review, no pds-6-3* sibling) carried in the readiness sign-off (L17)."
+    - "Second post-review (fix all): H2/I2 commit sub-blocks and cd <SVN_WC> SVN parts propagated into the review and review-fix runbook checks (pass-2 N-M2/N-M3)."
+    - "Third post-review (fix all): absolute monorepo paths in SVN parts, the narrow Block-E-only pattern and the rc gate-logging shape added to the runbook checks (P-M1, P-M2, P-L1); pds-6-1's rule (e) resume override and its [pds-6-1] escalation-record commits listed as decided scope (P-L2); this record added (P-L3)."
+    - "Fourth post-review (fix all): the review's runbook checks now name the placeholder-substituted bash -n, no mid-block cd outside a subshell, the rc gate shape and the Block-E-only pattern explicitly, matching this manifest's third-pass record (Q-M1, Q-L1, Q-L2); review-fix's bash -n likewise."
+    - "Fifth post-review: review-fix's runbook contract includes the no-mid-block-cd (subshell) rule (R-L2)."
+    - "Eighth post-review: the diagram check expects only Blocks H and H2 solid, with I and I2 dashed (U-L1)."
+    - "Tenth post-review: the readme-link check accepts a corrected path named by a pds-6-1 decision (W-L1)."

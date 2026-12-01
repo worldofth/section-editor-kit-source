@@ -1,0 +1,9 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator prompt adapted for mixed PHP+React task — PHP hidden input emission plus React path input sync"
+    - "Evaluator includes browser scenarios for file rename round-trip verification"

@@ -1,0 +1,153 @@
+spec: praxis-v3
+total_sessions: 21
+last_session: 21
+
+sessions:
+  - number: 1
+    task: pv3-1-1
+    status: passed
+    date: 2026-04-02
+    file: session-001.md
+  - number: 2
+    task: pv3-1-review
+    status: passed
+    date: 2026-04-02
+    type: review
+    file: phase-1-review.md
+  - number: 3
+    task: pv3-2-1
+    status: passed
+    date: 2026-04-02
+    type: standard
+    file: session-003.md
+    lessons_applied: []
+  - number: 4
+    task: pv3-2-2
+    status: passed
+    date: 2026-04-02
+    type: standard
+    file: session-004.md
+    lessons_applied: []
+  - number: 5
+    task: pv3-2-3
+    status: passed
+    date: 2026-04-02
+    type: standard
+    file: session-005.md
+    lessons_applied: []
+  - number: 6
+    task: pv3-2-review
+    status: passed
+    date: 2026-04-02
+    type: review-fix
+    file: phase-2-review.md
+  - number: 7
+    task: pv3-3-1
+    status: passed
+    date: 2026-04-02
+    type: standard
+    file: session-007.md
+    lessons_applied: []
+  - number: 8
+    task: pv3-3-review
+    status: passed
+    date: 2026-04-02
+    type: review
+    file: phase-3-review.md
+  - number: 9
+    task: pv3-4-1
+    status: passed
+    date: 2026-04-02
+    type: standard
+    file: session-009.md
+    lessons_applied: [refactors-replace]
+  - number: 10
+    task: pv3-4-review
+    status: passed
+    date: 2026-04-02
+    type: review-fix
+    file: session-010.md
+  - number: 11
+    task: pv3-5-1
+    status: passed
+    date: 2026-04-02
+    type: standard
+    file: session-011.md
+    lessons_applied: [refactors-replace]
+  - number: 12
+    task: pv3-5-2
+    status: passed
+    date: 2026-04-02
+    type: standard
+    file: session-012.md
+    lessons_applied: []
+  - number: 13
+    task: pv3-5-3
+    status: passed
+    date: 2026-04-02
+    type: standard
+    file: session-013.md
+    lessons_applied: []
+  - number: 14
+    task: pv3-5-review
+    status: passed
+    date: 2026-04-02
+    type: review
+    file: session-014.md
+  - number: 15
+    task: pv3-6-1
+    task_title: Build updated praxis diagrams
+    status: passed
+    date: 2026-04-02
+    type: standard
+    file: session-015.md
+    lessons_applied: [diagrams-during-planning]
+  - number: 16
+    task: pv3-6-review
+    task_title: Phase 6 review — Diagrams
+    status: passed
+    date: 2026-04-02
+    type: review-fix
+    file: session-016.md
+  - number: 17
+    task: pv3-7-1
+    task_title: Pre-cutover verification
+    status: passed
+    date: 2026-04-02
+    type: standard
+    file: session-017.md
+    lessons_applied: []
+  - number: 18
+    task: pv3-7-2
+    task_title: Execute cutover ceremony
+    status: passed
+    date: 2026-04-02
+    type: standard
+    file: session-018.md
+    lessons_applied: []
+  - number: 19
+    task: pv3-7-review
+    task_title: Phase 7 review — Cutover
+    status: passed
+    date: 2026-04-02
+    type: review
+    file: session-019.md
+    lessons_applied: []
+
+  - number: 20
+    task: pv3-review-full
+    task_title: Full-spec review fix — rename coding/ to generator/
+    status: passed
+    date: 2026-04-02
+    type: review-fix
+    file: session-020.md
+    lessons_applied: []
+
+  - number: 21
+    task: pv3-8-1
+    task_title: Close praxis-v3 spec — move to completed
+    status: passed
+    date: 2026-04-02
+    type: standard
+    file: session-021.md
+    lessons_applied: []

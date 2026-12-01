@@ -1,0 +1,105 @@
+---
+// Section exploration — mechanism-spine VARIANT C ("Bold stations").
+// Same branching-spine concept, same green origin/terminal bookends, same copy and line-stop as the
+// base — diverges on the MARKER and CARD: solid lavender (secondary) badges with white numerals, and
+// crisp ELEVATED light cards (bg-surface + border + shadow-lg) that float off the field. Higher
+// contrast and depth than the base's soft warm treatment. Served at
+//   http://localhost:5173/website/sections/mechanism-spine/variant-c.html
+// Static subset: plain class="...", real markup, no className/class:list/{expr}/client:*.
+import '../../../../../../playground.css'
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <style is:inline>@import url('https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap');</style>
+    <title>mechanism spine — variant C (bold stations)</title>
+  </head>
+  <body class="bg-surface text-on-surface text-[length:var(--sek-font-size-md)]">
+    <section>
+      <div class="mx-auto max-w-4xl px-6 pb-24 pt-4">
+        <div class="border-l-2 border-[var(--sek-color-brand-anchor)] pl-10">
+          <!-- origin bookend (shared across spine variants) -->
+          <div class="sek-in relative">
+            <span class="absolute -left-[3.625rem] top-0 flex h-9 w-9 items-center justify-center rounded-full bg-primary shadow-md ring-4 ring-[var(--sek-color-surface)]"><span class="h-2.5 w-2.5 rounded-full bg-[var(--sek-color-on-primary)]"></span></span>
+            <p class="text-[length:var(--sek-font-size-sm)] font-semibold uppercase tracking-[0.18em] text-primary">One decision</p>
+            <p class="mt-2 max-w-xl font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-lg)] font-medium leading-snug">Four properties follow from that one decision, and each protects a section's meaning across a handover.</p>
+          </div>
+          <ol class="mt-8 space-y-8">
+            <li class="sek-in sek-d1 relative">
+              <span class="absolute -left-[3.75rem] top-6 flex h-10 w-10 items-center justify-center rounded-full bg-[var(--sek-color-secondary)] text-[length:var(--sek-font-size-md)] font-semibold text-[color:var(--sek-color-on-secondary)] shadow-md ring-4 ring-[var(--sek-color-surface)]">01</span>
+              <div class="rounded-[4px] border border-[var(--sek-color-outline-variant)] bg-surface p-7 shadow-lg">
+                <h2 class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-xl)] font-semibold tracking-tight">Co-located config</h2>
+                <p class="mt-3 text-[length:var(--sek-font-size-md)] leading-relaxed text-[color:var(--sek-color-on-surface-variant)]">A section is a YAML file plus a Blade template, living side by side in your theme. The config declares the fields; the template renders them. Everything about what a section is and how it looks sits in one place you can open and reason about, instead of tracing it across four systems.</p>
+                <a href="#" class="mt-4 inline-block text-[length:var(--sek-font-size-sm)] font-semibold text-secondary underline decoration-[var(--sek-color-lavender-80)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:decoration-secondary">Read the article &rarr;</a>
+              </div>
+            </li>
+            <li class="sek-in sek-d2 relative">
+              <span class="absolute -left-[3.75rem] top-6 flex h-10 w-10 items-center justify-center rounded-full bg-[var(--sek-color-secondary)] text-[length:var(--sek-font-size-md)] font-semibold text-[color:var(--sek-color-on-secondary)] shadow-md ring-4 ring-[var(--sek-color-surface)]">02</span>
+              <div class="rounded-[4px] border border-[var(--sek-color-outline-variant)] bg-surface p-7 shadow-lg">
+                <h2 class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-xl)] font-semibold tracking-tight">Source of truth in version control</h2>
+                <p class="mt-3 text-[length:var(--sek-font-size-md)] leading-relaxed text-[color:var(--sek-color-on-surface-variant)]">Because the config is a file, it lives in git: reviewable in a pull request, diffable across changes, portable to another site by copying the files. The database holds the content an editor entered; the config holds the definition, and the definition is the source of truth, not a copy that drifts.</p>
+                <a href="#" class="mt-4 inline-block text-[length:var(--sek-font-size-sm)] font-semibold text-secondary underline decoration-[var(--sek-color-lavender-80)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:decoration-secondary">Read the article &rarr;</a>
+              </div>
+            </li>
+            <li class="sek-in sek-d3 relative">
+              <span class="absolute -left-[3.75rem] top-6 flex h-10 w-10 items-center justify-center rounded-full bg-[var(--sek-color-secondary)] text-[length:var(--sek-font-size-md)] font-semibold text-[color:var(--sek-color-on-secondary)] shadow-md ring-4 ring-[var(--sek-color-surface)]">03</span>
+              <div class="rounded-[4px] border border-[var(--sek-color-outline-variant)] bg-surface p-7 shadow-lg">
+                <h2 class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-xl)] font-semibold tracking-tight">Schema-evolution safety</h2>
+                <p class="mt-3 text-[length:var(--sek-font-size-md)] leading-relaxed text-[color:var(--sek-color-on-surface-variant)]">Configs change. When you rename a field, remove one, or add another, reconciliation re-shapes the saved data to match the new config the next time the editor opens the page: missing fields get defaults, removed fields move to Inactive Fields (lost values, recoverable), renamed sections run their migration rules. A config change never breaks a saved page.</p>
+                <a href="#" class="mt-4 inline-block text-[length:var(--sek-font-size-sm)] font-semibold text-secondary underline decoration-[var(--sek-color-lavender-80)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:decoration-secondary">Read the article &rarr;</a>
+              </div>
+            </li>
+            <li class="sek-in sek-d4 relative">
+              <span class="absolute -left-[3.75rem] top-6 flex h-10 w-10 items-center justify-center rounded-full bg-[var(--sek-color-secondary)] text-[length:var(--sek-font-size-md)] font-semibold text-[color:var(--sek-color-on-secondary)] shadow-md ring-4 ring-[var(--sek-color-surface)]">04</span>
+              <div class="rounded-[4px] border border-[var(--sek-color-outline-variant)] bg-surface p-7 shadow-lg">
+                <h2 class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-xl)] font-semibold tracking-tight">Data and frontend separation</h2>
+                <p class="mt-3 text-[length:var(--sek-font-size-md)] leading-relaxed text-[color:var(--sek-color-on-surface-variant)]">The data an editor enters and the template that renders it are separate concerns. Change the template and the content is untouched; change the content and the template is untouched. That separation lets a dev restyle a section without disturbing an editor's work, and an editor edit without risking the build.</p>
+                <a href="#" class="mt-4 inline-block text-[length:var(--sek-font-size-sm)] font-semibold text-secondary underline decoration-[var(--sek-color-lavender-80)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:decoration-secondary">Read the article &rarr;</a>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <!-- terminal bookend: line stops at the payoff node -->
+        <div class="sek-in sek-d5 relative pl-10 pt-8">
+          <span class="absolute left-0 top-0 h-[3.75rem] w-0.5 bg-[var(--sek-color-brand-anchor)]"></span>
+          <span class="absolute left-0 top-[3.75rem] flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-primary text-[color:var(--sek-color-on-primary)] shadow-md ring-4 ring-[var(--sek-color-surface)]"><span class="text-[length:var(--sek-font-size-lg)] font-semibold leading-none">&uarr;</span></span>
+          <div class="rounded-[4px] border border-[var(--sek-color-primary)] bg-[var(--sek-color-primary-container)] p-8 shadow-lg">
+            <p class="text-[length:var(--sek-font-size-sm)] font-semibold uppercase tracking-[0.18em] text-[color:var(--sek-color-on-primary-container)]">The payoff</p>
+            <h2 class="mt-3 max-w-2xl font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-2xl)] font-semibold tracking-tight text-[color:var(--sek-color-on-primary-container)]">Value preserved upward</h2>
+            <p class="mt-4 max-w-2xl text-[length:var(--sek-font-size-md)] leading-relaxed text-[color:var(--sek-color-on-primary-container)]">Put the four together and a section carries its own meaning forward. The value your discovery and design work created &mdash; why this section exists, what it is for, how it behaves &mdash; survives the handover to the next dev, the editor, and the maintainer, instead of eroding across the chain. Meaning is the carrier of value, and structure is what keeps the meaning intact.</p>
+            <a href="#" class="mt-5 inline-block text-[length:var(--sek-font-size-sm)] font-semibold text-[color:var(--sek-color-on-primary-container)] underline decoration-[var(--sek-color-primary)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:decoration-[var(--sek-color-on-primary-container)]">Read the article &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <style>
+      @keyframes sekFadeUp {
+        from { opacity: 0; transform: translateY(18px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .sek-in {
+        animation-name: sekFadeUp;
+        animation-duration: var(--sek-duration-mid);
+        animation-timing-function: var(--sek-ease-out-expo);
+        animation-fill-mode: both;
+      }
+      .sek-d1 { animation-delay: var(--sek-motion-stagger-sm); }
+      .sek-d2 { animation-delay: var(--sek-motion-stagger-md); }
+      .sek-d3 { animation-delay: var(--sek-motion-stagger-lg); }
+      .sek-d4 { animation-delay: calc(var(--sek-motion-stagger-lg) + var(--sek-motion-stagger-sm)); }
+      .sek-d5 { animation-delay: calc(var(--sek-motion-stagger-lg) + var(--sek-motion-stagger-md)); }
+      @media (prefers-reduced-motion: reduce) {
+        .sek-in {
+          animation-duration: 1ms;
+          animation-delay: 0ms;
+        }
+      }
+    </style>
+  </body>
+</html>

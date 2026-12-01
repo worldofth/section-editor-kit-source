@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator prompt adapted from generator/general.md — TypeScript type addition + JSON schema post-processor injection + Node lint script authoring. No React layer involved."
+    - "Evaluator prompt adapted to include a per-task post-mechanical step: run the new scripts/lint-handle-pattern.js against the repo's existing YAML configs and treat any violation as a finding (the discovery-first prerequisite to enforcing the pattern in the JSON schema)."
+    - "Validations array includes lint-config so the existing YAML configs are exercised against the tightened schemas after regeneration (the schema-generation-invariant lesson canary)."
+    - "No browser validations — pure types + Node scripts + JSON schemas; no .tsx files touched, no UI surface."

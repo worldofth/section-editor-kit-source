@@ -1,0 +1,1697 @@
+{
+  "spec": "basic-field-types",
+  "created": "2026-02-07T00:00:00Z",
+  "meta": {
+    "spec_path": ".claude/specs/basic-field-types",
+    "total_tasks": 49,
+    "completed_tasks": 0,
+    "complexity_estimate": "16hr",
+    "rules": [
+      "Avoid deleting or editing tests without understanding their purpose and impact",
+      "Do not mark passes: true without actually running validation",
+      "Update status immediately after completing task",
+      "When reality pushes back, explore before correcting",
+      "Tasks can be restructured if learning reveals better approach",
+      "All field values must remain strings — do not change the Field union",
+      "Run npm run type-check after any type system changes",
+      "Pre-existing 12 test failures are baseline — do not try to fix them",
+      "Each new field component follows TextField pattern at src/components/fields/TextField.tsx",
+      "Discriminated union refactor in Phase 1 is prerequisite for all other phases"
+    ],
+    "deviation_tracking": {
+      "expected_per_10_tasks": 3,
+      "current_count": 5,
+      "alert_threshold_exceeded": false,
+      "tasks_with_deviations": [
+        "bft-9-1",
+        "bft-10-1",
+        "bft-13-1",
+        "bft-17-5"
+      ]
+    }
+  },
+  "tasks": [
+    {
+      "id": "bft-1",
+      "title": "Phase 1: Type System Expansion",
+      "complexity": "2hr",
+      "status": "passed",
+      "dependencies": [],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "Foundation refactor — discriminated union changes SectionConfigField shape used across the codebase. All subsequent phases depend on this being correct.",
+      "failure_count": 0,
+      "last_failure_reason": null,
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "notes": "This phase restructures the type system from a flat interface to a discriminated union. The refactor will break any code accessing type-specific properties without narrowing. Most existing code already narrows via switch on config.type, but verify all usages.",
+      "children": [
+        {
+          "id": "bft-1-1",
+          "title": "Refactor SectionConfigField to discriminated union with BaseFieldConfig",
+          "complexity": "1hr",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "File: src/types/index.ts:44-169. Extract BaseFieldConfig from existing SectionConfigField. Add all 19 FieldType variants. Add per-type option interfaces (NumberFieldOptions, TextareaFieldOptions, RangeFieldOptions, SelectFieldOptions, RadioFieldOptions, CheckboxFieldOptions, ButtonGroupFieldOptions, ColorFieldOptions, CalendarFieldOptions, TimeFieldOptions, DatetimeFieldOptions, DateRangeFieldOptions, IconFieldOptions). Add FieldOption interface. Redefine SectionConfigField as discriminated union. Validation: npx vitest run src/lib/sectionsDataLayer.test.ts && npm run type-check",
+          "children": []
+        },
+        {
+          "id": "bft-1-2",
+          "title": "Add new ValidationRuleType entries and update ValidationRule",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [
+            "bft-1-1"
+          ],
+          "validations": [
+            "type-check"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "File: src/types/index.ts:56 — expand ValidationRuleType to 'required' | 'email' | 'minLength' | 'maxLength'. File: src/types/index.ts:69-75 — add value?: number to ValidationRule interface for thresholds. Validation: npm run type-check",
+          "children": []
+        },
+        {
+          "id": "bft-1-3",
+          "title": "Add minLength and maxLength validation logic",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [
+            "bft-1-2"
+          ],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "File: src/contexts/ValidationContext.tsx:163-190 — add cases to validateRule switch for 'minLength' and 'maxLength'. Both should only validate when value is non-empty (same pattern as email rule). Validation: npx vitest run src/contexts/ValidationContext.test.tsx",
+          "children": []
+        },
+        {
+          "id": "bft-1-4",
+          "title": "Update createEmptyValues for new field types",
+          "complexity": "15min",
+          "status": "superseded",
+          "dependencies": [
+            "bft-1-1"
+          ],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 1,
+            "details": [
+              "REMOVED: No createEmptyValues changes needed. The existing \"\" default covers all new types. Field components handle their own empty-value interpretation at render time."
+            ]
+          },
+          "notes": "SUPERSEDED: createEmptyValues already defaults all non-children fields to \"\". No field-specific logic belongs in the data layer. Switch/range defaults reverted in Session 5.",
+          "children": []
+        },
+        {
+          "id": "bft-1-5",
+          "title": "Fix TypeScript compilation errors from discriminated union refactor",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [
+            "bft-1-1",
+            "bft-1-2",
+            "bft-1-3",
+            "bft-1-4"
+          ],
+          "validations": [
+            "type-check"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Run npm run type-check and fix any remaining compilation errors. Check: FieldRenderer.tsx:78 (already narrows via switch), ComponentBody.tsx:32 (no type-specific access), ValidationContext.tsx:146 (checks type === 'children'), sectionsDataLayer.ts:267 (checks type === 'children'). Test mock configs in test files may need type annotations updated.",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "bft-2",
+      "title": "Phase 2: Number, Password, URL Fields",
+      "complexity": "1hr",
+      "status": "passed",
+      "dependencies": [
+        "bft-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": null,
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "notes": "Three TextField-like components with different HTML input types. Mechanical extension of proven pattern.",
+      "children": [
+        {
+          "id": "bft-2-1",
+          "title": "Create NumberField component",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Create src/components/fields/NumberField.tsx. Follow TextField.tsx:1-49 pattern. type=\"number\" on Input, read min/max/step from config.options. Use TextFieldProps from types.ts:33-36.",
+          "children": []
+        },
+        {
+          "id": "bft-2-2",
+          "title": "Create PasswordField component",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Create src/components/fields/PasswordField.tsx. Identical to TextField but with type=\"password\". Use TextFieldProps.",
+          "children": []
+        },
+        {
+          "id": "bft-2-3",
+          "title": "Create UrlField component",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Create src/components/fields/UrlField.tsx. Identical to TextField but with type=\"url\". Use TextFieldProps.",
+          "children": []
+        },
+        {
+          "id": "bft-2-4",
+          "title": "Add cases to FieldRenderer and write tests for Number, Password, URL",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [
+            "bft-2-1",
+            "bft-2-2",
+            "bft-2-3"
+          ],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "File: src/components/fields/FieldRenderer.tsx — add imports and three cases. Create test files following TextField.test.tsx:1-258 pattern. Password field: use getByLabelText not getByRole('textbox'). NumberField tests: min/max/step attributes, value display, onChange. Update FieldRenderer.test.tsx. Validation: npx vitest run src/components/fields/",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "bft-3",
+      "title": "Phase 3: Textarea Field",
+      "complexity": "1hr",
+      "status": "passed",
+      "dependencies": [
+        "bft-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": null,
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "notes": "Textarea with y-resize and minLength/maxLength validation. Don't use HTML minLength/maxLength attributes — validation is non-blocking.",
+      "children": [
+        {
+          "id": "bft-3-1",
+          "title": "Create TextareaField component",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Create src/components/fields/TextareaField.tsx. Follow TextField pattern but with <textarea> or shadcn Textarea in src/components/ui/textarea.tsx. CSS: resize-y, min-h-[80px], match existing input styling. Optionally show character count when maxLength configured. Use TextFieldProps.",
+          "children": []
+        },
+        {
+          "id": "bft-3-2",
+          "title": "Add textarea case to FieldRenderer",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [
+            "bft-3-1"
+          ],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "File: src/components/fields/FieldRenderer.tsx — add import and case for 'textarea'. Validation: npx vitest run src/components/fields/FieldRenderer.test.tsx",
+          "children": []
+        },
+        {
+          "id": "bft-3-3",
+          "title": "Write TextareaField tests",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [
+            "bft-3-1"
+          ],
+          "validations": [
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Create src/components/fields/TextareaField.test.tsx following TextField.test.tsx pattern. Tests: textarea element renders (getByRole('textbox')), resize handle visible, minLength/maxLength validation warning appears after blur. Validation: npx vitest run src/components/fields/TextareaField.test.tsx",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "bft-4",
+      "title": "Phase 4: Range Field",
+      "complexity": "2hr",
+      "status": "passed",
+      "dependencies": [
+        "bft-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "High risk — dual-handle range slider has no native HTML support. Assumption A6 validated here. If overlapping inputs approach fails, may need deviation.",
+      "failure_count": 0,
+      "last_failure_reason": null,
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "notes": "Range slider with single and dual handle modes. Dual mode is highest-risk task in the spec. <input type=\"range\"> has role=\"slider\" not role=\"textbox\".",
+      "children": [
+        {
+          "id": "bft-4-1",
+          "title": "Create RangeField component (single handle mode)",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Create src/components/fields/RangeField.tsx. Render <input type=\"range\"> with min, max, step from config.options. Display current value. Style with Tailwind. Use TextFieldProps (value is string like \"50\"). Apply label/description/errors chrome from TextField pattern.",
+          "children": []
+        },
+        {
+          "id": "bft-4-2",
+          "title": "Add dual handle mode to RangeField",
+          "complexity": "1hr",
+          "status": "passed",
+          "dependencies": [
+            "bft-4-1"
+          ],
+          "validations": [
+            "type-check"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "When config.options?.dual === true, render dual-slider. Approach A: two overlapping <input type=\"range\"> with CSS. Approach B: custom drag handles. Store as comma-separated \"min,max\". Parse: const [min, max] = value.split(',').map(Number). Prevent min from exceeding max. Read defaultMin/defaultMax from options.",
+          "children": []
+        },
+        {
+          "id": "bft-4-3",
+          "title": "Add range case to FieldRenderer and write tests",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [
+            "bft-4-2"
+          ],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "File: src/components/fields/FieldRenderer.tsx — add import and case for 'range'. Pass config through. Create src/components/fields/RangeField.test.tsx. Test single mode (getByRole('slider')), dual mode (two controls, comma-separated), defaults from config. Validation: npx vitest run src/components/fields/RangeField.test.tsx",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "bft-5",
+      "title": "Phase 5: Select and Multi-Select",
+      "complexity": "1hr 30min",
+      "status": "passed",
+      "dependencies": [
+        "bft-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": null,
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "notes": "Select dropdown with single and multiple selection. Radix Select doesn't natively support multi-select — may need Popover + Checkbox approach for multiple mode.",
+      "children": [
+        {
+          "id": "bft-5-1",
+          "title": "Install Radix Select and create shadcn Select component",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Install @radix-ui/react-select. Create src/components/ui/select.tsx following accordion.tsx pattern. Include SelectTrigger, SelectContent, SelectItem, SelectValue subcomponents. Check React 19.2 compatibility.",
+          "children": []
+        },
+        {
+          "id": "bft-5-2",
+          "title": "Create SelectField component",
+          "complexity": "45min",
+          "status": "passed",
+          "dependencies": [
+            "bft-5-1"
+          ],
+          "validations": [
+            "type-check"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Create src/components/fields/SelectField.tsx. Single mode: Radix Select, onChange(selectedValue). Multiple mode: multi-select UI (Popover + checkboxes or listbox), parse/serialize comma-separated. Read config.options.options (FieldOption[]). Empty value: \"\".",
+          "children": []
+        },
+        {
+          "id": "bft-5-3",
+          "title": "Add select case to FieldRenderer and write tests",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [
+            "bft-5-2"
+          ],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "File: src/components/fields/FieldRenderer.tsx — add import and case for 'select'. Create src/components/fields/SelectField.test.tsx. Test single selection, multiple selection (comma-separated), empty options array edge case. Validation: npx vitest run src/components/fields/SelectField.test.tsx",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "bft-6",
+      "title": "Phase 6: Radio Buttons",
+      "complexity": "45min",
+      "status": "passed",
+      "dependencies": [
+        "bft-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": null,
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "notes": "Radio group with options from config. Single value storage.",
+      "children": [
+        {
+          "id": "bft-6-1",
+          "title": "Install Radix RadioGroup and create shadcn component",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Install @radix-ui/react-radio-group. Create src/components/ui/radio-group.tsx following existing shadcn pattern.",
+          "children": []
+        },
+        {
+          "id": "bft-6-2",
+          "title": "Create RadioField component",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [
+            "bft-6-1"
+          ],
+          "validations": [
+            "type-check"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Create src/components/fields/RadioField.tsx. Apply label/description/errors chrome. Render Radix RadioGroup with RadioGroupItem for each option. onChange(selectedValue) on selection.",
+          "children": []
+        },
+        {
+          "id": "bft-6-3",
+          "title": "Add radio case to FieldRenderer and write tests",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [
+            "bft-6-2"
+          ],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "DEVIATION: FieldRenderer uses FIELD_COMPONENTS registry map, not switch/case. Add import and one entry to FIELD_COMPONENTS map in FieldRenderer.tsx. Create src/components/fields/RadioField.test.tsx. Test: options render as radio buttons, selection updates value, role=\"radiogroup\" accessible. Validation: npx vitest run src/components/fields/RadioField.test.tsx",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "bft-7",
+      "title": "Phase 7: Checkboxes",
+      "complexity": "45min",
+      "status": "passed",
+      "dependencies": [
+        "bft-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": null,
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "notes": "Checkbox group storing comma-separated values.",
+      "children": [
+        {
+          "id": "bft-7-1",
+          "title": "Install Radix Checkbox and create shadcn component",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Install @radix-ui/react-checkbox. Create src/components/ui/checkbox.tsx following existing shadcn pattern.",
+          "children": []
+        },
+        {
+          "id": "bft-7-2",
+          "title": "Create CheckboxField component",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [
+            "bft-7-1"
+          ],
+          "validations": [
+            "type-check"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Create src/components/fields/CheckboxField.tsx. Apply label/description/errors chrome. Render Radix Checkbox for each option. Parse: const selected = value ? value.split(',') : []. On change: add/remove from array, serialize with join(',') or '' if empty.",
+          "children": []
+        },
+        {
+          "id": "bft-7-3",
+          "title": "Add checkbox case to FieldRenderer and write tests",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [
+            "bft-7-2"
+          ],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "DEVIATION: FieldRenderer uses FIELD_COMPONENTS registry map, not switch/case. Add import and one entry to FIELD_COMPONENTS map in FieldRenderer.tsx. Create src/components/fields/CheckboxField.test.tsx. Test: checkboxes render, checking adds to comma-separated value, unchecking removes, empty selection stores \"\". Validation: npx vitest run src/components/fields/CheckboxField.test.tsx",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "bft-8",
+      "title": "Phase 8: Switch",
+      "complexity": "30min",
+      "status": "passed",
+      "dependencies": [
+        "bft-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": null,
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "notes": "Toggle switch storing \"true\"/\"false\" strings.",
+      "children": [
+        {
+          "id": "bft-8-1",
+          "title": "Install Radix Switch and create shadcn component",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Install @radix-ui/react-switch. Create src/components/ui/switch.tsx following existing shadcn pattern.",
+          "children": []
+        },
+        {
+          "id": "bft-8-2",
+          "title": "Create SwitchField component",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [
+            "bft-8-1"
+          ],
+          "validations": [
+            "type-check"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Create src/components/fields/SwitchField.tsx. Label inline with switch. Render Radix Switch with checked={value === 'true'}. onCheckedChange: onChange(checked ? 'true' : 'false').",
+          "children": []
+        },
+        {
+          "id": "bft-8-3",
+          "title": "Add switch case to FieldRenderer and write tests",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [
+            "bft-8-2"
+          ],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "DEVIATION: FieldRenderer uses FIELD_COMPONENTS registry map, not switch/case. Add import and one entry to FIELD_COMPONENTS map in FieldRenderer.tsx. Create src/components/fields/SwitchField.test.tsx. Test: switch renders, toggling changes value between \"true\" and \"false\", default is \"false\", role=\"switch\" accessible. Validation: npx vitest run src/components/fields/SwitchField.test.tsx",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "bft-9",
+      "title": "Phase 9: Button Group",
+      "complexity": "2hr",
+      "status": "passed",
+      "dependencies": [
+        "bft-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": null,
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "notes": "Button group with icon/text/icon-text display, single and multi modes. Requires SVG sprite utility hook (shared with IconField and ColorField).",
+      "children": [
+        {
+          "id": "bft-9-1",
+          "title": "Create SVG sprite utility hook (useSvgSprite)",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 1,
+            "details": [
+              {
+                "session_id": "session-031",
+                "timestamp": "2026-02-10T14:57:44.395Z",
+                "type": "technical_constraint",
+                "description": "Task notes specified .ts extension but .tsx was required because renderIcon returns JSX (<svg>/<use> elements). TypeScript mandates .tsx for files containing JSX syntax."
+              }
+            ]
+          },
+          "notes": "Create src/hooks/useSvgSprite.ts. Fetch SVG sprite from given path, cache result. Return function to render icon by symbol ID using <svg><use href=\"${svgPath}#${symbolId}\" /></svg>. Handle loading state and errors. Shared with IconField (Phase 15) and ColorField (Phase 10). Validation: npx vitest run src/hooks/useSvgSprite.test.ts",
+          "children": []
+        },
+        {
+          "id": "bft-9-2",
+          "title": "Create ButtonGroupField component",
+          "complexity": "45min",
+          "status": "passed",
+          "dependencies": [
+            "bft-9-1"
+          ],
+          "validations": [
+            "type-check"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Create src/components/fields/ButtonGroupField.tsx. Display mode from config.options.display (text/icon/icon-text). Selection mode from config.options.multiple. Single: set value, click again deselects. Multiple: toggle, comma-separated. Use useSvgSprite for icon/icon-text modes. Tailwind styling with active state highlighting.",
+          "children": []
+        },
+        {
+          "id": "bft-9-3",
+          "title": "Add button-group case to FieldRenderer and write tests",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [
+            "bft-9-2"
+          ],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "File: src/components/fields/FieldRenderer.tsx — add import and case for 'button-group'. Create src/components/fields/ButtonGroupField.test.tsx. Test text/icon/icon-text modes, single vs multi selection, SVG sprite loading (mock fetch). Validation: npx vitest run src/components/fields/ButtonGroupField.test.tsx",
+          "children": []
+        },
+        {
+          "id": "bft-9-4",
+          "title": "Create test SVG sprite for dev harness",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "DEVIATION: FieldRenderer uses FIELD_COMPONENTS registry map, not switch/case. Add import and one entry to FIELD_COMPONENTS map in FieldRenderer.tsx. Create src/components/fields/ButtonGroupField.test.tsx. Test text/icon/icon-text modes, single vs multi selection, SVG sprite loading (mock fetch). Validation: npx vitest run src/components/fields/ButtonGroupField.test.tsx",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "bft-10",
+      "title": "Phase 10: Color Picker",
+      "complexity": "2hr",
+      "status": "passed",
+      "dependencies": [
+        "bft-1",
+        "bft-9"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": null,
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "notes": "react-colorful integration with swatch mode and freeform HSLA mode. First popover field — validates assumption A5 (popovers inside accordions). Depends on useSvgSprite from Phase 9.",
+      "children": [
+        {
+          "id": "bft-10-1",
+          "title": "Install react-colorful and create Radix Popover component",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 1,
+            "details": [
+              {
+                "session_id": "session-035",
+                "timestamp": "2026-02-10T15:24:19.398Z",
+                "type": "implementation_approach",
+                "description": "@radix-ui/react-popover installed as production dependency instead of devDependency as specified in task notes, to match existing project convention where all Radix primitives are in dependencies"
+              }
+            ]
+          },
+          "notes": "Install react-colorful (prod dependency, 2.8 KB gzipped). Install @radix-ui/react-popover (devDependency). Create src/components/ui/popover.tsx following existing shadcn pattern. Popover will be reused by Calendar and Icon picker.",
+          "children": []
+        },
+        {
+          "id": "bft-10-2",
+          "title": "Create ColorField component",
+          "complexity": "1hr",
+          "status": "passed",
+          "dependencies": [
+            "bft-10-1"
+          ],
+          "validations": [
+            "type-check"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Create src/components/fields/ColorField.tsx. Trigger: color swatch button in Popover. Swatch grid from config.options.swatches with optional SVG icons via useSvgSprite. Freeform: HexColorPicker from react-colorful + hex Input. Modes: swatchesOnly hides freeform, freeform=false hides freeform. Output always hex string. If z-index issues in accordions, add z-50 or use Radix Portal.",
+          "children": []
+        },
+        {
+          "id": "bft-10-3",
+          "title": "Add color case to FieldRenderer and write tests",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [
+            "bft-10-2"
+          ],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "DEVIATION: FieldRenderer uses FIELD_COMPONENTS registry map, not switch/case. Add import and one entry to FIELD_COMPONENTS map in FieldRenderer.tsx. Create src/components/fields/ColorField.test.tsx. Test swatch mode, freeform mode, both modes, swatchesOnly, hex output format, swatch icons. Validation: npx vitest run src/components/fields/ColorField.test.tsx",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "bft-11",
+      "title": "Phase 11: Calendar Picker",
+      "complexity": "1hr 30min",
+      "status": "passed",
+      "dependencies": [
+        "bft-1",
+        "bft-10"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": null,
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "notes": "Date picker using shadcn Calendar in Popover. Depends on Popover from Phase 10. ISO date string output. Be aware of timezone offset issues — work with date string directly.",
+      "children": [
+        {
+          "id": "bft-11-1",
+          "title": "Install react-day-picker and create shadcn Calendar component",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Install react-day-picker (v9, compatible with React 19.2) and date-fns. Create src/components/ui/calendar.tsx wrapping DayPicker with Tailwind styling following shadcn pattern.",
+          "children": []
+        },
+        {
+          "id": "bft-11-2",
+          "title": "Create CalendarField component",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [
+            "bft-11-1"
+          ],
+          "validations": [
+            "type-check"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Create src/components/fields/CalendarField.tsx. Trigger button in Popover shows formatted date or placeholder. Calendar with mode=\"single\". Parse: value ? new Date(value) : undefined. Serialize: date.toISOString().split('T')[0] for \"2026-02-07\" format. Display with date-fns format(), config.options.format default 'PPP'.",
+          "children": []
+        },
+        {
+          "id": "bft-11-3",
+          "title": "Add calendar case to FieldRenderer and write tests",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [
+            "bft-11-2"
+          ],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "DEVIATION: FieldRenderer uses FIELD_COMPONENTS registry map, not switch/case. Add import and one entry to FIELD_COMPONENTS map in FieldRenderer.tsx. Create src/components/fields/CalendarField.test.tsx. Test: popover opens, selecting date updates value as ISO string, display shows formatted date, empty state shows placeholder. Validation: npx vitest run src/components/fields/CalendarField.test.tsx",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "bft-12",
+      "title": "Phase 12: Time Picker",
+      "complexity": "1hr 30min",
+      "status": "passed",
+      "dependencies": [
+        "bft-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": null,
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "notes": "Time selection component. Assumption A2 (OpenStatus time-picker stability) validated here. If community component needs too much adaptation, build custom with two number inputs.",
+      "children": [
+        {
+          "id": "bft-12-1",
+          "title": "Create time picker UI component",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Create src/components/ui/time-picker.tsx. Hour/minute inputs with AM/PM toggle for 12h format. Accept value as { hours: number; minutes: number } with onChange callback. Support 12h/24h format. Match existing input styles.",
+          "children": []
+        },
+        {
+          "id": "bft-12-2",
+          "title": "Create TimeField component",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [
+            "bft-12-1"
+          ],
+          "validations": [
+            "type-check"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Create src/components/fields/TimeField.tsx. Apply label/description/errors chrome. Parse: const [hours, minutes] = value.split(':').map(Number) from ISO time \"14:30\". Serialize: zero-padded 24h format. Read format from config.options for display (12h vs 24h).",
+          "children": []
+        },
+        {
+          "id": "bft-12-3",
+          "title": "Add time case to FieldRenderer and write tests",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [
+            "bft-12-2"
+          ],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "DEVIATION: FieldRenderer uses FIELD_COMPONENTS registry map, not switch/case. Add import and one entry to FIELD_COMPONENTS map in FieldRenderer.tsx. Create src/components/fields/TimeField.test.tsx. Test: time displays, changing hour/minute updates value, ISO format output, 12h/24h display. Validation: npx vitest run src/components/fields/TimeField.test.tsx",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "bft-13",
+      "title": "Phase 13: Datetime Picker",
+      "complexity": "1hr",
+      "status": "passed",
+      "dependencies": [
+        "bft-11",
+        "bft-12"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "notes": "Composes Calendar (Phase 11) and Time (Phase 12) into combined datetime field.",
+      "children": [
+        {
+          "id": "bft-13-1",
+          "title": "Create DatetimeField component",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 2,
+            "details": [
+              {
+                "session_id": "session-045",
+                "timestamp": "2026-02-10T16:10:00Z",
+                "type": "technical_constraint",
+                "description": "Removed blur containment pattern because PopoverContent renders through Radix Portal, making relatedTarget unreliable; onOpenChange already handles dirty/blur on popover close"
+              },
+              {
+                "session_id": "session-045",
+                "timestamp": "2026-02-10T16:10:00Z",
+                "type": "implementation_approach",
+                "description": "Changed serialization from date.toISOString().split(\".\")[0] (UTC) to manual local-time construction using getFullYear/getMonth/etc to prevent timezone mismatch on round-trip"
+              }
+            ]
+          },
+          "notes": "Create src/components/fields/DatetimeField.tsx. Compose CalendarField's popover with TimeField's inputs in single Popover. Calendar on top, time below. Parse: new Date(value) from ISO \"2026-02-07T14:30:00\". Serialize: date.toISOString().split('.')[0] (no milliseconds).",
+          "children": []
+        },
+        {
+          "id": "bft-13-2",
+          "title": "Add datetime case to FieldRenderer and write tests",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [
+            "bft-13-1"
+          ],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "DEVIATION: FieldRenderer uses FIELD_COMPONENTS registry map, not switch/case. Add import and one entry to FIELD_COMPONENTS map in FieldRenderer.tsx. Create src/components/fields/DatetimeField.test.tsx. Test: calendar and time picker both render, selecting date+time produces ISO datetime string. Validation: npx vitest run src/components/fields/DatetimeField.test.tsx",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "bft-14",
+      "title": "Phase 14: Date Range Picker",
+      "complexity": "1hr",
+      "status": "passed",
+      "dependencies": [
+        "bft-11"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": null,
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "notes": "Date range selection using Calendar mode=\"range\". Comma-separated ISO date strings.",
+      "children": [
+        {
+          "id": "bft-14-1",
+          "title": "Create DateRangeField component",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Create src/components/fields/DateRangeField.tsx. Trigger in Popover shows formatted range or placeholder. Calendar mode=\"range\", numberOfMonths={2}. Parse: value.split(',') then new Date each. Serialize: comma-separated ISO date strings. Handle partial selection — don't call onChange until both dates selected.",
+          "children": []
+        },
+        {
+          "id": "bft-14-2",
+          "title": "Add date-range case to FieldRenderer and write tests",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [
+            "bft-14-1"
+          ],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "DEVIATION: FieldRenderer uses FIELD_COMPONENTS registry map, not switch/case. Add import and one entry to FIELD_COMPONENTS map in FieldRenderer.tsx. Create src/components/fields/DateRangeField.test.tsx. Test: two-month calendar renders, range selection updates value as comma-separated ISO dates. Validation: npx vitest run src/components/fields/DateRangeField.test.tsx",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "bft-15",
+      "title": "Phase 15: Icon Picker",
+      "complexity": "2hr",
+      "status": "passed",
+      "dependencies": [
+        "bft-1",
+        "bft-9",
+        "bft-10"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": null,
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "notes": "Icon picker with SVG sprite loading, grid display, and search. Depends on useSvgSprite (Phase 9) and Popover (Phase 10). Validates assumption A4 (performance with ~80 icons).",
+      "children": [
+        {
+          "id": "bft-15-1",
+          "title": "Create IconField component",
+          "complexity": "1hr",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "type-check"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Create src/components/fields/IconField.tsx. Trigger in Popover shows selected icon via useSvgSprite or placeholder. Popover: search input (when searchable !== false), grid of icons from config.options.icons filtered by search. Each icon rendered via useSvgSprite(config.options.svgPath). Clicking icon: onChange(icon.value) and close popover. Show labels as tooltip.",
+          "children": []
+        },
+        {
+          "id": "bft-15-2",
+          "title": "Create test SVG sprite for icon picker",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Create public/icons/feature-icons.svg. SVG sprite with ~10-15 symbol elements (arrow-right, check-circle, star, heart, etc.). Simple path-based SVG symbols.",
+          "children": []
+        },
+        {
+          "id": "bft-15-3",
+          "title": "Add icon case to FieldRenderer and write tests",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [
+            "bft-15-1"
+          ],
+          "validations": [
+            "type-check",
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "DEVIATION: FieldRenderer uses FIELD_COMPONENTS registry map, not switch/case. Add import and one entry to FIELD_COMPONENTS map in FieldRenderer.tsx. Create src/components/fields/IconField.test.tsx. Test: popover opens, icon grid renders, search filters by label, clicking sets value, selected icon in trigger, searchable=false hides search. Mock fetch for SVG sprite. Validation: npx vitest run src/components/fields/IconField.test.tsx",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "bft-16",
+      "title": "Phase 16: Dev Configs and Harness",
+      "complexity": "1hr",
+      "status": "passed",
+      "dependencies": [
+        "bft-2",
+        "bft-3",
+        "bft-4",
+        "bft-5",
+        "bft-6",
+        "bft-7",
+        "bft-8",
+        "bft-9",
+        "bft-10",
+        "bft-11",
+        "bft-12",
+        "bft-13",
+        "bft-14",
+        "bft-15"
+      ],
+      "validations": [
+        "build"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "Visual verification needed — all 16 new field types should render correctly in the dev harness with realistic configs.",
+      "failure_count": 0,
+      "last_failure_reason": null,
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "notes": "Example YAML configs exercising all 16 new field types. Updates dev config loader. YAML configs loaded via Vite's ?raw import.",
+      "children": [
+        {
+          "id": "bft-16-1",
+          "title": "Create showcase YAML config",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "build"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Create src/dev/configs/showcase.yaml following hero.yaml:1-27 pattern. Include one example of each new field type with realistic labels, descriptions, and options. YAML nested options.options structure looks odd but is correct.",
+          "children": []
+        },
+        {
+          "id": "bft-16-2",
+          "title": "Update dev config loader",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [
+            "bft-16-1"
+          ],
+          "validations": [
+            "build"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "File: src/dev/loadConfigs.ts:1-21. Add import for showcase.yaml with ?raw suffix. Add to rawConfigs array. Pattern: import showcaseYaml from './configs/showcase.yaml?raw'.",
+          "children": []
+        },
+        {
+          "id": "bft-16-3",
+          "title": "Update dev sample data",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [
+            "bft-16-2"
+          ],
+          "validations": [
+            "build"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Check src/dev/ for sample data files. Add sample data entries with realistic values for showcase section so dev harness displays pre-populated data.",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "bft-17",
+      "title": "Phase 17: Testing",
+      "complexity": "2hr",
+      "status": "passed",
+      "dependencies": [
+        "bft-2",
+        "bft-3",
+        "bft-4",
+        "bft-5",
+        "bft-6",
+        "bft-7",
+        "bft-8",
+        "bft-9",
+        "bft-10",
+        "bft-11",
+        "bft-12",
+        "bft-13",
+        "bft-14",
+        "bft-15",
+        "bft-16"
+      ],
+      "validations": [
+        "type-check",
+        "lint",
+        "test",
+        "build"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "Final validation gate — all tests must pass (beyond pre-existing 12 failures), type-check clean, lint clean. Full quality check before declaring feature complete.",
+      "failure_count": 0,
+      "last_failure_reason": null,
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "notes": "Comprehensive testing: unit tests for createEmptyValues, validation tests for minLength/maxLength, integration tests for new field workflows, FieldRenderer coverage for all types, final full suite run.",
+      "children": [
+        {
+          "id": "bft-17-1",
+          "title": "Unit tests for createEmptyValues with new types",
+          "complexity": "30min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "File: src/lib/sectionsDataLayer.test.ts. Test via addSection (createEmptyValues is private). Test all new field types default to \"\" — no field-specific defaults in the data layer. Field components handle their own empty-value interpretation. Validation: npx vitest run src/lib/sectionsDataLayer.test.ts",
+          "children": []
+        },
+        {
+          "id": "bft-17-2",
+          "title": "Unit tests for minLength/maxLength validation",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "File: src/contexts/ValidationContext.test.tsx. Follow existing patterns (lines 74-112). Test minLength warning, maxLength warning, within bounds (no warning), custom messages, no validation when empty. Validation: npx vitest run src/contexts/ValidationContext.test.tsx",
+          "children": []
+        },
+        {
+          "id": "bft-17-3",
+          "title": "Integration test for new field types workflow",
+          "complexity": "45min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 1,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "Create src/components/NewFieldTypes.integration.test.tsx following RecursiveNesting.integration.test.tsx pattern. Test: render with showcase config, add section, fill various field types, verify hidden input values. Test comma-separated multi-value round-trip. Test textarea maxLength warning without blocking. Validation: npx vitest run src/components/NewFieldTypes.integration.test.tsx",
+          "children": []
+        },
+        {
+          "id": "bft-17-4",
+          "title": "Update FieldRenderer tests for all new types",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [],
+          "validations": [
+            "test"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 0,
+            "details": []
+          },
+          "notes": "DEVIATION: FieldRenderer uses FIELD_COMPONENTS registry map, not switch/case. File: src/components/fields/FieldRenderer.test.tsx. Add describe blocks for each new type following existing pattern. Verify correct component renders via FIELD_COMPONENTS lookup, value passes through, onChange fires. Validation: npx vitest run src/components/fields/FieldRenderer.test.tsx",
+          "children": []
+        },
+        {
+          "id": "bft-17-5",
+          "title": "Final test run and coverage check",
+          "complexity": "15min",
+          "status": "passed",
+          "dependencies": [
+            "bft-17-1",
+            "bft-17-2",
+            "bft-17-3",
+            "bft-17-4"
+          ],
+          "validations": [
+            "type-check",
+            "lint",
+            "test",
+            "build"
+          ],
+          "requires_human_review": false,
+          "human_review_reason": null,
+          "failure_count": 0,
+          "last_failure_reason": "",
+          "deviations": {
+            "count": 1,
+            "details": [
+              {
+                "session_id": "session-061",
+                "timestamp": "2026-02-10T00:00:00Z",
+                "type": "validation_failure",
+                "description": "Task notes expected 12 pre-existing test failures but actual result was 0 failures across 558 tests. The pre-existing failures were resolved during earlier implementation phases. Positive deviation."
+              }
+            ]
+          },
+          "notes": "Run full suite: npx vitest run (all new tests pass, no regressions beyond pre-existing 12 failures), npx vitest run --coverage (reasonable coverage), npm run type-check (clean), npm run lint (clean).",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

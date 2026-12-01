@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator template is general.md (not react-component.md) because the diagnostic-driven fix may touch PHP RestController, TS runner, both, or neither — cross-stack work; react-component.md would impose a primary lens that doesn't fit a diagnostic-first task."
+    - "Three-outcome architectural-question framework codified as generator/architectural-question.md static context. Diagnostic-first task with unknown root cause; the three outcomes (A: registry/post-enumeration gap, B: lostValues persistence gap, C: path-resolution / wrapper-discrimination divergence) frame the diagnostic phase before any fix is drafted. Applies the T-rec-1 template promoted in ifm-7.6-review."
+    - "Documentation template is deviation.md (not standard.md) because requires_human_review: true in the index entry and the task's deliverable shape depends on the architectural-decision outcome; runtime deviations are likely and must be captured explicitly."
+    - "Evaluator prompt adapted to add the live-user-reproductions-belong-to-agent-browser-not-playwright discipline (lesson weight 4): the browser-gate is agent-browser against the live premium docker site (the working tree carries the user's repro at main.yaml — bg_color handle rename + content-type migration rule), NOT Playwright. Any downstream Playwright regression spec is carved out to a future task."
+    - "Cross-source-schema-parity audit (lesson weight 5) explicit in evaluator Phase 3 — if both TS and PHP runners change, byte-symmetric helpers and fixture parity must be verified."
+    - "Docker preflight (make up + make isAccessible) is mandatory before php-test per templates/evaluator/php-evaluator.md."

@@ -1,0 +1,383 @@
+{
+  "spec": "yaml-schema",
+  "created": "2026-03-02T09:00:00Z",
+  "meta": {
+    "spec_path": ".claude/specs/yaml-schema",
+    "total_tasks": 15,
+    "completed_tasks": 0,
+    "phases": [
+      {
+        "phase": 1,
+        "title": "JSDoc Enrichment"
+      },
+      {
+        "phase": 2,
+        "title": "Schema Generation"
+      },
+      {
+        "phase": 3,
+        "title": "IDE Integration"
+      },
+      {
+        "phase": 4,
+        "title": "Config Linter"
+      },
+      {
+        "phase": 5,
+        "title": "Testing & Validation"
+      }
+    ],
+    "rules": [
+      "Avoid deleting or editing tests without understanding their purpose and impact",
+      "Do not mark passes: true without actually running validation",
+      "Update status immediately after completing task",
+      "When reality pushes back, explore before correcting",
+      "Tasks can be restructured if learning reveals better approach",
+      "JSDoc enrichment is additive only — do not modify existing type structures",
+      "Generated schema files are committed to git — always regenerate before committing",
+      "Use npm run type-check (not npx tsc) and npm run test -- (not npx vitest) per commands.json"
+    ],
+    "deviation_tracking": {
+      "expected_per_10_tasks": 3,
+      "current_count": 1,
+      "alert_threshold_exceeded": false,
+      "tasks_with_deviations": [
+        "ys-2-1"
+      ]
+    }
+  },
+  "tasks": [
+    {
+      "id": "ys-1-1",
+      "title": "Add JSDoc to basic option interfaces (NumberFieldOptions through IconFieldOptions)",
+      "phase": 1,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ys-1-2",
+      "title": "Add JSDoc to compound field and layout option interfaces",
+      "phase": 1,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ys-1-3",
+      "title": "Add JSDoc to Google Maps and WordPress option interfaces",
+      "phase": 1,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ys-1-4",
+      "title": "Add PostTypeConfig type and enrich SectionConfig/BaseFieldConfig JSDoc with examples",
+      "phase": 1,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ys-2-1",
+      "title": "Install ts-json-schema-generator and generate initial component schema",
+      "phase": 2,
+      "status": "passed",
+      "complexity": "2hr",
+      "dependencies": [
+        "ys-1-4"
+      ],
+      "validations": [
+        "type-check"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 1,
+        "details": [
+          {
+            "session_id": "session-005",
+            "timestamp": "2026-03-02T10:30:00Z",
+            "type": "implementation_approach",
+            "description": "Generator produced allOf + if/then conditional pattern instead of expected oneOf for discriminated union. Functionally equivalent for YAML extension validation; affects post-processing traversal in ys-2-3."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ys-2-2",
+      "title": "Generate post-type schema and verify both schemas against existing configs",
+      "phase": 2,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "ys-2-1"
+      ],
+      "validations": [
+        "type-check"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ys-2-3",
+      "title": "Schema post-processing and freshness check script",
+      "phase": 2,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "ys-2-2"
+      ],
+      "validations": [
+        "type-check"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "Phase 2 review checkpoint — assess generated schema quality, discriminated union handling, and decide if post-processing approach is adequate before building linter on top",
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ys-3-1",
+      "title": "Create VS Code workspace settings and extension recommendations",
+      "phase": 3,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "ys-2-3"
+      ],
+      "validations": [],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ys-3-2",
+      "title": "Verify and adjust schema for YAML extension autocomplete quality",
+      "phase": 3,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "ys-3-1"
+      ],
+      "validations": [],
+      "requires_human_review": true,
+      "human_review_reason": "Phase 3 completion — human must verify IDE autocomplete, hover docs, and inline validation in VS Code",
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ys-4-1",
+      "title": "Install Ajv dependencies and create linter script structure",
+      "phase": 4,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "ys-2-3"
+      ],
+      "validations": [
+        "type-check"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ys-4-2",
+      "title": "Implement Ajv validation with better-ajv-errors formatting",
+      "phase": 4,
+      "status": "passed",
+      "complexity": "2hr",
+      "dependencies": [
+        "ys-4-1"
+      ],
+      "validations": [
+        "type-check"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ys-4-3",
+      "title": "Add npm scripts and validate all existing configs",
+      "phase": 4,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "ys-4-2"
+      ],
+      "validations": [
+        "type-check"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "Phase 4 completion — verify linter error message quality before writing tests against specific formats",
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ys-5-1",
+      "title": "Create test fixture configs (valid and invalid)",
+      "phase": 5,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "ys-4-3"
+      ],
+      "validations": [
+        "type-check"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ys-5-2",
+      "title": "Write linter unit tests",
+      "phase": 5,
+      "status": "passed",
+      "complexity": "2hr",
+      "dependencies": [
+        "ys-5-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ys-5-3",
+      "title": "Schema freshness test and final pipeline verification",
+      "phase": 5,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "ys-5-2",
+        "ys-3-2"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "Final spec completion — full pipeline verification, all acceptance criteria checked",
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    }
+  ]
+}

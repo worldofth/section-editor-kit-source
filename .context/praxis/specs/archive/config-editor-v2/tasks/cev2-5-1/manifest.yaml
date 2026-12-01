@@ -1,0 +1,10 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/php-evaluator.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Evaluator uses php-evaluator.md variant — PHP-only task with only php-test validation"
+    - "Generator prompt includes detailed predecessor output section covering Phase 4 actual outcomes and current handle mapping patterns"
+    - "Generator prompt includes round-trip verification checklist emphasis per acceptance-criteria lesson"

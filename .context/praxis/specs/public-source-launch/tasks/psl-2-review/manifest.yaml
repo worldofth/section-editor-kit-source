@@ -1,0 +1,20 @@
+task_id: psl-2-review
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md is a spine-preserving overlay on phase-review.md (the psl-1-review shape): the three-section spine, pre-spine headers, Observations and output scaffold are deferred to the base template. Phase 2 focus areas: every gate re-run; completeness re-proven without the mapping (boundary-free enumeration, the spec's own sweep tokens, allowlist audit, dist and artifact sweeps); Plugin Check prefix enforcement re-proven with a planted control against the installed 2.1.0 source; free/Pro agreement (version predicates, hook fire/listen table, REST namespaces, dequeues, Tier A); a browser pass on both sites (save, preview, Yoast bridge, starter, three themes, four islands, global-section insertion) plus both Playwright projects; the dev database read; generated artefacts (.pot, lock, autoload, kit ZIP); records, AVL, notes, residue, deviation budget."
+    - "Out-of-pipeline-commit sweep with prefix psl, per repo: monorepo, docs-site (psl-2-5's manifest commit), marketing-site (psl-2-6's ZIP commit)."
+    - "Coordination notes from the register at authoring (2026-11-25, `rg -n 'COORDINATION-NOTE \\((open|closed)'`): three open notes, [psl-1-6 → psl-4-2], [psl-1-6 → psl-4-1], [psl-1-review → psl-5-1]; none addressed to Phase 2. Possible Phase 2 notes are named as candidates to disposition if they exist; no expected state is hard-coded."
+    - "One appendix after Section 3: A, Prefix rename closure under the AC Domain Rule (the Phase 2 goal, the four Prefix rename requirements with the docs-site clause MET-PROVISIONALLY at most, AC 3's Phase 2 share on today's single build, the Testing Strategy's Phase 2 items)."
+    - "Decided scope listed (ten items), including the slice ownership rule, the [SEK] allowlist, the agent-run dev database rename after a dump, commands.json key names kept, template residue routed here, the validations widened at task creation (complete list after round 1, L3), and the pre-brand wce diagram residue (H12)."
+    - "Round-1 fixes (task-creation-review-1.md, maker: fix all): H3 Plugin Check prefix evidence is the WARNING items in pcp-report.json; L3 validations list complete; L4 register described as three distinct notes in five tokens; pre-brand diagram residue added as a focus item and sign-off point."
+    - "Sign-off points: A3's status; template and framework residue (rewrite or keep, per file group) if raised; readiness for Phase 3 (a hold creates fractional phase 2.5 gating psl-3-1)."
+    - "Section 2/3 considerations seeded: a boundary facet for enumerate-then-reconcile-for-completeness-contracts (the plan's \\b enumeration would have missed 321 _sek_data occurrences), a data-driven-gate facet for detector-must-not-contain-its-own-token, refactor.md's rename sub-variant gaining the slice ownership rule and longest-match attribution, a run-time-frozen inventory variant for mechanical-sweep.md."
+    - "human-decision.md keeps the three-gate structure, asks inline as plain text (no question-picker tool, per user preference), states the default REQUEST_CHANGES with opt-outs, and carries the routing rule for file-changing or task-creating sign-off answers. review-fix.md carries replace-not-workaround notes per finding class (no aliases, zero users), the version-gate edit order, and the phase 2.5 route gating psl-3-1."
+    - "Models: review=opus, human-decision=(main thread), review-fix=opus, documentation=sonnet (register work). Validations [] (review convention)."
+    - "Round-2 fixes (task-creation-review-2.md): R2-H1 the Plugin Check focus area reads every pass (first-party items sit in V and V_repo; A and A_repo were empty at task creation); R2-H3 the register is three originals (session-006:111, :116, session-007:148) and two re-carries (session-007:144, :146), in the review and documentation prompts."

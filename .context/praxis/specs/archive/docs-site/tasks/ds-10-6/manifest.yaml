@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/refactor.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "generator = refactor.md (rename/removal discipline: introduce new, update all references, verify no old references remain) combined with general.md's minimal-change posture. A mechanical `git mv cli/bin.js cli/sek-cli.js` + a reference sweep across the whole repo. The refactor.md deletion-list-as-authorisation-contract shape is used as a RENAME reference list: the recon-provided hit list is the enumeration FLOOR, but an independent re-grep is mandatory (the inventory is a floor, not a ceiling)."
+    - "Complete reference set (recon, verified — the generator re-greps): package.json:23 (`sek` script `node cli/bin.js`), cli/vite.config.js:21 (`entry: 'bin.js'`), README.md:100 (dir-tree comment), cli/lib/strings.js:2,16 (comments), and 10 docs hits across defining-sections/cli.mdx (13,30,43,47,50,56,89,101) + reference/cli.mdx (8,91). bin.js has no self-referential string, so the file itself needs no internal edit. cli/package.json has no bin field."
+    - "Load-bearing EXCLUSIONS pinned: the built artifact name `sek.js` (vite `fileName: () => 'sek.js'`, output to the plugin cli/ folder) is UNCHANGED — only the source `entry` path changes. package-lock.json:11897,12408 hits are UNRELATED (Lighthouse smokehouse-bin.js, lz-string bin) and MUST NOT be touched. cli/tests/ do not reference bin.js by path (they import from ../../commands ../../lib) — unaffected."
+    - "Evaluator = evaluator/prompt.md: cli-test (`cd cli && npm test`) + docs-build (the two CLI doc pages) mechanical gates, plus a refactor-completeness zero-residue sweep `rg -n 'bin\\.js'` across the repo (excluding node_modules/dist/package-lock.json + the built sek.js) returning only the intended `sek-cli.js` form. enumerate-then-reconcile: the residue sweep is the completeness gate."
+    - "documentation/standard.md (well-specified mechanical rename, low design latitude). test-failures-never-out-of-scope: both cli-test and docs-build must be green. Diagrams: none. Empty context[] + annotated in-prompt reference list. git mv is a working-tree rename (not a commit) — the orchestrator still owns the commit."

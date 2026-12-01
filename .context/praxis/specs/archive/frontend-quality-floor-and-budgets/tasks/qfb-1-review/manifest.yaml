@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md (single-phase). The three-section spine is preserved verbatim; Phase-1-specific focus areas (freshness exit-1/exit-2 fidelity, idempotence, detector-parser coexistence A4, verbatim-transclusion byte-fidelity, no-spacing rule) are layered onto Section 1's dimensions, NOT added as competing top-level sections. One appendix — 'Appendix A — Generative-Artefact Pipeline & AVL Closure' — is placed after Section 3 and before the Recommendation."
+    - "human-decision.md keeps the three-gate structure intact; adds a Phase-1 note weighting broken-freshness-contract / non-deterministic-generator / paraphrased-transclusion / fabricated-spacing findings as at least High."
+    - "review-fix.md notes the scope is pre-decided by the human-decision step (compensating for the base template's semantic drift) and foregrounds regenerate-never-hand-edit + re-run the freshness gate after fixes."
+    - "documentation uses documentation/review.md (review pipeline shape: review + human-decision + optional review-fix handoffs), NOT standard/deviation."
+    - "review-fix step marked optional: true — the orchestrator skips it on APPROVE/BLOCK and runs it on REQUEST_CHANGES. {working-directory} substituted with the literal /data/projects/wp-component-editor/ where referenced."

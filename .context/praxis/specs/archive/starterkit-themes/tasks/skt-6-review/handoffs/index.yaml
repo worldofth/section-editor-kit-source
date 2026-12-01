@@ -1,0 +1,22 @@
+entries:
+  - step: review
+    file: review-result-1.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-09-03T20:40:00Z
+  - step: human-decision
+    file: human-decision-result-1.md
+    iteration: 1
+    status: complete
+    decision: REQUEST_CHANGES (fix all); lessons approve-none; template approve-both
+    timestamp: 2026-09-03T20:45:00Z
+  - step: review-fix
+    file: review-fix-result-1.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-09-03T20:55:00Z
+  - step: documentation
+    file: documentation-result-1.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-09-03T21:05:00Z

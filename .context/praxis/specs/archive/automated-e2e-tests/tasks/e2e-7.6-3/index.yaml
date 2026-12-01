@@ -1,0 +1,33 @@
+task_id: e2e-7.6-3
+title: "Re-run pa-8.5-2 deliberate-regression audit (third attempt) using updated audit-procedure (with bundle-rebuild step from e2e-7.6-1) against Chain 4.4 (with unresolvable handle from e2e-7.6-2); verify CAUGHT verdict; restore byte-identical; update spec.md A10"
+phase: 7.6
+
+pipeline:
+  - step: generator
+    prompt: generator/prompt.md
+    model: sonnet
+    context:
+      - generator/audit-procedure-and-success-criterion.md
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    prompt: evaluator/prompt.md
+    model: sonnet
+    dynamic:
+      handoffs: from:generator
+    handoff: handoffs/evaluator-result.md
+
+  - step: documentation
+    prompt: documentation/prompt.md
+    model: haiku
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

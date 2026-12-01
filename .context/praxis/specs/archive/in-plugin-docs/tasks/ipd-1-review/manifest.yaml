@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md for a single-phase review; the three-section spine (Section 1 Code Findings / Section 2 Lesson Recommendations / Section 3 Template Catalogue Recommendations) and the four pre-spine headers are preserved verbatim."
+    - "One phase-specific appendix layered AFTER Section 3 and BEFORE the Recommendation: 'Appendix A — Doc-Link Substrate Acceptance Closure' operationalises the spec's hard review trigger (re-verify every DocsLinks slug against astro.config.mjs; confirm the fieldTypeAnchor disposition; confirm zero hardcoded docs URLs; confirm both version constants bumped to 1.1.0; confirm dist/ unchanged) without competing with the spine."
+    - "review/human-decision.md adapted near-verbatim (three decision gates intact); review/review-fix.md used near-verbatim (already generic)."
+    - "documentation step uses documentation/review.md (review-task variant) — its context fields (review_handoff, human_decision_handoff, review_fix_handoff, task_status_intent) match the review pipeline, unlike standard.md/deviation.md."

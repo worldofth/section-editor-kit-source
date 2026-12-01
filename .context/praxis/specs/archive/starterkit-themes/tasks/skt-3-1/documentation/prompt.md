@@ -1,0 +1,23 @@
+# Documentation — skt-3-1: Add the render-mode filter, the classic templatePath→PHP resolver, and traversal hardening
+
+You are the documentation step. The generator built two shared primitives whose placement/hardening shape was an open design question (spec assumptions A1/A2), so it may have recorded a design deviation. Follow `.context/praxis/templates/documentation/deviation.md` in full. This prompt supplies task-specific context.
+
+Spec path: `.context/praxis/specs/starterkit-themes`. Task id: `skt-3-1`. Task title: "Add the render-mode filter, the classic templatePath->PHP resolver, and traversal hardening". Complexity: 4hr.
+
+Do NOT run any state-changing git command — the orchestrator owns the commit. Read-only git is encouraged. Do not modify source or re-run gates.
+
+Follow the deviation template's Steps 1–7. Task-specific handling:
+
+1. **Record any deviation (Step 4 / Step 3b).** Read the generator handoff's Deviations section. If the generator followed the pinned default (static `SectionRenderer::renderMode()` reading `sek/render_mode`, static `resolveTemplateFile()` with the five-part hardening), there is no deviation — record `deviations: []` and do NOT add `skt-3-1` to `tasks_with_deviations`. If the generator departed on PLACEMENT or hardening composition (a different class, a helper function, a different check ordering that still enforces all five), that was flagged as an open design decision (A1/A2) at task-creation time: record it `pre_approved: true`, `budget_counted: false` — do NOT increment `meta.deviation_tracking.current_count`, but DO add `skt-3-1` to `tasks_with_deviations`. A departure that WEAKENED the hardening (dropped/merged a check) or expanded scope (wired an actual branch) is a real runtime deviation — `pre_approved: false`, `budget_counted: true`, increment the count. Judge from the handoff and the evaluator's hardening review, do not assume.
+
+2. **Lessons Applied.** The task's `lessons` array is empty (`[]`) — state that explicitly; do NOT open with "No lessons were prescribed" phrasing that reads as a mismatch, just record the array is empty. If the generator noted `fixture-isolation-for-round-trip-tests` shaped the temp-theme test, capture it descriptively without claiming it was prescribed.
+
+3. **Coordination notes (Step 3d).** The generator was asked to emit a `COORDINATION-NOTE (open)` naming skt-3-2 and skt-3-3 as consumers of `renderMode()`/`resolveTemplateFile()`. If present in the generator handoff, carry the same greppable `COORDINATION-NOTE (open):` line into the progress session under a `### Coordination Notes` heading so the Phase 3 review can disposition it. Do NOT invent a closure — it stays open until skt-3-2/skt-3-3 consume the contract.
+
+4. **Assumption Validation Log audit (Step 3a).** `spec.md` has an Assumption Validation Log. This task is the first evidence toward **A1** ("render-mode is selected by an explicit theme-registered filter without regressing the Sage path") and **A2** ("a `realpath()`-under-theme-base gate is sufficient traversal hardening"). The filter (`sek/render_mode`) and the hardened resolver now exist and are unit-tested, but neither assumption is fully closed here: A1's "without regressing the Sage path" is proven when the branches land (skt-3-2/skt-3-3) and A2's sufficiency is truly exercised only under the live classic theme in Phase 6. Record both as **partially advanced** (the primitive + its rejection matrix exist and pass unit tests); do NOT flip either to `Confirmed` on this task's evidence alone. After any narrated row edit, run `git diff -- .context/praxis/specs/starterkit-themes/spec.md` to confirm the edit landed (per the deviation template's mandatory post-audit verification).
+
+5. **Diagrams (Step 4/5).** This task's `diagrams` array is `[architecture/wordpress-integration-bridge.md, preview/initial-load-sequence.md]`. Read both. Assess whether adding the render-mode discriminator + classic resolver changes what they depict (the preview render path / PHP integration bridge). The branches are not wired yet, so the runtime flow is unchanged — likely `no impact` or a `minor` note that the primitives now exist. Direct `/mermaid-diagram update` only if mechanical and unambiguous; otherwise flag `outdated`. When in doubt, flag for review.
+
+Commit type: `feat` (a new theme-registered filter and a reusable hardened resolver ship — a new capability the classic theme will consume). First line under 72 chars. Leave `Co-Authored-By` as the literal `{orchestrator will substitute}` placeholder.
+
+Return your results using `.context/praxis/templates/handoff/documentation-result.md`.

@@ -1,0 +1,20 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/product-docs-content.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator combines product-docs-content.md (truthfulness pin, Discipline 3 per-path clause, Discipline 5 voice, truthfulness-table output) with general.md (the PHP header/version edit, make make-pot, Docker preflight, shell hazards). Discipline 2 (screenshot manifest) dropped: the readme embeds no images; its Screenshots captions become a contract with pds-4-3 via a `## For pds-4-3` handoff block. Discipline 4 inverted: zero Pro mention, no tier badge, swept with check-package.mjs's TIER_B_TOKENS plus a broader read-and-classify sweep."
+    - "Maker decision 1 (task creation, 2026-10-06): Contributors stays `tomhopkins`; the wp.org account does not exist yet (D6(d) assumed it would). Documentation emits [pds-4-2 → pds-6-2] for the runbook to confirm it before upload."
+    - "Maker decision 2: the generator chooses ≤5 voice-conformant tags (today's `page builder`/`blocks` are banned terms and `blocks` misdescribes the plugin); maker sign-off at pds-4-review."
+    - "Maker decision 3: no docs/marketing URLs in the readme until pds-6-1, because check:package's placeholder-urls rule scans readme.txt (plan had said to write them against the placeholder). Documentation emits [pds-4-2 → pds-6-1]."
+    - "Maker decision 4 (plan correction): the plan said to keep the DoS FAQ's `sek_migrations_sweep_chunk_size` details exact, but that filter and the migration sweeps exist only in the pro plugin (section-editor-kit-pro/includes/RestController.php apply_filters call). The FAQ keeps the throttle/edge reasoning, lists only bounds the free code applies (e.g. ClipboardRepository MAX_ENTRIES_PER_USER and LIMIT queries), and drops the migrations paragraph. Removes a premium allusion the free readme had carried since rsh-5-1 (Tier B did not catch it)."
+    - "External services section traces Google Maps (GoogleMapsProvider.tsx loads the Maps JS API via @vis.gl APIProvider only when a key is saved; free build profile enables google-maps) per path, plus a classified outbound-call sweep."
+    - "Header Description replaced (banned term `component`), so the .pot's Description msgid changes alongside Project-Id-Version; make make-pot only, make check-pot green."
+    - "Evaluator adapts evaluator/prompt.md: php-test + check-pot only (no TS: type-check/lint/build N/A; no browser phase); the Docs Truthfulness Audit is the backbone (reviewer rebuilds the claim list, executing file:line per path, plan()-vs-readme two-way install list); bespoke Plugin Check readme check (slug read from list-checks) + Pass S (B043 must be gone); version three-way agreement; zero-Pro, placeholder and link-status sweeps; package:free + check:package (exit 1 only on SEK_DOCS_BASE_URL) and --allow-placeholder-urls (exit 0)."
+    - "Models: generator raised sonnet → opus; documentation raised haiku → sonnet (register work)."
+    - "Context delivery: Mode B (empty context[] + annotated runtime-read list)."
+    - "Task-creation decision 5 (post-review M4): WordPress's own feature names ('block theme(s)', 'block editor') are exempt from the banned-term list where they name that feature; 'block' for SEK's sections and 'custom' anywhere stay banned."
+    - "Post-review (fix all): the two SEK_VERSION test assertions (FREE/tests/DocsLinksTest.php, PRO/tests/VersionGateTest.php) are in-scope 1.2.0 edits with SEK_PRO_REQUIRES_SEK_VERSION left at 1.1.0 (H1); filter-absence sweep excludes readme.txt until after the rewrite (M3); TIER_B_TOKENS read not run (L8); DoS reasoning-survives wording (L9); spec-assumption-verification named at its points of use (L10); both sites in isAccessible (L15). See handoffs/task-creation-result.md § Post-review revision."
+    - "Second post-review (fix all): scratch convention (N11); short-description count read from the file, not a quoted printf (N18)."

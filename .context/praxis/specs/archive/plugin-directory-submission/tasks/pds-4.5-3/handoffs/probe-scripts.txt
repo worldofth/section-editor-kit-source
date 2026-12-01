@@ -1,0 +1,343 @@
+===== common.php
+<?php
+use Symfony\Component\Yaml\Yaml;
+$GLOBALS['ROOT'] = '/tmp/pds453/theme';
+$GLOBALS['OUT']  = '/tmp/pds453/out';
+@mkdir($GLOBALS['ROOT'] . '/sections', 0777, true);
+@mkdir($GLOBALS['ROOT'] . '/post-types', 0777, true);
+@mkdir($GLOBALS['OUT'], 0777, true);
+file_put_contents($GLOBALS['ROOT'] . '/.sek.yml', "sections: sections\npostTypes: post-types\n");
+$GLOBALS['FM'] = new \SEK\ConfigFileManager($GLOBALS['ROOT']);
+wp_set_current_user(1);
+
+/** The probe's entry classes, handles suffixed by depth so the analyser can find each one. */
+function p3_entries(string $d): array {
+    return [
+        // K: form-matched control (pds-4.5-2's class)
+        ['label' => 'K', 'handle' => "k_$d", 'type' => 'text', 'x_s' => 'keep', 'x_m' => ['owner' => 'tom', 'tags' => ['a', 'b']]],
+        // F: form-less types
+        ['label' => 'Uid', 'handle' => "uid_$d", 'type' => 'auto-uuid'],
+        ['label' => 'Mig', 'handle' => "mig_$d", 'type' => 'migration-path'],
+        ['label' => 'Pick', 'handle' => "pick_$d", 'type' => 'section-picker', 'sections' => ['sek-hero']],
+        ['label' => 'Glob', 'handle' => "glob_$d", 'type' => 'global-section'],
+        // L2: a form-less field carrying editor-valued keys and an unknown key
+        ['label' => 'UidX', 'handle' => "uidx_$d", 'type' => 'auto-uuid', 'description' => 'Help',
+            'triggersPreviewRefresh' => true,
+            'showWhen' => ['field' => "k_$d", 'value' => 'on'],
+            'adornment' => ['pre' => ['icon' => 'star'], 'post' => ['text' => 'cm']],
+            'validation' => [['type' => 'required', 'message' => 'Req'], ['type' => 'minLength', 'value' => 3, 'message' => 'Too short']],
+            'x_s' => 'keep'],
+        // R: children with a handle reference
+        ['label' => 'Kids', 'handle' => "kids_$d", 'type' => 'children', 'multiple' => true, 'sections' => ['sek-hero']],
+        // M: children mixing handle references and an inline section, order matters
+        ['label' => 'Mix', 'handle' => "mix_$d", 'type' => 'children', 'multiple' => true, 'sections' => [
+            'sek-hero',
+            ['label' => 'Card', 'handle' => 'card', 'category' => 'content', 'fields' => [['label' => 'A', 'handle' => 'a', 'type' => 'text']]],
+            'sek-feature-highlights',
+        ]],
+    ];
+}
+function p3_containers(): array {
+    return [
+        ['label' => 'Rows', 'handle' => 'rows', 'type' => 'repeater', 'fields' => array_merge(
+            [['label' => 'Cell', 'handle' => 'cell', 'type' => 'text']], p3_entries('rep'))],
+        ['label' => 'Panels', 'handle' => 'panels', 'type' => 'tabs', 'fields' => [
+            ['label' => 'One', 'handle' => 'one', 'type' => 'tab', 'fields' => p3_entries('tab')],
+        ]],
+        ['label' => 'Members', 'handle' => 'members', 'type' => 'children', 'multiple' => true, 'sections' => [
+            ['label' => 'Member', 'handle' => 'member', 'category' => 'content', 'fields' => array_merge(
+                [['label' => 'Name', 'handle' => 'name', 'type' => 'text']], p3_entries('ch'))],
+        ]],
+    ];
+}
+function p3_section_seed(bool $topOrphan): array {
+    $s = Yaml::parseFile(WP_PLUGIN_DIR . '/section-editor-kit/starter/sections/sek-feature-highlights.yaml');
+    $s['fields'] = array_merge($s['fields'], p3_entries('top'), p3_containers());
+    if ($topOrphan) { $s['x_top'] = 'keep'; }
+    return $s;
+}
+function p3_pt_seed(bool $topOrphan): array {
+    $s = Yaml::parseFile(WP_PLUGIN_DIR . '/section-editor-kit/starter/post-types/page.yaml');
+    $s['fields'] = array_merge($s['fields'], p3_entries('top'), p3_containers());
+    if ($topOrphan) { $s['sections'] = ['sek-hero']; }
+    return $s;
+}
+function p3_render(string $type, string $path): array {
+    $_GET['type'] = $type; $_GET['path'] = $path; $_GET['page'] = 'sek-config';
+    ob_start();
+    (new \SEK\AdminPages($GLOBALS['FM']))->renderEditPage();
+    $html = (string) ob_get_clean();
+    unset($_GET['type'], $_GET['path']);
+    preg_match('/<script type="application\/json" data-config>(.*?)<\/script>/s', $html, $c);
+    preg_match('/<input name="sek_config_data" type="hidden" value="([^"]*)">/', $html, $v);
+    preg_match('/<script type="application\/json" data-field-types>(.*?)<\/script>/s', $html, $t);
+    return [
+        'config'     => json_decode($c[1] ?? 'null', true),
+        'initial'    => json_decode(html_entity_decode($v[1] ?? '', ENT_QUOTES), true),
+        'fieldTypes' => json_decode($t[1] ?? 'null', true),
+    ];
+}
+===== stageA.php
+<?php
+require '/tmp/pds453/common.php';
+use Symfony\Component\Yaml\Yaml;
+$cells = [
+  'SEC-wrapped'   => ['section', 'p3-sec.yaml', p3_section_seed(true), 'mounted'],
+  'SEC-flatmount' => ['section', 'p3-sec.yaml', p3_section_seed(false), 'mounted'],
+  'SEC-unmounted' => ['section', 'p3-sec.yaml', p3_section_seed(false), 'unmounted'],
+  'PT-wrapped'    => ['content-type', 'p3-pt.yaml', p3_pt_seed(true), 'mounted'],
+  'PT-flatmount'  => ['content-type', 'p3-pt.yaml', p3_pt_seed(false), 'mounted'],
+  'PT-unmounted'  => ['content-type', 'p3-pt.yaml', p3_pt_seed(false), 'unmounted'],
+];
+$index = [];
+foreach ($cells as $name => [$type, $path, $seed, $mode]) {
+    $file = $GLOBALS['ROOT'] . '/' . ($type === 'content-type' ? 'post-types' : 'sections') . '/' . $path;
+    file_put_contents($file, Yaml::dump($seed, 12, 2));
+    $r = p3_render($type, $path);
+    $r['mode'] = $mode; $r['name'] = $name; $r['type'] = $type; $r['path'] = $path; $r['seedText'] = file_get_contents($file);
+    file_put_contents($GLOBALS['OUT'] . "/$name.render.json", wp_json_encode($r));
+    $index[] = $name;
+    echo "$name rendered: config=" . (is_array($r['config']) ? 'ok' : 'MISSING') . " initial=" . (is_array($r['initial']) ? 'ok' : 'MISSING') . " fieldTypes=" . count($r['fieldTypes']['fieldTypes'] ?? []) . "\n";
+}
+file_put_contents($GLOBALS['OUT'] . '/index.txt', implode("\n", $index));
+===== stageB.php
+<?php
+require '/tmp/pds453/common.php';
+class P3Handler extends \SEK\ConfigFormHandler { protected function terminate(): void { throw new \RuntimeException('__terminated__'); } }
+add_filter('wp_redirect', function ($loc) { $GLOBALS['p3_redirect'] = $loc; return false; }, 1);
+foreach (array_filter(explode("\n", file_get_contents($GLOBALS['OUT'] . '/index.txt'))) as $name) {
+    $r = json_decode(file_get_contents($GLOBALS['OUT'] . "/$name.render.json"), true);
+    $file = $GLOBALS['ROOT'] . '/' . ($r['type'] === 'content-type' ? 'post-types' : 'sections') . '/' . $r['path'];
+    file_put_contents($file, $r['seedText']);
+    $payloadFile = $GLOBALS['OUT'] . "/$name.payload.json";
+    $payload = json_decode(file_get_contents($payloadFile), true);
+    $GLOBALS['p3_redirect'] = '';
+    $_POST = [
+        'sek_config_nonce_field'   => wp_create_nonce('sek_config_nonce'),
+        'sek_config_data'          => wp_slash(file_get_contents($payloadFile)),
+        'sek_config_type'          => $r['type'],
+        'sek_config_action'        => 'update',
+        'sek_config_path'          => $r['path'],
+        'sek_config_original_path' => $r['path'],
+    ];
+    try { (new P3Handler($GLOBALS['FM']))->handleSubmission(); } catch (\RuntimeException $e) { if ($e->getMessage() !== '__terminated__') throw $e; }
+    copy($file, $GLOBALS['OUT'] . "/$name.saved.yaml");
+    file_put_contents($GLOBALS['OUT'] . "/$name.seed.yaml", $r['seedText']);
+    $shape = (is_array($payload) && ($payload['$sekWrapper'] ?? null) === true) ? 'wrapped' : 'flat';
+    echo "$name payload=$shape redirect=" . (str_contains($GLOBALS['p3_redirect'], 'notice=saved') ? 'saved' : $GLOBALS['p3_redirect']) . "\n";
+}
+===== client.mjs
+// Real client pre-mount path (main.tsx) + HiddenInput's shape rule, via jiti from the live src/.
+import { createJiti } from '/data/projects/wp-component-editor/node_modules/jiti/lib/jiti.mjs'
+import fs from 'node:fs'
+const REPO = '/data/projects/wp-component-editor'
+const jiti = createJiti(import.meta.url, { alias: { '@': REPO + '/src' }, moduleCache: false })
+const { reconcileValues } = await jiti.import(REPO + '/src/lib/sectionsDataLayer.ts')
+const { migrateAfterReconcile } = await jiti.import(REPO + '/src/lib/migrations/runner.ts')
+const { migrateFieldsLevel } = await jiti.import(REPO + '/src/lib/migrations/migrateSections.ts')
+const { GLOBAL_SECTION_WRAPPER_CONFIG } = await jiti.import(REPO + '/src/lib/globalSectionConfig.ts')
+
+const [inFile, outFile, stagesFile] = process.argv.slice(2)
+const r = JSON.parse(fs.readFileSync(inFile, 'utf8'))
+if (r.mode === 'unmounted') {
+  fs.writeFileSync(outFile, JSON.stringify(r.initial))
+  console.log(`${r.name}: unmounted, PHP initial posted as-is`)
+  process.exit(0)
+}
+const config = r.config
+const enriched = { ...r.fieldTypes, __globalWrapper: [GLOBAL_SECTION_WRAPPER_CONFIG] }
+let parsedValues = r.initial, parsedLostValues = {}
+if (r.initial && r.initial.$sekWrapper === true) { parsedValues = r.initial.values; parsedLostValues = r.initial.lostValues ?? {} }
+const { values: iv, lostValues: rl } = reconcileValues(parsedValues, config.fields, true, enriched)
+const merged = { ...parsedLostValues, ...rl }
+const { values: tv, lostValues: tl } = migrateAfterReconcile(iv, merged, config.fields, config.migrations ?? [])
+const { values, lostValues } = migrateFieldsLevel(tv, tl, config.fields, enriched)
+const payload = Object.keys(lostValues).length > 0 ? { $sekWrapper: true, values, lostValues } : values
+fs.writeFileSync(outFile, JSON.stringify(payload))
+if (stagesFile) fs.writeFileSync(stagesFile, JSON.stringify({ reconciled: iv, afterTop: tv, afterFields: values }))
+console.log(`${r.name}: shape=${Object.keys(lostValues).length ? 'wrapped' : 'flat'} topLost=[${Object.keys(lostValues).join(',')}]`)
+===== analyse.py
+import yaml, sys, json
+OUT = sys.argv[1]
+EDITOR = {'showWhenField','showWhenValue','adornmentPreIcon','adornmentPreText','adornmentPostIcon','adornmentPostText',
+          'minLengthValue','maxLengthValue','childrenSections','sectionHandle','_id','id','__kind','lostValues','$sekWrapper','_inline','_filePath','values'}
+CLASSES = [('K','k'),('F auto-uuid','uid'),('F migration-path','mig'),('F section-picker','pick'),('F global-section','glob'),
+           ('L2 auto-uuid+editor keys','uidx'),('R handle-ref children','kids'),('M mixed children','mix')]
+DEPTHS = ['top','rep','tab','ch']
+def leaks(o, p=''):
+    out=[]
+    if isinstance(o, dict):
+        for k,v in o.items():
+            if str(k) in EDITOR or '.' in str(k): out.append(f'{p}/{k}')
+            out += leaks(v, f'{p}/{k}')
+    elif isinstance(o, list):
+        for i,v in enumerate(o): out += leaks(v, f'{p}[{i}]')
+    return out
+def diffs(a,b,p=''):
+    out=[]
+    if isinstance(a,dict) and isinstance(b,dict):
+        for k in list(a)+[k for k in b if k not in a]:
+            if k not in b: out.append(f'{p}/{k} DROPPED')
+            elif k not in a: out.append(f'{p}/{k} ADDED={json.dumps(b[k])}')
+            else: out += diffs(a[k],b[k],f'{p}/{k}')
+    elif isinstance(a,list) and isinstance(b,list):
+        if len(a)!=len(b): out.append(f'{p} LEN {len(a)}->{len(b)} {json.dumps(b)[:120]}')
+        else:
+            for i,(x,y) in enumerate(zip(a,b)): out += diffs(x,y,f'{p}[{i}]')
+    elif a!=b or type(a)!=type(b): out.append(f'{p} CHANGED {a!r}->{b!r}')
+    return out
+def collect(o, acc):
+    if isinstance(o, dict):
+        if isinstance(o.get('handle'), str) and 'type' in o: acc.setdefault(o['handle'], o)
+        for v in o.values(): collect(v, acc)
+    elif isinstance(o, list):
+        for v in o: collect(v, acc)
+    return acc
+# also index saved fields that lost their type (handle corrupted to the type name) by label
+def collect_by_label(o, acc, path=''):
+    if isinstance(o, dict):
+        if isinstance(o.get('label'), str): acc.setdefault(path, o)
+        for k,v in o.items(): collect_by_label(v, acc, f'{path}/{k}')
+    elif isinstance(o, list):
+        for i,v in enumerate(o): collect_by_label(v, acc, f'{path}[{i}]')
+    return acc
+names = open(f'{OUT}/index.txt').read().split()
+summary = {}
+for n in names:
+    s=yaml.safe_load(open(f'{OUT}/{n}.seed.yaml')); w=yaml.safe_load(open(f'{OUT}/{n}.saved.yaml'))
+    S=collect(s,{}); W=collect(w,{})
+    l=leaks(w)
+    print(f'## {n}: PARSE-EQUAL={"YES" if s==w else "NO"} leaks={l or "none"}')
+    for cname,pre in CLASSES:
+        row=[]
+        for d in DEPTHS:
+            h=f'{pre}_{d}'
+            if h not in S: row.append('n/a'); continue
+            if h not in W: row.append('LOST'); continue
+            dd=diffs(S[h],W[h])
+            row.append('ok' if not dd else 'DIFF '+'; '.join(dd))
+        summary[(n,cname)] = row
+        print(f'  {cname:28s} ' + ' | '.join(row))
+    if s!=w:
+        for x in diffs(s,w)[:40]: print('    whole-file: '+x)
+===== stages.py
+import json, sys
+OUT=sys.argv[1]
+for n in open(f'{OUT}/index.txt').read().split():
+    try: s=json.load(open(f'{OUT}/{n}.stages.json'))
+    except FileNotFoundError: print(f'{n}: unmounted (no client stages)'); continue
+    eq1 = json.dumps(s['reconciled'],sort_keys=True)==json.dumps(s['afterTop'],sort_keys=True)
+    eq2 = json.dumps(s['afterTop'],sort_keys=True)==json.dumps(s['afterFields'],sort_keys=True)
+    c=s['afterFields']['content']
+    def show(e):
+        if not isinstance(e,dict): return repr(e)
+        if 'sectionHandle' in e and 'handle' not in e: return f"ref:{e['sectionHandle']}"
+        if 'values' not in e: return f"STUB:{e.get('handle')}({(e.get('lostValues') or {}).get('handle')})"
+        return f"{e.get('handle')}:{e['values'].get('handle')}"
+    print(f'{n}: migrateAfterReconcile unchanged={eq1} migrateFieldsLevel unchanged={eq2}')
+    print('   top content:', [show(e) for e in c])
+    for e in c:
+        v=e.get('values') or {}
+        if v.get('handle') in ('rows',): print('   rows.fields:', [show(x) for x in v.get('fields',[])])
+        if v.get('handle') in ('panels',): print('   panels.one.fields:', [show(x) for x in v['fields'][0]['values'].get('fields',[])])
+        if v.get('handle') in ('members',): print('   members.member.fields:', [show(x) for x in v['childrenSections'][0]['values'].get('fields',[])])
+        if str(v.get('handle','')).startswith(('kids_','mix_')): print(f"   {v['handle']}.childrenSections:", [show(x) for x in v.get('childrenSections',[])])
+===== run.sh
+#!/usr/bin/env bash
+# usage: run.sh <label>   (before|after)  — full probe: render, client, save, analyse
+set -u
+SP=/tmp/claude-1000/-data-projects-wp-component-editor/871e1746-65b5-46ca-b391-211fcbbda544/scratchpad/pds453/probe
+LBL=$1
+OUT=$SP/out-$LBL
+rm -rf "$OUT"; mkdir -p "$OUT"
+cd /data/projects/wp-component-editor/docker/free-site
+docker exec sek_free_php_cli rm -rf /tmp/pds453
+docker exec sek_free_php_cli mkdir -p /tmp/pds453
+for f in common.php stageA.php stageB.php; do docker cp "$SP/$f" sek_free_php_cli:/tmp/pds453/$f >/dev/null; done
+echo '--- stageA'
+docker compose exec -T -w /var/www/html php-cli wp eval-file /tmp/pds453/stageA.php --allow-root || exit 1
+docker cp sek_free_php_cli:/tmp/pds453/out/. "$OUT/" >/dev/null
+echo '--- client'
+for n in $(cat "$OUT/index.txt"); do node "$SP/client.mjs" "$OUT/$n.render.json" "$OUT/$n.payload.json" "$OUT/$n.stages.json" || exit 1; done
+for n in $(cat "$OUT/index.txt"); do docker cp "$OUT/$n.payload.json" sek_free_php_cli:/tmp/pds453/out/ >/dev/null; done
+echo '--- stageB'
+docker compose exec -T -w /var/www/html php-cli wp eval-file /tmp/pds453/stageB.php --allow-root || exit 1
+docker cp sek_free_php_cli:/tmp/pds453/out/. "$OUT/" >/dev/null
+docker exec sek_free_php_cli rm -rf /tmp/pds453
+docker exec sek_free_php_cli test -e /tmp/pds453 && echo 'container tmp NOT removed' || echo 'container tmp removed'
+echo '--- analyse'
+python3 "$SP/analyse.py" "$OUT"
+===== mirror-client.mjs
+import { createJiti } from '/data/projects/wp-component-editor/node_modules/jiti/lib/jiti.mjs'
+import fs from 'node:fs'
+const REPO = '/data/projects/wp-component-editor'
+const jiti = createJiti(import.meta.url, { alias: { '@': REPO + '/src' }, moduleCache: false })
+const { reconcileValues } = await jiti.import(REPO + '/src/lib/sectionsDataLayer.ts')
+const { GLOBAL_SECTION_WRAPPER_CONFIG } = await jiti.import(REPO + '/src/lib/globalSectionConfig.ts')
+const [inFile, outFile] = process.argv.slice(2)
+const r = JSON.parse(fs.readFileSync(inFile, 'utf8'))
+const v = r.initial.$sekWrapper === true ? r.initial.values : r.initial
+const { values } = reconcileValues(v, r.config.fields, true, { ...r.fieldTypes, __globalWrapper: [GLOBAL_SECTION_WRAPPER_CONFIG] })
+fs.writeFileSync(outFile, JSON.stringify(values.content))
+===== mirror-trait.php
+<?php
+require '/tmp/pds453m/EmulatesFieldEntryReconcile.php';
+final class P3Mirror { use \SEK\Tests\Support\EmulatesFieldEntryReconcile; public function run(array $e, array $f): array { return $this->reconcileFieldEntries($e, $f); } }
+foreach (['SEC-flatmount', 'PT-flatmount'] as $n) {
+    $r = json_decode(file_get_contents("/tmp/pds453m/$n.render.json"), true);
+    $forms = array_column($r['fieldTypes']['fieldTypes'], 'fields', 'handle');
+    $v = ($r['initial']['$sekWrapper'] ?? null) === true ? $r['initial']['values'] : $r['initial'];
+    file_put_contents("/tmp/pds453m/$n.trait.json", wp_json_encode((new P3Mirror())->run($v['content'], $forms)));
+    echo "$n trait done\n";
+}
+===== mirror-compare.py
+import json, sys
+D=sys.argv[1]
+DROP={'id','_id','order','templatePath'}
+def norm(o):
+    if isinstance(o, dict): return {k: norm(v) for k, v in sorted(o.items()) if k not in DROP}
+    if isinstance(o, list): return [norm(x) for x in o]
+    return o
+def first_diff(a,b,p=''):
+    if type(a)!=type(b): return f'{p}: {type(a).__name__} vs {type(b).__name__}'
+    if isinstance(a,dict):
+        for k in sorted(set(a)|set(b)):
+            if k not in a or k not in b: return f'{p}/{k}: only in {"client" if k in a else "trait"}'
+            d=first_diff(a[k],b[k],f'{p}/{k}')
+            if d: return d
+        return None
+    if isinstance(a,list):
+        if len(a)!=len(b): return f'{p}: len {len(a)} vs {len(b)}'
+        for i,(x,y) in enumerate(zip(a,b)):
+            d=first_diff(x,y,f'{p}[{i}]')
+            if d: return d
+        return None
+    return None if a==b else f'{p}: {a!r} vs {b!r}'
+for n in ['SEC-flatmount','PT-flatmount']:
+    c=norm(json.load(open(f'{D}/{n}.client.json'))); t=norm(json.load(open(f'{D}/{n}.trait.json')))
+    stubs=json.dumps(c).count('"lostValues"'); refs=json.dumps(c).count('"sectionHandle"')
+    print(f'{n}: client==trait {c==t} (entries={len(c)}, sectionHandle items={refs}) first_diff={first_diff(c,t)}')
+===== mirror.sh
+#!/usr/bin/env bash
+SP=/tmp/claude-1000/-data-projects-wp-component-editor/871e1746-65b5-46ca-b391-211fcbbda544/scratchpad/pds453/probe
+OUT=$SP/out-${1:-after}; D=$SP/mirror-${1:-after}; rm -rf $D; mkdir -p $D
+for n in SEC-flatmount PT-flatmount; do node $SP/mirror-client.mjs $OUT/$n.render.json $D/$n.client.json; done
+docker exec sek_free_php_cli mkdir -p /tmp/pds453m
+docker cp /data/projects/wp-component-editor/site/web/app/plugins/section-editor-kit/tests/Support/EmulatesFieldEntryReconcile.php sek_free_php_cli:/tmp/pds453m/ >/dev/null
+docker cp $SP/mirror-trait.php sek_free_php_cli:/tmp/pds453m/ >/dev/null
+for n in SEC-flatmount PT-flatmount; do docker cp $OUT/$n.render.json sek_free_php_cli:/tmp/pds453m/ >/dev/null; done
+(cd /data/projects/wp-component-editor/docker/free-site && docker compose exec -T -w /var/www/html php-cli wp eval-file /tmp/pds453m/mirror-trait.php --allow-root)
+for n in SEC-flatmount PT-flatmount; do docker cp sek_free_php_cli:/tmp/pds453m/$n.trait.json $D/ >/dev/null; done
+docker exec sek_free_php_cli rm -rf /tmp/pds453m; docker exec sek_free_php_cli test -e /tmp/pds453m || echo 'container tmp removed'
+python3 $SP/mirror-compare.py $D
+===== r1.php
+<?php
+use SEK\ConfigTransformer; use Symfony\Component\Yaml\Yaml;
+function ks($a){ if(!is_array($a)) return $a; if(array_is_list($a)) return array_map('ks',$a); ksort($a); return array_map('ks',$a); }
+function firstdiff($a,$b,$p=''){ if(is_array($a)&&is_array($b)){ foreach(array_unique(array_merge(array_keys($a),array_keys($b))) as $k){ if(!array_key_exists($k,$a)) return "$p/$k only-after"; if(!array_key_exists($k,$b)) return "$p/$k DROPPED"; $d=firstdiff($a[$k],$b[$k],"$p/$k"); if($d) return $d; } return null;} return $a===$b?null:"$p changed ".json_encode($a)."→".json_encode($b); }
+$t=new ConfigTransformer(); $files=array_filter(explode("\n", trim(file_get_contents('/tmp/pds453r1/files.txt'))));
+$ok=0;$bad=0;
+foreach($files as $f){ [$type,$path]=explode(' ',$f,2); $c=Yaml::parseFile($path); if(!is_array($c)||!isset($c['fields'])){continue;}
+  $e=$t->configToEditor($c,$type); $e['_filePath']='x.yaml'; $back=$t->editorToConfig($e,$type);
+  $d=firstdiff(ks($c),ks($back)); if($d){$bad++; echo "DIFF $path :: $d\n";} else $ok++; }
+echo "equal=$ok differ=$bad\n";

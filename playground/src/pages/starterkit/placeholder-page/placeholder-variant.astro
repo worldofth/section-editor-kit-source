@@ -1,0 +1,52 @@
+---
+// Astro placeholder page for the "starterkit" build target — scaffolded by
+// /frontend init. A plain <body class="p-8"> that renders raw Tailwind
+// utilities and the real --sek-* token layer, resolvable at the stable direct
+// route http://localhost:5173/starterkit/placeholder-page/placeholder-variant.html
+// (built to dist/starterkit/placeholder-page/placeholder-variant.html via
+// astro.config.mjs `build.format: 'file'`).
+//
+// Importing playground.css here is what threads the token + determinism chain
+// (playground.css → determinism.css + ../src/styles/tokens.generated.css)
+// into the built page: Vite compiles it and Astro injects a first-paint
+// <link> to the emitted stylesheet. The token layer is CONSUMED, never
+// re-implemented.
+//
+// Static-subset fence: plain `class="..."` only, one real <slot> (via
+// PlaceholderCard), no className / class:list / {expr} / client:* — so the
+// built HTML ships zero client JS and the screenshot gate stays deterministic.
+import '../../../../playground.css'
+import PlaceholderCard from '../../../components/PlaceholderCard.astro'
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>starterkit — placeholder</title>
+  </head>
+  <body class="p-8">
+    <!-- Placeholder scaffolded by /frontend init for the "starterkit" build
+         target under the Astro build-then-serve playground. Proves the built
+         render surface applies raw Tailwind utilities and the real --sek-*
+         token layer on a plain body, and that an Astro component <slot>
+         projects children. Superseded once the design route pins real variants
+         under src/pages/starterkit/ — delete this page (and its placeholder-page/
+         directory) once at least one real page/variant exists for starterkit. -->
+    <PlaceholderCard>
+      <h1 class="text-2xl font-bold">starterkit — placeholder</h1>
+      <p class="mt-2">
+        This target was scaffolded under the Astro build-then-serve playground.
+        Author real pages as <code>src/pages/starterkit/&lt;page&gt;/&lt;variant&gt;.astro</code>,
+        run <code>npm run design:build</code> to emit the static tree, and
+        <code>npm run design:preview</code> to serve it on port 5173.
+      </p>
+      <button
+        type="button"
+        class="mt-4 rounded-md bg-primary p-4 text-on-primary"
+      >
+        Placeholder action
+      </button>
+    </PlaceholderCard>
+  </body>
+</html>

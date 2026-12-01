@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/skill-implementation.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator prompt adapts skill-implementation.md by stripping skill-authoring sections (YAML frontmatter conventions, prompt-structure guidance) and substituting a sweep-discipline shape: catalogue-anchored backtick-form rewrite across a frozen file list. Predecessor Output section names the canonical namespaced form established by scd-1-1/1-2/2-1/2-2/2-3."
+    - "Evaluator prompt uses the markdown-only variant (templates/evaluator/prompt-markdown-only.md). Phase 1 mechanical checks dropped (validations: []). Phase Po skipped with documented rationale (praxis-framework content authored AT this project FOR this project's workflow). Phase S/P/Q always-on plus a phase-specific Sweep Verification phase running the verbatim grep contract."
+    - "Documentation prompt uses standard variant — the sweep is mechanical with a fixed grep target, no exploratory latitude."
+    - "Working-directory placeholder substituted with literal /data/projects/wp-component-editor/."
+    - "Static context: generator/route-catalogue.md (frozen praxis route name list) and generator/sweep-targets.md (current file inventory with hit counts at task-creation time)."

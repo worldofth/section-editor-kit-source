@@ -1,0 +1,58 @@
+framework-id: tactical-mandate
+framework-category: strategy
+coverage-lenses:
+  - mandate-synthesis
+  - channel-content-campaign-steer
+  - referral-partnership-priority
+  - capacity-alignment-check
+  - non-goals
+
+questions:
+  - id: mandate-in-one-sentence
+    weight: 3
+    lens: mandate-synthesis
+    status: active
+    summary: "Combines the positioning decision and the stage priorities into one sentence naming the cycle's tactical mandate"
+    file: mandate-in-one-sentence.md
+
+  - id: mandate-shape-per-tactic
+    weight: 3
+    lens: channel-content-campaign-steer
+    status: active
+    summary: "Checks how the mandate steers channels, content, and campaigns differently"
+    file: mandate-shape-per-tactic.md
+
+  - id: last-five-referrals-source
+    weight: 3
+    lens: referral-partnership-priority
+    status: active
+    summary: "Surfaces where the last five clients actually came from and how much of that was left to chance"
+    file: last-five-referrals-source.md
+
+  - id: referral-dismissal-check
+    weight: 3
+    lens: referral-partnership-priority
+    status: active
+    summary: "Pushes back on the instinct that referral already works fine and doesn't need deliberate systematisation"
+    file: referral-dismissal-check.md
+
+  - id: mandate-against-envelope
+    weight: 3
+    lens: capacity-alignment-check
+    status: active
+    summary: "Cross-checks the mandate's ambition against the already-settled capacity envelope"
+    file: mandate-against-envelope.md
+
+  - id: explicit-non-goal
+    weight: 3
+    lens: non-goals
+    status: active
+    summary: "Names what this cycle is explicitly not doing, as a decision rather than a lower priority"
+    file: explicit-non-goal.md
+
+  - id: tempting-off-mandate-idea
+    weight: 3
+    lens: non-goals
+    status: active
+    summary: "Names a tempting idea deliberately set aside this cycle and what made it tempting enough to name"
+    file: tempting-off-mandate-idea.md

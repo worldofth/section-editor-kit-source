@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/praxis-route-update.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator combines praxis-route-update.md's targeted-edit discipline (sections-to-touch / sections-not-to-touch, cold-read pre-flight, predecessor runtime-read, surgical-diff scope-containment) with a two-static-context-file scaffolding (generator/sections-to-touch.md scope file + generator/mirror-parity-anchors.md verbatim-anchor + diff-command file) per the template's Static Context File Strategy."
+    - "Frontmatter description rewrite is authorised (pre-approved override of praxis-route-update.md's no-frontmatter-change rule): the route's substrate changed from plain-Vite/.html to Astro build-then-serve, and the live description advertises 'Vite config', the .html placeholder, and the retired model — name/argument-hint/user-invocable/model/effort preserved. Mirrors the ffr-5-1 / ffr-6-1 authorised-override precedent."
+    - "Evaluator uses prompt-markdown-only.md, NOT the standard prompt.md, because validations is []. Its load-bearing phase is a mirror-parity audit (extract each inline code block from the SKILL, byte-diff against the real committed source file, confirm reciprocal DRIFT-GUARD headers both ways). Phase Po skipped (project-bound praxis content). A no-regression `npm run test -- scripts/` guard is folded in as a Phase-0-style check because the task touches comment headers in real .mjs/config files (per test-failures-never-out-of-scope)."
+    - "Documentation uses deviation.md: the plan grants latitude the task settles at runtime (altitude scaffold shape, the accepted unstyled-index deviation + coordination-note closure, the file-count reshaping from 5 mirrors to the Astro set, deletion of the inert vite.config.ts). No AVL row is scoped to Phase 7 — the doc step records the 'no row closes this phase' disposition per Step 3a."
+    - "Human decisions settled at task creation: (1) accept the unstyled dist/index.html deviation and close the [ffr-7-1] coordination note as accepted (styled shell NOT built here; Phase 8 is the alternative owner if reframed); (2) delete the inert playground/vite.config.ts and its stale drift-guard, add a reciprocal drift-guard to astro.config.mjs; (3) retire the flat wireframes/ + library/ dirs in favour of empty pages/ / sections/ / elements/ altitude collection folders."

@@ -1,0 +1,23 @@
+---
+// Block "Premium" product-tier callout.
+//
+// Thin wrapper around Starlight's built-in <Aside> with a fixed title so
+// every premium callout in the docs reads consistently. Pass the body copy
+// as the default slot. As with Premium.astro, this answers only "is this
+// feature in the free download or the premium download?" The slotted body
+// text must stay at the tier-label register (e.g. "This feature ships in
+// the premium download.") and must not describe build flags, feature-flag
+// groups, config-level gating, cross-plugin mechanics, or licensing.
+//
+// Usage in an .mdx page (import path relative to the page's location):
+//   import PremiumAside from '../../components/PremiumAside.astro';
+//   ...
+//   <PremiumAside>
+//     This feature ships in the premium download.
+//   </PremiumAside>
+import { Aside } from '@astrojs/starlight/components';
+---
+
+<Aside type="note" title="Premium">
+  <slot />
+</Aside>

@@ -1,0 +1,34 @@
+label: Callout
+handle: callout
+templatePath: blocks.callout
+category: content
+icon: megaphone
+description: Full-bleed dark closing-CTA band -- an embedded cta heading/body, a newsletter shortcode, and a primary link button.
+
+fields:
+  - label: Embedded CTA
+    handle: embeddedCta
+    type: sections
+    description: Embeds one cta section instance (this theme's own starterkit-local cta.yaml, not sage's cta-1 -- ConfigLoader only discovers sections in the active theme) for its heading/description copy.
+    sections:
+      - cta
+
+  - label: Newsletter Form
+    handle: newsletterForm
+    type: shortcode
+    description: Newsletter signup shortcode, expanded via sekeditor_text() -> do_shortcode(). Pick a tag from the registered-shortcodes list (an unregistered tag renders as raw shortcode text).
+
+  - label: Primary Link
+    handle: primaryLink
+    type: link
+    description: Primary CTA button (demo label "Start a project")
+    options:
+      types:
+        - url
+        - page
+        - anchor
+      anchors:
+        - label: Top
+          value: "#top"
+        - label: Footer
+          value: "#footer"

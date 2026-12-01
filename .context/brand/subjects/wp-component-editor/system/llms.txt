@@ -1,0 +1,45 @@
+<!-- Provenance:
+  - .context/brand/subjects/wp-component-editor/sessions/ai-voice-v1.md (llms.txt sketch; public links pending launch)
+  - This bundle's own file inventory
+-->
+
+# SEK (Section Editor Kit)
+
+> A section system for WordPress. Define sections once in version-controlled config, and
+> the meaning you build survives every handover.
+
+SEK makes the section a first-class primitive in WordPress: co-located YAML config plus
+Blade templates, git-versioned and PR-reviewable, with no database drift. Fields live
+inside sections. Built for Roots/Sage developers and the editors they build for.
+
+## Voice
+
+- Character: Creator primary, Caregiver secondary. Competence warmed by down-to-earth groundedness.
+- Register: considered, grounded, precise. Idea-led, never hype. No em dashes.
+- Say "section" (never component or block). Never "solution" or "page builder".
+
+## Key messages
+
+- One place to build a section, with the whole thing in view.
+- Config is the source of truth, in version control.
+- Sections are a built-in primitive, not one you assemble from custom fields.
+
+## This bundle
+
+Recommended consumption order for an AI agent:
+
+1. `prompts/system-prompt.md` — the compiled system prompt (voice + visual hard rules); start here to produce anything.
+2. `voice.yaml` — the full voice schema: persona, chart, spectra, tone map, terminology bank, 13 do/don't pairs.
+3. `tokens.json` — DTCG v1 design tokens: colour (light/dark), radius, type, motion. No spacing tokens by decision (Tailwind native).
+4. `rules.json` — per-component do/don't rules with brandWeight tags and principle citations.
+5. `prompts/{hero-headline,button,error-message,onboarding,social-post,blog-opener}.md` — per-content-type constraints with examples and anti-examples.
+6. `index.md` — the human-readable brand system overview with held tensions.
+7. `llms-full.txt` — everything above concatenated with the foundation and synthesis context; read when you need the full reasoning trail.
+
+Known gaps: social-post and blog-opener carry constraints but no workshop-authored examples (SEK is pre-launch); token colour values are Lab-approximated pending CAM16 regeneration.
+
+## Links
+
+- Docs: (pending launch)
+- How it works: (pending launch)
+- Install the free plugin: (pending launch)

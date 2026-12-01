@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator prompt adapts general.md for a small two-file admin task: (1) append a new entry for brand-creation-framework to .context/praxis/specs/completed.yaml with the canonical recent-completion shape (name / path / status / completed / summary), (2) Edit .context/praxis/specs/active.yaml to remove the brand-creation-framework entry. The summary block must be authored from the spec's actual outcomes (read spec.md + project-plan.md + all 7 phase reviews + the full-spec review). The prompt names the discovery-framework-v2 entry in completed.yaml as the canonical shape reference."
+    - "Evaluator prompt adapts prompt-markdown-only.md (the markdown/YAML-only variant). Drops Phase 1 (Mechanical Checks) entirely — no type-check / lint / test / build apply. Structural Verification phase: confirms brand-creation-framework entry exists in completed.yaml at the canonical shape; confirms entry is absent from active.yaml; confirms .context/praxis/specs/brand-creation-framework/ directory is intact (not moved or deleted). Portability Grep phase: rg -F 'brand-creation-framework' against both yaml files to confirm one match in completed.yaml and zero matches in active.yaml. Qualitative Review phase: assesses the summary block prose against spec outcomes (was the spec's distinctive contribution surfaced; were the deviations documented; was the AVL closure outcome reflected). No browser testing."
+    - "Documentation prompt adapts documentation/standard.md for the closure-admin shape. Commit type is `chore` (administrative bookkeeping, no production code change). After this task, current_phase remains at 999 (the spec is now closed); next_task is set to null (no further tasks remain). The task entry's status moves to passed. No diagrams affected (per spec.md Diagram Impact)."
+    - "Validations array is empty ([]) — the deliverable is markdown / YAML edits only with no automated test coverage. The evaluator's markdown-only variant handles structural verification + portability grep + qualitative review without any mechanical-check phase."
+    - "Working directory placeholder ({working-directory}) is substituted with the literal absolute path /data/projects/wp-component-editor/ throughout the generator, evaluator, and documentation prompts."

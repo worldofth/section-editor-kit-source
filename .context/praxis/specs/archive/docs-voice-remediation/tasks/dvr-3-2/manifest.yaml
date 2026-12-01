@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/product-docs-content.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts product-docs-content.md as a construction-aware voice-remediation LINE-EDIT of shipped pages: keeps the truthfulness pin, Discipline 5 (voice-conformance), and prose-only conventions; drops the net-new-authoring disciplines (screenshot-manifest reconcile, source-of-definition helper attribution). Cites sba-7-1's glyph-vs-prose discriminator (composition-diagram.md:177)."
+    - "Empty context[] + annotated Mode-B runtime-read list (the six core-concepts pages, voice-rulebook.md, voice.yaml, research §3/§4, the base template). Line numbers/counts are hypotheses located live (handoff-runtime-read weight 5)."
+    - "Salient special site: handles-and-blade.mdx's `templatePath` heading, joined to "from config to template" by an em dash, converts to the colon form under the A4 heading policy."
+    - "Evaluator uses prompt-markdown-only.md with docs-build composed as Phase 0 (documented override of the empty-validations precondition; lpl-5-1 precedent). Phase E runs the inventory-independent per-page rg -c '\x{2014}' = 0 sweep. Phase Q carries the meaning-preservation read (A1). Phase Po skipped with rationale (project's own product docs). Working-directory literal: /data/projects/wp-component-editor/."
+    - "Documentation uses deviation.md; AVL Step 3a appends this batch's partial A1 evidence (stays Pending). Coordination-Note register available for an em dash in an imported _generated fragment."

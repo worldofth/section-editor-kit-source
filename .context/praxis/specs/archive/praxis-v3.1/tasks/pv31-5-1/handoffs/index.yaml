@@ -1,0 +1,22 @@
+entries:
+  - step: generator
+    file: generator-result.md
+    status: complete
+    timestamp: 2026-04-04T00:00:00Z
+  - step: evaluator
+    file: evaluator-result.md
+    status: complete
+    timestamp: 2026-04-04T00:01:00Z
+    next_step: generator
+  - step: generator
+    file: generator-result.md
+    status: complete
+    timestamp: 2026-04-04T00:02:00Z
+  - step: evaluator
+    file: evaluator-result.md
+    status: complete
+    timestamp: 2026-04-04T00:03:00Z
+  - step: documentation
+    file: documentation-result.md
+    status: complete
+    timestamp: 2026-04-04T00:04:00Z

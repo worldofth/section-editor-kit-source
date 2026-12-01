@@ -1,0 +1,13 @@
+# Review Fix — fr-3-review: Phase 3 (init route)
+
+You remediate the approved findings from the Phase 3 review. Follow `.context/praxis/templates/review/review-fix.md` in full — it is already generic and needs no structural adaptation. This prompt adds only the Phase-3 specifics below.
+
+- **Review report**: `.context/praxis/specs/frontend-framework/reviews/phase-3-review.md`. Spec path: `.context/praxis/specs/frontend-framework`.
+- **Scope already decided.** The human-decision step has already recorded the scoping decisions (which code findings, which lesson recommendations, which template catalogue updates to apply, and the portability + scaffold-parity + idempotence resolutions). Read the human-decision handoff and honour those recorded decisions — do NOT re-ask the human to scope the work. (This compensates for the known template drift where review-fix.md assumes it handles scoping itself; here the human-decision step owns scoping.)
+- **This is a portable markdown SKILL — verify by re-reading + re-grepping, not by re-running code gates.** The sole Phase 3 deliverable is `.frameworks/frontend/routes/init/SKILL.md`. There is no source code to type-check/lint/test/build and no browser surface. After any fix, re-read the SKILL and re-run the portability grep (`rg -i "wp-component-editor|wce-config|sek\.dev|tom-hopkins|make up|make down|npm run" .frameworks/frontend/routes/init/SKILL.md` — the spec's canonical byte-identical token set, plus the `website`-baked-in check) to confirm the leak is closed.
+- **Portability fixes**: if the review found a real subject or a literal target baked into a scaffold instruction, replace it with the `{subject}`/`{target}` parameter form and re-confirm the zero-hit grep.
+- **Scaffold-parity fixes**: if a scaffolded path drifted from Data Models, correct the SKILL's Step 2/Step 3 to byte-match Data Models. Any scaffold-path rename must stay byte-symmetric with the spec's Data Models — fix the SKILL, not Data Models (Data Models is the authoritative layout source).
+- **Idempotence fixes**: if the refusal block was missing or would clobber, add/restore a verbatim non-destructive refusal; if the shared-infra handling would duplicate/overwrite committed Phase 2 infra, correct it to present-then-skip.
+- **Determinism fixes**: if `init` had drifted into conversational/phase-gated behaviour, restore the deterministic scaffold shape (no approval loops).
+- **Lesson and template catalogue changes** are applied inline regardless of the code-fix path, per the base template.
+- Do NOT run `git add`/`git commit` — the orchestrator commits after the documentation step.

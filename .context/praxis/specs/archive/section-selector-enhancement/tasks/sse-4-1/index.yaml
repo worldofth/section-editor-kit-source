@@ -1,0 +1,38 @@
+task_id: sse-4-1
+title: "Browser testing of grid view, list view, toggle, and popover"
+phase: 4
+
+pipeline:
+  - step: coding
+    prompt: coding/prompt.md
+    context: []
+    dynamic:
+      lessons: path
+      handoffs: from:scout
+    handoff: handoffs/coding-result.md
+
+  - step: validation
+    prompt: validation/prompt.md
+    context: []
+    dynamic:
+      handoffs: from:coding
+    handoff: handoffs/validation-result.md
+
+  - step: browser-testing
+    prompt: browser-testing/prompt.md
+    context: []
+    dynamic:
+      handoffs: from:coding
+    handoff: handoffs/browser-result.md
+
+  - step: documentation
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

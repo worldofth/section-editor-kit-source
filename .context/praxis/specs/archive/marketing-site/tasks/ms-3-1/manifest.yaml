@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapted from general.md in its Mode-B self-contained-astro shape (empty context[] + runtime-read list). Composes the Home route (src/pages/index.astro) from playground home/designs/design-c.astro under BaseLayout: sheds the design's own <!doctype>/<head>/Google-Fonts @import and re-points playground-relative imports to marketing-site's own src/components tree; ports the inline asymmetric hero + entrance motion; replaces the checkbox-hack hero enlarger with the ms-2-4 data-lightbox-full trigger button; re-copies + converts the split-pane screenshot (deleted by ms-2-review L1) to astro:assets; builds ArticlesTeaser into the page (its hide is ms-3-3's single-flag job)."
+    - "Predecessor Output section runtime-reads the ms-2-* handoffs but is told the authoritative reality: BaseLayout owns the single <Lightbox/> (ms-2-review M1), so the page mounts NO Lightbox; relative imports only (no path aliases); the split-pane PNG must be re-copied from playground/public/screenshots/."
+    - "Evaluator adapted to the Isolated Sub-Package profile (root tokens not-applicable; marketing-type-check + marketing-test + marketing-build) PLUS a browser spot-check of / against the Astro preview server (hero renders, lightbox opens/Escape/focus-restore, reduced-motion suppressed). Includes must-be-zero sweeps for residual absolute /screenshots/ paths and checkbox-hack remnants, and confirms the page mounts no second Lightbox."
+    - "Documentation uses deviation.md: the split-pane screenshot re-copy + the page-owned hero lift give the generator real adaptation latitude, so deviations are expected and must be recorded inline."

@@ -1,0 +1,129 @@
+---
+// DIRECTION CONTRACT — website/how-it-works — design variant B (editorial spine)
+// thesis: The spine read as a magazine — big Bitter numerals as the markers themselves (no badge
+//         chrome), each mechanism a two-column editorial row (numeral + heading left, body + article
+//         link right) hung off a thin connecting rule. Mirrors home design-c's left-aligned
+//         editorial rhythm; the numeral does the counting, the whitespace does the grouping. Most
+//         readable for a page that doubles as the article-marketing landing.
+// budget-profile:
+//   color-strategy:          considered   (warm neutrals field; outline-toned numerals; green reserved to the header CTA; article links muted→secondary on hover)
+//   typographic-expression:  maxed        (full-ramp span in one composition: 4xl display numerals against md body, sharp display-vs-support contrast)
+//   depth-materiality:       restrained   (flat; a hairline vertical spine, numerals-as-markers, no cards or elevation)
+//   motion:                  considered   (hover/focus transitions on links and the row article-links, one element at a time; no entrance orchestration)
+//   delight:                 considered   (the oversized editorial numerals and the asymmetric magazine rhythm)
+// variant-basis: in-box
+// COMPOSED BY REFERENCE: reuses the shared F1 Footer (home-section-01), F3 dark payoff ProseCardDark
+//   (home-section-05), and F2 CtaBand (home-section-02). The intro is the F3 prose language inline as
+//   the page opener; the editorial 01-04 spine is the page's S2 signature, authored inline. Static
+//   subset: plain class="...", real markup, no className/class:list/{expr}/client:*.
+import '../../../../../../playground.css'
+import ProseCardDark from '../../../../../components/sections/ProseCardDark.astro'
+import CtaBand from '../../../../../components/sections/CtaBand.astro'
+import Footer from '../../../../../components/sections/Footer.astro'
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <style is:inline>@import url('https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap');</style>
+    <title>how-it-works — design variant B (editorial spine)</title>
+  </head>
+  <body class="bg-surface text-on-surface text-[length:var(--sek-font-size-md)]">
+    <header>
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-4 [--sek-btn-bg:var(--sek-color-primary)] [--sek-btn-fg:var(--sek-color-on-primary)] [--sek-btn-bg-hover:var(--sek-color-green-30)]">
+        <span class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-lg)] font-semibold tracking-tight">SEK</span>
+        <nav class="hidden items-center gap-8 md:flex">
+          <a href="#" class="text-[length:var(--sek-font-size-sm)] font-semibold text-on-surface">How it works</a>
+          <a href="#" class="text-[length:var(--sek-font-size-sm)] font-medium text-[color:var(--sek-color-on-surface-variant)] transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:text-secondary">Compare</a>
+          <a href="#" class="text-[length:var(--sek-font-size-sm)] font-medium text-[color:var(--sek-color-on-surface-variant)] transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:text-secondary">Docs</a>
+        </nav>
+        <a href="#" class="rounded-full bg-[var(--sek-btn-bg,var(--sek-color-secondary))] px-6 py-3 text-[length:var(--sek-font-size-md)] font-semibold text-[color:var(--sek-btn-fg,var(--sek-color-on-secondary))] transition-all duration-[250ms] ease-[var(--sek-ease-out)] hover:bg-[var(--sek-btn-bg-hover,var(--sek-color-lavender-30))] hover:-translate-y-0.5">Get the starter kit</a>
+      </div>
+    </header>
+
+    <!-- 1. INTRO — F3 prose language as the page opener (carries the page's one <h1>), set large + left -->
+    <section>
+      <div class="mx-auto max-w-6xl px-6 pt-24 pb-16">
+        <div class="max-w-3xl">
+          <p class="text-[length:var(--sek-font-size-sm)] font-semibold uppercase tracking-[0.18em] text-primary">How it works</p>
+          <h1 class="mt-6 font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-5xl)] font-semibold leading-[1.05] tracking-tight">How SEK works</h1>
+          <p class="mt-7 max-w-2xl text-[length:var(--sek-font-size-lg)] leading-relaxed text-[color:var(--sek-color-on-surface-variant)]">SEK borrows a discipline from frontend development: split your work by section, not by technology. A section is one articulable unit &mdash; its fields, its config, and its template &mdash; kept together instead of scattered across a template file, a JSON export, the database, and the editor UI.</p>
+          <p class="mt-4 max-w-2xl text-[length:var(--sek-font-size-md)] leading-relaxed text-[color:var(--sek-color-on-surface-variant)]">Four properties follow from that one decision, and each protects a section's meaning across a handover.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2-5. THE FOUR MECHANISMS — S2 signature: editorial numerals on a thin connecting spine -->
+    <section>
+      <div class="mx-auto max-w-5xl px-6 pb-24">
+        <div class="space-y-16 border-l border-[var(--sek-color-outline-variant)] pl-8 md:pl-12">
+          <div class="md:grid md:grid-cols-[7rem_1fr] md:gap-10">
+            <span class="block font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-4xl)] font-semibold leading-none tracking-tight text-[color:var(--sek-color-outline)]">01</span>
+            <div class="mt-3 md:mt-1">
+              <h2 class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-xl)] font-semibold tracking-tight">Co-located config</h2>
+              <p class="mt-3 max-w-xl text-[length:var(--sek-font-size-md)] leading-relaxed text-[color:var(--sek-color-on-surface-variant)]">A section is a YAML file plus a Blade template, living side by side in your theme. The config declares the fields; the template renders them. Everything about what a section is and how it looks sits in one place you can open and reason about, instead of tracing it across four systems.</p>
+              <a href="#" class="mt-4 inline-block text-[length:var(--sek-font-size-sm)] font-semibold text-[color:var(--sek-color-on-surface-variant)] underline decoration-[var(--sek-color-outline-variant)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:text-secondary">Read the article &rarr;</a>
+            </div>
+          </div>
+          <div class="md:grid md:grid-cols-[7rem_1fr] md:gap-10">
+            <span class="block font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-4xl)] font-semibold leading-none tracking-tight text-[color:var(--sek-color-outline)]">02</span>
+            <div class="mt-3 md:mt-1">
+              <h2 class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-xl)] font-semibold tracking-tight">Source of truth in version control</h2>
+              <p class="mt-3 max-w-xl text-[length:var(--sek-font-size-md)] leading-relaxed text-[color:var(--sek-color-on-surface-variant)]">Because the config is a file, it lives in git: reviewable in a pull request, diffable across changes, portable to another site by copying the files. The database holds the content an editor entered; the config holds the definition, and the definition is the source of truth, not a copy that drifts.</p>
+              <a href="#" class="mt-4 inline-block text-[length:var(--sek-font-size-sm)] font-semibold text-[color:var(--sek-color-on-surface-variant)] underline decoration-[var(--sek-color-outline-variant)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:text-secondary">Read the article &rarr;</a>
+            </div>
+          </div>
+          <div class="md:grid md:grid-cols-[7rem_1fr] md:gap-10">
+            <span class="block font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-4xl)] font-semibold leading-none tracking-tight text-[color:var(--sek-color-outline)]">03</span>
+            <div class="mt-3 md:mt-1">
+              <h2 class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-xl)] font-semibold tracking-tight">Schema-evolution safety</h2>
+              <p class="mt-3 max-w-xl text-[length:var(--sek-font-size-md)] leading-relaxed text-[color:var(--sek-color-on-surface-variant)]">Configs change. When you rename a field, remove one, or add another, reconciliation re-shapes the saved data to match the new config the next time the editor opens the page: missing fields get defaults, removed fields move to Inactive Fields (lost values, recoverable), renamed sections run their migration rules. A config change never breaks a saved page.</p>
+              <a href="#" class="mt-4 inline-block text-[length:var(--sek-font-size-sm)] font-semibold text-[color:var(--sek-color-on-surface-variant)] underline decoration-[var(--sek-color-outline-variant)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:text-secondary">Read the article &rarr;</a>
+            </div>
+          </div>
+          <div class="md:grid md:grid-cols-[7rem_1fr] md:gap-10">
+            <span class="block font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-4xl)] font-semibold leading-none tracking-tight text-[color:var(--sek-color-outline)]">04</span>
+            <div class="mt-3 md:mt-1">
+              <h2 class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-xl)] font-semibold tracking-tight">Data and frontend separation</h2>
+              <p class="mt-3 max-w-xl text-[length:var(--sek-font-size-md)] leading-relaxed text-[color:var(--sek-color-on-surface-variant)]">The data an editor enters and the template that renders it are separate concerns. Change the template and the content is untouched; change the content and the template is untouched. That separation lets a dev restyle a section without disturbing an editor's work, and an editor edit without risking the build.</p>
+              <a href="#" class="mt-4 inline-block text-[length:var(--sek-font-size-sm)] font-semibold text-[color:var(--sek-color-on-surface-variant)] underline decoration-[var(--sek-color-outline-variant)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:text-secondary">Read the article &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. VALUE PRESERVED UPWARD — F3 dark variant (ProseCardDark); fuller payoff copy -->
+    <section>
+      <div class="mx-auto max-w-6xl px-6 py-16">
+        <ProseCardDark>
+          <Fragment slot="eyebrow">The payoff</Fragment>
+          <Fragment slot="heading">Value preserved upward</Fragment>
+          <Fragment slot="body">Put the four together and a section carries its own meaning forward. The value your discovery and design work created &mdash; why this section exists, what it is for, how it behaves &mdash; survives the handover to the next dev, the editor, and the maintainer, instead of eroding across the chain. Meaning is the carrier of value, and structure is what keeps the meaning intact.</Fragment>
+          <Fragment slot="link"><a href="#" class="mt-7 inline-block text-[length:var(--sek-font-size-sm)] font-semibold text-[color:var(--sek-color-outline-variant)] transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:text-[color:var(--sek-color-surface)] hover:underline underline-offset-4">Read the article &rarr;</a></Fragment>
+        </ProseCardDark>
+      </div>
+    </section>
+
+    <!-- 7. FOOT CTA — F2 CtaBand shared base; single page CTA at the foot per the sitemap -->
+    <section>
+      <div class="mx-auto max-w-6xl px-6 pb-16">
+        <CtaBand>
+          <Fragment slot="framing">The fastest way to see all four working in a real theme.</Fragment>
+          <Fragment slot="support">The starter kit installs SEK into a real theme, so you can watch co-located config, version control, safe schema changes, and data-and-template separation in one place.</Fragment>
+        </CtaBand>
+      </div>
+    </section>
+
+    <!-- FOOTER — F1 shared base; how-it-works projects its own exit links -->
+    <Footer>
+      <Fragment slot="links">
+        <a href="#" class="underline decoration-[var(--sek-color-outline)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:decoration-[var(--sek-color-surface)]">Compare free and paid</a>
+        <a href="#" class="underline decoration-[var(--sek-color-outline)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:decoration-[var(--sek-color-surface)]">Read the docs</a>
+      </Fragment>
+    </Footer>
+  </body>
+</html>

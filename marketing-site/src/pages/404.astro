@@ -1,0 +1,36 @@
+---
+// Not-found page. Astro emits it as dist/404.html and Netlify serves it for any
+// path that does not exist. Not indexed: it is an error page, and the sitemap
+// integration already leaves 404 out. Opener layout mirrors privacy.astro's
+// plain intro band; no new styles.
+import BaseLayout from '../layouts/BaseLayout.astro'
+import SiteHeader from '../components/sections/SiteHeader.astro'
+import Footer from '../components/sections/Footer.astro'
+import ArrowLink from '../components/elements/ArrowLink.astro'
+---
+
+<BaseLayout
+  title="Page not found - Section Editor Kit"
+  description="This page does not exist. Head back to the home page or the starter kit."
+  noindex
+>
+  <SiteHeader />
+
+  <main id="main">
+    <section class="section">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="max-w-3xl">
+          <p class="text-[length:var(--sek-font-size-sm)] font-semibold uppercase tracking-[0.18em] text-primary">404</p>
+          <h1 class="mt-6 font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-5xl)] font-semibold leading-[1.05] tracking-tight">This page does not exist</h1>
+          <p class="mt-7 text-[length:var(--sek-font-size-lg)] leading-relaxed text-[color:var(--sek-color-on-surface-variant)]">The link may be old, or the address mistyped. The home page and the starter kit are the two places to start from.</p>
+          <div class="mt-8 flex flex-wrap gap-8">
+            <ArrowLink href="/" class="text-primary">Go to the home page</ArrowLink>
+            <ArrowLink href="/starter-kit/" class="text-primary">Get the starter kit</ArrowLink>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>

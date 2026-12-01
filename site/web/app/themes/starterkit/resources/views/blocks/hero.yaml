@@ -1,0 +1,110 @@
+label: Hero
+handle: hero
+templatePath: blocks.hero
+category: content
+icon: layout
+description: Full-bleed split hero — eyebrow + display headline + intro + one primary CTA, backdrop image opposite.
+
+fields:
+  - label: Eyebrow Icon
+    handle: eyebrowIcon
+    type: icon
+    description: Small accent glyph beside the eyebrow label. Not literally drawn in the pinned design — see hero.blade.php's header comment.
+    options:
+      svgPath: public/icons/sprite.svg
+      icons:
+        - label: Home
+          value: home
+        - label: Search
+          value: search
+        - label: Settings
+          value: settings
+        - label: User
+          value: user
+        - label: Mail
+          value: mail
+        - label: Bell
+          value: bell
+        - label: Star
+          value: star
+        - label: Heart
+          value: heart
+        - label: Check
+          value: check
+        - label: Arrow Right
+          value: arrow-right
+        - label: Compass
+          value: compass
+
+  - label: Eyebrow
+    handle: eyebrow
+    type: text
+    description: Uppercase label above the headline
+
+  - label: Headline
+    handle: headline
+    type: text
+    description: H1 display headline
+    validation:
+      - type: required
+        message: Headline is required
+
+  - label: Intro
+    handle: intro
+    type: wysiwyg
+    description: Intro paragraph beneath the headline
+
+  - label: Backdrop Image
+    handle: backdropImage
+    type: image
+    description: Backdrop image opposite the text column
+
+  - label: Primary CTA
+    handle: primaryCta
+    type: link
+    description: Primary CTA pill button (label + destination)
+    options:
+      types:
+        - url
+        - page
+        - anchor
+      anchors:
+        - label: Top
+          value: "#top"
+        - label: Footer
+          value: "#footer"
+
+  - label: Section Padding
+    handle: sectionPadding
+    type: block-padding
+    description: Responsive vertical section spacing
+    options:
+      breakpoints:
+        - label: Mobile
+          value: mobile
+        - label: Tablet
+          value: tablet
+        - label: Desktop
+          value: desktop
+      presets:
+        - label: None
+          value: "0"
+        - label: SM
+          value: 48px
+        - label: MD
+          value: 80px
+        - label: LG
+          value: 112px
+      defaults:
+        - breakpoint: mobile
+          start: 48px
+          end: 48px
+        - breakpoint: desktop
+          start: 112px
+          end: 112px
+
+  - label: Section ID
+    handle: sectionId
+    type: hidden
+    description: Config-set anchor id for this section instance.
+    value: hero

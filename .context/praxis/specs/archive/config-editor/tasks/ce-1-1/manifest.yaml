@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Evaluator stripped of TypeScript checks (type-check, lint, build) — PHP-only task with php-test as sole validation"
+    - "Evaluator qualitative review tuned to PHP concerns: path validation thoroughness, namespace conventions, discovery pattern fidelity, round-trip test quality"
+    - "Generator prompt embeds fix-all-errors and acceptance-criteria lessons as specific implementation instructions rather than abstract references"
+    - "No static context files — generator reads source files directly via embedded file:line references from the plan"

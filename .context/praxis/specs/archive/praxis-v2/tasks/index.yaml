@@ -1,0 +1,607 @@
+spec: praxis-v2
+created: 2026-03-17T00:00:00Z
+current_phase: 8
+
+meta:
+  total_tasks: 39
+  phases:
+    - phase: 1
+      title: Template Library and Folder Structure
+    - phase: 2
+      title: Generic Subagent and Thin Orchestrator
+    - phase: 3
+      title: Task Authoring Pipeline
+    - phase: 4
+      title: Review and Feedback Loop
+    - phase: 5
+      title: Create-Spec and Research Integration
+    - phase: 6
+      title: Context Monitoring and Diagnostics
+    - phase: 7
+      title: Praxis System Diagrams
+    - phase: 8
+      title: Consolidation and Cutover
+  rules:
+    - Avoid deleting or editing tests without understanding their purpose
+    - Do not mark passes without actually running validation
+    - Update status immediately after completing task
+    - When reality pushes back, explore before correcting
+    - Tasks can be restructured if learning reveals better approach
+    - This is a framework restructuring — validation is through execution and structural verification, not test suites
+    - The target codebase is .claude/ itself (markdown, YAML, shell scripts), not the React application
+    - The existing .claude/ system must remain functional throughout — build in .claude-new, cutover at the end
+  deviation_tracking:
+    expected_per_10_tasks: 3
+    current_count: 2
+    tasks_with_deviations: [pv2-1-3, pv2-8-2]
+
+tasks:
+  # ── Phase 1: Template Library and Folder Structure ──
+
+  - id: pv2-1-1
+    title: Create .claude-new directory skeleton and carry over unchanged files
+    phase: 1
+    status: passed
+    complexity: 1hr
+    dependencies: []
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [yaml-frontmatter, directory-structure]
+    deviations: []
+
+  - id: pv2-1-2
+    title: Extract coding step templates from coding-agent.md
+    phase: 1
+    status: passed
+    complexity: 2hr
+    dependencies: [pv2-1-1]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [premature-abstraction]
+    deviations: []
+
+  - id: pv2-1-3
+    title: Extract validation step templates from validation-agent.md
+    phase: 1
+    status: passed
+    complexity: 2hr
+    dependencies: [pv2-1-1]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations:
+      - session: session-003
+        type: implementation_approach
+        description: Created browser-result.md as a new handoff template file since pv2-1-1 did not create a placeholder for it (only validation-result.md existed). Consistent with task brief requirements.
+
+  - id: pv2-1-4
+    title: Extract documentation step templates from documentation-agent.md
+    phase: 1
+    status: passed
+    complexity: 1hr
+    dependencies: [pv2-1-1]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: pv2-1-5
+    title: Extract review pipeline templates from review-agent.md and review-fix skill
+    phase: 1
+    status: passed
+    complexity: 4hr
+    dependencies: [pv2-1-1]
+    validations: []
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [refactors-replace]
+    deviations: []
+
+  - id: pv2-1-6
+    title: Extract scout agent template and integrate diagrams into documentation step
+    phase: 1
+    status: passed
+    complexity: 2hr
+    dependencies: [pv2-1-1, pv2-1-4]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: pv2-1-7
+    title: Create base pipeline templates and composition diagram
+    phase: 1
+    status: passed
+    complexity: 2hr
+    dependencies: [pv2-1-2, pv2-1-3, pv2-1-4, pv2-1-5, pv2-1-6]
+    validations: []
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: pv2-1-8
+    title: Create task folder index schema and manifest format reference documents
+    phase: 1
+    status: passed
+    complexity: 1hr
+    dependencies: [pv2-1-7]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # ── Phase 2: Generic Subagent and Thin Orchestrator ──
+
+  - id: pv2-2-1
+    title: Write thin work-next SKILL.md — sequential execution path
+    phase: 2
+    status: passed
+    complexity: 4hr
+    dependencies: [pv2-1-8]
+    validations: []
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [conversational-vs-autonomous, out-of-scope-validation, yaml-frontmatter]
+    deviations: []
+
+  - id: pv2-2-2
+    title: Write thin work-next — parallel execution path with worktree integration
+    phase: 2
+    status: passed
+    complexity: 4hr
+    dependencies: [pv2-2-1]
+    validations: []
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [conversational-vs-autonomous]
+    deviations: []
+
+  - id: pv2-2-3
+    title: Compose a test task folder by hand and execute through new work-next
+    phase: 2
+    status: passed
+    complexity: 2hr
+    dependencies: [pv2-2-1]
+    validations: []
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [acceptance-criteria, out-of-scope-validation]
+    deviations: []
+
+  - id: pv2-2-4
+    title: Adapt manage-tasks skill for folder-based tasks
+    phase: 2
+    status: passed
+    complexity: 1hr
+    dependencies: [pv2-1-8]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: pv2-2-5
+    title: Adapt remaining carried-over skills for new system
+    phase: 2
+    status: passed
+    complexity: 2hr
+    dependencies: [pv2-1-8]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # ── Phase 3: Task Authoring Pipeline ──
+
+  - id: pv2-3-1
+    title: Update create-tasks for folder-based task output with template composition
+    phase: 3
+    status: passed
+    complexity: 4hr
+    dependencies: [pv2-2-3]
+    validations: []
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [acceptance-criteria]
+    deviations: []
+
+  - id: pv2-3-2
+    title: Update create-plan for richer task structure with template suggestions
+    phase: 3
+    status: passed
+    complexity: 2hr
+    dependencies: [pv2-1-7]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: pv2-3-3
+    title: Run the component-selector-preview test feature through create-spec
+    phase: 3
+    status: superseded
+    complexity: 2hr
+    dependencies: [pv2-2-5]
+    validations: []
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: pv2-3-4
+    title: Run the test feature through create-plan
+    phase: 3
+    status: superseded
+    complexity: 2hr
+    dependencies: [pv2-3-2, pv2-3-3]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: pv2-3-5
+    title: Run the test feature through create-tasks
+    phase: 3
+    status: superseded
+    complexity: 2hr
+    dependencies: [pv2-3-1, pv2-3-4]
+    validations: []
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: pv2-3-6
+    title: Execute one task from the test feature through new work-next
+    phase: 3
+    status: passed
+    complexity: 4hr
+    dependencies: [pv2-3-5]
+    validations: []
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [acceptance-criteria, out-of-scope-validation]
+    deviations: []
+
+  # ── Phase 4: Review and Feedback Loop ──
+
+  - id: pv2-4-1
+    title: Update review skill for task-folder-based reviews
+    phase: 4
+    status: passed
+    complexity: 2hr
+    dependencies: [pv2-3-6]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [refactors-replace]
+    deviations: []
+
+  - id: pv2-4-2
+    title: Implement generative review-fix with task and sub-phase creation
+    phase: 4
+    status: passed
+    complexity: 4hr
+    dependencies: [pv2-4-1]
+    validations: []
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [review-fix-all-scope]
+    deviations: []
+
+  - id: pv2-4-3
+    title: Implement frozen snapshot comparison for template evolution guidance
+    phase: 4
+    status: passed
+    complexity: 2hr
+    dependencies: [pv2-4-1]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # ── Phase 5: Create-Spec and Research Integration ──
+
+  - id: pv2-5-1
+    title: Update create-spec with research subagent phase
+    phase: 5
+    status: passed
+    complexity: 2hr
+    dependencies: [pv2-1-8]
+    validations: []
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [conversational-vs-autonomous]
+    deviations: []
+
+  - id: pv2-5-2
+    title: Update create-spec for template library awareness
+    phase: 5
+    status: passed
+    complexity: 2hr
+    dependencies: [pv2-5-1]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # ── Phase 6: Context Monitoring and Diagnostics ──
+
+  - id: pv2-6-1
+    title: Define context window stats collection in all handoff templates
+    phase: 6
+    status: passed
+    complexity: 1hr
+    dependencies: [pv2-2-3]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: pv2-6-2
+    title: Add orchestrator-level context monitoring to work-next
+    phase: 6
+    status: passed
+    complexity: 2hr
+    dependencies: [pv2-6-1]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: pv2-6-3
+    title: Integrate context stats into review template feedback loop
+    phase: 6
+    status: passed
+    complexity: 1hr
+    dependencies: [pv2-6-1, pv2-4-3]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # ── Phase 7: Praxis System Diagrams ──
+
+  - id: pv2-7-1
+    title: Create task execution pipeline diagram
+    phase: 7
+    status: passed
+    complexity: 1hr
+    dependencies: [pv2-4-2]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [praxis/task-execution-pipeline.md]
+    lessons: [diagrams-during-planning]
+    deviations: []
+
+  - id: pv2-7-2
+    title: Create template composition flow diagram
+    phase: 7
+    status: passed
+    complexity: 1hr
+    dependencies: [pv2-4-2]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [praxis/template-composition-flow.md]
+    lessons: []
+    deviations: []
+
+  - id: pv2-7-3
+    title: Create scout agent flow diagram
+    phase: 7
+    status: passed
+    complexity: 30min
+    dependencies: [pv2-4-2]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [praxis/scout-agent-flow.md]
+    lessons: []
+    deviations: []
+
+  - id: pv2-7-4
+    title: Create feedback loop diagram
+    phase: 7
+    status: passed
+    complexity: 30min
+    dependencies: [pv2-4-2]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [praxis/feedback-loop.md]
+    lessons: []
+    deviations: []
+
+  - id: pv2-7-5
+    title: Create orchestrator control flow diagram
+    phase: 7
+    status: passed
+    complexity: 1hr
+    dependencies: [pv2-4-2]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [praxis/orchestrator-control-flow.md]
+    lessons: []
+    deviations: []
+
+  # ── Phase 8: Consolidation and Cutover ──
+
+  - id: pv2-8-1
+    title: Pre-cutover verification checklist
+    phase: 8
+    status: passed
+    complexity: 1hr
+    dependencies: [pv2-5-2, pv2-6-3, pv2-7-5]
+    validations: []
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [fix-all-errors]
+    deviations: []
+
+  - id: pv2-8-2
+    title: Execute the rename ceremony (.claude-new to .claude)
+    phase: 8
+    status: passed
+    complexity: 30min
+    dependencies: [pv2-8-1]
+    validations: []
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [refactors-replace]
+    deviations:
+      - session: session-042
+        type: technical_constraint
+        description: The praxis-v2 spec folder was not already present in .claude-new/specs/ as assumed. It had to be explicitly copied from the old .claude/specs/ before the rename, since it is self-referential content (the spec describing the system it lives in).
+
+  - id: pv2-8-3
+    title: Archive completed specs
+    phase: 8
+    status: passed
+    complexity: 30min
+    dependencies: [pv2-8-2]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: pv2-8-4
+    title: End-to-end pipeline verification in final .claude location
+    phase: 8
+    status: passed
+    complexity: 4hr
+    dependencies: [pv2-8-2]
+    validations: []
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [acceptance-criteria, out-of-scope-validation]
+    deviations: []
+
+  - id: pv2-8-5
+    title: Update CLAUDE.md and write system documentation
+    phase: 8
+    status: passed
+    complexity: 1hr
+    dependencies: [pv2-8-4]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: pv2-8-6
+    title: Clean up .claude-old directory
+    phase: 8
+    status: passed
+    complexity: 30min
+    dependencies: [pv2-8-4]
+    validations: []
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # ── Full-Spec Review ──
+
+  - id: pv2-review-full
+    title: Full-spec review
+    phase: 999
+    status: passed
+    complexity: 2hr
+    dependencies: []
+    validations: []
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []

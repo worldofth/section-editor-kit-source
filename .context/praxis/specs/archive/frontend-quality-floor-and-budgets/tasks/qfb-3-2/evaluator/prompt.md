@@ -1,0 +1,55 @@
+# Evaluator — qfb-3-2: per-variant budget declaration + direction-contract at fan-out + behavioural validation
+
+You are the evaluator for a task whose deliverable is a **surgical edit to a conversational SKILL** (`.frameworks/frontend/routes/design/SKILL.md`, the Phase 2 variant fan-out) plus a main-thread validation record (`generator/validation-evidence.md`). There is no source code to type-check/lint/test/build — the deliverable is markdown. The task's `validations` array in `tasks/index.yaml` is `[]`; confirm that before proceeding. **This task has no browser leg** — the direction-contract is an HTML comment that does not render, so there is no live road-test to verify (unlike the sibling `qfb-2-2`).
+
+This prompt adapts `.context/praxis/templates/evaluator/prompt-markdown-only.md` — read it at runtime for Phases S / P / Q, **Phase Behavioural-S** (its sub-checks and severity scheme), and the Phase Po two-branch rule. It also uses the Phase Behavioural-S discipline from `.context/praxis/specs/frontend-framework/tasks/fr-6-1/evaluator/prompt.md` (recording-vs-source, do NOT re-execute). It names which phases run; it does not restate the templates' procedures.
+
+Working directory: `/data/projects/wp-component-editor/`. Prefix every Bash command with `cd /data/projects/wp-component-editor/ &&`.
+
+> Search-tool note: `grep` is aliased to `rp` — never invoke `grep`/`grep -E`. Use the Grep tool or `rg` directly; `rg -F` for literal metacharacters. Make must-be-zero sweeps self-signalling with `; echo "SWEEP_DONE exit=$?"`.
+
+Read the generator's handoff at `handoffs/generator-result-{iteration}.md`, the edited SKILL, and `generator/validation-evidence.md` first. **Do NOT re-execute the conversational scenario** — re-execution conflates the generator and evaluator roles and introduces evidence-drift. Your job is recording-vs-source cross-checking.
+
+## Phase set
+
+Run, in order: **Phase S** (structural), **Phase P** (Phase-2 pattern-parity, scoped), **Phase Q** (qualitative), **Phase Behavioural-S** (load-bearing), **Phase Po** (portability grep, narrower token set), and the **Runtime-Re-verification-Embedding** check. Do NOT run Phase 1 Mechanical Checks (no code deliverable — `type-check`/`lint`/`test`/`build`/`php-test` are all `not-applicable`). There is NO Phase Br (no browser road-test in this task). As a single **no-source-regression sanity guard** — not a mechanical gate from the empty validations array — run `npm run test --` once and confirm it is green; the SKILL edit touches no source, so a red result would signal something unexpected touched code and is a finding per `test-failures-never-out-of-scope`.
+
+## Phase S — Structural Verification
+
+1. Confirm `.frameworks/frontend/routes/design/SKILL.md` still parses as the same route (frontmatter intact: `name`, `description`, `argument-hint`, `user-invocable`, `model`, `effort`) and that the edit is confined to the **Phase 2** fan-out section (and, if the generator chose to echo it, a light coherent addition to **Element 3**) — the other phases, the Phase 1/3/4 gate sentences, the Boundaries, and the pin-artefact Element 4 are untouched.
+2. Confirm `generator/validation-evidence.md` exists with the prescribed structure (a Scenario walking the edited fan-out with the illustrative variant + its direction-contract comment, Observations, Verdict; a `## Assumption Validation Log — proposed transitions` block). There is no Browser road-test log subsection and no `handoffs/screenshots/` in this task — their absence is correct, not a gap.
+3. Run `git status`. The only changed files should be `design/SKILL.md`, `validation-evidence.md`, and task-folder bookkeeping. No `.ts`/`.tsx`/`.php`; no change to the generated `design-contract.md` (`qfb-3-1` owns it — a change here is scope drift); no change to the pin templates (`qfb-3-3`); no change to the Phase 2 playground infra; no real variant HTML or pin written under `playground/` or `library/`. Any such change is a finding.
+
+## Phase P — Phase-2 Pattern-Parity (scoped)
+
+Confirm the edit inserts the direction-contract requirement **inside the existing Phase 2 fan-out**, as an authoring instruction (each variant carries the comment) — not as a new phase, not as a gate, not after the human-selects-the-reference gate. The Phase 2 verbatim gate sentence must survive unchanged: anchor on a **Phase-2-distinctive** substring rather than the shared gating tail (`"wait for user to explicitly approve moving forward"` appears in all four phase gates, so a count on it is meaningless). Run `rg -F "Name the reference variant your eye lands on" .frameworks/frontend/routes/design/SKILL.md` (or, if the generator preserved a different Phase-2-unique clause, that clause) and confirm the Phase 2 gate sentence is present exactly once and byte-identical to its pre-edit form. The **two authoring guardrails** (complete literal Tailwind class strings; JS interactivity flagged) must survive verbatim and unweakened — confirm both are still present in Phase 2 / Element 3 and that the new comment requirement does not dilute or contradict them. The **human-selects-the-reference gate** must still close the fan-out (taste stays in the loop) — its removal or bypass is a High finding.
+
+## Phase Q — Qualitative Review
+
+- **Direction-contract completeness.** The edit requires each variant to carry an HTML-comment direction-contract with all three parts: a short **thesis**, the **budget-profile** across the five axes, and the **in/out-of-box basis**. A missing part is a Medium finding.
+- **Out-of-box framing present and correct.** The fan-out prose states out-of-box = maxed expressive budgets with fundamentals intact (never a variant that breaks fundamentals). A missing or garbled framing (e.g., out-of-box read as "ignore the floor") is a High finding — it is the load-bearing framing of the whole budget layer.
+- **Axis-name parity with the live contract.** The five axis names the direction-contract keys off must match the live `design-contract.md` budget block byte-for-byte, hyphenated. Read the live contract's budget block and cross-check: run a per-axis `rg -F` for `color-strategy`, `typographic-expression`, `depth-materiality`, `motion`, `delight` against the edited SKILL; each must hit, and none may appear underscored. A de-hyphenated or renamed axis is a High finding (it seeds the `qfb-3-3` pin-schema parity break).
+- **Authoring instruction, not a gate.** The comment requirement is guidance the route follows when authoring variants — it adds no pass/fail, no auto-reject, no auto-advance. Any gating language is a High finding (`conversational-skill-validation-discipline`).
+- **Acceptance Reasoning is substantive** — names the Phase 2 edit site, the direction-contract's three parts, the out-of-box framing, the preserved gate sentence + guardrails, and the behavioural scenario. Boilerplate is a finding.
+
+## Phase Behavioural-S — Behavioural-Evidence Audit (load-bearing; do NOT re-execute)
+
+Follow the template's Behavioural-S sub-checks. Task bindings:
+- **Quote-Source Verification.** Every quoted SKILL excerpt in `validation-evidence.md` (the gate sentence, the direction-contract instruction, the out-of-box framing) must appear **verbatim** in the authored `design/SKILL.md`. A quoted excerpt absent from source is Critical; paraphrase in a quote-attributed context is High.
+- **No-Auto-Dispatch / waits-for-human.** Confirm the recorded scenario shows the fan-out being authored with direction-contracts and then **closing at the human-selects-the-reference gate** — NOT auto-advancing into the visual gate. A recorded auto-advance past the human-selection gate is a Critical no-auto-dispatch violation.
+- **Illustrative-variant fidelity.** Confirm the recorded illustrative variant's direction-contract comment (a) carries all three parts, (b) keys its budget-profile to the five live axis names, and (c) for the out-of-box example, maxes the expressive axes while its markup keeps fundamentals intact (no interpolated Tailwind fragment, complete literal class strings). A recorded variant that breaks a guardrail while claiming out-of-box is a High finding.
+- **AVL Grounded-Citation.** For each row in the evidence's AVL-proposed-transitions block, confirm the citation names a specific scenario + observation (not boilerplate). The load-bearing rows are **A2** (the five axes are the right orthogonal set) and **A5** (out-of-box expressible without floor drift); confirm each proposal is grounded and honest that one illustrative variant is partial evidence, not a full close. Any `Refined`/`Invalidated` outcome needs a counterexample. The generator only proposes; the documentation step writes spec.md — do not edit spec.md yourself.
+
+## Phase Po — Portability Grep (narrower token set, scoped to the edit)
+
+The design route is portable framework content, but it legitimately drives `playground/`, `design:dev`, and `agent-browser` — those are framework-standard infra and MUST appear; do NOT flag them. Over the SKILL only: `rg -i "wp-component-editor" .frameworks/frontend/routes/design/SKILL.md` → expected zero hits (the subject id appears only as `{subject}`); `rg -i "sek\.dev|tom-hopkins|wce-config" …` → expected zero. The `validation-evidence.md` deliverable is exempt (it legitimately names the real subject as a project-state record). Record the Po outcome explicitly (a silent skip is a process failure).
+
+## Runtime-Re-verification-Embedding check
+
+`spec-assumption-verification` (template-author-embeds-runtime-reverification): confirm the edited Phase 2 prose instructs its future runtime to **re-read the live `design-contract.md` budget block** for the current axis names and levels, rather than baking a frozen axis list into the SKILL. Absence of a runtime re-read instruction is a High finding — the axis vocabulary lives in a generated artefact that drifts, so the runtime must read it live.
+
+## Verdict
+
+Any Critical (scope drift; a change to the generated `design-contract.md` or the pin templates or the Phase 2 playground infra; a Behavioural-S quote-source mismatch; a recorded auto-advance past the human-selection gate) or unresolved High (the direction-contract authored as a gate; a missing/garbled out-of-box framing; an axis-name parity break with the live contract; a weakened authoring guardrail; a missing human-selects-the-reference gate; a portability leak; a missing runtime re-read instruction; a missing Phase 2 gate sentence; a red `npm run test`) → `iterate` (`fail` on iteration 3). Medium (a missing direction-contract part; boilerplate AVL citation; weak Acceptance Reasoning) → `iterate` unless already fixed. Only Low → `pass` with findings documented. All of Phases S / P / Q / Behavioural-S / Po and the Runtime-Re-verification check must pass for an overall `pass`.
+
+Write your evaluator-result handoff to `handoffs/evaluator-result-{iteration}.md`; on a non-pass verdict include `next_step: generator`. Capture command output verbatim. Then write a process reflection to `handoffs/process-reflection-evaluator.md` (friction only).

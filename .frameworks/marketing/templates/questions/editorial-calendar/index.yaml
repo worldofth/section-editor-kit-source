@@ -1,0 +1,58 @@
+framework-id: editorial-calendar
+framework-category: content-system
+coverage-lenses:
+  - pillar-and-channel-mix
+  - frontmatter-discipline
+  - generated-views-only
+  - campaign-and-derivative-slotting
+  - publishing-rhythm-check
+
+questions:
+  - id: standing-pillar-channel-mix
+    weight: 3
+    lens: pillar-and-channel-mix
+    status: active
+    summary: "Names which pillars and channels have a standing place on the calendar and checks that against the intended balance"
+    file: standing-pillar-channel-mix.md
+
+  - id: absent-pillar-or-channel
+    weight: 3
+    lens: pillar-and-channel-mix
+    status: active
+    summary: "Surfaces a pillar or channel meant to be part of the ongoing rhythm but missing from the calendar lately"
+    file: absent-pillar-or-channel.md
+
+  - id: minimum-to-schedule-a-piece
+    weight: 3
+    lens: frontmatter-discipline
+    status: active
+    summary: "Names the minimum needed to schedule a piece and checks the entry process against that minimum"
+    file: minimum-to-schedule-a-piece.md
+
+  - id: generated-view-trust-check
+    weight: 3
+    lens: generated-views-only
+    status: active
+    summary: "Tests whether the calendar's grid or list view can be trusted or has drifted from what's actually entered"
+    file: generated-view-trust-check.md
+
+  - id: burst-and-derivative-slotting
+    weight: 3
+    lens: campaign-and-derivative-slotting
+    status: active
+    summary: "Works through how a campaign burst or derivative batch fits around the anchor rhythm rather than displacing it"
+    file: burst-and-derivative-slotting.md
+
+  - id: rhythm-matches-channel-commitments
+    weight: 3
+    lens: publishing-rhythm-check
+    status: active
+    summary: "Checks the calendar's overall rhythm against the cadences each channel has already committed to"
+    file: rhythm-matches-channel-commitments.md
+
+  - id: weekly-total-against-envelope
+    weight: 3
+    lens: publishing-rhythm-check
+    status: active
+    summary: "Sums a typical week's calendar presence across every channel and checks it against the capacity envelope"
+    file: weekly-total-against-envelope.md

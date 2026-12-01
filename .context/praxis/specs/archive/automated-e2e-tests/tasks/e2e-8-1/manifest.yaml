@@ -1,0 +1,98 @@
+task_id: e2e-8-1
+created: 2026-05-10T00:00:00Z
+
+base_pipeline_template: standard-pipeline.yaml
+
+generator_template: skill-implementation.md
+evaluator_template: prompt-markdown-only.md
+documentation_template: standard.md
+
+template_approach: adapting
+
+customisations:
+  - section: generator
+    notes: |
+      Adapted skill-implementation.md as the closest fit (deliverable is praxis-infrastructure
+      under .context/praxis/lessons/ + optional .frameworks/praxis/routes/run-e2e/ reference docs).
+      Stripped its YAML/skill-frontmatter sections (lesson detail files do NOT carry frontmatter;
+      they follow templates/lesson-detail.md's six-section markdown structure). Substituted
+      task-specific guidance for the lesson-candidate selection, lesson-authoring discipline,
+      Assumption Validation Log audit, and optional-route-reference-doc defer-with-rationale.
+
+      Provided two static-context files:
+      - generator/lessons-candidate-briefing.md — the orchestrator-supplied research briefing
+        condensing 25+ task handoffs across Phases 1–7.6 into a candidate menu with phase
+        evidence. The generator does NOT re-read the underlying handoffs (orchestrator paid
+        the context cost during create-next-task); the briefing IS the predecessor input.
+      - generator/predecessor-output.md — verbatim citations of the file paths and current
+        shapes the generator will read or write (lessons/index.yaml, templates/lesson-detail.md,
+        templates/lessons-index.yaml) plus the spec.md Assumption Validation Log row text.
+
+  - section: evaluator
+    notes: |
+      Adapted prompt-markdown-only.md (validations: [], no compile/test/build).
+      Phase A — Two-Pass Acceptance Audit ENABLED (acceptance-criteria prescribed).
+      Phase C — Source-Citation Spot-Check NOT ENABLED (spec-assumption-verification not
+      prescribed; lesson detail files cite this project's own task handoffs, not external
+      authors).
+      Phase Po (Portability Grep) is project-bound by design — lesson detail files cite
+      this project's specs and tasks verbatim; the entire deliverable is a project-internal
+      knowledge artefact, not a portable framework template. Evaluator must NOT flag
+      project-name / spec-name occurrences as portability findings.
+      Phase S (Structural Verification) load-bearing: each new lesson detail file MUST
+      have all six sections from templates/lesson-detail.md (What we learned / Origin
+      story / When it applies / Counter-examples / Validation), and each new index entry
+      MUST have all five fields (id / weight / category / summary / file).
+      Phase P (Pattern-Parity) load-bearing: id / category / weight / file MUST match
+      between the detail file and the index entry (cross-source-schema-parity).
+
+  - section: documentation
+    notes: |
+      Standard documentation flow with deviation autoswitch. Deviation latitude is moderate
+      — generator selects which lesson candidates to author from the briefing menu and how
+      many; deviations are likely if the count diverges from the prompt's expected range
+      (5–8 lessons). Step 3a (Assumption Validation Log Audit) is load-bearing — the task
+      itself produces the audit, and the documentation step verifies the audit was applied
+      to spec.md (A2 / A8 / A10 Current Status fields updated as appropriate).
+      Phase 8 task closes out implementation — next_task should advance to e2e-8-review.
+      Diagrams array is [architecture/overall-architecture.md] per project-plan.md (the
+      five-layer testing-ecology row); generator may decide the diagram does not need a
+      change and document the no-op decision per documentation template Step 4.
+
+context_files:
+  - generator/lessons-candidate-briefing.md
+  - generator/predecessor-output.md
+
+predecessor_tasks:
+  # Declared dependencies in tasks/index.yaml are [e2e-6-1, e2e-7-2], but the
+  # realistic lessons-capture surface spans Phases 1–7.6. Phase 7.6 review-fix
+  # already authored 3 new lessons; Phase 8 captures additional patterns NOT
+  # yet codified.
+  - e2e-6-1
+  - e2e-7-2
+  # Implicitly informed by every Phase 1–7.6 task via the research briefing.
+
+scope_boundaries:
+  - "MUST NOT modify source code under src/ or tests/"
+  - "MUST NOT modify spec.md beyond the Assumption Validation Log Current Status / Validated When / Validation Method / Outcome fields for A2 / A8 / A10 (per documentation template Step 3a discipline)"
+  - "MUST NOT modify project-plan.md"
+  - "MUST NOT modify any handoff under .context/praxis/specs/*/tasks/*/handoffs/ (audit trail preservation)"
+  - "MUST NOT modify the three Phase 7.6 review-fix lessons already in the index (audit-procedure-as-template-deliverable, chain-as-codepath-pair-not-single-coverage, bundle-rebuild-precondition-for-typescript-regressions)"
+  - "MAY create new files under .context/praxis/lessons/{id}.md (one per new lesson)"
+  - "MAY modify .context/praxis/lessons/index.yaml to append entries and increment total_lessons"
+  - "MAY modify spec.md only in the Assumption Validation Log section (A2 / A8 / A10 status)"
+  - "MAY modify .context/praxis/diagrams/architecture/overall-architecture.md if the five-layer testing-ecology row genuinely warrants update; document any no-op decision in handoff"
+  - "Optional reference docs at .frameworks/praxis/routes/run-e2e/ default to defer-with-rationale per orchestrator decision; if the generator overrides the defer, MAY create new files there with explicit rationale"
+
+acceptance_criteria:
+  - "5–8 new lesson detail files created under .context/praxis/lessons/{id}.md, each conforming to templates/lesson-detail.md (six sections: What we learned / Origin story / When it applies / Counter-examples / Validation)"
+  - "lessons/index.yaml appended with one entry per new file, each entry having all five fields (id / weight / category / summary / file)"
+  - "lessons/index.yaml total_lessons field incremented by exactly N (count of new lesson files); pre-edit value 47, post-edit value 47+N"
+  - "id / category / weight / file fields match byte-identical between each new detail file's index entry and the corresponding detail file's filename and content (cross-source-schema-parity)"
+  - "Each new lesson cites at least one specific Phase 1–7.6 task ID + handoff path in its Origin story section (audit trail to evidence)"
+  - "spec.md Assumption Validation Log A2 (pwtrace sufficiency) status decision recorded — Confirmed / Pending-with-rationale / Invalidated — with Validated When + Validation Method + Outcome fields populated if status changed"
+  - "spec.md Assumption Validation Log A8 (scope-change-vs-regression heuristic) status decision recorded with same field discipline as A2"
+  - "spec.md Assumption Validation Log A10 (deliberate-regression catch) status reconciled against Phase 7.6 e2e-7.6-3 audit verdict (Confirmed if CAUGHT, Invalidated-deferred-to-Phase-9 if MISSED)"
+  - "Three Phase 7.6 carry-forward items (pa-8.5-2 verify/retire, A2+A8 audit, review-driven phase carve-out lesson candidate) explicitly addressed in the generator handoff Acceptance Reasoning section — either folded into a new lesson, deferred to Phase 9, or noop-with-rationale"
+  - "Optional run-e2e reference docs (report-shape.md / cleanup-contract.md / docker-preflight.md) addressed in the generator handoff: if deferred (the default), rationale recorded; if authored, file paths listed under Files Changed"
+  - "Acceptance Reasoning section in handoffs/generator-result.md substantively maps every acceptance criterion above to a specific verification step (Two-Pass Acceptance Audit Phase 1 input)"

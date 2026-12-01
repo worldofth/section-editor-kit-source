@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapted from general.md as a TS-test-authoring brief; it is a direct application of general.md's docs-site check-module worked example (empty context[] + live runtime-read list, isolated sub-package, em-dash self-trip discipline via the Unicode escape, mutation self-test for non-vacuity)."
+    - "enumerate-then-reconcile-for-completeness-contracts embedded structurally: the generator must enumerate the banned set inventory-independently from voice.yaml and land a per-term reconcile table in the handoff as the exit criterion; the evaluator independently re-reads voice.yaml and cross-checks every distinct term."
+    - "Evaluator adapted to the Isolated Sub-Package Phase Profile (marketing-test only; root tokens not-applicable) plus a mandatory non-vacuity mutation self-test and a literal-em-dash-glyph grep of the gate file itself."
+    - "Documentation uses deviation.md (allowlist + completeness judgement); records both prescribed lessons and partial-evidence AVL disposition on A3."

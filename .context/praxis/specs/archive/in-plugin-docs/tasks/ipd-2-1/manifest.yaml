@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator template general.md adapted for a PHP help-tab registrar class (new includes/DocsHelpTabs.php) + admin_menu hook wiring + docs-register Strings help copy; no JSX, not a refactor."
+    - "Attach strategy: hook load-{known-literal-suffix} for each of the four screens rather than capturing add_submenu_page return values — matches the codebase's established screen-gating convention (section-editor-kit.php:158-159 hardcodes toplevel_page_sek-config and config-editor_page_sek-config-content-types; premium hardcodes the config-editor_page_* family throughout). Grounded suffixes: toplevel_page_sek-config, config-editor_page_sek-config-content-types, admin_page_sek-config-edit, config-editor_page_sek-config-settings."
+    - "Static context declined: all edit targets (section-editor-kit.php, includes/AdminPages.php, includes/Settings.php, includes/Strings.php) and the docs voice source (.context/brand/subjects/wp-component-editor/system/voice.yaml) plus the slug source (docs-site/astro.config.mjs) are canonical stable project files; the prompt carries an annotated runtime-read list per the general.md 'static context declined for canonical project files' pattern."
+    - "Evaluator adapted to PHP + browser: keeps php-test (make test, both suites) with the mandatory Docker preflight and the browser phase (agent-browser Help-dropdown checks on the four screens, paired positive-on-target / negative-on-non-target per negative-enqueue-assertion-discipline); adds a voice-ban confirmatory grep over new help strings (full voice.yaml ban list, em-dash encoded via \\u2014 per detector-must-not-contain-its-own-token) and a per-plugin text-domain check; adds the dist-unchanged gate. Strips type-check / lint / test(JS) / build (no TypeScript touched)."
+    - "Documentation template deviation.md chosen over standard.md: the plan flags in-browser confirmation of the title-derived config-editor_page_* hook suffixes as a likely deviation, and help-copy authoring carries design latitude."

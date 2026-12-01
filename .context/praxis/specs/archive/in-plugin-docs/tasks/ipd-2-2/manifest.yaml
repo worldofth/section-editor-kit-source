@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator template general.md adapted for two small PHP echo-site edits (append a Learn-more anchor to AdminPages::renderEmptyState()'s intro <p> and to Settings::renderSectionDescription()'s <p>) plus two new link-label Strings methods; no JSX, not a refactor."
+    - "Anchor-build discipline: esc_url() on the href, esc_html() on the label at the output site; do NOT wrap the whole anchor markup in esc_html(). Mirrors the escaped-echo convention already used across AdminPages.php."
+    - "Static context declined: AdminPages.php, Settings.php, Strings.php, the docs-site slug source, and voice.yaml are canonical stable project files; the prompt carries an annotated runtime-read list. Because ipd-2-1 also edits Strings.php, the generator re-reads it live (handoff-runtime-read) rather than trusting task-creation-time line numbers."
+    - "Evaluator adapted to PHP + browser: php-test (make test, both suites, Docker preflight) + browser (empty-state renders only on an UNCONFIGURED theme per config-enablement, so the browser step navigates to an unconfigured site/theme; plus the Google Maps settings screen) + voice-ban grep (full voice.yaml list, em-dash via escape) + dist-unchanged gate. Strips TypeScript checks."
+    - "Documentation template standard.md: two well-specified echo edits with clear constraints and no design latitude, so no deviation variant is warranted."

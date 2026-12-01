@@ -1,0 +1,17 @@
+task_id: psl-3-4a
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Inserted at Phase 3 task creation (maker-approved, 2026-11-26) for COORDINATION-NOTE [psl-2-review → psl-3 task creation] (progress/session-015.md:91): the Yoast bridge's bootstrap IIFE bails before YoastSEO.app exists on Yoast 27.6 (phase-2-review O1). A separate task rather than inside psl-3-5, because it is TypeScript with a browser check and psl-3-5 is a PHP version bump; psl-3-5 depends on it so the fix ships in 1.0.1. Sibling-id convention <id>a (an inserted task between psl-3-4 and psl-3-5); its own dependency is only psl-2-review."
+    - "Generator adapts general.md: Yoast's readiness signal read from the installed wordpress-seo source (lesson verify-framework-specifics-against-installed-source discipline via general.md § Verifying framework specifics), register-once guard, bounded poll if used, order registerPlugin → registerModification → subscriber kept; per-case IIFE isolation with vi.resetModules and dynamic import; mutants on a scratch copy only."
+    - "Evaluator adapts evaluator/prompt.md with the browser phase kept: bundle freshness after both builds, the Plan-Required Live Check With an Absent Precondition rule (activate Yoast if inactive, restore after; never static evidence), registration on a normal load and after reload with no manual trigger, the render-content request, the edit-triggered request, and the no-Yoast path."
+    - "Validations: [type-check, lint, test, build:free, browser] (TypeScript source and a live editor check; build:free added at round 1, L7)."
+    - "Models: generator sonnet, evaluator sonnet, documentation sonnet (register work: closes the Phase 2 note, emits [psl-3-4a → psl-3-5] with the changelog sentence)."
+    - "Context delivery: Mode B (empty context[] plus an annotated runtime-read list)."
+    - "Round-1 fixes (task-creation-review-1.md, maker: fix all): H6 Yoast's version read from wp-seo.php:11 (27.6); M1 Yoast triggers YoastSEO:ready on jQuery(window) while the bridge binds document, stated as a fact to confirm, with a window-target test case, a document-only negative case and a binding-target mutant; L1 the free stack is brought up before the live check; L3 verify-framework-specifics-against-installed-source added to the lessons; L7 build:free added to validations; L8 bounded rg -o extraction to a file instead of | head on minified bundles."
+    - "Round-2 fixes (task-creation-review-2.md, maker: fix all): R2-L7 the document-only test case given a defined expectation (timers not advanced, no registration), or dropped with a reason when both targets are bound."
+    - "Round-3 fixes (task-creation-review-3.md, maker: fix all): R3-H1 (R2-L7 regression) the document-only negative case removed: in the installed jQuery 3.7.1 a document trigger also reaches window handlers (jquery.js:8611-8613, probed in jsdom at task creation), so the stub models that path and the window case plus the document-binding mutant pin the regression; the evaluator checks the stub's propagation model."

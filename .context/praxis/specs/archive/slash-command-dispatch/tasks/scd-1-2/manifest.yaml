@@ -1,0 +1,14 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/skill-implementation.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Evaluator uses markdown-only variant (prompt-markdown-only.md) because validations array is empty and the deliverable is markdown."
+    - "Phase Po skipped with documented rationale: the dispatch skill is project-bound by design (it names the discovery framework's route directory by path)."
+    - "Generator prompt includes the predecessor-output runtime-read sub-section because scd-1-1 (the sibling .claude/skills/praxis.md) is the canonical pattern source the cross-source-parity contract pins this skill against."
+    - "Generator prompt embeds the cross-source-schema-parity three-layer discipline: prompt directive identifying schema-overlap surface (the two skills must be byte-symmetric except for framework name and route paths), predecessor-briefing via runtime read of scd-1-1's deliverable, evaluator confirmatory diff against the sibling skill."
+    - "Evaluator adds a cross-source parity sub-check under Phase Q: side-by-side diff against .claude/skills/praxis.md, confirming only the named substitutions (framework name, route paths) differ."
+    - "Working-directory placeholder substituted with literal /data/projects/wp-component-editor/."
+    - "Added generator/context-references.md as the runtime-reads list for the generator step."

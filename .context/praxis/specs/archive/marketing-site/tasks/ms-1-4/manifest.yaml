@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapted from general.md as an astro-layout + TS-config-module brief; empty context[] with a runtime-read list (research §7 + docs-site astro.config pattern)."
+    - "Evaluator adapted to the Isolated Sub-Package Phase Profile (marketing-type-check + marketing-build; root tokens not-applicable) with a single-swap-point grep (no hardcoded external product URLs outside urls.ts)."
+    - "Prompt notes the reverse dependency: ms-1-3 will add <Font> tags to the <head> this task creates, so the <head> must be structured for clean extension without pre-adding font tags."
+    - "Documentation uses standard.md."

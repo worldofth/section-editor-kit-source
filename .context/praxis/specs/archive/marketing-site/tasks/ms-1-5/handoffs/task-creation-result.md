@@ -1,0 +1,21 @@
+# Task Creation Result: ms-1-5
+
+## Task overview
+
+ms-1-5 ports the docs-site Vitest brand-conformance gate into `marketing-site/` — the non-empty smoke guard and the U+2014 em-dash gate — and widens the banned-term gate from docs-site's four terms to the full brand banned list in `voice.yaml`, with a per-(file, line, term) allowlist. This gate is the brand-conformance regression net that runs in CI from Phase 1 onward, so copy drift is caught continuously rather than at a final audit; it is the mechanical half of what the Phase-4 editorial pass drives green. It depends on ms-1-1 (the scaffold and vitest config).
+
+## Template catalogue patterns referenced
+
+The generator adapts `generator/general.md`, specifically its "docs-site TypeScript check-module" worked example (derived independently at dvr-2-1 and dvr-4-1): empty `context[]` + a live runtime-read list, the isolated sub-package evaluator profile, the em-dash self-trip discipline (author the forbidden glyph only as its `—` escape), and a mandatory mutation self-test for non-vacuity. The `enumerate-then-reconcile-for-completeness-contracts` lesson is embedded structurally rather than merely cited: the generator must enumerate the banned set inventory-independently from `voice.yaml` and land a per-term reconcile table as the exit criterion. The evaluator adapts `evaluator/prompt.md`'s Isolated Sub-Package Phase Profile; documentation uses `documentation/deviation.md`.
+
+## Validations rationale
+
+`validations: [marketing-test]`. The deliverable is Vitest test files, so `marketing-test` is the only meaningful gate; there is no new `.ts` production surface to type-check beyond what the test run exercises, no build output that matters, and no browser surface. The marketing-scoped token is used for the isolated-sub-package reason. The test run alone is insufficient signal on near-empty Phase-1 content, so the evaluator adds a mandatory non-vacuity mutation self-test (plant a violation, confirm red, revert, confirm green) — a detection gate's value is that it detects.
+
+## Prompt design choices
+
+The prompt is optimised for two disciplines that are the failure surfaces here. First, completeness: the banned set must be enumerated from `voice.yaml` directly (not from the prompt's or plan's quoted list, whose gaps are invisible to any inventory-anchored check) and every distinct term reconciled to exactly one disposition in a handoff table — the exit criterion. High-false-positive terms (`block` collides with the Gutenberg block editor and `block-padding`/`blocks/<handle>.yaml`; `custom` collides with "custom fields" and CSS custom properties) must be carefully bounded or explicitly excluded-with-reason, never silently dropped. Second, the em-dash self-trip trap: the gate file scans itself, so every reference to U+2014 must be the Unicode escape, never the glyph — the prompt names the raw-bytes rewrite recovery and the evaluator greps the gate file for a literal glyph. The file-discovery sanity guard is scoped to Phase-1 reality (assert the walk finds what genuinely exists, not a large count that only holds after Phase 3). Both prescribed lessons — `test-failures-never-out-of-scope` (green-and-non-vacuous from the start) and `enumerate-then-reconcile-for-completeness-contracts` — are designed into the prompt's structure, not appended as citations.
+
+## Concerns and risks
+
+The completeness contract is the main risk: a generator that seeds the banned set from the prompt's convenience list rather than re-reading `voice.yaml` would silently under-cover, which is exactly the failure `enumerate-then-reconcile` guards; the evaluator independently re-reads `voice.yaml` to catch it. The over-trigger question (spec A3) genuinely cannot be settled in Phase 1 because the content is near-empty — the documentation prompt directs partial-evidence AVL disposition on A3, deferring the real test to Phase 4, so the row is not overclaimed. A subtle risk is a vacuously-green gate (empty walk or non-firing matchers); the mandatory mutation self-test plus the file-discovery sanity guard close it. The high-false-positive terms are the judgement-heavy part and the most likely source of a legitimate iteration.

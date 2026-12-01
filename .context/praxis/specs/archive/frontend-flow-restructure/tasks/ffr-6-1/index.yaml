@@ -1,0 +1,37 @@
+task_id: ffr-6-1
+title: "Rework the design route SKILL — consume wireframe ideas, apply style via the Astro composition model, pin into altitude-keyed design/ folders under the graph schema, bidirectional loop"
+phase: 6
+
+pipeline:
+  - step: generator
+    optional: false
+    model: opus
+    prompt: generator/prompt.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    optional: false
+    model: sonnet
+    prompt: evaluator/prompt.md
+    context: []
+    dynamic:
+      handoffs: from:generator
+    handoff: handoffs/evaluator-result.md
+
+  - step: documentation
+    optional: false
+    model: haiku
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

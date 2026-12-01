@@ -1,0 +1,50 @@
+label: Related Articles
+handle: related-articles
+templatePath: blocks.related-articles
+category: content
+icon: file-text
+description: Eyebrow + heading above a 3-up teaser grid of referenced articles, a tag row, an author byline, and a "more reading" menu link.
+
+fields:
+  - label: Eyebrow
+    handle: eyebrow
+    type: text
+    description: Uppercase label above the heading
+
+  - label: Heading
+    handle: heading
+    type: text
+    description: Section heading
+    validation:
+      - type: required
+        message: Heading is required
+
+  - label: Articles
+    handle: articles
+    type: repeater
+    description: Referenced articles -- each row a single post-object reference
+    options:
+      maxEntries: 3
+    fields:
+      - label: Post
+        handle: post
+        type: post-object
+        description: Referenced post or page
+
+  - label: Tags
+    handle: tags
+    type: taxonomy
+    description: Term tags shown beneath the cards
+    options:
+      taxonomy: post_tag
+      multiple: true
+
+  - label: Author
+    handle: author
+    type: user
+    description: Studio author for the "By {name}" byline (reused across every card)
+
+  - label: Reading Menu
+    handle: readingMenu
+    type: menu
+    description: Referenced nav menu for the "More reading" link

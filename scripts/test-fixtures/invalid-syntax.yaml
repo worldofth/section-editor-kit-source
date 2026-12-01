@@ -1,0 +1,7 @@
+label: "Unclosed string
+handle: broken
+category: general
+fields:
+  - label: Title
+    handle: title
+    type: text

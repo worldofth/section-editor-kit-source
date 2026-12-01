@@ -1,0 +1,468 @@
+{
+  "_meta": {
+    "canonical_source": "tests/fixtures/migrations/parity-cases.json is the canonical source of truth for TS↔PHP migration runner parity; any drift is a finding.",
+    "ts_consumer": "src/lib/migrations/runner.test.ts",
+    "php_consumer": "tests/Migrations/RunnerTest.php in the Pro plugin (a reference, not an import: a checkout without the Pro plugin has no PHP consumer, and src/lib/migrations/runner.test.ts alone reads this file there)",
+    "input_section_path_note": "Optional `input.sectionPath` ([handle, id]) is threaded as the 5th migrateAfterReconcile argument by both harnesses (TS: testCase.input.sectionPath ?? []; PHP: $case['input']['sectionPath'] ?? []). Cases omitting it default to [] and emit `sectionPath: []` on any failure."
+  },
+  "cases": [
+    {
+      "name": "case 1 — move from lostValues to a primitive field in values",
+      "input": {
+        "values": { "existing": "keep" },
+        "lostValues": { "heading": "old heading" },
+        "fieldConfigs": [
+          { "handle": "title", "label": "title", "type": "text" },
+          { "handle": "existing", "label": "existing", "type": "text" }
+        ],
+        "migrations": [
+          { "from": "heading", "to": "title" }
+        ]
+      },
+      "expected": {
+        "values": { "existing": "keep", "title": "old heading" },
+        "lostValues": {},
+        "failures": []
+      }
+    },
+    {
+      "name": "case 2 — move from values to another field in values",
+      "input": {
+        "values": { "old_name": "hello", "other": "world" },
+        "lostValues": {},
+        "fieldConfigs": [
+          { "handle": "new_name", "label": "new_name", "type": "text" },
+          { "handle": "other", "label": "other", "type": "text" }
+        ],
+        "migrations": [
+          { "from": "old_name", "to": "new_name" }
+        ]
+      },
+      "expected": {
+        "values": { "other": "world", "new_name": "hello" },
+        "lostValues": {},
+        "failures": []
+      }
+    },
+    {
+      "name": "case 3 — delete from lostValues",
+      "input": {
+        "values": { "active": "yes" },
+        "lostValues": { "stale": "remove me" },
+        "fieldConfigs": [
+          { "handle": "active", "label": "active", "type": "text" }
+        ],
+        "migrations": [
+          { "from": "stale", "delete": true }
+        ]
+      },
+      "expected": {
+        "values": { "active": "yes" },
+        "lostValues": {},
+        "failures": []
+      }
+    },
+    {
+      "name": "case 4 — delete from values",
+      "input": {
+        "values": { "remove_me": "gone", "keep": "yes" },
+        "lostValues": {},
+        "fieldConfigs": [
+          { "handle": "keep", "label": "keep", "type": "text" }
+        ],
+        "migrations": [
+          { "from": "remove_me", "delete": true }
+        ]
+      },
+      "expected": {
+        "values": { "keep": "yes" },
+        "lostValues": {},
+        "failures": []
+      }
+    },
+    {
+      "name": "case 5 — source missing from both values and lostValues → no-op, no failure",
+      "input": {
+        "values": { "a": "1" },
+        "lostValues": { "b": "2" },
+        "fieldConfigs": [
+          { "handle": "a", "label": "a", "type": "text" },
+          { "handle": "b", "label": "b", "type": "text" }
+        ],
+        "migrations": [
+          { "from": "nonexistent", "to": "a" }
+        ]
+      },
+      "expected": {
+        "values": { "a": "1" },
+        "lostValues": { "b": "2" },
+        "failures": []
+      }
+    },
+    {
+      "name": "case 6 — target-missing failure when destination is not in fieldConfigs",
+      "input": {
+        "values": {},
+        "lostValues": { "heading": "hello" },
+        "fieldConfigs": [
+          { "handle": "title", "label": "title", "type": "text" }
+        ],
+        "migrations": [
+          { "from": "heading", "to": "ghost" }
+        ]
+      },
+      "expected": {
+        "values": {},
+        "lostValues": { "heading": "hello" },
+        "failures": [
+          {
+            "sectionPath": [],
+            "rule": { "from": "heading", "to": "ghost" },
+            "reason": "target-missing"
+          }
+        ]
+      }
+    },
+    {
+      "name": "case 7a — target-is-array failure when destination is a repeater field",
+      "input": {
+        "values": {},
+        "lostValues": { "heading": "hello" },
+        "fieldConfigs": [
+          { "handle": "items", "label": "items", "type": "repeater", "fields": [] }
+        ],
+        "migrations": [
+          { "from": "heading", "to": "items" }
+        ]
+      },
+      "expected": {
+        "values": {},
+        "lostValues": { "heading": "hello" },
+        "failures": [
+          {
+            "sectionPath": [],
+            "rule": { "from": "heading", "to": "items" },
+            "reason": "target-is-array"
+          }
+        ]
+      }
+    },
+    {
+      "name": "case 7b — target-is-array failure when destination is a sections field",
+      "input": {
+        "values": {},
+        "lostValues": { "heading": "hello" },
+        "fieldConfigs": [
+          { "handle": "content", "label": "content", "type": "sections", "sections": [] }
+        ],
+        "migrations": [
+          { "from": "heading", "to": "content" }
+        ]
+      },
+      "expected": {
+        "values": {},
+        "lostValues": { "heading": "hello" },
+        "failures": [
+          {
+            "sectionPath": [],
+            "rule": { "from": "heading", "to": "content" },
+            "reason": "target-is-array"
+          }
+        ]
+      }
+    },
+    {
+      "name": "case 7c — target-is-array failure when destination is a children field",
+      "input": {
+        "values": {},
+        "lostValues": { "heading": "hello" },
+        "fieldConfigs": [
+          { "handle": "nested", "label": "nested", "type": "children" }
+        ],
+        "migrations": [
+          { "from": "heading", "to": "nested" }
+        ]
+      },
+      "expected": {
+        "values": {},
+        "lostValues": { "heading": "hello" },
+        "failures": [
+          {
+            "sectionPath": [],
+            "rule": { "from": "heading", "to": "nested" },
+            "reason": "target-is-array"
+          }
+        ]
+      }
+    },
+    {
+      "name": "case 7d — target-is-array failure for path through a repeater (repeater.subfield)",
+      "input": {
+        "values": {},
+        "lostValues": { "heading": "hello" },
+        "fieldConfigs": [
+          {
+            "handle": "items",
+            "label": "items",
+            "type": "repeater",
+            "fields": [
+              { "handle": "title", "label": "title", "type": "text" }
+            ]
+          }
+        ],
+        "migrations": [
+          { "from": "heading", "to": "items.title" }
+        ]
+      },
+      "expected": {
+        "values": {},
+        "lostValues": { "heading": "hello" },
+        "failures": [
+          {
+            "sectionPath": [],
+            "rule": { "from": "heading", "to": "items.title" },
+            "reason": "target-is-array"
+          }
+        ]
+      }
+    },
+    {
+      "name": "case 8 — multi-rule chain a→b then b→c",
+      "input": {
+        "values": {},
+        "lostValues": { "a": "value" },
+        "fieldConfigs": [
+          { "handle": "b", "label": "b", "type": "text" },
+          { "handle": "c", "label": "c", "type": "text" }
+        ],
+        "migrations": [
+          { "from": "a", "to": "b" },
+          { "from": "b", "to": "c" }
+        ]
+      },
+      "expected": {
+        "values": { "c": "value" },
+        "lostValues": {},
+        "failures": []
+      }
+    },
+    {
+      "name": "case 9 — mixed: first rule succeeds, second rule fails for target-missing",
+      "input": {
+        "values": {},
+        "lostValues": { "old_a": "a-value", "old_b": "b-value" },
+        "fieldConfigs": [
+          { "handle": "new_a", "label": "new_a", "type": "text" }
+        ],
+        "migrations": [
+          { "from": "old_a", "to": "new_a" },
+          { "from": "old_b", "to": "nonexistent" }
+        ]
+      },
+      "expected": {
+        "values": { "new_a": "a-value" },
+        "lostValues": { "old_b": "b-value" },
+        "failures": [
+          {
+            "sectionPath": [],
+            "rule": { "from": "old_b", "to": "nonexistent" },
+            "reason": "target-missing"
+          }
+        ]
+      }
+    },
+    {
+      "name": "case 10 — empty migrations array returns inputs structurally unchanged",
+      "input": {
+        "values": { "a": "1" },
+        "lostValues": { "b": "2" },
+        "fieldConfigs": [
+          { "handle": "a", "label": "a", "type": "text" },
+          { "handle": "b", "label": "b", "type": "text" }
+        ],
+        "migrations": []
+      },
+      "expected": {
+        "values": { "a": "1" },
+        "lostValues": { "b": "2" },
+        "failures": []
+      }
+    },
+    {
+      "name": "case 11 — dotted-path traversal into a tabs branch succeeds when destination resolves",
+      "input": {
+        "values": {},
+        "lostValues": { "meta_desc": "old description text" },
+        "fieldConfigs": [
+          {
+            "handle": "tabs",
+            "label": "tabs",
+            "type": "tabs",
+            "fields": [
+              {
+                "handle": "seo",
+                "label": "seo",
+                "type": "tab",
+                "fields": [
+                  { "handle": "meta_desc", "label": "meta_desc", "type": "text" },
+                  { "handle": "description", "label": "description", "type": "text" }
+                ]
+              }
+            ]
+          }
+        ],
+        "migrations": [
+          { "from": "meta_desc", "to": "tabs.seo.description" }
+        ]
+      },
+      "expected": {
+        "values": { "tabs": { "seo": { "description": "old description text" } } },
+        "lostValues": {},
+        "failures": []
+      }
+    },
+    {
+      "name": "case 11b — dotted-path source traversal from nested lostValues tabs structure",
+      "input": {
+        "values": {},
+        "lostValues": { "tabs": { "seo": { "meta_desc": "nested description" } } },
+        "fieldConfigs": [
+          {
+            "handle": "tabs",
+            "label": "tabs",
+            "type": "tabs",
+            "fields": [
+              {
+                "handle": "seo",
+                "label": "seo",
+                "type": "tab",
+                "fields": [
+                  { "handle": "meta_desc", "label": "meta_desc", "type": "text" },
+                  { "handle": "description", "label": "description", "type": "text" }
+                ]
+              }
+            ]
+          }
+        ],
+        "migrations": [
+          { "from": "tabs.seo.meta_desc", "to": "tabs.seo.description" }
+        ]
+      },
+      "expected": {
+        "values": { "tabs": { "seo": { "description": "nested description" } } },
+        "lostValues": { "tabs": { "seo": {} } },
+        "failures": []
+      }
+    },
+    {
+      "name": "case 12 — same key present in both lostValues and values; lostValues wins (source lookup order)",
+      "input": {
+        "values": { "shared": "value-from-values", "other": "keep" },
+        "lostValues": { "shared": "value-from-lost" },
+        "fieldConfigs": [
+          { "handle": "target", "label": "target", "type": "text" },
+          { "handle": "other", "label": "other", "type": "text" }
+        ],
+        "migrations": [
+          { "from": "shared", "to": "target" }
+        ]
+      },
+      "expected": {
+        "values": { "shared": "value-from-values", "other": "keep", "target": "value-from-lost" },
+        "lostValues": {},
+        "failures": []
+      }
+    },
+    {
+      "name": "case 13 — source in lostValues flat dotted key (tabs.seo field orphaned by reconcile); FR-5 flat-key lookup",
+      "input": {
+        "values": {},
+        "lostValues": { "tabs.seo.meta_desc": "flat-key orphan" },
+        "fieldConfigs": [
+          {
+            "handle": "tabs",
+            "label": "tabs",
+            "type": "tabs",
+            "fields": [
+              {
+                "handle": "seo",
+                "label": "seo",
+                "type": "tab",
+                "fields": [
+                  { "handle": "meta_desc", "label": "meta_desc", "type": "text" },
+                  { "handle": "description", "label": "description", "type": "text" }
+                ]
+              }
+            ]
+          }
+        ],
+        "migrations": [
+          { "from": "tabs.seo.meta_desc", "to": "tabs.seo.description" }
+        ]
+      },
+      "expected": {
+        "values": { "tabs": { "seo": { "description": "flat-key orphan" } } },
+        "lostValues": {},
+        "failures": []
+      }
+    },
+    {
+      "name": "case 14 — source at dotted path in values (tabs.seo.meta_desc), destination at top level; asymmetric cross-tabs move",
+      "input": {
+        "values": { "tabs": { "seo": { "meta_desc": "seo-content" } } },
+        "lostValues": {},
+        "fieldConfigs": [
+          {
+            "handle": "tabs",
+            "label": "tabs",
+            "type": "tabs",
+            "fields": [
+              {
+                "handle": "seo",
+                "label": "seo",
+                "type": "tab",
+                "fields": [
+                  { "handle": "meta_desc", "label": "meta_desc", "type": "text" }
+                ]
+              }
+            ]
+          },
+          { "handle": "summary", "label": "summary", "type": "text" }
+        ],
+        "migrations": [
+          { "from": "tabs.seo.meta_desc", "to": "summary" }
+        ]
+      },
+      "expected": {
+        "values": { "tabs": { "seo": {} }, "summary": "seo-content" },
+        "lostValues": {},
+        "failures": []
+      }
+    },
+    {
+      "name": "case 15 — populated sectionPath threads through to a target-missing failure (cross-runner [handle, id])",
+      "input": {
+        "values": {},
+        "lostValues": { "heading": "hello" },
+        "fieldConfigs": [
+          { "handle": "title", "label": "title", "type": "text" }
+        ],
+        "migrations": [
+          { "from": "heading", "to": "ghost" }
+        ],
+        "sectionPath": ["hero", "hero-1"]
+      },
+      "expected": {
+        "values": {},
+        "lostValues": { "heading": "hello" },
+        "failures": [
+          {
+            "sectionPath": ["hero", "hero-1"],
+            "rule": { "from": "heading", "to": "ghost" },
+            "reason": "target-missing"
+          }
+        ]
+      }
+    }
+  ]
+}

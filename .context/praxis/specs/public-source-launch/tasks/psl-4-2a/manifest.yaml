@@ -1,0 +1,15 @@
+task_id: psl-4-2a
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Inserted during psl-4-2's pipeline (maker-approved, 2026-12-01) at decision item 3 of psl-4-2's generator iteration 1 (handoffs/generator-result-1.md § decision: needed): .claude/skills/agent-browser/ holds 10 Apache-2.0 files from vercel-labs/agent-browser with local additions and no per-file change notices (Apache-2.0 §4(b)). The maker chose option (b): add a one-line change notice to each modified file. The skill files are outside psl-4-2's boundaries, so it is a sibling task (work-next § Inserted sibling task). psl-4-2 stays pending and gains psl-4-2a as a dependency; psl-4-review gains it too."
+    - "Scoping: all 10 tracked files differ from the globally installed agent-browser@0.9.1, but the repo copy was added at a51d8f62 (2026-02-06) from an earlier upstream version, so a byte difference against 0.9.1 does not prove a local modification. The generator first identifies the upstream version the copy was taken from (npm pack of candidate versions into scratch, compared against each file's content at a51d8f62), then adds the notice only to files whose current content differs from that upstream version. If no published version matches, it falls back to the closest version and records the reasoning; it never marks a file modified without a diff that shows a local change."
+    - "Notice placement keeps each file working: SKILL.md's YAML frontmatter stays first (the notice goes after the closing ---), Markdown references take an HTML comment above the H1, shell templates take a # comment directly after the shebang (bash -n still passes)."
+    - "Validations: [check-prefix] plus bash -n on the shell templates. No TypeScript or runtime surface changes."
+    - "Models: generator sonnet, evaluator sonnet, documentation sonnet."
+    - "Shared tree: psl-4-2's uncommitted work (scripts/export-source*, check-package-pro*, check-prefix-sweep*, commands.json, release-source/THIRD-PARTY.md, psl-4-2 handoffs) is in the working tree; psl-4-2a touches none of it and its commit stages only its own paths. THIRD-PARTY.md's wording about the notices is psl-4-2's to update (carried as [psl-4-2a → psl-4-2])."
+    - "No task-creation review rounds: inserted mid-pipeline for a maker-chosen fix with a mechanical acceptance (per-file upstream diff, notice present, frontmatter and shebang intact)."

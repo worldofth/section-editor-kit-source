@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Review prompt adapts phase-review.md with phase-2-specific focus areas: portability discipline across 12-13 frameworks and ~60-127 question detail files (three-layered-portability-discipline layer-3 grep); schema parity across all four categories (Category 1 / 2 / 3 / 4 index.yaml and detail-file shape consistency); source-citation discipline sweep (spec-assumption-verification lesson — 2-3 citations per category spot-checked, 8-12 total); Framework-Count Recommendation analysis from disc-2-4's handoff (the 12-vs-13 decision evidence); empty-lens coverage audit per framework; acceptance-criteria + two-pass-acceptance-audit adherence in each task's evaluator pass."
+    - "Human-decision prompt adapts human-decision.md with a dedicated FOURTH decision gate for the 12-vs-13 framework count. The standard three gates (code findings, lessons, template catalogue) apply; the fourth gate presents Option A / B / C from disc-2-4's recommendation and asks the human to lock the count. The four gates together produce the human-decision handoff that scopes review-fix's remediation."
+    - "Review-fix prompt adapts review-fix.md with explicit remediation branches for the framework-count decision. Option A: update spec to '13 frameworks'. Option B: rename three-word-brief-voice directory, migrate questions into three-word-brief as voice-scoped lenses, update coverage_lenses, delete the voice-specific framework-definition, update index.yamls. Option C: delete three-word-brief-voice directory and framework-definition, no spec changes. The branch is determined by the human-decision handoff's gate-4 value."
+    - "Review prompt strips runtime-analysis dimensions (Security/OWASP, Type safety, Performance, Test coverage) that do not apply to markdown/YAML-only deliverables; retains Pattern consistency, Assumption validation log updates (Phase 2 exercises A5 — web-researched seed questions usable with light adaptation — which the review should explicitly validate, challenge, or refine), Task Design Assessment, Process Observations, Template Evolution Analysis."
+    - "Documentation prompt follows review.md variant. Records the human-decision outcomes including the fourth-gate framework-count decision; records which review-fix branch ran (A / B / C) if review-fix ran; writes a progress session noting Phase 2 deviation patterns (three-word-brief and three-word-brief-voice under-delivery risks from the plan); updates task status and phase completion."

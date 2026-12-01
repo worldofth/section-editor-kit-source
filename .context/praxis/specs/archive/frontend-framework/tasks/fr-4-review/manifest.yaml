@@ -1,0 +1,36 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md for a single-phase (Phase 4, sitemap route) review of the one
+       task fr-4-1. The three-section spine (Section 1 Code Findings / Section 2 Lesson Recommendations /
+       Section 3 Template Catalogue Recommendations) is preserved verbatim. Unlike fr-3-review (which
+       reviewed the deterministic init route), Phase 4 authors a CONVERSATIONAL route plus a behavioural-
+       validation record, so the review weighs conversational-archetype conformance (verbatim phase gates,
+       main-thread operation, no subagent dispatch) and — the load-bearing Phase-4 addition — the
+       conversational-skill-validation-discipline three-layer reconciliation (generator-record vs
+       evaluator-reread vs reviewer). Phase-specific concerns are layered as a '## Phase 4-Specific Analyses'
+       appendix AFTER Section 3: (A) Conversational-Archetype Conformance + Behavioural-Evidence Appendix-A
+       Reconciliation; (B) Portability Residue Sweep + sitemap.md schema-parity (SKILL Element 4 vs fr-1-3
+       template vs spec Data Models) + runtime-re-read embedding (spec-assumption-verification two-level)."
+    - "review/human-decision.md adapts human-decision.md; the three decision gates are intact, plus a Phase-4
+       sidebar (modelled on fr-3-review's sidebar shape) requiring the human to resolve, as part of Decision
+       1: conversational-archetype conformance, the behavioural-evidence reconciliation, the portability
+       sweep, and the sitemap.md schema-parity before APPROVE."
+    - "review/review-fix.md adapts review-fix.md (minimal — the template is already generic); notes that the
+       human-decision step owns scoping, that this is a portable conversational-SKILL + evidence deliverable
+       (re-verify by re-reading the SKILL + re-running the portability grep + re-checking behavioural
+       evidence against live sources, NOT by re-running code gates), that any sitemap.md schema fix must stay
+       byte-symmetric with the fr-1-3 template + spec Data Models, and that any SKILL prose change bearing on
+       recorded behaviour requires re-running the affected behavioural-evidence scenario."
+    - "documentation/prompt.md adapts documentation/review.md (the review-pipeline context contract:
+       review_handoff, human_decision_handoff, review_fix_handoff, task_status_intent) with an injected AVL
+       audit (A1 route-decomposition gets partial support from Phase 4 — the first conversational route — not
+       a full close; A2-A7 remain as-is) and a next_task recompute to fr-5-1 (Phase 5's fr-5-1 depends on
+       fr-1-3 and fr-3-1, both complete), advancing current_phase to 5. Documentation step model overridden
+       from the review-pipeline default (haiku) to sonnet, matching fr-4-1's haiku->sonnet rationale: this
+       step runs the injected A1 AVL audit against spec.md, which warrants the stronger model."

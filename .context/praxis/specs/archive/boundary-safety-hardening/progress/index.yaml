@@ -1,0 +1,86 @@
+spec: boundary-safety-hardening
+total_sessions: 8
+last_session: 8
+
+# Example session entry:
+#   - number: 1
+#     timestamp: 2026-01-01T00:00:00Z
+#     task_id: bsh-1-1
+#     task_title: "Task title"
+#     status: passed
+#     type: standard  # Valid types: standard, deviation, retry, review-fix
+#     file: session-001.md
+#     lessons_applied: [lesson-id-1]
+
+sessions:
+  - number: 1
+    timestamp: 2026-06-29T00:00:00Z
+    task_id: bsh-1-1
+    task_title: "Coordinated boundary-honesty fix (H1 + H2 + H5 + XOR) in pro RestController.php"
+    status: passed
+    type: standard
+    file: session-001.md
+    lessons_applied: [handoff-runtime-read, premium-suite-default-test, test-failures-never-out-of-scope]
+
+  - number: 2
+    timestamp: 2026-06-29T00:00:00Z
+    task_id: bsh-1-review
+    task_title: "Phase 1 review — Pro-plugin REST boundary hardening"
+    status: passed
+    type: review
+    file: session-002.md
+    lessons_applied: []
+
+  - number: 3
+    timestamp: 2026-06-29T00:00:00Z
+    task_id: bsh-2-1
+    task_title: "Mirror addAdminNotice into ConfigFileManager (H3, three swallow sites)"
+    status: passed
+    type: standard
+    file: session-003.md
+    lessons_applied: [handoff-runtime-read, fixture-isolation-for-round-trip-tests, premium-suite-default-test, test-failures-never-out-of-scope]
+
+  - number: 4
+    timestamp: 2026-06-29T00:00:00Z
+    task_id: bsh-2-review
+    task_title: "Phase 2 review — Free-plugin config-load surfacing"
+    status: passed
+    type: review-fix
+    file: session-004.md
+    lessons_applied: []
+
+  - number: 5
+    timestamp: 2026-06-29T00:00:00Z
+    task_id: bsh-3-1
+    task_title: "Upgrade background re-fetch catch to console.error + agent-browser road-test (H4)"
+    status: passed
+    type: standard
+    file: session-005.md
+    lessons_applied: [bundle-rebuild-precondition-for-typescript-regressions, live-user-reproductions-belong-to-agent-browser-not-playwright, mock-referential-stability, test-failures-never-out-of-scope]
+
+  - number: 6
+    timestamp: 2026-06-29T00:00:00Z
+    task_id: bsh-3-review
+    task_title: "Phase 3 review — Admin error-classification (TS)"
+    status: passed
+    type: review-fix
+    file: session-006.md
+    lessons_applied: []
+
+  - number: 7
+    timestamp: 2026-06-29T00:00:00Z
+    task_id: bsh-review-full
+    task_title: "Full-spec review"
+    status: passed
+    type: review-fix
+    file: session-007.md
+    lessons_applied: []
+
+  - number: 8
+    timestamp: 2026-06-29T00:00:00Z
+    task_id: bsh-final
+    task_title: "Spec completion — remove from active, add to completed"
+    status: passed
+    type: standard
+    file: session-008.md
+    lessons_applied: []

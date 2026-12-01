@@ -1,0 +1,167 @@
+{
+  "generatedBy": "scripts/export-docs-links.mjs (monorepo); do not edit, re-run npm run generate:docs-links",
+  "sources": [
+    "site/web/app/plugins/section-editor-kit/includes/DocsHelpTabs.php",
+    "site/web/app/plugins/section-editor-kit/includes/DocsLinks.php",
+    "site/web/app/plugins/section-editor-kit/includes/Settings.php",
+    "site/web/app/plugins/section-editor-kit/readme.txt",
+    "site/web/app/plugins/section-editor-kit/section-editor-kit.php"
+  ],
+  "paths": [
+    {
+      "path": "",
+      "from": [
+        "site/web/app/plugins/section-editor-kit/readme.txt"
+      ]
+    },
+    {
+      "path": "core-concepts/global-sections",
+      "from": [
+        "DocsLinks:globalSections"
+      ]
+    },
+    {
+      "path": "defining-sections/config-and-yaml",
+      "from": [
+        "DocsLinks:configAndYaml"
+      ]
+    },
+    {
+      "path": "defining-sections/config-editor",
+      "from": [
+        "DocsLinks:configEditor"
+      ]
+    },
+    {
+      "path": "defining-sections/field-types",
+      "from": [
+        "DocsLinks:fieldTypes"
+      ]
+    },
+    {
+      "path": "defining-sections/global-sections-authoring",
+      "from": [
+        "DocsLinks:globalSectionsAuthoring"
+      ]
+    },
+    {
+      "path": "defining-sections/render-pipeline",
+      "from": [
+        "site/web/app/plugins/section-editor-kit/readme.txt"
+      ]
+    },
+    {
+      "path": "defining-sections/render-sections-template-tag",
+      "from": [
+        "site/web/app/plugins/section-editor-kit/readme.txt"
+      ]
+    },
+    {
+      "path": "defining-sections/sek-yml",
+      "from": [
+        "DocsLinks:sekYml"
+      ]
+    },
+    {
+      "path": "editing/composing-pages",
+      "from": [
+        "DocsLinks:composingPages"
+      ]
+    },
+    {
+      "path": "editing/editing-values",
+      "from": [
+        "DocsLinks:editingValues"
+      ]
+    },
+    {
+      "path": "editing/history-and-clipboard",
+      "from": [
+        "DocsLinks:historyAndClipboard"
+      ]
+    },
+    {
+      "path": "editing/live-preview",
+      "from": [
+        "DocsLinks:livePreview"
+      ]
+    },
+    {
+      "path": "editing/lost-values",
+      "from": [
+        "DocsLinks:lostValues"
+      ]
+    },
+    {
+      "path": "getting-started/demo-sections",
+      "from": [
+        "site/web/app/plugins/section-editor-kit/readme.txt"
+      ]
+    },
+    {
+      "path": "getting-started/install",
+      "from": [
+        "site/web/app/plugins/section-editor-kit/readme.txt"
+      ]
+    },
+    {
+      "path": "getting-started/your-first-section",
+      "from": [
+        "site/web/app/plugins/section-editor-kit/readme.txt"
+      ]
+    },
+    {
+      "path": "reference/configuration",
+      "from": [
+        "DocsLinks:configuration"
+      ]
+    },
+    {
+      "path": "reference/field-types-catalogue",
+      "from": [
+        "DocsLinks::get fieldTypeAnchor in site/web/app/plugins/section-editor-kit/includes/DocsHelpTabs.php",
+        "DocsLinks::get fieldTypeAnchor in site/web/app/plugins/section-editor-kit/includes/Settings.php",
+        "DocsLinks:fieldTypeAnchor",
+        "DocsLinks:fieldTypesCatalogue",
+        "site/web/app/plugins/section-editor-kit/readme.txt"
+      ]
+    },
+    {
+      "path": "reference/sek-yml",
+      "from": [
+        "site/web/app/plugins/section-editor-kit/readme.txt"
+      ]
+    },
+    {
+      "path": "schema-evolution/mass-migration",
+      "from": [
+        "DocsLinks:massMigration"
+      ]
+    }
+  ],
+  "anchors": [
+    {
+      "path": "defining-sections/render-pipeline",
+      "id": "classic-php-vs-blade",
+      "from": [
+        "site/web/app/plugins/section-editor-kit/readme.txt"
+      ]
+    },
+    {
+      "path": "getting-started/install",
+      "id": "plugin-only-path",
+      "from": [
+        "site/web/app/plugins/section-editor-kit/readme.txt"
+      ]
+    },
+    {
+      "path": "reference/field-types-catalogue",
+      "id": "map",
+      "from": [
+        "DocsLinks::get fieldTypeAnchor in site/web/app/plugins/section-editor-kit/includes/DocsHelpTabs.php",
+        "DocsLinks::get fieldTypeAnchor in site/web/app/plugins/section-editor-kit/includes/Settings.php",
+        "site/web/app/plugins/section-editor-kit/readme.txt"
+      ]
+    }
+  ]
+}

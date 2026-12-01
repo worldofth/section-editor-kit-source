@@ -1,0 +1,40 @@
+---
+// S10 — showcase Related articles (starterkit). Extracted from showcase-page-01
+// (variant-b). Tan band, 3-up teaser cards whitespace-grouped, tags + author +
+// more-reading menu. Renders post-object + taxonomy + user + menu. Copy baked.
+// Tokens via the importing page's playground.css; fonts via its @import. Static
+// subset only.
+---
+<section class="bg-[var(--sek-color-surface-variant)]">
+  <div class="mx-auto max-w-6xl px-8 py-24">
+    <div class="flex items-end justify-between">
+      <div>
+        <p class="text-[length:var(--sek-font-size-xs)] font-semibold uppercase tracking-[0.18em] text-[color:var(--sek-color-on-surface-variant)]">More reading</p>
+        <h2 class="mt-3 font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-2xl)] font-semibold">From the studio</h2>
+      </div>
+      <a href="#" class="text-[length:var(--sek-font-size-sm)] text-[color:var(--sek-color-on-surface-variant)] underline">More reading &rarr;</a>
+    </div>
+    <div class="mt-12 grid gap-10 md:grid-cols-3">
+      <div>
+        <div class="flex h-40 w-full items-center justify-center rounded-[4px] bg-surface text-[length:var(--sek-font-size-xs)] text-[color:var(--sek-color-on-surface-variant)]">image</div>
+        <p class="mt-4 text-[length:var(--sek-font-size-lg)] font-semibold leading-snug">Why we split concerns by section</p>
+        <p class="mt-2 text-[length:var(--sek-font-size-xs)] uppercase tracking-wide text-[color:var(--sek-color-on-surface-variant)]">By Sam Ellery</p>
+      </div>
+      <div>
+        <div class="flex h-40 w-full items-center justify-center rounded-[4px] bg-surface text-[length:var(--sek-font-size-xs)] text-[color:var(--sek-color-on-surface-variant)]">image</div>
+        <p class="mt-4 text-[length:var(--sek-font-size-lg)] font-semibold leading-snug">Config that lives in git</p>
+        <p class="mt-2 text-[length:var(--sek-font-size-xs)] uppercase tracking-wide text-[color:var(--sek-color-on-surface-variant)]">By Sam Ellery</p>
+      </div>
+      <div>
+        <div class="flex h-40 w-full items-center justify-center rounded-[4px] bg-surface text-[length:var(--sek-font-size-xs)] text-[color:var(--sek-color-on-surface-variant)]">image</div>
+        <p class="mt-4 text-[length:var(--sek-font-size-lg)] font-semibold leading-snug">Nothing gets lost on handover</p>
+        <p class="mt-2 text-[length:var(--sek-font-size-xs)] uppercase tracking-wide text-[color:var(--sek-color-on-surface-variant)]">By Sam Ellery</p>
+      </div>
+    </div>
+    <div class="mt-6 flex flex-wrap gap-2 text-[length:var(--sek-font-size-xs)] text-[color:var(--sek-color-on-surface-variant)]">
+      <span class="rounded-[2px] bg-surface px-2 py-0.5">Architecture</span>
+      <span class="rounded-[2px] bg-surface px-2 py-0.5">Roots</span>
+      <span class="rounded-[2px] bg-surface px-2 py-0.5">Handover</span>
+    </div>
+  </div>
+</section>

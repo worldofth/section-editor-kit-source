@@ -1,0 +1,27 @@
+preview: true
+previewDebounce: 500
+fields:
+  - label: Page Layout
+    handle: page_tabs
+    type: tabs
+    fields:
+      - label: Content
+        handle: content_tab
+        type: tab
+        fields:
+          - label: Page Sections
+            handle: content
+            type: sections
+            sections:
+              - hero
+              - feature-highlights
+              - showreel
+              - testimonial
+              - team
+              - pricing
+              - job-listing
+              - event
+              - faq
+              - related-articles
+              - find-us
+              - callout

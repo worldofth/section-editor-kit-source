@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Review prompt adapts phase-review.md with phase-1-specific focus areas: portability discipline (three-layered-portability-discipline authoring-project identifier check), routes.md shape parity against praxis, communication-style verbatim fidelity, Status paragraph correctness, and scope containment (.frameworks/** only)"
+    - "Review prompt strips runtime-analysis dimensions (Security/OWASP, Type safety, Performance, Test coverage) that do not apply to markdown-only deliverables; retains Pattern consistency, Assumption validation log, Task Design Assessment, Process Observations, and Template Evolution Analysis"
+    - "Human-decision prompt kept near-verbatim — the three-gate structure (code findings, lessons, template catalogue) applies directly to this phase"
+    - "Review-fix prompt kept near-verbatim — minimal adaptation since the phase's remediation scope is markdown edits within .frameworks/discovery/ or .frameworks/README.md"

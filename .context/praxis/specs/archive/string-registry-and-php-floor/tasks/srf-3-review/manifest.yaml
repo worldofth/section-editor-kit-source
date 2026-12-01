@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md for a single-phase review, layering Phase 3 focus areas onto the three-section spine: this is the spec's FIRST reshape and an explicit review trigger (reality-test the array+getter pattern on the small non-i18n DocsLinks case before Phases 4-5 apply it at scale). Focus areas: trait consumption correct (use + entries() built at call time + fieldTypeAnchor as the one closure); 15 keys retained verbatim with byte-identical slug values (no renaming — DocsLinks out of the naming-convention scope); the completeness sweep `rg -nP 'DocsLinks::(?!get\\b)\\w+\\(' -g '*.php'` = 0 INCLUDING the 11 Strings.php docblocks (checking enumerate-then-reconcile); .pot byte-identical (checking that no gettext wrap crept in); refactors-replace applied (no old method survives)."
+    - "Carries a Phase 3-specific appendix after Section 3: a DocsLinks slug-parity table (15 keys, old value → new value, byte-identical) + the completeness-sweep result + the .pot byte-diff result — the artefact-verification dimension that does not fit as a peer of the three spine sections. Mirrors srf-2-review's `.pot Baseline Verification` appendix pattern."
+    - "human-decision.md keeps the three-gate structure intact. Phase 3 prescribed two lessons (refactors-replace + enumerate-then-reconcile-for-completeness-contracts on srf-3-1), so the Lessons gate is likely to carry a real Prescribed-vs-Applied confirmation. As the pattern-setter phase, the Template Catalogue gate may surface a codifiable 'container-swap-retains-keys' refactor sub-pattern."
+    - "review-fix.md adapted minimally (template is already generic). The orchestrator also passes the human-decision handoff to review-fix at dispatch so scoping is honoured from the recorded decision rather than re-asked."
+    - "documentation uses documentation/review.md (review-task variant), NOT standard.md — the context contract (review_handoff, human_decision_handoff, review_fix_handoff, task_status_intent) matches the review pipeline."

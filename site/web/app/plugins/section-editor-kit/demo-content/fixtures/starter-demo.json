@@ -1,0 +1,36 @@
+{
+  "content": [
+    {
+      "id": "sek-hero-1",
+      "handle": "sek-hero",
+      "templatePath": "sections.sek-hero",
+      "values": {
+        "eyebrow": "Section Editor Kit",
+        "headline": "Define your sections once. Edit them anywhere.",
+        "intro": "<p>Each section on this page is defined in a YAML config and rendered by a plain PHP template. Open the editor to change the copy, swap the image or add another section.</p>",
+        "backdropImage": "@@att:hero",
+        "primaryCta": { "label": "See how it works", "type": "url", "url": "#sek-features", "page": null, "pageTitle": null, "anchor": null, "target": "_self" },
+        "sectionPadding": [
+          { "breakpoint": "mobile", "start": "48px", "end": "48px" },
+          { "breakpoint": "desktop", "start": "80px", "end": "80px" }
+        ],
+        "sectionId": "sek-hero"
+      }
+    },
+    {
+      "id": "sek-feature-highlights-1",
+      "handle": "sek-feature-highlights",
+      "templatePath": "sections.sek-feature-highlights",
+      "values": {
+        "eyebrow": "How it works",
+        "heading": "A bounded set of sections, chosen on purpose",
+        "features": [
+          { "title": "Config you can version", "description": "Every section type lives in a YAML file next to its template, so the structure is reviewed like any other code." },
+          { "title": "Editing that stays in bounds", "description": "Editors compose pages from the sections you defined and change values, not layouts." },
+          { "title": "A live preview", "description": "Changes render in the page as you type, using the same template the front end uses." }
+        ],
+        "sectionId": "sek-features"
+      }
+    }
+  ]
+}

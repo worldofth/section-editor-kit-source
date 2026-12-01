@@ -1,0 +1,18 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md is a spine-preserving overlay on phase-review.md: the three-section spine and output scaffold are deferred to the base template. Phase-3 focus areas: reviewer re-runs package:free twice (determinism) and check:package; independent unzip-and-assert of keep/strip lists; reviewer-chosen mutations against scratch copies (every rule fires, legit content stays quiet); allowlist honesty; side-effect-freeness of both scripts; container Composer step (lock rewrite, no symlink, no dev packages, classmap); subprocess discipline; full gate set. One appendix after Section 3: A — Distribution Acceptance Closure (spec AC 4 clauses under the AC Domain Rule)."
+    - "Four task-creation maker decisions (lock rewrite + COMPOSER_MIRROR_PATH_REPOS; ESLint 'build' ignore; two-tier denylist dropping GlobalSectionsTab/GlobalSectionField; URL-shaped placeholder rule with exact-shape allowlist) listed as decided scope so the reviewer judges the implementation, not the decision."
+    - "Plugin Check against the artifact is explicitly out of scope (Phase 5's stock-WP harness; the artifact path collides with the bind-mounted dev plugin)."
+    - "Sign-off points: allowlist contents; --allow-placeholder-urls usage until pds-6-1; whether check:package should become a hard prerequisite of a release command; whether a snapshot Tier A list is enough or a computed pro-minus-free list should be added later."
+    - "Coordination notes listed from the register at authoring time (Step 3r rule): 12 open in session-015.md (4 addressed to Phase 3, 8 to Phases 4-6 incl. inbound ms-6-2); Phase-3 notes phrased as record-as-found."
+    - "human-decision.md keeps the three-gate structure and asks inline (no question-picker tool) per user preference; documentation uses documentation/review.md, advances current_phase to 4 on pass, re-carries notes as literal line-start tokens, re-evaluates release-pipeline.md if review-fix touched code."
+    - "Models: review=opus, human-decision=(main thread), review-fix=opus, documentation=sonnet (register work rule, templates/base/standard-pipeline.yaml). Validations [] (review convention)."
+    - "Post-review (fix all): see handoffs/task-creation-result.md § Post-review revision — rg -uu + positive controls over build/, root-scoped strip names, file-only hidden rule, co-firing pairs, 64-name Tier A, every-copy note flips, D1 consequence of release wiring, plus Lows."
+    - "Second post-review (fix all): see handoffs/task-creation-result.md § Second post-review revision."
+    - "Third post-review (fix all): see handoffs/task-creation-result.md § Third post-review revision."

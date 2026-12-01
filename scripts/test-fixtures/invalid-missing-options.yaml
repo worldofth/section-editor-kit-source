@@ -1,0 +1,7 @@
+label: Missing Options Section
+handle: missing_options
+category: general
+fields:
+  - label: Broken Select
+    handle: brokenSelect
+    type: select

@@ -1,0 +1,15 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/php-evaluator.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Mode-B shape: empty context[] + annotated runtime-read list (site/composer.json, Makefile, docker/free-site/docker-compose.yml, commands.json); canonical files read live."
+    - "Plan correction: composer runs via direct `docker compose exec -T -w /var/www/html php-cli composer ...` from docker/premium-site, because the Makefile `composer` target forwards MAKECMDGOALS and make itself parses flags such as --dev / -a."
+    - "Disposition set extended beyond the plan with strip:pds-3-1 (non-shipping files the packager removes) and readme:pds-4-2 (readme/header metadata) so no baseline row is forced into out-of-scope; maker-approved at create-next-tasks."
+    - "Report must record the sek-core coverage gap (excluding vendor also excludes the symlinked vendor/section-editor-kit/sek-core) and the actual severity of the prefixing findings."
+    - "Evaluator: php-evaluator.md with its baseline-pass exception explicitly overridden by test-failures-never-out-of-scope; adds a bespoke phase (exact pin, no tracked plugin payload, activation, verbatim re-run of the report's command lines with a count comparison, completeness cross-check); qualitative review tuned to disposition validity and routing. Browser stripped."
+    - "Documentation: standard.md; emits one greppable COORDINATION-NOTE per downstream owner (pds-3-1 / pds-4-2 / pds-6-1) that received baseline rows."
+    - "Post-review (R3, fix all): adds an escalate:human disposition for findings no task may fix (theme-facing prefixing as a plugin_repo ERROR); records the free dist main-*.js filename in the report header; carves out general.md's make-composer instruction; documentation emits a [pds-1-1 → human decision] note for escalations."
+    - "Second post-review (re-review, fix all): warning-level prefixing → out-of-scope with explicit reason (not routed to pds-1-4)."

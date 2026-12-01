@@ -1,0 +1,116 @@
+---
+title: "Mass Migration"
+description: "Running a migration across every instance of a section at once (Premium)."
+---
+
+import Premium from '../../../components/Premium.astro';
+import PremiumAside from '../../../components/PremiumAside.astro';
+
+<PremiumAside>
+  This feature ships in the premium download.
+</PremiumAside>
+
+[Per-section migration rules](/schema-evolution/migration-rules/) apply the
+moment a page is reconciled: one page at a time, whenever it's next opened.
+Mass Migration <Premium /> is the operator-facing alternative: preview and
+apply a section's (or a post type's) `migrations:` rules across **every**
+existing instance at once, without waiting for pages to be individually
+re-opened and saved.
+
+Here's the Mass Migration admin screen: the migration preview/apply island,
+a premium-download feature:
+
+![The Mass Migration admin screen: the migration preview/apply island, a premium-download feature.](../../../assets/screenshots/premium-mass-migration-admin.png)
+
+## Scope: section or post type
+
+The Mass Migration admin page offers two scope tabs (**Section** and
+**Post Type**) plus a handle selector for whichever scope is active (a
+section handle, or a post-type handle). Choosing a scope and clicking
+**Preview Migrations** fetches every pending change for that scope's
+declared `migrations:` rules.
+
+## Preview before you touch anything
+
+Preview is read-only: `GET /sek/v1/migrations/preview` (exactly one of a
+`section` or `content-type` query param: the route rejects both present or
+both absent) returns one row per `(post, rule)` pair currently affected,
+with the rule's proposed source path, current value, and whether it's a
+`move` or a `delete`. The pending-changes table renders **Post**, **Rule**,
+**Current Value**, **Shape**, **Actions**, and **Status** columns: nothing
+is written to any post until you act on a row.
+
+Here's the scope picker with a section handle selected, right after
+**Preview Migrations** has fetched a real pending change: one row for a
+post whose section still holds the pre-migration `heading` value, with its
+proposed `heading → title` move, current value, and shape (a
+premium-download feature).
+
+![The Mass Migration admin screen's scope picker together with a populated pending-changes table showing one real pending row and its per-row action buttons, a premium-download feature.](../../../assets/screenshots/premium-mass-migration-scope-and-preview.png)
+
+## Per-row actions
+
+Each pending-change row offers:
+
+- **Accept**: apply that row's rule, as previewed, to that one post's
+  section instance.
+- **Delete Value**: apply the same row's `from` path as a delete rule
+  instead of the previewed move, for when you've decided the value
+  shouldn't be kept at all.
+- **Manually Edit**: edit the proposed value as JSON before applying, for
+  cases where the previewed migrated value needs a human correction (a
+  reshaped compound value, for example) rather than a straight move.
+- **Preview**: opens a dialog rendering the section template with the
+  migration's effect applied, so you can sanity-check the visual result
+  before committing.
+
+Every one of these actions posts to `POST /sek/v1/migrations/apply` with the
+rule, the target post, and (where a page has more than one instance of the
+same section) a `section_path` descent breadcrumb that targets exactly the
+previewed instance rather than every matching instance on that post.
+Applied/deleted/edited rows update their **Status** column in place.
+
+Here's a pending row with **Manually Edit** open: the inline text editor
+pre-filled with the previewed value, its Submit/Cancel controls, and the
+row's Accept, Delete Value, and Preview actions all visible at once (a
+premium-download feature).
+
+![A pending-change row's Manually Edit action opened, showing its inline text editor and Submit/Cancel controls alongside the row's Accept, Delete Value, and Preview action buttons, a premium-download feature.](../../../assets/screenshots/premium-mass-migration-per-row-actions.png)
+
+## Apply All
+
+**Apply All** posts to `POST /sek/v1/migrations/apply-all` with just the
+scope, applying every currently-pending change for that scope in one
+request and reporting a processed/failed count. Rules that can't be
+evaluated (an unresolvable destination, or a destination that turns out to
+be an array-shaped field) surface in a failures banner rather than
+silently failing or blocking the rest of the batch: the same two failure
+reasons [the migration runner](/schema-evolution/migration-rules/) itself
+can produce.
+
+Here's the outcome right after clicking **Apply All** on a pending batch:
+the "Apply All complete. Processed: 1, Failed: 0." banner above the Apply
+All control (a premium-download feature).
+
+![The Mass Migration admin screen immediately after clicking Apply All, showing the "Apply All complete. Processed: 1, Failed: 0." outcome banner above the Apply All control, a premium-download feature.](../../../assets/screenshots/premium-mass-migration-apply-all-result.png)
+
+## Rebuild Index
+
+A **Rebuild Index** button and a "last indexed" badge sit alongside the
+scope selector, backed by the same section-usage index the premium admin
+uses elsewhere to find which posts use a given section. Rebuilding brings
+the affected-posts list current before you preview a scope that may have
+grown since the index last ran.
+
+## Permissions
+
+All three migration REST routes (preview, apply, apply-all) require the
+WordPress `manage_options` capability. This is a narrower gate than global
+sections' `edit_posts` capability: migrations write directly to post meta
+and bypass the normal `save_post` flow, so Mass Migration is an
+administrator-only surface.
+
+## Where to go next
+
+- [Per-section migration rules](/schema-evolution/migration-rules/): the
+  rule shapes and dotted-path scheme this page applies at scale.

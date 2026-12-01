@@ -1,0 +1,14 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Review prompt adapts phase-review.md preserving the three-section spine verbatim and adding phase-specific focus areas as Section 1 inputs (not as parallel top-level sections). Phase 9 deliverable is a single Playwright spot-check spec, so the focus areas concentrate on: (F1) regression-net invariant — verify the empirical revert+rebuild+dispatch+restore cycle was executed and the asset-hash transitions captured; (F2) multi-layer assertion shape — Layer 1 + Layer 2 present, non-conditional, no silent skips; (F3) fixture-isolation — no committed fixture mutation, afterEach REST DELETE present; (F4) cross-source schema parity — wce_e2e_test + referenced_post counts agree across spec + mu-plugin + fixtures; (F5) test-failures-never-out-of-scope — no baseline:true acceptances; (F6) live-vs-synthetic browser-gate — confirm Playwright is correctly chosen, not agent-browser."
+    - "Review prompt adds one phase-specific appendix (Appendix A: Regression-Net Invariant Verification Audit) following the spine. This appendix tabulates the asset-hash transitions captured by the evaluator and verifies the spec FAILED under the reverted-fix state and PASSED under the restored-fix state — load-bearing evidence for the spec's correctness. Drawn structurally from the four-appendix pattern documented in phase-review.md but scoped to one appendix (the phase has one task, single load-bearing concern)."
+    - "Review prompt names the in-spec worked exemplar for layout (the most recent Phase review in this spec — phase-7.5-review.md or phase-8-review.md) so the reviewer mirrors the project's local review style rather than re-deriving from the template."
+    - "Human-decision prompt adapts the standard three-gate flow (Code Findings / Lessons / Template Catalogue) verbatim. No Phase 9-specific scoping needed — the orchestrator presents the three sections and the human chooses APPROVE / REQUEST_CHANGES / BLOCK + per-section dispositions."
+    - "Review-fix prompt adapts the standard remediation flow. Phase 9's deliverable is one spec file, so inline-fix is the expected complexity bucket for almost any finding (per the template's threshold: 5 or fewer files affected, no architectural changes, 1-3 findings in scope)."
+    - "Documentation adapts templates/documentation/review.md verbatim — no Phase 9-specific overrides. Commit type for review tasks follows the standard template guidance (review when remediation occurred; no commit when APPROVE without changes — the orchestrator handles the no-commit case)."

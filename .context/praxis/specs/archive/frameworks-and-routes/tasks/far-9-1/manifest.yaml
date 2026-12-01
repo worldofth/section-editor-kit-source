@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/coordinated-fix.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator prompt adapts coordinated-fix.md: sweep-table discipline and fix-all-errors kept; Save-surface classification, reconciliation-tracing third-level-fix framing, and React-specific stored-shape methodology stripped (task operates on markdown/YAML content, not runtime code). Bundled findings are a parity-backport manifest rather than named finding IDs."
+    - "Evaluator prompt adapts prompt.md: Phase 1 mechanical checks (type-check, lint, test, build) replaced with a task-specific Phase 1 that re-runs the two authoritative diffs (diff -qr .claude/lessons/ context/praxis/lessons/ and diff -qr .claude/templates/ frameworks/praxis/templates/) and verifies each residual diff is classified as acceptable-residual per the decision rubric. Phase 2 browser testing stripped (no UI). Phase 3 qualitative review tuned for sweep-table substantiveness and decision justification."
+    - "Static context files generator/divergence-manifest.md and generator/decision-rubric.md carry the authoritative divergence inventory and the classify-and-decide rules, so the generator works from a fixed scope rather than rediscovering the landscape."
+    - "Empty validations array ([]) — backport is markdown/YAML parity work; no type-check/lint/test/build applies."
+    - "Documentation template left as standard.md (no deviation anticipated — the scope is enumerated in the divergence manifest)."
+    - "Scope carve-out: explicitly excludes Phase 8 review recommendations R1–R4 (template catalogue additions). Those are out-of-scope and belong to a future spec or post-spec backport pass."

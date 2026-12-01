@@ -1,0 +1,18 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/node-build-script.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Combines node-build-script.md (subprocess discipline for the build:free freshness rebuild; no staging or ZIP here) with the check-*-freshness pattern (scripts/check-tokens-freshness.js exit-code header: 0 pass / 1 rule failed / 2 could not run) and the pure-exported-compute pattern (generate-tokens.mjs computeArtifacts → here inspectPackage(dir))."
+    - "Maker decision 3 (task creation, 2026-10-05): the denylist follows the coordination register, not the plan. Two tiers: (a) the pds-1-2 'Pro-only identifiers' list (64 entries as written — the handoff's '60' is a miscount; pro dist minus free dist) as case-sensitive whole-identifier matches over dist JS/CSS only, since it was computed from bundles and holds generic words (orphaned, edit_url) that would false-positive in PHP/vendor; (b) a cross-file tier over every text file: GreyedOutTab, 'Install Section Editor Kit Pro', section-editor-kit-pro, upsellStrings, installProCta, globalSectionConfig, the MassMigration* names. The plan's GlobalSectionsTab and GlobalSectionField are dropped (they appear in free-bundle source comments; pds-1-review ruled the global-section strings family code-only and kept in free). Exact-line-content allowlist with reasons for the legitimate slug lines (is_plugin_active guards, AdminPages pro field-types path, admin-chrome.css paired-file comment). A dry-run inventory against the real artifact records and dispositions every hit."
+    - "Maker decision 4 (task creation): the placeholder-URL rule matches URL-shaped scheme://host occurrences (so the DemoShortcodes 'you@example.com' email placeholder is not a hit) and allowlists the two known dist hits by exact text shape per the [pds-1-2 → pds-3-2] note. The only expected failure until pds-6-1 is SEK_DOCS_BASE_URL (localhost:4321)."
+    - "CLI takes an optional positional artifact dir (default build/section-editor-kit) so evaluators and reviewers can mutate a scratch copy rather than build/."
+    - "Freshness compares a fresh build's content (maps and mapping comments normalised away), never remembered filenames (pds-1-review freshness note)."
+    - "Evaluator: evaluator/prompt.md full suite + packaging/subprocess audit, plus T3 (freshness tripwire fires and is side-effect-free) and a T2-style independently chosen mutation pass from evaluator/generative-artefact-pipeline-verification.md, run against scratch copies of the artifact."
+    - "Documentation: deviation.md (the denylist dry-run and allowlist dispositions leave latitude); model raised haiku → sonnet for register work and for authoring the new architecture/release-pipeline.md diagram (project-plan § Diagram Impact)."
+    - "Context delivery: Mode B (empty context[] + annotated runtime-read list)."
+    - "Post-review (fix all): see handoffs/task-creation-result.md § Post-review revision — rg -uu + positive controls over build/, root-scoped strip names, file-only hidden rule, co-firing pairs, 64-name Tier A, every-copy note flips, D1 consequence of release wiring, plus Lows."
+    - "Second post-review (fix all): see handoffs/task-creation-result.md § Second post-review revision."
+    - "Third post-review (fix all): see handoffs/task-creation-result.md § Third post-review revision."

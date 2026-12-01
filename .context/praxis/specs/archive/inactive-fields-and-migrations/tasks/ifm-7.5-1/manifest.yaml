@@ -1,0 +1,15 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Combined with templates/generator/refactor.md's removal discipline for the call-site replacement decision (only triggers if generator chooses option A — augmenting reconcileFields — over option B — sibling walker)"
+    - "Added generator/predecessor-output.md freezing migrateAfterReconcile signature, failures buffer API, main.tsx:172-182 wiring, and reconcileFields descent shape verbatim from sectionsDataLayer.ts lines 245-360"
+    - "Added generator/integration-sites.md naming files the walker touches, the live regression fixture (header-5.yaml + posts 222/224), and architecture/reconciliation-flow.md as the descent reference"
+    - "Added generator/live-fixture.md pointing at manual-test-reproduction.md and embedding the DO-NOT-REVERT warning for posts 222/224 and header-5.yaml"
+    - "Evaluator Phase 1 strips php-test (no PHP changes); kept type-check/lint/test/build (explicit build:free invocation in pre-dispatch checks because this changes a free-plugin path that ships in both bundles)"
+    - "Evaluator Phase 2 engages Playwright-Dispatch Variant with bundle-rebuild precondition (lesson weight 5) before dispatch"
+    - "Evaluator qualitative review focused on recursive-descent contract parity with reconcileFields, failures buffer behaviour at depth, immutability discipline, and absence of any path-find-then-loop walker"
+    - "Documentation prompt is deviation-variant because the approach decision (augment reconcileFields vs sibling walker) and failures buffer threading at depth are runtime-discovery surfaces"

@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "generator/general.md adapted for a two-file canonical-YAML edit: remove the boundary-safety-hardening entry from .context/praxis/specs/active.yaml's specs list, and append a completed-shaped entry to .context/praxis/specs/completed.yaml (name / path kept in place at .context/praxis/specs/boundary-safety-hardening/ / status: completed / completed: 2026-06-29 / summary in the multi-line `>-` style of recent entries). Static context declined per general.md's 'canonical project files' guidance — both YAML files are read at runtime, not snapshotted, to avoid staleness."
+    - "evaluator uses prompt-markdown-only.md because validations is [] (YAML-only deliverable, no mechanical gate). Phase S (structural: the active entry is gone, the completed entry is well-formed and parseable) + Phase Q (qualitative: the summary is faithful, the path is unchanged, YAML stays valid) are first-class; Phase Po is skipped (project-bound praxis-framework state files, not portable content); Phase A is NOT prescribed (no acceptance-criteria / two-pass lesson on this task)."
+    - "documentation uses standard.md (no deviation expected — a well-specified mechanical edit). Its Step 3 sets bsh-final status passed and next_task: null (spec complete; all tasks passed). Step 3a (AVL audit) is a no-op for this task — the AVL is already closed by bsh-review-full; record 'all three rows verified-consistent, no edit'."
+    - "No predecessor-output section: bsh-final's only dependency is bsh-review-full (a review that produces no code), and the two edited files are canonical project index files, not predecessor artefacts."

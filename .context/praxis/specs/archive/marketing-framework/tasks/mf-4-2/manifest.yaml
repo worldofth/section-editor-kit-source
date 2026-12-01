@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/session-skill.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator model opus per tasks/index.yaml default_model (4hr phase-gated shared-runner SKILL; the bcf-5-2 canonical session-skill archetype including the shared-runner-gateway sub-discipline)"
+    - "Session-skill template's Element 7 (per-framework facilitator notes) replaced by the gateway pattern: facilitation variance lives in the 17 definition files; the runner surfaces the dispatched definition's notes verbatim and carries zero per-framework paragraphs"
+    - "Stale plan context path replaced: .context/brand/subjects/wp-component-editor/sessions/three-word-brief-v1.md does not exist; voice-system-v1.md substituted as the real appendix-in-the-wild example (verified on disk 2026-07-21), with the donor-key caveat (brand's third appendix key is replaced by assumption-tags in marketing)"
+    - "Evaluator Phase Po ACTIVE (project-portable framework deliverable) with the voice-system example excluded from the deliverable surface; zero-branching greps run as a first-class Phase S extension with the executable-vs-audit-anchor-prose distinction"
+    - "Documentation deviation variant: argument-contract/re-entry-glob adaptation is the A1 second surface; AVL row A1 accumulates evidence, closure deferred to mf-4-review Appendix C ratification"
+    - "Standing mf-2-review L1 carry-forward embedded: gate posture is read per-Consumes-entry from the dispatched definition; the runner never invents a uniform hard gate (conversion-hub deliberately declares no hard gate beyond the foundation)"

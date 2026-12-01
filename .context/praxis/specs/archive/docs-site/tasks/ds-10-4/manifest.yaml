@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "generator/general.md reshaped as an Astro/Starlight integration brief: make every docs image clickable-to-readable-popup (lightbox/zoom). Current state (from recon): all images are plain Markdown ![alt](path) embeds; there is NO custom image/figure component, NO Starlight `components:` override map, and NO markdown `rehypePlugins` in docs-site/astro.config.mjs (which currently sets only title, customCss, sidebar, and the fieldReferenceIntegration). The generator chooses the mechanism (Starlight component override vs a rehype image-wrapper + small client script + CSS) and wires it at astro.config.mjs."
+    - "verify-framework-specifics-against-installed-source (weight 3) is LOAD-BEARING — this lesson originated in docs-site Phase 1 precisely because WebFetch on Starlight prose docs lossily drops exact identifiers. The generator MUST verify the chosen mechanism against the installed source under docs-site/node_modules (@astrojs/starlight@0.42.0, astro@7.3.2) — the real component-override slot names / rehype API — NOT WebFetch and NOT model memory."
+    - "Self-contained / CSP-safe constraint: the docs site is a static Netlify deploy and (like Artifacts) must not depend on external CDN scripts/styles/fonts. Any lightbox client script + styles are inlined/bundled locally, no remote asset. Keeps the drift-resistance spine — no new external dependency surface."
+    - "Evaluator = evaluator/prompt.md: docs-build mechanical gate + a browser BEHAVIOUR road-test (agent-browser on the main thread, VERIFY the recorded evidence): click a docs image -> a readable enlarged popup opens -> dismiss closes it; reduced-motion respected. This is a behaviour road-test, not an asset capture. Plus verify-against-installed-source confirmation and a no-external-asset grep."
+    - "documentation/deviation.md — the mechanism choice + verified-source findings carry finding-corrects-assumption / design-decision records. Diagrams: none. Empty context[] + annotated in-prompt runtime-read list (astro.config.mjs, one embedding MDX page, the installed Starlight source)."

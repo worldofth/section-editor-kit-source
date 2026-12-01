@@ -1,0 +1,355 @@
+spec: content-generation
+created: 2026-08-03T00:00:00Z
+current_phase: 999
+next_task: null
+
+meta:
+  total_tasks: 18
+  phases:
+    - phase: 1
+      title: Enablement
+    - phase: 2
+      title: translate-to-angle + ./content
+    - phase: 3
+      title: draft-de-AI loop
+    - phase: 4
+      title: Content phase-review
+    - phase: 5
+      title: Derivative generation
+    - phase: 6
+      title: Log-emit
+    - phase: 7
+      title: Cross-posting
+    - phase: 999
+      title: Spec closure
+  rules:
+    - Avoid deleting or editing tests without understanding their purpose
+    - Do not mark passes without actually running validation
+    - Update status immediately after completing task
+    - When reality pushes back, explore before correcting
+    - Tasks can be restructured if learning reveals better approach
+  deviation_tracking:
+    expected_per_10_tasks: 3
+    current_count: 2
+    tasks_with_deviations: [cg-1-2]
+
+tasks:
+  - id: cg-1-1
+    title: "Schema step-type field + co-authoring-pipeline.yaml dialect"
+    phase: 1
+    default_model: sonnet
+    folder: tasks/cg-1-1/
+    status: passed
+    complexity: 2hr
+    dependencies: []
+    validations: []
+    advisory_template: generator/praxis-route-update.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [cross-source-schema-parity, deterministic-dispatch-vs-dynamic-execution]
+    deviations:
+      - description: "Resolved the open design decision for the co-authoring flag name/schema: chose `type` field (string, optional, defaults to absent) with `co-authoring` as the new value, formalising the existing informal `type` convention used in review/audit pipelines rather than introducing a parallel boolean flag."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The task prompt explicitly delegated naming to this task ('name to be resolved during Phase 1'). The Architecture Overview frames the co-authoring step as 'a richer sibling of the human-decision step,' which already uses the informal `type: human` convention. Formalising `type` as a documented schema field (with values: absent=autonomous, human, orchestrator, co-authoring) respects this existing pattern and gives cg-1-2's work-next implementation a clean switch-statement dispatch (execution mode branching) rather than a boolean plus another signal. The choice is grounded in existing patterns and the spec's own framing."
+
+  - id: cg-1-2
+    title: "work-next main-thread execution branch for flagged co-authoring/pause steps (A1 reality-test)"
+    phase: 1
+    default_model: opus
+    folder: tasks/cg-1-2/
+    status: passed
+    complexity: 4hr
+    dependencies: [cg-1-1]
+    validations: []
+    advisory_template: generator/praxis-route-update.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [content-generation/content-piece-flow.md]
+    lessons: [cross-source-schema-parity, deterministic-dispatch-vs-dynamic-execution]
+    deviations:
+      - description: "Fixed pre-existing Mermaid lexer-breaker (`;` → `,`) in task-execution-pipeline.md Note label; failure was baseline but per test-failures-never-out-of-scope discipline, validation failures are not negotiable even when pre-existing."
+        pre_approved: false
+        budget_counted: true
+      - description: "Adopted scope expansion: folded `type: human` into E.2 alongside `type: co-authoring` rather than restricting new main-thread branch to co-authoring only. Justified because cg-1-1 formally documents both values in the same field, spec's own framing treats human-decision as a richer sibling work-next should handle, and addition is purely additive (no currently-authored pipeline sets type: human; zero existing behaviour changes)."
+        pre_approved: false
+        budget_counted: true
+
+  - id: cg-2-1
+    title: "translate-to-angle template + fixed angle-artefact schema + ./content convention"
+    phase: 2
+    default_model: sonnet
+    folder: tasks/cg-2-1/
+    status: passed
+    complexity: 4hr
+    dependencies: [cg-1-2]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [content-generation/content-piece-flow.md]
+    lessons: [spec-assumption-verification, cross-source-schema-parity, handoff-runtime-read, agent-git-discipline]
+    deviations: []
+
+  - id: cg-3-1
+    title: "de-AI tell-checklist reference asset"
+    phase: 3
+    default_model: sonnet
+    folder: tasks/cg-3-1/
+    status: passed
+    complexity: 1hr
+    dependencies: [cg-2-1]
+    validations: []
+    advisory_template: generator/markdown-content-authoring.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: cg-3-2
+    title: "draft-de-AI co-authoring template (blank-context read-only reviewer, human-chooses-path, rationale trail)"
+    phase: 3
+    default_model: sonnet
+    folder: tasks/cg-3-2/
+    status: passed
+    complexity: 4hr
+    dependencies: [cg-3-1, cg-2-1]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [content-generation/content-piece-flow.md]
+    lessons: [conversational-skill-validation-discipline]
+    deviations: []
+
+  - id: cg-4-1
+    title: "Content-specific phase-review template (reporting-only, never edits the draft)"
+    phase: 4
+    default_model: sonnet
+    folder: tasks/cg-4-1/
+    status: passed
+    complexity: 2hr
+    dependencies: [cg-3-2]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [conversational-skill-validation-discipline, two-pass-acceptance-audit]
+    deviations: []
+
+  - id: cg-5-1
+    title: "Derivative-generation template (facet-differentiated per channel, three post classes, lighter de-AI pass)"
+    phase: 5
+    default_model: sonnet
+    folder: tasks/cg-5-1/
+    status: passed
+    complexity: 4hr
+    dependencies: [cg-2-1, cg-3-2]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [content-generation/content-piece-flow.md]
+    lessons: [spec-assumption-verification]
+    deviations: []
+
+  - id: cg-6-1
+    title: "log-emit template (calendar-piece + dated open-key log entry into the marketing tree, emit-only)"
+    phase: 6
+    default_model: sonnet
+    folder: tasks/cg-6-1/
+    status: passed
+    complexity: 2hr
+    dependencies: [cg-5-1]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [content-generation/content-piece-flow.md]
+    lessons: [cross-source-schema-parity, spec-assumption-verification]
+    deviations: []
+
+  - id: cg-7-1
+    title: "Cross-posting manual-assist manifest template"
+    phase: 7
+    default_model: sonnet
+    folder: tasks/cg-7-1/
+    status: passed
+    complexity: 1hr
+    dependencies: [cg-5-1]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations:
+      - description: "Task-creation step substituted the context-file list from Phase 7 plan: dropped `repurposing-engine-v1.md` (genuineness-discipline session) and kept `editorial-calendar-v1.md` (channel lanes) plus `derivative-generation.md` (derivative set). This is a refinement, not a departure: the plan's own Pattern line already calls for reading the channel lanes from `editorial-calendar-v1.md`, and `repurposing-engine-v1.md` is a lessons journal, not a derivative set to place. The substitution was already implicit in the plan's structure."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The task-creation phase deliberately curated the context-file list to focus cg-7-1 on reading what actually exists (the live lanes and derivatives) rather than a separate lessons journal. This refinement aligns with the plan's own frame (the Pattern line names the mandatory read) and is more accurate than including a genuineness-discipline session when the task only needs the live inputs."
+
+  - id: cg-1-review
+    title: "Phase 1 review — Enablement"
+    phase: 1
+    default_model: opus
+    folder: tasks/cg-1-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [cg-1-1, cg-1-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: cg-2-review
+    title: "Phase 2 review — translate-to-angle + ./content"
+    phase: 2
+    default_model: opus
+    folder: tasks/cg-2-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [cg-2-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [spec-assumption-verification]
+    deviations: []
+
+  - id: cg-3-review
+    title: "Phase 3 review — draft-de-AI loop"
+    phase: 3
+    default_model: opus
+    folder: tasks/cg-3-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [cg-3-1, cg-3-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: cg-4-review
+    title: "Phase 4 review — Content phase-review"
+    phase: 4
+    default_model: opus
+    folder: tasks/cg-4-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [cg-4-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: cg-5-review
+    title: "Phase 5 review — Derivative generation"
+    phase: 5
+    default_model: opus
+    folder: tasks/cg-5-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [cg-5-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: cg-6-review
+    title: "Phase 6 review — Log-emit"
+    phase: 6
+    default_model: opus
+    folder: tasks/cg-6-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [cg-6-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: cg-7-review
+    title: "Phase 7 review — Cross-posting"
+    phase: 7
+    default_model: opus
+    folder: tasks/cg-7-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [cg-7-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: cg-review-full
+    title: "Full-spec review"
+    phase: 999
+    default_model: opus
+    folder: tasks/cg-review-full/
+    status: passed
+    complexity: 2hr
+    dependencies: [cg-1-review, cg-2-review, cg-3-review, cg-4-review, cg-5-review, cg-6-review, cg-7-review]
+    validations: []
+    advisory_template: review/full-spec-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: cg-final
+    title: "Spec completion — remove from active, add to completed"
+    phase: 999
+    default_model: sonnet
+    folder: tasks/cg-final/
+    status: passed
+    complexity: 15min
+    dependencies: [cg-review-full]
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [content-generation/content-piece-flow.md]
+    lessons: []
+    deviations: []

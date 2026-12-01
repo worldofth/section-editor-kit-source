@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapted from general.md in its Mode-B self-contained-astro shape (empty context[] + runtime-read list). Composes three routes (src/pages/starter-kit.astro, how-it-works.astro, compare.astro) from the canonical playground variants (starter-kit/designs/variant-c, how-it-works/designs/variant-c, compare/designs/variant-b) under BaseLayout: sheds each design's static-subset shell, re-points playground-relative imports to marketing-site's own src/components tree, ports each page's inline page-owned parts, and wires any screenshot enlarger to the shared Lightbox trigger contract."
+    - "Predecessor Output section states the same reality deltas as ms-3-1 (BaseLayout owns the single Lightbox; relative imports only; LivePreview already emits its own trigger button + astro:assets Image). Notes that creating /how-it-works and /compare is what lights up SiteHeader's server-rendered active-route (SiteHeader hardcodes those in-site hrefs)."
+    - "Evaluator adapted to the Isolated Sub-Package profile (marketing-type-check + marketing-test + marketing-build) PLUS a browser spot-check of all three routes against the Astro preview server (each renders; active-route lights up on the matching nav item; any lightbox opens). Must-be-zero self-containment + residual-screenshot sweeps."
+    - "Documentation uses standard.md: this is the most mechanical of the three page tasks (compose existing sections into three routes); low deviation expectation."

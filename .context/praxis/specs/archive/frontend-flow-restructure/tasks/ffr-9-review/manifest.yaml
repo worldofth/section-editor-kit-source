@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Single-phase review of Phase 9 (diagrams, cross-spec reconciliation & closure). review/prompt.md adapts phase-review.md's non-negotiable three-section spine (Section 1 Code Findings / Section 2 Lesson Recommendations / Section 3 Template Catalogue Recommendations) with the four pre-spine headers, and injects Phase-9-specific focus as a TWO-appendix block after Section 3 (never as top-level peers of the spine): Appendix A — Diagram Correctness Re-Audit; Appendix B — Cross-Spec Reconciliation & Closure Closure."
+    - "Phase-9-specific focus injected: (A) independently re-run the mermaid-cli parse on BOTH diagrams and confirm nodes/edges reflect content-hierarchy<->wireframe<->design + altitude + Astro built output with ZERO surviving Vite/raw-Tailwind/flat-library/four-file-index.html-pin residue (do not trust the ffr-9-1 evaluator's recorded pass); (B) confirm the quality-floor<->framework relationship is restated in spec.md durable records (spec-trajectory-decisions-in-spec-durable-records audit), both specs read consistently on the anchor-split/eight-keys (cross-source-schema-parity re-grep), the Closure Disposition section exists and records the reopen trajectory + criterion-by-criterion acceptance walk, and the active->completed migration is correctly NOT done (that is ffr-final)."
+    - "Open-coordination-note sweep (phase-review.md Context Loading step 9) is load-bearing this phase: the [ffr-8-2] routes.md note should now be flipped (closed: ffr-9-2); confirm it, and re-carry any other genuinely-still-deferred note explicitly. The [ffr-1-1] init/SKILL.md DRIFT-GUARD playground-infra-mirror note (Files 1-5) closed at Phase 7; confirm it is not re-surfaced."
+    - "documentation uses documentation/review.md (not standard/deviation) — the review pipeline's context contract (review_handoff / human_decision_handoff / review_fix_handoff / task_status_intent) differs from the standard doc step. This review advances current_phase to 999 on pass and sets next_task to ffr-review-full (the full-spec review)."
+    - "review-fix is conditional (optional: true) — skipped on APPROVE/BLOCK; the orchestrator routes on the human-decision handoff. The human-decision handoff is also passed to review-fix at dispatch so the subagent honours the recorded scope rather than re-asking (the known review-fix.md semantic-drift compensation). Note: a review-fix that touches the diagrams must re-run the mermaid-cli parse before completing."

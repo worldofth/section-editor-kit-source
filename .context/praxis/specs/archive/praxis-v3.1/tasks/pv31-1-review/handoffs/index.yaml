@@ -1,0 +1,7 @@
+entries:
+  - step: review
+    file: review-result.md
+    status: complete
+    context_stats:
+      tokens_used: 59325
+    timestamp: 2026-04-03T13:00:00Z

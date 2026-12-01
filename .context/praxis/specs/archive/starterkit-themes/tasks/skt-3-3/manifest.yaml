@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/php-evaluator.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts general.md with a 'Recommended design (steerable default)' section: PreviewController::renderTemplate (~line 364-372, the two calls view()->share('_sek_data',...) + view('page'|'single')->render()) gains a classic-mode branch rendering the full page via WP-native locate_template/load_template under ob_start, letting the classic theme's own page.php emit the envelope via wp_head()/wp_footer(). How _sek_data reaches the classic template carries latitude — the section override is ALREADY set by renderFullPage before renderTemplate, so classic sections read through the render primitive, not view()->share. Blast-radius callout: renderTemplate is called by BOTH renderFullPage (~:145) AND renderPopupPage (~:218) — the classic branch touches the mass-migration popup path too; tests must not regress it. Injectors injectPreviewScripts (~:297) and injectDetectionWarnings (~:484) are already theme-agnostic string ops and stay unchanged. Runtime-reads skt-3-2's and skt-3-1's handoffs for the render-mode seam and classic-branch parity."
+    - "Evaluator adapts php-evaluator.md: validations [php-test] ONLY; both PHPUnit suites via default make test (premium-suite-default-test). --testdox on the renderTemplate-branch tests via the existing TestablePreviewController override (PreviewControllerTest ~line 1204/1242 overriding renderTemplate). cross-source-schema-parity confirmatory grep: the classic full-page path must preserve the Sage path's contract (detection warnings + preview-script injection still fire; popup path unaffected)."
+    - "Documentation uses deviation.md — the WP-native full-page mechanism (locate_template vs load_template vs get_template_part) and the _sek_data threading in classic mode carry genuine design latitude, validating A1; a reasonable design departure is pre_approved: true, budget_counted: false."
+    - "Lessons prescribed: cross-source-schema-parity (weight 5), premium-suite-default-test (weight 2). Both embedded in the generator prompt (parity contract + both-suites) and the evaluator prompt (confirmatory grep + both-suites)."

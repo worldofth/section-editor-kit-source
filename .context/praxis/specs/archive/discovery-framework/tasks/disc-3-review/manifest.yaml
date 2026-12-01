@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Review prompt adapted from phase-review.md with Phase 3-specific focus areas: init-route 5-step-pattern fidelity against praxis init, portability grep against init SKILL.md, framework-count correctness (13 per Option A), audit task's no-fix discipline enforcement, routes.md honesty against disc-3-2 findings, acceptance-criteria two-pass-audit quality for disc-3-1"
+    - "Human-decision prompt adapts the three-gate structure verbatim from the template — code findings, lesson recommendations, template-catalogue recommendations — scaled to Phase 3's likely finding volume"
+    - "Review-fix prompt adapted from review-fix.md with minimal customisation; template's inline / task-creation / sub-phase paths all apply as written; the semantic drift note about scoping (human-decision now owns it) is addressed in this task's review-fix prompt by deferring to the human-decision handoff"
+    - "Documentation uses documentation/review.md because the review pipeline's handoff surface (review + human-decision + review-fix) differs from the standard pipeline's (generator + evaluator)"

@@ -1,0 +1,21 @@
+entries:
+  - step: review
+    file: review-result-1.md
+    iteration: 1
+    status: complete
+    verdict: approve
+    timestamp: 2026-05-22T10:08:51Z
+
+  - step: human-decision
+    file: human-decision-result-1.md
+    iteration: 1
+    status: complete
+    verdict: approve-with-template-changes
+    timestamp: 2026-05-22T10:15:00Z
+
+  - step: review-fix
+    file: review-fix-result-1.md
+    iteration: 1
+    status: complete
+    verdict: applied
+    timestamp: 2026-05-22T10:20:31Z

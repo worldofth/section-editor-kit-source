@@ -1,0 +1,10 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/full-spec-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Review prompt injects config-editor-v2 focus areas: field-type YAML completeness, PHP-to-React data flow through AdminPages/ConfigTransformer, round-trip fidelity, Phase 8 removal completeness"
+    - "Human-decision prompt adapted with spec-completion context — this is the final gate before closing the spec"

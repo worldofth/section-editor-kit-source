@@ -1,0 +1,26 @@
+@import "tailwindcss" theme(static);
+@import "./relume.css";
+@config "../../tailwind.config.js";
+@source "../views/";
+@source "../../app/";
+@source "../../node_modules/@relume_io/relume-ui/dist/";
+
+/* Page-level background color options — safelisted because values come from
+   YAML config / database, not from scanned template source */
+@source inline("bg-white bg-slate-50 bg-slate-100 bg-zinc-50 bg-stone-50 bg-blue-50");
+
+.banner {
+  @apply bg-white shadow-xxsmall;
+}
+
+.banner .brand {
+  @apply text-lg font-semibold text-gray-900 no-underline;
+}
+
+.banner .nav-primary .nav a {
+  @apply text-sm font-medium text-gray-600 no-underline transition-colors hover:text-gray-900;
+}
+
+.banner .nav-primary .nav .current-menu-item > a {
+  @apply text-gray-900;
+}

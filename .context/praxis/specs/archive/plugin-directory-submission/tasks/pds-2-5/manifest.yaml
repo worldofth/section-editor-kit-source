@@ -1,0 +1,19 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/php-evaluator.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Wiring moved here from pds-2-3 (maker-approved at pds-2-3 authoring): StarterInstaller constructed as a sek_bootstrap() local and passed as an optional trailing constructor arg to AdminPages and DemoContentHandler, so existing constructor calls and tests stay unchanged."
+    - "Hidden sek-starter-install screen registered under parent 'options.php' (pds-1-review M1 precedent); install + remove modes; read-only/block-theme degradation reuses the existing create-config form; the showcase Import form is hidden while a starter install exists; the handler rolls the install back (uninstall()) if the starter import fails after a successful install."
+    - "plan()/install()/uninstall() return codes (pds-2-3), mapped to a new Strings group here; .pot gate is msgid-set identity plus additions (committed .pot carries #: locations); global key uniqueness checked with uniq -d."
+    - "Browser split: the generator runs a single smoke pass with full teardown; the evaluator runs the authoritative eight-step matrix (twentytwentyone install/render/live-preview/remove, read-only chmod with exact perms restored, twentytwentyfive block-theme blocker, starterkit-classic no-CTA + showcase regression) with before/after DB counts by marker value. Flag-carrying wp-cli calls go through docker compose exec, per the pds-1-review composer sidebar."
+    - "Plan correction: the page.php checkbox is expected absent on twentytwentyone (its page.php renders through template-parts), so the page.php path is evidenced in PHPUnit only; A3 stays Pending with an explicit deferral to pds-6-3."
+    - "Documentation: deviation.md; doc-step model raised haiku → sonnet because it authors the new architecture/first-run-install-flow.md diagram and performs the A1/A2/A4 AVL flips (prescribed-row enumeration with spec.md diff verification)."
+    - "Context delivery: Mode B (empty context[] + annotated runtime-read list)."
+    - "Post-review (fix all): two-sided import-failure rollback (M6); theme-mismatch/already-installed handling; pageId-fed recordPageId (M2); per-command cd + conditional theme delete (L4); bundle preflight (L9); non-recursive chmod (L3); showcase step state-safe (M5)."
+    - "Second post-review (fix all): manifestMatchesTheme() use + tests (N3); kept-file reinstall guidance (N9); complete teardown + correct template citation (N4); plugin-main-file-is-not-global-scope lesson added (N7)."
+    - "Third post-review (fix all): manifestMatchesTheme() named in Step 0 and enforced by the evaluator; already-installed kept-file test bullet."
+    - "Fourth post-review (fix all): kept-files-only detection rule stated."
+    - "Fifth post-review (fix all): remove-mode link reachable from the unconfigured kept-files state (M1); View-demo-page gated on pageId > 0 (L2)."

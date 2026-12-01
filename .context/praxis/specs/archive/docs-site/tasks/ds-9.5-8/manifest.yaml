@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "generator/general.md reshaped as a product-docs scrub brief (truthfulness pin): reframe internal-implementation citations (src/, scripts/, main.tsx, cli/, README) as reader-facing BEHAVIOUR, drop the docs-self-edit prose notes (never hand-edit _generated), fix repo example paths (site/web/app/themes/ → wp-content/themes/), remove the verified-live-values showcase-theme table — while PRESERVING the genuine public API surface."
+    - "Load-bearing lesson enumerate-then-reconcile-for-completeness-contracts: enumerate every internal-implementation token across the target pages and reconcile each to a disposition (reframe / drop / fix-path / remove / PRESERVE) in a handoff table; a per-page anti-grep certifies the scrubbed tokens are gone from prose."
+    - "CRITICAL preserve-vs-scrub distinction pinned: the `import … from '../../../lib/field-reference/_generated/<type>.mdx'` lines in field-types-catalogue.mdx / field-types.mdx are LOAD-BEARING include mechanics (removing them breaks the build) — they are NOT the docs-self-edit prose notes and are PRESERVED. Public API preserved: REST routes, .sek.yml keys, hook/filter names, sek_text()/sek_image()/icon(). The prose _generated notes ('never hand-edit …') are dropped."
+    - "Empty context[] + annotated runtime-read list: the ten target pages, read live. Evaluator = Isolated Sub-Package Profile (docs-build) + enumerate-then-reconcile audit: anti-grep scrubbed tokens in PROSE → zero (excluding the _generated import lines), confirm public-API tokens + _generated imports remain, confirm the verified-live-values table is gone."
+    - "documentation/deviation.md: the reconciliation carries finding-corrects-assumption records. test-failures-never-out-of-scope pinned (the _generated imports must keep the build green)."

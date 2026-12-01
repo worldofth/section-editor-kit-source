@@ -1,0 +1,53 @@
+total_questions: 6
+weight_scale: "1-5 (1=emerging, 2=repeated, 3=established, 4=core, 5=fundamental)"
+
+framework_id: brand-architecture
+framework_category: verbal
+coverage_lenses:
+  - portfolio-map
+  - spectrum-position
+  - naming-scope
+  - voice-scope
+
+questions:
+  - id: current-offering-family-inventory
+    weight: 2
+    lens: portfolio-map
+    status: active
+    summary: "Surfaces the brand's offering inventory and how customers experience the relationships between them"
+    file: current-offering-family-inventory.md
+
+  - id: sub-brand-introduction-language
+    weight: 2
+    lens: portfolio-map
+    status: active
+    summary: "Reveals portfolio architecture through the natural language subjects use when introducing offerings"
+    file: sub-brand-introduction-language.md
+
+  - id: monolithic-vs-house-spectrum-placement
+    weight: 2
+    lens: spectrum-position
+    status: active
+    summary: "Anchors the brand's position on the monolithic-to-branded-house axis with a rationale for the placement"
+    file: monolithic-vs-house-spectrum-placement.md
+
+  - id: architecture-decision-backstory
+    weight: 2
+    lens: spectrum-position
+    status: active
+    summary: "Uncovers whether the architecture position was a deliberate decision or an accumulated default"
+    file: architecture-decision-backstory.md
+
+  - id: name-family-constraints-from-architecture
+    weight: 2
+    lens: naming-scope
+    status: active
+    summary: "Surfaces the naming implications that follow from the spectrum-position decision"
+    file: name-family-constraints-from-architecture.md
+
+  - id: single-voice-or-register-family
+    weight: 2
+    lens: voice-scope
+    status: active
+    summary: "Determines whether one voice or a family of registers serves the portfolio's communication needs"
+    file: single-voice-or-register-family.md

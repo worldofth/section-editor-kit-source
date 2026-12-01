@@ -1,0 +1,20 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/skill-implementation.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapts skill-implementation.md for a from-scratch sibling-framework tree authored by
+       mirroring the brand sibling. Deliverables are three markdown files under .frameworks/frontend/
+       (routes.md catalogue, references/communication-style.md verbatim copy, docs/README.md). The
+       context array is empty by design; the prompt carries an annotated runtime-read list naming the
+       three brand pattern-sources and the spec so they are read live, not staged as snapshots."
+    - "Evaluator adapts prompt-markdown-only.md. validations: [] (markdown deliverables; no runtime
+       gate). Always-on Phases S / P / Q. Phase Po is RUN (not skipped): the .frameworks/frontend/ tree
+       is a portable sibling framework whose subject is a parameter, and three-layered-portability-
+       discipline is prescribed — the Phase Po grep for the subject identifier wp-component-editor is the
+       lesson's layer-3 confirmatory gate. Phase P diffs communication-style.md byte-for-byte against the
+       brand copy-source. No Phase C / Phase A."
+    - "Documentation is standard.md (not deviation.md): the deliverables are close mirrors of existing
+       brand sibling files with no design latitude the generator resolves."

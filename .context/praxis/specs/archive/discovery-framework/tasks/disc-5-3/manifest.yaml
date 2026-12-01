@@ -1,0 +1,10 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/session-skill.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Adapted session-skill.md for the messaging category (frameworks: storybrand, value-proposition, three-word-brief-voice)."
+    - "Two static context files: generator/predecessor-output.md (canonical Element 4 schema, with both prior Phase 5 siblings as secondary canonical references) and generator/category-context.md (messaging frameworks, default sequence rationale, trigger phrases, facilitator-note seeds; calls out the deliberate IS-vs-SOUNDS split between three-word-brief in positioning and three-word-brief-voice in messaging)."
+    - "Same evaluator adaptation: cross-source schema parity grep across all four sibling files (discovery-identity + three Phase 5 siblings) plus stale-reference grep covering both prior siblings' identifiers."

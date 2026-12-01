@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Adapted phase-review.md to prioritise Phase 7's cross-cutting risks: regeneration-preservation discipline correctness (three rules stated explicitly, conflict-pause language present, no heuristic reconciliation); cross-source schema parity of disc-7-1 against init File 4 (eight foundation H2 names + nested H3 under 'The three words' verbatim); provenance-link walkability (foundation → category synthesis → session artefact citation chain); downstream-consumability constraint (foundation document is generic markdown, no discovery-tooling assumptions); routes.md Status accuracy after disc-7-2 (only the discovery orchestrator remains target-only, every authored route's trigger phrases match its SKILL.md); three-vs-four-phase structure check (synthesise-foundation deliberately three-phase, no session-skill contamination); insufficient-syntheses refusal branch correctness (Branch B preserves the three structural message elements alongside Branch A)."
+    - "Adapted human-decision.md with Phase 7-specific decision-gate wording. Three decision points (code findings, lessons, template catalogue). cross-source-schema-parity is at weight 4 after Phase 6 promotion; further promotion to weight 5 is a candidate if Phase 7 consumed the aligned schema (Element 1 pin against init File 4) without re-derivation."
+    - "Adapted review-fix.md with Phase 7 remediation patterns: schema-drift fixes realign Element 1 to init File 4's eight H2 names + nested H3 under 'The three words' verbatim; regeneration-preservation fixes restore the three rules and the conflict-pause language if any has weakened; provenance-link fixes ensure walkable citations (foundation → synthesis → session); routes.md Status fixes correct any over- or under-statement of authored routes; three-phase structure fixes remove any spurious fourth phase."
+    - "Adapted documentation/review.md for the Phase 7 review documentation step. This is a phase-boundary review — the documentation step advances current_phase to 8 and next_task to disc-8-1 on APPROVE."

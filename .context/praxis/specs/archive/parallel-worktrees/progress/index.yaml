@@ -1,0 +1,212 @@
+spec: parallel-worktrees
+total_sessions: 26
+last_session: 26
+
+sessions:
+  - number: 1
+    timestamp: 2026-03-07T15:30:00Z
+    task_id: pw-1-1
+    task_title: Create worktree setup script
+    status: passed
+    type: standard
+    file: session-001.md
+
+  - number: 2
+    timestamp: 2026-03-07T16:00:00Z
+    task_id: pw-1-2
+    task_title: Create worktree merge script
+    status: passed
+    type: standard
+    file: session-002.md
+
+  - number: 3
+    timestamp: 2026-03-07T16:30:00Z
+    task_id: pw-1-3
+    task_title: Create worktree cleanup scripts (single + all)
+    status: passed
+    type: standard
+    file: session-003.md
+
+  - number: 4
+    timestamp: 2026-03-07T17:00:00Z
+    task_id: pw-1-4
+    task_title: Create worktree registry management script
+    status: passed
+    type: standard
+    file: session-004.md
+
+  - number: 5
+    timestamp: 2026-03-07T18:30:00Z
+    task_id: phase-1-review
+    task_title: Phase 1 review fixes
+    status: passed
+    type: review-fix
+    file: session-005.md
+
+  - number: 6
+    timestamp: 2026-03-07T19:30:00Z
+    task_id: pw-2-1
+    task_title: Document batch identification algorithm in work-next
+    status: passed
+    type: deviation
+    file: session-006.md
+
+  - number: 7
+    timestamp: 2026-03-07T20:15:00Z
+    task_id: pw-3-1
+    task_title: Add parallel execution mode to work-next SKILL.md
+    status: passed
+    type: deviation
+    file: session-007.md
+
+  - number: 8
+    timestamp: 2026-03-07T20:45:00Z
+    task_id: pw-3-2
+    task_title: Add working directory instructions to coding-agent
+    status: passed
+    type: standard
+    file: session-008.md
+
+  - number: 9
+    timestamp: 2026-03-07T21:10:00Z
+    task_id: pw-3-3
+    task_title: Add working directory instructions to validation-agent
+    status: passed
+    type: standard
+    file: session-009.md
+
+  - number: 10
+    timestamp: 2026-03-07T21:35:00Z
+    task_id: pw-3-4
+    task_title: Add stale worktree recovery to work-next session start
+    status: passed
+    type: standard
+    file: session-010.md
+
+  - number: 11
+    timestamp: 2026-03-07T22:00:00Z
+    task_id: pause
+    task_title: Contemplative pause after 5 tasks
+    status: passed
+    type: pause
+    file: session-011.md
+
+  - number: 12
+    timestamp: 2026-03-07T22:30:00Z
+    task_id: pw-3-5
+    task_title: Update continuation logic for parallel batches
+    status: passed
+    type: standard
+    file: session-012.md
+
+  - number: 13
+    timestamp: 2026-03-07T23:00:00Z
+    task_id: pw-4-1
+    task_title: Update docker-compose.yml for worktree volume mounts
+    status: passed
+    type: standard
+    file: session-013.md
+
+  - number: 14
+    timestamp: 2026-03-07T23:30:00Z
+    task_id: pw-4-2
+    task_title: Add Traefik wildcard routing labels
+    status: passed
+    type: standard
+    file: session-014.md
+
+  - number: 15
+    timestamp: 2026-03-07T23:55:00Z
+    task_id: pw-4-3
+    task_title: Create nginx config generation and worktree site script
+    status: passed
+    type: deviation
+    file: session-015.md
+
+  - number: 16
+    timestamp: 2026-03-07T24:20:00Z
+    task_id: pw-4-4
+    task_title: Create database provisioning script
+    status: passed
+    type: standard
+    file: session-016.md
+
+  - number: 17
+    timestamp: 2026-03-07T24:45:00Z
+    task_id: pw-4-6
+    task_title: Create /etc/hosts management script
+    status: passed
+    type: standard
+    file: session-017.md
+
+  - number: 18
+    timestamp: 2026-03-07T25:10:00Z
+    task_id: pw-4-5
+    task_title: Create WordPress site provisioning script
+    status: passed
+    type: standard
+    file: session-018.md
+
+  - number: 19
+    timestamp: 2026-03-08T01:40:00Z
+    task_id: pw-5-1
+    task_title: Define post-merge validation flow in work-next
+    status: passed
+    type: standard
+    file: session-019.md
+
+  - number: 20
+    timestamp: 2026-03-08T01:45:00Z
+    task_id: pw-5-2
+    task_title: Implement full cleanup-on-error recovery procedures
+    status: passed
+    type: standard
+    file: session-020.md
+
+  - number: 21
+    timestamp: 2026-03-07T14:30:00Z
+    task_id: pw-6-1
+    task_title: Integrate worktree site setup into parallel flow
+    status: passed
+    type: standard
+    file: session-021.md
+
+  - number: 22
+    timestamp: 2026-03-07T15:20:00Z
+    task_id: pw-6-2
+    task_title: Add browser testing step to parallel flow
+    status: passed
+    type: standard
+    file: session-022.md
+
+  - number: 23
+    timestamp: 2026-03-07T15:20:00Z
+    task_id: pw-6-3
+    task_title: Add site cleanup to worktree cleanup flow
+    status: passed
+    type: standard
+    file: session-023.md
+
+  - number: 24
+    timestamp: 2026-03-07T15:41:00Z
+    task_id: pw-7-1
+    task_title: End-to-end parallel pipeline test
+    status: passed
+    type: standard
+    file: session-024.md
+
+  - number: 25
+    timestamp: 2026-03-07T15:41:00Z
+    task_id: pw-7-2
+    task_title: Sequential fallback verification
+    status: passed
+    type: deviation
+    file: session-025.md
+
+  - number: 26
+    timestamp: 2026-03-07T15:41:00Z
+    task_id: pw-7-3
+    task_title: Polish narration and error messages
+    status: passed
+    type: standard
+    file: session-026.md

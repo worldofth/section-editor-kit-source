@@ -1,0 +1,32 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/skill-implementation.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts skill-implementation.md in its content-authoring mode (empty context[] + annotated
+       runtime-read list). The single deliverable is the portable .frameworks/frontend/routes/init/SKILL.md,
+       authored against the brand init archetype (.frameworks/brand/routes/init/SKILL.md) — the 4-step
+       scaffold shape (Lifecycle Role / Pre-Flight Idempotence Check with verbatim refusal block / Create
+       Directories / Write Scaffold Files with the four-backtick outer-fence trick / Verification table +
+       verbatim success report). This is the first route SKILL in the frontend tree (routes/ did not exist
+       before this task)."
+    - "Evaluator adapts prompt-markdown-only.md. validations: []. There is no source code — the deliverable
+       is a markdown SKILL, so no type-check/lint/test/build/browser. Always-on Phases S / P / Q run. Phase
+       Po (portability grep) is RUN and is the load-bearing check: init's SCAFFOLDED files must be
+       subject/target-parameterised, so the SKILL body must carry zero hardcoded wp-component-editor and
+       zero project-tooling leakage. Added a Phase D — Scaffold-Parity vs Data Models (the scaffolded
+       .context/frontend/ tree + playground/{target}/ layout the SKILL prescribes must byte-match spec Data
+       Models, and the idempotence-refusal block must be present and verbatim). No cross-source pin-schema
+       phase: init creates an empty library/ directory and does not author the pin schema."
+    - "Documentation is deviation.md (not standard.md): the task carries genuine planner-delegated design
+       decisions the spec/plan leave open — chiefly whether init lays down the shared Phase-2 playground
+       infra (vite config / unscoped stylesheet / nav script) when absent in an adopting project vs assumes
+       it was committed and only instantiates the per-target playground/{target}/ subtree; plus the exact
+       scaffold file set, seed-content strategy, and whether design-artefact templates are copied into
+       .context/frontend/ or read in place from .frameworks/frontend/templates/. The deviation format
+       records those shape decisions with pre_approved: true / budget_counted: false."
+    - "Documentation step model overridden from the standard-pipeline default (haiku) to sonnet, matching
+       fr-1-3: the deviation-format doc step is the most procedurally involved in the phase (populate the
+       deviations array, per-deviation walk, AVL disposition, the deviations: [] mechanical check)."

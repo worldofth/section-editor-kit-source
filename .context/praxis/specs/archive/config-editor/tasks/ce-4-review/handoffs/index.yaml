@@ -1,0 +1,35 @@
+entries:
+  - step: review
+    file: review-result-1.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-04-10T11:20:00Z
+  - step: human-decision
+    file: human-decision-result-1.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-04-10T12:30:00Z
+  - step: review-fix
+    file: review-fix-result-1.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-04-10T13:15:00Z
+    wave: 1
+    wave_scope: "save-path hardening (H2, H3, H5, H4 deferral note)"
+  - step: review-fix
+    file: review-fix-result-2.md
+    iteration: 2
+    status: complete
+    timestamp: 2026-04-10T14:30:00Z
+    wave: 2
+    wave_scope: "meta-config expansion + tests + lesson/template updates (H1, M1-M4, L1-L4, Decisions 2+3)"
+  - step: review
+    file: review-result-2.md
+    iteration: 2
+    status: complete
+    timestamp: 2026-04-13T12:00:00Z
+  - step: human-decision
+    file: human-decision-result-2.md
+    iteration: 2
+    status: complete
+    timestamp: 2026-04-13T12:15:00Z

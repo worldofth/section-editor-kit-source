@@ -1,0 +1,47 @@
+task_id: cef-4-1
+title: "Fix children.sections + repeater nested fields preservation (DL-1 + DL-4)"
+phase: 4
+
+base_pipeline: templates/base/standard-pipeline.yaml
+
+generator_template:
+  source: templates/generator/general.md
+  approach: adapting
+  customisations:
+    - "Embedded the two specific findings (DL-1, DL-4) with their transformer line ranges and load/save citations"
+    - "Embedded fix-all-errors lesson via explicit 'sweep both sites' instruction — generator must fix children AND repeater paths together"
+    - "Embedded reconciliation-awareness via React-side reconciliation grep instruction"
+    - "Added Predecessor Output section pointing at findings.md DL-1/DL-4 specifics"
+    - "Added explicit backward-compatibility constraint: handle BOTH inline-object AND handle-string children.sections on load"
+    - "Added round-trip verification recipe in success criteria"
+
+evaluator_template:
+  source: templates/evaluator/prompt.md
+  approach: adapting
+  customisations:
+    - "Kept all four TS mechanical checks (type-check, lint, test, build) plus php-test plus browser"
+    - "Tuned qualitative review section toward reconciliation safety, transformer load/save symmetry, backward-compat with handle-string fixtures"
+    - "Browser scenario references showcase round-trip — DL-1 entry restored as inline objects, DL-4 entry restored with nested fields"
+
+documentation_template:
+  source: templates/documentation/standard.md
+  approach: as-is
+  notes: "Doc agent will switch to deviation variant autonomously if generator reports significant deviation"
+
+context_files:
+  - generator/findings-extract.md  # DL-1 and DL-4 verbatim from findings.md so generator does not need to re-read entire audit
+
+validations:
+  - type-check
+  - lint
+  - test
+  - build
+  - php-test
+  - browser
+
+lessons_applied:
+  - fix-all-errors
+  - reconciliation-awareness
+
+diagrams:
+  - architecture/crud-operations.md

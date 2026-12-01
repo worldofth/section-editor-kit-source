@@ -1,0 +1,41 @@
+# Deletes Netlify form submissions (verified and spam) older than 180 days, daily.
+# This makes the privacy notice's "deleted from Netlify after 180 days" true:
+# Netlify has no retention setting. Logic lives in scripts/purge-form-submissions.mjs.
+#
+# Needs the repo secret NETLIFY_PURGE_TOKEN (a Netlify personal access token) and the
+# repo variable NETLIFY_SITE_ID, both set at gl-6-5. The operations handbook's
+# data-retention chapter carries the token renewal. A failed run (for example an
+# expired token) emails the user who last edited the cron line.
+#
+# Scheduled events carry no `inputs`, so each input has an `||` default below.
+name: Purge old form submissions
+on:
+  schedule:
+    - cron: '17 3 * * *' # daily, 03:17 UTC; not minute 0 (GitHub delays top-of-hour runs)
+  workflow_dispatch:
+    inputs:
+      days:
+        description: Delete submissions older than this many days
+        default: '180'
+        required: false
+      dry_run:
+        description: List what would be deleted without deleting
+        default: 'false'
+        required: false
+permissions:
+  contents: read
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: node scripts/purge-form-submissions.mjs
+        env:
+          NETLIFY_PURGE_TOKEN: ${{ secrets.NETLIFY_PURGE_TOKEN }}
+          NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID }}
+          PURGE_DAYS: ${{ inputs.days || '180' }}
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}

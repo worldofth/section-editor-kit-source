@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/full-spec-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Adapted full-spec-review.md for the discovery-framework's terminal cross-phase synthesis pass. The template's nine holistic dimensions (end-to-end data flow, cross-phase consistency, completeness, component boundary analysis, previous-review integration, spec fidelity, process observations, task design assessment, template evolution) land without subtraction. Five spec-specific dimensions are layered on: (A) Cross-skill integration synthesis from disc-8-2's e2e-validation.md audit deliverable; (B) Assumption Validation Log final sweep — A1/A2/A5/A6 already moved, A3/A4 still Pending pending live-session evidence; (C) Portability final grep across all 31 task outputs (zero hits expected for wp-component-editor / WordPress / npm / Docker); (D) Lesson promotion candidates from cross-phase patterns — this is the LAST lesson-evolution opportunity for the spec; (E) Template catalogue final consolidation — this is the LAST catalogue-evolution opportunity for the spec."
+    - "Adapted human-decision.md minimally — three-decision-gate structure (code findings, lessons, template catalogue) lands without changes. Decisions 2 and 3 are framed as the last-evolution-opportunity for this spec so the human knows deferral here means the change waits for a future spec to surface the same pattern. Decision 1 BLOCK is reserved for genuinely fundamental problems (truly rare at full-spec stage; cross-phase drift that undermines the framework's spec contracts)."
+    - "Adapted review-fix.md minimally — the inline-vs-task-creation-vs-sub-phase decision tree applies cleanly. Sub-phase numbers for full-spec remediation would be 999.5; reserved for cross-cutting drift surfaced by the full-spec lens that wasn't visible in phase reviews. For routine Medium / Low findings, inline fix is the default. Lesson and template catalogue changes are always inline regardless of code-fix path."
+    - "Documentation template is documentation/review.md (review pipeline shape). Uses review_handoff, human_decision_handoff, review_fix_handoff (optional), task_status_intent context fields. Names the framework-clearing significance of APPROVE — disc-final follows to move the spec from active.yaml to completed.yaml; current_phase remains 999 throughout."

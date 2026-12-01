@@ -1,0 +1,10 @@
+task_id: cef-7-7
+pipeline_base: base/standard-pipeline.yaml
+templates:
+  generator: generator/audit.md
+  evaluator: evaluator/prompt.md
+  documentation: documentation/standard.md
+customisations:
+  - Generator: adapted audit.md. Deliverable is verification-pass.md; no code changes to WCE source or Blade fixture. Pairs with an audit-procedure.md derived from cef-7-3's browser-procedure.md. Reuses cef-7-3's test-values.md for input authoring consistency.
+  - Evaluator: validations [browser] only. Scope containment is THE primary check — git diff must be empty for all source files. Qualitative review confirms screenshot checkpoints (5 mandatory) and verdict grounding.
+  - Documentation: standard variant. Generator may switch handoff to deviation reporting if unexpected failures surface; downstream docs agent reads the handoff to decide.

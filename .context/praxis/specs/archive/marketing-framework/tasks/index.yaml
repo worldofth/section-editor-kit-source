@@ -1,0 +1,550 @@
+spec: marketing-framework
+created: 2026-07-20T00:00:00Z
+current_phase: 999
+next_task: null
+
+meta:
+  total_tasks: 28
+  phases:
+    - phase: 1
+      title: Foundations & init
+    - phase: 2
+      title: Categories 1-2 definitions & corpora
+    - phase: 3
+      title: Categories 3-6 definitions & corpora
+    - phase: 4
+      title: Workshop machinery
+    - phase: 5
+      title: Living-document routes
+    - phase: 6
+      title: Cycle & synthesis routes
+    - phase: 7
+      title: Corpus evolution (trailing)
+    - phase: 8
+      title: Behavioural validation
+    - phase: 999
+      title: Spec closure
+  rules:
+    - Avoid deleting or editing tests without understanding their purpose
+    - Do not mark passes without actually running validation
+    - Update status immediately after completing task
+    - When reality pushes back, explore before correcting
+    - Tasks can be restructured if learning reveals better approach
+  deviation_tracking:
+    expected_per_10_tasks: 3
+    current_count: 1
+    tasks_with_deviations: [mf-4-1]
+
+tasks:
+  # Phase 1 — Foundations & init
+  - id: mf-1-1
+    title: "Dispatch skill, routes catalogue, docs, communication-style, framework registration (+ brand registry backfill)"
+    phase: 1
+    default_model: sonnet
+    folder: tasks/mf-1-1/
+    status: passed
+    complexity: 1hr
+    dependencies: []
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [deterministic-dispatch-vs-dynamic-execution, three-layered-portability-discipline]
+    deviations: []
+
+  - id: mf-1-2
+    title: "Six category guidance files (SOSTAC x RACE spine, Tactics boundary rules, terminology discipline)"
+    phase: 1
+    default_model: sonnet
+    folder: tasks/mf-1-2/
+    status: passed
+    complexity: 1hr
+    dependencies: []
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [three-layered-portability-discipline]
+    deviations: []
+
+  - id: mf-1-3
+    title: "init route SKILL — scaffold .context/marketing/ with inline canonical schema templates + recursive copy ops"
+    phase: 1
+    default_model: opus
+    folder: tasks/mf-1-3/
+    status: passed
+    complexity: 4hr
+    dependencies: [mf-1-1, mf-1-2]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [cross-source-schema-parity, three-layered-portability-discipline, two-pass-acceptance-audit]
+    deviations:
+      - description: "File-count deviation site named in the plan's Deviation Budget did not move: the inline scaffold landed at exactly 14 File blocks, matching the schema map's declared inventory. Recorded here per the documentation prompt's instruction to track the pre-identified deviation site regardless of outcome."
+        pre_approved: true
+        budget_counted: false
+        notes: "No runtime scope change occurred; this is confirmation the planner-anticipated inventory held, not a genuine deviation from scope."
+      - description: "questions-index.yaml (File 5) keys authored hyphenated (framework-id, framework-category, coverage-lenses) instead of the brand donor's underscored equivalents, per Requirement 11's hyphenated-YAML-keys convention which post-dates the donor file."
+        pre_approved: true
+        budget_counted: false
+        notes: "Applies an existing spec requirement (11) rather than introducing new scope; the donor's underscored form predates Requirement 11 and was never a target to match verbatim."
+      - description: "config/preferences.yaml (File 14) dropped the brand donor's fourth key (logic-treatment-prompt-style, a mechanism marketing does not have) and added two marketing-appropriate keys (capacity-adversary-posture, default-horizon-months), yielding five top-level keys instead of the donor's four."
+        pre_approved: true
+        budget_counted: false
+        notes: "Register-appropriate content substitution within the fixed File 14 slot, not a scope or file-count change; the replaced key names a mechanism with no marketing analogue."
+
+  - id: mf-1-4
+    title: "init-subject route SKILL — subject skeleton with discovery-foundation hard gate"
+    phase: 1
+    default_model: sonnet
+    folder: tasks/mf-1-4/
+    status: passed
+    complexity: 1hr
+    dependencies: [mf-1-3]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [three-layered-portability-discipline]
+    deviations: []
+
+  - id: mf-1-review
+    title: "Phase 1 review — Foundations & init"
+    phase: 1
+    default_model: opus
+    folder: tasks/mf-1-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [mf-1-1, mf-1-2, mf-1-3, mf-1-4]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # Phase 2 — Categories 1-2 definitions & corpora
+  - id: mf-2-1
+    title: "Nine framework definitions — situation-objectives (5) + strategy (4) with consumes declarations and capacity/referral facilitator notes"
+    phase: 2
+    default_model: sonnet
+    folder: tasks/mf-2-1/
+    status: passed
+    complexity: 2hr
+    dependencies: [mf-1-review]
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [cross-category-schema-parity-via-predecessor-read, spec-assumption-verification, two-pass-acceptance-audit]
+    deviations:
+      - description: "Registry-id finalisation authority (pre-identified deviation site in prompt MAINTENANCE NOTE) — all nine proposed ids kept as authored; no id renames occurred, therefore no File 1 registry backport to `.frameworks/marketing/routes/init/SKILL.md` was triggered. Confirmed via per-id anchored `rg -F` verification: 18/18 byte-matched pairs (9 ids, 9 file pointers), zero misses."
+        pre_approved: true
+        budget_counted: false
+        notes: "The generator exercised its planner-anticipated authority to keep all nine ids. The pre-identified deviation site was NOT triggered because no renames occurred. This is the expected normal path; the site is tracked regardless of outcome per the documentation prompt's instruction to record the pre-identified site's outcome."
+
+  - id: mf-2-2
+    title: "Nine question corpora for Categories 1-2"
+    phase: 2
+    default_model: sonnet
+    folder: tasks/mf-2-2/
+    status: passed
+    complexity: 4hr
+    dependencies: [mf-2-1]
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [cross-category-schema-parity-via-predecessor-read, two-pass-acceptance-audit]
+    deviations: []
+
+  - id: mf-2-review
+    title: "Phase 2 review — Categories 1-2 definitions & corpora"
+    phase: 2
+    default_model: opus
+    folder: tasks/mf-2-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [mf-2-1, mf-2-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # Phase 3 — Categories 3-6 definitions & corpora
+  - id: mf-3-1
+    title: "Eight framework definitions — channel-plan + campaign-plan (repeatable), content-system (4), measurement (2) with RACE tagging rules"
+    phase: 3
+    default_model: sonnet
+    folder: tasks/mf-3-1/
+    status: passed
+    complexity: 2hr
+    dependencies: [mf-2-review]
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 1
+    last_failure_reason:
+    diagrams: []
+    lessons: [cross-category-schema-parity-via-predecessor-read, spec-assumption-verification, two-pass-acceptance-audit]
+    deviations:
+      - description: "Registry-id finalisation authority (pre-identified deviation site in prompt MAINTENANCE NOTE) — all eight proposed ids kept as authored; no id renames occurred, therefore no File 1 registry backport to `.frameworks/marketing/routes/init/SKILL.md` was triggered. The generator exercised its planner-anticipated authority to keep all eight ids. Confirmed via per-id anchored `rg -F` verification: 18/18 byte-paired matches (9 ids, 9 file pointers in registry), zero misses."
+        pre_approved: true
+        budget_counted: false
+        notes: "This is the pre-identified deviation site managed per the documentation prompt's instruction. No renames occurred, making this the normal path through that authority site (kept all ids rather than renamed any); the site is tracked regardless of outcome per the documentation prompt's instruction to record the pre-identified site's disposition. Planner-anticipated authority exercise, not a runtime scope change."
+
+  - id: mf-3-2
+    title: "Eight question corpora for Categories 3-6 (shared corpus per repeatable workshop)"
+    phase: 3
+    default_model: sonnet
+    folder: tasks/mf-3-2/
+    status: passed
+    complexity: 4hr
+    dependencies: [mf-3-1]
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [cross-category-schema-parity-via-predecessor-read, two-pass-acceptance-audit]
+    deviations: []
+
+  - id: mf-3-review
+    title: "Phase 3 review — Categories 3-6 definitions & corpora (A2 review trigger: re-check 17-count and category boundaries)"
+    phase: 3
+    default_model: opus
+    folder: tasks/mf-3-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [mf-3-1, mf-3-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # Phase 4 — Workshop machinery
+  - id: mf-4-1
+    title: "marketing orchestrator SKILL — pull-based temporal awareness, overdue tier, per-instance completeness model"
+    phase: 4
+    default_model: opus
+    folder: tasks/mf-4-1/
+    status: passed
+    complexity: 4hr
+    dependencies: [mf-3-review]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [cross-source-schema-parity, conversational-vs-autonomous]
+    deviations:
+      - description: "Completeness model deviation (pre-identified A1 evidence site): the spec's illustrative display ('email: done; linkedin: pending') presumes a source enumerating instances the subject intends to run but has not yet artefacted. Within the orchestrator's read ceiling there is no such source — only the on-disk sessions glob exists (containing only artefacted instances). The orchestrator was implemented as glob-derived enumeration: it reports artefacted instances and presents each repeatable framework as 'open for further instances.' The `--` grammar itself parses cleanly without awkwardness (A1 confirmed); the deviation is at the illustrative display's unsupplied premise."
+        pre_approved: true
+        budget_counted: true
+        rationale: "Pre-identified deviation site per the plan's Deviation Budget. The site was triggered because the spec's illustrative display conflates the parsing layer (grammar correctness, which holds) with the source layer (pull-based vs. declared-intent enumeration, which cannot supply 'pending'). The generator exercised prescribed latitude at this site to implement the completeness model as glob-derived enumeration. This is A1 evidence: the grammar parses cleanly, but the implementability constraint under pull-based awareness (A5) is now clear. Recorded faithfully as A1/A5 evidence for the Phase 4 review."
+
+  - id: mf-4-2
+    title: "marketing-framework shared runner SKILL — three gated phases with optional instance argument, zero conditional branching"
+    phase: 4
+    default_model: opus
+    folder: tasks/mf-4-2/
+    status: passed
+    complexity: 4hr
+    dependencies: [mf-4-1]
+    validations: []
+    advisory_template: generator/session-skill.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [cross-source-schema-parity, conversational-vs-autonomous]
+    deviations: []
+
+  - id: mf-4-review
+    title: "Phase 4 review — Workshop machinery (A1 review trigger: instance grammar in completeness model)"
+    phase: 4
+    default_model: opus
+    folder: tasks/mf-4-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [mf-4-1, mf-4-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # Phase 5 — Living-document routes
+  - id: mf-5-1
+    title: "log route SKILL — sub-two-minute conversational append to month-file logs"
+    phase: 5
+    default_model: sonnet
+    folder: tasks/mf-5-1/
+    status: passed
+    complexity: 1hr
+    dependencies: [mf-4-review]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [conversational-vs-autonomous]
+    deviations: []
+
+  - id: mf-5-2
+    title: "review route SKILL — monthly/quarterly tier argument, agent pre-fill, five-question interview, recovery paths"
+    phase: 5
+    default_model: opus
+    folder: tasks/mf-5-2/
+    status: passed
+    complexity: 4hr
+    dependencies: [mf-5-1]
+    validations: []
+    advisory_template: generator/session-skill.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [cross-source-schema-parity, conversational-vs-autonomous]
+    deviations: []
+
+  - id: mf-5-review
+    title: "Phase 5 review — Living-document routes"
+    phase: 5
+    default_model: opus
+    folder: tasks/mf-5-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [mf-5-1, mf-5-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # Phase 6 — Cycle & synthesis routes
+  - id: mf-6-1
+    title: "new-cycle route SKILL — horizon ask, cycle-id derivation, skeleton, quarterly-review pre-seed, prior-cycle close"
+    phase: 6
+    default_model: sonnet
+    folder: tasks/mf-6-1/
+    status: passed
+    complexity: 2hr
+    dependencies: [mf-5-review]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 1
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [cross-source-schema-parity]
+    deviations: []
+
+  - id: mf-6-2
+    title: "synthesise-plan route SKILL — mechanical ~2-page plan.md derivation with walkable provenance"
+    phase: 6
+    default_model: sonnet
+    folder: tasks/mf-6-2/
+    status: passed
+    complexity: 2hr
+    dependencies: [mf-6-1]
+    validations: []
+    advisory_template: generator/session-skill.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [cross-source-schema-parity]
+    deviations: []
+
+  - id: mf-6-3
+    title: "check route SKILL — ad-hoc idea-vs-plan evaluation with optional note artefact"
+    phase: 6
+    default_model: sonnet
+    folder: tasks/mf-6-3/
+    status: passed
+    complexity: 1hr
+    dependencies: [mf-6-2]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: mf-6-review
+    title: "Phase 6 review — Cycle & synthesis routes"
+    phase: 6
+    default_model: opus
+    folder: tasks/mf-6-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [mf-6-1, mf-6-2, mf-6-3]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # Phase 7 — Corpus evolution (trailing)
+  - id: mf-7-1
+    title: "category-retrospective route SKILL — brand adaptation with minimal change"
+    phase: 7
+    default_model: sonnet
+    folder: tasks/mf-7-1/
+    status: passed
+    complexity: 1hr
+    dependencies: [mf-6-review]
+    validations: []
+    advisory_template: generator/session-skill.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [cross-category-schema-parity-via-predecessor-read]
+    deviations: []
+
+  - id: mf-7-2
+    title: "review-questions route SKILL — brand adaptation with minimal change"
+    phase: 7
+    default_model: sonnet
+    folder: tasks/mf-7-2/
+    status: passed
+    complexity: 1hr
+    dependencies: [mf-7-1]
+    validations: []
+    advisory_template: generator/session-skill.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [cross-category-schema-parity-via-predecessor-read]
+    deviations: []
+
+  - id: mf-7-review
+    title: "Phase 7 review — Corpus evolution"
+    phase: 7
+    default_model: opus
+    folder: tasks/mf-7-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [mf-7-1, mf-7-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # Phase 8 — Behavioural validation
+  - id: mf-8-1
+    title: "Five-scenario main-thread behavioural validation (pinned dates; generator MUST run in main conversation thread, never as subagent)"
+    phase: 8
+    default_model: opus
+    folder: tasks/mf-8-1/
+    status: passed
+    complexity: 4hr
+    dependencies: [mf-7-review]
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [conversational-skill-validation-discipline, out-of-scope-validation]
+    deviations:
+      - description: "AVL-write routing: the plan's literal wording had the evaluator update the spec.md Assumption Validation Log directly; the task's human-ratified routing instead has the generator propose grounded AVL transitions in validation-evidence.md, the evaluator's Phase Behavioural-S4 audit those proposals for citation groundedness, and this documentation step perform the single spec.md AVL write."
+        pre_approved: true
+        budget_counted: false
+        notes: "Pipeline-shape decision (single-writer discipline for spec.md), not a runtime scope change — the generator followed the task-prescribed routing as written and did not touch spec.md. No budget impact."
+
+  - id: mf-8-review
+    title: "Phase 8 review — Behavioural validation"
+    phase: 8
+    default_model: opus
+    folder: tasks/mf-8-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [mf-8-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # Phase 999 — Spec closure
+  - id: mf-review-full
+    title: "Full-spec review"
+    phase: 999
+    default_model: opus
+    folder: tasks/mf-review-full/
+    status: passed
+    complexity: 2hr
+    dependencies: [mf-1-review, mf-2-review, mf-3-review, mf-4-review, mf-5-review, mf-6-review, mf-7-review, mf-8-review]
+    validations: []
+    advisory_template: review/full-spec-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: mf-final
+    title: "Spec completion — remove from active, add to completed"
+    phase: 999
+    default_model: sonnet
+    folder: tasks/mf-final/
+    status: passed
+    complexity: 15min
+    dependencies: [mf-review-full]
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []

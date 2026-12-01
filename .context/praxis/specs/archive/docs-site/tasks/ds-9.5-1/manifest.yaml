@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "generator/general.md adapted as a HYBRID brief: (a) config-file-edit discipline for the repo-root package.json script addition (inline literal old_string/new_string shape), and (b) the product-documentation-brief reshape (truthfulness pin — every command/flag/path/invocation traced to live cli/ source, live code wins over predecessor prose). Cites the lpl-5-1 product-docs archetype (composition-diagram.md line 179) as the reference shape."
+    - "Empty context[] + annotated runtime-read list (canonical-file + live-source discipline): cli/bin.js, cli/package.json, cli/lib/config.js, root package.json, both target MDX pages read live at execution time, no frozen snapshots staged."
+    - "Evaluator adapted via the Isolated Sub-Package Phase Profile: mechanical gate reduced to docs-build; root type-check/lint/test/build marked not-applicable. Adds a package.json script assertion (the `sek` script landed + `--help` smoke-test) and a truthfulness/residue anti-grep phase over both MDX pages (build:cli, test:cli, the bundled .../cli/sek.js path, bare-`sek` global-binary usage → zero matches)."
+    - "documentation/deviation.md chosen (not standard) because spec-assumption-verification is prescribed and the CLI-invocation-model correction (bare-`sek` global binary → npm-run/inline-node) is a likely finding-corrects-assumption deviation."

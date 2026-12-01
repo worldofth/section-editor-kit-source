@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md points the reviewer at templates/review/phase-review.md for the full methodology and the three-section spine (Section 1 Code Findings / Section 2 Lesson Recommendations / Section 3 Template Catalogue Recommendations) rather than re-stating it, and layers Phase-2-specific focus areas on top."
+    - "Adds a Phase 2-Specific appendix after Section 3 and before the Recommendation — 'Appendix A: Composition-Model Schema-Lock Readiness' — operationalising that ffr-2-2's live proof of A2/A6 gates the Phase-3 pin-schema lock. It is a readiness verdict (READY / NOT-READY) feeding Decision 1, mirroring the ffr-1-review go/no-go appendix pattern but scoped to schema-lock readiness rather than the whole Astro migration."
+    - "The load-bearing Phase-2 review dimension is the Phase-3 boundary check: confirm neither composition-model.md (ffr-2-1) nor the two spec Architecture edits (ffr-2-3) locked the byte-exact pin field schema that Phase 3 owns — a premature schema lock would create a rogue seventh parity source before Phase 3's six-source lockstep migration."
+    - "human-decision.md carries the schema-lock-readiness framing into Decision 1: APPROVE (model validated, Phase 3 may lock the schema), REQUEST_CHANGES (fix findings first), or BLOCK (A2/A6 not proven — do not proceed to the Phase-3 schema lock)."
+    - "documentation step uses templates/documentation/review.md (review-pipeline shape), model haiku; on a passing review it advances next_task to ffr-3-1."

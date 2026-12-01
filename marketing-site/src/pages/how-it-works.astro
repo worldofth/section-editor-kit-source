@@ -1,0 +1,84 @@
+---
+// How it works (/how-it-works) - variant-c reproduction (ms-3-2). Composes
+// the Phase-2 elements library under the shared BaseLayout: SiteHeader, a
+// page-owned prose intro (carries the page's one <h1>), the MechanismSpine
+// signature section, a foot CtaBand, and Footer.
+//
+// Lifted from
+// playground/src/pages/website/pages/how-it-works/designs/variant-c.astro,
+// dropping the static-subset artefacts BaseLayout now owns: the
+// `<!doctype>`/`<head>` shell, the Google-Fonts `@import`, and the
+// `playground.css` import.
+//
+// This route's exact path is what lights up SiteHeader's active-route state
+// for the "How it works" nav item (ms-2-3's isCurrentRoute(), exact-match
+// against Astro.url.pathname).
+//
+// The intro paragraph's source em dashes were authored as the `&mdash;`
+// HTML entity (not the literal U+2014 codepoint) - a visitor's browser still
+// renders the same glyph the voice gate exists to keep out of authored
+// prose, so both are replaced here with the established ASCII " - "
+// mechanical substitution, mirroring the ms-2-5 precedent for the identical
+// entity-form case in MechanismSpine's own payoff paragraph.
+// ARTICLE LINKS (ms-3-3): this page's own source carries no direct article
+// reference, but the composed MechanismSpine section below does (its five
+// "Read the article" ArrowLinks) - that is how-it-works's genuine
+// article-referencing surface the spec names, gated behind the single
+// SHOW_ARTICLES flag inside MechanismSpine.astro itself (see that file's
+// header comment); no change needed here at the composition site.
+import BaseLayout from '../layouts/BaseLayout.astro'
+import SiteHeader from '../components/sections/SiteHeader.astro'
+import MechanismSpine from '../components/sections/MechanismSpine.astro'
+import CtaBand from '../components/sections/CtaBand.astro'
+import Footer from '../components/sections/Footer.astro'
+import { docsUrl } from '../config/urls'
+---
+
+<BaseLayout
+  title="How it works - Section Editor Kit"
+  description="Four properties follow from one decision: co-located config, a single source of truth in version control, safe schema evolution, and data/template separation."
+  ogImage="/og/how-it-works.png"
+>
+  <SiteHeader />
+
+  <main id="main">
+
+  <!-- 1. INTRO - F3 prose language as the page opener (carries the page's one <h1>) -->
+  <section class="section">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="max-w-3xl">
+        <p class="text-[length:var(--sek-font-size-sm)] font-semibold uppercase tracking-[0.18em] text-primary">How it works</p>
+        <h1 class="mt-6 font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-5xl)] font-semibold leading-[1.05] tracking-tight">How SEK works</h1>
+        <p class="mt-7 max-w-2xl text-[length:var(--sek-font-size-lg)] leading-relaxed text-[color:var(--sek-color-on-surface-variant)]">SEK borrows a discipline from frontend development: split your work by section, not by technology. A section is one articulable unit - its fields, its config, and its template - kept together instead of scattered across a template file, a JSON export, the database, and the editor UI.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2-6. THE FOUR MECHANISMS + payoff conclusion - S2 signature, composed by reference
+       (components/sections/MechanismSpine.astro). The origin node, the four branching
+       mechanism cards, the terminal "preserved upward" payoff node, and the entrance
+       motion all live in the section itself. -->
+  <section class="section">
+    <MechanismSpine />
+  </section>
+
+  <!-- 7. FOOT CTA - F2 CtaBand shared base; single page CTA at the foot per the sitemap -->
+  <section class="section">
+    <div class="mx-auto max-w-6xl px-6">
+      <CtaBand>
+        <Fragment slot="framing">The fastest way to see all four working in a real theme.</Fragment>
+        <Fragment slot="support">The starter kit is a real theme wired for SEK, so you can watch co-located config, version control, safe schema changes, and data-and-template separation in one place.</Fragment>
+      </CtaBand>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- FOOTER - F1 shared base; how-it-works projects its own exit links -->
+  <Footer>
+    <Fragment slot="links">
+      <a href="/compare/" class="underline decoration-[var(--sek-color-outline)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:decoration-[var(--sek-color-surface)]">Compare free and paid</a>
+      <a href={docsUrl} class="underline decoration-[var(--sek-color-outline)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:decoration-[var(--sek-color-surface)]">Read the docs</a>
+    </Fragment>
+  </Footer>
+</BaseLayout>

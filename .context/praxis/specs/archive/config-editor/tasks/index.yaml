@@ -1,0 +1,284 @@
+spec: config-editor
+created: 2026-04-07T00:00:00Z
+current_phase: 999
+next_task: null
+
+meta:
+  total_tasks: 14
+  phases:
+    - phase: 1
+      title: PHP admin infrastructure + file operations
+    - phase: 2
+      title: Mount integration
+    - phase: 3
+      title: Section meta-config
+    - phase: 4
+      title: Content-type meta-config
+    - phase: 5
+      title: JSON-YAML transformation
+    - phase: 999
+      title: Final review and completion
+  rules:
+    - Avoid deleting or editing tests without understanding their purpose
+    - Do not mark passes without actually running validation
+    - Update status immediately after completing task
+    - When reality pushes back, explore before correcting
+    - Tasks can be restructured if learning reveals better approach
+  deviation_tracking:
+    expected_per_10_tasks: 3
+    current_count: 0
+    tasks_with_deviations: []
+
+tasks:
+  # Phase 1: PHP admin infrastructure + file operations
+
+  - id: ce-1-1
+    title: Create ConfigFileManager class with scoped file I/O
+    phase: 1
+    folder: tasks/ce-1-1/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: []
+    validations: [php-test]
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams:
+      - architecture/crud-operations.md
+    lessons: [fix-all-errors, acceptance-criteria]
+    deviations: []
+
+  - id: ce-1-2
+    title: Create AdminPages class with menu registration and data tables
+    phase: 1
+    folder: tasks/ce-1-2/
+    default_model: sonnet
+    status: passed
+    complexity: 4hr
+    dependencies: [ce-1-1]
+    validations: [php-test]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [fix-all-errors]
+    deviations: []
+
+  - id: ce-1-3
+    title: Create ConfigFormHandler class for form submission processing
+    phase: 1
+    folder: tasks/ce-1-3/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: [ce-1-1]
+    validations: [php-test]
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams:
+      - architecture/crud-operations.md
+    lessons: [acceptance-criteria]
+    deviations: []
+
+  - id: ce-1-review
+    title: Phase 1 review
+    phase: 1
+    folder: tasks/ce-1-review/
+    default_model: opus
+    status: passed
+    complexity: 1hr
+    dependencies: [ce-1-1, ce-1-2, ce-1-3]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # Phase 2: Mount integration
+
+  - id: ce-2-1
+    title: Render edit/create page with React editor mount
+    phase: 2
+    folder: tasks/ce-2-1/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: [ce-1-2, ce-1-3]
+    validations: [php-test, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams:
+      - architecture/overall-architecture.md
+    lessons: [fix-all-errors]
+    deviations: []
+
+  - id: ce-2-review
+    title: Phase 2 review
+    phase: 2
+    folder: tasks/ce-2-review/
+    default_model: opus
+    status: passed
+    complexity: 1hr
+    dependencies: [ce-2-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # Phase 3: Section meta-config
+
+  - id: ce-3-1
+    title: Author section meta-config YAML
+    phase: 3
+    folder: tasks/ce-3-1/
+    default_model: sonnet
+    status: passed
+    complexity: 8hr
+    dependencies: [ce-2-1]
+    validations: [browser]
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 2
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [premature-abstraction, config-enablement, acceptance-criteria]
+    deviations: []
+
+  - id: ce-3-review
+    title: Phase 3 review
+    phase: 3
+    folder: tasks/ce-3-review/
+    default_model: opus
+    status: passed
+    complexity: 1hr
+    dependencies: [ce-3-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # Phase 4: Content-type meta-config
+
+  - id: ce-4-1
+    title: Author content-type meta-config with dynamic section population
+    phase: 4
+    folder: tasks/ce-4-1/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: [ce-3-1]
+    validations: [php-test, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [acceptance-criteria]
+    deviations: []
+
+  - id: ce-4-review
+    title: Phase 4 review
+    phase: 4
+    folder: tasks/ce-4-review/
+    default_model: opus
+    status: passed
+    complexity: 1hr
+    dependencies: [ce-4-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [fix-all-errors, review-fix-all-scope, acceptance-criteria]
+    deviations: []
+
+  # Phase 5: JSON-YAML transformation
+
+  - id: ce-5-1
+    title: Implement JSON-YAML transformation with round-trip tests
+    phase: 5
+    folder: tasks/ce-5-1/
+    default_model: sonnet
+    status: passed
+    complexity: 4hr
+    dependencies: [ce-3-1]
+    validations: [php-test]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [acceptance-criteria]
+    deviations: []
+
+  - id: ce-5-review
+    title: Phase 5 review
+    phase: 5
+    folder: tasks/ce-5-review/
+    default_model: opus
+    status: passed
+    complexity: 1hr
+    dependencies: [ce-5-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # Phase 999: Final review and completion
+
+  - id: ce-review-full
+    title: Full-spec review
+    phase: 999
+    folder: tasks/ce-review-full/
+    default_model: opus
+    status: passed
+    complexity: 2hr
+    dependencies: [ce-1-review, ce-2-review, ce-3-review, ce-4-review, ce-5-review]
+    validations: []
+    advisory_template: review/full-spec-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [acceptance-criteria]
+    deviations: []
+
+  - id: ce-final
+    title: Spec completion — remove from active, add to completed
+    phase: 999
+    folder: tasks/ce-final/
+    default_model: sonnet
+    status: passed
+    complexity: 15min
+    dependencies: [ce-review-full]
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []

@@ -1,0 +1,52 @@
+total_questions: 6
+weight_scale: "1-5 (1=emerging, 2=repeated, 3=established, 4=core, 5=fundamental)"
+
+framework_id: token-architecture
+framework_category: system
+coverage_lenses:
+  - naming-grammar
+  - tier-model
+  - lifecycle
+
+questions:
+  - id: namespace-value-and-rationale
+    weight: 2
+    lens: naming-grammar
+    status: active
+    summary: "Names the top-level namespace value and the brand-positioning rationale that anchors why this namespace over alternatives"
+    file: namespace-value-and-rationale.md
+
+  - id: six-slot-grammar-worked-example
+    weight: 2
+    lens: naming-grammar
+    status: active
+    summary: "Produces a worked example of the six-slot naming grammar applied to a colour token, a typography token, and a spacing token"
+    file: six-slot-grammar-worked-example.md
+
+  - id: slot-optionality-collision-scenario
+    weight: 2
+    lens: naming-grammar
+    status: active
+    summary: "Surfaces which naming-grammar slots are optional and the collision-resolution rule when two different tokens would produce the same string"
+    file: slot-optionality-collision-scenario.md
+
+  - id: tier-model-consumer-routing
+    weight: 2
+    lens: tier-model
+    status: active
+    summary: "Names which tier (primitive, semantic, component) each downstream consumer addresses and the rationale for not permitting tier-skipping"
+    file: tier-model-consumer-routing.md
+
+  - id: primitive-to-semantic-referencing-discipline
+    weight: 2
+    lens: tier-model
+    status: active
+    summary: "Surfaces how semantic tokens reference primitive tokens — hard-coded values vs alias chain — and the rationale for the chosen approach"
+    file: primitive-to-semantic-referencing-discipline.md
+
+  - id: deprecation-and-sunset-path
+    weight: 2
+    lens: lifecycle
+    status: active
+    summary: "Names a concrete token that is a candidate for deprecation, the replacedBy pointer, and the timeline for reaching sunset state"
+    file: deprecation-and-sunset-path.md

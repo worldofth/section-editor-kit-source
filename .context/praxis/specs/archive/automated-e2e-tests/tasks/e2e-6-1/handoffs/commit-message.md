@@ -1,0 +1,11 @@
+[e2e-6-1]: feat - Author 6 Playwright spot-checks for save round-trip, live preview, clipboard
+
+The e2e-6-1 task converged at iteration 8, delivering six Playwright spot-check specifications across free and premium environments. Each spec exercises a distinct regression-net surface: three section/post-type YAML save round-trip specs apply multi-layer assertions (UI success signal, on-disk YAML structure, field-name and type preservation); one clipboard spec exercises REST endpoint data integrity across page navigation; one live-preview spec validates cross-iframe postMessage fragment updates (premium feature). All six specs pass in under 9 seconds per environment.
+
+The spot-check authoring required eight generator + evaluator iterations to surface and fix seven predecessor infrastructure gaps: playwright.config.ts baseURL and trace configuration (e2e-2-1 incomplete), Docker volume mount for fixture directory (e2e-3-3 S7 carry-forward incomplete), PHP-FPM env-var-at-startup propagation chain, production-code null-safety on path resolution, site-config debug suppression, and free-site permalink structure restoration. Each gap was pre-approved as an out-of-scope-validation scope expansion rather than authoring spec-level workarounds, keeping the regression-net clean and future-proof. The final blocker (free site REST routing broken by plain permalinks) was resolved with a one-shot WP-CLI command applied directly to the Docker container.
+
+The task validates the carry-forward fixture-isolation surface (WCE_E2E_FIXTURES_PATH env-var propagation + volume mount) as working end-to-end; all four save-path specs successfully write YAML to the ephemeral fixture directory every iteration. The task also confirms cross-suite-run storageState survival (A5 → Confirmed) and acceptable build pre-dispatch cost (A9 → Confirmed), moving two assumptions from Pending/Refined to Confirmed status.
+
+Failure count: 7 (extended from 3 to 6 to 7 to 10 guardrail ceiling across iter-3, iter-6, iter-7, and iter-8 boundaries, each extension pre-approved with empirical justification for continued scope expansion). Task complexity: 6hr planned; 8 iterations realized (1 setup + 7 generator/evaluator cycles).
+
+Co-Authored-By: Claude Haiku 4.5 <noreply@anthropic.com>

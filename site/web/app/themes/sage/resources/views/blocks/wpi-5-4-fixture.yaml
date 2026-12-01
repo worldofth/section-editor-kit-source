@@ -1,0 +1,53 @@
+label: WPI-5-4 Relational Fields Fixture
+handle: wpi-5-4-fixture
+templatePath: blocks.kitchen-sink
+category: examples
+description: Fixture block exposing all five relational field types for wpi-5-4 browser validation.
+
+fields:
+  - label: Heading
+    handle: heading
+    type: text
+    description: Section heading
+
+  - label: Related Post
+    handle: relatedPost
+    type: post-object
+    description: Post-object field — exercises usePostSearch hook
+    options:
+      post_type:
+        - posts
+        - pages
+      placeholder: Search posts or pages...
+
+  - label: Category
+    handle: category
+    type: taxonomy
+    description: Taxonomy field — exercises useTermSearch hook (category, hierarchical)
+    options:
+      taxonomy: category
+      placeholder: Search categories...
+
+  - label: Related User
+    handle: relatedUser
+    type: user
+    description: User field — exercises useUserSearch hook (list_users capability)
+    options:
+      placeholder: Search users...
+
+  - label: Navigation Menu
+    handle: navMenu
+    type: menu
+    description: Menu field — exercises useMenuList hook (fetch on mount)
+    options:
+      placeholder: Select a menu...
+
+  - label: Call To Action Link
+    handle: ctaLink
+    type: link
+    description: Link field — exercises usePostSearch with postType=page (page sub-search)
+    options:
+      types:
+        - url
+        - page
+        - anchor

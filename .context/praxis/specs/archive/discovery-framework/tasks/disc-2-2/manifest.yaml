@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/skill-implementation.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapted from skill-implementation.md for YAML/markdown content authoring — same disciplines as disc-2-1 (spec-assumption-verification as layer 1, three-layered-portability-discipline as layer 1, acceptance-criteria + two-pass-acceptance-audit for enumerable contract). Adds a Predecessor Output section naming disc-2-1's file layout so this task mirrors shape rather than inventing — the prompt directs the generator to read disc-2-1's latest generator-result handoff at runtime and ls the Category 1 output."
+    - "Evaluator uses prompt-markdown-only.md — same six-phase shape as disc-2-1 (Structural, Pattern-Parity, Portability Grep, Source-Citation Spot-Check, Two-Pass Acceptance Audit, Qualitative). Pattern-Parity phase includes a cross-category schema-consistency check: this task's index.yaml shape and question-detail section-headings must match disc-2-1's output."
+    - "Static context file generator/category-2-specification.md encodes per-framework coverage maps for dunford-positioning (five components), three-word-brief (two lenses), and jobs-to-be-done (three lenses), plus primary source citations to pursue (Dunford's 'Obviously Awesome'; Luntz / Luhn on naming; Christensen + Moesta on JTBD). Also notes the three-word-brief-vs-three-word-brief-voice distinction flagged in the plan and instructs the generator to author three-word-brief here with positioning-scoped coverage — the voice variant (three-word-brief-voice) is deferred to disc-2-4's human-review gate."
+    - "Static context file generator/context-references.md lists runtime reads: spec, plan, research artefact, praxis pattern sources, four prescribed lesson files, handoff templates. Following the phase-1 review recommendation, handoff template paths are explicit in the runtime-reads list."

@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/skill-implementation.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Adapted skill-implementation generator for an orchestrator-shaped skill: the route is a state-inspection dashboard (review-progress family) wrapped in discovery's eight-H2 idiom established by Phases 4–7. Pattern composes praxis review-progress (state inspection, dashboard surface) with the discovery sibling shape (eight H2s, Phase-Gated flow, three-element contract, Pre-init refusal)."
+    - "Three-element contract substituted for the synthesis-style contract used in disc-7-1: Element 1 — State Aggregation, Element 2 — Five Decision Options (the orchestrator's enumerable contract), Element 3 — Recommend-Don't-Dispatch (the load-bearing semantic that distinguishes the orchestrator from a router). The five options are an enumerable contract for the two-pass acceptance audit."
+    - "Phase-Gated Orchestration Flow substituted for Phase-Gated Synthesis Flow: three phases (Subject identify, Aggregate state, Surface options) with explicit user-approval gate sentences between phases. The Phase 3 gate reads 'wait for user choice' rather than 'wait for user approval to write' because the orchestrator does not write — the gate hands off to a sibling skill the user invokes explicitly."
+    - "Adapted markdown-only evaluator with five task-specific Phase Q checks: enumerable five-decision-option contract (count exactly 5; per-option trigger condition + recommended skill named); Recommend-Don't-Dispatch language present (anti-pattern grep for 'invoke', 'dispatch', 'auto-run' against subordinate skills); state-aggregation completeness (sessions globbed, syntheses listed, foundation presence checked, framework registry read); per-option surfacing notes section-specific (not boilerplate); routes.md trigger-phrase alignment grep."
+    - "Documentation template defaulted to standard.md (orchestrator authoring is well-described in the prompt with no design-latitude departures expected); the deviation variant is the documentation agent's own choice if the generator's handoff actually reports a deviation."

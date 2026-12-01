@@ -1,0 +1,198 @@
+spec: review-fix-and-lessons
+created: 2026-03-16T00:00:00Z
+current_phase: 5
+
+meta:
+  total_tasks: 12
+  phases:
+    - phase: 1
+      title: Data Model & Templates
+    - phase: 2
+      title: Lesson Prescription Pipeline
+    - phase: 3
+      title: Coding & Documentation Agents
+    - phase: 4
+      title: Review-Agent Lesson Analysis
+    - phase: 5
+      title: Review-Fix Skill
+    - phase: 6
+      title: Compact-Lessons Update
+  rules:
+    - This is a praxis framework update — all changes are to markdown skill/agent files and YAML templates, no application code
+    - When modifying existing files, preserve all unrelated content exactly as-is
+    - When adding fields to data models, ensure the template, skill definition, and YAML example all stay in sync
+    - The review-fix skill MUST use conversational pattern (orchestration in skill, agents as first-level Task calls)
+    - When removing capabilities from review-agent (Phase 5), ensure the review skill entry point is updated to match
+  deviation_tracking:
+    expected_per_10_tasks: 2
+    current_count: 0
+    tasks_with_deviations: []
+
+tasks:
+  - id: rfl-1-1
+    title: Add lessons field to task templates and create-tasks skill
+    phase: 1
+    status: passed
+    complexity: 30min
+    dependencies: []
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: rfl-1-2
+    title: Add lessons_applied to progress session template and format
+    phase: 1
+    status: passed
+    complexity: 30min
+    dependencies: []
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: rfl-2-1
+    title: Update create-plan to suggest lessons per phase
+    phase: 2
+    status: passed
+    complexity: 30min
+    dependencies: [rfl-1-1]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: rfl-2-2
+    title: Update create-tasks to assign lesson IDs from plan
+    phase: 2
+    status: passed
+    complexity: 30min
+    dependencies: [rfl-1-1]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: rfl-2-3
+    title: Update work-next to include full lesson detail in brief for prescribed lessons
+    phase: 2
+    status: passed
+    complexity: 1hr
+    dependencies: [rfl-1-1]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: rfl-3-1
+    title: Update coding-agent to self-report lesson application
+    phase: 3
+    status: passed
+    complexity: 30min
+    dependencies: [rfl-2-3]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: rfl-3-2
+    title: Update documentation-agent to record lesson usage
+    phase: 3
+    status: passed
+    complexity: 30min
+    dependencies: [rfl-1-2, rfl-3-1]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: rfl-3-fix-1
+    title: Add lesson data passthrough to work-next documentation agent handoff
+    phase: 3
+    status: passed
+    complexity: 30min
+    dependencies: [rfl-3-2]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: rfl-4-1
+    title: Add lesson analysis to review-agent
+    phase: 4
+    status: passed
+    complexity: 1hr
+    dependencies: [rfl-3-2, rfl-3-fix-1]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: rfl-5-1
+    title: Create review-fix SKILL.md
+    phase: 5
+    status: passed
+    complexity: 2hr
+    dependencies: [rfl-4-1]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: rfl-5-2
+    title: Update review-agent and review skill to remove moved capabilities
+    phase: 5
+    status: passed
+    complexity: 30min
+    dependencies: [rfl-5-1]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: rfl-6-1
+    title: Update compact-lessons to read usage data from progress indexes
+    phase: 6
+    status: passed
+    complexity: 30min
+    dependencies: [rfl-5-2]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []

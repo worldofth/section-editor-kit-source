@@ -1,0 +1,33 @@
+task_id: e2e-7.5-5
+title: "Investigate [SectionEditor] Container 0: Missing required elements warning — diagnose source call site and either fix root cause or document workaround + Phase 8 follow-up; do NOT silently guard"
+phase: 7.5
+
+pipeline:
+  - step: generator
+    prompt: generator/prompt.md
+    model: sonnet
+    context:
+      - generator/m2-finding-and-investigation-runbook.md
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    prompt: evaluator/prompt.md
+    model: sonnet
+    dynamic:
+      handoffs: from:generator
+    handoff: handoffs/evaluator-result.md
+
+  - step: documentation
+    prompt: documentation/prompt.md
+    model: haiku
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

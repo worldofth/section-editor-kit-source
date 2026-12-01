@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md for the two-task save-time-sanitizer phase; the three-section spine (Code Findings / Lesson Recommendations / Template Catalogue Recommendations) is preserved verbatim and the four pre-spine headers are kept. This is the spec's MANDATORY Phase 2 reality-test review (spec Review Triggers) — the review prompt foregrounds re-verifying the CF7 + admin-rich-HTML + Contributor-script triad together."
+    - "TWO phase-specific appendices layered after Section 3 and before the Recommendation, under a single '## Phase 2-Specific Analyses' header (canonical appendix pattern, Phase-4 worked-example shape): (1) Save-Time Sanitizer Boundary Audit — the four-callsite coverage matrix (sanitizer wired? unfiltered_html gate present + correct direction? config resolved or documented fallback?) plus the reality-test evidence table (CF7 renders / admin rich HTML preserved / Contributor script neutralized top+nested), each row citing the PHPUnit method or browser checkpoint that pins it; (2) Trust-Model Note — unlike Phase 1 (which raised a capability), this phase INTRODUCES a save-time security boundary and DELIBERATELY leaves the render-time sek_text pass-through untouched; the note verifies that boundary-placement decision (save-time not render-time) and that helpers.php is byte-unchanged."
+    - "review-fix.md adaptation is minimal — the template is already generic; the human-decision handoff carries the scope so review-fix honours the recorded decisions rather than re-asking. Phase-2 likely fix shapes noted (missed callsite, gate-direction error, missing nested-depth test, an A1 fallback that should have resolved config)."
+    - "documentation uses templates/documentation/review.md (review-task context contract: review_handoff / human_decision_handoff / review_fix_handoff / task_status_intent). This review passing is the Phase 2 boundary: it advances current_phase to 2 and recomputes next_task."
+    - "Models mirror rsh-1-review: review=opus, human-decision=(no model, runs in main thread), review-fix=opus, documentation=haiku. Matches the task's default_model=opus."

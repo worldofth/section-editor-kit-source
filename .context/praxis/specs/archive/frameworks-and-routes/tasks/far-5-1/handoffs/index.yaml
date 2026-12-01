@@ -1,0 +1,12 @@
+entries:
+  - step: evaluator
+    file: evaluator-result-1.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-04-22T00:00:00Z
+
+  - step: documentation
+    file: documentation-result-1.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-04-22T04:00:00Z

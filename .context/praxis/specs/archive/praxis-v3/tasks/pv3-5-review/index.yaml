@@ -1,0 +1,31 @@
+task_id: pv3-5-review
+title: "Phase 5 review — Skills"
+phase: 5
+
+pipeline:
+  - step: review
+    prompt: review/prompt.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/review-result.md
+
+  - step: human-decision
+    prompt: review/human-decision.md
+    dynamic:
+      handoffs: from:review
+    handoff: handoffs/human-decision-result.md
+
+  - step: review-fix
+    prompt: review-fix/prompt.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+      handoffs: from:review
+    handoff: handoffs/review-fix-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

@@ -1,0 +1,10 @@
+task_id: cef-7-9
+pipeline_base: base/standard-pipeline.yaml
+templates:
+  generator: generator/react-component.md
+  evaluator: evaluator/prompt.md
+  documentation: documentation/standard.md
+customisations:
+  - Generator: adapted react-component.md. Focus on React memoisation and reference stability — the oembed preview re-renders on every unrelated field change, indicating either a missing React.memo on the render component, an unstable prop reference (recreated object/function on every parent render), or a broken dependency array in a useMemo/useEffect. Generator must profile via react-devtools Profiler before implementing, to confirm the re-render source.
+  - Evaluator: full TS suite + browser. Qualitative review focused on identifying whether the fix is targeted (memoising the actual unstable reference) vs a blanket React.memo that masks but doesn't solve the underlying prop instability.
+  - Documentation: standard variant. Scope is bounded — OembedField (or its preview wrapper) is the likely single file.

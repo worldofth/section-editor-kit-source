@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/skill-implementation.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Evaluator uses markdown-only variant — validations array is empty; deliverable is an in-place rewrite of a single SKILL.md markdown file."
+    - "Evaluator Phase Po is skipped with documented rationale — deliverable is praxis-framework content authored AT this project FOR this project's discovery framework workflow."
+    - "Evaluator Phase S extended with discovery-framework-v2-Phase-2-specific structural sub-checks: frontmatter unchanged (name: discovery; model: sonnet); new H2 spine (Lazy-Walk Suggestion Flow replaces Phase-Gated Orchestration Flow; Per-Option Surfacing Notes section deleted); the Three-Element Contract is reshaped (Lazy-Walk Suggestion Priority / Acceptance and Deviation Handling / Between-Framework Handoff); registry-shape validator present with refuse-on-malformed semantics; no acknowledge-gate between state summary and suggestion; no five-option menu prose; no question-ledger / skip-log / skipped-frameworks / Skip-with-Reason content; dispatch target updated from the four deleted category SKILLs to `discovery-framework`."
+    - "Evaluator Phase P (Pattern-Parity) compares H2 spine against both the v1 orchestrator (pre-rewrite shape) and the praxis `work-next` analogue at `.frameworks/praxis/routes/work-next/SKILL.md` (the load-once-then-suggest-then-dispatch reference)."
+    - "Generator prompt embeds two prescribed lessons inline — `conversational-vs-autonomous` (no subagent dispatch; main-thread orchestration) and `deterministic-dispatch-vs-dynamic-execution` (the slash-command surface at `.claude/skills/discovery.md` is untouched; only route-execution logic in the SKILL changes)."
+    - "generator/context-references.md provides the static reading list (the v1 orchestrator under rewrite; the new discovery-framework SKILL from df2-1-1; the praxis `work-next` analogue; an existing v1-format artefact for the content-surface extraction reference shape; ikigai framework definition; communication-style)."

@@ -1,0 +1,22 @@
+---
+// F3 dark variant  -  prose card on a warm-dark surface. The value-preserved
+// payoff form: a brand-anchor card carrying an eyebrow, a heading, a body
+// paragraph, and an optional link. Cousin of the light F3 ProseBand - same prose
+// register, different surface. The payoff content is shared across home (short)
+// and how-it-works (fuller), so per-instance copy is projected via named slots
+// (`eyebrow`, `heading`, `body`, optional `link`) while the dark chrome and the
+// on-dark colour treatment are baked.
+//
+// The card's page-level placement (its section wrapper and rhythm) stays on the
+// instance. Static subset: plain class, real <slot>, no className / class:list /
+// {expr} / client:*. Tokens resolve through the importing page's global.css.
+//
+// Lifted from playground/src/components/sections/ProseCardDark.astro verbatim -
+// same markup, classes, and slots (ms-2-2).
+---
+<div class="rounded-[4px] bg-[var(--sek-color-brand-anchor)] px-10 py-16 shadow-md">
+  <p class="text-[length:var(--sek-font-size-sm)] font-semibold uppercase tracking-[0.18em] text-[color:var(--sek-color-outline-variant)]"><slot name="eyebrow" /></p>
+  <h2 class="mt-4 max-w-2xl font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-2xl)] font-semibold tracking-tight text-[color:var(--sek-color-surface)]"><slot name="heading" /></h2>
+  <p class="mt-6 max-w-3xl text-[length:var(--sek-font-size-md)] leading-relaxed text-[color:var(--sek-color-outline-variant)]"><slot name="body" /></p>
+  <slot name="link" />
+</div>

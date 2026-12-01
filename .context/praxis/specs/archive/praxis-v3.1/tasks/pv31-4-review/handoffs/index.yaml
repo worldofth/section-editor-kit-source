@@ -1,0 +1,9 @@
+entries:
+  - step: review
+    file: review-result.md
+    status: complete
+    timestamp: 2026-04-03T12:42:00Z
+  - step: review-fix
+    file: review-fix-result.md
+    status: complete
+    timestamp: 2026-04-03T12:50:00Z

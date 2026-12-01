@@ -1,0 +1,58 @@
+task_id: e2e-7.6-1
+created: 2026-05-09T22:00:00Z
+
+base_pipeline_template: standard-pipeline.yaml
+
+generator_template: skill-implementation.md
+evaluator_template: prompt-markdown-only.md
+documentation_template: standard.md
+
+template_approach: adapting
+
+customisations:
+  - section: generator
+    notes: |
+      Adapted skill-implementation.md as the closest fit (deliverable is praxis-infrastructure
+      under .frameworks/praxis/templates/). Stripped its YAML/skill-frontmatter sections;
+      substituted task-specific guidance for the audit-procedure surgery + 5-site grep sweep.
+      Added a Predecessor Output equivalent: the static-context briefing
+      (generator/c3-c4-context.md) carries the verbatim C4 finding from
+      regression-test-evidence-rerun.md and the 5-site sweep results from
+      review-fix-result-1.md, so the generator works with reality rather than re-reading
+      the full Phase 7.5 handoff chain.
+
+  - section: evaluator
+    notes: |
+      Adapted prompt-markdown-only.md (validations: [], no compile/test/build).
+      Phase Po (Portability Grep) is the load-bearing acceptance check — it must return
+      zero matches in the 5 listed sites. Phase P (Pattern-Parity) verifies the
+      --output test-results/{name} shape is consistent across sites. Phase C
+      (Scope-Containment) hard-fails if any forbidden modification is present
+      (src/, tests/, .frameworks/praxis/, spec.md, project-plan.md).
+
+  - section: documentation
+    notes: |
+      Standard documentation flow. Notes the Preconditions section + bundle-rebuild step
+      closing C4, and the 5-site sweep clearing the orphan --output anti-pattern.
+      next_task is updated to e2e-7.6-2 (sequential intent — Phase 7.6 runs serially per
+      project memory).
+
+context_files:
+  - generator/c3-c4-context.md
+
+predecessor_tasks: []
+
+scope_boundaries:
+  - "MUST NOT modify source code under src/"
+  - "MUST NOT modify test specs under tests/"
+  - "MUST NOT modify fixtures under tests/e2e/fixtures/"
+  - "MUST NOT modify any spec.md, project-plan.md, or other authoring artifact under .context/praxis/specs/"
+  - "MUST NOT modify files under .frameworks/praxis/ (sweep verifies but does not edit)"
+  - "MAY modify only .context/praxis/templates/generator/playwright-deliberate-regression-audit.md, .context/praxis/templates/evaluator/prompt.md, .context/praxis/templates/composition-diagram.md"
+
+acceptance_criteria:
+  - "playwright-deliberate-regression-audit.md has a ## Preconditions section naming bundle-build as load-bearing for TypeScript-layer regressions"
+  - "Four-Step Procedure includes a bundle-rebuild step (literal `npm run build:free && npm run build:premium`) between Step 2 (Edit) and Step 3 (Dispatch), conditional on TypeScript-layer regressions"
+  - "All 8 occurrences of --output test-results-{name} (1 in audit-procedure + 4 in evaluator/prompt + 3 in composition-diagram) converted to --output test-results/{name}"
+  - "rg -n \"--output[ =]test-results-\" .context/praxis/templates/ .frameworks/praxis/ returns zero matches"
+  - "No source code, spec, or fixture files modified — strictly templates"

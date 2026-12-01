@@ -1,0 +1,306 @@
+spec: sek-brand-application
+total_sessions: 36
+last_session: 36
+
+# Example session entry:
+#   - number: 1
+#     timestamp: 2026-01-01T00:00:00Z
+#     task_id: sba-1-1
+#     task_title: "Task title"
+#     status: passed
+#     type: standard  # Valid types: standard, deviation, retry, review-fix
+#     file: session-001.md
+#     lessons_applied: [lesson-id-1]
+
+sessions:
+  - number: 1
+    timestamp: 2026-07-09T00:00:00Z
+    task_id: sba-1-1
+    task_title: "Author the rename ledger (target-name mapping table, live-grep verified)"
+    status: passed
+    type: standard
+    file: session-001.md
+    lessons_applied: [spec-assumption-verification]
+  - number: 2
+    timestamp: 2026-07-09T00:00:00Z
+    task_id: sba-1-review
+    task_title: "Review-fix: remediate Phase 1 review H1/M1/L1 on the rename ledger (16 rows added, lesson + templates)"
+    status: passed
+    type: review-fix
+    file: session-002.md
+    lessons_applied: [enumerate-then-reconcile-for-completeness-contracts, spec-assumption-verification]
+  - number: 3
+    timestamp: 2026-07-09T00:00:00Z
+    task_id: sba-1-review
+    task_title: "Review-fix (iter 2): disposition the re-review-2 residual M1 tail (5 rows added: 3 approved + 2 same-class from full enumeration)"
+    status: passed
+    type: review-fix
+    file: session-003.md
+    lessons_applied: [enumerate-then-reconcile-for-completeness-contracts, spec-assumption-verification]
+  - number: 4
+    timestamp: 2026-07-09T00:00:00Z
+    task_id: sba-1-review
+    task_title: "Documentation: Phase 1 review complete (APPROVE after 3 iterations; 122-row ledger authorised for Phase 2)"
+    status: passed
+    type: review
+    file: session-004.md
+    lessons_applied: [enumerate-then-reconcile-for-completeness-contracts]
+  - number: 5
+    timestamp: 2026-07-10T00:00:00Z
+    task_id: sba-2-1
+    task_title: "Documentation: Runtime identity rename (iter 3 pass, 91 ledger rows, 233 files, phases 1-3 green)"
+    status: passed
+    type: deviation
+    file: session-005.md
+    lessons_applied: [refactors-replace, wp-cross-plugin-hook-contract, cross-source-schema-parity, schema-generation-invariant, test-failures-never-out-of-scope]
+  - number: 6
+    timestamp: 2026-07-10T00:00:00Z
+    task_id: sba-2-2
+    task_title: "Documentation: Infrastructure rename + fresh sites (iter 3 pass, 30 ledger rows, docker/domains/env-vars/Playwright, TLS-ignore authorized)"
+    status: passed
+    type: deviation
+    file: session-006.md
+    lessons_applied: [refactors-replace, docker-runner-env-var-propagation-is-three-layers, host-vs-container-path-discipline, docker-exec-container-name-hardcoding-coupling, test-failures-never-out-of-scope, out-of-scope-validation, handoff-runtime-read]
+  - number: 7
+    timestamp: 2026-07-10T00:00:00Z
+    task_id: sba-2-3
+    task_title: "Documentation: Docs prose sweep and zero-grep closure (iter 1 pass, 126 ledger rows all done, phase 2 complete)"
+    status: passed
+    type: standard
+    file: session-007.md
+    lessons_applied: [cross-source-schema-parity, sweep-table-in-handoff, enumerate-then-reconcile-for-completeness-contracts, handoff-runtime-read]
+  - number: 8
+    timestamp: 2026-07-10T00:00:00Z
+    task_id: sba-2-review
+    task_title: "Review-fix: remediate Phase 2 review M1/L1/L2/L3 (deviation roster + budget-count note + duplicate Playwright projects + dead .vscode schema path); lesson bump + 3 template recs"
+    status: passed
+    type: review-fix
+    file: session-008.md
+    lessons_applied: [enumerate-then-reconcile-for-completeness-contracts, refactors-replace]
+  - number: 9
+    timestamp: 2026-07-10T00:00:00Z
+    task_id: sba-2-review
+    task_title: "Documentation: Phase 2 review complete (APPROVE clean, all findings remediated, Phase 3 unblocked)"
+    status: passed
+    type: review
+    file: session-009.md
+    lessons_applied: [enumerate-then-reconcile-for-completeness-contracts]
+  - number: 10
+    timestamp: 2026-07-10T00:00:00Z
+    task_id: sba-3-1
+    task_title: "React editor strings stores: src/strings/ editor-core + fields modules, validation-message layer refactor, byte-identical strings, tests in lockstep"
+    status: passed
+    type: standard
+    file: session-010.md
+    lessons_applied: [refactors-replace, test-failures-never-out-of-scope, handoff-runtime-read, enumerate-then-reconcile-for-completeness-contracts]
+  - number: 11
+    timestamp: 2026-07-10T00:00:00Z
+    task_id: sba-3-2
+    task_title: "Admin-app strings stores: per-bundle modules for mass-migration, global-sections-list, section-usage-list, sections-list"
+    status: passed
+    type: standard
+    file: session-011.md
+    lessons_applied: [refactors-replace, cross-category-schema-parity-via-predecessor-read, test-failures-never-out-of-scope, handoff-runtime-read, enumerate-then-reconcile-for-completeness-contracts, out-of-scope-validation, agent-git-discipline]
+  - number: 12
+    timestamp: 2026-07-10T00:00:00Z
+    task_id: sba-3-3
+    task_title: "PHP strings consolidation (both plugins, consistent text domains) and CLI strings module"
+    status: passed
+    type: standard
+    file: session-012.md
+    lessons_applied: [refactors-replace, cross-category-schema-parity-via-predecessor-read, enumerate-then-reconcile-for-completeness-contracts, handoff-runtime-read, test-failures-never-out-of-scope, agent-git-discipline, out-of-scope-validation]
+  - number: 13
+    timestamp: 2026-07-10T00:00:00Z
+    task_id: sba-3-review
+    task_title: "Documentation: Phase 3 review passed (review-fix applied H1/M1 fixes + lesson/template updates), Phase 3 clean"
+    status: passed
+    type: review-fix
+    file: session-013.md
+    lessons_applied: [cross-category-schema-parity-via-predecessor-read, refactors-replace]
+  - number: 14
+    timestamp: 2026-07-11T00:00:00Z
+    task_id: sba-4-1
+    task_title: "Documentation: Token pipeline passed (iter 2), maker sign-off approved as-is (24/32 hexes changed, all 20/20 pairings green, A8 confirmed)"
+    status: passed
+    type: deviation
+    file: session-014.md
+    lessons_applied: [schema-generation-invariant]
+  - number: 15
+    timestamp: 2026-07-11T00:00:00Z
+    task_id: sba-4-review
+    task_title: "Review-fix: Phase 4 token pipeline — three Low fixes (L1 sign-off prose, L2 freshness-test exit-code split, L3 MCU upgrade marker), schema-generation-invariant 2->3, T1/T2/T3 catalogue edits; no token value changed"
+    status: passed
+    type: review-fix
+    file: session-015.md
+    lessons_applied: [schema-generation-invariant]
+  - number: 16
+    timestamp: 2026-07-11T00:00:00Z
+    task_id: sba-4-review
+    task_title: "Documentation: Phase 4 review passed (APPROVE), three Low findings all remediated, Phase 4 unblocked for Phase 5"
+    status: passed
+    type: review
+    file: session-016.md
+    lessons_applied: []
+  - number: 17
+    timestamp: 2026-07-12T00:00:00Z
+    task_id: sba-5-1
+    task_title: "Documentation: Theme foundation (iter 1 pass), slot-mapping table contract, cream field, dark-mode strip, 15px body, font-enqueue, A3 refined, A2 pending"
+    status: passed
+    type: deviation
+    file: session-017.md
+    lessons_applied: [refactors-replace, portal-container-radix, bundle-rebuild-precondition-for-typescript-regressions, live-user-reproductions-belong-to-agent-browser-not-playwright, test-failures-never-out-of-scope, schema-generation-invariant]
+  - number: 18
+    timestamp: 2026-07-12T00:00:00Z
+    task_id: sba-5-2
+    task_title: "Documentation: Component remap (iter 2 pass), cleanup-list audit trail, one-primary fix, destructive discipline + toast reachability, A2/A7 partial evidence"
+    status: passed
+    type: deviation
+    file: session-018.md
+    lessons_applied: [handoff-runtime-read, refactors-replace, bundle-rebuild-precondition-for-typescript-regressions, portal-container-radix, test-failures-never-out-of-scope, enumerate-then-reconcile-for-completeness-contracts]
+  - number: 19
+    timestamp: 2026-07-12T00:00:00Z
+    task_id: sba-5-3
+    task_title: "Documentation: Motion ladder (iter 1 pass), workhorse ease-out, reduced-motion floor, arrival stagger, A2 partial evidence"
+    status: passed
+    type: deviation
+    file: session-019.md
+    lessons_applied: [handoff-runtime-read, refactors-replace, test-failures-never-out-of-scope, bundle-rebuild-precondition-for-typescript-regressions, schema-generation-invariant]
+  - number: 20
+    timestamp: 2026-07-12T00:00:00Z
+    task_id: sba-5-4
+    task_title: "Documentation: Field-edge treatment (iter 1 pass), CSS-only padding+border via ancestor-selector scoping, four-principles audit clean, A2 Confirmed"
+    status: passed
+    type: standard
+    file: session-020.md
+    lessons_applied: [bundle-rebuild-precondition-for-typescript-regressions, live-user-reproductions-belong-to-agent-browser-not-playwright, handoff-runtime-read, test-failures-never-out-of-scope]
+  - number: 21
+    timestamp: 2026-07-12T00:00:00Z
+    task_id: sba-5-review
+    task_title: "Documentation: Phase 5 review passed (APPROVE), human rejects theme aesthetically and halts spec for frontend-exploration framework"
+    status: passed
+    type: review
+    file: session-021.md
+    lessons_applied: []
+  - number: 22
+    timestamp: 2026-07-13T00:00:00Z
+    task_id: sba-6-1
+    task_title: "Admin-island tokenisation (iter 1 pass), hardcoded WP-palette hexes to tokens, .sek-admin scope, A4 confirmed"
+    status: passed
+    type: deviation
+    file: session-022.md
+    lessons_applied: [handoff-runtime-read, refactors-replace, bundle-rebuild-precondition-for-typescript-regressions, portal-container-radix, test-failures-never-out-of-scope]
+  - number: 23
+    timestamp: 2026-07-13T00:00:00Z
+    task_id: sba-6-2
+    task_title: "PHP admin chrome (iter 1 pass), Bitter 500 titles, fonts gated to SEK screens, functional-register touch, A3 confirmed"
+    status: passed
+    type: deviation
+    file: session-023.md
+    lessons_applied: [handoff-runtime-read, test-failures-never-out-of-scope]
+  - number: 24
+    timestamp: 2026-07-13T00:00:00Z
+    task_id: sba-6-review
+    task_title: "Review-fix Phase 6: L1 pageTitle echo-site escaping alignment (pro AdminPages.php); 3 lesson changes (new negative-enqueue-assertion-discipline + 2 sharpenings) + 2 template changes (react-island retheme-inversion note, evaluator browser-preconditions) applied inline; make test green"
+    status: passed
+    type: review-fix
+    file: session-024.md
+    lessons_applied: [negative-enqueue-assertion-discipline, bundle-rebuild-precondition-for-typescript-regressions, portal-container-radix]
+  - number: 25
+    timestamp: 2026-07-13T00:00:00Z
+    task_id: sba-6-review
+    task_title: "Documentation: Phase 6 review passed (APPROVE), all findings remediated, assumption log A3/A4 confirmed, A7 accruing evidence, Phase 6 complete and unblocked for Phase 7"
+    status: passed
+    type: review
+    file: session-025.md
+    lessons_applied: []
+  - number: 26
+    timestamp: 2026-07-14T00:00:00Z
+    task_id: sba-7-1
+    task_title: "Documentation: Voice violation closure (iter 1 pass), sweep table all four families closed, 4 deviations discovered/resolved (collision, discovered survivor, test disambiguation, doc-comment accuracy)"
+    status: passed
+    type: deviation
+    file: session-026.md
+    lessons_applied: [sweep-table-in-handoff, handoff-runtime-read, test-failures-never-out-of-scope, enumerate-then-reconcile-for-completeness-contracts, refactors-replace, out-of-scope-validation]
+  - number: 27
+    timestamp: 2026-07-14T00:00:00Z
+    task_id: sba-7-2
+    task_title: "Documentation: Voice rewrite failure (3 iterations), recurring completeness-sweep gaps, enumerate-then-reconcile insufficient due to category-level blanket exclusions, voice-register inconsistency created by iter-3 fix"
+    status: failed
+    type: deviation
+    file: session-027.md
+    lessons_applied: [enumerate-then-reconcile-for-completeness-contracts, handoff-runtime-read, test-failures-never-out-of-scope, sweep-table-in-handoff]
+  - number: 28
+    timestamp: 2026-07-14T00:00:00Z
+    task_id: sba-7-2
+    task_title: "Documentation: Voice rewrite recovery (iteration 4 pass), both findings closed via full blanket-exclusion re-audit, 164/164 keys independently verified, Phase 7 unblocked"
+    status: passed
+    type: deviation
+    file: session-028.md
+    lessons_applied: [handoff-runtime-read, enumerate-then-reconcile-for-completeness-contracts, test-failures-never-out-of-scope]
+  - number: 29
+    timestamp: 2026-07-14T00:00:00Z
+    task_id: sba-7-review
+    task_title: "Review-fix: Phase 7 voice pass — H1/H2 stale e2e assertions (add-section locator + migration toast), M1 AVL-audit correction, new lesson + 3 template updates; both Playwright projects green"
+    status: passed
+    type: review-fix
+    file: session-029.md
+    lessons_applied: [test-failures-never-out-of-scope, string-rename-breaks-value-asserting-e2e-specs, review-fix-all-scope]
+  - number: 30
+    timestamp: 2026-07-14T00:00:00Z
+    task_id: sba-7-review
+    task_title: "Documentation: Phase 7 review passed (REQUEST_CHANGES → review-fix → re-review complete), all findings remediated, assumption log A1–A5/A8 Confirmed, A6/A7 Pending for Phase 8, Phase 7 complete and unblocked for Phase 8"
+    status: passed
+    type: review
+    file: session-030.md
+    lessons_applied: []
+  - number: 31
+    timestamp: 2026-07-14T00:00:00Z
+    task_id: sba-8-1
+    task_title: "Documentation: Phase 8 live-render brand review (iter 2 pass), four verdicts (A6 Confirmed, A7 Challenged, field-edge arena documented, one-primary audit clean), four write-backs applied, brand files hardened, Phase 8 complete"
+    status: passed
+    type: standard
+    file: session-031.md
+    lessons_applied: [browser-crash-fallback-via-analysis, live-user-reproductions-belong-to-agent-browser-not-playwright, handoff-runtime-read, out-of-scope-validation, test-failures-never-out-of-scope]
+  - number: 32
+    timestamp: 2026-07-14T00:00:00Z
+    task_id: sba-8-2
+    task_title: "Documentation: Phase 8 closure audit (iter 1 pass), all 14 gates green, zero-grep sweep dry, A1–A8 terminal states re-affirmed, spec closure-ready for sba-final"
+    status: passed
+    type: standard
+    file: session-032.md
+    lessons_applied: []
+  - number: 33
+    timestamp: 2026-07-14T00:00:00Z
+    task_id: sba-8-review
+    task_title: "Review-fix Phase 8: M1 amber retone (FieldRenderer.tsx:382 Tailwind amber → SEK muted idiom) + all Lows L1–L4; A7 relabelled Challenged→Refined; downstream records (AVL, brand files, brand-verification, closure-audit, session-020/031) reconciled to post-fix reality; new weight-2 lesson + 2 template changes; type-check/lint/test/build green"
+    status: passed
+    type: review-fix
+    file: session-033.md
+    lessons_applied: [review-fix-all-scope, test-failures-never-out-of-scope, refactors-replace]
+
+  - number: 34
+    timestamp: 2026-07-14T23:59:00Z
+    task_id: sba-8-review
+    task_title: "Documentation: Phase 8 review complete (APPROVE after review-fix), all findings remediated, assumption log A1–A8 terminal, Phase 8 clean, spec closure-ready for sba-review-full"
+    status: passed
+    type: review
+    file: session-034.md
+    lessons_applied: []
+
+  - number: 35
+    timestamp: 2026-07-15T00:00:00Z
+    task_id: sba-review-full
+    task_title: "Documentation: Full-spec closure review passed (REQUEST_CHANGES remediated), H1 rescission form + M1/M2/L1 fixes applied, lesson + 3 template changes, spec closure-ready for sba-final"
+    status: passed
+    type: review-fix
+    file: session-035.md
+    lessons_applied: [spec-trajectory-decisions-in-spec-durable-records]
+
+  - number: 36
+    timestamp: 2026-07-15T12:00:00Z
+    task_id: sba-final
+    task_title: "Documentation: Spec completion, move from active to completed, record eight-phase summary and closure disposition"
+    status: passed
+    type: standard
+    file: session-036.md
+    lessons_applied: []

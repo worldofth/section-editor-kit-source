@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/coordinated-fix.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator prompt adapted from coordinated-fix.md: sweep-table discipline and third-level-fix provisions retained; Save-surface / React-Blade stored-shape / build-step-before-browser sections stripped as non-applicable; substituted with route-migration sections (scope enumeration, path-family rewrite rules, per-route sweep-table contract, work-next parallel-worktrees preservation, mermaid-diagram self-references, slash-syntax-prose no-rewrite rule)."
+    - "Evaluator prompt heavy adaptation of evaluator/prompt.md: Phase 1 mechanical checks stripped (no TS/PHP/lint/test/build); Phase 2 browser stripped; six-phase migration-sweep structure replaces qualitative-review phase (structural verification, stale-path grep sweep with --pcre2 baked in, per-route spot-check rewrite correctness, .claude/skills/ source preservation, sweep-table audit, qualitative review). Phase 1 review L3 addressed by baking --pcre2 into the sample rg command."
+    - "Two static context files authored for the generator: generator/route-manifest.md (authoritative 13-route inventory with ref counts and path-family rules) and generator/gotchas.md (non-mechanical rules: slash-syntax prose disposition, work-next parallel-worktrees preservation, mermaid-diagram/generate-diagram self-references, argument-hint frontmatter preservation, Phase 1 review M1 avoidance — per-file enumeration is authoritative)."
+    - "Documentation prompt is documentation/standard.md with spec-specific context fields; the documentation agent autonomously switches to the deviation format if the generator handoff reports one."
+    - "Validations array empty: task produces markdown only, path-sweep discipline lives inside the evaluator's migration-sweep phases — no commands.json named validation applies."

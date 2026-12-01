@@ -1,0 +1,618 @@
+{
+  "spec": "undo-redo",
+  "created": "2026-03-05T00:00:00Z",
+  "meta": {
+    "spec_path": ".claude/specs/undo-redo",
+    "total_tasks": 23,
+    "completed_tasks": 0,
+    "phases": [
+      {
+        "phase": 1,
+        "title": "Data Model Foundation"
+      },
+      {
+        "phase": 2,
+        "title": "Compound Field Refactor"
+      },
+      {
+        "phase": 2.5,
+        "title": "Null Normalization"
+      },
+      {
+        "phase": 3,
+        "title": "PHP Template Updates"
+      },
+      {
+        "phase": 4,
+        "title": "Patch Infrastructure"
+      },
+      {
+        "phase": 5,
+        "title": "Undo/Redo Operations"
+      },
+      {
+        "phase": 6,
+        "title": "UI and Keyboard Shortcuts"
+      },
+      {
+        "phase": 7,
+        "title": "Integration Testing and Polish"
+      }
+    ],
+    "rules": [
+      "Avoid deleting or editing tests without understanding their purpose and impact",
+      "Do not mark passes: true without actually running validation",
+      "Update status immediately after completing task",
+      "When reality pushes back, explore before correcting",
+      "Tasks can be restructured if learning reveals better approach",
+      "Compound field refactor is mechanical but must update every JSON.parse/stringify callsite and corresponding test assertion",
+      "The __kind: 'tabs' tag requires filtering in every Object.entries/Object.keys/for-in on TabsValue",
+      "Undo/redo operations must not record themselves as new history entries (isUndoRedo ref guard)"
+    ],
+    "deviation_tracking": {
+      "expected_per_10_tasks": 3,
+      "current_count": 3,
+      "alert_threshold_exceeded": false,
+      "tasks_with_deviations": [
+        "ur-1-1",
+        "ur-2-3",
+        "ur-5-1"
+      ]
+    }
+  },
+  "tasks": [
+    {
+      "id": "ur-1-1",
+      "title": "Expand Field type and add TaggedTabsValue __kind discriminator",
+      "phase": 1,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 1,
+        "details": [
+          {
+            "session_id": "session-1",
+            "timestamp": "2026-03-06T10:00:00Z",
+            "type": "technical_constraint",
+            "description": "TaggedTabsValue cannot be an intersection type with index signature and __kind discriminator due to TypeScript limitation; used type alias with runtime-only discriminator instead"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ur-1-2",
+      "title": "Update reconciliation for compound objects and __kind migration",
+      "phase": 1,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "ur-1-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [
+        "architecture/reconciliation-flow.md"
+      ],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ur-1-3",
+      "title": "Update HiddenInput serialization and verify PHP compatibility",
+      "phase": 1,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "ur-1-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "Phase 1 completion: foundational Field type expansion and discriminator change must be verified against full test suite before compound field refactor begins",
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ur-2-1",
+      "title": "Convert LinkField and BlockPaddingField to object storage",
+      "phase": 2,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "ur-1-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ur-2-2",
+      "title": "Convert ImageField, FileField, and GalleryField to object storage",
+      "phase": 2,
+      "status": "passed",
+      "complexity": "1hr30min",
+      "dependencies": [
+        "ur-2-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ur-2-3",
+      "title": "Convert AddressField, MapField, LocationField, and RepeaterField to object storage",
+      "phase": 2,
+      "status": "passed",
+      "complexity": "1hr30min",
+      "dependencies": [
+        "ur-2-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "Phase 2 completion: compound field refactor touches 9 components — validate data persistence and field behavior before PHP template updates",
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 1,
+        "details": [
+          {
+            "session_id": "session-7",
+            "timestamp": "2026-03-06T15:30:00Z",
+            "type": "implementation_approach",
+            "description": "Updated stale JSDoc in LinkFieldOptions/RepeaterFieldOptions and changed createEmptyValues repeater default from empty string to empty array, both outside explicit task scope but necessary for correctness after storage format migration"
+          }
+        ]
+      }
+    },
+    {
+      "status": "passed",
+      "complexity": "1hr30min",
+      "dependencies": [
+        "ur-2a-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "id": "ur-2a-3",
+      "title": "Convert relational fields (post-object, taxonomy, user, menu) to object storage",
+      "phase": 2.5
+    },
+    {
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "ur-2a-3"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "id": "ur-2a-4",
+      "title": "Fix stale test fixtures and sample data for object storage",
+      "phase": 2.5
+    },
+    {
+      "id": "ur-2a-1",
+      "title": "Add compound field dispatch path in FieldRenderer and normalize empty defaults",
+      "phase": 2.5,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "ur-2-3"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ur-2a-2",
+      "title": "Guard mount-time onChange from generating history patches",
+      "phase": 2.5,
+      "status": "passed",
+      "complexity": "15min",
+      "dependencies": [
+        "ur-2a-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ur-3-1",
+      "title": "Update Blade templates and helpers for compound values",
+      "phase": 3,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "ur-2-3"
+      ],
+      "validations": [
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ur-3-2",
+      "title": "Update PHP tests for compound value handling",
+      "phase": 3,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "ur-3-1"
+      ],
+      "validations": [
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ur-4-1",
+      "title": "Enable Immer patches and switch to produceWithPatches",
+      "phase": 4,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "ur-2a-2"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [
+        "architecture/crud-operations.md"
+      ],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ur-4-2",
+      "title": "Build history manager module",
+      "phase": 4,
+      "status": "passed",
+      "complexity": "1hr30min",
+      "dependencies": [
+        "ur-4-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ur-4-3",
+      "title": "Create HistoryProvider and wire into EditorStateProvider",
+      "phase": 4,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "ur-4-2"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "Phase 4 completion: patch infrastructure and provider hierarchy change — verify HistoryProvider wiring and mutation callback integration before building undo/redo operations",
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [
+        "architecture/crud-operations.md",
+        "architecture/overall-architecture.md"
+      ],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ur-5-1",
+      "title": "Implement undo/redo via applyPatches with branch discard",
+      "phase": 5,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "ur-4-3"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 1,
+        "details": [
+          {
+            "session_id": "session-017",
+            "timestamp": "2026-03-06T23:30:00Z",
+            "type": "technical_constraint",
+            "description": "React 18 automatic batching caused captured-patches closure pattern to silently fail; moved mutation notifications inside state updaters"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ur-5-2",
+      "title": "Add configurable history limits and watermark API",
+      "phase": 5,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "ur-5-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ur-6-1",
+      "title": "Add undo/redo toolbar buttons",
+      "phase": 6,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "ur-5-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ur-6-2",
+      "title": "Implement keyboard shortcuts (Ctrl+Z, Ctrl+Shift+Z)",
+      "phase": 6,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "ur-5-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ur-6-3",
+      "title": "Build history dropdown panel",
+      "phase": 6,
+      "status": "passed",
+      "complexity": "1hr30min",
+      "dependencies": [
+        "ur-6-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "Phase 6 completion: UI layer complete — verify toolbar buttons, keyboard shortcuts, and history panel before integration testing",
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ur-7-1",
+      "title": "Cross-field undo/redo integration tests",
+      "phase": 7,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "ur-6-3"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ur-7-2",
+      "title": "Dev harness validation and browser testing",
+      "phase": 7,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "ur-7-1"
+      ],
+      "validations": [
+        "browser"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ur-7-3",
+      "title": "Edge case handling and final polish",
+      "phase": 7,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "ur-7-1"
+      ],
+      "validations": [
+        "type-check",
+        "test",
+        "lint"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "Final phase completion: full spec review before marking undo-redo as complete",
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    }
+  ]
+}

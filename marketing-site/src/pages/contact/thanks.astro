@@ -1,0 +1,34 @@
+---
+// Contact success page (/contact/thanks/) - gl-4-2. The Netlify form on
+// /contact/ posts here. Not indexed (BaseLayout's noindex prop) and left out of
+// the sitemap (astro.config.mjs filter). Opener layout mirrors 404.astro.
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import SiteHeader from '../../components/sections/SiteHeader.astro'
+import Footer from '../../components/sections/Footer.astro'
+import ArrowLink from '../../components/elements/ArrowLink.astro'
+---
+
+<BaseLayout
+  title="Message sent - Section Editor Kit"
+  description="Your message to the maker of Section Editor Kit has arrived. Replies come by email."
+  noindex
+>
+  <SiteHeader />
+
+  <main id="main">
+    <section class="section">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="max-w-3xl">
+          <p class="text-[length:var(--sek-font-size-sm)] font-semibold uppercase tracking-[0.18em] text-primary">Contact</p>
+          <h1 class="mt-6 font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-5xl)] font-semibold leading-[1.05] tracking-tight">Message sent</h1>
+          <p class="mt-7 text-[length:var(--sek-font-size-lg)] leading-relaxed text-[color:var(--sek-color-on-surface-variant)]">Your message has arrived. Replies come by email, to the address you gave on the form.</p>
+          <div class="mt-8 flex flex-wrap gap-8">
+            <ArrowLink href="/" class="text-primary">Go to the home page</ArrowLink>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,428 @@
+spec: frontend-quality-floor-and-budgets
+created: 2026-08-07T00:00:00Z
+current_phase: 999
+next_task: null
+
+meta:
+  total_tasks: 19
+  phases:
+    - phase: 1
+      title: Compiled design-contract
+    - phase: 2
+      title: Detector floor integration
+    - phase: 3
+      title: Expressive-budget layer
+    - phase: 4
+      title: Motion-measurement pass
+    - phase: 5
+      title: Adversarial pre-read
+    - phase: 6
+      title: Frontend-to-brand feedback loop
+    - phase: 999
+      title: Closure (full-spec review + admin)
+  rules:
+    - Avoid deleting or editing tests without understanding their purpose
+    - Do not mark passes without actually running validation
+    - Update status immediately after completing task
+    - When reality pushes back, explore before correcting
+    - Tasks can be restructured if learning reveals better approach
+  deviation_tracking:
+    expected_per_10_tasks: 4
+    current_count: 10
+    tasks_with_deviations: [qfb-2-1, qfb-4-1, qfb-4-2]
+
+# Diagram path resolution: every `diagrams:` entry below is a path relative to the
+# SHARED diagrams root `.context/praxis/diagrams/`, NOT to a spec-local `architecture/`
+# directory. For example `architecture/frontend-framework-flow.md` resolves to
+# `.context/praxis/diagrams/architecture/frontend-framework-flow.md` (which exists), not
+# to this spec's local `architecture/` folder (which mirrors only frontend-quality-floor-flow.md).
+# The spec-local copy is a convenience mirror; the shared root is authoritative for resolution.
+tasks:
+  - id: qfb-1-1
+    title: Author generate:design-contract value-layer generator + freshness test
+    phase: 1
+    folder: tasks/qfb-1-1/
+    default_model: sonnet
+    status: passed
+    complexity: 4hr
+    dependencies: []
+    validations: [type-check, lint, test]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/frontend-quality-floor-flow.md]
+    lessons: [schema-generation-invariant, test-failures-never-out-of-scope]
+    deviations:
+      - description: "Exported `resolveAlias` from `generate-tokens.mjs` (previously module-private) to enable design-contract generator to reuse colour alias-resolution without duplicating logic or importing async MCU machinery."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The task prompt explicitly instructs reusing the token generator's resolution (prompt.md + frontmatter-contract.md). Exporting an existing pure function is the minimal, lowest-risk reuse mechanism that avoids drift-prone duplication while keeping the design-contract generator synchronous and dependency-free. Verified via full test suite green (2080 tests including pre-existing generate-tokens.test.ts) that the export addition caused no regression."
+
+  - id: qfb-1-2
+    title: Transclude prose craft-floor into the design-contract generator
+    phase: 1
+    folder: tasks/qfb-1-2/
+    default_model: sonnet
+    status: passed
+    complexity: 4hr
+    dependencies: [qfb-1-1]
+    validations: [type-check, lint, test]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/frontend-quality-floor-flow.md]
+    lessons: [schema-generation-invariant, handoff-runtime-read, test-failures-never-out-of-scope]
+    deviations: []
+
+  - id: qfb-1-review
+    title: Phase 1 review
+    phase: 1
+    folder: tasks/qfb-1-review/
+    default_model: sonnet
+    status: passed
+    complexity: 1hr
+    dependencies: [qfb-1-1, qfb-1-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: qfb-2-1
+    title: Pin Impeccable detector + build the flatten-and-invoke floor wrapper
+    phase: 2
+    folder: tasks/qfb-2-1/
+    default_model: sonnet
+    status: passed
+    complexity: 4hr
+    dependencies: [qfb-1-review]
+    validations: [type-check, lint, test, browser]
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/frontend-quality-floor-flow.md]
+    lessons: [subprocess-injection-via-args-array, inline-embedded-infra-copy-drifts-without-a-seed-directory, test-failures-never-out-of-scope]
+    deviations:
+      - description: "npm install required --legacy-peer-deps flag due to pre-existing @types/node peer-version conflict between @wordpress/e2e-test-utils-playwright@1.45.0 (requires ^20.17.10) and installed @types/node@20.19.43. Conflict present before this task; fixed in-scope per blocking-latent-bug allowance rather than working around via alternative install path."
+        pre_approved: false
+        budget_counted: true
+      - description: "src/test/setup.ts polyfill guards added around four Element.prototype.* methods (hasPointerCapture, setPointerCapture, releasePointerCapture, getAttributeNS) due to ReferenceError when design-floor.test.ts runs under @vitest-environment node. Blocking latent bug fix: the setup.ts runs project-wide (not per-file) but the node environment has no Element global; guard is transparent for existing jsdom tests."
+        pre_approved: false
+        budget_counted: true
+      - description: "clean-hero.html fixture omits body/html background color (uses unstyled body + coloured inner main container) rather than applying brand's surface token as page background. Deliberate fixture-authoring choice: the cream-palette slop rule fires on brand's own literal surface hex when used as full-page background; fixture uses realistic pattern (inner container coloured, body unstyled) matching playground/website/home/variant-a.html."
+        pre_approved: true
+        budget_counted: false
+      - description: "scripts/design-floor.test.ts forces @vitest-environment node annotation. Not an explicit task instruction, but load-bearing for the detector's DETECTOR_IS_BROWSER flag (computed at module-import time from typeof window) to resolve correctly; under jsdom the flag reads window as truthy and the engine's real-DOM branch calls getComputedStyle on pseudo-elements, throwing TypeError. Paired with Deviation 2 (setup.ts guard)."
+        pre_approved: false
+        budget_counted: true
+      - description: "package.json overrides.puppeteer: false attempted and reverted during iteration 2 (not in final diff). Exploratory fix for optional-dependency Chromium download; tested against npm 11.6.0 and found the boolean-removal form unsupported (pnpm-specific feature). Final fix: puppeteer.skipDownload config instead."
+        pre_approved: false
+        budget_counted: false
+        notes: "Recorded for audit completeness (don't trust unreproduced transcripts lesson); the reverted attempt left no trace in the final tree."
+
+  - id: qfb-2-2
+    title: Wire the detector floor into the design-route Phase 3 gate
+    phase: 2
+    folder: tasks/qfb-2-2/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: [qfb-2-1]
+    validations: [browser]
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/frontend-quality-floor-flow.md, architecture/frontend-framework-flow.md]
+    lessons: [conversational-skill-validation-discipline]
+    deviations: []
+
+  - id: qfb-2-review
+    title: Phase 2 review
+    phase: 2
+    folder: tasks/qfb-2-review/
+    default_model: sonnet
+    status: passed
+    complexity: 1hr
+    dependencies: [qfb-2-1, qfb-2-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: qfb-3-1
+    title: Add the five-axis budget vocabulary to the design-contract generator
+    phase: 3
+    folder: tasks/qfb-3-1/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: [qfb-2-review]
+    validations: [type-check, lint, test]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/frontend-quality-floor-flow.md]
+    lessons: [schema-generation-invariant, handoff-runtime-read]
+    deviations:
+      - description: "Level scheme: three ordered levels per axis (restrained/considered/maxed), uniform across all five axes, named to mirror brand's substrate/functional/expressive brandWeight spine."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The prompt explicitly invited design judgment on the leveled-value scheme ('the leveled-value design is expected to involve judgement; record the level scheme you chose and why'). Uniform naming across all five axes keeps the vocabulary a single learnable scale; the substrate/functional/expressive mirroring is exactly the grounding the prompt asks for. The three tier names are traceable to brand's own rules.json definitions: restrained mirrors substrate discipline, considered mirrors functional ('the quiet field'), maxed mirrors expressive ('conforms most tightly to the Logic set'). This keeps all five axes' level names uniform and grounded in classification brand already sanctions."
+      - description: "Frontmatter key name 'budget-axes' (not 'budget-profile'): naming choice within prompt's latitude to keep the names distinct. budget-profile is reserved for the per-variant chosen level in qfb-3-3's pin meta.yaml key; using budget-axes here (for the vocabulary/menu) avoids downstream confusion when a reader skims both the contract and the pin file."
+        pre_approved: true
+        budget_counted: false
+        notes: "This is a naming choice within the prompt's latitude (a 'structured, parseable shape' was specified; the key's name was not)."
+
+  - id: qfb-3-2
+    title: Add per-variant budget declaration + direction-contract comment at fan-out
+    phase: 3
+    folder: tasks/qfb-3-2/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: [qfb-3-1]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/frontend-quality-floor-flow.md, architecture/frontend-framework-flow.md]
+    lessons: [conversational-skill-validation-discipline]
+    deviations:
+      - description: "Placed the Phase 2 direction-contract requirement paragraph between the 'Author N variants with guardrails' sentence and the 'Attach a machine-written recommendation' paragraph, rather than appending at phase end. Rationale: the direction-contract is an authoring instruction for variant markup, structurally adjacent to guardrails, and must precede the recommendation to keep phase read order legible (author variants → carry direction-contract → attach recommendation → gate)."
+        pre_approved: true
+        budget_counted: false
+      - description: "Authored two illustrative variants (one out-of-box maxing all five axes, one in-box with restrained/considered mix) instead of prompt's minimum 'small illustrative variant'. Rationale: single maxed-out exemplar cannot demonstrate axis orthogonality; mixed variant provides genuine independent-allocation evidence for A2 assumption without scope expansion (both inline, unwritten to disk)."
+        pre_approved: true
+        budget_counted: false
+
+  - id: qfb-3-3
+    title: Evolve the pin schema with an additive budget-profile key (four-source parity)
+    phase: 3
+    folder: tasks/qfb-3-3/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: [qfb-3-2]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/frontend-quality-floor-flow.md]
+    lessons: [cross-source-schema-parity]
+    deviations:
+      - description: "Chose not to add a dedicated `## Budget profile` section to pin-rationale.md; extended the existing `## Tokens and decisions it embodies` section instead. Rationale: the existing section's prose already covers 'which brand tokens, voice choices, or component rules this variant draws on' — exactly the territory the five budget axes measure (color-strategy→color tokens, typographic-expression→type-ramp, depth-materiality→radius/elevation tokens, motion→motion tokens, delight→moment count + surface concentration). Duplicating into a new section would increase template surface without adding genuine new prose homes."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The task prompt explicitly invited this design judgment: 'decide against whether [## Tokens and decisions it embodies] already covers the allocation.' Making it an explicit decision point, not a prescriptive mandate. Extending existing prose is the lower-cost, tighter-fit approach. No downstream tasks depend on section structure (cross-source-schema-parity audits byte-symmetry, not section presence); all parity sources agree on the omission."
+
+  - id: qfb-3-review
+    title: Phase 3 review
+    phase: 3
+    folder: tasks/qfb-3-review/
+    default_model: sonnet
+    status: passed
+    complexity: 1hr
+    dependencies: [qfb-3-1, qfb-3-2, qfb-3-3]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: qfb-4-1
+    title: Build the getAnimations motion-manifest script
+    phase: 4
+    folder: tasks/qfb-4-1/
+    default_model: sonnet
+    status: passed
+    complexity: 4hr
+    dependencies: [qfb-3-review]
+    validations: [type-check, lint, test, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/frontend-quality-floor-flow.md]
+    lessons: [subprocess-injection-via-args-array, test-failures-never-out-of-scope]
+    deviations:
+      - description: "The determinism-envelope escape mechanism is now a pre-navigation filesystem swap (stripped CSS + temp HTML), not post-navigation CSSOM deleteRule(). The iter-1 evaluator's finding (finite animations silently invisible) revealed post-navigation fixes are architecturally incomplete: the zeroed duration is applied before first paint, making finite load-triggered animations already garbage-collected by the time post-navigation scripts run. Iter-2 fix: filesystem-level CSS swap on the `design-floor.mjs` precedent pattern. Two evaluator-suggested alternatives were tried and found non-viable in agent-browser 0.9.1: network route --body never fulfilled the custom body; no pre-navigation init-script hook exists on the CLI surface."
+        pre_approved: true
+        budget_counted: false
+        rationale: "This is the task's invited genuine-unknown design judgement, the analogue of Phase 2's flatten step. The iter-1 live verification revealed the initial choice was incomplete; iter-2 fixed it at the root cause. Recorded the two rejected alternatives so a future iteration does not re-attempt them from scratch."
+      - description: "isEaseOutFamily relies on src/styles/tokens.generated.css as a second live source for cubic-bezier values. The design-contract prose names 'ease-out family' but carries no literal curve numbers (by design — the prose transcludes brand rules, not raw token values). No way to compare a resolved cubic-bezier easing against the family without a second live read; both sources are read live on every call, never frozen."
+        pre_approved: false
+        budget_counted: true
+      - description: "offLadderStaggers compares distinct delay values across the WHOLE variant, not scoped to a single semantic animation group. The task names 'a measured stagger outside 25-150ms is off-ladder' without specifying how to group animations into a sequence from raw getAnimations() data. Implemented the simplest defensible interpretation — distinct delay values sorted, consecutive gaps outside 25-150ms flagged — and documented the known false-positive shape in the manifest's limitations array."
+        pre_approved: false
+        budget_counted: true
+      - description: "The native <marquee>-element branch of the marquee heuristic is out of scope for this pass. getAnimations() cannot see native browser <marquee> scroll behaviour, and the static design-floor.mjs detector already flags literal <marquee> markup. Documented in the manifest's limitations rather than silently dropped."
+        pre_approved: false
+        budget_counted: true
+      - description: "cmpDescriptor/cmpBySelectorThenName sort keys use field-by-field comparison, not a delimiter-joined string. An early draft joined sort-key fields with a space separator; a Write-tool round-trip landed the literal NUL byte in the source file instead of an escape sequence. Fixed by switching to plain field-by-field comparator, avoiding the delimiter-choice problem entirely. No behavioural change to sort order."
+        pre_approved: false
+        budget_counted: true
+      - description: "easing capture prefers getComputedStyle's resolved timing-function over effect.getTiming().easing. For CSS Animations, getTiming().easing reports the WAAPI overall-effect default (linear), not the authored per-keyframe easing. Discovered via live end-to-end smoke; fixed to prefer computed-style first, falling back to timing.easing only for WAAPI-only effects."
+        pre_approved: false
+        budget_counted: true
+      - description: "Reordering set viewport before open and dropping the explicit wait --load networkidle call for speed. Not anticipated in design phase; discovered live while chasing the evaluator's iteration-1 finding. Justified because these playground fixtures are static HTML with no webfont imports (confirmed by search) — open's default load-event wait is sufficient. Live-verified reliable across all four ladder rungs (250/400/1000/1500ms), 3 consecutive runs each."
+        pre_approved: false
+        budget_counted: true
+      - description: "The optional reduced-motion screenshot-diff render-proof was skipped in v1. The task explicitly scoped this as optional. The required reducedMotionRespected manifest field is answered by the cheaper two-pass getAnimations-timing probe instead; screenshot-diff adds capture + pixel-diff cost for signal this probe already covers."
+        pre_approved: true
+        budget_counted: false
+
+  - id: qfb-4-2
+    title: Wire the motion pass into the route outside the determinism envelope
+    phase: 4
+    folder: tasks/qfb-4-2/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: [qfb-4-1]
+    validations: [browser]
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/frontend-quality-floor-flow.md, architecture/frontend-framework-flow.md]
+    lessons: [conversational-skill-validation-discipline]
+    deviations:
+      - description: "Live-discovered reduced-motion session-leak: `scripts/design-floor.mjs` and `scripts/design-motion.mjs`'s reduced-motion probe both call `agent-browser set media reduced-motion`, and `agent-browser`'s browser session persists that emulation across separate CLI process invocations, so running the motion pass immediately after the floor loop (the SKILL's prescribed order) collapsed the first variant's primary-capture duration from 400ms to ~1ms. Fix (as shipped): the reset is script-owned self-containment inside `scripts/design-motion.mjs` — `captureOnce()` forces `agent-browser set media light` before the primary default-motion capture and `captureAnimations()` resets the session to `light` in a `finally` after its internal reduced-motion probe, so the script neither inherits nor leaks `prefers-reduced-motion: reduce` regardless of prior session state, for every caller. (qfb-4-2 first landed this reset as `design` SKILL prose; the Phase-4 review-fix moved ownership into the script, and the SKILL prose now frames an explicit caller `agent-browser set media light` as optional belt-and-suspenders, not required.)"
+        pre_approved: false
+        budget_counted: true
+
+  - id: qfb-4-review
+    title: Phase 4 review
+    phase: 4
+    folder: tasks/qfb-4-review/
+    default_model: sonnet
+    status: passed
+    complexity: 1hr
+    dependencies: [qfb-4-1, qfb-4-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: qfb-5-1
+    title: Author the fresh-context adversarial pre-read subagent + gate wiring
+    phase: 5
+    folder: tasks/qfb-5-1/
+    default_model: sonnet
+    status: passed
+    complexity: 4hr
+    dependencies: [qfb-4-review]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/frontend-quality-floor-flow.md]
+    lessons: [conversational-skill-validation-discipline, conversational-vs-autonomous]
+    deviations: []
+
+  - id: qfb-5-review
+    title: Phase 5 review
+    phase: 5
+    folder: tasks/qfb-5-review/
+    default_model: sonnet
+    status: passed
+    complexity: 1hr
+    dependencies: [qfb-5-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: qfb-6-1
+    title: Formalize the frontend-to-brand feedback-loop proposal mechanism
+    phase: 6
+    folder: tasks/qfb-6-1/
+    default_model: sonnet
+    status: passed
+    complexity: 4hr
+    dependencies: [qfb-5-review]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/frontend-quality-floor-flow.md]
+    lessons: [conversational-skill-validation-discipline]
+    deviations: []
+
+  - id: qfb-6-review
+    title: Phase 6 review
+    phase: 6
+    folder: tasks/qfb-6-review/
+    default_model: sonnet
+    status: passed
+    complexity: 1hr
+    dependencies: [qfb-6-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: qfb-review-full
+    title: Full-spec review
+    phase: 999
+    folder: tasks/qfb-review-full/
+    default_model: opus
+    status: passed
+    complexity: 2hr
+    dependencies: [qfb-1-review, qfb-2-review, qfb-3-review, qfb-4-review, qfb-5-review, qfb-6-review]
+    validations: []
+    advisory_template: review/full-spec-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/frontend-quality-floor-flow.md]
+    lessons: []
+    deviations: []
+
+  - id: qfb-final
+    title: Spec completion — remove from active, add to completed
+    phase: 999
+    folder: tasks/qfb-final/
+    default_model: sonnet
+    status: passed
+    complexity: 15min
+    dependencies: [qfb-review-full]
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []

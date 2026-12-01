@@ -1,0 +1,58 @@
+# Pin metadata — library/{pin-id}/meta.yaml
+#
+# Schema anchor: this schema is a graph node held byte-symmetric across six parity sources — this
+# template, pin-rationale.md, the frontend-framework spec Data Models, the frontend-quality-floor-
+# and-budgets spec Data Models, the design SKILL Element 4, and the library SKILL Element 3. The
+# design SKILL (fr-6-1, which writes this file) and the library SKILL (fr-7-1, which reads it) mirror
+# the same eight-key field set. Do not add, drop, or rename a key without updating all six sources
+# together in one change.
+#
+# This pin schema stays byte-symmetric across six parity sources — both governing specs' Data Models, both pin templates, and the `design` and `library` SKILLs — audited at `frontend-flow-restructure` Phase 3 (`ffr-3-review`) under `cross-source-schema-parity` (weight 5).
+# Anchor split: the five original keys anchor to `frontend-framework` Data Models, `budget-profile` anchors to `frontend-quality-floor-and-budgets` Data Models, and the new `child-references` and `render-link` keys anchor to `frontend-flow-restructure` Data Models; any drift across the six sources is a finding.
+#
+# Altitude reconciliation: the folder-dimension vocabulary wins — `pages/`/`sections/`/`elements/`
+# are the collection folders, the `altitude` scalar below takes the singular (`page`/`section`/
+# `element`, retiring the former `layout` value), and the `pin-id` scheme `{page}-{altitude}-{nn}`
+# uses that same singular altitude token.
+
+page: "{page-id}"                        # the sitemap page (see sitemap.md) this pin belongs to
+altitude: "{the design altitude this variant was pinned at — e.g. page, section, or element}"
+variant-basis: "{in-box|out-of-box}"     # in-box: stayed inside existing brand convention.
+                                          # out-of-box: deliberately pushed against it.
+interactivity-flags:                     # JS behaviour this pin's rendered .astro assumes but does not
+                                          # implement — flagged here to be re-authored downstream
+                                          # (in the project's chosen JS layer at production-port time), never assumed to
+                                          # port automatically.
+  - "{behaviour name}: {one-line description of what it does and where it lives in the rendered .astro}"
+provenance:                              # sibling-context artefacts that grounded this pin — cite
+                                          # the real resolved path (subject substituted in), one
+                                          # entry per artefact that materially shaped this decision
+  - "{path to the brand/discovery/marketing artefact that grounded this pin}"
+budget-profile:                          # the winning variant's chosen level on each of the five
+                                          # expressive axes, persisted from the fan-out's
+                                          # direction-contract comment onto the pin without
+                                          # transformation — see the live design-contract.md's
+                                          # budget-axes block for the canonical axis names and
+                                          # per-axis level vocabulary
+  color-strategy: "{restrained|considered|maxed}"
+  typographic-expression: "{restrained|considered|maxed}"
+  depth-materiality: "{restrained|considered|maxed}"
+  motion: "{restrained|considered|maxed}"
+  delight: "{restrained|considered|maxed}"
+child-references:                        # graph edges to this pin's child pins — a page pin's
+                                          # entries name its section pins, a section pin's entries
+                                          # name its element pins; an element pin references nothing
+                                          # below it and carries an empty list (child-references: []).
+                                          # Each entry is the re-pointable reference triple
+                                          # { altitude, id, variant }: which child pin (by altitude +
+                                          # id) and which of that child's variants fills the slot.
+                                          # Re-pointing is editing one entry's variant (or altitude/
+                                          # id) in place — a first-class operation, not a rebuild.
+  - altitude: "{child pin's altitude — a page references sections, a section references elements}"
+    id: "{child pin's id}"
+    variant: "{which of that child's variants fills the slot}"
+render-link: "{path to this pin's rendered .astro artefact in the Astro project tree, relative to the playground src/ root}"
+                                          # the two-tree link key: binds this pin's durable .context/
+                                          # half (rationale.md / meta.yaml / content.md / the page's
+                                          # content-hierarchy .md) to its rendered Astro half, so a
+                                          # route holding either half resolves the other.

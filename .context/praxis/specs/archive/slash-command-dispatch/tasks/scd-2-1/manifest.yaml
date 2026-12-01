@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/skill-implementation.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapts skill-implementation.md to a delete-and-rewrite shape on .frameworks/README.md: Sections-To-TOUCH (line 3 intro clause + lines 21-35 Routing Protocol H2) and Sections-NOT-To-TOUCH (Framework Registry, Framework and Context Convention) discipline carried over from the praxis-route-update flavour."
+    - "Evaluator uses markdown-only variant (prompt-markdown-only.md) because validations array is empty and the deliverable is a markdown edit."
+    - "Phase Po skipped with documented rationale: .frameworks/README.md is praxis-and-discovery framework infrastructure authored AT this project FOR this project's frameworks; running Po would surface expected framework-path identifiers."
+    - "Generator prompt applies refactors-replace lesson: deletion is a clean cut, no deprecated markers, no transitional shim, no commented-out block."
+    - "Working-directory placeholder substituted with literal /data/projects/wp-component-editor/."
+    - "Added generator/context-references.md as the runtime-reads list for the generator step."

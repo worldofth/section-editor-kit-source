@@ -1,0 +1,52 @@
+total_questions: 6
+weight_scale: "1-5 (1=emerging, 2=repeated, 3=established, 4=core, 5=fundamental)"
+
+framework_id: inclusive-inputs
+framework_category: visual
+coverage_lenses:
+  - exclusion-mapping
+  - idt-constraints
+  - solve-for-one-extensions
+
+questions:
+  - id: visual-decision-exclusion-mapping
+    weight: 2
+    lens: exclusion-mapping
+    status: active
+    summary: "For each key visual direction decision, names who is excluded at the current direction and whether the exclusion is necessary or resolvable within the brand's character"
+    file: visual-decision-exclusion-mapping.md
+
+  - id: colour-contrast-direction-constraint
+    weight: 2
+    lens: idt-constraints
+    status: active
+    summary: "Surfaces the contrast minimum as a brand-direction constraint that shapes the colour range rather than as a WCAG QA check applied after colour decisions are fixed"
+    file: colour-contrast-direction-constraint.md
+
+  - id: motion-tolerance-boundary
+    weight: 2
+    lens: idt-constraints
+    status: active
+    summary: "Names the motion-tolerance boundary as a brand-direction constraint, derived from the sensorial-coherence motion register alongside IDT's cognitive-load discipline"
+    file: motion-tolerance-boundary.md
+
+  - id: cognitive-load-discipline-as-constraint
+    weight: 2
+    lens: idt-constraints
+    status: active
+    summary: "Surfaces IDT's cognitive-load discipline as a visual-direction constraint that shapes density, typography, and information architecture decisions at the brand level"
+    file: cognitive-load-discipline-as-constraint.md
+
+  - id: exclusion-source-for-extension
+    weight: 2
+    lens: solve-for-one-extensions
+    status: active
+    summary: "Identifies the most excluded user for a specific visual direction decision and surfaces whether the constraint designed for that user extends to broader usability"
+    file: exclusion-source-for-extension.md
+
+  - id: solve-for-one-principle-candidate
+    weight: 2
+    lens: solve-for-one-extensions
+    status: active
+    summary: "Converts the solve-for-one extension into a candidate visual-direction principle — an IDT constraint that strengthens the visual system for all users"
+    file: solve-for-one-principle-candidate.md

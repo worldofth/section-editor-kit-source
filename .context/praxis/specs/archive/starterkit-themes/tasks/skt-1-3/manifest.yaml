@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/rest-endpoint-php.md
+    evaluator: templates/evaluator/php-evaluator.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts rest-endpoint-php.md for a route PORT (move from pro to free): add the GET /sek/v1/shortcodes/registered route + handleGetRegisteredShortcodes handler to the free RestController, add free-suite PHPUnit tests (auth-rejection + happy-path) mirroring the pro ShortcodesRegisteredRouteTest, AND resolve the free+pro duplicate-registration by removing the now-redundant pro registration/handler/test (approved in-scope). Route uses edit_posts (match free's existing inline-closure permission style)."
+    - "Evaluator adapts php-evaluator.md: php-test on BOTH suites with --testdox to confirm the new free-suite test methods by name and that the pro suite no longer registers the route; browser check that the shortcode field dropdown populates on the free site. Container names sek_free_php_cli / sek_premium_php_cli."
+    - "Documentation uses deviation.md (the cross-plugin de-duplication is a genuine scope decision the generator executes; expect a recorded deviation)."
+    - "Lesson premium-suite-default-test prescribed: make test must run both suites — this is the load-bearing check that the pro route removal did not break premium and that the free route is covered."

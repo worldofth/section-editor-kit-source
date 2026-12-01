@@ -1,0 +1,9 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/react-component.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Evaluator adapted: browser testing section removed (not in validations), qualitative review tuned for React component prop interfaces and state management patterns"
+    - "Generator prompt embeds mock-referential-stability lesson as test authoring guidance"

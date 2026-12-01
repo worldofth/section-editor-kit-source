@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapted from general.md with a Predecessor Output section driven by handoff-runtime-read (weight 5): the task extends qfb-1-1's generate-design-contract.mjs, so the prompt requires runtime-reading qfb-1-1's generator-result handoff + the live generator and re-locating the edit site by structural marker. Verbatim-transclusion discipline (Decision A) foregrounded — copy brand blocks byte-for-byte, never paraphrase, because byte-identity is what keeps the body freshness-checkable."
+    - "Evaluator composes evaluator/prompt.md (Phase 1 mechanical: type-check, lint, test only) with the generative-artefact-pipeline-verification.md overlay (Phase T). T2 skipped (no inner gate). T4 augmented as the load-bearing check: assert each transcluded block is byte-identical to its named brand source (rules.json / voice.yaml / distilled-principles-v1.md), and confirm qfb-1-1's value layer still parses via the detector's parseFrontmatter."
+    - "Documentation uses standard.md — the approach is fixed (verbatim transclusion); the doc agent auto-switches to the deviation shape if the generator reports one."
+    - "Empty context array: rules.json, voice.yaml, distilled-principles-v1.md, and qfb-1-1's generator handoff are all runtime-reads — verbatim transclusion requires reading the live sources, and a frozen snapshot would risk byte-drift."
+    - "{working-directory} substituted with the literal /data/projects/wp-component-editor/ across all prompts."

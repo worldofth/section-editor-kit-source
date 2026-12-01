@@ -1,0 +1,17 @@
+task_id: psl-2-6
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/mechanical-sweep.md
+    evaluator: templates/evaluator/php-evaluator.md   # backbone by the selection rule; sweep-verification.md Phase Sw is load-bearing
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapted from mechanical-sweep.md: the catalogue is the frozen mapping (all rows, since the out-of-domain files never passed through the slices); the inventory cannot be frozen at task creation because predecessors change it, so the generator freezes it with rg -c as its first step and writes it into the handoff (departure from the template's task-folder sweep-targets.md, recorded here). The generator also runs make make-pot, check:schema and build:kit, because their output is the deliverable."
+    - "Scope after the slice ownership rule (psl-2-1 task creation): in-domain psl-2-6 rows (prose-only, never in a theme file), the diagrams under .context/praxis/diagrams that hit the token file (the plan's four plus any other), commands.json prose values (key names are confounders, kept because other prompts cite them), both .pot files, and the starter-kit ZIP. Historic records (specs, lessons, research) are never rewritten; templates and .frameworks residue is counted and routed to psl-2-review, not edited."
+    - "Live-tree facts at authoring: marketing-site/scripts/build-kit-zip.mjs fails when git status of site/web/app/themes/ is non-empty after packaging, so theme trees must be clean before the build (psl-2-1's assignment rule keeps psl-2-6 rows out of theme files); make make-pot defaults to SITE=premium, the only container with both plugins; the ZIP holds images, so its text sweep uses rg -a."
+    - "Evaluator selection rule: php-evaluator.md (check-pot, no TS gates) as the backbone with its PHP review and browser phases dropped (no PHP or UI change); sweep-verification.md Phase Sw Sw1 to Sw5 is load-bearing, plus commands.json key-set identity against HEAD, the .pot diff limited to references and comments, and an independent ZIP listing and token sweep with a positive control."
+    - "Validations as planned and approved: [check-prefix, check-pot, check-schema, marketing-test]; the whole-domain check:prefix must exit 0 here (the phase's first zero)."
+    - "Documentation: standard.md (runtime switch kept), model sonnet (diagrams updated through /mermaid-diagram, two-repo staging, a template-residue note to psl-2-review when non-zero)."
+    - "Context delivery: Mode B (empty context[] plus an annotated runtime-read list)."
+    - "Round-1 fixes (task-creation-review-1.md, maker: fix all): H12 five diagrams with pre-brand wce identifiers (overall-architecture 31, crud-operations 13, wordpress-integration-bridge 15, reconciliation-flow 4, recursive-nesting 10 lines) counted as report-only residue for psl-2-review, routed by the template/diagram residue note; M2 token files from literal rows, regex rows run with rg -P; L5 handoff-runtime-read added to lessons."
+    - "Round-2 fixes (task-creation-review-2.md): R2-L1 a broken sentence in the frozen-inventory paragraph joined."

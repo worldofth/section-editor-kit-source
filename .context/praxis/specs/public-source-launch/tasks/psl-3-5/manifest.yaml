@@ -1,0 +1,17 @@
+task_id: psl-3-5
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/php-evaluator.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "The runbook is the procedure: operations/release-free.md Block B (surfaces, edit order, check fence) and Block C (make make-pot, make check-pot) are followed and their fences are the proof, rather than a parallel surface list (precedent go-live gl-1-1). The general.md release-gate exception applies (a version change can break a running dev site)."
+    - "Edit order (lesson wp-cross-plugin-hook-contract, edit-order facet): raising both, free first then Pro's minimum, no dev-site request between, wp plugin list before and after plus one real request; the evaluator repeats the real requests and the list. The constant's live name is SEKEDITORP_REQUIRES_SEKEDITOR_VERSION (psl-2-3), not the plan's REQUIRES_SEK_VERSION."
+    - "Tested up to: read from api.wordpress.org/core/version-check/1.7/ at run time with its date; 7.1 kept while 7.2 (scheduled 2026-12-08) is unreleased, with a hand-off note to psl-6-4 (follow-up.md); 7.2 only after both suites pass in an uncommitted scratch bump proven clean."
+    - "Changelog truth in both channels: the readme ships in the github and wporg builds alike, so the updater is described as 'copies installed from the GitHub release'; the entry covers the rename with its theme-facing consequence (no compatibility layer, D7), the updater (1.0.0 copies updated once by hand) and psl-3-4a's Yoast fix sentence; the Upgrade Notice decision is recorded."
+    - "Validations widened at authoring: docs-build and docs-test added to the plan's [php-test, check-pot, release-free, plugin-check], because the task edits docs-site/src/content/docs/changelog.mdx (Isolated Sub-Package Phase Profile); the evaluator stays php-evaluator.md by the selection rule (docs-build is not the root build token)."
+    - "Models: generator sonnet, evaluator sonnet, documentation sonnet (register work: closes the psl-3-4a note, may emit the Tested-up-to hand-off; two repos to stage)."
+    - "Context delivery: Mode B (empty context[] plus an annotated runtime-read list)."
+    - "Round-1 fixes (task-creation-review-1.md, maker: fix all): H5 premium URLs taken from wordpress.premium.domain/.admin-url (https://sek.dev.tom-hopkins.com/ and /wp/wp-admin/) with -k; H7 the 7.2 scratch branch reinstalls core from the restored lock and proves version.php reads 7.1.2 (UNPROBED: the composer install command, confirmed by the version read); M3 the Tested-up-to hand-off goes to psl-6-4 (follow-up.md) in every step."
+    - "Round-2 fixes (task-creation-review-2.md, maker: fix all): R2-L3 the core-version check compares version.php with the site/composer.json pin (not a hard-coded 7.1.2) and allows a maker-approved committed bump; R2-L4 the scratch bump backs up and restores the two Composer files by plain copy."

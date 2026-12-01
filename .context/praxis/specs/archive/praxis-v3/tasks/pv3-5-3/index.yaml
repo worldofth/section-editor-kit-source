@@ -1,0 +1,40 @@
+task_id: pv3-5-3
+title: "Build management and utility skills"
+phase: 5
+
+pipeline:
+  - step: scout
+    optional: true
+    prompt: scout/prompt.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/scout-result.md
+
+  - step: coding
+    prompt: coding/prompt.md
+    context: []
+    dynamic:
+      lessons: scout-approved
+      progress: scout-approved
+      handoffs: from:scout
+    handoff: handoffs/coding-result.md
+
+  - step: validation
+    prompt: validation/prompt.md
+    context: []
+    dynamic:
+      handoffs: from:coding
+    handoff: handoffs/validation-result.md
+
+  - step: documentation
+    prompt: documentation/prompt.md
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

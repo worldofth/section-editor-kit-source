@@ -1,0 +1,14 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/react-component.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Mode-B runtime-read list (ComponentSelectorModal.tsx, editor.ts, App.tsx flag precedent, both feature-flag touchpoints, free.yaml, the two test files); empty context[]."
+    - "Maker-approved scope change vs the plan: the hard gate is zero hits for the four tokens in free dist *.js/*.css (maps excluded). Free .map files carry premium text via sourcesContent (comments in failures.ts / useMigrationFailureDrain.ts / editor.ts plus the gated JSX source), so map hits are a recorded source-module inventory handed to pds-3-1, which strips every map."
+    - "Generator moves the upsell copy + learn-more URL into a module imported only by the gated branch (object properties do not tree-shake); no new feature-flag constant; existing premium-behaviour tests stay unchanged; no mock of the compile-time constant."
+    - "Evaluator: full TS gate set (type-check, lint, full test suite, build:free, build:premium); Build Invariant deletion check on free compiled JS, premium regression guard, moved-module absence check, map-inventory accuracy check. Browser and php-test not applicable."
+    - "Documentation: standard.md; emits COORDINATION-NOTE [pds-1-2 → pds-3-1] for the map residue."
+    - "Post-review (R3, fix all): Step 0 reads the pcp-baseline rows dispositioned fix:pds-1-2; generator records two pds-3-2 inventories (pro-only identifiers for the denylist; classified placeholder-host hits for the allowlist), carried by two [pds-1-2 → pds-3-2] coordination notes; test-failures-never-out-of-scope added to the lessons array; evaluator checks 5 and 6 added."
+    - "Second post-review (re-review, fix all): learnMoreLabel + its // GreyedOutTab group comment also move to the upsell module (un-minified build keeps object-literal comments, so the comment shipped in free main-*.js); GreyedOutTab.tsx label import updated; placeholder rg pattern bounded .{0,40} in generator and evaluator; dependencies [pds-1-1]."

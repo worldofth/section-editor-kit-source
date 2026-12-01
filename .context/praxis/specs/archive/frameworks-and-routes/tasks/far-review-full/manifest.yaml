@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/full-spec-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Review prompt adapted from full-spec-review.md with closure-phase framing: explicit enumeration of all nine phase review reports to read, Assumption Validation Log A1–A8 audit (which assumptions settled to Validated vs remained Pending or Partially Validated), carry-forward assessment (per-phase M-series findings that were deferred or incomplete), deviation-tracking audit (index.yaml deviation_tracking.current_count vs per-task deviations arrays across the nine phases), and a closure-readiness dimension (can the spec move to completed.yaml cleanly or should residual work be formalised as follow-on tasks)."
+    - "Human-decision prompt adapts review/human-decision.md with closure-phase preamble: Decision 1 framing acknowledges full-spec findings may warrant post-spec backport (new spec, separate task list) rather than same-spec remediation; Decision 2 framing anticipates lesson weight adjustments drawn from cross-phase evidence; Decision 3 framing anticipates template catalogue recommendations that may overlap with the Phase 8 review's deferred R1–R4 (explicit guidance to either approve now or defer to post-spec)."
+    - "Review-fix prompt adapts review/review-fix.md with closure-phase framing: inline-fix path covers lesson and template catalogue edits; task-creation path is rare at closure (a follow-on spec is usually a cleaner container than appending tasks to a closing spec) — the template's task-creation guidance is preserved for the edge case but the preamble nudges toward deferring large work to a new spec rather than stretching this one."
+    - "Documentation prompt adapts documentation/review.md with review_type set to full-spec-review, phase_number absent, diagram evaluation skipped (diagrams array is empty and review-fix at closure is unlikely to touch architectural code), and an explicit note that if the verdict is APPROVE this session is the last non-bookkeeping entry in progress/index.yaml before far-final runs."

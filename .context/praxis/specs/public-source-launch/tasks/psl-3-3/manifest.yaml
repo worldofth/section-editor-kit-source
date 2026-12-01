@@ -1,0 +1,20 @@
+task_id: psl-3-3
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/php-cross-source-parity.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapts general.md for a self-contained PHP class with two core filters and PHPUnit: both § Boundaries sanctioned exceptions apply (the generator runs the release gates itself; git add -N on each new file under the shipped plugin tree, because package:free and check:package read git ls-files)."
+    - "Core contract read from the installed WordPress 7.1.2 (update.php:508-600, the filter at :555 receives false or another plugin's answer; plugin-install.php:145) and Plugin Check's updater patterns from the installed Plugin_Updater_Check.php, so the class name, transient names and the wporg-shipped loader line match no pattern."
+    - "Design points fixed in the prompt: SEKEDITOR_PLUGIN_FILE defined (none exists); a file_exists-guarded loader; a protected force-check seam (filter_input cannot be driven from PHPUnit); slug in the update result so core shows View details; a recommended own-header check (get_file_data on Update URI) so dev sites stay fully inert, recorded either way."
+    - "Departure from the plan's split: this task creates the shared update.json fixture (FREE/tests/fixtures/update-json/cases.json, reason codes owned by the validator) that psl-3-4's Vitest then reads, because the validation rules are born here; the plan placed the fixture in psl-3-4."
+    - "The mirror README's § Updates is rewritten here (it states updates are manual, which becomes false for 1.0.1+ installs; 1.0.0 installs need one manual upgrade); docs-site download.mdx is routed to psl-5-1 by a note."
+    - "Evaluator (superseded at round 1, M8: now php-cross-source-parity.md): php-evaluator.md by the single selection rule (PHP gates only), plus evaluator/prompt.md's Bespoke runtime-integration check: the github ZIP installed in the disposable pro-sandbox WordPress, eight wp eval scenarios through core's wp_update_plugins() and plugins_api() with a pre_http_request stub (offer, no offer, foreign host, http package, cache hit, foreign plugin passthrough, View details kses, live URL recorded as found), teardown port-probed; Read-verify fallback if the harness's Freemius egress check blocks up."
+    - "Validations: the plan's [php-test, release-free, plugin-check]; the requiredPaths gate entry for the updater is psl-3-4's (psl-3-1 manifest)."
+    - "Models: generator sonnet, evaluator sonnet, documentation sonnet (register work: emits notes to psl-5-1 and psl-3-4)."
+    - "Context delivery: Mode B (empty context[] plus an annotated runtime-read list)."
+    - "Round-1 fixes (task-creation-review-1.md, maker: fix all): H2 Plugin Check judged by gate counts plus the ungated baseline; M2 every sandbox stub also answers api.wordpress.org/plugins/update-check/ with a 200 and an empty-lists body (update.php:472-488 returns before the Update URI loop otherwise), and plugins_api snippets require_once wp-admin/includes/plugin-install.php; M8 evaluator switched to evaluator/php-cross-source-parity.md by its selection rule (the fixture-reading data provider), with its inapplicable blocks named; L3 cross-source-schema-parity added to the lessons array."
+    - "Round-2 fixes (task-creation-review-2.md, maker: fix all): R2-L5 the type-set membership block declared not applicable, and the briefed container-path ls made Phase 1 step 2a before make test."
+    - "Round-3 fixes (task-creation-review-3.md, maker: fix all): R3-L4 the container-path check renumbered 1a (after the Docker preflight, before make test)."

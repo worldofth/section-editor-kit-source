@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/session-skill.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Adapted session-skill.md for the category-retrospective route — a conversational workshop skill whose runtime reads accumulated session artefacts across a category, proposes corpus mutations with a human-approval gate, and writes a category synthesis that holds tensions explicitly rather than resolving them."
+    - "Combined pattern pointers: praxis pause (accumulated-state read across a phase scope) + praxis compact-lessons (multi-phase interactive review with human-approval gate before corpus mutation) + the four canonical sibling session skills (discovery-identity + three Phase 5 siblings) as the authoritative Element 4 schema source the retrospective reads."
+    - "Two static context files: generator/predecessor-output.md (Element 4 appendix schema quoted verbatim from discovery-identity, init's session template and category-synthesis template quoted verbatim from init SKILL.md Files 2-3, pointers at the four sibling SKILLs and the framework definition files the retrospective may update) and generator/retrospective-design.md (three-phase structure, human-approval gate as load-bearing, tension-holding discipline, mutation-write-scope enumeration, signal-aggregation specifics)."
+    - "Evaluator adaptation: cross-source schema parity grep across discovery-identity + init session template (hyphenated appendix keys) confirming category-retrospective reads against the canonical schema; category-synthesis schema parity grep against init's File 3 template; write-scope discipline grep (retrospective writes only under .context/discovery/subjects/{subject-id}/syntheses/ + shared questions/ + frameworks/); human-approval gate placement check (gate must precede every corpus-mutation step); tension-holding discipline check (synthesis contract names tensions as held, not resolved); three-phase structure check (analysis, dialogic review, execution)."
+    - "Documentation template: deviation.md because the retrospective involves significant design latitude (signal-aggregation specifics, human-approval gate shape, tension-holding prose) with no direct praxis precedent for multi-session-artefact aggregation."

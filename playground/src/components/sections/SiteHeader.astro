@@ -1,0 +1,118 @@
+---
+// F0 — Site header / top nav (shared base). The ONE header used on every website
+// page: the SEK wordmark, the primary route nav (How it works / Compare / Docs,
+// per sitemap), and the repeat starter-kit CTA. A restyle here propagates to
+// every page that imports it, exactly as Footer (F1) does for the exit band.
+// [design pin home-section-07 — variant D of the site-header fan-out.]
+//
+// NAV PRESENCE: labels are on-surface semibold at 1rem — a deliberate off-ramp
+// UI-label size sitting between the sm (15px) and md (18px) steps. That off-ramp
+// size is carried back to brand as a px->rem + missing-1rem-step proposal (see
+// .context/frontend/subjects/wp-component-editor/brand-proposals/
+// font-size-scale-px-to-rem.md); it is not accidental drift. Desktop nav is
+// right-aligned beside the CTA; "How it works" carries a persistent primary
+// underline (a static current-route stand-in — real active-route state wires
+// downstream at production-port time, the static subset has no {expr} to key it),
+// the other links get a hover underline-wipe.
+//
+// MOBILE (< 48rem): the inline nav + CTA collapse behind a hamburger toggle. The
+// toggle is a PURE-CSS checkbox disclosure (peer / peer-checked) so it opens with
+// no client JS — the <input> is the peer, the <label> flips it, and the mobile
+// sheet (a later sibling) expands via a grid-rows 0fr->1fr + opacity transition
+// on the committed 400ms ease-out ladder. The sheet carries the nav links AND the
+// starter-kit CTA.
+//
+// This is a NON-MODAL disclosure, not a dialog: NO focus trap, NO scroll-lock.
+// The sheet's links stay in the a11y tree while collapsed (this grid-rows/opacity
+// technique keeps them focusable — NOT display:none), so the keyboard contract is
+// light and IMPLEMENTED here (model B): the pointer toggle carries
+// tabindex=-1 + aria-hidden so it is a touch/click-only affordance, keyboard users
+// Tab straight to the links, and `focus-within` on the sheet reveals it (union'd
+// with `peer-checked` for the pointer path). What still ports downstream: the
+// prefers-reduced-motion collapse to 1ms (determinism.css only masks it in the
+// playground), and a real visible-focus treatment / production hardening if the
+// project's a11y bar wants more than the UA focus ring. See the pin's
+// interactivity-flags; do NOT assume the rest ports automatically from this demo.
+//
+// Composes the shared Button (E3) as the CTA; the wrapper sets the on-light green
+// PRIMARY palette as data via [--sek-btn-*:...] on <header> (so BOTH the desktop
+// CTA and the mobile-sheet CTA inherit it), sized sm. green = identity + action.
+//
+// Static subset: plain class="...", real markup, no className / class:list /
+// {expr} / client:*. Tokens resolve through the importing page's playground.css.
+import Button from '../elements/Button.astro'
+---
+<header class="pb-[var(--sek-header-gap,6rem)] [--sek-btn-bg:var(--sek-color-primary)] [--sek-btn-fg:var(--sek-color-on-primary)] [--sek-btn-bg-hover:var(--sek-color-green-30)] [--sek-btn-bg-active:var(--sek-color-green-20)] [--sek-btn-pad:0.5rem_1.25rem] [--sek-btn-text:var(--sek-font-size-sm)]">
+  <input type="checkbox" id="site-nav" class="peer sr-only" tabindex="-1" aria-hidden="true" />
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-4">
+    <span class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-lg)] font-semibold tracking-tight text-[color:var(--sek-color-on-surface)]">SEK</span>
+    <div class="hidden items-center gap-9 md:flex">
+      <nav class="flex items-center gap-8">
+        <a href="#" class="relative text-[length:1rem] font-semibold text-[color:var(--sek-color-on-surface)]">How it works<span class="absolute -bottom-1.5 left-0 h-[2px] w-full rounded-[2px] bg-primary"></span></a>
+        <a href="#" class="relative text-[length:1rem] font-semibold text-[color:var(--sek-color-on-surface-variant)] transition-colors duration-[250ms] ease-[var(--sek-ease-out)] after:absolute after:-bottom-1.5 after:left-0 after:h-[2px] after:w-0 after:rounded-[2px] after:bg-primary after:content-[''] hover:text-[color:var(--sek-color-on-surface)] hover:after:w-full">Compare</a>
+        <a href="#" class="relative text-[length:1rem] font-semibold text-[color:var(--sek-color-on-surface-variant)] transition-colors duration-[250ms] ease-[var(--sek-ease-out)] after:absolute after:-bottom-1.5 after:left-0 after:h-[2px] after:w-0 after:rounded-[2px] after:bg-primary after:content-[''] hover:text-[color:var(--sek-color-on-surface)] hover:after:w-full">Docs</a>
+      </nav>
+      <Button>Get the starter kit</Button>
+    </div>
+    <label for="site-nav" tabindex="-1" aria-hidden="true" class="inline-flex cursor-pointer items-center justify-center rounded-[4px] border border-[color:var(--sek-color-outline-variant)] p-2 text-[color:var(--sek-color-on-surface)] md:hidden">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="17" x2="21" y2="17"></line></svg>
+    </label>
+  </div>
+  <div class="grid grid-rows-[0fr] bg-[color:var(--sek-color-surface-variant)] opacity-0 transition-[grid-template-rows,opacity] duration-[400ms] ease-[var(--sek-ease-out)] peer-checked:grid-rows-[1fr] peer-checked:opacity-100 focus-within:grid-rows-[1fr] focus-within:opacity-100 md:hidden [--sek-btn-pad:0.75rem_1.5rem] [--sek-btn-text:var(--sek-font-size-md)]">
+    <div class="overflow-hidden">
+      <div class="border-t border-[color:var(--sek-color-outline-variant)] px-6 pb-8 pt-4">
+        <nav class="flex flex-col gap-2">
+          <a href="#" class="text-[length:var(--sek-font-size-xl)] font-semibold tracking-tight text-[color:var(--sek-color-on-surface)]">How it works</a>
+          <a href="#" class="text-[length:var(--sek-font-size-xl)] font-semibold tracking-tight text-[color:var(--sek-color-on-surface)]">Compare</a>
+          <a href="#" class="text-[length:var(--sek-font-size-xl)] font-semibold tracking-tight text-[color:var(--sek-color-on-surface)]">Docs</a>
+        </nav>
+        <div class="pt-6">
+          <Button>Get the starter kit</Button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- SITE VERTICAL RHYTHM — a small relational stylesheet, not per-section utilities.
+     Sections carry only semantic classes (`section`, and `background-strip` for full-bleed
+     colour bands); the SPACING between them is expressed with sibling selectors here, so a
+     section can be reordered and the correct spacing follows automatically — nothing is
+     hardcoded onto a section that would break when it moves. Three numbers are the whole
+     knob; tune them here and the site follows. -->
+<style is:global>
+  :root {
+    --sek-section-gap: 8rem;   /* gap between plain sections */
+    --sek-strip-pad: 6rem;     /* a background strip's internal padding (top & bottom) */
+    --sek-header-gap: 6rem;    /* gap below the site header */
+  }
+
+  /* Mobile (< 48rem): tighten the whole rhythm. Everything derives from these three tokens,
+     so this single override moves every gap and strip inset across the site at once. */
+  @media (max-width: 48rem) {
+    :root {
+      --sek-section-gap: 4rem;
+      --sek-strip-pad: 4rem;
+      --sek-header-gap: 3rem;
+    }
+  }
+
+  /* Every flow section owns the gap below it — single-owned, no doubling. */
+  .section { margin-bottom: var(--sek-section-gap); }
+
+  /* A full-bleed colour band. Its colour padding replaces the transparent bottom gap, so
+     the band never leaves a transparent split and adjacent strips form one continuous zone. */
+  .background-strip {
+    margin-bottom: 0;
+    padding-block: var(--sek-strip-pad);
+  }
+
+  /* Relational: a plain section immediately after a strip opens with padding in its own
+     surface, so its content clears the band. Adjacent-sibling, so it re-evaluates on reorder. */
+  .background-strip + .section:not(.background-strip) { padding-top: var(--sek-strip-pad); }
+
+  /* Two strips in a row are one continuous colour band: the first strip's bottom padding
+     already provides the internal gap, so the second must NOT add its own top padding on top
+     of it — otherwise the same-colour zone carries a doubled gap between its rows. */
+  .background-strip + .background-strip { padding-top: 0; }
+</style>

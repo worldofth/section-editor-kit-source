@@ -1,0 +1,640 @@
+{
+  "spec": "wordpress-integration",
+  "created": "2026-02-25T11:30:00Z",
+  "meta": {
+    "spec_path": ".claude/specs/wordpress-integration",
+    "total_tasks": 27,
+    "completed_tasks": 0,
+    "phases": [
+      {
+        "phase": 1,
+        "title": "Docker Environment"
+      },
+      {
+        "phase": 2,
+        "title": "Bedrock Installation"
+      },
+      {
+        "phase": 3,
+        "title": "Sage Theme"
+      },
+      {
+        "phase": 4,
+        "title": "Plugin Skeleton"
+      },
+      {
+        "phase": 5,
+        "title": "Config Resolution"
+      },
+      {
+        "phase": 6,
+        "title": "Data Persistence"
+      },
+      {
+        "phase": 7,
+        "title": "PHP Testing"
+      },
+      {
+        "phase": 8,
+        "title": "Final Validation"
+      }
+    ],
+    "rules": [
+      "Avoid deleting or editing tests without understanding their purpose and impact",
+      "Do not mark passes: true without actually running validation",
+      "Update status immediately after completing task",
+      "When reality pushes back, explore before correcting",
+      "Tasks can be restructured if learning reveals better approach",
+      "Docker containers must be running before any make wp or make composer commands",
+      "Always verify gitignore state after installing new packages or creating new directories",
+      "PHP plugin code must match the DOM contract in src/main.tsx:9-16 exactly"
+    ],
+    "deviation_tracking": {
+      "expected_per_10_tasks": 3,
+      "current_count": 2,
+      "alert_threshold_exceeded": false,
+      "tasks_with_deviations": [
+        "wi-3-1",
+        "wi-7-1"
+      ]
+    }
+  },
+  "tasks": [
+    {
+      "id": "wi-1-1",
+      "title": "Create Docker configuration files",
+      "phase": 1,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [],
+      "validations": [],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "wi-1-2",
+      "title": "Create Makefile for container management",
+      "phase": 1,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "wi-1-1"
+      ],
+      "validations": [],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "wi-1-3",
+      "title": "Verify Docker environment starts correctly",
+      "phase": 1,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "wi-1-2"
+      ],
+      "validations": [],
+      "requires_human_review": true,
+      "human_review_reason": "Phase 1 boundary — verify Docker infrastructure before installing WordPress",
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "wi-2-1",
+      "title": "Install Bedrock and configure environment",
+      "phase": 2,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "wi-1-3"
+      ],
+      "validations": [],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "wi-2-2",
+      "title": "Initialize WordPress database and admin user",
+      "phase": 2,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "wi-2-1"
+      ],
+      "validations": [],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "wi-2-3",
+      "title": "Configure gitignores for nested structure",
+      "phase": 2,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "wi-2-2"
+      ],
+      "validations": [],
+      "requires_human_review": true,
+      "human_review_reason": "Phase 2 boundary — verify gitignore nesting, WordPress loads, WP-CLI works before proceeding",
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "wi-3-1",
+      "title": "Install Sage theme",
+      "phase": 3,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "wi-2-3"
+      ],
+      "validations": [],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 1,
+        "details": [
+          {
+            "session_id": "session-8",
+            "timestamp": "2026-02-25T14:00:00Z",
+            "type": "technical_constraint",
+            "description": "npm install ran on host instead of in container because php-cli lacks Node.js; gitignore used specific entry instead of assumed wildcard pattern"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wi-3-2",
+      "title": "Activate Sage and verify frontend",
+      "phase": 3,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "wi-3-1"
+      ],
+      "validations": [],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "wi-4-1",
+      "title": "Create plugin directory structure and main file",
+      "phase": 4,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "wi-2-3"
+      ],
+      "validations": [],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "wi-4-2",
+      "title": "Update Vite build to output to plugin directory",
+      "phase": 4,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "wi-4-1"
+      ],
+      "validations": [
+        "type-check",
+        "lint",
+        "test",
+        "build"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "wi-4-3",
+      "title": "Implement PHP asset enqueuing with Vite manifest",
+      "phase": 4,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "wi-4-2"
+      ],
+      "validations": [],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "wi-4-4",
+      "title": "Implement meta box with editor DOM structure",
+      "phase": 4,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "wi-4-3"
+      ],
+      "validations": [
+        "browser"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "Phase 4 boundary — verify assets enqueue, classic editor works, DOM structure matches main.tsx contract",
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "wi-5-1",
+      "title": "Create ConfigLoader PHP class",
+      "phase": 5,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "wi-4-4"
+      ],
+      "validations": [],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "wi-5-2",
+      "title": "Copy existing YAML configs and create post-type files",
+      "phase": 5,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "wi-5-1"
+      ],
+      "validations": [],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "wi-5-3",
+      "title": "Wire ConfigLoader into MetaBox rendering",
+      "phase": 5,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "wi-5-2"
+      ],
+      "validations": [],
+      "requires_human_review": true,
+      "human_review_reason": "Phase 5 boundary — verify YAML loading, fallback chain, editor renders with real config",
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "wi-5-4",
+      "title": "Browser verification of editor rendering in WordPress",
+      "phase": 5,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "wi-5-3a"
+      ],
+      "validations": [
+        "browser"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "wi-5-3"
+      ],
+      "validations": [
+        "type-check",
+        "lint",
+        "test",
+        "build"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "id": "wi-5-3a",
+      "title": "Create scoped preflight CSS for WordPress embedding",
+      "phase": 5
+    },
+    {
+      "id": "wi-6-1",
+      "title": "Create PostMeta PHP class",
+      "phase": 6,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "wi-5-3"
+      ],
+      "validations": [],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "wi-6-2",
+      "title": "Wire saved data into MetaBox hidden input",
+      "phase": 6,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "wi-6-1"
+      ],
+      "validations": [],
+      "requires_human_review": true,
+      "human_review_reason": "Phase 6 boundary — verify save/load round-trip end-to-end",
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "wi-6-3",
+      "title": "Verify full data persistence round-trip",
+      "phase": 6,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "wi-6-2"
+      ],
+      "validations": [
+        "browser"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "wi-7-1",
+      "title": "Set up PHPUnit with WordPress test suite",
+      "phase": 7,
+      "status": "passed",
+      "complexity": "2hr",
+      "dependencies": [
+        "wi-6-2"
+      ],
+      "validations": [],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 1,
+        "details": [
+          {
+            "session_id": "session-025",
+            "timestamp": "2026-02-25T17:00:00Z",
+            "type": "technical_constraint",
+            "description": "PHPUnit downgraded to ^9.6 (from planned ^10.0) due to WordPress test suite incompatibility; added yoast/phpunit-polyfills as mandatory dependency; MySQL SSL workaround needed for MariaDB client vs MySQL 8.0 server"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wi-7-2",
+      "title": "Write ConfigLoader tests",
+      "phase": 7,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "wi-7-1"
+      ],
+      "validations": [],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "wi-7-3",
+      "title": "Write PostMeta and plugin integration tests",
+      "phase": 7,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "wi-7-2"
+      ],
+      "validations": [],
+      "requires_human_review": true,
+      "human_review_reason": "Phase 7 boundary — verify all PHP tests pass before final validation",
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "wi-8-1",
+      "title": "Run full JavaScript test suite",
+      "phase": 8,
+      "status": "passed",
+      "complexity": "15min",
+      "dependencies": [
+        "wi-7-3"
+      ],
+      "validations": [
+        "type-check",
+        "lint",
+        "test",
+        "build"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "wi-8-2",
+      "title": "Run full PHP test suite",
+      "phase": 8,
+      "status": "passed",
+      "complexity": "15min",
+      "dependencies": [
+        "wi-7-3"
+      ],
+      "validations": [],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "wi-8-3",
+      "title": "End-to-end browser test of complete flow",
+      "phase": 8,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "wi-8-1",
+        "wi-8-2"
+      ],
+      "validations": [
+        "browser"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "wi-8-4",
+      "title": "Human review of WordPress integration",
+      "phase": 8,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "wi-8-3"
+      ],
+      "validations": [],
+      "requires_human_review": true,
+      "human_review_reason": "Final human review gate — verify all acceptance criteria met, review PHP code quality",
+      "failure_count": 0,
+      "last_failure_reason": null,
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    }
+  ]
+}

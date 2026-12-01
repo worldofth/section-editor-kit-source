@@ -1,0 +1,18 @@
+# Per-framework question index. Each framework's question corpus directory
+# carries one of these at questions/{framework-id}/index.yaml alongside one
+# markdown file per question. Workshop skills read this file to discover
+# which questions are available for the framework and to consult their
+# weights and coverage-lens assignments before deploying them in a session.
+
+framework_id: {framework-id}
+framework_category: {verbal|visual|system}
+coverage_lenses: []   # list of lens ids from the framework's coverage map
+
+questions: []
+# Entry shape:
+#   - id: kebab-case-question-id
+#     weight: 3
+#     lens: {lens-id-from-coverage_lenses}
+#     status: active        # active | retired
+#     summary: "One-line summary of the question"
+#     file: {question-id}.md

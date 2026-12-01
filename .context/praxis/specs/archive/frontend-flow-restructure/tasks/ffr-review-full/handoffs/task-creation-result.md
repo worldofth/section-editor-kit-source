@@ -1,0 +1,28 @@
+# Task Creation Result — ffr-review-full
+
+## Task overview
+
+`ffr-review-full` (phase 999) is the holistic full-spec review of the `frontend-flow-restructure` spec, the last review gate before closure. It reviews all nine implemented phases as a coherent whole — end-to-end data flow of the graph pin, cross-phase consistency of the altitude write-path, completeness against the eight Acceptance Criteria, the reopen-two-closed-specs trajectory decision, and accumulated process/template patterns — then issues APPROVE / REQUEST_CHANGES / BLOCK. On pass it hands off to `ffr-final`, which performs the `active.yaml → completed.yaml` migration; this review does not itself close the spec.
+
+It is a review task, so it uses the review-pipeline shape: `review → human-decision → review-fix (optional) → documentation`, with the `review/` and `documentation/` subdirectories only (no `generator/` or `evaluator/`).
+
+## Template catalogue patterns referenced
+
+- `review/prompt.md` **adapts** `templates/review/full-spec-review.md` (not `phase-review.md` — this is a full-spec review). The base template's three-section spine (Section 1 Code Findings / Section 2 Lesson Recommendations / Section 3 Template Catalogue Recommendations), its full-spec pre-spine headers (Executive Summary / Changes Overview / What's Good), and its nine holistic dimensions are preserved by reference; the prompt adds only spec-specific focus areas and four replayable appendices layered AFTER Section 3 and BEFORE the Recommendation. The appendix-after-spine shape mirrors the pattern ffr-9-review used with phase-review.md, applied here to the full-spec template.
+- `review/human-decision.md` **adapts** `templates/review/human-decision.md` — three-gate structure intact. The one substantive addition is an explicit **N/A disposition of the base template's Live-Regression Closure Verification sidebar**: this spec's browser gate was `agent-browser` against the localhost Astro playground with throwaway trees, not live-site named posts with DO-NOT-REVERT markers, so the sidebar's live-vs-synthetic deferral does not apply and is recorded closed rather than silently skipped.
+- `review/review-fix.md` **adapts** `templates/review/review-fix.md` — minimal adaptation; adds the full-spec class-of-deliverable routing (source/script vs diagram vs six-source-parity vs governing-spec-prose), the mandatory gate/parse re-run per class, and the hard "do NOT perform active→completed" boundary.
+- `documentation/prompt.md` **adapts** `templates/documentation/review.md` (the review-pipeline documentation variant, whose context contract — `review_handoff` / `human_decision_handoff` / `review_fix_handoff` / `task_status_intent`, `review_type`, `phase_number` — differs from the standard doc step). Adapted for `review_type: full-spec-review`, `phase_number: 999`, `current_phase` staying at 999, and `next_task → ffr-final` on pass.
+
+## Validations rationale
+
+`validations: []` — review tasks carry no generator/evaluator mechanical gate of their own. The mechanical suite is exercised *inside* the review as Appendix A (the full-gate run at HEAD), which is load-bearing because Phase 1 reworked real build tooling (Astro, three `.mjs` gate scripts, their Vitest specs). This is intentionally an in-review check, not a task-level `validations` entry, because the review agent runs and interprets it as part of the holistic assessment (including baseline-vs-spec-work attribution) rather than as a pass/fail pipeline gate.
+
+## Prompt design choices
+
+The review prompt is optimised for a **replayable, evidence-grounded** closure review rather than a re-derivation of the phase reviews. The four appendices target the spec's genuinely load-bearing claims and instruct the reviewer to reproduce them rather than trust recorded passes: A the full mechanical gate at HEAD (the Phase-1 build-tooling regression backstop), B the six-source pin-schema byte-symmetric parity (the central data-model claim, re-grepped independently of ffr-3-review), C the Astro visual-gate determinism (verified against recorded md5 evidence, with an optional live re-capture), and D the diagram parse + Closure-Disposition-substance + closure-boundary (`active` not yet migrated) + Dual-Write retroactive sweep. All nine canonical `reviews/phase-{1..9}-review.md` files were confirmed present at authoring time, so the Dual-Write sweep is expected to come back clean. No static context files were staged — the review's Context Loading Procedure reads the spec, plan, task index, handoffs, sessions, phase reviews, diff, lessons, and config directly; a frozen snapshot would only go stale.
+
+## Concerns and risks
+
+- **Appendix A baseline attribution.** If a gate fails at HEAD, the reviewer must attribute it (spec-work vs pre-existing) via `git log`/`git blame`. The prompt directs this and cites `test-failures-never-out-of-scope` so a "baseline" failure is surfaced, not passed through — but the attribution judgement is the reviewer's and could be a friction point.
+- **Appendix C live re-run is optional.** At closure, evidence-coherence verification is the required floor; a full live build + agent-browser re-capture is a nice-to-have the reviewer (or the human-decision step) may run. The prompt is explicit that the reviewer must not imply a live run happened when only evidence was checked.
+- **Closure boundary discipline is split across two tasks.** This review must NOT migrate `active → completed`; `ffr-final` does. Both the review-fix prompt and the documentation prompt restate that boundary, because the natural instinct at a passing closure review is to "finish the job" — the split is deliberate (the migration follows the review's APPROVE, gated by the human).

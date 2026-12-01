@@ -1,0 +1,9 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator prompt adapted with PHP cross-boundary context for metadata fields in AdminPages meta-config"
+    - "Evaluator includes browser scenarios for metadata field rendering and save round-trip"

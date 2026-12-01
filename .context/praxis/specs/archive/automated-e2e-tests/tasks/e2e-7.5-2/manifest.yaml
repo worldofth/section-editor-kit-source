@@ -1,0 +1,10 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/mu-plugin.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator combines generator/mu-plugin.md (file-shape discipline: env-gate ordering, function_exists guard, getenv() not $_ENV, hook timing reference) with generator/coordinated-fix.md sweep-table discipline (the task bundles the singleton fix and the un-skip across two spec files into one commit)."
+    - "Evaluator strips Phase 1 mechanical checks (validations array is [browser] only) and uses Phase 2 Playwright-Dispatch Variant kitchen-sink flavour, plus a singleton-binding probe via docker-exec wp-eval spl_object_hash on both environments."
+    - "Added static context file generator/c2-finding-and-singleton-bug.md quoting the C2 finding from regression-test-evidence.md and the e2e-7-1 deviation (e) text describing the bug, plus the spec file:line locations of the skip annotation sites."

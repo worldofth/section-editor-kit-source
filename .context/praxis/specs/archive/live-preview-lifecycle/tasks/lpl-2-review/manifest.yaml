@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md for the two-task server-anchor-contract phase, preserving the three-section spine, sub-headers, and pre-spine headers verbatim. Eight phase-specific focus areas layer on top as Section 1 subsections or the '## Phase 2-Specific Analyses' appendix: the anchor-inversion reality test (the spec's named Review Trigger — an independent agent-browser pass, not a re-read of task evidence), two-engine attr parity, wrapper/envelope removal completeness (double-run sweeps), marker-migration completeness, detection/fallback/warning quality incl. the maker-approved __global_wrapper__ exclusion, the A2 consumer-grep verification, the AVL audit with an explicit premature-advancement check for A1/A3/A6/A8, and the e2e dispatch-evidence audit."
+    - "review/human-decision.md keeps the three decision gates intact; Decision 1 is framed against the Phase 3 seam (the client rewrite consumes the exact fragment shapes this phase ships — raw multi-root output, the fallback single-wrapper shape, and the new warnings payload key)."
+    - "review/review-fix.md carries the established pipeline compensation: scoping is already decided at the human-decision gate; the prompt directs the agent to the recorded verdicts and forbids re-asking. Defaults to the inline path given the concentrated surface; lists the likely Phase 2 fix shapes."
+    - "documentation/prompt.md adapts documentation/review.md with concrete orchestrator-context values and the phase-specific next-task computation (lpl-3-1 on a clean pass; current_phase advances to 3)."

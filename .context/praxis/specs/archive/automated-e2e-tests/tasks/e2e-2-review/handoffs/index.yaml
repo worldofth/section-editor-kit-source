@@ -1,0 +1,28 @@
+entries:
+  - step: review
+    file: review-result.md
+    iteration: 1
+    status: complete
+    verdict: REQUEST_CHANGES
+    timestamp: 2026-05-07T17:40:00Z
+  - step: review-reflection
+    file: process-reflection-review.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-05-07T17:40:00Z
+  - step: human-decision
+    file: human-decision-result.md
+    iteration: 1
+    status: complete
+    decision: REQUEST_CHANGES
+    timestamp: 2026-05-07T16:52:42Z
+  - step: review-fix
+    file: review-fix-result.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-05-07T17:04:47Z
+  - step: documentation
+    file: documentation-result.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-05-07T17:09:07Z

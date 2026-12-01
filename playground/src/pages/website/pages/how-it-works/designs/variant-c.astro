@@ -1,0 +1,83 @@
+---
+// DIRECTION CONTRACT — website/how-it-works — design variant C (branching spine, out-of-box)
+// thesis: Make "four properties follow from one decision" literal. The spine begins at a single green
+//         origin node — the one decision — and branches down a toned brand-anchor rule into four
+//         lifted cards, each hung on the spine by a layered numbered badge, revealed one at a time
+//         top-to-bottom. The page's whole argument becomes its structure. Maxed budget across all
+//         five axes, fundamentals intact: AA contrast, on-token colour, 0/2/4/pill radii, ease-out
+//         family, prefers-reduced-motion honoured.
+// budget-profile:
+//   color-strategy:          maxed        (green origin = the single decision / identity; lavender secondary-container badges; brand-anchor spine + payoff; warm surface-variant cards — full family use, on-token)
+//   typographic-expression:  maxed        (full-ramp span: 5xl display h1 down to sm eyebrows in one composition, sharp display-vs-support contrast)
+//   depth-materiality:       maxed        (pill badges with ring + shadow layered off a 2px toned spine; 4px lifted cards with elevation; z-stacking, no banned 6-16px radius)
+//   motion:                  maxed        (full orchestration: origin then four staggered fade-ups down the spine on the sek duration/stagger ladder, ease-out-expo; reduced-motion collapses to instant)
+//   delight:                 maxed        (the branch-from-one-node moment, the layered ring badges, the lifted cards, the sequential down-spine reveal — multiple composed moments)
+// variant-basis: out-of-box
+// COMPOSED BY REFERENCE: this page is now assembly — header + inline intro opener, then three composed
+//   sections. The S2 signature spine is extracted to components/sections/MechanismSpine.astro (section pin
+//   how-it-works-section-01) and composed here by reference, so a restyle of the spine propagates back into
+//   this page automatically and re-pointing the reference swaps spine variants. The spine carries the four
+//   mechanisms AND the value-preserved payoff as its TERMINAL convergence node — a bespoke S2 treatment,
+//   NOT the shared F3 dark ProseCardDark — so the payoff reads as the CONCLUSION of the four rather than a
+//   second dark band beside the CTA. The foot CTA reuses the shared F2 CtaBand (home-section-02) and the
+//   footer the shared F1 Footer (home-section-01). The intro is the F3 prose language inline as the page
+//   opener (it carries the page's one <h1>). Static subset: plain class="...", real markup, no
+//   className/class:list/{expr}/client:*.
+import '../../../../../../playground.css'
+import SiteHeader from '../../../../../components/sections/SiteHeader.astro'
+import MechanismSpine from '../../../../../components/sections/MechanismSpine.astro'
+import CtaBand from '../../../../../components/sections/CtaBand.astro'
+import Footer from '../../../../../components/sections/Footer.astro'
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <style is:inline>@import url('https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap');</style>
+    <title>how-it-works — design variant C (branching spine, out-of-box)</title>
+  </head>
+  <body class="bg-surface text-on-surface text-[length:var(--sek-font-size-md)]">
+    <SiteHeader />
+
+    <!-- 1. INTRO — F3 prose language as the page opener (carries the page's one <h1>) -->
+    <section class="section">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="max-w-3xl">
+          <p class="text-[length:var(--sek-font-size-sm)] font-semibold uppercase tracking-[0.18em] text-primary">How it works</p>
+          <h1 class="mt-6 font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-5xl)] font-semibold leading-[1.05] tracking-tight">How SEK works</h1>
+          <p class="mt-7 max-w-2xl text-[length:var(--sek-font-size-lg)] leading-relaxed text-[color:var(--sek-color-on-surface-variant)]">SEK borrows a discipline from frontend development: split your work by section, not by technology. A section is one articulable unit &mdash; its fields, its config, and its template &mdash; kept together instead of scattered across a template file, a JSON export, the database, and the editor UI.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2-6. THE FOUR MECHANISMS + payoff conclusion — S2 signature, composed by reference
+         (components/sections/MechanismSpine.astro; section pin how-it-works-section-01). The origin
+         node, the four branching mechanism cards, the terminal "preserved upward" payoff node, and the
+         entrance motion all live in the section now; re-pointing this reference is how the page swaps
+         spine variants. -->
+    <section class="section">
+      <MechanismSpine />
+    </section>
+
+    <!-- 7. FOOT CTA — F2 CtaBand shared base; single page CTA at the foot per the sitemap -->
+    <section class="section">
+      <div class="mx-auto max-w-6xl px-6">
+        <CtaBand>
+          <Fragment slot="framing">The fastest way to see all four working in a real theme.</Fragment>
+          <Fragment slot="support">The starter kit installs SEK into a real theme, so you can watch co-located config, version control, safe schema changes, and data-and-template separation in one place.</Fragment>
+        </CtaBand>
+      </div>
+    </section>
+
+    <!-- FOOTER — F1 shared base; how-it-works projects its own exit links -->
+    <Footer>
+      <Fragment slot="links">
+        <a href="#" class="underline decoration-[var(--sek-color-outline)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:decoration-[var(--sek-color-surface)]">Compare free and paid</a>
+        <a href="#" class="underline decoration-[var(--sek-color-outline)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:decoration-[var(--sek-color-surface)]">Read the docs</a>
+      </Fragment>
+    </Footer>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/skill-implementation.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Adapted skill-implementation.md: stripped TypeScript code references; substituted seed-set authoring contract specific to init route bootstrap mechanics."
+    - "Heavy adaptation of evaluator/prompt.md: stripped all mechanical checks (type-check/lint/test/build/browser — pure markdown authoring task) and substituted a four-phase qualitative assessment (path-sweep, structural correctness against seed-set manifest, idempotence + project-agnostic discipline, two-pass acceptance-criteria audit). Phase 5 executes init for real; this evaluator validates the SKILL.md's authored quality only."
+    - "Authored static context: generator/seed-set-manifest.md — canonical inventory of every directory init must create, every file init must write, the inline content for context-scaffold YAML/markdown files (lessons-index, tasks-index, progress-index, lesson-detail, session, spec, project-plan, task, diagram), and the placeholder commands.json structure. This decouples the prompt body (methodology + acceptance) from the inventory (the load-bearing detail)."
+    - "Embedded the embed-inline-vs-copy decision explicitly per project-plan.md Phase 4 Gotcha: scaffold content is embedded in init's SKILL.md inline rather than copied from frameworks/praxis/templates/, since context-scaffold templates live in .claude/templates/ only (not in the framework tree per far-1-1's classification). This makes init self-contained and project-portable."
+    - "Prescribed acceptance-criteria lesson with task-specific application: acceptance is 'produces documented seed set exactly + refuses gracefully on populated target', not 'SKILL.md was written'. Evaluator's two-pass audit verifies this in the handoff and independently against the file."

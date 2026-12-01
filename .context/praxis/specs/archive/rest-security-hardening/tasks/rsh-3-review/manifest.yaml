@@ -1,0 +1,15 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md for the two-task input-bounding phase (rsh-3-1 array/list bounds; rsh-3-2 pagination with the A5-tension three-outcome). The three-section spine (Code Findings / Lesson Recommendations / Template Catalogue Recommendations) is preserved verbatim, with the four pre-spine headers (Summary / Changes Overview / Validation Results / What's Good) and the closing Recommendation."
+    - "ONE phase-specific appendix layered after Section 3 and before the Recommendation, under a single '## Phase 3-Specific Analyses' header (canonical appendix pattern, Phase-4 worked-example shape): (1) Input-Bounding Coverage Matrix — one row per bound (resolve ids[] cap / value_override validate / clipboard LIMIT / global-sections LIMIT / migrations-preview pagination / apply-all pagination) with the cap value, the mechanism, and the PHPUnit test that pins it; (2) A5-Tension Outcome Note — which of A/B/C rsh-3-2 selected, whether A5 held (zero .ts/.tsx), and confirmation the dual-recording convention was honoured (## Outcome decision heading + deviations[0] pre_approved/budget_counted flags)."
+    - "Phase-3 focus areas layered onto the standard dimensions: mysql-temporary-table-reopen non-regression on every new/modified query; the three-outcome architectural decision correctly recorded and scoped; no read-route/permission regression; no React change (A5) unless outcome C was escalated + human-approved."
+    - "review-fix.md adaptation minimal (template already generic); the human-decision handoff carries scope so review-fix honours recorded decisions rather than re-asking. Phase-3 likely fix shapes noted (missing bound test, un-parameterised LIMIT, a same-statement double-table-reference introduced under pagination, an outcome recorded without dual-recording, a chunking scheme that skips/double-processes)."
+    - "documentation uses templates/documentation/review.md (review-task context contract: review_handoff / human_decision_handoff / review_fix_handoff / task_status_intent). This review passing is the Phase 3 boundary: it advances current_phase to 3 and recomputes next_task (-> rsh-4-1, no deps)."
+    - "Models mirror rsh-1-review/rsh-2-review: review=opus, human-decision=(no model, runs in main thread), review-fix=opus, documentation=haiku. Matches the task's default_model=opus."
+    - "Phase-3 review REQUEST_CHANGES (fix all) applied: (1.1) added an acceptance-criteria wording-reconciliation clause to the A5-Tension Outcome Note in review/prompt.md — the reviewer must not treat an Outcome-B internal-chunk implementation as a criterion miss on the strength of the spec's literal 'paginate' wording; only a genuinely unbounded per-request sweep is a finding."

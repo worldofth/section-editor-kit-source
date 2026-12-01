@@ -1,0 +1,14 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/skill-implementation.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Evaluator uses markdown-only variant — validations array is empty; deliverable is one SKILL.md with substantial inline scaffold content (eight inline files documented, three recursive copy operations documented)."
+    - "Evaluator Phase Po is skipped with codified rationale — deliverable is praxis-style framework content authored AT this project FOR this project's brand framework workflow (twentieth-consecutive-precedent default-skip per templates/evaluator/prompt-markdown-only.md Phase Po codification)."
+    - "Evaluator Phase S extended with init-route-specific structural sub-checks: five-step structure; pre-init refusal on missing foundation runs BEFORE the idempotence check; the eight inline files are documented in Step 3 with file headers naming each destination path; the three recursive copy operations are documented with source/destination paths; the verification table in Step 4 is present."
+    - "Evaluator Phase P (Pattern-Parity) compares the five-step shape against discovery's init SKILL.md, allowing for the brand-specific extension (foundation refusal as the first check)."
+    - "Evaluator Phase Q includes a cross-source schema parity check — the inline session-template (File 2 of 8) YAML appendix schema must match what Phase 5's brand-framework runner is documented to write (Logic-vs-Treatment tags + provenance citations + questions-deployed + lenses-touched + session-retrospective-notes + re-entry-markers)."
+    - "Generator prompt embeds two prescribed lessons inline: conversational-vs-autonomous (init is mechanical scaffolding, not conversation; the SKILL prose must read as deterministic file production) and cross-source-schema-parity (the inline session-template's YAML appendix schema is the canonical source the Phase 5 runner will mirror; runtime-grep the spec's Data Models section before publishing)."
+    - "generator/context-references.md provides the discovery init SKILL reading list, the eight-inline-file content contracts, the three-copy-operation paths, the foundation-check-first ordering rule, the cross-source schema parity discipline, and the bcf-1-1 + bcf-1-2 predecessor runtime-read instructions."

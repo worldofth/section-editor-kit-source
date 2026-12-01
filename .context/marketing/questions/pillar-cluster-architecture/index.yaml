@@ -1,0 +1,58 @@
+framework-id: pillar-cluster-architecture
+framework-category: content-system
+coverage-lenses:
+  - pillar-selection
+  - cluster-mapping
+  - derivative-genuineness-check
+  - pillar-to-mandate-alignment
+  - conversion-hub-cross-reference
+
+questions:
+  - id: ground-you-can-own
+    weight: 3
+    lens: pillar-selection
+    status: active
+    summary: "Names the ground the subject can credibly own that a client would actually come to them for"
+    file: ground-you-can-own.md
+
+  - id: pillar-list-survival-cut
+    weight: 3
+    lens: pillar-selection
+    status: active
+    summary: "Tests pillar durability by asking which would survive a forced halving of the list"
+    file: pillar-list-survival-cut.md
+
+  - id: cluster-decomposition
+    weight: 3
+    lens: cluster-mapping
+    status: active
+    summary: "Works through what a pillar's cluster actually decomposes into and how each piece relates to the anchor"
+    file: cluster-decomposition.md
+
+  - id: derivative-versus-repost
+    weight: 3
+    lens: derivative-genuineness-check
+    status: active
+    summary: "Names what makes a piece a genuine derivative rather than the same idea posted twice"
+    file: derivative-versus-repost.md
+
+  - id: past-pieces-cluster-audit
+    weight: 3
+    lens: derivative-genuineness-check
+    status: active
+    summary: "Audits recent pieces under a pillar for which are genuine clusters and which are reposts in disguise"
+    file: past-pieces-cluster-audit.md
+
+  - id: pillar-mandate-tie
+    weight: 3
+    lens: pillar-to-mandate-alignment
+    status: active
+    summary: "Checks a pillar against the tactical mandate's named priorities and prunes ties that don't hold"
+    file: pillar-mandate-tie.md
+
+  - id: pillar-content-routing-destination
+    weight: 3
+    lens: conversion-hub-cross-reference
+    status: active
+    summary: "Confirms where content under a pillar routes back to and whether that destination actually exists"
+    file: pillar-content-routing-destination.md

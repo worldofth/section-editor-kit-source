@@ -1,0 +1,22 @@
+entries:
+  - step: coding
+    file: coding-result.md
+    status: complete
+    context_stats:
+      tokens_used: 28718
+      window_percentage: 3
+    timestamp: 2026-04-01T00:55:00Z
+  - step: validation
+    file: validation-result.md
+    status: complete
+    context_stats:
+      tokens_used: 27639
+      window_percentage: 3
+    timestamp: 2026-04-01T00:58:00Z
+  - step: browser-testing
+    file: browser-result.md
+    status: complete
+    context_stats:
+      tokens_used: 29620
+      window_percentage: 3
+    timestamp: 2026-04-01T01:05:00Z

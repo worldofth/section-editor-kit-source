@@ -1,0 +1,43 @@
+task_id: ds-4-2
+title: "First capture pass against both showcase stacks (agent-browser, reduced-motion first, absolute paths)"
+phase: 4
+
+pipeline:
+  # MAIN-THREAD EXECUTION — do NOT dispatch this step as a subagent. This generator runs a
+  # LIVE agent-browser capture road-test (docker bring-up -> demo seed -> navigate ->
+  # set media reduced-motion -> screenshot) against the two showcase stacks. Per the
+  # project's agent-browser notes, a dispatched browser-testing subagent has restricted
+  # permissions and auto-denies agent-browser, so a subagent dispatch fails at the first
+  # capture call and voids the pass (fr-6-1 main-thread precedent; the [browser] gate is a
+  # generator-recorded road-test the evaluator VERIFIES, not re-runs). work-next MUST run
+  # this step in the main conversation thread and drive agent-browser directly. The
+  # `model: sonnet` field records intent; the orchestrator executes it inline rather than
+  # dispatching.
+  - step: generator
+    prompt: generator/prompt.md
+    model: sonnet
+    context:
+      - generator/capture-environment.md
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    prompt: evaluator/prompt.md
+    model: sonnet
+    dynamic:
+      handoffs: from:generator
+    handoff: handoffs/evaluator-result.md
+
+  - step: documentation
+    prompt: documentation/prompt.md
+    model: haiku
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

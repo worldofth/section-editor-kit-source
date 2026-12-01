@@ -1,0 +1,38 @@
++ install_test_suite
++ mkdir -p /tmp/wordpress-tests-lib
++ local TMPDIR=/tmp
++ local ARCHIVE_URL=https://github.com/WordPress/wordpress-develop/archive/refs/tags/7.1.2.tar.gz
++ local ARCHIVE_FILE=/tmp/wp-develop-7.1.2.tar.gz
++ download https://github.com/WordPress/wordpress-develop/archive/refs/tags/7.1.2.tar.gz /tmp/wp-develop-7.1.2.tar.gz
+++ which curl
++ '[' /usr/bin/curl ']'
++ curl -sfL https://github.com/WordPress/wordpress-develop/archive/refs/tags/7.1.2.tar.gz
++ '[' '!' -s /tmp/wp-develop-7.1.2.tar.gz ']'
++ cd /tmp
++ tar xzf /tmp/wp-develop-7.1.2.tar.gz
++ local EXTRACTED_DIR
+++ head -1
+++ ls -d wordpress-develop-7.1.2
++ EXTRACTED_DIR=wordpress-develop-7.1.2
++ '[' -z wordpress-develop-7.1.2 ']'
++ cp -r /tmp/wordpress-develop-7.1.2/tests/phpunit/includes /tmp/wordpress-tests-lib/includes
++ cp -r /tmp/wordpress-develop-7.1.2/tests/phpunit/data /tmp/wordpress-tests-lib/data
++ rm -rf /tmp/wordpress-develop-7.1.2 /tmp/wp-develop-7.1.2.tar.gz
++ cd -
+/var/www/html/web/app/plugins/section-editor-kit
++ '[' '!' -f /tmp/wordpress-tests-lib/wp-tests-config.php ']'
++ download https://raw.githubusercontent.com/WordPress/wordpress-develop/trunk/wp-tests-config-sample.php /tmp/wordpress-tests-lib/wp-tests-config.php
+++ which curl
++ '[' /usr/bin/curl ']'
++ curl -sfL https://raw.githubusercontent.com/WordPress/wordpress-develop/trunk/wp-tests-config-sample.php
++ sed -i 's|dirname( __FILE__ ) . '\''/src/'\''|'\''/var/www/html/web/wp/'\''|' /tmp/wordpress-tests-lib/wp-tests-config.php
++ sed -i s/youremptytestdbnamehere/wordpress_test/ /tmp/wordpress-tests-lib/wp-tests-config.php
++ sed -i s/yourusernamehere/root/ /tmp/wordpress-tests-lib/wp-tests-config.php
++ sed -i s/yourpasswordhere/mysql8/ /tmp/wordpress-tests-lib/wp-tests-config.php
++ sed -i 's|localhost|mysql|' /tmp/wordpress-tests-lib/wp-tests-config.php
++ install_db
++ local ATTEMPTS=0
++ local MAX_ATTEMPTS=30
++ mysqladmin ping -hmysql -uroot -pmysql8 --skip-ssl --silent
+mysqld is alive
++ mysql -hmysql -uroot -pmysql8 --skip-ssl -e 'CREATE DATABASE IF NOT EXISTS `wordpress_test`;'

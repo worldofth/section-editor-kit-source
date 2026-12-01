@@ -1,0 +1,10 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator prompt adapted from generator/general.md with surgical-edit framing: two localised YAML edits (remove the frameworks-and-routes entry from context/praxis/specs/active.yaml, append a completed-shape entry to context/praxis/specs/completed.yaml). The prompt embeds the target schema by citing the config-editor-fixes entry as the pattern to match (name, path, status: completed, completed date, summary) and prescribes the summary distillation (1–2 sentences capturing the architectural migration — three-tree split, natural-language routing, init bootstrap)."
+    - "Evaluator prompt adapted from evaluator/prompt.md with mechanical checks stripped (no type-check, lint, test, or build — the task touches only two YAML files). Qualitative review focuses on: YAML parses cleanly, schema consistency with adjacent entries in completed.yaml (field ordering, blank-line separation), summary-faithfulness check (does the summary accurately reflect what the spec built, per spec.md), active.yaml no longer contains the frameworks-and-routes entry, completed.yaml gains exactly one new entry."
+    - "Documentation prompt adapts documentation/standard.md for the closure step: it records the final session of the spec, sets tasks/index.yaml's far-final entry to passed, sets current_phase to 999, sets next_task to null (spec complete). No expected deviation; the generator's scope is deterministic."

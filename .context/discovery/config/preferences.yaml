@@ -1,0 +1,24 @@
+# Project-local facilitator preferences for discovery. All fields are optional;
+# unspecified fields fall back to the framework-level default behaviour. Edit
+# this file only when the project has a considered reason to diverge from the
+# defaults — init ships it empty on purpose.
+#
+# Key-naming convention: hyphenated keys, matching the session-artefact
+# appendix schema (Element 4 of the category-session skills). A single
+# convention across all discovery YAML files keeps reader code uniform.
+
+# facilitator-tone
+#   Adjusts the default conversational register the workshop skills use.
+#   Allowed values: neutral | warm | dry | curious
+#   Default when unset: neutral
+
+# question-weight-bump-increment
+#   Controls how aggressively the category-retrospective route promotes
+#   question weights when usage signal is positive. Integer in the range
+#   1..5 on the weight scale; increments of 1 are the default.
+#   Default when unset: 1
+
+# prompt-for-session-notes-at-close
+#   Whether the category skills should prompt the facilitator for
+#   retrospective notes before closing a session artefact. Boolean.
+#   Default when unset: true

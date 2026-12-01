@@ -1,0 +1,173 @@
+---
+// S1 — Compare feature matrix (compare signature). The page's one page-owned
+// section: every feature grouped by capability area in a single aligned grid,
+// each row marked Free / Paid, under an E5 boundary-continuum bar that shows the
+// free scope, the boundary, and where paid extends. The Free column is one
+// continuous tinted (primary-container) stripe that STOPS at the paid-only Teams
+// group, making "nearly everything is free" legible at a glance without a sales
+// voice; the Free/Paid download header is mirrored at top and bottom so the tier
+// downloads are reachable at both ends of a long table.
+//
+// Page-owned signature: it bakes its own content (the five capability groups +
+// their features, the boundary bar, the download headers) and its own horizontal
+// placement (mx-auto max-w-6xl px-6). Vertical rhythm is NOT baked here — the
+// composing instance's <section> owns it (pt/pb on the band) so the shared cream
+// zone's spacing is single-owned and its background stays continuous; the instance
+// wraps it in a <section> and sets the band background.
+// It composes no shared element — the boundary bar (E5) is signature to compare
+// and only promoted to an element if reused elsewhere — so its pin carries
+// child-references: []. The former per-group cards were folded into one grid: a
+// single grid-cols keeps every column aligned top-to-bottom, which a comparison
+// table wants more than floating cards.
+//
+// Motion lives HERE, not on the composing page: the boundary-fill sweep and its
+// @keyframes are authored in this component's own scoped <style> so they travel
+// with the markup (Astro scopes <style> per component — leaving them on the page
+// would orphan the animation once this section is composed by reference). The
+// .sek-boundary-free class lives on baked markup inside this component, so scoped
+// styling reaches it; reduced motion collapses the sweep to 1ms. Static subset:
+// plain class="...", real markup, no className / class:list / {expr} / client:*.
+// Tokens resolve through the importing page's playground.css.
+//
+// Composes the shared Icon element (E4) for its Free/Paid check marks and the
+// "docs" / download arrows — a presentational leaf, not a design-graph child,
+// so the pin's child-references stay [].
+import Icon from '../elements/Icon.astro'
+import Button from '../elements/Button.astro'
+import ArrowLink from '../elements/ArrowLink.astro'
+---
+<div class="mx-auto max-w-6xl px-6">
+  <!-- E5 boundary bar — considered continuum, full width, Free span fills on load -->
+  <div class="w-full">
+    <div class="flex h-3 w-full items-stretch overflow-hidden rounded-[2px] border border-[var(--sek-color-outline-variant)]">
+      <div class="sek-boundary-free w-4/5 origin-left bg-primary"></div>
+      <div class="w-0.5 bg-[var(--sek-color-on-surface)]"></div>
+      <div class="w-1/5 bg-[var(--sek-color-tertiary-container)]"></div>
+    </div>
+    <div class="mt-3 flex justify-between text-[length:var(--sek-font-size-xs)] font-medium">
+      <span class="text-primary">Free scope: the whole product</span>
+      <span class="text-[color:var(--sek-color-on-surface-variant)]">the boundary</span>
+      <span class="text-[color:var(--sek-color-on-surface-variant)]">Paid extends</span>
+    </div>
+  </div>
+
+  <!-- one aligned matrix panel -->
+  <div class="mt-10 grid grid-cols-[1fr_9rem_9rem] overflow-hidden rounded-[4px] border border-[var(--sek-color-outline-variant)] bg-surface text-[length:var(--sek-font-size-sm)] [--sek-btn-pad:0.375rem_1rem] [--sek-btn-text:var(--sek-font-size-xs)]">
+    <!-- TOP download / column header -->
+    <div class="flex items-end border-b border-[var(--sek-color-outline-variant)] px-6 py-5">
+      <p class="text-[length:var(--sek-font-size-sm)] text-[color:var(--sek-color-on-surface-variant)]">Every feature, grouped by what it does.</p>
+    </div>
+    <div class="border-b border-l border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-primary-container)] px-3 py-5 text-center">
+      <p class="text-[length:var(--sek-font-size-md)] font-semibold text-[color:var(--sek-color-on-primary-container)]">Free</p>
+      <div class="mt-2 [--sek-btn-bg:var(--sek-color-primary)] [--sek-btn-fg:var(--sek-color-on-primary)] [--sek-btn-bg-hover:var(--sek-color-green-30)] [--sek-btn-bg-active:var(--sek-color-green-20)]"><Button>Free plugin</Button></div>
+      <p class="mt-1.5 text-[length:var(--sek-font-size-xs)] text-[color:var(--sek-color-on-primary-container)]">wp.org / freemium</p>
+    </div>
+    <div class="border-b border-l border-[var(--sek-color-outline-variant)] px-3 py-5 text-center">
+      <p class="text-[length:var(--sek-font-size-md)] font-semibold">Paid</p>
+      <div class="mt-2 [--sek-btn-bg:var(--sek-color-neutral-variant-80)] [--sek-btn-fg:var(--sek-color-on-surface)] [--sek-btn-bg-hover:var(--sek-color-neutral-variant-60)] [--sek-btn-bg-active:var(--sek-color-neutral-variant-60)]"><Button>Paid tier</Button></div>
+      <p class="mt-1.5 text-[length:var(--sek-font-size-xs)] text-[color:var(--sek-color-on-surface-variant)]">freemium</p>
+    </div>
+
+    <!-- GROUP: Defining sections -->
+    <div class="col-span-3 flex items-center justify-between border-b border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-surface-variant)] px-6 py-3.5">
+      <h2 class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-lg)] font-semibold">Defining sections</h2>
+      <ArrowLink>docs</ArrowLink>
+    </div>
+    <div class="border-b border-[var(--sek-color-outline-variant)] px-6 py-3">Define section types in YAML config</div>
+    <div class="border-b border-l border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-primary-container)] flex items-center justify-center px-3 py-3 font-semibold text-[color:var(--sek-color-on-primary-container)]"><Icon name="check" class="inline-block h-4 w-4" /></div>
+    <div class="border-b border-l border-[var(--sek-color-outline-variant)] flex items-center justify-center px-3 py-3 font-semibold text-primary"><Icon name="check" class="inline-block h-4 w-4" /></div>
+    <div class="border-b border-[var(--sek-color-outline-variant)] px-6 py-3">The field types (around thirty, all one field class)</div>
+    <div class="border-b border-l border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-primary-container)] flex items-center justify-center px-3 py-3 font-semibold text-[color:var(--sek-color-on-primary-container)]"><Icon name="check" class="inline-block h-4 w-4" /></div>
+    <div class="border-b border-l border-[var(--sek-color-outline-variant)] flex items-center justify-center px-3 py-3 font-semibold text-primary"><Icon name="check" class="inline-block h-4 w-4" /></div>
+    <div class="border-b border-[var(--sek-color-outline-variant)] px-6 py-3">Blade templates, handles, global sections</div>
+    <div class="border-b border-l border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-primary-container)] flex items-center justify-center px-3 py-3 font-semibold text-[color:var(--sek-color-on-primary-container)]"><Icon name="check" class="inline-block h-4 w-4" /></div>
+    <div class="border-b border-l border-[var(--sek-color-outline-variant)] flex items-center justify-center px-3 py-3 font-semibold text-primary"><Icon name="check" class="inline-block h-4 w-4" /></div>
+
+    <!-- GROUP: Editing -->
+    <div class="col-span-3 flex items-center justify-between border-b border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-surface-variant)] px-6 py-3.5">
+      <h2 class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-lg)] font-semibold">Editing</h2>
+      <ArrowLink>docs</ArrowLink>
+    </div>
+    <div class="border-b border-[var(--sek-color-outline-variant)] px-6 py-3">Compose pages from sections, edit values</div>
+    <div class="border-b border-l border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-primary-container)] flex items-center justify-center px-3 py-3 font-semibold text-[color:var(--sek-color-on-primary-container)]"><Icon name="check" class="inline-block h-4 w-4" /></div>
+    <div class="border-b border-l border-[var(--sek-color-outline-variant)] flex items-center justify-center px-3 py-3 font-semibold text-primary"><Icon name="check" class="inline-block h-4 w-4" /></div>
+    <div class="border-b border-[var(--sek-color-outline-variant)] px-6 py-3">Live preview</div>
+    <div class="border-b border-l border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-primary-container)] flex items-center justify-center px-3 py-3 font-semibold text-[color:var(--sek-color-on-primary-container)]"><Icon name="check" class="inline-block h-4 w-4" /></div>
+    <div class="border-b border-l border-[var(--sek-color-outline-variant)] flex items-center justify-center px-3 py-3 font-semibold text-primary"><Icon name="check" class="inline-block h-4 w-4" /></div>
+    <div class="border-b border-[var(--sek-color-outline-variant)] px-6 py-3">Inactive fields and lost values</div>
+    <div class="border-b border-l border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-primary-container)] flex items-center justify-center px-3 py-3 font-semibold text-[color:var(--sek-color-on-primary-container)]"><Icon name="check" class="inline-block h-4 w-4" /></div>
+    <div class="border-b border-l border-[var(--sek-color-outline-variant)] flex items-center justify-center px-3 py-3 font-semibold text-primary"><Icon name="check" class="inline-block h-4 w-4" /></div>
+
+    <!-- GROUP: Schema evolution -->
+    <div class="col-span-3 flex items-center justify-between border-b border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-surface-variant)] px-6 py-3.5">
+      <h2 class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-lg)] font-semibold">Schema evolution</h2>
+      <ArrowLink>docs</ArrowLink>
+    </div>
+    <div class="border-b border-[var(--sek-color-outline-variant)] px-6 py-3">Reconciliation on load</div>
+    <div class="border-b border-l border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-primary-container)] flex items-center justify-center px-3 py-3 font-semibold text-[color:var(--sek-color-on-primary-container)]"><Icon name="check" class="inline-block h-4 w-4" /></div>
+    <div class="border-b border-l border-[var(--sek-color-outline-variant)] flex items-center justify-center px-3 py-3 font-semibold text-primary"><Icon name="check" class="inline-block h-4 w-4" /></div>
+    <div class="border-b border-[var(--sek-color-outline-variant)] px-6 py-3">Migration rules: safe config changes that never break a saved page</div>
+    <div class="border-b border-l border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-primary-container)] flex items-center justify-center px-3 py-3 font-semibold text-[color:var(--sek-color-on-primary-container)]"><Icon name="check" class="inline-block h-4 w-4" /></div>
+    <div class="border-b border-l border-[var(--sek-color-outline-variant)] flex items-center justify-center px-3 py-3 font-semibold text-primary"><Icon name="check" class="inline-block h-4 w-4" /></div>
+
+    <!-- GROUP: Source of truth and portability -->
+    <div class="col-span-3 flex items-center justify-between border-b border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-surface-variant)] px-6 py-3.5">
+      <h2 class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-lg)] font-semibold">Source of truth and portability</h2>
+      <ArrowLink>docs</ArrowLink>
+    </div>
+    <div class="border-b border-[var(--sek-color-outline-variant)] px-6 py-3">Config in git, pull-request review</div>
+    <div class="border-b border-l border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-primary-container)] flex items-center justify-center px-3 py-3 font-semibold text-[color:var(--sek-color-on-primary-container)]"><Icon name="check" class="inline-block h-4 w-4" /></div>
+    <div class="border-b border-l border-[var(--sek-color-outline-variant)] flex items-center justify-center px-3 py-3 font-semibold text-primary"><Icon name="check" class="inline-block h-4 w-4" /></div>
+    <div class="border-b border-[var(--sek-color-outline-variant)] px-6 py-3">Portable across sites</div>
+    <div class="border-b border-l border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-primary-container)] flex items-center justify-center px-3 py-3 font-semibold text-[color:var(--sek-color-on-primary-container)]"><Icon name="check" class="inline-block h-4 w-4" /></div>
+    <div class="border-b border-l border-[var(--sek-color-outline-variant)] flex items-center justify-center px-3 py-3 font-semibold text-primary"><Icon name="check" class="inline-block h-4 w-4" /></div>
+    <div class="border-b border-[var(--sek-color-outline-variant)] px-6 py-3">Data and frontend separation</div>
+    <div class="border-b border-l border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-primary-container)] flex items-center justify-center px-3 py-3 font-semibold text-[color:var(--sek-color-on-primary-container)]"><Icon name="check" class="inline-block h-4 w-4" /></div>
+    <div class="border-b border-l border-[var(--sek-color-outline-variant)] flex items-center justify-center px-3 py-3 font-semibold text-primary"><Icon name="check" class="inline-block h-4 w-4" /></div>
+
+    <!-- GROUP: Teams and scale (paid, provisional) — Free stripe stops here -->
+    <div class="col-span-3 flex items-center justify-between border-b border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-surface-variant)] px-6 py-3.5">
+      <h2 class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-lg)] font-semibold text-[color:var(--sek-color-on-surface-variant)]">Teams and scale <span class="text-[length:var(--sek-font-size-sm)] font-normal text-[color:var(--sek-color-on-surface-variant)]">(provisional)</span></h2>
+      <ArrowLink class="text-[color:var(--sek-color-on-surface-variant)]">docs</ArrowLink>
+    </div>
+    <div class="border-b border-[var(--sek-color-outline-variant)] px-6 py-3 text-[color:var(--sek-color-on-surface-variant)]">Team and multi-site maintenance</div>
+    <div class="border-b border-l border-[var(--sek-color-outline-variant)] flex items-center justify-center px-3 py-3 text-[color:var(--sek-color-on-surface-variant)]">&ndash;</div>
+    <div class="border-b border-l border-[var(--sek-color-outline-variant)] flex items-center justify-center px-3 py-3 font-semibold text-primary"><Icon name="check" class="inline-block h-4 w-4" /></div>
+    <div class="border-b border-[var(--sek-color-outline-variant)] px-6 py-3 text-[color:var(--sek-color-on-surface-variant)]">Support</div>
+    <div class="border-b border-l border-[var(--sek-color-outline-variant)] flex items-center justify-center px-3 py-3 text-[color:var(--sek-color-on-surface-variant)]">&ndash;</div>
+    <div class="border-b border-l border-[var(--sek-color-outline-variant)] flex items-center justify-center px-3 py-3 font-semibold text-primary"><Icon name="check" class="inline-block h-4 w-4" /></div>
+
+    <!-- BOTTOM download / column header (mirror of the top) -->
+    <div class="flex items-center border-t border-[var(--sek-color-outline-variant)] px-6 py-5">
+      <p class="inline-flex items-center gap-1 text-[length:var(--sek-font-size-sm)] font-medium"><span>Download SEK from your tier</span><Icon name="arrow-right" /></p>
+    </div>
+    <div class="border-t border-l border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-primary-container)] px-3 py-5 text-center">
+      <p class="text-[length:var(--sek-font-size-md)] font-semibold text-[color:var(--sek-color-on-primary-container)]">Free</p>
+      <div class="mt-2 [--sek-btn-bg:var(--sek-color-primary)] [--sek-btn-fg:var(--sek-color-on-primary)] [--sek-btn-bg-hover:var(--sek-color-green-30)] [--sek-btn-bg-active:var(--sek-color-green-20)]"><Button>Free plugin</Button></div>
+      <p class="mt-1.5 text-[length:var(--sek-font-size-xs)] text-[color:var(--sek-color-on-primary-container)]">wp.org / freemium</p>
+    </div>
+    <div class="border-t border-l border-[var(--sek-color-outline-variant)] px-3 py-5 text-center">
+      <p class="text-[length:var(--sek-font-size-md)] font-semibold">Paid</p>
+      <div class="mt-2 [--sek-btn-bg:var(--sek-color-neutral-variant-80)] [--sek-btn-fg:var(--sek-color-on-surface)] [--sek-btn-bg-hover:var(--sek-color-neutral-variant-60)] [--sek-btn-bg-active:var(--sek-color-neutral-variant-60)]"><Button>Paid tier</Button></div>
+      <p class="mt-1.5 text-[length:var(--sek-font-size-xs)] text-[color:var(--sek-color-on-surface-variant)]">freemium</p>
+    </div>
+  </div>
+
+  <p class="mt-6 max-w-2xl text-[length:var(--sek-font-size-sm)] text-[color:var(--sek-color-on-surface-variant)]">Nearly everything sits in Free. Paid is the single Teams-and-scale group, and its exact set is still firming up.</p>
+</div>
+
+<style>
+  @keyframes sekBoundaryFill {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  .sek-boundary-free {
+    animation-name: sekBoundaryFill;
+    animation-duration: var(--sek-duration-mid);
+    animation-timing-function: var(--sek-ease-out-expo);
+    animation-fill-mode: both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sek-boundary-free { animation-duration: 1ms; }
+  }
+</style>

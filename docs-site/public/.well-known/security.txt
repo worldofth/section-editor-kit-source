@@ -1,0 +1,5 @@
+Contact: https://github.com/worldofth/section-editor-kit/security/advisories/new
+Policy: https://github.com/worldofth/section-editor-kit/blob/main/.github/SECURITY.md
+Preferred-Languages: en
+Canonical: https://docs.sectioneditorkit.com/.well-known/security.txt
+Expires: 2027-10-14T00:00:00Z

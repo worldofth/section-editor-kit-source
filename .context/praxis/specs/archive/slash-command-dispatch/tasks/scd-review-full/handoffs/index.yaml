@@ -1,0 +1,23 @@
+entries:
+  - step: review
+    file: review-result-1.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-05-21T00:00:00Z
+    verdict: APPROVE
+    conditional: true
+    conditional_on: Closure-Phase Sidebar resolution for AC1-AC4 / A1, A4, A5
+  - step: human-decision
+    file: human-decision-result-1.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-05-21T00:00:00Z
+    decision_1: APPROVE
+    decision_2: no_lesson_recommendations
+    decision_3: no_template_recommendations
+    closure_sidebar: path_a_run_it_now_confirmed
+  - step: documentation
+    file: documentation-result-1.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-05-21T00:00:00Z

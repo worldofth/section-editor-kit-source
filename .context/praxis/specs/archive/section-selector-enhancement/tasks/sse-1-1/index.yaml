@@ -1,0 +1,30 @@
+task_id: sse-1-1
+title: "Add image and description to SectionConfig, regenerate schema"
+phase: 1
+
+pipeline:
+  - step: coding
+    prompt: coding/prompt.md
+    context: []
+    dynamic:
+      handoffs: from:scout
+    handoff: handoffs/coding-result.md
+
+  - step: validation
+    prompt: validation/prompt.md
+    context: []
+    dynamic:
+      handoffs: from:coding
+    handoff: handoffs/validation-result.md
+
+  - step: documentation
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

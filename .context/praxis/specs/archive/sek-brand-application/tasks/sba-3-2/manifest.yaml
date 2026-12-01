@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/refactor.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts refactor.md in the same extraction form as sba-3-1 (removal discipline retained; rename/deletion machinery stripped), with the predecessor-output runtime-read elevated to a schema-parity contract per the prescribed cross-category-schema-parity-via-predecessor-read lesson: sba-3-1's handoff plus at least one deliverable module are read before drafting, and sba-3-1's actual conventions win over the spec's ideal shape."
+    - "Reality correction baked into the prompt: FOUR premium admin islands exist (mass-migration, global-sections-list, section-usage-list, sections-list), not the plan's three — src/admin/sections-list/ was added post-plan-snapshot in pa-9.5 and is a fourth Vite entry consuming UsageListPopup cross-bundle from global-sections-list."
+    - "Evaluator adapts evaluator/prompt.md: mechanical checks scoped to type-check + lint + test + build:premium (the islands are premium-only entries; the build proves bundling stays clean); browser phase removed; qualitative phase centred on byte-identity audit, schema-parity verification against sba-3-1's landed modules, per-bundle placement check, and surviving-literal sweep over src/admin/."
+    - "Documentation uses deviation.md; diagram step vacuous (empty diagrams array); cross-language and write-strategy appendices stripped."
+    - "Empty context arrays by design: prompts carry annotated runtime-read lists."

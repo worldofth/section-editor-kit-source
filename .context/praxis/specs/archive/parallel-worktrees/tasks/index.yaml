@@ -1,0 +1,365 @@
+spec: parallel-worktrees
+created: 2026-03-07T15:00:00Z
+current_phase: 4
+
+meta:
+  total_tasks: 24
+  phases:
+    - phase: 1
+      title: Worktree Lifecycle
+    - phase: 2
+      title: Dependency Graph Analysis
+    - phase: 3
+      title: Parallel Dispatch
+    - phase: 4
+      title: Multi-Site Docker
+    - phase: 5
+      title: Post-Merge & Recovery
+    - phase: 6
+      title: Browser Testing Per Site
+    - phase: 7
+      title: Integration Testing & Polish
+  rules:
+    - Avoid deleting or editing tests without understanding their purpose
+    - Do not mark passes without actually running validation
+    - Update status immediately after completing task
+    - When reality pushes back, explore before correcting
+    - Tasks can be restructured if learning reveals better approach
+    - Shell scripts must use absolute paths for worktree references
+    - All scripts must be executable (chmod +x) and use #!/usr/bin/env bash
+  deviation_tracking:
+    expected_per_10_tasks: 4
+    current_count: 4
+    tasks_with_deviations: [pw-2-1, pw-3-1, pw-4-3, pw-7-2]
+
+tasks:
+  # Phase 1: Worktree Lifecycle
+  - id: pw-1-1
+    title: Create worktree setup script
+    phase: 1
+    status: passed
+    complexity: 30min
+    dependencies: []
+    validations: [type-check]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  - id: pw-1-2
+    title: Create worktree merge script
+    phase: 1
+    status: passed
+    complexity: 30min
+    dependencies: []
+    validations: [type-check]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  - id: pw-1-3
+    title: Create worktree cleanup scripts (single + all)
+    phase: 1
+    status: passed
+    complexity: 30min
+    dependencies: []
+    validations: [type-check]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  - id: pw-1-4
+    title: Create worktree registry management script
+    phase: 1
+    status: passed
+    complexity: 30min
+    dependencies: []
+    validations: [type-check]
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  # Phase 2: Dependency Graph Analysis
+  - id: pw-2-1
+    title: Document batch identification algorithm in work-next
+    phase: 2
+    status: passed
+    complexity: 1hr
+    dependencies: []
+    validations: [type-check]
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations:
+      - session: session-006
+        type: implementation_approach
+        description: Corrected two inaccurate examples from the brief — wordpress-fields Phase 5 dependency details and compound-fields phase linearity — after verifying against actual completed spec data
+
+  # Phase 3: Parallel Dispatch
+  - id: pw-3-1
+    title: Add parallel execution mode to work-next SKILL.md
+    phase: 3
+    status: passed
+    complexity: 2hr
+    dependencies: [pw-1-1, pw-1-2, pw-1-3, pw-1-4, pw-2-1]
+    validations: [type-check]
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations:
+      - session: session-007
+        type: implementation_approach
+        description: Corrected script argument signatures to match actual Phase 1 implementations rather than the brief's descriptions. All four scripts (worktree-setup, merge, cleanup, registry) had argument order or count differences from what the brief specified.
+
+  - id: pw-3-2
+    title: Add working directory instructions to coding-agent
+    phase: 3
+    status: passed
+    complexity: 15min
+    dependencies: [pw-2-1]
+    validations: [type-check]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  - id: pw-3-3
+    title: Add working directory instructions to validation-agent
+    phase: 3
+    status: passed
+    complexity: 15min
+    dependencies: [pw-2-1]
+    validations: [type-check]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  - id: pw-3-4
+    title: Add stale worktree recovery to work-next session start
+    phase: 3
+    status: passed
+    complexity: 30min
+    dependencies: [pw-1-3, pw-1-4]
+    validations: [type-check]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  - id: pw-3-5
+    title: Update continuation logic for parallel batches
+    phase: 3
+    status: passed
+    complexity: 30min
+    dependencies: [pw-3-1]
+    validations: [type-check]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  # Phase 4: Multi-Site Docker
+  - id: pw-4-1
+    title: Update docker-compose.yml for worktree volume mounts
+    phase: 4
+    status: passed
+    complexity: 15min
+    dependencies: [pw-1-1]
+    validations: [type-check]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  - id: pw-4-2
+    title: Add Traefik wildcard routing labels
+    phase: 4
+    status: passed
+    complexity: 30min
+    dependencies: [pw-4-1]
+    validations: [type-check]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  - id: pw-4-3
+    title: Create nginx config generation and worktree site script
+    phase: 4
+    status: passed
+    complexity: 1hr
+    dependencies: [pw-4-1]
+    validations: [type-check]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations:
+      - session: session-015
+        type: implementation_approach
+        description: Script resolves main worktree path via $SCRIPT_DIR/../.. instead of accepting a main-worktree-path argument, since the script has a fixed location within the repo
+
+  - id: pw-4-4
+    title: Create database provisioning script
+    phase: 4
+    status: passed
+    complexity: 30min
+    dependencies: [pw-4-1]
+    validations: [type-check]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  - id: pw-4-5
+    title: Create WordPress site provisioning script
+    phase: 4
+    status: passed
+    complexity: 1hr
+    dependencies: [pw-4-3, pw-4-4]
+    validations: [type-check]
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  - id: pw-4-6
+    title: Create /etc/hosts management script
+    phase: 4
+    status: passed
+    complexity: 15min
+    dependencies: [pw-4-1]
+    validations: [type-check]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  # Phase 5: Post-Merge & Recovery
+  - id: pw-5-1
+    title: Define post-merge validation flow in work-next
+    phase: 5
+    status: passed
+    complexity: 1hr
+    dependencies: [pw-3-1]
+    validations: [type-check]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  - id: pw-5-2
+    title: Implement full cleanup-on-error recovery procedures
+    phase: 5
+    status: passed
+    complexity: 1hr
+    dependencies: [pw-3-1, pw-3-4]
+    validations: [type-check]
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  # Phase 6: Browser Testing Per Site
+  - id: pw-6-1
+    title: Integrate worktree site setup into parallel flow
+    phase: 6
+    status: passed
+    complexity: 30min
+    dependencies: [pw-4-5, pw-4-6, pw-5-1]
+    validations: [type-check]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  - id: pw-6-2
+    title: Add browser testing step to parallel flow
+    phase: 6
+    status: passed
+    complexity: 1hr
+    dependencies: [pw-6-1]
+    validations: [type-check]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  - id: pw-6-3
+    title: Add site cleanup to worktree cleanup flow
+    phase: 6
+    status: passed
+    complexity: 30min
+    dependencies: [pw-6-1]
+    validations: [type-check]
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  # Phase 7: Integration Testing & Polish
+  - id: pw-7-1
+    title: End-to-end parallel pipeline test
+    phase: 7
+    status: passed
+    complexity: 30min
+    dependencies: [pw-5-2, pw-6-2, pw-6-3]
+    validations: [type-check]
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  - id: pw-7-2
+    title: Sequential fallback verification
+    phase: 7
+    status: passed
+    complexity: 15min
+    dependencies: [pw-3-5]
+    validations: [type-check]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations:
+      - session: session-025
+        type: implementation_approach
+        description: Brief claimed compound-fields has "0 parallelizable phases" but analysis revealed Phase 1 and Phase 8 have fan-out patterns producing batches of 2. Verification report documents this accurately without requiring any code changes.
+
+  - id: pw-7-3
+    title: Polish narration and error messages
+    phase: 7
+    status: passed
+    complexity: 15min
+    dependencies: [pw-5-1, pw-5-2]
+    validations: [type-check]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []

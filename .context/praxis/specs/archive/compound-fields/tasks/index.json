@@ -1,0 +1,600 @@
+{
+  "spec": "compound-fields",
+  "created": "2026-02-17T14:30:00Z",
+  "meta": {
+    "spec_path": ".claude/specs/compound-fields",
+    "total_tasks": 23,
+    "completed_tasks": 0,
+    "phases": [
+      {
+        "phase": 1,
+        "title": "Select Combobox Variant"
+      },
+      {
+        "phase": 2,
+        "title": "Block Padding Field"
+      },
+      {
+        "phase": 3,
+        "title": "Link Field"
+      },
+      {
+        "phase": 4,
+        "title": "Google Maps Setup"
+      },
+      {
+        "phase": 5,
+        "title": "Address Field"
+      },
+      {
+        "phase": 6,
+        "title": "Map Pin Picker Field"
+      },
+      {
+        "phase": 7,
+        "title": "Combined Location Field"
+      },
+      {
+        "phase": 8,
+        "title": "Final Testing & Validation"
+      }
+    ],
+    "rules": [
+      "Avoid deleting or editing tests without understanding their purpose and impact",
+      "Do not mark passes: true without actually running validation",
+      "Update status immediately after completing task",
+      "When reality pushes back, explore before correcting",
+      "Tasks can be restructured if learning reveals better approach",
+      "All compound fields use JSON string encoding — transparent to the data layer",
+      "The combobox UI should be extractable as a shared component for reuse in block padding and link",
+      "Google Maps fields must gracefully handle missing API keys with placeholder UI"
+    ],
+    "deviation_tracking": {
+      "expected_per_10_tasks": 3,
+      "current_count": 1,
+      "alert_threshold_exceeded": false,
+      "tasks_with_deviations": [
+        "cf-5-2"
+      ]
+    }
+  },
+  "tasks": [
+    {
+      "id": "cf-1-1",
+      "title": "Add combobox display variant type and SelectField rendering branch",
+      "phase": 1,
+      "status": "passed",
+      "complexity": "2hr",
+      "dependencies": [],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "cf-1-2",
+      "title": "Add combobox showcase config and browser-verify",
+      "phase": 1,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "cf-1-1"
+      ],
+      "validations": [
+        "build",
+        "browser"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "cf-1-1"
+      ],
+      "validations": [
+        "type-check",
+        "test",
+        "browser"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "id": "cf-1-3",
+      "title": "Combobox: always show all options, highlight best match on type",
+      "phase": 1
+    },
+    {
+      "id": "cf-2-1",
+      "title": "Add block-padding type definitions and register the field",
+      "phase": 2,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "cf-1-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "cf-2-2",
+      "title": "Build BlockPaddingField component with JSON parse/serialize and entry management",
+      "phase": 2,
+      "status": "passed",
+      "complexity": "4hr",
+      "dependencies": [
+        "cf-2-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "cf-2-3",
+      "title": "Add block-padding showcase config and browser-verify",
+      "phase": 2,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "cf-2-2"
+      ],
+      "validations": [
+        "build",
+        "browser"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "cf-3-1",
+      "title": "Add link type definitions and register the field",
+      "phase": 3,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "cf-1-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "cf-3-2",
+      "title": "Build LinkField component with JSON parse/serialize and conditional sub-fields",
+      "phase": 3,
+      "status": "passed",
+      "complexity": "2hr",
+      "dependencies": [
+        "cf-3-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "cf-3-3",
+      "title": "Add link showcase config and browser-verify",
+      "phase": 3,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "cf-3-2"
+      ],
+      "validations": [
+        "build",
+        "browser"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "cf-4-1",
+      "title": "Install @vis.gl/react-google-maps and create GoogleMapsProvider",
+      "phase": 4,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [],
+      "validations": [
+        "type-check",
+        "build"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "External dependency installation and API key configuration",
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "cf-5-1",
+      "title": "Add address type definitions and register the field",
+      "phase": 5,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "cf-4-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "cf-5-2",
+      "title": "Build AddressField with Places autocomplete and custom dropdown",
+      "phase": 5,
+      "status": "passed",
+      "complexity": "4hr",
+      "dependencies": [
+        "cf-5-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 1,
+        "details": [
+          {
+            "session_id": "session-13",
+            "timestamp": "2026-02-24T12:15:00Z",
+            "type": "technical_constraint",
+            "description": "New Places API uses includedRegionCodes instead of legacy componentRestrictions for geographic filtering; displayName returns business name not address text so formattedAddress is used instead"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cf-5-3",
+      "title": "Add address showcase config and browser-verify",
+      "phase": 5,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "cf-5-2"
+      ],
+      "validations": [
+        "build",
+        "browser"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "cf-6-1",
+      "title": "Add map type definitions and register the field",
+      "phase": 6,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "cf-4-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "cf-6-2",
+      "title": "Build MapField with click-to-place and draggable marker",
+      "phase": 6,
+      "status": "passed",
+      "complexity": "2hr",
+      "dependencies": [
+        "cf-6-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "cf-6-3",
+      "title": "Add map showcase config and browser-verify",
+      "phase": 6,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "cf-6-2"
+      ],
+      "validations": [
+        "build",
+        "browser"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "cf-7-1",
+      "title": "Add location type definitions and register the field",
+      "phase": 7,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "cf-5-2",
+        "cf-6-2"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "cf-7-2",
+      "title": "Build LocationField with bidirectional address/map sync",
+      "phase": 7,
+      "status": "passed",
+      "complexity": "2hr",
+      "dependencies": [
+        "cf-7-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "cf-7-3",
+      "title": "Add location showcase config and browser-verify",
+      "phase": 7,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "cf-7-2"
+      ],
+      "validations": [
+        "build",
+        "browser"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "cf-8-1",
+      "title": "Run full validation suite and fix any issues",
+      "phase": 8,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "cf-1-2",
+        "cf-2-3",
+        "cf-3-3",
+        "cf-5-3",
+        "cf-6-3",
+        "cf-7-3"
+      ],
+      "validations": [
+        "type-check",
+        "lint",
+        "test",
+        "build"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "cf-8-2",
+      "title": "Browser audit of all compound fields in dev harness",
+      "phase": 8,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "cf-8-1"
+      ],
+      "validations": [
+        "browser"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "cf-8-3",
+      "title": "Cross-field integration tests",
+      "phase": 8,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "cf-8-1"
+      ],
+      "validations": [
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "cf-8-4",
+      "title": "Final human review of all compound fields",
+      "phase": 8,
+      "status": "passed",
+      "complexity": "15min",
+      "dependencies": [
+        "cf-8-2",
+        "cf-8-3"
+      ],
+      "validations": [],
+      "requires_human_review": true,
+      "human_review_reason": "Final review of complete compound fields spec — verify all 6 new field types meet quality bar",
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    }
+  ]
+}

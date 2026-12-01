@@ -1,0 +1,55 @@
+---
+// Analytics (ms-7-1): thin wrapper that mounts the analytics module's client
+// script once per page, mirroring Lightbox.astro's script-shipping idiom -
+// a plain vanilla inline `script` tag, no `client:*` directive, no UI
+// framework. Mounted once in `layouts/BaseLayout.astro` so every page
+// inherits it (see that file's comment at the mount site).
+//
+// NOTE: this comment deliberately avoids writing the literal lowercase
+// `<` + `script` tag string. Astro 7.3.2-7.3.5's dev dependency scanner
+// locates client scripts by regex-matching that literal substring in raw
+// `.astro` source and false-matches it inside frontmatter comments, failing
+// the dev-server dep scan (withastro/astro#18068; fixed upstream by #18069,
+// landing in a 7.3.6 patch). `astro build` is unaffected. Remove this note
+// once the dependency is on >= 7.3.6.
+//
+// The module itself (`src/lib/analytics/index.ts`) is INERT without
+// `PUBLIC_POSTHOG_KEY` - see that file's header comment for the guard.
+//
+// pluginHost and pluginSource are resolved HERE, server-side in frontmatter
+// (full env access via src/config/urls.ts's `pluginDownloadUrl` and
+// src/config/features.ts's `PLUGIN_SOURCE`), and handed to the client script
+// through `data-*` attributes rather than imported into the client-bundled
+// script itself. This is load-bearing, not a style choice: Astro/Vite only
+// inlines `PUBLIC_`-prefixed env vars into client bundles (ground-truth
+// verified against the installed astro@7.3.5 source,
+// node_modules/astro/dist/core/create-vite.js: `envPrefix: "PUBLIC_"`).
+// `pluginDownloadUrl` can derive from the bare `WP_ORG_URL` var (the `wporg`
+// state), which is correct for its server-side/frontmatter consumers but
+// would silently freeze at urls.ts's `.invalid` placeholder fallback if a
+// client-bundled script imported it, because the bundler strips non-`PUBLIC_`
+// env reads to `undefined` in client code. Passing the already-resolved host
+// down via a data attribute sidesteps the prefix rule for this value entirely,
+// and keeps `new URL(pluginDownloadUrl).host` resolution (never a string-match
+// against a placeholder literal) - just computed server-side instead of
+// client-side.
+//
+// In the `github` state the host is `github.com`, so a click on ANY github.com
+// link fires `outbound_plugin_click`, not only the plugin download. That
+// breadth is accepted (gl-4-1): the event carries `source`, and the host is the
+// only thing the delegated listener can compare without a second config value.
+import { PLUGIN_SOURCE } from '../config/features';
+import { pluginDownloadUrl } from '../config/urls';
+
+const pluginHost = new URL(pluginDownloadUrl).host;
+---
+
+<div id="sek-analytics-config" data-plugin-host={pluginHost} data-plugin-source={PLUGIN_SOURCE} hidden></div>
+<script>
+  import { initAnalytics } from '../lib/analytics';
+
+  const configEl = document.getElementById('sek-analytics-config');
+  const pluginHost = configEl?.getAttribute('data-plugin-host') ?? '';
+  const pluginSource = configEl?.getAttribute('data-plugin-source') ?? '';
+  initAnalytics({ pluginHost, pluginSource });
+</script>

@@ -1,0 +1,10 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/skill-implementation.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Evaluator adapted for markdown-only single-file-edit deliverable: validations array empty so mechanical checks skipped; Phase 3 qualitative review verifies the appended ### discovery section mirrors the existing ### praxis entry's shape and the portability grep fires on the edited file plus the framework tree"
+    - "Generator prompt embeds three-layered-portability-discipline as layer 1 — the description paragraph must not mention WordPress, wp-component-editor, or any authoring-project terminology"
+    - "Static context file generator/context-references.md points at .frameworks/README.md's existing praxis entry as the canonical shape source and at the spec's problem statement as the description-paragraph source"

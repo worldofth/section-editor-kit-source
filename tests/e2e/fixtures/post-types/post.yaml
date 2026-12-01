@@ -1,0 +1,9 @@
+preview: true
+fields:
+  - label: Sections
+    handle: sections
+    type: sections
+    sections:
+      - mass-migration-test
+      - kitchen-sink-free
+      - kitchen-sink-premium

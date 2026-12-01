@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md for a single-task phase (bsh-1-1); the three-section spine and pre-spine headers are preserved verbatim, with Phase 1-specific focus (A1 reality-test, wire-message immutability audit, capturing-catch restore, args-layer XOR expression assessment, premium-suite coverage confirmation) layered as Section 1 subsections / a Phase 1-Specific Analyses appendix after Section 3 — not as top-level peers of the spine."
+    - "The A1 reality-test is the phase's explicit spec Review Trigger; the review prompt requires an A1 verdict in the appendix and flags an unadvanced spec.md AVL row as a Medium finding."
+    - "review/human-decision.md keeps the three decision gates intact and adds an A1-resolution note so the human resolves the assumption before the Decision 1 verdict."
+    - "review/review-fix.md adapts review-fix.md with the human-decision-handoff-first scoping directive (the human-decision step owns scoping in this pipeline; review-fix honours the recorded verdicts rather than re-asking), defaulting to the inline path given Phase 1's single-file scope; lists the likely Phase 1 fix shapes."
+    - "documentation/prompt.md adapts documentation/review.md; the AVL audit step is scoped to A1 (the row this phase reality-tests) with A2/A3 marked out-of-scope."

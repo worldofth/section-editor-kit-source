@@ -1,0 +1,10 @@
+task_id: cef-7-5
+pipeline_base: base/standard-pipeline.yaml
+templates:
+  generator: generator/coordinated-fix.md + generator/react-component.md (combined)
+  evaluator: evaluator/prompt.md
+  documentation: documentation/deviation.md
+customisations:
+  - Generator: combines coordinated-fix sweep discipline (ksSelectMultiple + ksCheckbox share a root cause — multi-value serialization) with react-component guidance for SelectField.tsx + CheckboxField.tsx. Generator investigates React-vs-PHP surface and documents the choice in handoff.
+  - Evaluator: full TypeScript suite + php-test + browser. Qualitative review dimensions: round-trip symmetry (load/save), reconciliation awareness, backward-compat migration of existing string-shaped stored values.
+  - Documentation: deviation variant — generator has substantive latitude on which surface to fix (React, PHP, or both), so the approach choice must be recorded.

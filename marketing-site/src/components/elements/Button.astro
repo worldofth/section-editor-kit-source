@@ -1,0 +1,51 @@
+---
+// Button (shared element). THE primary-action pill: pill radius, semibold
+// Manrope label, token transition + press feedback, on the 0/2/4/pill radius grid per the
+// brand `button` rule ("pill radius on the primary action; one primary per surface").
+// Label is content via the default <slot>.
+//
+// Lifted from playground/src/components/elements/Button.astro (E3) verbatim - same
+// markup, classes, and props. See that file's header comment for the full design
+// rationale (palette-as-data, size-as-data, no hover-lift decision, etc.); this copy
+// keeps the rationale inline so the marketing-site tree stands alone as the
+// lift-and-supersede source (playground stays a disposable design-gate source).
+//
+// PALETTE is data - the button reads `--sek-btn-bg` / `--sek-btn-fg` /
+// `--sek-btn-bg-hover` / `--sek-btn-bg-active` / `--sek-btn-fg-active`, which the
+// composing surface sets via `[--sek-btn-*:...]` utilities. The DEFAULT is the on-dark
+// lavender variant (secondary fill, hover lavender-30, press lavender-20) the dark CTA
+// surfaces use (footer, CTA band) - so those callers need set nothing. Other
+// surfaces supply their own palette as data:
+//   - on-light green primary:  bg=primary, fg=on-primary, hover=green-30, active=green-20
+//   - inverted (on a green band): bg=surface, fg=primary, hover=primary-container,
+//     active bg=green-80 + fg=on-primary-container (fg deepens on press to hold AA when
+//     the fill darkens; every other palette leaves fg-active unset so it keeps its resting fg)
+// The :active press darkens the fill a full tonal step (all pairs AA-verified). The former
+// hover lift (-translate-y) was removed by design decision (pin home-element-01) - the press
+// feedback and hover tint carry the interaction without the paint-jank of a transform.
+//
+// SIZE is data too - the button reads `--sek-btn-pad` (padding, authored y_x, underscores
+// become spaces) and `--sek-btn-text` (label size). One element carries the size ramp; the
+// DEFAULT is md (pad 0.75rem 1.5rem, text-md) so every existing caller stays byte-identical.
+// Surfaces step it down as data:
+//   - sm  (site header, footer):            pad 0.5rem 1.25rem,   text-sm
+//   - xs  (compare-matrix tier downloads):  pad 0.375rem 1rem,    text-xs
+// No props / {expr} - the variant is a cascading CSS custom property, so the static
+// subset holds and the built HTML is static and deterministic. One literal class
+// string that ports mechanically.
+//
+// The anchor is `inline-flex` (items/justify-center) so its token padding always
+// establishes a proper box and applies evenly - a bare inline <a> lets the vertical
+// padding leak instead of sizing the pill, which showed up on the label-only (iconless)
+// buttons. It stays inline-flow, so instance flex/grid placement is unaffected.
+//
+// Layout context (margins, shrink, flex/centre placement) belongs on the instance
+// wrapper, never here. href is now an optional prop (default '#', mirroring
+// ArrowLink.astro's existing `const { href = '#' } = Astro.props` pattern, added
+// ms-3-3) so the composing surface threads its real destination per instance; a
+// caller that passes nothing stays byte-identical to the former hardcoded "#".
+// Static subset otherwise holds: plain class, real <slot>, the one sanctioned
+// {expr} is this href prop - no class:list / client:*.
+const { href = '#' } = Astro.props
+---
+<a href={href} class="inline-flex items-center justify-center rounded-full bg-[var(--sek-btn-bg,var(--sek-color-secondary))] p-[var(--sek-btn-pad,0.75rem_1.5rem)] text-[length:var(--sek-btn-text,var(--sek-font-size-md))] font-semibold text-[color:var(--sek-btn-fg,var(--sek-color-on-secondary))] transition-all duration-[250ms] ease-[var(--sek-ease-out)] hover:bg-[var(--sek-btn-bg-hover,var(--sek-color-lavender-30))] active:bg-[var(--sek-btn-bg-active,var(--sek-color-lavender-20))] active:text-[color:var(--sek-btn-fg-active,var(--sek-btn-fg,var(--sek-color-on-secondary)))]"><slot /></a>

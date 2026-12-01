@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "generator/general.md adapted as a Starlight-component-integration + content task. Load-bearing lesson verify-framework-specifics-against-installed-source: the <Tabs>/<TabItem> API, the @astrojs/starlight/components import path, the syncKey→localStorage persistence (key `starlight-synced-tabs__<syncKey>`), and the sync-matches-by-identical-label-text behaviour are all verified against node_modules/@astrojs/starlight/dist/user-components/Tabs.astro at authoring time AND re-verified at runtime per the two-level sub-pattern."
+    - "spec-assumption-verification applied to scope: the generator enumerates every ```php/```blade section-template example across docs-site content and converts each into a synced pair (authoring the missing twin as a faithful translation under the truthfulness pin); it does NOT fabricate a pair where no template code block exists (render-pipeline.mdx contrasts classic-vs-Blade in prose only — verified, not converted). Uniform syncKey=\"theme-lang\" and labels PHP/Blade site-wide so the choice syncs."
+    - "Evaluator adapted: Phase 1 Isolated Sub-Package Profile (docs-build only, root tokens N/A); Phase 2 browser road-test VERIFIED not re-run per capture-evidence-verified-not-re-run-for-asset-gates (a dispatched subagent auto-denies agent-browser; the generator records the road-test — render, localStorage key on switch, cross-page sync, determinism — and the evaluator verifies the recorded evidence). Adds structural checks (every genuine pair is a <Tabs syncKey=\"theme-lang\"> with uniform PHP/Blade labels, imports present)."
+    - "documentation/deviation.md chosen (not standard): spec-assumption-verification is prescribed and the render-pipeline no-pair correction plus the your-first-section Blade-twin authoring are likely finding/scope deviations."

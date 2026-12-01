@@ -1,0 +1,65 @@
+label: Team
+handle: team
+templatePath: blocks.team
+category: content
+icon: users
+description: Eyebrow + heading above a 3-column grid of team-member cards (headshot, name, role, department, contact links).
+
+fields:
+  - label: Eyebrow
+    handle: eyebrow
+    type: text
+    description: Uppercase label above the heading
+
+  - label: Heading
+    handle: heading
+    type: text
+    description: Section heading
+    validation:
+      - type: required
+        message: Heading is required
+
+  - label: Members
+    handle: members
+    type: children
+    multiple: true
+    description: Team member cards, rendered as a 3-column grid
+    sections:
+      - label: Team Member
+        handle: team-member
+        category: content
+        fields:
+          - label: Headshot
+            handle: headshot
+            type: image
+            description: Circular/tile headshot photo
+
+          - label: Name
+            handle: name
+            type: text
+
+          - label: Role
+            handle: role
+            type: text
+
+          - label: Email
+            handle: email
+            type: email
+
+          - label: Profile URL
+            handle: profileUrl
+            type: url
+            description: Link to the member's profile page
+
+          - label: Department
+            handle: department
+            type: select
+            description: Department tag shown beside the name
+            options:
+              options:
+                - label: Design
+                  value: design
+                - label: Engineering
+                  value: engineering
+                - label: Care
+                  value: care

@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Review prompt adapted from phase-review.md with Phase 1-specific focus areas: path-rewrite completeness (primary correctness concern), file count vs manifest, sweep-table audit quality, scout/ disposition, shell-script $(dirname $0) preservation, diagram frontmatter archive-path rewrites, and .claude/ source preservation."
+    - "Human-decision and review-fix prompts are near-verbatim adaptations of the catalogue templates — three-decision-gate structure and review-fix generic template apply directly."
+    - "Documentation prompt adapts documentation/review.md for review-task bookkeeping, wired with this spec's progress/index.yaml paths."

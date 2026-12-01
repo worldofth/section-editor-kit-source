@@ -1,0 +1,13 @@
+entries:
+  - step: review
+    file: review-result.md
+    status: complete
+    context_stats:
+      tokens_used: 45000
+    timestamp: 2026-04-02T00:03:00Z
+  - step: review-fix
+    file: review-fix-result.md
+    status: complete
+    context_stats:
+      tokens_used: 31000
+    timestamp: 2026-04-02T00:04:00Z

@@ -1,0 +1,10 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Adapted generator/general.md: stripped capability-stripping, round-trip verification, and synthetic-regression sections (none apply); added Predecessor Output section quoting current playwright.config.ts shape verbatim; added explicit run-sheet for setup specs + project topology + storageState wiring; added Cross-Source Schema Parity directive pinning URLs and credentials to commands.json (no hardcoding in TypeScript source); embedded the project's --legacy-peer-deps reminder via the new Known peer-dep section in general.md (no new install expected, but documented as inherited environment)."
+    - "Adapted evaluator/prompt.md: kept full mechanical-check suite (type-check, lint, test, build) per validations array; preserved Baseline-Failure Triage section (the @testing-library/dom baseline failures introduced by the project's existing test suite persist); stripped the new-symbol leak and deletion-completeness build invariants (no React/TS source diff, only top-level config + auth/ setup specs); stripped Form-Rendering Save Round-Trip and Round-Trip Validation Gate sections (no save path); added Phase-2-specific structural verification block (six projects total, setup-free/setup-premium present with testMatch, every primary project has storageState + dependencies: ['setup-<env>'], no hardcoded URLs/credentials in setup specs); kept browser phase to verify storageState files materialise after running setup-free/setup-premium projects against live Docker sites."
+    - "Adapted documentation/standard.md: thin adapter injecting task identity (spec path, e2e-2-1, prescribed lessons cross-source-schema-parity, empty diagrams array); next_task computed as e2e-2-review per priority logic; commit type set to feat (the auth setup is documented public test infrastructure, not infrastructure churn); does NOT advance current_phase past 2 — phase advancement happens after e2e-2-review."

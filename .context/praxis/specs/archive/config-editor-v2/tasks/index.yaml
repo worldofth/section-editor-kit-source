@@ -1,0 +1,622 @@
+spec: config-editor-v2
+created: 2026-04-13T00:00:00Z
+current_phase: 999
+next_task: null
+
+meta:
+  total_tasks: 32
+  phases:
+    - phase: 1
+      title: Field-Type YAML Authoring
+    - phase: 2
+      title: PHP Field-Type Discovery and Loading
+    - phase: 3
+      title: Multi-Select Modal Variant
+    - phase: 4
+      title: Section Config Edit Experience
+    - phase: 5
+      title: ConfigTransformer Update
+    - phase: 6
+      title: Content-Type Edit Experience
+    - phase: 6.5
+      title: Config Editor Fixes
+    - phase: 7
+      title: .wce.yml Onboarding Flow
+    - phase: 8
+      title: Cleanup and Removal
+    - phase: 999
+      title: Final Review and Completion
+  rules:
+    - Avoid deleting or editing tests without understanding their purpose
+    - Do not mark passes without actually running validation
+    - Update status immediately after completing task
+    - When reality pushes back, explore before correcting
+    - Tasks can be restructured if learning reveals better approach
+    - Phase 4 cannot do full save/load round-trip until Phase 5 completes — this is expected, not a review finding
+    - Phase 6.5 addresses issues found during manual testing after Phase 6 — inserted as fractional phase between 6 and 7
+  deviation_tracking:
+    expected_per_10_tasks: 3
+    current_count: 0
+    tasks_with_deviations: []
+
+tasks:
+  # ── Phase 1: Field-Type YAML Authoring ──────────────────────
+
+  - id: cev2-1-1
+    title: Create common fields template and Text category field-type YAMLs
+    phase: 1
+    folder: tasks/cev2-1-1/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: []
+    validations: [lint-config]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: cev2-1-2
+    title: Create Selection + Input category field-type YAMLs
+    phase: 1
+    folder: tasks/cev2-1-2/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: [cev2-1-1]
+    validations: [lint-config]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: cev2-1-3
+    title: Create Date/Time + Color + Icon category field-type YAMLs
+    phase: 1
+    folder: tasks/cev2-1-3/
+    default_model: sonnet
+    status: passed
+    complexity: 1hr
+    dependencies: [cev2-1-1]
+    validations: [lint-config]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: cev2-1-4
+    title: Create Layout + Compound + WordPress category field-type YAMLs
+    phase: 1
+    folder: tasks/cev2-1-4/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: [cev2-1-1]
+    validations: [lint-config]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: cev2-1-review
+    title: Phase 1 review — Field-Type YAML Authoring
+    phase: 1
+    folder: tasks/cev2-1-review/
+    default_model: sonnet
+    status: passed
+    complexity: 1hr
+    dependencies: [cev2-1-1, cev2-1-2, cev2-1-3, cev2-1-4]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # ── Phase 2: PHP Field-Type Discovery and Loading ───────────
+
+  - id: cev2-2-1
+    title: Add field-type loading and update AdminPages
+    phase: 2
+    folder: tasks/cev2-2-1/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: [cev2-1-review]
+    validations: [php-test]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/overall-architecture.md]
+    lessons: [premature-abstraction, refactors-replace, fix-all-errors]
+    deviations: []
+
+  - id: cev2-2-review
+    title: Phase 2 review — PHP Field-Type Discovery
+    phase: 2
+    folder: tasks/cev2-2-review/
+    default_model: sonnet
+    status: passed
+    complexity: 1hr
+    dependencies: [cev2-2-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # ── Phase 3: Multi-Select Modal Variant ─────────────────────
+
+  - id: cev2-3-1
+    title: Add multi-select toggle mode to ComponentSelectorModal
+    phase: 3
+    folder: tasks/cev2-3-1/
+    default_model: sonnet
+    status: passed
+    complexity: 4hr
+    dependencies: []
+    validations: [type-check, lint, test, build]
+    advisory_template: generator/react-component.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [mock-referential-stability]
+    deviations: []
+
+  - id: cev2-3-review
+    title: Phase 3 review — Multi-Select Modal
+    phase: 3
+    folder: tasks/cev2-3-review/
+    default_model: sonnet
+    status: passed
+    complexity: 1hr
+    dependencies: [cev2-3-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # ── Phase 4: Section Config Edit Experience ─────────────────
+
+  - id: cev2-4-1
+    title: Wire up section config editing with field-type section list
+    phase: 4
+    folder: tasks/cev2-4-1/
+    default_model: sonnet
+    status: passed
+    complexity: 4hr
+    dependencies: [cev2-2-review, cev2-3-review]
+    validations: [type-check, lint, test, build, browser]
+    advisory_template: generator/react-component.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/overall-architecture.md, architecture/crud-operations.md]
+    lessons: [acceptance-criteria]
+    deviations: []
+
+  - id: cev2-4-2
+    title: Recursive nesting for tabs and repeater field types
+    phase: 4
+    folder: tasks/cev2-4-2/
+    default_model: sonnet
+    status: passed
+    complexity: 4hr
+    dependencies: [cev2-4-1]
+    validations: [type-check, lint, test, build, browser]
+    advisory_template: generator/react-component.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/recursive-nesting.md]
+    lessons: []
+    deviations: []
+
+  - id: cev2-4-review
+    title: Phase 4 review — Section Config Edit Experience
+    phase: 4
+    folder: tasks/cev2-4-review/
+    default_model: sonnet
+    status: passed
+    complexity: 1hr
+    dependencies: [cev2-4-1, cev2-4-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [acceptance-criteria]
+    deviations: []
+
+  # ── Phase 5: ConfigTransformer Update ───────────────────────
+
+  - id: cev2-5-1
+    title: Update ConfigTransformer for new field-type form shapes
+    phase: 5
+    folder: tasks/cev2-5-1/
+    default_model: sonnet
+    status: passed
+    complexity: 4hr
+    dependencies: [cev2-4-review]
+    validations: [php-test]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [acceptance-criteria]
+    deviations: []
+
+  - id: cev2-5-2
+    title: Update ConfigTransformer round-trip tests
+    phase: 5
+    folder: tasks/cev2-5-2/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: [cev2-5-1]
+    validations: [php-test]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [acceptance-criteria]
+    deviations: []
+
+  - id: cev2-5-review
+    title: Phase 5 review — ConfigTransformer Update
+    phase: 5
+    folder: tasks/cev2-5-review/
+    default_model: sonnet
+    status: passed
+    complexity: 1hr
+    dependencies: [cev2-5-1, cev2-5-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [acceptance-criteria]
+    deviations: []
+
+  # ── Phase 6: Content-Type Edit Experience ───────────────────
+
+  - id: cev2-6-1
+    title: Content-type section picker with multi-select modal
+    phase: 6
+    folder: tasks/cev2-6-1/
+    default_model: sonnet
+    status: passed
+    complexity: 4hr
+    dependencies: [cev2-5-review]
+    validations: [type-check, lint, test, build, php-test, browser]
+    advisory_template: generator/react-component.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: cev2-6-2
+    title: Removable section card list with confirmation
+    phase: 6
+    folder: tasks/cev2-6-2/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: [cev2-6-1]
+    validations: [type-check, lint, test, build]
+    advisory_template: generator/react-component.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: cev2-6-review
+    title: Phase 6 review — Content-Type Edit Experience
+    phase: 6
+    folder: tasks/cev2-6-review/
+    default_model: sonnet
+    status: passed
+    complexity: 1hr
+    dependencies: [cev2-6-1, cev2-6-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # ── Phase 6.5: Config Editor Fixes ──────────────────────────
+
+  - id: cev2-6.5-1
+    title: Section metadata editing — render top-level properties
+    phase: 6.5
+    folder: tasks/cev2-6.5-1/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: [cev2-6-review]
+    validations: [type-check, lint, test, build, php-test, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [acceptance-criteria]
+    deviations: []
+
+  - id: cev2-6.5-2
+    title: Filename/path editing for sections and content types
+    phase: 6.5
+    folder: tasks/cev2-6.5-2/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: [cev2-6-review]
+    validations: [type-check, lint, test, build, php-test, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [acceptance-criteria]
+    deviations: []
+
+  - id: cev2-6.5-3
+    title: Add children field-type YAML definition
+    phase: 6.5
+    folder: tasks/cev2-6.5-3/
+    default_model: sonnet
+    status: passed
+    complexity: 30min
+    dependencies: [cev2-6-review]
+    validations: [lint-config-field-types, php-test]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: cev2-6.5-4
+    title: Content-type editor rewrite — full field hierarchy support
+    phase: 6.5
+    folder: tasks/cev2-6.5-4/
+    default_model: sonnet
+    status: superseded
+    complexity: 8hr
+    dependencies: [cev2-6.5-1, cev2-6.5-2]
+    validations: [type-check, lint, test, build, php-test, browser]
+    advisory_template: generator/react-component.md
+    requires_human_review: true
+    failure_count: 3
+    last_failure_reason: 'Superseded by cev2-6.5-7 which addresses the injectChildrenSections recursion fix directly.'
+    diagrams: []
+    lessons: [acceptance-criteria, refactors-replace, portal-container-radix]
+    deviations: []
+
+  - id: cev2-6.5-5
+    title: Nav active state fix for edit pages
+    phase: 6.5
+    folder: tasks/cev2-6.5-5/
+    default_model: sonnet
+    status: passed
+    complexity: 30min
+    dependencies: [cev2-6-review]
+    validations: [php-test, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: cev2-6.5-6
+    title: Modal selection border clipping fix
+    phase: 6.5
+    folder: tasks/cev2-6.5-6/
+    default_model: sonnet
+    status: passed
+    complexity: 15min
+    dependencies: [cev2-6-review]
+    validations: [type-check, lint, test, build]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: cev2-6.5-7
+    title: Replace injectChildrenSections with static config + field-types payload
+    phase: 6.5
+    folder: tasks/cev2-6.5-7/
+    default_model: sonnet
+    status: passed
+    complexity: 4hr
+    dependencies: [cev2-6.5-4]
+    validations: [php-test, lint-config-field-types, type-check, test, build, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: cev2-6.5-fix-1
+    title: "Fix: sections.yaml sections handle needs section picker UI instead of hidden field"
+    phase: 6.5
+    folder: tasks/cev2-6.5-fix-1/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: []
+    validations: [type-check, lint, test, build]
+    advisory_template: generator/react-component.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [reconciliation-awareness]
+    deviations: []
+
+  - id: cev2-6.5-review
+    title: Phase 6.5 review — Config Editor Fixes
+    phase: 6.5
+    folder: tasks/cev2-6.5-review/
+    default_model: sonnet
+    status: passed
+    complexity: 1hr
+    dependencies: [cev2-6.5-1, cev2-6.5-2, cev2-6.5-3, cev2-6.5-4, cev2-6.5-5, cev2-6.5-6, cev2-6.5-7, cev2-6.5-fix-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [reconciliation-awareness, worktree-test-sync, acceptance-criteria]
+    deviations: []
+
+  # ── Phase 7: .wce.yml Onboarding Flow ──────────────────────
+
+  - id: cev2-7-1
+    title: Interactive .wce.yml creation form
+    phase: 7
+    folder: tasks/cev2-7-1/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: []
+    validations: [php-test, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [refactors-replace, fix-all-errors, premature-abstraction, acceptance-criteria]
+    deviations: []
+
+  - id: cev2-7-review
+    title: Phase 7 review — .wce.yml Onboarding
+    phase: 7
+    folder: tasks/cev2-7-review/
+    default_model: sonnet
+    status: passed
+    complexity: 1hr
+    dependencies: [cev2-7-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # ── Phase 8: Cleanup and Removal ────────────────────────────
+
+  - id: cev2-8-1
+    title: Remove old meta-configs and dead transformer logic
+    phase: 8
+    folder: tasks/cev2-8-1/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: [cev2-6.5-review, cev2-7-review]
+    validations: [type-check, lint, test, build, php-test]
+    advisory_template: generator/refactor.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [refactors-replace]
+    deviations: []
+
+  - id: cev2-8-review
+    title: Phase 8 review — Cleanup and Removal
+    phase: 8
+    folder: tasks/cev2-8-review/
+    default_model: sonnet
+    status: passed
+    complexity: 1hr
+    dependencies: [cev2-8-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [refactors-replace]
+    deviations: []
+
+  # ── Phase 999: Final Review and Completion ──────────────────
+
+  - id: cev2-review-full
+    title: Full-spec review
+    phase: 999
+    folder: tasks/cev2-review-full/
+    default_model: opus
+    status: passed
+    complexity: 2hr
+    dependencies: [cev2-1-review, cev2-2-review, cev2-3-review, cev2-4-review, cev2-5-review, cev2-6-review, cev2-6.5-review, cev2-7-review, cev2-8-review]
+    validations: []
+    advisory_template: review/full-spec-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: cev2-final
+    title: Spec completion — remove from active, add to completed
+    phase: 999
+    folder: tasks/cev2-final/
+    default_model: sonnet
+    status: passed
+    complexity: 15min
+    dependencies: [cev2-review-full]
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []

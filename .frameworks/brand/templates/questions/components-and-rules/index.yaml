@@ -1,0 +1,38 @@
+total_questions: 4
+weight_scale: "1-5 (1=emerging, 2=repeated, 3=established, 4=core, 5=fundamental)"
+
+framework_id: components-and-rules
+framework_category: system
+coverage_lenses:
+  - component-inventory
+  - brandweight-tags
+  - do-dont-pairs
+
+questions:
+  - id: component-inventory-scope-and-tiers
+    weight: 2
+    lens: component-inventory
+    status: active
+    summary: "Confirms the component inventory scope — which atomic tiers are in scope — and names the candidate list at each tier"
+    file: component-inventory-scope-and-tiers.md
+
+  - id: brandweight-assignment-for-representative-component
+    weight: 2
+    lens: brandweight-tags
+    status: active
+    summary: "Names the brandWeight tag for a representative component with the rationale grounded in distilled-principles' Logic/Treatment tagging"
+    file: brandweight-assignment-for-representative-component.md
+
+  - id: session-close-generation-carry-over-vs-component-specific
+    weight: 2
+    lens: do-dont-pairs
+    status: active
+    summary: "Names what carries over verbatim from prior Verbal, Visual, and System outputs versus what requires component-specific authoring for the session-close generation"
+    file: session-close-generation-carry-over-vs-component-specific.md
+
+  - id: do-dont-pair-authoring-discipline
+    weight: 2
+    lens: do-dont-pairs
+    status: active
+    summary: "Names the structured JSON shape for do/dont pairs and verifies the principle-reference id discipline — each dont entry names the distilled-principles id it enforces"
+    file: do-dont-pair-authoring-discipline.md

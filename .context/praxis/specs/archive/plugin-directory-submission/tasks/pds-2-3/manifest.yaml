@@ -1,0 +1,17 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/php-evaluator.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Maker-approved design calls at task creation (2026-10-05): the page template ships as a real source file (starter/page-templates/sek-starter-template.php, one justified OutputNotEscaped annotation) so install is a pure copy; plan() returns item/blocker codes only (pds-2-5 maps them to Strings, so no .pot change here); blockers use wp_is_file_mod_allowed('sek_starter_install') (covers DISALLOW_FILE_MODS, filterable, so no separate-process test) and injected-dir block-theme detection; an added config-dir-occupied blocker; rollback on mid-install failure; recordPageId() for pds-2-5's handler (pds-2-4 does not depend on 2-3); bootstrap wiring deferred to pds-2-5."
+    - "Install map writes pds-2-1's starter/sek.yml into the theme as .sek.yml (the 2026-10-05 hidden_files decision)."
+    - "Plan corrections: handleCreateConfig moved (~L924, raw @file_put_contents at ~L976) and is named by identifier as the anti-pattern; no separate-process DISALLOW_FILE_MODS test (wp_is_file_mod_allowed filter instead); twentytwentyone's page.php renders via template-parts, so the page.php edit is expected not to be offered there (flagged for pds-2-5)."
+    - "Lessons: fixture-isolation-for-round-trip-tests (prescribed) plus handoff-runtime-read (added: the prompt reads pds-2-1/2-2 output)."
+    - "Evaluator: php-evaluator.md; php-test; bespoke WP_Filesystem-only sweep, test-isolation git check, branch-coverage diff, token-detection review, no-strings/no-wiring check, Plugin Check Pass S; Phase 3 weighted on file-I/O safety, TOCTOU, backup/restore and rollback."
+    - "Documentation: deviation.md; closes pds-2-1's sek.yml note addressed to pds-2-3 and emits [pds-2-3 → pds-2-5] wiring/Strings/twentytwentyone note; AVL A1-A3 left Pending with code-side evidence recorded."
+    - "Context delivery: Mode B (empty context[] + annotated runtime-read list)."
+    - "Post-review (fix all): lookbehind sweep regex (H2); theme-bound manifest + already-installed blocker + theme-mismatch uninstall (M3); page id display-only, importer authoritative (M2); FQ and string-literal the_content detection (L5)."
+    - "Second post-review (fix all): manifestMatchesTheme() (N3); code-hits-only sweep with comment classification (N8); preview-wrapper wording (N5)."
+    - "Fifth post-review (fix all): kept-only rewrite preserves theme binding; second-removal test."

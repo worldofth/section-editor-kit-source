@@ -1,0 +1,16 @@
+# Content-equality dirty-tracking silently neuters force-refresh affordances
+
+**What we learned**: When a change-detection mechanism is switched from index/reference-based to content-equality comparison, any UI control whose entire semantics are "re-emit the same value to force a refresh" (a "Refresh" button, re-selecting the already-selected option, a no-op toggle) silently becomes dead — the re-emitted value is content-equal to the current one, so the comparison excludes it and nothing propagates. Any inline comment describing the old propagation path becomes stale in the same stroke. When landing a content-equality selection change, audit for re-emit-the-same-value affordances and either give them a dirtying mechanism the equality gate cannot swallow (or a direct side-channel that bypasses dirty tracking) or delete the now-dead control and its stale comment.
+
+**Origin story**: live-preview-lifecycle Phase 3. lpl-3-1's iter-2 surface amendment replaced `usePreview.ts`'s array-index-based dirty tracking with an id-keyed content-equality comparison (`sectionValuesEqual`) so that reorder-only batches correctly produce an empty `sections` array. A side effect surfaced in lpl-3-2's A8 diagnostic (§4.2) and was raised as finding M2 at the Phase 3 review: `GlobalSectionField`'s "Refresh" control — whose sole documented purpose was "re-trigger the preview" by calling `onChange({ unique_id })` with a byte-identical value — was now a permanent no-op, because the id-keyed content comparison excluded the unchanged value from the outgoing batch. Its inline comment still described the old index-based propagation. The review-fix (human Decision 1 "fix all") removed the dead affordance, its string, and the stale comment rather than manufacture a value-channel dirtying mechanism that would have polluted stored data.
+
+**When it applies**:
+- Migrating any dirty/change-detection from index or reference identity to content-equality (deep-equal, JSON compare, structural hash).
+- Auditing a diff that introduces a content-equality gate: grep the consuming UI for controls that re-emit the current value (Refresh/Reload/Re-sync buttons, re-select-current-option handlers, idempotent toggles).
+- A field or control that can only signal through a value channel (e.g. a compound-field `onChange`) whose only lever is re-emitting an unchanged value — content-equality makes that lever inert.
+
+**Counter-examples**:
+- Controls that emit a *genuinely different* value (edit a text field, pick a different option) are unaffected — content-equality is doing its job for them.
+- If the refresh genuinely must survive (e.g. the referenced content changes server-side while the reference value is stable), the correct fix is a side-channel that bypasses dirty tracking (a direct preview reload, or marking the field `triggersPreviewRefresh` so the full-reload path — which does not consult content-equality — fires), NOT a synthetic value mutation that persists junk to storage. Reach for deletion only when the affordance has no surviving purpose.
+
+**Validation**: One instance (lpl-3-review M2), weight 2 (emerging). Watch for recurrence on any future index→content-equality migration with re-emit-the-same-value affordances downstream.

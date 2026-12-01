@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/react-component.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator prompt focused on recursive nesting pattern — ChildrenField recursion applied to config editor context"
+    - "Evaluator includes browser testing scenarios for tabs/repeater nesting"
+    - "Generator prompt includes instruction to read cev2-4-1 predecessor output before starting"
+    - "Field-type YAML modifications (tabs.yaml, repeater.yaml) to replace placeholder repeater with sections/children type"

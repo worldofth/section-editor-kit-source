@@ -1,0 +1,50 @@
+framework-id: race-structuring
+framework-category: strategy
+coverage-lenses:
+  - stage-vocabulary-fix
+  - primary-secondary-tagging
+  - plan-stage-dissolution
+  - stage-balance-check
+
+questions:
+  - id: stage-fit-check
+    weight: 3
+    lens: stage-vocabulary-fix
+    status: active
+    summary: "Assigns each channel or activity to the single RACE stage it primarily serves"
+    file: stage-fit-check.md
+
+  - id: stage-vocabulary-discipline
+    weight: 3
+    lens: stage-vocabulary-fix
+    status: active
+    summary: "Redirects a felt need for a fifth stage or renamed stage back onto the fixed four-stage vocabulary"
+    file: stage-vocabulary-discipline.md
+
+  - id: primary-vs-secondary-stage
+    weight: 3
+    lens: primary-secondary-tagging
+    status: active
+    summary: "Checks whether a channel carries a meaningful secondary stage or serves one job only"
+    file: primary-vs-secondary-stage.md
+
+  - id: plan-stage-non-question
+    weight: 3
+    lens: plan-stage-dissolution
+    status: active
+    summary: "Locates where planning activity itself lives now that it is not a stage of its own"
+    file: plan-stage-non-question.md
+
+  - id: mix-lopsidedness-check
+    weight: 3
+    lens: stage-balance-check
+    status: active
+    summary: "Checks whether the tagged activity mix leans heavily on one stage at the expense of the others"
+    file: mix-lopsidedness-check.md
+
+  - id: convert-or-engage-neglect
+    weight: 3
+    lens: stage-balance-check
+    status: active
+    summary: "Surfaces which of the four stages has had no deliberate activity behind it this cycle"
+    file: convert-or-engage-neglect.md

@@ -1,0 +1,27 @@
+# Pin metadata — showcase-section-01/meta.yaml
+#
+# Schema anchor: graph node held byte-symmetric across six parity sources. Eight
+# keys, in the order below. Extracted from the pinned page design
+# showcase-page-01 (variant-b "editorial"); this section's rendered half is its
+# isolation page, and the page pin references it via child-references.
+
+page: "showcase"
+altitude: "section"
+variant-basis: "in-box"
+interactivity-flags: []
+provenance:
+  - ".context/brand/subjects/wp-component-editor/system/tokens.json"
+  - ".context/brand/subjects/wp-component-editor/system/voice.yaml"
+  - ".context/brand/subjects/wp-component-editor/system/rules.json"
+  - ".context/frontend/subjects/wp-component-editor/design-contract.md"
+  - ".context/frontend/subjects/wp-component-editor/targets/starterkit/sitemap.md"
+  - ".context/frontend/subjects/wp-component-editor/targets/starterkit/pages/showcase/content-hierarchy.md"
+  - ".context/frontend/subjects/wp-component-editor/targets/starterkit/pages/showcase/wireframes/notes.md"
+budget-profile:
+  color-strategy: "restrained"
+  typographic-expression: "considered"
+  depth-materiality: "restrained"
+  motion: "restrained"
+  delight: "restrained"
+child-references: []
+render-link: "pages/starterkit/sections/hero.astro"

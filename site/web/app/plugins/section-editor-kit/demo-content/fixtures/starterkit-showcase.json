@@ -1,0 +1,192 @@
+{
+  "page_tabs": {
+    "content_tab": {
+      "content": [
+        {
+          "id": "hero-1",
+          "handle": "hero",
+          "templatePath": "blocks.hero",
+          "values": {
+            "eyebrowIcon": "compass",
+            "eyebrow": "Web studio",
+            "headline": "We build WordPress sites that outlast their launch.",
+            "intro": "Fieldwork is a small Roots and Sage studio. We design, build, and hand over sites the people who run them can actually keep using.",
+            "backdropImage": "@@att:hero",
+            "primaryCta": { "label": "See our work", "type": "url", "url": "#work", "page": null, "pageTitle": null, "anchor": null, "target": "_self" },
+            "sectionPadding": [
+              { "breakpoint": "mobile", "start": "48px", "end": "48px" },
+              { "breakpoint": "desktop", "start": "112px", "end": "112px" }
+            ],
+            "sectionId": "hero"
+          }
+        },
+        {
+          "id": "feature-highlights-1",
+          "handle": "feature-highlights",
+          "templatePath": "blocks.feature-highlights",
+          "values": {
+            "eyebrow": "What we do",
+            "heading": "Design, build, and care",
+            "features": [
+              { "icon": "layout", "title": "Design", "description": "Interface and brand work grounded in how the site will actually be run." },
+              { "icon": "code", "title": "Build", "description": "Roots and Sage front ends, version-controlled and reviewable." },
+              { "icon": "life-buoy", "title": "Care", "description": "Handover and support that keep the site legible after we leave." }
+            ]
+          }
+        },
+        {
+          "id": "showreel-1",
+          "handle": "showreel",
+          "templatePath": "blocks.showreel",
+          "values": {
+            "eyebrow": "Selected work",
+            "reel": "https://vimeo.com/000000000",
+            "gallery": [
+              "@@att:gallery-01",
+              "@@att:gallery-02",
+              "@@att:gallery-03",
+              "@@att:gallery-04",
+              "@@att:gallery-05",
+              "@@att:gallery-06"
+            ],
+            "deckFile": null,
+            "posterImage": "@@att:showreel-poster"
+          }
+        },
+        {
+          "id": "testimonial-1",
+          "handle": "testimonial",
+          "templatePath": "blocks.testimonial",
+          "values": {
+            "quote": "They handed over a site our editor understood on day one. Nothing got lost.",
+            "attribution": "Priya Nandakumar, Ridgeline Coffee",
+            "portrait": "@@att:testimonial-priya",
+            "rating": "5"
+          }
+        },
+        {
+          "id": "team-1",
+          "handle": "team",
+          "templatePath": "blocks.team",
+          "values": {
+            "eyebrow": "The people",
+            "heading": "A small studio",
+            "members": [
+              { "handle": "team-member", "values": { "headshot": "@@att:team-sam", "name": "Sam Ellery", "role": "Design lead", "email": "sam@fieldwork.studio", "profileUrl": "https://fieldwork.studio/team/sam", "department": "design" } },
+              { "handle": "team-member", "values": { "headshot": "@@att:team-marco", "name": "Marco Reyes", "role": "Engineering", "email": "marco@fieldwork.studio", "profileUrl": "https://fieldwork.studio/team/marco", "department": "engineering" } },
+              { "handle": "team-member", "values": { "headshot": "@@att:team-jen", "name": "Jen Okafor", "role": "Support", "email": "jen@fieldwork.studio", "profileUrl": "https://fieldwork.studio/team/jen", "department": "care" } }
+            ]
+          }
+        },
+        {
+          "id": "pricing-1",
+          "handle": "pricing",
+          "templatePath": "blocks.pricing",
+          "values": {
+            "eyebrow": "What it costs",
+            "heading": "Three ways to work together",
+            "periodToggle": "per-project",
+            "plans": [
+              {
+                "planName": "Starter", "price": 2400, "popular": false,
+                "included": ["discovery", "design", "build"],
+                "accentColor": "#f4efe6",
+                "cta": { "label": "Choose Starter", "type": "url", "url": "#starter", "page": null, "pageTitle": null, "anchor": null, "target": "_self" }
+              },
+              {
+                "planName": "Studio", "price": 6000, "popular": true,
+                "included": ["discovery", "design", "build", "care-3-month"],
+                "accentColor": "#e8e2d4",
+                "cta": { "label": "Choose Studio", "type": "url", "url": "#studio", "page": null, "pageTitle": null, "anchor": null, "target": "_self" }
+              },
+              {
+                "planName": "Partner", "price": "", "popular": false,
+                "included": ["everything-in-studio", "ongoing-retainer"],
+                "accentColor": "#f4efe6",
+                "cta": { "label": "Talk to us", "type": "url", "url": "#partner", "page": null, "pageTitle": null, "anchor": null, "target": "_self" }
+              }
+            ]
+          }
+        },
+        {
+          "id": "job-listing-1",
+          "handle": "job-listing",
+          "templatePath": "blocks.job-listing",
+          "values": {
+            "role": "Front-end developer (Roots/Sage)",
+            "salaryBand": "40000,55000",
+            "contractType": "full-time",
+            "skills": ["sage", "blade", "typescript", "wordpress"],
+            "applyLink": { "label": "Apply for this role", "type": "url", "url": "#apply", "page": null, "pageTitle": null, "anchor": null, "target": "_self" }
+          }
+        },
+        {
+          "id": "event-1",
+          "handle": "event",
+          "templatePath": "blocks.event",
+          "values": {
+            "title": "Studio open house",
+            "eventDate": "2026-09-12",
+            "doorsOpen": "2026-09-12 18:00",
+            "startsAt": "18:30",
+            "eventRun": "2026-09-12,2026-09-13"
+          }
+        },
+        {
+          "id": "faq-1",
+          "handle": "faq",
+          "templatePath": "blocks.faq",
+          "values": {
+            "detailTabs": {
+              "process": { "heading": "Process", "body": "How an engagement runs, from discovery to handover." },
+              "tech": { "heading": "Tech", "body": "Roots, Sage, Blade, and version-controlled section config." },
+              "handover": { "heading": "Handover", "body": "What you get on day one, and how the site stays legible after." }
+            }
+          }
+        },
+        {
+          "id": "related-articles-1",
+          "handle": "related-articles",
+          "templatePath": "blocks.related-articles",
+          "values": {
+            "eyebrow": "More reading",
+            "heading": "From the studio",
+            "articles": [
+              { "post": "@@post:article-1" },
+              { "post": "@@post:article-2" },
+              { "post": "@@post:article-3" }
+            ],
+            "tags": ["@@term:architecture", "@@term:roots", "@@term:handover"],
+            "author": "@@user:sam-ellery",
+            "readingMenu": "@@menu:more-reading"
+          }
+        },
+        {
+          "id": "find-us-1",
+          "handle": "find-us",
+          "templatePath": "blocks.find-us",
+          "values": {
+            "eyebrow": "Find us",
+            "heading": "Fieldwork",
+            "address": { "formatted": "Unit 4, Bench Works, Bristol BS1", "lat": 51.4545, "lng": -2.5879, "placeId": "ChIJ_fieldwork_bristol_demo" },
+            "locationMap": { "lat": 51.4545, "lng": -2.5879, "address": "Unit 4, Bench Works, Bristol BS1" },
+            "email": "hello@fieldwork.studio",
+            "phone": "+44 117 000 0000"
+          }
+        },
+        {
+          "id": "callout-1",
+          "handle": "callout",
+          "templatePath": "blocks.callout",
+          "values": {
+            "embeddedCta": [
+              { "handle": "cta", "values": { "heading": "Start a project with us.", "description": "Tell us what you are building and we will come back with a plan." } }
+            ],
+            "newsletterForm": { "tag": "sekeditor_newsletter_signup", "atts": { "source": "starterkit-showcase" }, "content": "Get occasional notes on building sites that last." },
+            "primaryLink": { "label": "Start a project", "type": "url", "url": "/contact", "page": null, "pageTitle": null, "anchor": null, "target": "_self" }
+          }
+        }
+      ]
+    }
+  }
+}

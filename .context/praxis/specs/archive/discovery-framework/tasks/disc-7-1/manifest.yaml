@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/session-skill.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Adapted session-skill generator template for synthesis-shaped flow: three phases (Load → Draft Proposal → Human Acceptance and Write) replace the four-phase session loop; three elements (Foundation Schema, Regeneration Preservation, Provenance Discipline) replace the four session-skill elements (no re-entry, no skip-with-reason, no coverage tracking, no session-artefact format)."
+    - "Composed three praxis pattern sources explicitly: create-spec for phase-gated dialogue, review-spec for update-without-discarding-prior-refinement, compact-lessons for human-approval gate before mutation. Static context file quotes review-spec's regeneration-preservation discipline verbatim."
+    - "Pinned canonical foundation schema source: init File 4 of 9 (.context/discovery/templates/brand-foundation.md inline content in init's SKILL.md). Static context file quotes init File 4's eight-H2 section names plus the nested H3 under 'The three words' verbatim."
+    - "Adapted markdown-only evaluator with five task-specific Phase Q checks: cross-source schema parity against init File 4, regeneration-preservation discipline (diff-rather-than-overwrite, conflict-pause-for-human), provenance-link walkability, three-phase gating, insufficient-syntheses refusal."
+    - "Documented deviation-template choice rationale: first-of-kind synthesis route with regeneration-preservation design latitude (proposal-with-acceptance interaction shape, conflict-resolution pause, downstream-consumability constraint)."

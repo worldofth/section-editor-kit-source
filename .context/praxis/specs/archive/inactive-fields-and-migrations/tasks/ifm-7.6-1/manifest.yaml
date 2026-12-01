@@ -1,0 +1,14 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Added generator/predecessor-output.md naming the current REST surface from ifm-6-1 (RestController::handleMigrationsPreview at the wce/v1/migrations/preview content-type branch, response shape, auth/nonce) and the SectionDescent + Runner contracts from ifm-7.5-2 — the task does NOT extend these, it pins assertions against them."
+    - "Added generator/coverage-target.md naming the matrix cell (top-level post-type field × mass-migration preview/apply) and the multi-layer assertion shape (Layer 1 REST response, Layer 2 post-meta readback, optional Layer 3 React island UI)."
+    - "Added generator/integration-sites.md naming the spec file the new tests live in (tests/e2e/premium/mass-migration-admin.spec.ts or a new spec under tests/e2e/premium/), the wce_e2e_test post-type fixture already declaring top-level migrations in tests/e2e/fixtures/post-types/wce_e2e_test.yaml, the PHPUnit class to extend if PHP-level assertions are added (tests/Migrations/RestEndpointsTest.php), and the bundle-rebuild precondition."
+    - "Evaluator Phase 1 keeps type-check/lint/test/build/php-test; Docker preflight runs unconditionally before php-test."
+    - "Evaluator Phase 2 engages Playwright-Dispatch Variant with bundle-rebuild precondition (lesson weight 5) and the canonical premium project name verification via playwright.config.ts read."
+    - "Evaluator qualitative review focuses on multi-layer assertion completeness (Layer 1 + Layer 2 both unconditional), cross-plugin auth-callback discipline (manage_options), no path-find-then-loop walker in any new helper code, no fixture mutation against committed shipped configs."
+    - "Documentation prompt is standard-variant — coverage extension is a well-defined target with no expected deviation; if the generator surfaces a production bug while writing the assertions (e.g., the REST handler crashes on the content-type branch), the documentation step records it via the standard deviation hook the template already provides."

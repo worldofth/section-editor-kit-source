@@ -1,0 +1,45 @@
+label: FAQ
+handle: faq
+templatePath: blocks.faq
+category: content
+icon: message-square
+description: Left tab-rail / right panel of process/tech/handover detail, rendered statically with Process active.
+
+fields:
+  - label: Detail Tabs
+    handle: detailTabs
+    type: tabs
+    description: Process / Tech / Handover detail groups (tab switch is a flagged, not-implemented interaction -- always rendered statically with Process active)
+    fields:
+      - label: Process
+        handle: process
+        type: tab
+        fields:
+          - label: Heading
+            handle: heading
+            type: text
+          - label: Body
+            handle: body
+            type: wysiwyg
+
+      - label: Tech
+        handle: tech
+        type: tab
+        fields:
+          - label: Heading
+            handle: heading
+            type: text
+          - label: Body
+            handle: body
+            type: wysiwyg
+
+      - label: Handover
+        handle: handover
+        type: tab
+        fields:
+          - label: Heading
+            handle: heading
+            type: text
+          - label: Body
+            handle: body
+            type: wysiwyg

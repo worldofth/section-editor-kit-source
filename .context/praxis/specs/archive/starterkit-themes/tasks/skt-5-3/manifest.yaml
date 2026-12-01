@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts general.md for three section templates (feature-highlights, showreel, testimonial) in the Fieldwork theme, each carrying the three-part header comment established by skt-5-2. The generator runtime-reads skt-5-2's generator-result handoff for the exemplar comment shape + any icon reconciliations already made, and the theme's helper/path state."
+    - "sweep-table-in-handoff (weight 3) is prescribed and load-bearing here: this cluster has the first @foreach-over-field-values loops — feature-highlights `features` (repeater of {icon,title,description}), showreel `gallery` ([{id,url,alt,thumbnail}]). The generator must confirm each loop's stored shape against the source-of-truth React field component (SectionsField/ChildrenField/RepeaterField, GalleryField) before classifying the loop variable, and embed a candidate/decision/reason sweep table in the handoff. Blade static analysis alone is insufficient."
+    - "Cluster-specific concerns: showreel's `oembed` field needs theme-side front-end resolution (wp_oembed_get) — the plugin only stores the URL; feature-highlights' demo icons (`layout`, `code`, `life-buoy`) are only partly in skt-4-2's 12-symbol manifest, so icon reconciliation continues; testimonial's `rating` is range(single) stored as a number string."
+    - "Evaluator adapts prompt.md: TS checks stripped; keeps lint-config (three section YAMLs) + browser (add each section in the free editor, structural parity with FeatureHighlights.astro/Showreel.astro/Testimonial.astro). Adds a stored-shape-parity dimension keyed to the sweep table, and a convention-adherence dimension (three-part comment per section). Working directory substituted literally."
+    - "Documentation uses deviation.md — icon reconciliations, oembed resolution approach, and any stored-shape correction discovered via the sweep are recordable deviations; contributes partial evidence to A3 (parity) and A6 (comment accuracy), both staying Pending. Lessons: [sweep-table-in-handoff]."

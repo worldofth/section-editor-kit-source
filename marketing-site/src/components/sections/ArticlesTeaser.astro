@@ -1,0 +1,33 @@
+---
+// F4 variant  -  articles teaser (home). A left-set heading (eyebrow + h2) above a
+// single E2 content-card teasing the writing. Home's 1-up variant of the card
+// family; it grows into a row of content-cards as more articles ship (the
+// article page's keep-reading row is the multi-card sibling). This section bakes
+// home's heading + the one teaser card and composes the shared E2 ContentCard,
+// so a card restyle propagates here automatically.
+//
+// This is the inner measured column (max-w-4xl in the spine); the section
+// wrapper and page rhythm stay on the instance. Static subset: plain class, real
+// <slot>, no className / class:list / {expr} / client:*. Tokens resolve through
+// the importing page's global.css.
+//
+// Lifted from playground/src/components/sections/ArticlesTeaser.astro verbatim -
+// same markup, classes, and slots (ms-2-2). Composes the shared ContentCard
+// element. ms-3-3 threads the card to the one article the site ships at
+// launch (/article) - the gating itself lives one level up, at this
+// section's composition site in index.astro (`{SHOW_ARTICLES && (...)}`), not
+// in this section.
+import ContentCard from '../elements/ContentCard.astro'
+---
+<div class="max-w-4xl">
+  <p class="text-[length:var(--sek-font-size-sm)] font-semibold uppercase tracking-[0.18em] text-[color:var(--sek-color-on-surface-variant)]">Writing</p>
+  <h2 class="mt-3 font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-2xl)] font-semibold tracking-tight">The reasoning, given away</h2>
+  <div class="mt-8">
+    <ContentCard href="/article/">
+      <Fragment slot="image">craft-register lead image</Fragment>
+      <Fragment slot="title">The reasoning that produced SEK</Fragment>
+      <Fragment slot="description">Given away as craft value: useful to your thinking whether or not you adopt the tool.</Fragment>
+      <Fragment slot="cta">Read the writing</Fragment>
+    </ContentCard>
+  </div>
+</div>

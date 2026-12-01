@@ -1,0 +1,39 @@
+task_id: cef-4-2
+title: "Fix childrenMultiple storage-key mismatch (DL-2)"
+phase: 4
+
+base_pipeline: templates/base/standard-pipeline.yaml
+
+generator_template:
+  source: templates/generator/general.md
+  approach: adapting
+  customisations:
+    - "Inlined DL-2 verbatim — short enough that no separate findings extract is needed"
+    - "Embedded reconciliation-awareness via the children.yaml binding-handle reminder"
+    - "Added cross-cutting grep instruction (per general.md's discipline) — find every reference to childrenMultiple before changing"
+    - "Added Predecessor Output instruction to read cef-4-1's generator-result handoff at runtime — line numbers may have shifted"
+
+evaluator_template:
+  source: templates/evaluator/php-evaluator.md
+  approach: adapting
+  customisations:
+    - "Validations are [php-test, browser] — no TypeScript checks; php-evaluator already handles this by default"
+    - "Pre-filled PHP/WordPress qualitative review dimensions retained"
+    - "Browser scenario tuned to verify featureList.multiple: true is restored in the round-trip"
+    - "Added explicit grep-back check in qualitative review: confirm no remaining src/ or PHP references to childrenMultiple"
+    - "Added DL-1/DL-2 expected-drift list — DL-1 should be FIXED (cef-4-1 done), DL-3/SD-1/SD-2b still expected"
+
+documentation_template:
+  source: templates/documentation/standard.md
+  approach: as-is
+
+context_files: []  # DL-2 inlined in prompt; predecessor handoff read at runtime via dynamic context
+
+validations:
+  - php-test
+  - browser
+
+lessons_applied:
+  - reconciliation-awareness
+
+diagrams: []

@@ -1,0 +1,61 @@
+total_questions: 7
+weight_scale: "1-5 (1=emerging, 2=repeated, 3=established, 4=core, 5=fundamental)"
+
+framework_id: voice-system
+framework_category: verbal
+coverage_lenses:
+  - concepts-vocabulary
+  - verbosity-rhythm
+  - grammar-punctuation
+  - spectra-positions
+  - context-tone-map
+
+questions:
+  - id: foregrounded-concepts-forbidden-words
+    weight: 2
+    lens: concepts-vocabulary
+    status: active
+    summary: "Surfaces the concepts the brand foregrounds and the specific words it avoids in its vocabulary register"
+    file: foregrounded-concepts-forbidden-words.md
+
+  - id: word-the-brand-would-never-use
+    weight: 2
+    lens: concepts-vocabulary
+    status: active
+    summary: "Anchors the vocabulary lens in a specific forbidden word and the reasoning behind the exclusion"
+    file: word-the-brand-would-never-use.md
+
+  - id: long-form-content-30-percent-cut
+    weight: 2
+    lens: verbosity-rhythm
+    status: active
+    summary: "Uses a length-reduction constraint applied to real content to surface verbosity discipline and rhythm commitments"
+    file: long-form-content-30-percent-cut.md
+
+  - id: sentence-length-instinct-with-content-evidence
+    weight: 2
+    lens: verbosity-rhythm
+    status: active
+    summary: "Anchors sentence-length preference in a side-by-side comparison of real brand content samples"
+    file: sentence-length-instinct-with-content-evidence.md
+
+  - id: punctuation-capitalisation-conventions
+    weight: 2
+    lens: grammar-punctuation
+    status: active
+    summary: "Surfaces specific punctuation and capitalisation conventions through examples of existing brand copy"
+    file: punctuation-capitalisation-conventions.md
+
+  - id: spectra-positions-four-axes
+    weight: 2
+    lens: spectra-positions
+    status: active
+    summary: "Places the brand on the NN/G four spectra with percentage positions and rationale for each placement"
+    file: spectra-positions-four-axes.md
+
+  - id: per-channel-tone-map
+    weight: 2
+    lens: context-tone-map
+    status: active
+    summary: "Maps the tone overlay per channel and context to produce an actionable context-to-tone reference"
+    file: per-channel-tone-map.md

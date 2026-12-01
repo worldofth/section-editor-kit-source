@@ -1,0 +1,52 @@
+total_questions: 6
+weight_scale: "1-5 (1=emerging, 2=repeated, 3=established, 4=core, 5=fundamental)"
+
+framework_id: typography-system
+framework_category: system
+coverage_lenses:
+  - typeface-pairings
+  - modular-scale
+  - hierarchy-rules
+
+questions:
+  - id: typeface-pairing-and-voice-register-rationale
+    weight: 2
+    lens: typeface-pairings
+    status: active
+    summary: "Names the primary and secondary typeface selections with rationale for each and maps the pairing to the voice-system register from the Verbal category"
+    file: typeface-pairing-and-voice-register-rationale.md
+
+  - id: pairing-contrast-and-harmony-analysis
+    weight: 2
+    lens: typeface-pairings
+    status: active
+    summary: "Surfaces the specific contrast and harmony properties between the chosen typefaces — what formal tension makes the pairing work"
+    file: pairing-contrast-and-harmony-analysis.md
+
+  - id: modular-scale-ratio-and-base-size
+    weight: 3
+    lens: modular-scale
+    status: active
+    summary: "Names the scale ratio and base size with the rationale for the chosen ratio over alternatives tested"
+    file: modular-scale-ratio-and-base-size.md
+
+  - id: full-type-ramp-values
+    weight: 2
+    lens: modular-scale
+    status: active
+    summary: "Enumerates the type ramp from display to caption with size, line-height, and letter-spacing values per role"
+    file: full-type-ramp-values.md
+
+  - id: role-to-context-mapping
+    weight: 2
+    lens: hierarchy-rules
+    status: active
+    summary: "Maps each type role to its context (headings h1–h6, body, caption, label, overline, code) with the rationale for role assignments"
+    file: role-to-context-mapping.md
+
+  - id: weight-emphasis-and-responsive-scaling-rules
+    weight: 2
+    lens: hierarchy-rules
+    status: active
+    summary: "Surfaces the weight and emphasis conventions and the responsive-scaling behaviour per role at key breakpoints"
+    file: weight-emphasis-and-responsive-scaling-rules.md

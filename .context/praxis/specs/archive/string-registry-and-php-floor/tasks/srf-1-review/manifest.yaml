@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md for a single-phase review, layering Phase 1 focus areas (both core headers present in both plugins; free Version/SEK_VERSION/readme Stable tag three-way agreement; pro Version left unchanged; readme.txt standard-format coherence; core-vs-custom-header distinguishing comment; the reasoned-not-exercised activation-gating acceptance point) onto the three-section spine. No phase-specific appendix — the phase is a header/readme metadata change with no not-git-tracked, schema-anchor, or trust-model dimension."
+    - "human-decision.md keeps the three-gate structure intact; the Phase 1 scale is small (one implementation task) so lesson/template gates will most often be 'None'."
+    - "review-fix.md adapted minimally (template is already generic). The orchestrator also passes the human-decision handoff to review-fix at dispatch so scoping is honoured from the recorded decision rather than re-asked."
+    - "documentation uses documentation/review.md (review-task variant), NOT standard.md — the context contract (review_handoff, human_decision_handoff, review_fix_handoff, task_status_intent) matches the review pipeline."

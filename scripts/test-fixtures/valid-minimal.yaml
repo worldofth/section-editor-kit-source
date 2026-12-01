@@ -1,0 +1,7 @@
+label: Minimal Section
+handle: minimal
+category: general
+fields:
+  - label: Title
+    handle: title
+    type: text

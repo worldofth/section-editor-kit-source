@@ -1,0 +1,133 @@
+task_id: ifm-final
+created: 2026-05-19T00:00:00Z
+
+base_pipeline_template: templates/base/standard-pipeline.yaml
+
+steps:
+  generator: templates/generator/general.md
+  evaluator: templates/evaluator/prompt.md
+  documentation: templates/documentation/standard.md
+
+template_approach: adapting
+
+customisations:
+  - section: generator
+    notes: |
+      Adapted templates/generator/general.md with surgical-edit framing — two localised YAML
+      edits paralleling the e2e-final precedent: remove the inactive-fields-and-migrations entry
+      from .context/praxis/specs/active.yaml, append a completed-shape entry to
+      .context/praxis/specs/completed.yaml. The prompt embeds the target schema by citing the
+      recent completed entries (automated-e2e-tests, config-editor-v2, config-editor-fixes,
+      frameworks-and-routes, discovery-framework, premium-architecture-and-section-tools) as the
+      modern shape (name, path, status: completed, completed: YYYY-MM-DD, summary).
+
+      Path discipline cited: .context/praxis/specs/<name> with leading dot — the modern entries'
+      shape, NOT site-relative paths and NOT the .context/praxis/specs/archive/ shape used by
+      older archives.
+
+      Sequencing pre-check is explicit: halt if ifm-review-full's status in tasks/index.yaml is
+      not passed OR reviews/full-spec-review.md does not exist. Closure must not proceed against
+      an unresolved review. Both halt cases surface as out-of-scope blockers per the
+      out-of-scope-validation lesson — surfaced via halt, never worked around.
+
+      Generator predecessor-handoff runtime-read: the prompt directs reading ifm-review-full's
+      review-result-1.md and (if review-fix ran) review-fix-result-1.md handoffs at runtime so
+      the summary aligns with the spec's actual final outcome — including any spec amendments
+      review-fix applied (e.g., A5 Refined row update, A6 PHP-side closure, Phase 7.5 added to
+      Implementation Phases table, follow-up.md authoring).
+
+      Summary content guidance — three load-bearing claims to capture for inactive-fields-and-
+      migrations:
+      (1) Inactive Fields visibility + control surface (per-section + top-level fields-based
+          content type) with copy/delete actions, top-level lostValues persistence fix in
+          fields-based config path, dotted-path migration YAML schema (`{from, to}` and
+          `{from, delete}`), handle pattern constraint reserving `.` as delimiter — closing the
+          orphan-data gap from invisible+uncontrollable to visible+controllable;
+      (2) Per-page automatic migrations via `migrateAfterReconcile` external wrapper running at
+          end of reconciliation (pre-mount synchronous invariant preserved), with module-level
+          failure buffer drained by post-mount sonner toast effect, plus a config-editor v2
+          migrations editor surface with dropdown path picker and ConfigTransformer round-trip;
+      (3) Premium mass-migration admin (preview/apply/apply-all REST endpoints; per-row Accept /
+          Delete / Manually Edit / Preview interactive surface; PreviewController fragment
+          endpoint reuse for popup rendering; save_post bypass + per-post revision + explicit
+          index refresh write strategy validated at N=100 scale; recursive descent contract for
+          section-scoped feature implementation codified as a weight-5 architectural lesson).
+
+      Calibrate length against recent completed entries: discovery-framework is ~5 sentences;
+      premium-architecture-and-section-tools is ~6 sentences; automated-e2e-tests is ~3-4
+      sentences. This spec shipped 8 phases (1, 2, 3, 4, 5, 6, 7, 7.5) and three load-bearing
+      capability claims plus the architectural-anchor lesson, so 3–4 sentences is appropriate.
+
+      Stale-path discipline: confirmatory rg post-edit verifies zero hits in active.yaml and
+      exactly one logical entry in completed.yaml. Per the e2e-final / pa-final precedent.
+
+  - section: evaluator
+    notes: |
+      Adapted templates/evaluator/prompt.md (the markdown-only variant per the per-section skip
+      rationale, since the deliverable is two YAML files) with all mechanical checks (type-check,
+      lint, test, build) stripped — task touches only two YAML files. Substitute YAML-parse
+      checks via python yaml.safe_load. Browser testing phase removed (no UI surface).
+
+      Phase A — Two-Pass Acceptance Audit enabled per the acceptance-criteria pattern (the task
+      has 6 acceptance criteria in manifest.yaml). The evaluator reads the generator handoff
+      Acceptance Reasoning section first (Pass 1) then independently verifies each criterion
+      against the resulting active.yaml + completed.yaml state (Pass 2).
+
+      Qualitative review focuses on:
+      (a) schema consistency between the new completed.yaml entry and the modern-shape
+          precedents (automated-e2e-tests, config-editor-v2, frameworks-and-routes,
+          discovery-framework, premium-architecture-and-section-tools);
+      (b) summary faithfulness against the three load-bearing claims;
+      (c) summary length calibration against the recent completed entries (3–4 sentences
+          appropriate for this spec's scale);
+      (d) scope-containment (exactly two modified files: active.yaml + completed.yaml);
+      (e) predecessor-handoff coherence (summary aligns with full-spec-review.md Executive
+          Summary and any review-fix amendments);
+      (f) sequencing pre-check honoured (generator halted-and-reported if ifm-review-full was
+          not passed OR reviews/full-spec-review.md was missing).
+
+      Phase Po — Skipped per the markdown-only template's per-section skip rationale: the closure
+      summary is project-local context (names this project's spec by name); a portability grep
+      would flood findings with the project's own identifiers.
+
+      Working directory substituted with the literal /data/projects/wp-component-editor.
+
+  - section: documentation
+    notes: |
+      Adapted templates/documentation/standard.md for spec closure:
+      - Records the final session of the spec (the closure session)
+      - Sets tasks/index.yaml's ifm-final entry to passed
+      - Leaves current_phase at 999 (already there from ifm-review-full's documentation step)
+      - Sets next_task to null (spec complete)
+      - Skips Step 3a Assumption Validation Log audit (the audit was completed at
+        ifm-review-full's documentation step; this step's role is closure bookkeeping only)
+      - Skips Step 3b deviation meta-counter update (ifm-final is unlikely to produce
+        deviations; if any surface, the standard discipline applies)
+      - Skips diagram evaluation (task's diagrams array is empty)
+      - Type for progress index entry is `standard`
+      - Commit message follows [ifm-final]: chore - Close inactive-fields-and-migrations spec
+        pattern, with current_phase / next_task transitions documented (current_phase: 999
+        unchanged; next_task: ifm-final → null)
+      - Final session's prose explicitly notes the spec is complete and the next step is no
+        further action (the spec lives in completed.yaml going forward).
+
+context_files: []
+
+predecessor_tasks:
+  - ifm-review-full
+
+scope_boundaries:
+  - "MUST modify exactly two files: .context/praxis/specs/active.yaml (entry removed) AND .context/praxis/specs/completed.yaml (entry appended)"
+  - "MUST NOT modify spec.md, project-plan.md, tasks/, progress/, reviews/, or any handoff under tasks/*/handoffs/ — closure bookkeeping only modifies the two index files at .context/praxis/specs/"
+  - "MUST NOT re-order or modify archive entries in completed.yaml; preserve historical shape"
+  - "MUST NOT modify any source code under src/ or tests/"
+  - "MUST honour sequencing pre-check: halt if ifm-review-full status is not passed OR reviews/full-spec-review.md does not exist"
+  - "MUST NOT reference deferred items from follow-up.md in the completed.yaml summary; the summary reflects what the spec built, not what was carried forward"
+
+acceptance_criteria:
+  - "Sequencing pre-check completed before edits: ifm-review-full status verified as passed in tasks/index.yaml AND reviews/full-spec-review.md verified to exist"
+  - "inactive-fields-and-migrations entry removed from .context/praxis/specs/active.yaml (verified by zero-hits rg confirmation)"
+  - "New entry appended to .context/praxis/specs/completed.yaml with the modern shape (name, path, status: completed, completed: YYYY-MM-DD, summary) matching the recent precedents (automated-e2e-tests, config-editor-v2, config-editor-fixes, frameworks-and-routes, discovery-framework, premium-architecture-and-section-tools)"
+  - "Completion date populated via runtime `date -I` (or equivalent) — NOT hardcoded; matches today's ISO date"
+  - "Summary text captures the three load-bearing claims (Inactive Fields surface + lostValues persistence + dotted-path migration schema + handle pattern constraint; per-page auto-migrations via migrateAfterReconcile + post-mount toast drain + config-editor migrations UI; premium mass-migration admin + per-row interactive surface + save_post bypass write strategy + recursive descent contract as architectural lesson) in 3–4 sentences"
+  - "Scope-containment verified: exactly two files modified (.context/praxis/specs/active.yaml + .context/praxis/specs/completed.yaml); no other files touched"

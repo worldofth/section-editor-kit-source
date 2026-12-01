@@ -1,0 +1,21 @@
+# Task Creation Result — skt-1-review
+
+## Task overview
+
+skt-1-review is the Phase 1 review task for the `starterkit-themes` spec. It reviews the field-re-tiering phase (skt-1-1 free.yaml group flips + `.d.ts` sync, skt-1-2 nine picker-YAML relocation, skt-1-3 shortcodes REST-route port) across the review pipeline's four steps: an opus-model code review, a main-thread human-decision gate, a conditional opus review-fix, and a haiku documentation close-out. It exists because Phase 1 is the foundation the entire spec sits on — every downstream phase assumes the nine field types are genuinely free — and because two of its tasks touch the free↔premium plugin contract (the picker-overlay collision path and the cross-plugin route de-duplication), which is exactly where a silent single-suite `make test` or a stray duplicate registration could ship undetected.
+
+## Template catalogue patterns referenced
+
+The review step adapts `templates/review/phase-review.md`; the human-decision, review-fix, and documentation steps adapt `templates/review/human-decision.md`, `templates/review/review-fix.md`, and `templates/documentation/review.md` respectively. Base pipeline is `templates/base/review-pipeline.yaml`. The review prompt deliberately does NOT restate the base template's methodology or output format (per the skill's guidance that re-stating competes with the loaded template); it supplies only the `{{placeholder}}` substitutions and the Phase-1 focus areas, and explicitly instructs that those focus areas fold into the three-section spine (as Section 1 findings) rather than becoming spine peers. No phase-specific appendix is used — Phase 1's concerns are all ordinary code findings, not a not-git-tracked tree or a behavioural-validation surface that would warrant the appendix patterns.
+
+## Validations rationale
+
+`validations: []` — review tasks run no mechanical gates themselves; the review step re-runs the project's validation commands as part of its own methodology (the base template's "Running Validation" section) and reports them in the pre-spine `## Validation Results` table. The gate coverage for Phase 1's code was already exercised by each implementation task's evaluator (`build:free`/`type-check`/`lint` for skt-1-1; `lint:config:field-types`/`make test`/browser for skt-1-2; `make test`/browser for skt-1-3); the review verifies those results and re-runs where in doubt.
+
+## Prompt design choices
+
+The review prompt is optimised to catch the two phase-specific risks that ordinary severity-scanning might miss: the free+pro shortcodes-route duplicate-registration (named as the highest-value correctness check, with the `_doing_it_wrong` mechanism spelled out) and the both-suites-actually-ran discipline (`premium-suite-default-test`), since the collision path and the pro-route removal are premium-touching and a single-suite run would hide a regression. It also pins the acceptance-shaped checks (free build lists all nine, `global-section` stays premium, tree-shaking effect, move-not-copy relocation). The human-decision prompt keeps the three-gate structure intact and notes the closure-phase live-regression sidebar does not apply (Phase 1 has no live-site reproduction work). The review-fix prompt compensates for the known template drift by instructing the subagent to honour the human-decision handoff's recorded scope rather than re-asking, and names the per-surface gate sets (build:free/type-check/lint vs lint:config:field-types vs make test) so a remediation re-runs the right gates.
+
+## Concerns and risks
+
+The review-fix step carries the standard semantic-drift caveat (the template assumes it scopes with the human; the pipeline's human-decision step actually owns scoping) — mitigated by the explicit "scope is already decided, do not re-ask" instruction in `review/review-fix.md` plus the orchestrator passing the human-decision handoff at dispatch. Beyond that, the review task is low-risk: its inputs are the three well-instrumented implementation tasks' handoffs and diffs, and its output is a standard three-section report plus a human gate. The one thing the reviewer must not do is treat the Phase-1 focus areas as top-level report sections — the prompt states they fold into Section 1 — so the three-section spine and the downstream three-gate human-decision stay aligned.

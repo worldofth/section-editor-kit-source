@@ -1,0 +1,223 @@
+spec: audit-route
+total_sessions: 23
+last_session: 23
+current_phase: 999
+next_task: null
+
+# Example session entry:
+#   - number: 1
+#     timestamp: 2026-01-01T00:00:00Z
+#     task_id: audit-1-1
+#     task_title: "Task title"
+#     status: passed
+#     type: standard  # Valid types: standard, deviation, retry, review-fix
+#     file: session-001.md
+#     lessons_applied: [lesson-id-1]
+
+sessions:
+  - number: 1
+    timestamp: 2026-05-11T00:00:00Z
+    task_id: audit-1-1
+    task_title: "Author catalogue index + project-aware categories (lessons-compliance, diagram-drift)"
+    status: passed
+    type: standard
+    file: session-001.md
+    lessons_applied: [cross-source-schema-parity]
+
+  - number: 2
+    timestamp: 2026-05-11T00:00:00Z
+    task_id: audit-1-2
+    task_title: "Author deterministic-pre-filter categories (subprocess-injection, barrel-files, dead-code, premature-abstraction, inconsistent-patterns)"
+    status: passed
+    type: standard
+    file: session-002.md
+    lessons_applied: [cross-source-schema-parity, cross-category-schema-parity-via-predecessor-read]
+
+  - number: 3
+    timestamp: 2026-05-11T00:00:00Z
+    task_id: audit-1-3
+    task_title: "Author read-checkable and boundary-focused categories (7 files)"
+    status: passed
+    type: standard
+    file: session-003.md
+    lessons_applied: [cross-source-schema-parity, cross-category-schema-parity-via-predecessor-read]
+
+  - number: 4
+    timestamp: 2026-05-11T00:00:00Z
+    task_id: audit-1-review
+    task_title: "Phase 1 review (catalogue foundation)"
+    status: passed
+    type: review-fix
+    file: session-004.md
+    lessons_applied: [cross-source-schema-parity, cross-category-schema-parity-via-predecessor-read]
+
+  - number: 5
+    timestamp: 2026-05-11T12:19:04Z
+    task_id: audit-2-1
+    task_title: "Author base audit-pipeline YAML and first composition-diagram update"
+    status: passed
+    type: standard
+    file: session-005.md
+    lessons_applied: [cross-source-schema-parity]
+
+  - number: 6
+    timestamp: 2026-05-11T14:00:00Z
+    task_id: audit-2-2
+    task_title: "Author five agent-prompt generator templates (recon, finder, verifier, vertical-synthesis, horizontal-synthesis)"
+    status: passed
+    type: standard
+    file: session-006.md
+    lessons_applied: [cross-source-schema-parity]
+
+  - number: 7
+    timestamp: 2026-05-11T15:30:00Z
+    task_id: audit-2-3
+    task_title: "Author overview generator, handoff template, two human-decision review templates, and second composition-diagram update"
+    status: passed
+    type: standard
+    file: session-007.md
+    lessons_applied: [handoff-runtime-read, cross-source-schema-parity]
+
+  - number: 8
+    timestamp: 2026-05-11T16:00:00Z
+    task_id: audit-2-review
+    task_title: "Phase 2 review (pipeline templates) — review, human-decision, and review-fix"
+    status: passed
+    type: review-fix
+    file: session-008.md
+    lessons_applied: [handoff-runtime-read, cross-source-schema-parity]
+
+  - number: 9
+    timestamp: 2026-05-12T00:00:00Z
+    task_id: audit-3-1
+    task_title: "Author the route SKILL.md and update .frameworks/praxis/routes.md"
+    status: passed
+    type: standard
+    file: session-009.md
+    lessons_applied: [cross-source-schema-parity]
+
+  - number: 10
+    timestamp: 2026-05-12T00:00:00Z
+    task_id: audit-3-2
+    task_title: "Implement Phase 0 (deterministic baseline) procedure in SKILL.md"
+    status: passed
+    type: standard
+    file: session-010.md
+    lessons_applied: [handoff-runtime-read, cross-source-schema-parity]
+
+  - number: 11
+    timestamp: 2026-05-12T00:00:00Z
+    task_id: audit-3-3
+    task_title: "Implement Phase 1 (recon) and Phase 2 (step-2 human-decision gate); reality-test recon dry run"
+    status: passed
+    type: deviation
+    file: session-011.md
+    lessons_applied: [handoff-runtime-read, test-failures-never-out-of-scope, cross-source-schema-parity]
+
+  - number: 12
+    timestamp: 2026-05-12T00:00:00Z
+    task_id: audit-3-review
+    task_title: "Phase 3 review (route skeleton + recon + baseline)"
+    status: passed
+    type: review-fix
+    file: session-012.md
+    lessons_applied: []
+
+  - number: 13
+    timestamp: 2026-05-12T00:00:00Z
+    task_id: audit-4-1
+    task_title: "Implement Phase 3 (finder wave dispatch with deterministic pre-filter execution mechanism)"
+    status: passed
+    type: standard
+    file: session-013.md
+    lessons_applied: [handoff-runtime-read]
+
+  - number: 14
+    timestamp: 2026-05-12T00:00:00Z
+    task_id: audit-4-2
+    task_title: "Implement Phase 4 (verifier pass per finder); reality-test single-area audit"
+    status: passed
+    type: deviation
+    file: session-014.md
+    lessons_applied: [handoff-runtime-read, test-failures-never-out-of-scope, cross-source-schema-parity]
+
+  - number: 15
+    timestamp: 2026-05-12T00:00:00Z
+    task_id: audit-4-review
+    task_title: "Phase 4 review (finder wave + verifier pass)"
+    status: passed
+    type: review-fix
+    file: session-015.md
+    lessons_applied: []
+
+  - number: 16
+    timestamp: 2026-05-12T00:00:00Z
+    task_id: audit-5-1
+    task_title: "Implement Phase 5 (vertical synthesis) and Phase 6 (horizontal synthesis)"
+    status: passed
+    type: standard
+    file: session-016.md
+    lessons_applied: [handoff-runtime-read]
+
+  - number: 17
+    timestamp: 2026-05-12T00:00:00Z
+    task_id: audit-5-2
+    task_title: "Implement Phase 7 (synthesis-review gate) and Phase 8 (overview agent)"
+    status: passed
+    type: standard
+    file: session-017.md
+    lessons_applied: [handoff-runtime-read]
+
+  - number: 18
+    timestamp: 2026-05-12T17:30:00Z
+    task_id: audit-5-3
+    task_title: "Reality-test full-codebase audit run; update assumption-validation log"
+    status: passed
+    type: deviation
+    file: session-018.md
+    lessons_applied: [test-failures-never-out-of-scope, discovery-first-scope-expansion-vs-phase-boundary-deferral]
+
+  - number: 19
+    timestamp: 2026-05-12T18:00:00Z
+    task_id: audit-5-review
+    task_title: "Phase 5 review (synthesis layers + overview)"
+    status: passed
+    type: review-fix
+    file: 019-audit-5-review.md
+    lessons_applied: [review-fix-all-scope, test-failures-never-out-of-scope, handoff-runtime-read, cross-source-schema-parity]
+
+  - number: 20
+    timestamp: 2026-05-12T23:59:59Z
+    task_id: audit-6-1
+    task_title: "Finalise documentation and composition-diagram integration; author README.md getting-started note"
+    status: passed
+    type: standard
+    file: session-020.md
+    lessons_applied: [cross-source-schema-parity, handoff-runtime-read, acceptance-criteria, two-pass-acceptance-audit]
+
+  - number: 21
+    timestamp: 2026-05-12T23:59:59Z
+    task_id: audit-6-review
+    task_title: "Phase 6 review (documentation + composition-diagram integration)"
+    status: passed
+    type: review
+    file: session-021.md
+    lessons_applied: []
+
+  - number: 22
+    timestamp: 2026-05-12T00:00:00Z
+    task_id: audit-review-full
+    task_title: "Full-spec review and closure (documentation phase)"
+    status: passed
+    type: review-fix
+    file: session-022.md
+    lessons_applied: []
+
+  - number: 23
+    timestamp: 2026-05-12T00:00:00Z
+    task_id: audit-final
+    task_title: "Spec completion — remove from active, add to completed"
+    status: passed
+    type: closure
+    file: session-023.md
+    lessons_applied: []

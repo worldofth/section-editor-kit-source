@@ -1,0 +1,16 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Review prompt layers Phase-3 focus areas into Section 1 and THREE appendices after Section 3 (Appendix A full-17-set schema-parity re-run; Appendix B lens-reconciliation + instance-neutrality audit for the eight new corpora; Appendix C the spec's named A2 review trigger — 17-count right-sizing + category-boundary re-check ending in an explicit AVL A2 disposition recommendation) — the spine, pre-spine headers, and severity scheme are the base template's and are not restated; spine verified against the canonical template at authoring time, not against the Phase 2 precedent"
+    - "Appendix C is the substantive addition vs mf-2-review: the spec's Review Triggers section fires at exactly this boundary ('after Phase 3, re-check workshop count and category boundaries against A2 before machinery is built on top'); making it a first-class appendix with a disposition recommendation keeps the trigger from dissolving into general review prose"
+    - "Validation Results adapted: N/A for the product npm/PHP suite (markdown-only phase, validations [] per plan); the parity/lens/A2 re-runs are the mechanical verification surface"
+    - "human-decision.md near-verbatim from template; three gates intact; presenter note routes appendix findings into Decision 1 with provenance, flags the Phase 4 inheritance cost (machinery builds on the 17-count), and surfaces Appendix C's A2 recommendation for explicit ratification or override at Decision 1"
+    - "review-fix.md minimal adaptation; lead section carries the semantic-drift compensation (scoping already decided in the human-decision handoff — honour verbatim, never re-ask); Phase 3 remediation notes add instance-neutral rewrite discipline and the category-file-misauthoring escalation rule"
+    - "review-fix declares dynamic handoffs: all (carried forward from mf-2-review's phase-review fix, 2026-07-20) — the human-decision handoff reaches review-fix mechanically per the task-folder schema"
+    - "documentation adapts the review.md variant with Phase-3 boundary mechanics: on pass, current_phase advances to 4 and next_task computes to mf-4-1; Step 4a expects the AVL A2 row to MOVE at this review (its named trigger) per the ratified Appendix C disposition; session re-carries mf-2-review's deferred L1 (conversion-hub hard-gate awareness) for the Phase 4 runner-author"
+    - "human-decision step carries no model field — it runs in the orchestrator's main conversation thread"

@@ -1,0 +1,26 @@
+---
+// Isolation render surface for the S1 showcase Hero section pin
+// (showcase-section-01). Serves components/sections/starterkit/Hero.astro alone
+// at http://localhost:5173/starterkit/sections/hero.html so the section can be
+// screenshotted, floor-checked, and browsed in the library outside the page
+// context — the render-link target for the pin. Imports playground.css to
+// thread the --sek token + determinism layer and loads Bitter/Manrope via the
+// @import the page variants use (a <link rel="stylesheet"> would break
+// design-motion's compiled-CSS resolution). Static subset only.
+import '../../../../playground.css'
+import Hero from '../../../components/sections/starterkit/Hero.astro'
+---
+<!doctype html>
+<html lang="en" class="text-on-surface">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <style is:inline>@import url('https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap');</style>
+    <title>showcase — S1 hero (showcase-section-01)</title>
+  </head>
+  <body class="bg-surface text-on-surface text-[length:var(--sek-font-size-md)]">
+    <Hero />
+  </body>
+</html>

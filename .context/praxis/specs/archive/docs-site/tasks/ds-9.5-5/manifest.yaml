@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "generator/general.md reshaped as a product-docs/content brief: embed manifest screenshots into their consumedBy pages (editor track + getting-started + core-concepts) with explanatory surrounding prose. No page embeds an image today, so the generator establishes the Astro/Starlight image-embed pattern, verified against a green docs-build."
+    - "Load-bearing lesson enumerate-then-reconcile-for-completeness-contracts: the manifest consumedBy is a two-way index — every in-scope shot is embedded on each of its consumedBy pages and consumedBy is reconciled to reality as wiring lands. capture-evidence-verified-not-re-run-for-asset-gates: the browser gate is a recorded render road-test (built pages show the images, no broken/404 img) the evaluator verifies. live-user-reproductions-belong-to-agent-browser-not-playwright: the render road-test is agent-browser, not Playwright."
+    - "Empty context[] + annotated runtime-read list: the manifest, the in-scope pages, and the ds-9.5-3 + ds-9.5-4 generator-result handoffs (predecessor read — tabs structure on handles-and-blade/your-first-section, and confirmation the ds-9.5-4 shots now exist). Read live."
+    - "Manifest ownership rule: this task updates consumedBy only for pages in its own tracks (editing/*, getting-started/*, core-concepts/*); ds-9.5-6 owns the dev/reference/premium tracks and runs after this task. Evaluator = Isolated Sub-Package Profile (docs-build) + render evidence-verify + enumerate-then-reconcile audit."
+    - "documentation/deviation.md: any consumedBy reconciliation is a finding-corrects-assumption record."

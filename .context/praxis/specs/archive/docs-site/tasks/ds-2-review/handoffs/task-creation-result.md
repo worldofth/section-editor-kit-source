@@ -1,0 +1,25 @@
+# Task Creation Result — ds-2-review
+
+## Task overview
+
+ds-2-review is the Phase 2 phase-review task. It reviews the navigation shell built by ds-2-1 (the seven-part Starlight sidebar with the dev/editor fork plus a stub page for every leaf) and ds-2-2 (the reusable in-content Premium tier-label marker), decides APPROVE / REQUEST_CHANGES / BLOCK across the three review gates, remediates any approved findings via review-fix, and — on a clean pass — advances `current_phase` to 2 and sets `next_task` to `ds-3-1`. It uses the review pipeline shape (review → human-decision → review-fix → documentation), not the standard generator/evaluator shape.
+
+## Template catalogue patterns referenced
+
+Built on `templates/base/review-pipeline.yaml`. `review/prompt.md` adapts `templates/review/phase-review.md`: the three-section spine (Section 1 Code Findings / Section 2 Lesson Recommendations / Section 3 Template Catalogue Recommendations) is preserved verbatim, and the Phase-2-specific focus areas are layered as Section 1 subsections/findings rather than spine peers, matching the ds-1-review precedent (no phase-specific appendix required for this phase). `review/human-decision.md` adapts `templates/review/human-decision.md` with the three-gate structure intact. `review/review-fix.md` adapts `templates/review/review-fix.md` with the standard scoping-owned-by-human-decision note. `documentation/prompt.md` uses `templates/documentation/review.md`.
+
+## Validations rationale
+
+The validations array is empty (`[]`), correct for a review task: the review methodology runs the gates it needs (it re-runs `docs-build` if in doubt), and the pipeline has no generator to validate. The review prompt names `docs-build` as the gate to confirm and instructs `cd docs-site && npm install` first if the isolated package's `node_modules` is absent.
+
+## Prompt design choices
+
+The review prompt is optimised to catch the two failure modes specific to a navigation-shell phase. The first is the sidebar/stub correspondence: because a Starlight sidebar entry pointing at a missing slug is a hard build error, the review couples "the build is green" with an explicit leaf-slug-to-route and leaf-to-stub cross-count, plus an orphan-stub check, so a navigable-but-incomplete shell cannot pass. The second is tier-mechanics leakage in the Premium marker: focus area 5 is the sharpest gate, re-running the leakage grep over ds-2-2's own files and treating any build-flag / feature-flag / `global.yaml` / cross-plugin / licensing wording as a High finding, per the spec Requirements. The prompt also guards the ds-2-1 / ds-2-2 sibling separation (neither should have edited the other's files), verifies the dev/editor fork is visible in the group labels, and — via the framework-specifics-against-live-docs focus area — guards against a memory-derived Starlight config that builds today but drifts from the documented 0.42 API. The path-convention focus area assesses whether ds-2-1's slug tree is coherent enough for the five content phases that inherit it, since a confusing tree is expensive to change later.
+
+## Concerns and risks
+
+The chief risk this task guards is a shell that builds and looks navigable but has a dead link, an orphan stub, a missing fork signal, or a leaking Premium label — all caught by the structural cross-counts and the leakage grep. A secondary consideration is that Phase 2 is low-mechanism (content/config), so most findings, if any, are small and inline-remediable; the review-fix prompt anticipates that scope. The documentation step is the single writer that advances `current_phase` to 2 and points `next_task` at ds-3-1; the prompt states this explicitly so the phase pointer is not left stale. No prescribed lessons apply to the review task itself; ds-2-1's prescribed lesson (`astro-underscore-prefix-excludes-pages-routing`) is verified via the three-step lesson-alignment check in focus area 7.
+
+## Post-review revisions (Phase 2 review)
+
+The Phase 2 authoring review surfaced four items, all applied to this review task's prompts: (1) **Medium** — focus area 6 now confirms only the three wholly-premium entries carry a native sidebar badge and explicitly flags a whole-entry `Premium` badge on the mixed REST endpoints page as a tier-overclaim Medium finding; (2) **Medium** — focus area 2's orphan-stub check now exempts the pre-existing `index.mdx` home page and ds-2-2's intentionally-unwired Premium-marker demo page (fate deferred to ds-9-1), so the reviewer cannot raise a spurious orphan finding against a deliberate sibling deliverable; (3) **Low** — the review-fix prompt now states the downstream documentation step is the single canonical writer of the progress session (review-fix records its outcome in its handoff instead), removing the double-write risk when REQUEST_CHANGES routes through review-fix; (4) **Low** — focus area 1 now instructs the reviewer to reshape the base template's `## Validation Results` table to Phase 2's single `docs-build` row with the Type-check/Lint/Tests/Build rows marked N/A, rather than emitting four irrelevant rows.

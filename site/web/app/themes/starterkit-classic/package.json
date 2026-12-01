@@ -1,0 +1,21 @@
+{
+  "name": "starterkit-classic",
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "type": "module",
+  "scripts": {
+    "build:css": "tailwindcss -i resources/css/app.css -o public/css/app.css --minify",
+    "build:icons": "node bin/build-icons.mjs",
+    "build": "npm run build:css && npm run build:icons"
+  },
+  "devDependencies": {
+    "@relume_io/relume-tailwind": "^1.3.0",
+    "@relume_io/relume-ui": "^1.3.1",
+    "@tabler/icons": "3.46.0",
+    "@tailwindcss/cli": "^4.0.9",
+    "svgstore": "^3.0.1",
+    "tailwindcss": "^4.0.9"
+  }
+}

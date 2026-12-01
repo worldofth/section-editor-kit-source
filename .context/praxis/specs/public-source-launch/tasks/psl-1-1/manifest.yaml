@@ -1,0 +1,17 @@
+task_id: psl-1-1
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/react-component.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Combining: generator/react-component.md backbone (the fix, if any, is in .tsx components) with a three-outcome static-context file generator/insertion-point-diagnostic.md built from templates/generator/three-outcome-categorisation-context.md (five required sections, dual-recording convention). Outcome A = the missing syntheticConfig; B = not reproducible (no-op with evidence); C = real with a different root cause (fix in scope unless it needs psl-1-4's registries, then escalate)."
+    - "The generator runs the browser diagnostic itself (the diagnostic IS the deliverable), overriding the template's 'you do not run tests' boundary for agent-browser and the targeted Vitest/build commands; the evaluator still re-runs everything."
+    - "Config-gated premium screen: only the sage theme ships config/post-types/global.yaml, so both steps resolve the active theme first and use the evaluator template's theme-switch -> run -> restore sequence when the active theme is not sage."
+    - "Section-picker probe (maker decision at create-next-tasks, 2026-11-24): no live theme config or e2e fixture uses a section-picker field, so the generator may seed one throwaway section YAML with a section-picker field into the active premium theme, run the flow, delete it and prove git status clean; a Vitest render probe of SectionPickerField is the fallback. Code read: in multi-select mode the Global Sections tab's onSelect toggles '__global_wrapper__' into the picker's handle set."
+    - "children-field reload finding (reconcileFields resolves children via resolvedSections.find only) is recorded with its reachability; a fix is in scope only if reachable from the UI, otherwise it is routed to psl-1-4 by a COORDINATION-NOTE."
+    - "Evaluator adapted from evaluator/prompt.md: type-check, lint, test, build:premium (build:free not in validations; the diff is premium-surface), Docker preflight for the browser phase, bundle-freshness check, an outcome-decision verification phase (the evaluator side of three-outcome-categorisation-context.md §5) that reads `## Outcome decision:` by name, and a _sek_data readback for every browser flow (lesson data-layer-context-flow)."
+    - "Documentation: standard.md (runtime deviation switch kept; outcome choice is deviations[0] pre_approved/budget_counted false), model sonnet because the task may emit a coordination note to psl-1-4. AVL: no row flips here; the before-state browser evidence for A1 is recorded for psl-1-6."
+    - "Context delivery: generator gets the static-context file; evaluator and documentation are self-contained (Mode B)."
+    - "Round-1 fixes (task-creation-review-1.md): H9a the tab gate is flag && !isGlobalSectionEditContext, with isPremiumActive && globalSectionsEnabled choosing the live tab over GreyedOutTab; H9b commit subjects under 72; H9d-f task-creation-result wording; M11 the evaluator reads tests against git show HEAD instead of a scratch revert; L5 the theme section-config directories named; the static file states the documentation format and test latitude."

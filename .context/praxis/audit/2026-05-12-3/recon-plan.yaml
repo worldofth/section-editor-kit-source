@@ -1,0 +1,36 @@
+audit: "2026-05-12-3"
+scope: "src/lib/"
+sample_selection_rationale: |
+  Closure-time reality-test for audit-review-full. Focused scope on src/lib/
+  (18 files: 9 source + 9 colocated tests, ~7674 lines). Sampled
+  historyManager.ts, sectionsDataLayer.ts (largest file, 1121 lines),
+  validateConfig.ts, valuesRecord.ts, and iconRegistry.ts as representative
+  of the data-layer / utility module shape. Baseline: type-check PASS,
+  lint PASS for src/lib (failures are .claude/parallel-worktrees/wt-discovery/
+  baseline noise), build PASS.
+
+areas:
+  - path: src/lib/
+    category_set:
+      - dead-code
+      - barrel-files
+      - premature-abstraction-and-overengineering
+      - inconsistent-patterns
+      - comments
+      - error-handling-theater
+      - entry-point-audit
+      - test-quality
+    cross_cutting: false
+    effort: small
+    reasoning: |
+      Single area for the focused-scope reality-test. Eight TypeScript-applicable
+      categories selected. Excluded: lessons-compliance and diagram-drift
+      (project-aware, would normally land in a separate singleton area but
+      excluded here because the focused scope is a closure-time smoke test, not
+      a project-wide audit); subprocess-injection (vanishingly unlikely in
+      pure utility code, pre-filter would return empty); documentation-code-mismatch
+      (the lib folder has no separate docs to mismatch with); boundary-contract-drift
+      and config-and-environment (no entry points, no env vars expected in a
+      pure utility layer).
+
+out_of_scope_observations: []

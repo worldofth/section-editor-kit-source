@@ -1,0 +1,9 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapted for YAML authoring — references text.yaml common block, adds type-specific options for calendar/date-range/time/datetime (format field), color (swatchesOnly/freeform/svgPath/swatches repeater), and icon (svgPath/searchable/icons repeater)"
+    - "Evaluator stripped to lint-config-field-types only, qualitative review cross-references TypeScript interfaces for all six types"

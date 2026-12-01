@@ -1,0 +1,155 @@
+# Audit Recon Plan — 2026-06-11-1
+
+**Audit ID:** 2026-06-11-1  
+**Scope:** Full codebase (no scope argument supplied)  
+**Date:** 2026-06-11  
+**Status:** Awaiting step-2 human-decision gate (approve / revise / cancel)
+
+---
+
+## Executive Summary
+
+The baseline is structurally healthy: type-check passes clean, lint passes clean, and the build produces 43 split chunks in 3.18 s. The most recent source-code activity (git log filtered to `src/**` and `site/web/app/plugins/wp-component-editor*/**`) spans four completed spec cycles — `inactive-fields-and-migrations` (ifm), `wordpress-integrations` (wpi), `field-type-coverage-audit` (ftc), and `slash-command-dispatch` (scd) — that together added substantial surface area to five distinct layers: the TS data layer (migrations walker, apiFetch client, TanStack Query), the field component registry (ShortcodeField, MigrationPathField, lazy/eager split), the PHP REST and render pipeline (SectionRenderService, render-content route, shortcodes route), the admin React islands (MassMigrationPage, ScopeHandleSelect), and the Playwright e2e suite (10 specs across free/ and premium/).
+
+Six per-area entries plus one project-aware entry are proposed for a total of **7 areas**. The plan is deliberately conservative: only areas with clear baseline signals or sampled-file evidence are included. The clean lint and type-check baselines mean structural tooling issues are not the signal; the signal is accumulated architectural complexity and cross-language parity obligations from the recent spec cycles.
+
+---
+
+## Areas
+
+### Area 1 — `src/lib/`
+
+| Category | Applicability | Cross-cutting | Effort |
+|---|---|---|---|
+| dead-code | language: ts | No | — |
+| premature-abstraction-and-overengineering | language: ts | No | — |
+| error-handling-theater | language-agnostic | No | — |
+
+**Effort:** Medium  
+**Cross-cutting:** No
+
+**Reasoning:** src/lib/ contains the core data layer (sectionsDataLayer.ts, migrations/*, apiFetchClient.ts, validateConfig.ts, sectionLists.ts, globalSectionsApi.ts, clipboardApi.ts, historyManager.ts, queryClient.ts, featureFlags.ts, valuesRecord.ts). The ifm and wpi spec cycles added significant surface area across multiple lib modules. Sampled files show well-commented intent but the multiplication of small utility modules (failures.ts, pathOptions.ts, path.ts alongside runner.ts inside migrations/) is a candidate for dead-code and premature-abstraction review. The apiFetchClient.ts contains a moderately complex error-handling chain (isStaleNonceError, reactive403Middleware, Heartbeat listener); error-handling-theater is applicable to assess whether the fallback paths are reachable and observable. Barrel-files excluded: src/lib/ uses direct imports and no barrel-export pattern was detected in sampled files.
+
+---
+
+### Area 2 — `src/components/fields/`
+
+| Category | Applicability | Cross-cutting | Effort |
+|---|---|---|---|
+| dead-code | language: ts | No | — |
+| inconsistent-patterns | language-agnostic | Yes | — |
+| barrel-files | language: ts | No | — |
+
+**Effort:** Medium  
+**Cross-cutting:** Yes (inconsistent-patterns findings here would reveal patterns spanning src/components/ and src/admin/)
+
+**Reasoning:** src/components/fields/ contains ~70 .tsx files — the largest concentration of TypeScript source in the project. The wpi spec added ShortcodeField; the ftc spec reclassified several fields between free/premium tiers; the ifm spec added MigrationPathField. Sampled FieldRenderer.tsx shows a pattern split between EAGER_FIELD_COMPONENTS (static map) and LAZY_FIELD_COMPONENTS (feature-flagged dynamic imports) that was not present in earlier phases and may not be consistently applied across the 40+ field components. dead-code is applicable to surface unused field exports or types that survived tier reclassifications. inconsistent-patterns is applicable cross-cuttingly because the three different import and export patterns may have drifted across the field authoring timeline. barrel-files is applicable because the lessons index flags this as weight 3 and the directory is large enough for barrel-export attempts to be a realistic risk.
+
+---
+
+### Area 3 — `src/components/ui/`
+
+| Category | Applicability | Cross-cutting | Effort |
+|---|---|---|---|
+| dead-code | language: ts | No | — |
+| inconsistent-patterns | language-agnostic | No | — |
+
+**Effort:** Low  
+**Cross-cutting:** No
+
+**Reasoning:** src/components/ui/ contains ~25 shadcn-derived UI primitives (accordion, button, calendar, combobox, dialog, etc.). The file inventory shows minimal test coverage (only search-combobox.test.tsx and sonner.test.tsx). The ftc and wpi spec cycles did not touch this layer directly but added new field types that import from it. dead-code is applicable to detect primitives that are imported by no current field component now that some fields were removed or tier-reclassified. inconsistent-patterns is applicable because shadcn primitives are generated by CLI and may have diverged from project conventions across multiple generation cycles. Effort low: the layer has limited churn and the baseline is clean.
+
+---
+
+### Area 4 — `src/admin/`
+
+| Category | Applicability | Cross-cutting | Effort |
+|---|---|---|---|
+| error-handling-theater | language-agnostic | No | — |
+| dead-code | language: ts | No | — |
+| inconsistent-patterns | language-agnostic | No | — |
+
+**Effort:** Medium  
+**Cross-cutting:** No
+
+**Reasoning:** src/admin/ contains three sub-islands: global-sections-list/, sections-list/, and mass-migration/. The ifm spec cycle drove significant authoring across mass-migration/ (MassMigrationPage, MassMigrationPendingChangeList, MassMigrationPreviewDialog, ScopeHandleSelect). Sampled MassMigrationPage.tsx uses a raw `wp.apiFetch` global declaration rather than the bootstrapped `apiFetchClient` module used in the main editor island — a pattern divergence from the main island that signals inconsistent-patterns as a real finding target. error-handling-theater is applicable because admin islands make direct wp.apiFetch calls with reducer-driven state and the pattern of error surface vs silent-drop is architecturally important. dead-code is applicable because the ifm and wpi specs added API routes that these islands must consume; removed or renamed routes may leave dead branches in the React reducer logic.
+
+---
+
+### Area 5 — `src/lib/migrations/`
+
+| Category | Applicability | Cross-cutting | Effort |
+|---|---|---|---|
+| comments | language-agnostic | No | — |
+| boundary-contract-drift | language: ts | No | — |
+
+**Effort:** Medium  
+**Cross-cutting:** No
+
+**Reasoning:** src/lib/migrations/ (path.ts, pathOptions.ts, migrateSections.ts, runner.ts, failures.ts) is the cross-language algorithmic core that mirrors PHP's WCEPro\Migrations\Runner. Sampled migrateSections.ts shows unusually dense inline commenting (design-choice explanations, ifm-phase references, per-block rationale paragraphs). The cross-source-schema-parity lesson (weight 5) and section-callsites-must-mirror-reconciliations-recursive-descent lesson (weight 5) both flag this layer as requiring byte-symmetric parity with the PHP runner. comments is applicable to assess whether the comment volume is genuinely load-bearing documentation or accumulated commentary that has outlived its phase-specific context. boundary-contract-drift is applicable to verify the TS/PHP interface contracts are still aligned (PendingChange shape, migration-rule wire format, runner input/output types) across the three most recent ifm phases.
+
+_Note: This area is a subdirectory of Area 1 (src/lib/). It is broken out separately because the cross-language contract obligation and comment density make it a distinct finder scope — a general dead-code/abstraction finder on src/lib/ would not focus sufficiently on the cross-language boundary._
+
+---
+
+### Area 6 — `tests/e2e/`
+
+| Category | Applicability | Cross-cutting | Effort |
+|---|---|---|---|
+| test-quality | scope: **/*.test.{ts,tsx} | Yes | — |
+| inconsistent-patterns | language-agnostic | Yes | — |
+
+**Effort:** Medium  
+**Cross-cutting:** Yes (inconsistent-patterns findings span free/ and premium/ suites)
+
+**Reasoning:** tests/e2e/ contains ~10 Playwright specs (free/ + premium/ + shared/ setup). The git log shows intensive authoring across automated-e2e-tests, ifm, wpi, and ftc spec cycles. Sampled kitchen-sink.spec.ts demonstrates the multi-layer assertion pattern and fixture-isolation discipline. However, a codebase scan reveals that migrations-recursive-descent.spec.ts imports `execSync` (forbidden per the subprocess-injection-via-args-array lesson, weight 2) alongside `execFileSync`, suggesting the lesson-compliance sweep may not have reached every spec. test-quality is applicable under the `**/*.test.{ts,tsx}` glob — Playwright specs satisfy this glob. inconsistent-patterns is applicable cross-cuttingly because the helper-extraction discipline codified in cross-spec-test-helper-duplication-silent-drift (weight 4) predicts drift in parseHiddenInputWrapper-style helpers across the suite, and the docker-config extraction is not yet uniformly applied to all call sites.
+
+---
+
+### Area 7 — `project-aware` (lessons-compliance)
+
+| Category | Applicability | Cross-cutting | Effort |
+|---|---|---|---|
+| lessons-compliance | project-aware | No | — |
+
+**Effort:** Low  
+**Cross-cutting:** No
+
+**Reasoning:** The lessons index contains 61 lessons, with 14 at weight 4–5. The most recently active high-weight lessons relevant to source code are: barrel-files (weight 3), section-callsites-must-mirror-reconciliations-recursive-descent (weight 5), cross-source-schema-parity (weight 5), test-failures-never-out-of-scope (weight 5), feature-flag-constants-live-in-two-places (weight 2), and subprocess-injection-via-args-array (weight 2). The baseline shows clean type-check and lint (consistent with test-failures-never-out-of-scope being observed). The execSync import in migrations-recursive-descent.spec.ts may violate subprocess-injection-via-args-array. A lessons-compliance finder will evaluate whether codified lessons are being violated in the current codebase at a project level.
+
+---
+
+## Out-of-Scope Observations
+
+1. **execSync in migrations-recursive-descent.spec.ts** — A codebase scan found that `tests/e2e/premium/migrations-recursive-descent.spec.ts` imports both `execSync` (forbidden per subprocess-injection-via-args-array lesson) and `execFileSync`. This is a potential lesson-violation but is recorded as an out-of-scope observation here rather than an area entry, because it belongs to the lessons-compliance finder and the test-quality finder for tests/e2e/. No fix applied.
+
+2. **git-stat-recent.txt partial read** — The file is 837 KB and could not be read in full. The file inventory and git-log-recent.txt were sufficient to identify high-churn areas. Git-stat was read for the first ~500 lines (covering the two most recent commits). Source churn was reconstructed from a `git log --oneline --since="2025-01-01" -- 'src/**' 'site/...'` command.
+
+3. **Third-party and generated PHP excluded** — The file inventory includes hundreds of `site/web/app/plugins/wordpress-seo/` PHP files (Yoast SEO vendor plugin) and `site/web/app/themes/twentytwentyfive/patterns/` PHP files. These are third-party or generated; they are explicitly excluded from all areas.
+
+4. **packages/wpce-core/ not a standalone area** — The four PHP files in packages/wpce-core/src/ (Contracts/, ValueObjects/) are a small contract-only package. Their boundary surface is captured under the boundary-contract-drift category in the free plugin's includes/ area (Area 7 equivalent — note: this plan does not propose a separate PHP includes area; see note below).
+
+5. **PHP free plugin includes/ area not included in this plan** — The free plugin's `site/web/app/plugins/wp-component-editor/includes/` layer (18 PHP files) was initially identified as a candidate area. It was omitted from this version of the plan because the audit category catalogue contains no PHP-specific category entries and the language-agnostic categories applicable here (error-handling-theater, inconsistent-patterns) would span a PHP layer that the TypeScript-specialised finder agents are not well-positioned to evaluate. If the human reviewer at the step-2 gate wishes to include it, a PHP-capable finder scope should be noted in the manifest. The catalogue-revision suggestion: consider adding a `language: php` tag to error-handling-theater and inconsistent-patterns so PHP areas become first-class audit candidates in future cycles.
+
+6. **src/contexts/ not a standalone area** — The contexts layer (10 .tsx files, all with paired test coverage) was not given a dedicated area because the baseline is clean and no sampled file signalled unusual complexity. If the inconsistent-patterns finder on src/components/fields/ surfaces cross-cutting findings that reach into context usage, a follow-on context area could be proposed.
+
+---
+
+## Sample Files Examined
+
+| # | File | Selection Rationale |
+|---|---|---|
+| 1 | `src/lib/migrations/migrateSections.ts` | Highest-churn cross-language surface; descent-symmetry candidate |
+| 2 | `src/lib/sectionsDataLayer.ts` (first 80 lines) | Reconciliation core; canonical descent driver per lesson index |
+| 3 | `src/lib/apiFetchClient.ts` | apiFetch bootstrap; wpi spec introduced TanStack + nonce middleware |
+| 4 | `src/lib/validateConfig.ts` (first 50 lines) | Config validation utility; dead-code / abstraction signal candidate |
+| 5 | `src/components/fields/FieldRenderer.tsx` (first 80 lines) | Widest import fan-in; lazy/eager split pattern introduced in wpi |
+| 6 | `src/admin/mass-migration/MassMigrationPage.tsx` (first 60 lines) | Most recent large admin React island (ifm-6-2) |
+| 7 | `src/types/index.ts` (first 60 lines) | Core type module; export surface health check |
+| 8 | `tests/e2e/premium/kitchen-sink.spec.ts` (first 60 lines) | Primary regression net; multi-layer assertion pattern adherence |
+| 9 | `tests/e2e/shared/docker-config.ts` | Docker container config; subprocess-injection lesson boundary |
+| 10 | `vite-plugins/feature-flags.ts` (first 60 lines) | Build tooling; feature-flag-constants-live-in-two-places lesson |
+
+---
+
+*This plan is the deliverable for audit Phase 1 (recon). It is consumed by the orchestrator after human approval at the step-2 gate. Do not modify this file directly — revisions belong to the human reviewer or a follow-up recon dispatch.*

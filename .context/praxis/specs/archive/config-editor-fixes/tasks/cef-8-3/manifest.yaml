@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/audit.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts audit.md but departs substantively: this task actively produces a YAML fixture (kitchen-sink-arc-b.yaml) via the config-editor UI in addition to a markdown deliverable (arc-b-authoring-notes.md). The auditor framing is preserved (single-deliverable discipline, no-fix discipline for unrelated bugs surfaced during authoring, log-bugs-don't-fix) but the generator is an active author. The paired authoring-procedure.md runbook walks the per-field authoring flow via the config-editor UI with a fresh section-create action."
+    - "Generator prompt explicitly names the out-of-scope-validation discipline: if a config-edit form bug blocks authoring a specific field type, the generator records the bug in authoring-notes and CONTINUES with the remaining fields (not fixing the bug inline). Surfaced bugs become the seed for cef-8-5+ fix tasks that /create-tasks authors after cef-8-3 and cef-8-4 complete."
+    - "Evaluator is prompt.md. validations: [browser] — no mechanical checks. Scope-containment phase verifies no React/PHP source was modified. Deliverable-completeness phase verifies both the authoring-notes markdown AND the new kitchen-sink-arc-b.yaml exist. Qualitative phase compares the new YAML against kitchen-sink.yaml (cef-7-2's Arc-A fixture) structurally — not byte-identical, but every Arc-A field covered."
+    - "Documentation uses deviation.md because authoring sessions routinely surface unanticipated form bugs and interaction quirks. Progress session documents which fields were authored successfully, which were blocked, and which bugs were surfaced for cef-8-5+."
+    - "Arc-A fixture (kitchen-sink.yaml) is reference-only: the generator reads it to understand coverage but does NOT modify it. If the authoring flow somehow mutates it, the evaluator's scope-containment is a hard fail. fixture-isolation-for-round-trip-tests governs."

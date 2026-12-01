@@ -1,0 +1,155 @@
+# pds-4.5-3 probe (before the fix): real AdminPages render -> real client pre-mount path (jiti) -> real handleSubmission(); columns: top | repeater | tabs>tab | children inline
+--- analyse
+## SEC-wrapped: PARSE-EQUAL=NO leaks=none
+  K                            ok | ok | ok | ok
+  F auto-uuid                  LOST | LOST | LOST | LOST
+  F migration-path             LOST | LOST | LOST | LOST
+  F section-picker             LOST | LOST | LOST | LOST
+  F global-section             LOST | LOST | LOST | LOST
+  L2 auto-uuid+editor keys     LOST | LOST | LOST | LOST
+  R handle-ref children        DIFF /sections DROPPED | DIFF /sections DROPPED | DIFF /sections DROPPED | DIFF /sections DROPPED
+  M mixed children             DIFF /sections LEN 3->1 [{"label": "Card", "handle": "card", "category": "content", "fields": [{"label": "A", "handle": "a", "type": "text"}]}] | DIFF /sections LEN 3->1 [{"label": "Card", "handle": "card", "category": "content", "fields": [{"label": "A", "handle": "a", "type": "text"}]}] | DIFF /sections LEN 3->1 [{"label": "Card", "handle": "card", "category": "content", "fields": [{"label": "A", "handle": "a", "type": "text"}]}] | DIFF /sections LEN 3->1 [{"label": "Card", "handle": "card", "category": "content", "fields": [{"label": "A", "handle": "a", "type": "text"}]}]
+    whole-file: /fields[5]/handle CHANGED 'uid_top'->'auto-uuid'
+    whole-file: /fields[5]/type DROPPED
+    whole-file: /fields[6]/handle CHANGED 'mig_top'->'migration-path'
+    whole-file: /fields[6]/type DROPPED
+    whole-file: /fields[7]/handle CHANGED 'pick_top'->'section-picker'
+    whole-file: /fields[7]/type DROPPED
+    whole-file: /fields[7]/sections DROPPED
+    whole-file: /fields[8]/handle CHANGED 'glob_top'->'global-section'
+    whole-file: /fields[8]/type DROPPED
+    whole-file: /fields[9]/handle CHANGED 'uidx_top'->'auto-uuid'
+    whole-file: /fields[9]/type DROPPED
+    whole-file: /fields[10]/sections DROPPED
+    whole-file: /fields[11]/sections LEN 3->1 [{"label": "Card", "handle": "card", "category": "content", "fields": [{"label": "A", "handle": "a", "type": "text"}]}]
+    whole-file: /fields[12]/fields LEN 9->4 [{"label": "Cell", "handle": "cell", "type": "text"}, {"label": "K", "handle": "k_rep", "type": "text", "x_s": "keep", "
+    whole-file: /fields[13]/fields[0]/fields LEN 8->3 [{"label": "K", "handle": "k_tab", "type": "text", "x_s": "keep", "x_m": {"owner": "tom", "tags": ["a", "b"]}}, {"label"
+    whole-file: /fields[14]/sections[0]/fields LEN 9->4 [{"label": "Name", "handle": "name", "type": "text"}, {"label": "K", "handle": "k_ch", "type": "text", "x_s": "keep", "x
+## SEC-flatmount: PARSE-EQUAL=NO leaks=none
+  K                            ok | ok | ok | ok
+  F auto-uuid                  LOST | LOST | LOST | LOST
+  F migration-path             LOST | LOST | LOST | LOST
+  F section-picker             LOST | LOST | LOST | LOST
+  F global-section             LOST | LOST | LOST | LOST
+  L2 auto-uuid+editor keys     LOST | LOST | LOST | LOST
+  R handle-ref children        DIFF /sections DROPPED | DIFF /sections DROPPED | DIFF /sections DROPPED | DIFF /sections DROPPED
+  M mixed children             DIFF /sections LEN 3->1 [{"label": "Card", "handle": "card", "category": "content", "fields": [{"label": "A", "handle": "a", "type": "text"}]}] | DIFF /sections LEN 3->1 [{"label": "Card", "handle": "card", "category": "content", "fields": [{"label": "A", "handle": "a", "type": "text"}]}] | DIFF /sections LEN 3->1 [{"label": "Card", "handle": "card", "category": "content", "fields": [{"label": "A", "handle": "a", "type": "text"}]}] | DIFF /sections LEN 3->1 [{"label": "Card", "handle": "card", "category": "content", "fields": [{"label": "A", "handle": "a", "type": "text"}]}]
+    whole-file: /fields[5]/handle CHANGED 'uid_top'->'auto-uuid'
+    whole-file: /fields[5]/type DROPPED
+    whole-file: /fields[6]/handle CHANGED 'mig_top'->'migration-path'
+    whole-file: /fields[6]/type DROPPED
+    whole-file: /fields[7]/handle CHANGED 'pick_top'->'section-picker'
+    whole-file: /fields[7]/type DROPPED
+    whole-file: /fields[7]/sections DROPPED
+    whole-file: /fields[8]/handle CHANGED 'glob_top'->'global-section'
+    whole-file: /fields[8]/type DROPPED
+    whole-file: /fields[9]/handle CHANGED 'uidx_top'->'auto-uuid'
+    whole-file: /fields[9]/type DROPPED
+    whole-file: /fields[10]/sections DROPPED
+    whole-file: /fields[11]/sections LEN 3->1 [{"label": "Card", "handle": "card", "category": "content", "fields": [{"label": "A", "handle": "a", "type": "text"}]}]
+    whole-file: /fields[12]/fields LEN 9->4 [{"label": "Cell", "handle": "cell", "type": "text"}, {"label": "K", "handle": "k_rep", "type": "text", "x_s": "keep", "
+    whole-file: /fields[13]/fields[0]/fields LEN 8->3 [{"label": "K", "handle": "k_tab", "type": "text", "x_s": "keep", "x_m": {"owner": "tom", "tags": ["a", "b"]}}, {"label"
+    whole-file: /fields[14]/sections[0]/fields LEN 9->4 [{"label": "Name", "handle": "name", "type": "text"}, {"label": "K", "handle": "k_ch", "type": "text", "x_s": "keep", "x
+## SEC-unmounted: PARSE-EQUAL=YES leaks=none
+  K                            ok | ok | ok | ok
+  F auto-uuid                  ok | ok | ok | ok
+  F migration-path             ok | ok | ok | ok
+  F section-picker             ok | ok | ok | ok
+  F global-section             ok | ok | ok | ok
+  L2 auto-uuid+editor keys     ok | ok | ok | ok
+  R handle-ref children        ok | ok | ok | ok
+  M mixed children             ok | ok | ok | ok
+## PT-wrapped: PARSE-EQUAL=NO leaks=none
+  K                            ok | ok | ok | ok
+  F auto-uuid                  LOST | LOST | LOST | LOST
+  F migration-path             LOST | LOST | LOST | LOST
+  F section-picker             LOST | LOST | LOST | LOST
+  F global-section             LOST | LOST | LOST | LOST
+  L2 auto-uuid+editor keys     LOST | LOST | LOST | LOST
+  R handle-ref children        DIFF /sections DROPPED | DIFF /sections DROPPED | DIFF /sections DROPPED | DIFF /sections DROPPED
+  M mixed children             DIFF /sections LEN 3->1 [{"label": "Card", "handle": "card", "category": "content", "fields": [{"label": "A", "handle": "a", "type": "text"}]}] | DIFF /sections LEN 3->1 [{"label": "Card", "handle": "card", "category": "content", "fields": [{"label": "A", "handle": "a", "type": "text"}]}] | DIFF /sections LEN 3->1 [{"label": "Card", "handle": "card", "category": "content", "fields": [{"label": "A", "handle": "a", "type": "text"}]}] | DIFF /sections LEN 3->1 [{"label": "Card", "handle": "card", "category": "content", "fields": [{"label": "A", "handle": "a", "type": "text"}]}]
+    whole-file: /fields[2]/handle CHANGED 'uid_top'->'auto-uuid'
+    whole-file: /fields[2]/type DROPPED
+    whole-file: /fields[3]/handle CHANGED 'mig_top'->'migration-path'
+    whole-file: /fields[3]/type DROPPED
+    whole-file: /fields[4]/handle CHANGED 'pick_top'->'section-picker'
+    whole-file: /fields[4]/type DROPPED
+    whole-file: /fields[4]/sections DROPPED
+    whole-file: /fields[5]/handle CHANGED 'glob_top'->'global-section'
+    whole-file: /fields[5]/type DROPPED
+    whole-file: /fields[6]/handle CHANGED 'uidx_top'->'auto-uuid'
+    whole-file: /fields[6]/type DROPPED
+    whole-file: /fields[7]/sections DROPPED
+    whole-file: /fields[8]/sections LEN 3->1 [{"label": "Card", "handle": "card", "category": "content", "fields": [{"label": "A", "handle": "a", "type": "text"}]}]
+    whole-file: /fields[9]/fields LEN 9->4 [{"label": "Cell", "handle": "cell", "type": "text"}, {"label": "K", "handle": "k_rep", "type": "text", "x_s": "keep", "
+    whole-file: /fields[10]/fields[0]/fields LEN 8->3 [{"label": "K", "handle": "k_tab", "type": "text", "x_s": "keep", "x_m": {"owner": "tom", "tags": ["a", "b"]}}, {"label"
+    whole-file: /fields[11]/sections[0]/fields LEN 9->4 [{"label": "Name", "handle": "name", "type": "text"}, {"label": "K", "handle": "k_ch", "type": "text", "x_s": "keep", "x
+## PT-flatmount: PARSE-EQUAL=NO leaks=none
+  K                            ok | ok | ok | ok
+  F auto-uuid                  LOST | LOST | LOST | LOST
+  F migration-path             LOST | LOST | LOST | LOST
+  F section-picker             LOST | LOST | LOST | LOST
+  F global-section             LOST | LOST | LOST | LOST
+  L2 auto-uuid+editor keys     LOST | LOST | LOST | LOST
+  R handle-ref children        DIFF /sections DROPPED | DIFF /sections DROPPED | DIFF /sections DROPPED | DIFF /sections DROPPED
+  M mixed children             DIFF /sections LEN 3->1 [{"label": "Card", "handle": "card", "category": "content", "fields": [{"label": "A", "handle": "a", "type": "text"}]}] | DIFF /sections LEN 3->1 [{"label": "Card", "handle": "card", "category": "content", "fields": [{"label": "A", "handle": "a", "type": "text"}]}] | DIFF /sections LEN 3->1 [{"label": "Card", "handle": "card", "category": "content", "fields": [{"label": "A", "handle": "a", "type": "text"}]}] | DIFF /sections LEN 3->1 [{"label": "Card", "handle": "card", "category": "content", "fields": [{"label": "A", "handle": "a", "type": "text"}]}]
+    whole-file: /fields[2]/handle CHANGED 'uid_top'->'auto-uuid'
+    whole-file: /fields[2]/type DROPPED
+    whole-file: /fields[3]/handle CHANGED 'mig_top'->'migration-path'
+    whole-file: /fields[3]/type DROPPED
+    whole-file: /fields[4]/handle CHANGED 'pick_top'->'section-picker'
+    whole-file: /fields[4]/type DROPPED
+    whole-file: /fields[4]/sections DROPPED
+    whole-file: /fields[5]/handle CHANGED 'glob_top'->'global-section'
+    whole-file: /fields[5]/type DROPPED
+    whole-file: /fields[6]/handle CHANGED 'uidx_top'->'auto-uuid'
+    whole-file: /fields[6]/type DROPPED
+    whole-file: /fields[7]/sections DROPPED
+    whole-file: /fields[8]/sections LEN 3->1 [{"label": "Card", "handle": "card", "category": "content", "fields": [{"label": "A", "handle": "a", "type": "text"}]}]
+    whole-file: /fields[9]/fields LEN 9->4 [{"label": "Cell", "handle": "cell", "type": "text"}, {"label": "K", "handle": "k_rep", "type": "text", "x_s": "keep", "
+    whole-file: /fields[10]/fields[0]/fields LEN 8->3 [{"label": "K", "handle": "k_tab", "type": "text", "x_s": "keep", "x_m": {"owner": "tom", "tags": ["a", "b"]}}, {"label"
+    whole-file: /fields[11]/sections[0]/fields LEN 9->4 [{"label": "Name", "handle": "name", "type": "text"}, {"label": "K", "handle": "k_ch", "type": "text", "x_s": "keep", "x
+## PT-unmounted: PARSE-EQUAL=YES leaks=none
+  K                            ok | ok | ok | ok
+  F auto-uuid                  ok | ok | ok | ok
+  F migration-path             ok | ok | ok | ok
+  F section-picker             ok | ok | ok | ok
+  F global-section             ok | ok | ok | ok
+  L2 auto-uuid+editor keys     ok | ok | ok | ok
+  R handle-ref children        ok | ok | ok | ok
+  M mixed children             ok | ok | ok | ok
+
+# client stages (reconcile, migrateAfterReconcile, migrateFieldsLevel)
+SEC-wrapped: migrateAfterReconcile unchanged=True migrateFieldsLevel unchanged=True
+   top content: ['text:eyebrow', 'text:heading', 'repeater:features', 'hidden:sectionId', 'text:k_top', 'STUB:auto-uuid(uid_top)', 'STUB:migration-path(mig_top)', 'STUB:section-picker(pick_top)', 'STUB:global-section(glob_top)', 'STUB:auto-uuid(uidx_top)', 'children:kids_top', 'children:mix_top', 'repeater:rows', 'tabs:panels', 'children:members']
+   kids_top.childrenSections: []
+   mix_top.childrenSections: ['child-section:card']
+   rows.fields: ['text:cell', 'text:k_rep', 'children:kids_rep', 'children:mix_rep']
+   panels.one.fields: ['text:k_tab', 'children:kids_tab', 'children:mix_tab']
+   members.member.fields: ['text:name', 'text:k_ch', 'children:kids_ch', 'children:mix_ch']
+SEC-flatmount: migrateAfterReconcile unchanged=True migrateFieldsLevel unchanged=True
+   top content: ['text:eyebrow', 'text:heading', 'repeater:features', 'hidden:sectionId', 'text:k_top', 'STUB:auto-uuid(uid_top)', 'STUB:migration-path(mig_top)', 'STUB:section-picker(pick_top)', 'STUB:global-section(glob_top)', 'STUB:auto-uuid(uidx_top)', 'children:kids_top', 'children:mix_top', 'repeater:rows', 'tabs:panels', 'children:members']
+   kids_top.childrenSections: []
+   mix_top.childrenSections: ['child-section:card']
+   rows.fields: ['text:cell', 'text:k_rep', 'children:kids_rep', 'children:mix_rep']
+   panels.one.fields: ['text:k_tab', 'children:kids_tab', 'children:mix_tab']
+   members.member.fields: ['text:name', 'text:k_ch', 'children:kids_ch', 'children:mix_ch']
+SEC-unmounted: unmounted (no client stages)
+PT-wrapped: migrateAfterReconcile unchanged=True migrateFieldsLevel unchanged=True
+   top content: ['sections:content', 'text:k_top', 'STUB:auto-uuid(uid_top)', 'STUB:migration-path(mig_top)', 'STUB:section-picker(pick_top)', 'STUB:global-section(glob_top)', 'STUB:auto-uuid(uidx_top)', 'children:kids_top', 'children:mix_top', 'repeater:rows', 'tabs:panels', 'children:members']
+   kids_top.childrenSections: []
+   mix_top.childrenSections: ['child-section:card']
+   rows.fields: ['text:cell', 'text:k_rep', 'children:kids_rep', 'children:mix_rep']
+   panels.one.fields: ['text:k_tab', 'children:kids_tab', 'children:mix_tab']
+   members.member.fields: ['text:name', 'text:k_ch', 'children:kids_ch', 'children:mix_ch']
+PT-flatmount: migrateAfterReconcile unchanged=True migrateFieldsLevel unchanged=True
+   top content: ['sections:content', 'text:k_top', 'STUB:auto-uuid(uid_top)', 'STUB:migration-path(mig_top)', 'STUB:section-picker(pick_top)', 'STUB:global-section(glob_top)', 'STUB:auto-uuid(uidx_top)', 'children:kids_top', 'children:mix_top', 'repeater:rows', 'tabs:panels', 'children:members']
+   kids_top.childrenSections: []
+   mix_top.childrenSections: ['child-section:card']
+   rows.fields: ['text:cell', 'text:k_rep', 'children:kids_rep', 'children:mix_rep']
+   panels.one.fields: ['text:k_tab', 'children:kids_tab', 'children:mix_tab']
+   members.member.fields: ['text:name', 'text:k_ch', 'children:kids_ch', 'children:mix_ch']
+PT-unmounted: unmounted (no client stages)
+
+# R1 corpus (configToEditor -> editorToConfig, 45 files)
+equal=45 differ=0

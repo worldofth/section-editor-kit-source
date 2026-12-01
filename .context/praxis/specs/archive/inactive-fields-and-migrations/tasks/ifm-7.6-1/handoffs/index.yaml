@@ -1,0 +1,40 @@
+entries:
+  - step: generator
+    file: generator-result-1.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-05-19T00:00:00Z
+  - step: evaluator
+    file: evaluator-result-1.md
+    iteration: 1
+    status: complete
+    verdict: iterate
+    timestamp: 2026-05-19T00:00:00Z
+  - step: evaluator
+    file: evaluator-result-2.md
+    iteration: 2
+    status: complete
+    verdict: iterate
+    timestamp: 2026-05-19T16:00:00Z
+  - step: generator
+    file: generator-result-2.md
+    iteration: 2
+    status: complete
+    timestamp: 2026-05-19T17:00:00Z
+  - step: evaluator
+    file: evaluator-result-3.md
+    iteration: 3
+    status: complete
+    verdict: fail
+    timestamp: 2026-05-19T17:30:00Z
+  - step: generator
+    file: generator-result-3.md
+    iteration: 3
+    status: complete
+    timestamp: 2026-05-19T18:00:00Z
+  - step: evaluator
+    file: evaluator-result-4.md
+    iteration: 4
+    status: complete
+    verdict: pass
+    timestamp: 2026-05-19T19:00:00Z

@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "generator/general.md as a Starlight landing-page authoring brief: replace the index.mdx stub with a docs-home landing page (hero + install CTA, the seven-part spine, the dev/editor fork entry points). The Starlight splash/hero + Card/CardGrid/LinkCard component API is verified against installed @astrojs/starlight source, and every linked route is verified against the live sidebar/pages (spec-assumption-verification: do not link routes that do not exist)."
+    - "Empty context[] + annotated runtime-read list: index.mdx, astro.config.mjs (the sidebar spine + slugs), the Starlight component source, and a couple of destination pages. Read live."
+    - "Evaluator adapted via the Isolated Sub-Package Profile: docs-build only, root tokens N/A. Adds a link-resolution check (every hero/card link resolves to a real page route; no 404) and a content-presence check (hero + seven parts + dev/editor fork + install CTA)."
+    - "documentation/deviation.md: landing-page authoring carries design latitude, and the spec's v1 out-of-scope line for a docs landing page (superseded by this phase-9.5 task) is a likely finding to record."

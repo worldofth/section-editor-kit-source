@@ -1,0 +1,14 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts general.md for three classic-PHP section templates (job-listing, event, faq) in fieldwork-classic — the plain-PHP parity mirror of the Sage Blade blocks (skt-5-4 job-listing, skt-5-5 event/faq). Structure mirrors skt-6-2/6-3's per-section shape."
+    - "cross-source-schema-parity (weight 5) is the prescribed, load-bearing lesson: each classic blocks/<handle>.php must be byte-symmetric in behaviour with its Sage Blade twin. The generator runtime-reads the Sage block as canonical and mirrors field access exactly, cross-checked against the source-of-truth React field component. Parity table embedded; evaluator re-greps the Blade/PHP pair."
+    - "Cluster's load-bearing gotcha: faq `detailTabs` is a TABS field accessed at $data['detailTabs']['<tab>']['<handle>'] (verified against TabsField.tsx) — a wrong nesting renders a blank tab body silently. Also event `date-range` is a single \"start,end\" STRING (explode on comma; not an object, not a dual range band). The prompt + evaluator both foreground the tabs-nesting + the date-range format explicitly."
+    - "Dialect translation rules + block-include contract (only $data/$sekAttr in scope) pinned as in skt-6-2/6-3. Live-crucible framing carries discovery-first + bundle-rebuild + agent-browser-as-gate even though cross-source-schema-parity is the only formally prescribed lesson."
+    - "Evaluator adapts prompt.md: base [browser] runs as an agent-browser parity check (confirm faq tabs render — the wrong-nesting signature is a blank tab body; event date-range renders as a range); php-test + TS checks are CONDITIONAL on an in-scope plugin/bundle fix (option (a)); adds a cross-source parity dimension (Blade/PHP field-access grep, spot-checking faq's tabs-nesting + the date-range split) + a convention-adherence dimension. Working directory substituted literally."
+    - "Documentation uses deviation.md; diagrams []; contributes partial evidence to A3 + A6 (both stay Pending until skt-6-review). Lessons: [cross-source-schema-parity]. Validations [lint-config, browser] with the conditional php-test/TS gate inside the evaluator (option (a), user-approved)."
+    - "Phase-6-review fix (M1): lint-config added to validations + the evaluator's Phase-1 mechanical checks (validates the three section YAMLs; evaluator handles the classic-blocks/ glob mismatch — confirm skt-6-1 extended the glob, else flag + hand-validate against a Sage section YAML). Restores the schema-lint gate Phase 5 carried on its section tasks. Phase-6-review fix (L1): the generator's parity-discipline section now names the React field components' path (src/components/fields/, not under site/web/app/plugins/)."

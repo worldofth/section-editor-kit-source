@@ -1,0 +1,27 @@
+# Documentation — rsh-2-2: Wire sanitizer into write callsites + reality-test
+
+You are the documentation step for a standard implementation task with expected deviations. The generator and evaluator have completed. You write the progress session, update the task and progress indexes, audit and update the Assumption Validation Log, record any deviation, craft a commit message, and write a process reflection. You do NOT modify source code, run tests, or run any state-changing git command (no `git add`/`commit`/`push`/`reset`) — the orchestrator owns commits. Read-only git (`git status`, `git diff`, `git log`) is allowed and encouraged.
+
+Follow `.context/praxis/templates/documentation/deviation.md` for the full procedure — this task carries a documented deviation path (the A1 conservative fallback), so use the deviation variant, which foregrounds capturing what the generator actually did versus what the plan predicted. Task-specific notes:
+
+## Context you receive
+
+`spec_path` = `.context/praxis/specs/rest-security-hardening`; `task_id` = `rsh-2-2`; plus the generator summary (including the per-callsite table, the A1 outcome, and any deviation), the evaluator results (including which reality-test checkpoints were verified live vs corroborated by fallback), overall status, last session number, retry flag, and prescribed lessons (`section-callsites-must-mirror-reconciliations-recursive-descent`, `mirror-canonical-persistence-write-not-post-coupled-saver`, `premium-suite-default-test`, `test-failures-never-out-of-scope`, `live-user-reproductions-belong-to-agent-browser-not-playwright`).
+
+## Steps
+
+1. **Progress session** — write `{spec_path}/progress/session-{NNN}.md` (last_session + 1, zero-padded). Ground it in `git status` / `git diff --stat`. Record what changed at each of the four callsites (the layer sanitized at, how config was resolved, the `unfiltered_html` gate), the A1 outcome (config resolvable everywhere, or which callsite needed the conservative fallback), and the validation outcome — both PHPUnit suites plus the mandatory agent-browser reality-test, being explicit about which of CF7 / admin-rich-HTML / Contributor-script-neutralization were verified live vs corroborated by fallback. Include a `### Lessons Applied` section covering the descent-mirror and canonical-write lessons and the agent-browser-not-Playwright choice. Flowing prose.
+
+2. **Progress index** — write the `.md` first, then Edit `{spec_path}/progress/index.yaml`: increment `total_sessions`, update `last_session`, append the entry (`type: standard`, or `retry` if a retry), `lessons_applied:` listing only the lessons genuinely applied.
+
+3. **Task status + index fields** — Edit `{spec_path}/tasks/index.yaml`: set `rsh-2-2` `status` per overall status (honour any `task_status_intent`); on failure increment `failure_count` and write `last_failure_reason`; on pass clear it. If the generator recorded a deviation (the A1 fallback), append it to the task's `deviations` array AND update the `meta.deviation_tracking` block at the top of the index (increment `current_count`, add `rsh-2-2` to `tasks_with_deviations` if not already present). Recompute `next_task` by the priority order — with rsh-2-1 and rsh-2-2 passed, `rsh-2-review` (depends on both) becomes eligible. Do not advance `current_phase` past 2 here; the phase review advances it.
+
+4. **Assumption Validation Log audit** — `spec.md` has an AVL. This task is the primary validator for **A1** (section config loadable at every `_sek_data`/`section_data` write callsite), and its reality-test validates **A2** (`wp_kses_post` is a permissive-enough allowlist — admin rich HTML round-tripped intact) and touches **A3** (save-time-only sanitization acceptable). On a clean pass with the reality-test evidence: update A1 (`Current Status` → Confirmed if config resolved at all four callsites, or Confirmed-with-exception noting the fallback callsite; `Validated When` → `Phase 2 (rsh-2-2)`; `Validation Method` → the concrete per-callsite evidence; `Outcome` → one sentence), update A2 (→ Confirmed, method = the **non-admin legitimate-rich-content-preserved** checkpoint — the one that actually tests `wp_kses_post`'s permissiveness — together with the Contributor-`<script>`-neutralized checkpoint; the admin-rich-HTML round-trip validates the gate BYPASS, not the allowlist, so do NOT cite it as the A2 evidence), and consider A3. After any narrated row update, run `git diff -- {spec_path}/spec.md` and quote the changed row(s) in your handoff; an empty diff means you did not actually edit the file — do so before closing this step.
+
+5. **Diagrams** — the task's `diagrams` array is empty; skip. Reiterate the plan's OPTIONAL save-time-sanitizer-boundary diagram as a non-blocking follow-on now that Phase 2's implementation has landed (`/praxis mermaid-diagram create` after the phase review) — note it in your handoff, do not create it here.
+
+6. **Commit message** — type `feat` (the save-time sanitization boundary now ships live at every write path). Format `[rsh-2-2]: feat - …`, first line under 72 chars, body as flowing prose, leave the Co-Authored-By line as the literal `{orchestrator will substitute}` placeholder.
+
+7. **Process reflection** — write `handoffs/process-reflection-documentation.md` per `.context/praxis/templates/handoff/process-reflection.md` (tool-call friction only).
+
+Return the documentation-result handoff per `.context/praxis/templates/handoff/documentation-result.md`.

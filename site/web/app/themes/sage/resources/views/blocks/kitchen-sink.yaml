@@ -1,0 +1,372 @@
+label: Kitchen Sink
+handle: kitchen-sink
+templatePath: blocks.kitchen-sink
+category: examples
+icon: flask-conical
+description: Exercises every field type end-to-end for Phase 7 browser validation.
+
+fields:
+  # ── Hidden (CRITICAL: config-set value exercises the Phase 7 headline path) ──
+
+  - label: Section ID
+    handle: sectionId
+    type: hidden
+    description: Config-set value verified by cef-7-3 to confirm the hidden-field round-trip.
+    value: kitchen-sink-section-id
+
+  # ── Text-like scalars ────────────────────────────────────────────────────────
+
+  - label: Text Field
+    handle: ksText
+    type: text
+    description: Plain text input
+
+  - label: Email Field
+    handle: ksEmail
+    type: email
+    description: Email address input
+
+  - label: URL Field
+    handle: ksUrl
+    type: url
+    description: URL input
+
+  - label: Password Field
+    handle: ksPassword
+    type: password
+    description: Masked text input
+
+  - label: Number Field
+    handle: ksNumber
+    type: number
+    description: Numeric input
+    options:
+      min: 0
+      max: 100
+      step: 1
+
+  - label: Textarea Field
+    handle: ksTextarea
+    type: textarea
+    description: Multi-line text input
+
+  - label: WYSIWYG Field
+    handle: ksWysiwyg
+    type: wysiwyg
+    description: Rich text editor
+
+  - label: oEmbed Field
+    handle: ksOembed
+    type: oembed
+    description: URL to embed (YouTube, Vimeo, etc.)
+
+  # ── Selection scalars ────────────────────────────────────────────────────────
+
+  - label: Select Field (single)
+    handle: ksSelect
+    type: select
+    description: Single-select dropdown
+    options:
+      options:
+        - label: Option A
+          value: a
+        - label: Option B
+          value: b
+        - label: Option C
+          value: c
+
+  - label: Select Field (multiple)
+    handle: ksSelectMultiple
+    type: select
+    description: Multi-select dropdown
+    options:
+      multiple: true
+      options:
+        - label: Alpha
+          value: alpha
+        - label: Beta
+          value: beta
+        - label: Gamma
+          value: gamma
+
+  - label: Radio Field
+    handle: ksRadio
+    type: radio
+    description: Mutually exclusive radio buttons
+    options:
+      options:
+        - label: Left
+          value: left
+        - label: Center
+          value: center
+        - label: Right
+          value: right
+
+  - label: Checkbox Field
+    handle: ksCheckbox
+    type: checkbox
+    description: Multi-checkbox selection
+    options:
+      options:
+        - label: Feature 1
+          value: feature-1
+        - label: Feature 2
+          value: feature-2
+        - label: Feature 3
+          value: feature-3
+
+  - label: Switch Field
+    handle: ksSwitch
+    type: switch
+    description: Boolean toggle
+
+  - label: Button Group Field
+    handle: ksButtonGroup
+    type: button-group
+    description: Button group (single select)
+    options:
+      display: text
+      options:
+        - label: Small
+          value: sm
+        - label: Medium
+          value: md
+        - label: Large
+          value: lg
+
+  # ── Color ────────────────────────────────────────────────────────────────────
+
+  - label: Color Field
+    handle: ksColor
+    type: color
+    description: Hex color picker
+
+  # ── Date & Time ──────────────────────────────────────────────────────────────
+
+  - label: Calendar Field
+    handle: ksCalendar
+    type: calendar
+    description: Single date picker
+
+  - label: Date Range Field
+    handle: ksDateRange
+    type: date-range
+    description: Start and end date picker (stored as "YYYY-MM-DD,YYYY-MM-DD")
+
+  - label: Time Field
+    handle: ksTime
+    type: time
+    description: Time of day picker
+
+  - label: Datetime Field
+    handle: ksDatetime
+    type: datetime
+    description: Combined date and time picker
+
+  # ── Range sliders ────────────────────────────────────────────────────────────
+
+  - label: Range Single
+    handle: ksRangeSingle
+    type: range
+    description: Single-handle slider (stored as a number string)
+    options:
+      min: 0
+      max: 100
+      step: 1
+
+  - label: Range Dual
+    handle: ksRangeDual
+    type: range
+    description: Dual-handle slider (stored as "min,max")
+    options:
+      min: 0
+      max: 1000
+      step: 10
+      dual: true
+      defaultMin: 100
+      defaultMax: 500
+
+  # ── Icon ─────────────────────────────────────────────────────────────────────
+
+  - label: Icon Field
+    handle: ksIcon
+    type: icon
+    description: Icon picker
+    options:
+      svgPath: icons/feature-icons.svg
+      icons:
+        - label: Home
+          value: home
+        - label: Star
+          value: star
+        - label: Heart
+          value: heart
+
+  # ── Media ────────────────────────────────────────────────────────────────────
+
+  - label: Image Field
+    handle: ksImage
+    type: image
+    description: WordPress media library image
+
+  - label: File Field
+    handle: ksFile
+    type: file
+    description: WordPress media library file (any type)
+
+  - label: Gallery Field
+    handle: ksGallery
+    type: gallery
+    description: Multi-image gallery (array of attachment IDs)
+    options:
+      max: 6
+
+  # ── Compound fields ──────────────────────────────────────────────────────────
+
+  - label: Link Field
+    handle: ksLink
+    type: link
+    description: Compound link (stores label, type, url, page, pageTitle, anchor, target)
+    options:
+      types:
+        - url
+        - page
+        - anchor
+      anchors:
+        - label: Top
+          value: "#top"
+        - label: Footer
+          value: "#footer"
+
+  - label: Address Field
+    handle: ksAddress
+    type: address
+    description: Google Maps address autocomplete (stores formatted, lat, lng, placeId)
+    options:
+      placeholder: Search for an address...
+
+  - label: Map Field
+    handle: ksMap
+    type: map
+    description: Interactive Google Map pin (stores lat, lng, address)
+    options:
+      defaultCenter:
+        lat: 51.5074
+        lng: -0.1278
+      defaultZoom: 12
+      reverseGeocode: true
+      height: 350
+
+  - label: Location Field
+    handle: ksLocation
+    type: location
+    description: Combined address + map (stores formatted, lat, lng, placeId)
+    options:
+      placeholder: Search for a location...
+      defaultCenter:
+        lat: 51.5074
+        lng: -0.1278
+      defaultZoom: 12
+      height: 350
+
+  - label: Block Padding Field
+    handle: ksBlockPadding
+    type: block-padding
+    description: Responsive block padding (stores array of {breakpoint, start, end})
+    options:
+      breakpoints:
+        - label: Mobile
+          value: mobile
+        - label: Tablet
+          value: tablet
+        - label: Desktop
+          value: desktop
+      presets:
+        - label: None
+          value: "0"
+        - label: SM
+          value: 16px
+        - label: MD
+          value: 24px
+        - label: LG
+          value: 32px
+      defaults:
+        - breakpoint: mobile
+          start: 16px
+          end: 16px
+        - breakpoint: desktop
+          start: 32px
+          end: 32px
+
+  # ── Repeater ─────────────────────────────────────────────────────────────────
+
+  - label: Repeater Field
+    handle: ksRepeater
+    type: repeater
+    description: Repeating rows of sub-fields (each row has platform and url)
+    options:
+      maxEntries: 5
+    fields:
+      - label: Platform
+        handle: platform
+        type: text
+      - label: URL
+        handle: url
+        type: url
+
+  # ── Tab container ─────────────────────────────────────────────────────────────
+
+  - label: Kitchen Sink Tabs
+    handle: ksTabs
+    type: tabs
+    fields:
+      - label: Tab One
+        handle: tabOne
+        type: tab
+        fields:
+          - label: Tab One Heading
+            handle: tabOneHeading
+            type: text
+          - label: Tab One Number
+            handle: tabOneNumber
+            type: number
+      - label: Tab Two
+        handle: tabTwo
+        type: tab
+        fields:
+          - label: Tab Two Color
+            handle: tabTwoColor
+            type: color
+          - label: Tab Two Switch
+            handle: tabTwoSwitch
+            type: switch
+
+  # ── Sections field ────────────────────────────────────────────────────────────
+
+  - label: Sections Field
+    handle: ksSections
+    type: sections
+    sections:
+      - cta-1
+
+  # ── Children + child-section round-trip ───────────────────────────────────────
+
+  - label: Children Field
+    handle: ksChildren
+    type: children
+    multiple: true
+    description: Inline child sections with child-section type
+    sections:
+      - label: Child Item
+        handle: child-item
+        category: examples
+        fields:
+          - label: Item Title
+            handle: itemTitle
+            type: text
+          - label: Item Description
+            handle: itemDescription
+            type: textarea
+          - label: Item Image
+            handle: itemImage
+            type: image

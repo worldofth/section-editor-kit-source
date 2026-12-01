@@ -1,0 +1,88 @@
+task_id: pds-5-2
+title: "Drive plugin_repo to zero errors on the packaged artifact and triage warnings (evaluator-first pipeline)"
+phase: 5
+
+# Pipeline shape: base/evaluator-first-pipeline.yaml. Orchestrator notes:
+#
+# 1. The FIRST evaluator call runs in assessment mode (no generator result yet):
+#    it packages, runs check:package --allow-placeholder-urls and
+#    make plugin-check, and inventories every finding (P001...). Its verdict is
+#    always `iterate` with next_step: generator, because pcp-report.md (a
+#    deliverable) does not exist yet. This first assessment is NOT counted
+#    toward the three-failures guardrail: do not increment the task's failure
+#    counter for the assessment's `next_step: generator` signal, nor for an
+#    uncounted `## Routing` result. Handoff-index `iteration` stays the
+#    per-step execution count (schema rule); the evaluator's own result body
+#    carries a separate `counted_evaluation` field that the guardrail keys on.
+# 2. After EVERY generator run that changed work (`decision: none` +
+#    `next_step: evaluator`), re-dispatch the evaluator (verification mode)
+#    before anything else. A verification-mode `pass` carries
+#    `next_step: documentation`; the generator step is then skipped. Every `decision: none` generator result also carries
+#    `next_step: evaluator` (work-next honours next_step in any handoff),
+#    except the generator's nothing-to-do exit after a pass, which carries
+#    `next_step: documentation`; so the
+#    array order (generator -> documentation) is never followed directly. The documentation step runs only after a
+#    verification-mode `pass` (or on the guardrail's failure intent). Count
+#    only verification-mode `iterate`/`fail` verdicts toward the guardrail.
+# 3. Escalation: if the newest generator result's FIRST LINE is
+#    `decision: needed`, do NOT dispatch the evaluator AND do NOT advance to
+#    documentation (the array order would, because that result carries no
+#    next_step). Show the result's
+#    `## For the human` section to the human in the main thread, write their
+#    answer verbatim to handoffs/decision-<n>.md and register it in
+#    handoffs/index.yaml with every field the schema requires (step: decision,
+#    file, iteration: <n>, status: complete, timestamp), then re-dispatch the
+#    generator.
+#    This round is an orchestration wait, not a failure. An evaluator
+#    dispatched by mistake returns an uncounted result with a `## Routing` note,
+#    which the generator is told to skip.
+# 4. (Merged into 5.)
+# 5. Work outside this task (a WordPress re-bump, or rows too many for one
+#    session to finish within three counted evaluations): the generator stops with `decision: needed`. If the human
+#    chooses outside work, STOP this pipeline instead of re-dispatching the
+#    generator (this overrides comment 3), leave pds-5-2 `pending`, and set
+#    up the follow-up the human chose (e.g. work-next's "Inserted sibling task"
+#    rule). Point tasks/index.yaml `next_task` at that follow-up, never leave
+#    it at pds-5-2 (work-next uses a non-null next_task without checking
+#    dependencies). Before pds-5-2 runs again, re-author its prompts with
+#    create-next-tasks; these prompts do not define a resume mode.
+# Expected decision-class items: a WordPress major.minor newer than the readme's
+# Tested up to (B043 would return; a patch release does not), and the
+# missing_composer_json_file packaging-contract choice (unless the maker has
+# already decided it; see manifest.yaml).
+
+pipeline:
+  - step: evaluator
+    optional: false
+    model: sonnet
+    prompt: evaluator/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/evaluator-result.md
+
+  - step: generator
+    optional: true   # skipped after a verification-mode pass (next_step: documentation); never skipped after the assessment, which always routes here (pcp-report.md is a deliverable)
+    model: opus
+    prompt: generator/prompt.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+      handoffs: all   # evaluator inventory/findings, any decision-<n>.md, its own prior results
+    handoff: handoffs/generator-result.md
+
+  - step: documentation
+    optional: false
+    model: sonnet   # register work: closes four → pds-5-2 notes across every copy, flips A6/A7, annotates A5
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

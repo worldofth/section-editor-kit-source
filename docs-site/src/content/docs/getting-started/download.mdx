@@ -1,0 +1,95 @@
+---
+title: "Download"
+description: "Download the Section Editor Kit plugin from GitHub: which file to take, how to install and update it in WordPress, and how to check the file."
+---
+
+The Section Editor Kit (SEK) plugin is published as a ZIP file on the plugin
+repository's GitHub releases. This page covers which file to download, how to
+install it in WordPress, how to update it, and how to check that the file you
+downloaded is the one the release published.
+
+To get the premium plugin, Section Editor Kit Pro, see
+[Get Pro](/getting-started/pro/).
+
+## Which file to download
+
+Download the `section-editor-kit.zip` file attached to the latest release,
+under **Assets**. This link always points at it:
+
+[`https://github.com/worldofth/section-editor-kit/releases/latest/download/section-editor-kit.zip`](https://github.com/worldofth/section-editor-kit/releases/latest/download/section-editor-kit.zip)
+
+Use the attached `section-editor-kit.zip`, not **Source code (zip)**. GitHub
+builds the source archive automatically for every release, and it unpacks to a
+folder named `section-editor-kit-<version>/`. WordPress installs an uploaded
+plugin into the folder named after the ZIP's top-level folder, so that archive
+would install SEK under the wrong folder name. The attached ZIP has one
+top-level folder, `section-editor-kit/`, and that is the folder name the plugin
+must have.
+
+## Install the plugin
+
+1. In the WordPress admin, go to **Plugins**, then **Add Plugin**.
+2. Select **Upload Plugin** and choose `section-editor-kit.zip`.
+3. Select **Install Now**.
+4. Activate the plugin.
+
+These are the labels in WordPress 7.1. WordPress shows **Upload Plugin** only
+to accounts that can upload plugins (the `upload_plugins` capability).
+
+SEK needs WordPress 6.7 or later and PHP 8.2 or later. Once the plugin is
+active, [Install](/getting-started/install/) covers the theme side.
+
+## Update the plugin
+
+Updates are manual for now. Download the new release's `section-editor-kit.zip`
+and upload it the same way.
+
+Because the `section-editor-kit/` folder already exists, WordPress does not
+install the upload straight away. It shows **This plugin is already
+installed.** and a table that compares the **Current** and **Uploaded** copies:
+plugin name, version, author, required WordPress version, and required PHP
+version. If the update can go ahead, WordPress warns you to back up your
+database and files first (when the uploaded version is lower than the installed
+one, the warning says you are uploading an older version of a current plugin),
+then shows two buttons:
+
+- **Replace current with uploaded** clears the installed `section-editor-kit/`
+  folder and installs the uploaded copy in its place.
+- **Cancel and go back** leaves the installed copy as it is.
+
+If your server's PHP version or WordPress version is below what the uploaded
+plugin requires, WordPress lists the reason under "The plugin cannot be updated
+due to the following" and offers only **Cancel and go back**.
+
+Listing SEK on WordPress.org is planned. This page does not date it, and it
+does not promise that copies installed from GitHub will then update
+themselves. Until that is settled, update by uploading the new ZIP.
+
+## Check the download
+
+The release page shows a SHA-256 digest for each asset. Compare the digest for
+`section-editor-kit.zip` with the one your computer calculates for the file you
+downloaded. Run the command for your system in the folder that holds the ZIP:
+
+```sh
+# Linux
+sha256sum section-editor-kit.zip
+
+# macOS
+shasum -a 256 section-editor-kit.zip
+```
+
+```powershell
+# Windows PowerShell
+Get-FileHash section-editor-kit.zip -Algorithm SHA256
+```
+
+The two digests must match exactly. If they differ, delete the file and
+download it again before you install it.
+
+## The starter kit
+
+The starter kit is a separate download, from
+[the starter-kit page](https://www.sectioneditorkit.com/starter-kit/). This
+page covers the plugin ZIP only. After either download, continue to
+[Install](/getting-started/install/).

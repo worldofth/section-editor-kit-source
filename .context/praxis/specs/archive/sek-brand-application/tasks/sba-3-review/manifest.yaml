@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md from the TEMPLATE (not from sba-2-review's prompt, per the phase-review-format-drift feedback): the three-section spine, pre-spine headers, and severity scheme are inherited by directing a full read of the base template; the phase layer adds strings-extraction focus areas and a four-appendix 'Phase 3-Specific Analyses' block (Byte-Identity Spot-Audit, Cross-Language Store Parity Audit, Coverage Reconciliation, Phase-Exit Gate Set) after Section 3, per the canonical appendices-after-spine pattern."
+    - "Phase-Exit Gate Set extends the review's validation run beyond the tasks' arrays to the spec's full phase-exit contract, including the Playwright dispatch — the spec designates Playwright's verbatim string assertions as the byte-identity external tripwire and no phase-3 task carried browser validation, so the review is where it fires."
+    - "human-decision.md keeps the three-gate structure verbatim; the closure-phase live-regression sidebar is stripped (applies only to full-spec reviews of specs with live-repro work)."
+    - "review-fix.md is near-verbatim with the known semantic-drift override stated up top: scoping is already decided in the human-decision handoff (passed by the orchestrator at dispatch time); Steps 1-2 collapse to confirmation rather than re-asking the human."
+    - "review-fix step's declared dynamic context is from:review per the historical template assumption; the orchestrator additionally passes the human-decision handoff at dispatch time."

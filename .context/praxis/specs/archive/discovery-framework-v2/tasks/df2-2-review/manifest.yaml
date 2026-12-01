@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Phase-review prompt preserves the three-section spine verbatim (Code Findings / Lesson Recommendations / Template Catalogue Recommendations) and layers Phase 2-specific verifications as a `## Phase 2-Specific Analyses` appendix after Section 3 — covering Three-Element Contract conformance (Lazy-Walk Suggestion Priority / Acceptance and Deviation Handling / Between-Framework Handoff), deliberate-deletion anti-pattern sweep verification, lazy-context-loading commitment, registry-shape validator presence with refuse-on-malformed semantics, slash-command dispatch surface untouched (the deterministic-dispatch-vs-dynamic-execution lesson's structural assertion), and Acceptance-Criteria-A2/A3/A7-supporting-evidence assessment."
+    - "Human-decision prompt is structurally a copy of the df2-1-review human-decision prompt with Phase 2 wording — three decision gates (code findings, lessons, template catalogue) presented sequentially."
+    - "Review-fix prompt mirrors the df2-1-review review-fix prompt with Phase 2-specific sweep targets and an explicit clause that .claude/skills/discovery.md remains untouched (a fix that modifies the slash-command dispatch surface is out of scope per the deterministic-dispatch-vs-dynamic-execution lesson)."
+    - "Documentation prompt adapts review.md to capture Phase 2 closure (mark df2-2-review passed; mark Phase 2 complete; advance current_phase to 3; set next_task to df2-3-1)."

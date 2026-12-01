@@ -1,0 +1,14 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md as a phase-specific overlay: it defers the three-section spine and output-format scaffold to the base template (loaded via the 'adapts' reference) and layers Phase-4 focus areas (brand-conformance gate integrity; the editorial pass against voice.yaml / voice-rulebook.md / messaging-hierarchy-v1.md: concern-unification lead NOT data-loss, parallel-doors CTAs, sentence-case, italics->weight, exact proper-noun casing, category noun 'section editor for WordPress', NO manufactured social proof; banned-term completeness) plus ONE appendix after Section 3 (Copy-Conformance & Editorial Audit, per-page MET/UNMET). Mirrors the ms-1/2/3-review structure (spine-preserving overlay + appendix)."
+    - "Single appendix (not two): Phase 4's acceptance surface is one cluster (copy conformance + editorial), unlike Phase 3's two (reality-test/hardening + article-hide/URL-threading). The appendix carries per-page MET/UNMET verdicts the human-decision step gates on."
+    - "The review prompt directs the reviewer to independently re-run the completeness-contract enumeration (the enumerate-then-reconcile 19-term distinct-token sweep) rather than trusting ms-4-1's reconciliation table -- the deliverable's own completeness claim is not self-certifying (enumerate-then-reconcile-for-completeness-contracts, weight 3, review-as-last-gate clause). It also guards assumption A3 (gate over-trigger) non-regression: A3 is already Confirmed at Phase 3 (ms-3-2), so the reviewer confirms ms-4-1's documentation treated the Phase-4 full-site sweep as corroboration and did NOT rewrite A3's Validated-When provenance to Phase 4."
+    - "review-fix.md instructs the subagent to honour the human-decision handoff's recorded scope rather than re-scoping interactively (compensating for the known template/pipeline drift), to REPLACE not work around (reword banned prose rather than over-allowlisting; reshape a data-loss-led hero rather than patching a word), and to re-run the gate (marketing-test) + the Appendix editorial audit after any copy fix. No browser re-test: a copy fix has no interaction surface (consistent with ms-4-1 carrying no `browser` validation)."
+    - "documentation uses documentation/review.md; this is the phase-4 boundary, so it advances current_phase to 5 and next_task to ms-5-1 on pass (ms-5-1 depends on ms-3-3, already passed; ms-5-1 requires_human_review: true, default_model: opus)."
+    - "Models: review=opus, human-decision=(none; runs in the main thread), review-fix=opus, documentation=haiku. Validations [] (review convention)."

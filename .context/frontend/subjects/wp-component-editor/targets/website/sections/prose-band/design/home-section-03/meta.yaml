@@ -1,0 +1,20 @@
+page: "home"
+altitude: "section"
+variant-basis: "in-box"
+interactivity-flags: []
+provenance:
+  - ".context/brand/subjects/wp-component-editor/system/tokens.json"
+  - ".context/brand/subjects/wp-component-editor/system/voice.yaml"
+  - ".context/brand/subjects/wp-component-editor/system/rules.json"
+  - ".context/frontend/subjects/wp-component-editor/targets/website/section-families.md"
+  - ".context/frontend/subjects/wp-component-editor/targets/website/pages/home/content-hierarchy.md"
+  - ".context/marketing/subjects/wp-component-editor/cycles/2026-h2/sessions/pillar-cluster-architecture-v1.md"
+  - ".context/frontend/subjects/wp-component-editor/design-contract.md"
+budget-profile:
+  color-strategy: "restrained"
+  typographic-expression: "considered"
+  depth-materiality: "restrained"
+  motion: "restrained"
+  delight: "restrained"
+child-references: []
+render-link: "pages/website/sections/prose-band.astro"

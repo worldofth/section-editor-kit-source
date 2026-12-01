@@ -1,0 +1,58 @@
+framework-id: market-landscape-scan
+framework-category: situation-objectives
+coverage-lenses:
+  - competitor-landscape
+  - market-conditions
+  - channel-viability
+  - opportunity-gaps
+  - pricing-and-framing-signals
+
+questions:
+  - id: current-competitor-choice
+    weight: 3
+    lens: competitor-landscape
+    status: active
+    summary: "Names who the ideal client would choose instead right now, and forces a fresh look at what that alternative currently says"
+    file: current-competitor-choice.md
+
+  - id: competitor-claim-shift
+    weight: 3
+    lens: competitor-landscape
+    status: active
+    summary: "Surfaces what a named competitor is claiming today that it wasn't claiming a cycle ago"
+    file: competitor-claim-shift.md
+
+  - id: market-condition-shift-since-last-look
+    weight: 3
+    lens: market-conditions
+    status: active
+    summary: "Surfaces what has changed in category-wide conditions since the subject last looked closely"
+    file: market-condition-shift-since-last-look.md
+
+  - id: stale-landscape-check
+    weight: 3
+    lens: market-conditions
+    status: active
+    summary: "Flags the single claim from a prior landscape read the subject is most tempted to treat as still true without checking"
+    file: stale-landscape-check.md
+
+  - id: channel-viability-current-read
+    weight: 3
+    lens: channel-viability
+    status: active
+    summary: "Surfaces which channel is currently declining for the subject's category and which untested channel is rising"
+    file: channel-viability-current-read.md
+
+  - id: opportunity-gap-underserved-need
+    weight: 3
+    lens: opportunity-gaps
+    status: active
+    summary: "Names an audience need competitors are visibly failing to address"
+    file: opportunity-gap-underserved-need.md
+
+  - id: pricing-framing-contrast
+    weight: 3
+    lens: pricing-and-framing-signals
+    status: active
+    summary: "Compares how competitors currently price or frame comparable value against how the subject's own offer reads by contrast"
+    file: pricing-framing-contrast.md

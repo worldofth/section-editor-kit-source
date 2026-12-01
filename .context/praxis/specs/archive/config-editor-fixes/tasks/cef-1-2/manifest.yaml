@@ -1,0 +1,14 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/php-evaluator.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator prompt adapts generator/general.md with a Predecessor Output section pointing to cef-1-1's post-object.yaml change, explicit link.types / address.countries sibling patterns to mirror, and reconciliation-awareness guidance tied to the browser round-trip requirement rather than generic lesson citation."
+    - "Added generator/predecessor-state.md as a static context file summarising cef-1-1's output, the concrete line regions in ConfigTransformer.php, sibling patterns for both load and save directions, and the specific PHP test that needs updating. Prevents duplicate Read traffic and gives the evaluator a shared reference."
+    - "Generator prompt explicitly requires the ConfigTransformerTest.php assertion update in the same commit (not left to the evaluator's expected-failure logic) so there is no ambiguous classification at verdict time."
+    - "Evaluator adapts php-evaluator.md: mechanical check scoped to php-test only (TypeScript checks marked not-applicable), browser phase exercises the showcase save round-trip per the template's mandatory form-rendering save discipline plus the byte-level-diff gate from evaluator/prompt.md. Pre-filled PHP/WordPress review dimensions are narrowed to the ones that apply to a transformer change (array operations, no raw SQL or file I/O) — most dimensions are not-applicable here."
+    - "Evaluator targets the WordPress-reachable showcase fixture at site/web/app/themes/sage/resources/views/blocks/showcase.yaml for capture, navigation, diff, and test-data restoration. Earlier drafts of this prompt referenced the dev-harness path (src/dev/configs/showcase.yaml); the user clarified during authoring that the theme-level file is canonical for the WordPress admin route, and the evaluator was updated accordingly."
+    - "Documentation defaults to standard.md but briefs the agent to switch autonomously to deviation.md if the generator handoff reports a substantive deviation — preserves the composition-diagram principle that doc-variant selection happens at execution time, not authoring time."
+    - "Documentation prompt includes explicit diagram evaluation guidance for architecture/crud-operations.md (the listed diagram) — the shape change from scalar to array for post_type is either a minor update or an outdated flag depending on how the diagram depicts per-field transforms."

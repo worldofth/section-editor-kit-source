@@ -1,0 +1,906 @@
+spec: plugin-directory-submission
+created: 2026-10-02T00:00:00Z
+current_phase: 999
+next_task: null
+
+meta:
+  total_tasks: 41
+  phases:
+    - phase: 1
+      title: Compliance cleanup
+    - phase: 1.5
+      title: "Review Fix: Bootstrap-globals prefixing (pre-submission)"
+    - phase: 2
+      title: First-run install
+    - phase: 2.5
+      title: "Review Fix: Docs-site render default, template tag and first-run install pages"
+    - phase: 3
+      title: Release pipeline
+    - phase: 4
+      title: readme + directory assets
+    - phase: 4.5
+      title: "Review Fix: Config-editor save preserves unknown top-level keys"
+    - phase: 5
+      title: Plugin Check gate
+    - phase: 6
+      title: "Submission & SVN runbook (SUPERSEDED 2026-10-13 by go-live; see spec.md § Supersession of Phase 6)"
+    - phase: 998
+      title: "Closure fix"
+    - phase: 999
+      title: Spec closure
+  rules:
+    - Avoid deleting or editing tests without understanding their purpose
+    - Do not mark passes without actually running validation
+    - Update status immediately after completing task
+    - When reality pushes back, explore before correcting
+    - Tasks can be restructured if learning reveals better approach
+  notes:
+    - "Task detail (files, patterns with file:line refs, validation commands, gotchas) lives in project-plan.md under each task id; create-next-tasks reads it from there."
+    - "Maker decisions D1-D6 (2026-10-02) are recorded in spec.md § Planning Decisions and project-plan.md § Maker Decisions."
+    - "New validation tokens: package-free and check-package are added to commands.json by pds-3-1; plugin-check by pds-5-1. No earlier task uses them."
+    - "New diagrams architecture/first-run-install-flow.md (pds-2-5 documentation step) and architecture/release-pipeline.md (pds-3-2 documentation step, extended by pds-5-1) do not exist yet, so no diagrams array references them; the task prompts instruct their authoring."
+    - "Phase 6 SUPERSEDED 2026-10-13 by the go-live spec (maker decision; durable record in spec.md § Supersession of Phase 6). pds-6-1 and pds-6-4 are absorbed by go-live Phases 1 and 4 (pds-6-4 retargeted to the GitHub release); pds-6-2 and pds-6-3 move to a future wp.org-submission spec (pds-6-2's SVN/Stable-tag/sek_ prefix content is salvaged into go-live's operations/ handbook); pds-6-review is not run. All five are status: superseded, which work-next and the phase-boundary check treat as complete. Their task folders are kept as history."
+    - "pds-review-full reviews Phases 1-5 only and no longer waits for the wp.org listing. At task creation (2026-10-13) pds-6-review was dropped from its dependencies (superseded) and the missing pds-2.5-review was added."
+    - "Phase 998 (closure fix) was created by the pds-review-full review-fix (2026-10-13) from finding H1: pds-998-1 restricts Tailwind's sources (tasks/pds-998-1.md), and pds-998-review re-runs the closure re-proof gate set and the browser spot-check moved from pds-review-full. pds-final depends on pds-998-review."
+  deviation_tracking:
+    expected_per_10_tasks: 3     # per 10 IMPLEMENTATION tasks (22 passed here -> 6.6 expected, healthy band about 5-9; reconciled by pds-review-full L3)
+    current_count: 6             # budget_counted: true entries only (pds-2-2 D1, pds-4-1 D1, pds-4-3 D1, pds-4.5-2 D1, pds-4.5-3 D2, pds-5-1 D1)
+    sanctioned_count: 14         # pre_approved: true entries (pds-1-4: 3, pds-2-2: 4, pds-2-4: 1, pds-4-1: 1, pds-4-3a: 3, pds-4.5-3: 1, pds-5-2: 1); was 13 until pds-5-review's review-fix recounted (pds-2-2 holds 4, the comment said 3)
+    tasks_with_deviations: [pds-1-4, pds-2-1, pds-2-2, pds-2-3, pds-2-4, pds-2-5, pds-4-1, pds-4-3, pds-4-3a, pds-4.5-2, pds-4.5-3, pds-5-1, pds-5-2]  # rule: every task with a non-empty `deviations` list (34 entries across 13 tasks), whatever its pre_approved/budget_counted flags; re-derived by pds-review-full L3
+
+tasks:
+  # ---------------- Phase 1: Compliance cleanup ----------------
+  - id: pds-1-1
+    title: Install Plugin Check (dev-only) and capture a baseline report against the free dev tree
+    phase: 1
+    default_model: sonnet
+    folder: tasks/pds-1-1/
+    status: passed
+    complexity: 2hr
+    dependencies: []
+    validations: [php-test]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [verify-framework-specifics-against-installed-source, test-failures-never-out-of-scope]
+    deviations: []
+
+  - id: pds-1-2
+    title: Gate the Global Sections upsell tab (and its strings) out of the free build entirely
+    phase: 1
+    default_model: sonnet
+    folder: tasks/pds-1-2/
+    status: passed
+    complexity: 2hr
+    dependencies: [pds-1-1]
+    validations: [type-check, lint, test, build:free, build:premium]
+    advisory_template: generator/react-component.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [feature-flag-constants-live-in-two-places, bundle-rebuild-precondition-for-typescript-regressions, test-failures-never-out-of-scope]
+    deviations: []
+
+  - id: pds-1-3
+    title: Bundle Manrope/Bitter/Roboto Mono locally and drop the Google Fonts CDN from both plugins
+    phase: 1
+    default_model: sonnet
+    folder: tasks/pds-1-3/
+    status: passed
+    complexity: 2hr
+    dependencies: [pds-1-1]
+    validations: [php-test, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [negative-enqueue-assertion-discipline, verify-framework-specifics-against-installed-source, test-failures-never-out-of-scope]
+    deviations: []
+
+  - id: pds-1-4
+    title: PHP compliance sweep driven by the Plugin Check baseline (ABSPATH guards, error_log, sanitisation, escaping, justified phpcs:ignore)
+    phase: 1
+    default_model: opus
+    folder: tasks/pds-1-4/
+    status: passed
+    complexity: 4hr
+    dependencies: [pds-1-1, pds-1-2, pds-1-3]
+    validations: [php-test, check-pot]
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [sweep-table-in-handoff, test-failures-never-out-of-scope]
+    deviations:
+      - description: "B003 changes 8 msgids to numbered placeholders (%s → %1$s/%2$s/%3$s) to resolve UnorderedPlaceholdersText. No other fix exists for this plugin_repo ERROR. Composed English sprintf output unchanged."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The baseline row B003 explicitly carves out 'exactly these 8 msgid edits' as the only fix for UnorderedPlaceholdersText; suppressing it would not be 'genuinely safe'. A revert path is documented (restore literals and run make make-pot, leaving 8 plugin_repo ERRORs for alternative disposition)."
+      - description: "Four baseline annotate rows (B018, B030, B039, B040) were fixed in code instead of suppressed. B018/B030 data islands use wp_json_encode inline (WPCS escaping function). B039/B040 table interpolation uses %i identifier placeholder (WP 6.2+). Output and SQL semantics unchanged."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Prompt Step 3 states 'Do not fix a row by suppressing it unless genuinely safe'; Step 4 makes Decision a per-row choice. Fixing is safer and cleaner than suppressing for both the data-island and table-placeholder rows."
+      - description: "Two tests changed because code changes forced them. ArrayRegistryTest log assertion removed (error_log dropped), test renamed, new escape test added. ConfigLoaderTest migration-conflict expectations updated to expect &quot; (esc_html encoding)."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Prompt: 'If a test asserts the log call, adjust it and say so in the handoff'; Boundaries: 'and the tests that your changes force'. Both test changes are forced by the code changes, not optional refactorings."
+
+  - id: pds-1-review
+    title: Phase 1 review — Compliance cleanup
+    phase: 1
+    default_model: opus
+    folder: tasks/pds-1-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [pds-1-1, pds-1-2, pds-1-3, pds-1-4]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # ---------------- Phase 1.5: Review Fix — bootstrap-globals prefixing ----------------
+  # Created by the pds-1-review review-fix step (Task Creation Path) from the
+  # human's Decision 1 "Prefixing" sign-off. Task context: tasks/pds-1.5-1.md.
+  - id: pds-1.5-1
+    title: "Fix: Prefix the free plugin's bootstrap globals (wrap section-editor-kit.php wiring in sek_bootstrap(); repair sek() under wp-cli)"
+    phase: 1.5
+    default_model: sonnet
+    folder: tasks/pds-1.5-1/
+    status: passed
+    complexity: 1hr
+    dependencies: [pds-1-review]
+    validations: [php-test, check-pot, browser]
+    advisory_template: generator/refactor.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [handoff-runtime-read, test-failures-never-out-of-scope]
+    deviations: []
+
+  - id: pds-1.5-review
+    title: "Phase 1.5 review — Bootstrap-globals prefixing"
+    phase: 1.5
+    default_model: opus
+    folder: tasks/pds-1.5-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [pds-1.5-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # ---------------- Phase 2: First-run install ----------------
+  - id: pds-2-1
+    title: Author the bundled starter source tree (self-contained hero + feature-highlights, sek.yml, post-type config, demo fixture)
+    phase: 2
+    default_model: sonnet
+    folder: tasks/pds-2-1/
+    status: passed
+    complexity: 4hr
+    dependencies: []
+    validations: [php-test, lint-config, check-pot]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [fixture-isolation-for-round-trip-tests, spec-trajectory-decisions-in-spec-durable-records]
+    deviations:
+      - description: "Echo tags use `<?php echo ...; ?>` instead of `<?= ?>`. Pass S reported `Generic.PHP.DisallowShortOpenTag.EchoFound` for every short echo tag in the new templates. Prompt states 'Follow the report and fix new findings in code' — this was a mechanical in-scope fix applied to all new template files."
+        pre_approved: false
+        budget_counted: false
+      - description: "Tests/StarterSourceRenderTest.php adds two tests beyond the prompt: hero with no image renders no `<img>`, ConfigLoader rejects path-like config filenames. Both are load-bearing edge cases (no-image rendering, path-injection guard) and belong in the round-trip suite."
+        pre_approved: false
+        budget_counted: false
+
+  - id: pds-2-2
+    title: Flip the default render mode to classic, opt the Sage themes in, add renderPage() + the sek_render_sections() template tag, classic preview honours page templates
+    phase: 2
+    default_model: opus
+    folder: tasks/pds-2-2/
+    status: passed
+    complexity: 8hr
+    dependencies: []
+    validations: [php-test, check-pot, build:free, build:premium, browser]
+    advisory_template: generator/refactor.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [section-callsites-must-mirror-reconciliations-recursive-descent, refactors-replace, playwright-concurrent-dispatch-shared-docker-race, sweep-table-in-handoff, handoff-runtime-read, plugin-main-file-is-not-global-scope, fixture-isolation-for-round-trip-tests]
+    deviations:
+      - description: "renderPage() returns '' outside preview when the walk visits no section instance. Covers a values record with only non-section fields or only orphans. Matches theme loop (page.php: ! empty($sections) || isPreviewContext()) and the prompt's stated purpose for '' return: theme fallback to the_content()."
+        pre_approved: false
+        budget_counted: true
+      - description: "Scope-expanding fix: tests/e2e/free/inactive-fields.spec.ts scoped getByText('Inactive Fields') to .sek-editor. Root cause: ipd-3-1's Help tab added hidden tip <p> text; unscoped .first() resolved to it, causing IFM-1/2/3 to fail at HEAD too (baseline red). Fixed under test-failures-never-out-of-scope."
+        pre_approved: true
+        budget_counted: false
+        notes: "Pre-existing false-red independent of this task's flip; fixing is part of test-failures-never-out-of-scope discipline."
+      - description: "SectionRenderService class docblock's entry-point list now names renderPage() as a third entry point. Edit outside the named Boundaries regions but required for docblock accuracy."
+        pre_approved: false
+        budget_counted: false
+      - description: "Extra tests beyond the prompt's list: TemplateTagTest exception cases (disallowed path error div, render exception error div), sek_render_sections() current-post defaulting, missing-slot test positive control, render()-counts-2 contrast assertion, PreviewControllerTest non-page candidates unchanged, extra 'sage'-selects-'sage' renderMode test. Load-bearing edge cases and precision tests."
+        pre_approved: false
+        budget_counted: false
+      - description: "Classic .php twins for Blade-only e2e fixtures: added tests/e2e/fixtures/blocks/kitchen-sink-free.php, kitchen-sink-premium.php, _test-data-dump.php, mass-migration-test.php. Escaping copies Blade's {{ }} exactly (ENT_QUOTES | ENT_SUBSTITUTE, UTF-8). Live parity probe confirmed byte-identical output after whitespace normalisation."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Maker decision: 'this is a change that requires the tests to be updated as well, as we would want to test the classic php version not just the blade'. Fixes free Playwright spot-check blocker (kitchen-sink fixture existed only as Blade)."
+      - description: "mass-migration-test Blade fixture moved from site/web/app/themes/sage/resources/views/blocks/ to tests/e2e/fixtures/views/blocks/mass-migration-test.blade.php. Moved byte-identical (git mv + git restore --staged). Sage-mode starterkit can now render it; without the move, mass-migration's Layer 2 fragments assertion fails once preview fatal is fixed."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Maker decision: 'Both must be green' with themes as configured. Fixes premium Playwright spot-check blocker (fixture was Blade-only inside Sage theme, unreachable on starterkit)."
+      - description: "Sage full-page preview now resolves page|single → singular → index via view()->exists() instead of hardcoded view('single'). Root cause: starterkit (premium's Sage theme) has no single.blade.php; hardcoded call threw InvalidArgumentException. Fix in plugin (not theme), using new protected locateSageView() and sageViewExists() seams. Returns '' when no candidate exists. Tested with three PHPUnit cases and new SageViewsPreviewController double."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Maker decision: 'Fix the premium starterkit non-page preview fatal: give starterkit a single view … and/or a robust non-page preview fallback — prefer the fix that also prevents the fatal for real users.' Plugin fix stops fatal for every Sage theme; matches live page render behaviour."
+
+  - id: pds-2-3
+    title: Build the StarterInstaller service (itemised plan, WP_Filesystem theme writes, guarded page.php edit, manifest, reversal)
+    phase: 2
+    default_model: opus
+    folder: tasks/pds-2-3/
+    status: passed
+    complexity: 8hr
+    dependencies: [pds-2-1, pds-2-2]
+    validations: [php-test]
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [fixture-isolation-for-round-trip-tests, handoff-runtime-read]
+    deviations:
+      - description: "The page.php detection is stricter than the prompt's minimum: token-parsed with `TOKEN_PARSE`, case-insensitive name matching but exact lowercase `the_content` qualification, previous token must start a statement (rejects echo/assign/method/etc), and the result must re-parse. The edit is offered only when all conditions align; `pagePhpEditOffered` is truthful."
+        pre_approved: false
+        budget_counted: false
+        notes: "Safety-first reflex in tokeniser logic; load-bearing for honest blocker reporting."
+      - description: "pagePhpEditOffered is false when page.php is a symlink or page.php.sek-backup already exists. Writing the backup would overwrite an existing file or write through a link. The edit is optional, so the install itself stays available; this refines the offer logic, not the blocker logic."
+        pre_approved: false
+        budget_counted: false
+        notes: "Path-safety discipline applied upstream of the write."
+      - description: "Error returns carry structured codes and extra keys beyond the prompt's minimal shape: install() refusal adds `blockers` key (the plan's blocker array); write-phase failure adds `failed` key (list of paths that failed); uninstall() lists `deleted` and `kept` files separately and reports `theme-mismatch` as a distinct early error. These are codes not prose."
+        pre_approved: false
+        budget_counted: false
+        notes: "Necessary for the handler to inform the user of multi-step operation state; not a blocker-code deviation but a detail-richness choice for error reporting."
+      - description: "Five test methods and three extra data-provider rows beyond Step 6, all in StarterInstallerTest: extra data rows (echoed call, static call, syntax error) for page.php detection; plus exception cases, recordPageId display-only test, uninstall missing-file report test, and escaped-path refusal test."
+        pre_approved: false
+        budget_counted: false
+        notes: "Load-bearing edge cases and precision tests; fixture-isolation discipline applied throughout."
+
+  - id: pds-2-4
+    title: Generalise DemoImporter with a fixture descriptor so the starter demo seeds page/media and removes completely
+    phase: 2
+    default_model: sonnet
+    folder: tasks/pds-2-4/
+    status: passed
+    complexity: 4hr
+    dependencies: [pds-2-1]
+    validations: [php-test]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [section-callsites-must-mirror-reconciliations-recursive-descent, mirror-canonical-persistence-write-not-post-coupled-saver, handoff-runtime-read]
+    deviations:
+      - description: "Page-insert failure message generalised to 'failed to create the <title> demo page' rather than showcase-specific text. Flows from parameterised descriptor creator; no test depends on the old message."
+        pre_approved: false
+        budget_counted: false
+      - description: "remove() return gains a `pages` key (array of deleted page IDs; empty for showcase, populated for starter). Satisfies prompt requirement 'return ... the deleted page ids'; additive, no breaking effect on showcase caller."
+        pre_approved: true
+        budget_counted: false
+
+  - id: pds-2-5
+    title: Wire the admin flow (empty-state CTA, server-rendered confirmation screen, install/remove handlers, read-only degradation, strings) + agent-browser e2e
+    phase: 2
+    default_model: opus
+    folder: tasks/pds-2-5/
+    status: passed
+    complexity: 8hr
+    dependencies: [pds-2-3, pds-2-4]
+    validations: [php-test, check-pot, browser]
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [.context/praxis/diagrams/architecture/first-run-install-flow.md]
+    lessons: [fixture-isolation-for-round-trip-tests, host-vs-container-path-discipline, config-enablement, flip-avl-row-at-validating-phase-not-closure, handoff-runtime-read, plugin-main-file-is-not-global-scope]
+    deviations:
+      - description: "section-editor-kit.php adds admin_page_sek-starter-install to the admin-chrome enqueue branch (enqueueAdminChrome()) so the hidden plain-PHP screen gets the same Bitter-title chrome as the Sections page; the prompt scoped the main-file edit to wiring only and did not list it."
+        pre_approved: false
+        budget_counted: false
+        notes: "One-line screen-id addition to existing wiring, no new asset; evaluator accepted it as a non-blocking, in-scope extension (evaluator-result-1 Bespoke check 3)."
+      - description: "handleRemoveStarter() also stops without calling remove(DemoDescriptor::starter()) when uninstall() returns filesystem-init-failed (the prompt said 'otherwise call remove'), redirecting with starter_remove_error; theme-mismatch likewise stops, and not-installed still proceeds to remove() to clean orphaned starter-marked entities."
+        pre_approved: false
+        budget_counted: false
+        notes: "Nothing was deleted from the theme in that case; removing the page anyway would leave a configured theme with no demo page and a stale manifest pageId that breaks the pageId(starter)=0 kept-files detection."
+      - description: "Tests and screen items beyond the Step 5 list: hidden-page registration with and without an installer, nothing-installed remove screen, handler page.php edit and restore, unsafe-path catch, starter panel absent when not installed; the remove screen itemises createdDirs; an import that returns without a recorded, existing page is treated as failure and rolled back."
+        pre_approved: false
+        budget_counted: false
+        notes: "Additive hardening and coverage inside the task's own files; no change to the prompt's required behaviour."
+
+  - id: pds-2-review
+    title: Phase 2 review — First-run install
+    phase: 2
+    default_model: opus
+    folder: tasks/pds-2-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [pds-2-1, pds-2-2, pds-2-3, pds-2-4, pds-2-5]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # ---------------- Phase 2.5: Review Fix — docs-site pages ----------------
+  # Created by the pds-2-review review-fix step (Task Creation Path) from the
+  # human's Decision 1 "Docs-site notes" sign-off. Task context: tasks/pds-2.5-1.md.
+  - id: pds-2.5-1
+    title: "Fix: Docs-site — classic render default + sage opt-in on render-pipeline.mdx, sek_render_sections() template-tag page, first-run install page, manifest.yaml stale fixture path"
+    phase: 2.5
+    default_model: sonnet
+    folder: tasks/pds-2.5-1/
+    status: passed
+    complexity: 2hr
+    dependencies: [pds-2-review]
+    validations: [docs-build, docs-test, docs-type-check]
+    advisory_template: generator/product-docs-content.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [handoff-runtime-read, test-failures-never-out-of-scope, verify-framework-specifics-against-installed-source]
+    deviations: []
+
+  - id: pds-2.5-review
+    title: "Phase 2.5 review — Docs-site render default, template tag and first-run install pages"
+    phase: 2.5
+    default_model: opus
+    folder: tasks/pds-2.5-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [pds-2.5-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [trace-docs-claims-per-execution-path]
+    deviations: []
+
+  # ---------------- Phase 3: Release pipeline ----------------
+  - id: pds-3-1
+    title: Author scripts/package-free.mjs + npm run package:free (deterministic SVN-ready tree + ZIP; add package-free/check-package commands.json tokens)
+    phase: 3
+    default_model: opus
+    folder: tasks/pds-3-1/
+    status: passed
+    complexity: 8hr
+    dependencies: [pds-1-review, pds-1.5-review, pds-2-review, pds-2.5-review]
+    validations: [type-check, lint, package-free]
+    advisory_template: generator/node-build-script.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [subprocess-injection-via-args-array, fixture-isolation-for-round-trip-tests, host-vs-container-path-discipline, handoff-runtime-read]
+    deviations: []
+
+  - id: pds-3-2
+    title: Author scripts/check-package.mjs + mutation-self-tested Vitest + npm run check:package (premium denylist, placeholder-URL rule, dev-cruft, freshness)
+    phase: 3
+    default_model: sonnet
+    folder: tasks/pds-3-2/
+    status: passed
+    complexity: 4hr
+    dependencies: [pds-3-1]
+    validations: [type-check, lint, test, package-free, check-package]
+    advisory_template: generator/node-build-script.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [.context/praxis/diagrams/architecture/release-pipeline.md]
+    lessons: [schema-generation-invariant, detector-must-not-contain-its-own-token, subprocess-injection-via-args-array, fixture-isolation-for-round-trip-tests, handoff-runtime-read]
+    deviations: []
+
+  - id: pds-3-review
+    title: Phase 3 review — Release pipeline
+    phase: 3
+    default_model: opus
+    folder: tasks/pds-3-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [pds-3-1, pds-3-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [subprocess-injection-via-args-array, schema-generation-invariant, host-vs-container-path-discipline, enumerate-then-reconcile-for-completeness-contracts, composer-path-repo-install-follows-the-lock]
+    deviations: []
+
+  # ---------------- Phase 4: readme + directory assets ----------------
+  - id: pds-4-1
+    title: Bump Bedrock to the latest WordPress release and verify both plugins against it (full suite + both Playwright projects)
+    phase: 4
+    default_model: sonnet
+    folder: tasks/pds-4-1/
+    status: passed
+    complexity: 4hr
+    dependencies: [pds-1-review, pds-2-review, pds-2.5-review]
+    validations: [php-test, type-check, lint, test, build:free, build:premium, browser]
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [playwright-concurrent-dispatch-shared-docker-race, test-failures-never-out-of-scope]
+    deviations:
+      - description: "Makefile test and test-install recipes now share a new WP_TESTS_LIB_ENSURE variable that derives the wordpress-develop tag from the pinned core ($wp_version, x.y normalised to x.y.0), reinstalls the PHPUnit test library on a missing library or marker mismatch (.sek-wp-tests-version), fails on a trunk fallback, and replaces the hard-coded 'latest'; test-install now runs as root and is idempotent (technical_constraint: the installer exits 0 on a trunk fallback, so only a guarded recipe keeps the library aligned with the pin)."
+        pre_approved: false
+        budget_counted: true
+      - description: "The prompt's rm -rf /tmp/wordpress-tests-lib cannot work because the path is a per-site named Docker volume (Device or resource busy); the manual reinstall and the Makefile recipe clear the volume contents with find -mindepth 1 -delete instead."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Generator handoff D2 quotes the prompt's 'Where the tree disagrees, the tree wins and you record the difference in the handoff.' as sanctioning this."
+
+  - id: pds-4-2
+    title: Rewrite readme.txt to the wp.org standard, finalise header metadata, bump to 1.2.0 (regenerate .pot)
+    phase: 4
+    default_model: sonnet
+    folder: tasks/pds-4-2/
+    status: passed
+    complexity: 4hr
+    dependencies: [pds-4-1]
+    validations: [php-test, check-pot]
+    advisory_template: generator/product-docs-content.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [schema-generation-invariant, spec-assumption-verification]
+    deviations: []
+
+  - id: pds-4-3
+    title: Produce the SVN /assets/ set (icon, banner, screenshots) with a rasteriser script and a maker visual-approval gate
+    phase: 4
+    default_model: sonnet
+    folder: tasks/pds-4-3/
+    status: passed
+    complexity: 8hr
+    dependencies: [pds-4-2]
+    validations: [lint, browser, docs-build, docs-test, docs-type-check, docs-check-field-reference]   # docs gates: pds-2.5-review scope addendum (demo-sections.mdx confirmation-screen capture; project-plan § pds-4-3)
+    advisory_template: generator/node-build-script.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [.context/praxis/diagrams/architecture/release-pipeline.md]   # doc step names wporg-assets/ as the SVN-assets source if the diagram has that node
+    lessons: [schema-generation-invariant, capture-evidence-verified-not-re-run-for-asset-gates]
+    deviations:
+      - description: "Screenshots 1 and 4 are selector-box crops of --full captures, not the raw full-page files, because at 1440x900 a --full capture of these tall admin screens leaves a broken black strip where the fixed admin-menu background stops (about y 1020); the retaken screenshot-1 kept the same method (technical_constraint)."
+        pre_approved: false
+        budget_counted: true
+
+  - id: pds-4-3a
+    title: "Demo importer stores image fields as {id,url,alt,thumbnail} (the editor's shape), unblocking the pds-4-3 screenshot-1 retake"
+    phase: 4
+    default_model: sonnet
+    folder: tasks/pds-4-3a/
+    status: passed
+    complexity: 2hr
+    dependencies: [pds-4-2]
+    validations: [php-test, type-check, lint, test, build:free, build:premium, check-pot, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations:
+      - description: "Also corrected starterkit-themes/conventions/commented-template-convention.md, a living convention doc that gave 'attachment id' as the image stored shape; the prompt's sweep list named plugins, themes, docs-site content and the vocabulary doc, not this file."
+        pre_approved: true
+        budget_counted: false
+      - description: "Added a shared test trait tests/Support/AssertsImageObject.php and a resolver unit test in DemoImporterTest rather than inline assertions in each of the three test classes."
+        pre_approved: true
+        budget_counted: false
+      - description: "Relabelled the StarterSourceRenderTest render-shape cases from 'importer id'/'editor shape' to 'legacy bare id'/'stored object'; behaviour unchanged."
+        pre_approved: true
+        budget_counted: false
+
+  - id: pds-4-review
+    title: Phase 4 review — readme + directory assets
+    phase: 4
+    default_model: opus
+    folder: tasks/pds-4-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [pds-4-1, pds-4-2, pds-4-3, pds-4-3a]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [string-rename-breaks-value-asserting-e2e-specs]
+    deviations: []
+
+  # ---------------- Phase 4.5: Review Fix — config-editor save ----------------
+  # Created by the pds-4-review review-fix step (Task Creation Path) from the
+  # maker's second decision (pds-4-review/handoffs/human-decision-result-2.md):
+  # fix the config-editor save data loss before Phase 5. Task context: tasks/pds-4.5-1.md.
+  - id: pds-4.5-1
+    title: "Fix: config editor save preserves every top-level key it has no field for (wrapped payload no longer drops all fields)"
+    phase: 4.5
+    default_model: opus
+    folder: tasks/pds-4.5-1/
+    status: passed
+    complexity: 4hr
+    dependencies: [pds-4-review]
+    validations: [php-test, type-check, lint, test, build:free, build:premium, check-pot, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [refactors-replace, fixture-isolation-for-round-trip-tests, playwright-concurrent-dispatch-shared-docker-race, test-failures-never-out-of-scope]
+    deviations: []
+
+  - id: pds-4.5-review
+    title: "Phase 4.5 review — Config-editor save preserves unknown top-level keys"
+    phase: 4.5
+    default_model: opus
+    folder: tasks/pds-4.5-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [pds-4.5-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # Created by the pds-4.5-review review-fix step (Task Creation Path) from finding
+  # M1, maker route (b) (pds-4.5-review/handoffs/human-decision-result-1.md): fix
+  # field-level unknown-key loss now, Phase 5 waits. Task context: tasks/pds-4.5-2.md.
+  # pds-4.5-re-review closes sub-phase 4.5 again after it.
+  - id: pds-4.5-2
+    title: "Fix: config editor save preserves unknown keys inside a field's config, at every nesting depth (no editor-only handle leaks)"
+    phase: 4.5
+    default_model: opus
+    folder: tasks/pds-4.5-2/
+    status: passed
+    complexity: 4hr
+    dependencies: [pds-4.5-review]
+    validations: [php-test, type-check, lint, test, build:free, build:premium, check-pot, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [lossless-transform-boundaries-pass-unknown-keys-through, refactors-replace, fixture-isolation-for-round-trip-tests, playwright-concurrent-dispatch-shared-docker-race, test-failures-never-out-of-scope]
+    deviations:
+      - description: "Carried two schema-valid field keys the transformer never handled in both directions: the shortcode field's top-level `placeholder` (a form handle, so it could not ride as an orphan) and a `section-picker` field's `sections` (now shares the `sections` case). Found by the schema guard test. Evaluator accepted; maker-confirmed as approved at pds-4.5-re-review."
+        pre_approved: false
+        budget_counted: true
+        notes: "Type scope_expansion. Maker-confirmed at pds-4.5-re-review (human-decision-result-1.md, Decision 1 sign-off). pre_approved stays false and budget_counted stays true; the deviation counters are unchanged."
+
+  - id: pds-4.5-re-review
+    title: "Phase 4.5 re-review — field-level unknown keys preserved on save (pds-4.5-2) and the pds-4.5-review remediation"
+    phase: 4.5
+    default_model: opus
+    folder: tasks/pds-4.5-re-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [pds-4.5-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [lossless-transform-boundaries-pass-unknown-keys-through, capture-evidence-verified-not-re-run-for-asset-gates]
+    deviations: []
+
+  # Created by the pds-4.5-re-review review-fix step (Task Creation Path) from
+  # finding M1, maker route (b) (pds-4.5-re-review/handoffs/human-decision-result-1.md):
+  # a mounted save corrupts form-less field types and drops handle-reference
+  # children; fix both halves now, Phase 5 waits. Task context: tasks/pds-4.5-3.md.
+  # pds-4.5-re-review-2 closes sub-phase 4.5 again after it.
+  - id: pds-4.5-3
+    title: "Fix: config editor save keeps form-less field types and a children field's handle-reference sections, at every depth"
+    phase: 4.5
+    default_model: opus
+    folder: tasks/pds-4.5-3/
+    status: passed
+    complexity: 4hr
+    dependencies: [pds-4.5-re-review]
+    validations: [php-test, type-check, lint, test, build:free, build:premium, check-pot, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [lossless-transform-boundaries-pass-unknown-keys-through, refactors-replace, fixture-isolation-for-round-trip-tests, playwright-concurrent-dispatch-shared-docker-race, test-failures-never-out-of-scope, capture-evidence-verified-not-re-run-for-asset-gates]
+    deviations:
+      - description: "D1: fixed SaveValidator.tsx, which blocked every save of a config holding a top-level form-less field because a lost-value stub has no `values.label`/`values.handle`; it now reads `section.values ?? section.lostValues`. Found by the live Save Config check; the primary deliverable could not be reached without it. Evaluator accepted. Type scope_expansion."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Pre-approved under the generator template's in-scope override for primary-deliverable-blocking latent bugs (templates/generator/general.md Boundaries: fix in scope and record as a Deviation with pre_approved: true, budget_counted: false). One self-contained change with two Vitest tests and a reversion proof. The maker agreed at pds-4.5-re-review-2 that the override applied."
+      - description: "D2: the Step 1.5 UI guard touched ComponentCard.tsx and src/strings/editor.ts as well as ChildrenField.tsx, so a handle-reference child shows `Referenced section: <handle>` instead of `Unknown section type: undefined`; mapping handle to sectionHandle would have rendered an editable card bound to the reference. Evaluator accepted. Type scope_expansion."
+        pre_approved: false
+        budget_counted: true
+        notes: "Evaluator-accepted (minimal, one string, read-only, test-covered); confirmed as maker-approved at pds-4.5-re-review-2."
+
+  - id: pds-4.5-re-review-2
+    title: "Phase 4.5 re-review 2 — form-less field types and handle-reference children kept on save (pds-4.5-3) and the pds-4.5-re-review remediation"
+    phase: 4.5
+    default_model: opus
+    folder: tasks/pds-4.5-re-review-2/
+    status: passed
+    complexity: 1hr
+    dependencies: [pds-4.5-3]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [lossless-transform-boundaries-pass-unknown-keys-through]
+    deviations: []
+
+  # ---------------- Phase 5: Plugin Check gate ----------------
+  - id: pds-5-1
+    title: Build the disposable stock-WordPress Plugin Check harness (make plugin-check; add plugin-check commands.json token)
+    phase: 5
+    default_model: sonnet
+    folder: tasks/pds-5-1/
+    status: passed
+    complexity: 4hr
+    dependencies: [pds-3-review, pds-4-review, pds-4.5-review, pds-4.5-re-review, pds-4.5-re-review-2]
+    validations: [php-test, plugin-check]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [docker-exec-container-name-hardcoding-coupling]
+    deviations:
+      - description: "make plugin-check cannot return the script's exit code 1 or 2: GNU make maps any failing recipe to exit 2, so the 0/1/2 contract holds for `bash scripts/plugin-check.sh` and its last stdout line, and make gives zero versus non-zero. Documented in the Makefile help text, the script header and notes.plugin-check; no other wrapper form keeps the prescribed one-line target."
+        pre_approved: false
+        budget_counted: true
+      - description: "Process slip: a few stray extra harness runs (one overwrote build/pcp-report.json before the planted-control report was saved, so the control was re-run). No effect on results; the final report is from the last clean make plugin-check."
+        pre_approved: false
+        budget_counted: false
+        notes: "Process slip with no deliverable impact, so not budget-counted (generator D2)."
+      - description: "Plugin Check runs under `-w /tmp` use wp-cli's default cache (/var/www/.wp-cli/cache, the container user's HOME) for the core, plugin and theme downloads, a path outside the prompt's exact-path list; it is wp-cli's own and shared with the dev stack's wp-cli usage."
+        pre_approved: false
+        budget_counted: false
+        notes: "wp-cli's own cache, no repo or dev-site state touched, so not budget-counted (generator D3)."
+
+  - id: pds-5-2
+    title: Drive plugin_repo to zero errors on the packaged artifact and triage warnings (evaluator-first pipeline)
+    phase: 5
+    default_model: opus
+    folder: tasks/pds-5-2/
+    status: passed
+    complexity: 8hr
+    dependencies: [pds-5-1]
+    validations: [php-test, check-pot, check-package, plugin-check, browser]
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [out-of-scope-validation, flip-avl-row-at-validating-phase-not-closure]
+    deviations:
+      - description: "Packaging-contract change made after a recorded human decision: package:free now ships a generated production-only composer.json (projected from the committed plugin composer.json) instead of deleting it, and check:package source-parity verifies it byte for byte, so Plugin Check's missing_composer_json_file (P001) is resolved at its cause. Packaging scripts may change only after a human decision; decisions/decision-1.md (Option 2, section-editor-kit/sek-core kept in require) is that decision."
+        pre_approved: true
+        budget_counted: false
+        notes: "pre_approved cites handoffs/decision-1.md. budget_counted: true was set at the documentation prompt's instruction, although the template says pre_approved implies uncounted; the orchestrator may reconcile. Reconciled by the pds-5-review review-fix (L4): budget_counted is false, because documentation/deviation.md's invariant (pre_approved: true always implies budget_counted: false) overrides the prompt line ('A packaging-script change made after a recorded human decision is pre_approved: true (cite the decision file), budget_counted: true'). The generator reported no deviation (the change is the decided remedy)."
+        rationale: "The finding was a decision-class item escalated by the generator (generator-result-1 Q1) and decided by the maker. Pass A went from 1 WARNING to 0 items on the artifact."
+
+  - id: pds-5-review
+    title: Phase 5 review — Plugin Check gate
+    phase: 5
+    default_model: opus
+    folder: tasks/pds-5-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [pds-5-1, pds-5-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # ---------------- Phase 6: Submission & SVN runbook ----------------
+  - id: pds-6-1
+    title: Swap in the production docs/marketing domains (BLOCKED until domains are bought and sites live)
+    phase: 6
+    default_model: sonnet
+    folder: tasks/pds-6-1/
+    status: superseded  # 2026-10-13: absorbed by go-live Phase 1 (live docs-link check -> go-live Phase 7)
+    complexity: 1hr
+    dependencies: [pds-5-review, pds-6-2]
+    validations: [php-test, check-pot, check-package, plugin-check]
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/release-pipeline.md]
+    lessons: [nested-repo-extraction-inheritance-breaks, flip-avl-row-at-validating-phase-not-closure]
+    deviations: []
+
+  - id: pds-6-2
+    title: Author the wp.org submission + SVN trunk/tags/assets release runbook
+    phase: 6
+    default_model: sonnet
+    folder: tasks/pds-6-2/
+    status: superseded  # 2026-10-13: moves to a future wp.org-submission spec; content salvaged into go-live operations/ (unproven SVN chapter)
+    complexity: 2hr
+    dependencies: [pds-5-review]
+    validations: []
+    advisory_template: generator/markdown-content-authoring.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/release-pipeline.md]
+    lessons: []
+    deviations: []
+
+  - id: pds-6-3
+    title: Human-executed submission and review loop (account, slug, ZIP upload, review emails, first SVN release)
+    phase: 6
+    default_model: opus
+    folder: tasks/pds-6-3/
+    status: superseded  # 2026-10-13: moves to a future wp.org-submission spec
+    complexity: 16hr
+    dependencies: [pds-6-1, pds-6-2]
+    validations: []
+    advisory_template: "human-executed: single type: human step (decisions progress | review-fix-needed | listed | abandon; review-fix-needed inserts sibling tasks pds-6-3a… authored via create-next-tasks); see tasks/pds-6-3/index.yaml"
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/release-pipeline.md]
+    lessons: [conversational-vs-autonomous]
+    deviations: []
+
+  - id: pds-6-4
+    title: Land the inbound [ms-6-2] README wp.org URL swap and regenerate the starter-kit ZIP (nested marketing-site repo)
+    phase: 6
+    default_model: sonnet
+    folder: tasks/pds-6-4/
+    status: superseded  # 2026-10-13: absorbed by go-live Phase 4, retargeted from the wp.org listing to the GitHub release
+    complexity: 1hr
+    dependencies: [pds-6-3]
+    validations: [marketing-build, marketing-test]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [nested-repo-extraction-inheritance-breaks]
+    deviations: []
+
+  - id: pds-6-review
+    title: Phase 6 review — Submission & SVN runbook
+    phase: 6
+    default_model: opus
+    folder: tasks/pds-6-review/
+    status: superseded  # 2026-10-13: not run; Phase 6 has no executed tasks to review
+    complexity: 1hr
+    dependencies: [pds-6-1, pds-6-2, pds-6-3, pds-6-4]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # ---------------- Phase 998: Closure fix ----------------
+  # Created by the pds-review-full review-fix step (Task Creation Path) from finding
+  # H1, maker answer 1 "sure lets fix in this spec" (pds-review-full/handoffs/
+  # human-decision-result-1.md:21): Tailwind's automatic source detection makes the
+  # shipped admin CSS depend on .context/ and nested-repo prose. Task context:
+  # tasks/pds-998-1.md. pds-998-review re-runs the closure re-proof gate set
+  # (pds-review-full appendix G) and the moved browser spot-check; pds-final waits on it.
+  - id: pds-998-1
+    title: "Fix: restrict Tailwind's sources so the shipped admin CSS depends only on release inputs (and widen package:free's release-input snapshot)"
+    phase: 998
+    default_model: opus
+    folder: tasks/pds-998-1/
+    status: passed
+    complexity: 4hr
+    dependencies: [pds-review-full]
+    validations: [type-check, lint, test, build:free, build:premium, php-test, package-free, check-package, plugin-check, browser]
+    advisory_template: generator/node-build-script.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/release-pipeline.md]   # SNAPSTART lists the snapshot paths (create-next-tasks 2026-10-13)
+    lessons: [build-input-set-is-what-the-toolchain-reads, refactors-replace, test-failures-never-out-of-scope, playwright-concurrent-dispatch-shared-docker-race, agent-git-discipline, host-vs-container-path-discipline, verify-framework-specifics-against-installed-source]
+    deviations: []
+
+  - id: pds-998-review
+    title: "Phase 998 review — Tailwind source restriction (pds-998-1), closure re-proof re-run and browser spot-check"
+    phase: 998
+    default_model: opus
+    folder: tasks/pds-998-review/
+    status: passed
+    complexity: 2hr
+    dependencies: [pds-998-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [build-input-set-is-what-the-toolchain-reads, test-failures-never-out-of-scope, playwright-concurrent-dispatch-shared-docker-race, host-vs-container-path-discipline]
+    deviations: []
+
+  # ---------------- Phase 999: Spec closure ----------------
+  - id: pds-review-full
+    title: Full-spec review
+    phase: 999
+    default_model: opus
+    folder: tasks/pds-review-full/
+    status: passed
+    complexity: 2hr
+    # Task creation 2026-10-13: pds-6-review dropped (superseded with Phase 6; spec.md § Supersession of Phase 6)
+    # and pds-2.5-review added (it was missing; recorded at the pds-5-review gate, sign-off 3).
+    dependencies: [pds-1-review, pds-1.5-review, pds-2-review, pds-2.5-review, pds-3-review, pds-4-review, pds-4.5-review, pds-4.5-re-review, pds-4.5-re-review-2, pds-5-review]
+    validations: []
+    advisory_template: review/full-spec-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [test-failures-never-out-of-scope, flip-avl-row-at-validating-phase-not-closure, enumerate-then-reconcile-for-completeness-contracts, spec-trajectory-decisions-in-spec-durable-records, agent-git-discipline, nested-repo-extraction-inheritance-breaks]
+    deviations: []
+
+  - id: pds-final
+    title: Spec completion — remove from active, add to completed
+    phase: 999
+    default_model: sonnet
+    folder: tasks/pds-final/
+    status: passed
+    complexity: 15min
+    dependencies: [pds-review-full, pds-998-review]  # pds-998-review added by pds-review-full review-fix (H1 closure fix)
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []

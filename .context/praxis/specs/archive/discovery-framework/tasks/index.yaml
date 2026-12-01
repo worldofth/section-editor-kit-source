@@ -1,0 +1,576 @@
+spec: discovery-framework
+created: 2026-04-23T00:00:00Z
+current_phase: 999
+next_task: null
+
+meta:
+  total_tasks: 31
+  phases:
+    - phase: 1
+      title: Framework scaffold and registration
+    - phase: 2
+      title: Seed question corpus authoring
+    - phase: 3
+      title: Init route and context scaffold
+    - phase: 4
+      title: Category session skill prototype
+    - phase: 5
+      title: Remaining category skills
+    - phase: 6
+      title: Category retrospective and review-questions routes
+    - phase: 7
+      title: Synthesise-foundation route
+    - phase: 8
+      title: Orchestrator and end-to-end validation
+    - phase: 999
+      title: Full-spec review and completion
+  rules:
+    - Avoid deleting or editing tests without understanding their purpose
+    - Do not mark passes without actually running validation
+    - Update status immediately after completing task
+    - When reality pushes back, explore before correcting
+    - Tasks can be restructured if learning reveals better approach
+  deviation_tracking:
+    expected_per_10_tasks: 3
+    current_count: 3
+    tasks_with_deviations: [disc-2-2, disc-2-4, disc-6-1]
+
+tasks:
+  # Phase 1 — Framework scaffold and registration
+  - id: disc-1-1
+    title: Scaffold .frameworks/discovery/ directories and author routes.md + communication-style reference
+    phase: 1
+    default_model: sonnet
+    folder: tasks/disc-1-1/
+    status: passed
+    complexity: 30min
+    dependencies: []
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [three-layered-portability-discipline]
+    deviations: []
+
+  - id: disc-1-2
+    title: Register discovery framework in .frameworks/README.md
+    phase: 1
+    default_model: sonnet
+    folder: tasks/disc-1-2/
+    status: passed
+    complexity: 15min
+    dependencies: [disc-1-1]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [three-layered-portability-discipline]
+    deviations: []
+
+  - id: disc-1-review
+    title: Phase 1 review
+    phase: 1
+    default_model: sonnet
+    folder: tasks/disc-1-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [disc-1-1, disc-1-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [three-layered-portability-discipline]
+    deviations: []
+
+  # Phase 2 — Seed question corpus authoring
+  - id: disc-2-1
+    title: Research and author seed questions for Category 1 (Identity & Direction)
+    phase: 2
+    default_model: sonnet
+    folder: tasks/disc-2-1/
+    status: passed
+    complexity: 4hr
+    dependencies: [disc-1-review]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [spec-assumption-verification, three-layered-portability-discipline, acceptance-criteria, two-pass-acceptance-audit]
+    deviations: []
+
+  - id: disc-2-2
+    title: Research and author seed questions for Category 2 (Positioning & Differentiation)
+    phase: 2
+    default_model: sonnet
+    folder: tasks/disc-2-2/
+    status: passed
+    complexity: 2hr
+    dependencies: [disc-2-1]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 1
+    last_failure_reason: Generic attribution language in jtbd-statement-draft.md Purpose section + filename convention break; resolved in iteration 2
+    diagrams: []
+    lessons: [spec-assumption-verification, three-layered-portability-discipline, acceptance-criteria, two-pass-acceptance-audit]
+    deviations: [{type: "framework_source_synthesis", description: "three-word-brief uses convergent-practice synthesis (Neumeier/Luntz/Handley) rather than single canonical text. Matthew Luhn and Ze Frank researched via web search; Luhn focuses on narrative storytelling not brand-filter-words, Ze Frank has no citeable written primary source for three-word brand positioning. 5 questions authored (within 4–7 range); multi-source approach documented in framework definition for disc-2-4 human-review gate."}]
+
+  - id: disc-2-3
+    title: Research and author seed questions for Category 3 (Audience & Customer)
+    phase: 2
+    default_model: sonnet
+    folder: tasks/disc-2-3/
+    status: passed
+    complexity: 4hr
+    dependencies: [disc-2-2]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [spec-assumption-verification, three-layered-portability-discipline, acceptance-criteria, two-pass-acceptance-audit]
+    deviations: []
+
+  - id: disc-2-4
+    title: Research and author seed questions for Category 4 (Messaging & Communication) — confirms 12-vs-13 framework count
+    phase: 2
+    default_model: sonnet
+    folder: tasks/disc-2-4/
+    status: passed
+    complexity: 4hr
+    dependencies: [disc-2-3]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [spec-assumption-verification, three-layered-portability-discipline, acceptance-criteria, two-pass-acceptance-audit]
+    deviations: [{type: "framework_count_decision", description: "Framework-Count Recommendation produced: thin primary-source base for three-word-brief-voice confirmed (two sources: Moran/NN/g and Handley/Everybody Writes, with Handley already enlisted in Category 2). Recommendation: Option B (merge into 12 frameworks), advisoriliy queued for disc-2-review human-decision gate. Task authored three-word-brief-voice as distinct; any remediation (merge/retire) belongs to disc-2-review's review-fix phase."}]
+
+  - id: disc-2-review
+    title: Phase 2 review
+    phase: 2
+    default_model: sonnet
+    folder: tasks/disc-2-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [disc-2-1, disc-2-2, disc-2-3, disc-2-4]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [cross-category-schema-parity-via-predecessor-read, spec-assumption-verification, three-layered-portability-discipline, two-pass-acceptance-audit]
+    deviations: []
+
+  # Phase 3 — Init route and context scaffold
+  - id: disc-3-1
+    title: Author .frameworks/discovery/routes/init/SKILL.md with 5-step scaffold pattern
+    phase: 3
+    default_model: opus
+    folder: tasks/disc-3-1/
+    status: passed
+    complexity: 4hr
+    dependencies: [disc-2-review]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [three-layered-portability-discipline, acceptance-criteria, two-pass-acceptance-audit]
+    deviations: []
+
+  - id: disc-3-2
+    title: Validate init route end-to-end against a fresh context tree
+    phase: 3
+    default_model: sonnet
+    folder: tasks/disc-3-2/
+    status: passed
+    complexity: 1hr
+    dependencies: [disc-3-1]
+    validations: []
+    advisory_template: generator/audit.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [out-of-scope-validation]
+    deviations: []
+
+  - id: disc-3-3
+    title: Update discovery routes.md status and description for init
+    phase: 3
+    default_model: sonnet
+    folder: tasks/disc-3-3/
+    status: passed
+    complexity: 15min
+    dependencies: [disc-3-2]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: disc-3-review
+    title: Phase 3 review
+    phase: 3
+    default_model: sonnet
+    folder: tasks/disc-3-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [disc-3-1, disc-3-2, disc-3-3]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # Phase 4 — Category session skill prototype
+  - id: disc-4-1
+    title: Author discovery-identity SKILL.md (first category session skill)
+    phase: 4
+    default_model: opus
+    folder: tasks/disc-4-1/
+    status: passed
+    complexity: 4hr
+    dependencies: [disc-3-review]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [acceptance-criteria, conversational-vs-autonomous, three-layered-portability-discipline]
+    deviations: []
+
+  - id: disc-4-2
+    title: End-to-end session dry-run audit against user's own brand
+    phase: 4
+    default_model: sonnet
+    folder: tasks/disc-4-2/
+    status: passed
+    complexity: 1hr
+    dependencies: [disc-4-1]
+    validations: []
+    advisory_template: generator/audit.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: disc-4-review
+    title: Phase 4 review
+    phase: 4
+    default_model: sonnet
+    folder: tasks/disc-4-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [disc-4-1, disc-4-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [cross-source-schema-parity]
+    deviations: []
+
+  # Phase 5 — Remaining category skills
+  - id: disc-5-1
+    title: Author discovery-positioning SKILL.md
+    phase: 5
+    default_model: sonnet
+    folder: tasks/disc-5-1/
+    status: passed
+    complexity: 1hr
+    dependencies: [disc-4-review]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [acceptance-criteria, two-pass-acceptance-audit, three-layered-portability-discipline, cross-source-schema-parity]
+    deviations: []
+
+  - id: disc-5-2
+    title: Author discovery-audience SKILL.md
+    phase: 5
+    default_model: sonnet
+    folder: tasks/disc-5-2/
+    status: passed
+    complexity: 1hr
+    dependencies: [disc-5-1]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [acceptance-criteria, two-pass-acceptance-audit, three-layered-portability-discipline, cross-source-schema-parity, cross-category-schema-parity-via-predecessor-read]
+    deviations: []
+
+  - id: disc-5-3
+    title: Author discovery-messaging SKILL.md
+    phase: 5
+    default_model: sonnet
+    folder: tasks/disc-5-3/
+    status: passed
+    complexity: 1hr
+    dependencies: [disc-5-2]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [acceptance-criteria, two-pass-acceptance-audit, three-layered-portability-discipline, cross-source-schema-parity, cross-category-schema-parity-via-predecessor-read]
+    deviations: []
+
+  - id: disc-5-4
+    title: Update routes.md to mark four category skills as authored
+    phase: 5
+    default_model: sonnet
+    folder: tasks/disc-5-4/
+    status: passed
+    complexity: 30min
+    dependencies: [disc-5-3]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: disc-5-review
+    title: Phase 5 review
+    phase: 5
+    default_model: sonnet
+    folder: tasks/disc-5-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [disc-5-1, disc-5-2, disc-5-3, disc-5-4]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [cross-source-schema-parity]
+    deviations: []
+
+  # Phase 6 — Category retrospective and review-questions routes
+  - id: disc-6-1
+    title: Author category-retrospective SKILL.md (evolution loop)
+    phase: 6
+    default_model: opus
+    folder: tasks/disc-6-1/
+    status: passed
+    complexity: 4hr
+    dependencies: [disc-5-review]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [acceptance-criteria, two-pass-acceptance-audit, conversational-vs-autonomous]
+    deviations:
+      - session: session-021
+        type: validation_failure
+        description: Generator iteration 1 included nine H2 headings instead of the required eight. The extra H2 (History-Field Mandate) was structurally non-compliant despite being functionally correct. Evaluator's Phase S2 (Structural Verification) detected the deviation. Iteration 2 removed the standalone H2 and folded its per-mutation-type history templates into Element 2's body, restoring canonical eight-section structure. No spec changes required; pattern was a first-of-kind interpretation error.
+
+  - id: disc-6-2
+    title: Author review-questions SKILL.md (deliberate corpus work)
+    phase: 6
+    default_model: sonnet
+    folder: tasks/disc-6-2/
+    status: passed
+    complexity: 2hr
+    dependencies: [disc-6-1]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [acceptance-criteria, two-pass-acceptance-audit, conversational-vs-autonomous]
+    deviations: []
+
+  - id: disc-6-review
+    title: Phase 6 review
+    phase: 6
+    default_model: sonnet
+    folder: tasks/disc-6-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [disc-6-1, disc-6-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [acceptance-criteria, two-pass-acceptance-audit, conversational-vs-autonomous, cross-source-schema-parity]
+    deviations: []
+
+  # Phase 7 — Synthesise-foundation route
+  - id: disc-7-1
+    title: Author synthesise-foundation SKILL.md with regeneration-preservation
+    phase: 7
+    default_model: sonnet
+    folder: tasks/disc-7-1/
+    status: passed
+    complexity: 2hr
+    dependencies: [disc-6-review]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [acceptance-criteria, three-layered-portability-discipline]
+    deviations: []
+
+  - id: disc-7-2
+    title: Update routes.md for evolution-loop and synthesis routes
+    phase: 7
+    default_model: sonnet
+    folder: tasks/disc-7-2/
+    status: passed
+    complexity: 30min
+    dependencies: [disc-7-1]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: disc-7-review
+    title: Phase 7 review
+    phase: 7
+    default_model: sonnet
+    folder: tasks/disc-7-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [disc-7-1, disc-7-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [acceptance-criteria, three-layered-portability-discipline, cross-source-schema-parity]
+    deviations: []
+
+  # Phase 8 — Orchestrator and end-to-end validation
+  - id: disc-8-1
+    title: Author discovery orchestrator SKILL.md (guide not dispatcher)
+    phase: 8
+    default_model: sonnet
+    folder: tasks/disc-8-1/
+    status: passed
+    complexity: 1hr
+    dependencies: [disc-7-review]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 1
+    last_failure_reason:
+    diagrams: []
+    lessons: [acceptance-criteria]
+    deviations: []
+
+  - id: disc-8-2
+    title: End-to-end flow validation and routes.md finalisation
+    phase: 8
+    default_model: sonnet
+    folder: tasks/disc-8-2/
+    status: passed
+    complexity: 30min
+    dependencies: [disc-8-1]
+    validations: []
+    advisory_template: generator/audit.md
+    requires_human_review: true
+    failure_count: 1
+    last_failure_reason:
+    diagrams: []
+    lessons: [out-of-scope-validation, fixture-isolation-for-round-trip-tests]
+    deviations: []
+
+  - id: disc-8-review
+    title: Phase 8 review
+    phase: 8
+    default_model: sonnet
+    folder: tasks/disc-8-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [disc-8-1, disc-8-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [out-of-scope-validation, fixture-isolation-for-round-trip-tests]
+    deviations: []
+
+  # Phase 999 — Final tasks
+  - id: disc-review-full
+    title: Full-spec review
+    phase: 999
+    default_model: opus
+    folder: tasks/disc-review-full/
+    status: passed
+    complexity: 2hr
+    dependencies: [disc-1-review, disc-2-review, disc-3-review, disc-4-review, disc-5-review, disc-6-review, disc-7-review, disc-8-review]
+    validations: []
+    advisory_template: review/full-spec-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: disc-final
+    title: Spec completion — remove from active, add to completed
+    phase: 999
+    default_model: sonnet
+    folder: tasks/disc-final/
+    status: passed
+    complexity: 15min
+    dependencies: [disc-review-full]
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []

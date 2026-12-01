@@ -1,0 +1,34 @@
+label: Call to Action
+handle: cta
+templatePath: blocks.cta-1
+category: content
+icon: megaphone
+fields:
+  - label: CTA Text
+    handle: text
+    type: text
+    description: Primary call-to-action message
+    validation:
+      - type: required
+        message: CTA text is required
+
+  - label: Button Settings
+    handle: button
+    type: children
+    multiple: false
+    description: Configure the action button
+    sections:
+      - label: Button
+        handle: button_config
+        category: content
+        fields:
+          - label: Button Text
+            handle: text
+            type: text
+            validation:
+              - type: required
+                message: Button text is required
+          - label: Button URL
+            handle: url
+            type: text
+            description: Link destination when the button is clicked

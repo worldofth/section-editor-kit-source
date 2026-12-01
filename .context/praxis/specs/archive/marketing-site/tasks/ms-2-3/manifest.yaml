@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapted from general.md in its Mode-B self-contained-astro shape (empty context[] + runtime-read list). Lifts SiteHeader WITHOUT the is:global vertical-rhythm block (ms-2-2 relocated it to global.css); runtime-reads ms-2-2's handoff to confirm."
+    - "Hardening brief layered on the lift: keep the pure-CSS mobile disclosure but add production visible-focus + unmask the reduced-motion collapse; replace the static active-route underline stand-in with server-rendered aria-current='page' computed from Astro.url.pathname (zero JS)."
+    - "Evaluator adapted to the Isolated Sub-Package profile (marketing-type-check + marketing-build) PLUS a browser road-test phase RE-SCOPED to the Astro preview server (npm run build && npm run preview of dist/), NOT the WordPress admin the base template assumes: mobile nav open/close + keyboard, aria-current on current route, reduced-motion captured with `set media reduced-motion` first, absolute screenshot paths."
+    - "Documentation uses standard.md."

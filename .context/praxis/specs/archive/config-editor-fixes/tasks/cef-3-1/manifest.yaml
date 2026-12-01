@@ -1,0 +1,14 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Reframed generator as auditor producing a markdown findings document, not an implementer writing code"
+    - "Embedded out-of-scope-validation verbatim FAIL-and-flag pattern in the generator prompt — audit is strictly no-fix"
+    - "Moved step-by-step audit procedure to generator/audit-procedure.md static context file; prompt focuses on framing and discipline"
+    - "Stripped all mechanical checks from evaluator (validations array is empty); replaced Phase 1 with a scope-containment git-status check"
+    - "Stripped browser-testing phase from evaluator — generator performs the browser save; evaluator does not re-run it"
+    - "Added findings.md structural verification to evaluator Phase 3 (severity categories present, file:line annotations, suspected transformer locations)"
+    - "Updated predecessor references to reflect cef-2-2's dev-harness removal — showcase.yaml now lives only at the theme path"

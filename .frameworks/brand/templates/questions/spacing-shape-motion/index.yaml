@@ -1,0 +1,59 @@
+total_questions: 7
+weight_scale: "1-5 (1=emerging, 2=repeated, 3=established, 4=core, 5=fundamental)"
+
+framework_id: spacing-shape-motion
+framework_category: system
+coverage_lenses:
+  - spacing-scale
+  - shape-radius
+  - motion-easing-and-duration
+
+questions:
+  - id: cluster-vs-layout-scale-values
+    weight: 2
+    lens: spacing-scale
+    status: active
+    summary: "Names the cluster and layout scale steps separately with the base unit, step multipliers, and the rationale for the tier separation"
+    file: cluster-vs-layout-scale-values.md
+
+  - id: spacing-token-naming-and-base-unit
+    weight: 2
+    lens: spacing-scale
+    status: active
+    summary: "Names the base unit value and the token-naming convention for spacing steps, and surfaces where the spacing vocabulary intersects the aaker-visual-bridge density output"
+    file: spacing-token-naming-and-base-unit.md
+
+  - id: radius-scale-from-sharp-to-pill
+    weight: 2
+    lens: shape-radius
+    status: active
+    summary: "Names the border-radius token values from sharp to pill with the visual-register rationale and the component contexts each radius value is intended for"
+    file: radius-scale-from-sharp-to-pill.md
+
+  - id: shape-register-and-aaker-bridge
+    weight: 2
+    lens: shape-radius
+    status: active
+    summary: "Connects the chosen radius scale to the Aaker-dimension-to-shape translation from aaker-visual-bridge and names which part of the scale expresses the primary dimension"
+    file: shape-register-and-aaker-bridge.md
+
+  - id: easing-curves-and-cubic-bezier-values
+    weight: 2
+    lens: motion-easing-and-duration
+    status: active
+    summary: "Names the easing curve names and cubic-bezier values for micro-interactions, transitions, and entrances/exits"
+    file: easing-curves-and-cubic-bezier-values.md
+
+  - id: duration-scale-by-motion-type
+    weight: 2
+    lens: motion-easing-and-duration
+    status: active
+    summary: "Names the duration values keyed to motion distance and element size, covering micro-interactions through entrances and exits"
+    file: duration-scale-by-motion-type.md
+
+  - id: motion-register-sensorial-coherence-check
+    weight: 2
+    lens: motion-easing-and-duration
+    status: active
+    summary: "Cross-checks the motion vocabulary against sensorial-coherence's motion-register and names where the ease curves and durations confirm or deviate from the qualitative motion principle"
+    file: motion-register-sensorial-coherence-check.md

@@ -1,0 +1,29 @@
+entries:
+  - step: generator
+    file: generator-result-1.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-05-25T15:50:00Z
+  - step: evaluator
+    file: evaluator-result-1.md
+    iteration: 1
+    status: complete
+    verdict: iterate
+    timestamp: 2026-05-25T16:05:00Z
+    next_step: generator
+  - step: generator
+    file: generator-result-2.md
+    iteration: 2
+    status: complete
+    timestamp: 2026-05-25T16:20:00Z
+  - step: evaluator
+    file: evaluator-result-2.md
+    iteration: 2
+    status: complete
+    verdict: pass
+    timestamp: 2026-05-25T16:35:00Z
+  - step: documentation
+    file: documentation-result-1.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-05-25T16:50:00Z

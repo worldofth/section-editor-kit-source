@@ -1,0 +1,594 @@
+spec: brand-creation-framework
+created: 2026-06-05T00:00:00Z
+current_phase: 999
+next_task: null
+
+meta:
+  total_tasks: 26
+  phases:
+    - phase: 1
+      title: Bootstrap infrastructure
+    - phase: 2
+      title: Verbal frameworks + question corpus
+    - phase: 3
+      title: Visual frameworks + question corpus
+    - phase: 4
+      title: System frameworks + question corpus
+    - phase: 5
+      title: Workshop machinery (orchestrator + runner + retrospective + review-questions)
+    - phase: 6
+      title: Synthesis + ad-hoc routes (synthesise-system + check + foundation-impact)
+    - phase: 7
+      title: Behavioural validation
+    - phase: 999
+      title: Spec closure (full-spec review + admin)
+  rules:
+    - Avoid deleting or editing tests without understanding their purpose
+    - Do not mark passes without actually running validation
+    - Update status immediately after completing task
+    - When reality pushes back, explore before correcting
+    - Tasks can be restructured if learning reveals better approach
+    - No category-conditional branching in the shared brand-framework runner (rg "if category" / "category ==" / "switch.*category" must return 0)
+    - Cross-source schema parity audit at authoring time between init session-template (bcf-1-3) and runner session-artefact schema (bcf-5-2)
+    - Pre-init refusal on missing discovery foundation.md is the first check every route performs
+  deviation_tracking:
+    expected_per_10_tasks: 3
+    current_count: 1
+    tasks_with_deviations:
+      - bcf-6-1
+      - bcf-7-1
+
+tasks:
+  # =========================================================================
+  # Phase 1 — Bootstrap infrastructure
+  # =========================================================================
+  - id: bcf-1-1
+    title: Author dispatch SKILL + routes catalogue + README + communication-style
+    phase: 1
+    folder: tasks/bcf-1-1/
+    status: passed
+    complexity: 30min
+    default_model: sonnet
+    dependencies: []
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons:
+      - conversational-vs-autonomous
+      - deterministic-dispatch-vs-dynamic-execution
+    deviations: []
+
+  - id: bcf-1-2
+    title: Author 3 category template files (verbal/visual/system)
+    phase: 1
+    folder: tasks/bcf-1-2/
+    status: passed
+    complexity: 30min
+    default_model: sonnet
+    dependencies:
+      - bcf-1-1
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: bcf-1-3
+    title: Author init route SKILL (scaffold + 3 copy operations + pre-init refusal on foundation)
+    phase: 1
+    folder: tasks/bcf-1-3/
+    status: passed
+    complexity: 2hr
+    default_model: opus
+    dependencies:
+      - bcf-1-2
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons:
+      - conversational-vs-autonomous
+      - cross-source-schema-parity
+    deviations: []
+
+  - id: bcf-1-review
+    title: Phase 1 review — bootstrap infrastructure
+    phase: 1
+    folder: tasks/bcf-1-review/
+    status: passed
+    complexity: 1hr
+    default_model: opus
+    dependencies:
+      - bcf-1-1
+      - bcf-1-2
+      - bcf-1-3
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # =========================================================================
+  # Phase 2 — Verbal frameworks + question corpus
+  # =========================================================================
+  - id: bcf-2-1
+    title: Author 9 Verbal framework definition files
+    phase: 2
+    folder: tasks/bcf-2-1/
+    status: passed
+    complexity: 2hr
+    default_model: opus
+    dependencies:
+      - bcf-1-review
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: bcf-2-2
+    title: Author 9 Verbal question corpora (index.yaml + per-question detail files)
+    phase: 2
+    folder: tasks/bcf-2-2/
+    status: passed
+    complexity: 4hr
+    default_model: opus
+    dependencies:
+      - bcf-2-1
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons:
+      - cross-source-schema-parity
+    deviations: []
+
+  - id: bcf-2-review
+    title: Phase 2 review — Verbal frameworks + corpus
+    phase: 2
+    folder: tasks/bcf-2-review/
+    status: passed
+    complexity: 1hr
+    default_model: opus
+    dependencies:
+      - bcf-2-1
+      - bcf-2-2
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # =========================================================================
+  # Phase 3 — Visual frameworks + question corpus
+  # =========================================================================
+  - id: bcf-3-1
+    title: Author 9 Visual framework definition files
+    phase: 3
+    folder: tasks/bcf-3-1/
+    status: passed
+    complexity: 2hr
+    default_model: opus
+    dependencies:
+      - bcf-2-review
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: bcf-3-2
+    title: Author 9 Visual question corpora (index.yaml + per-question detail files)
+    phase: 3
+    folder: tasks/bcf-3-2/
+    status: passed
+    complexity: 4hr
+    default_model: opus
+    dependencies:
+      - bcf-3-1
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons:
+      - cross-source-schema-parity
+    deviations: []
+
+  - id: bcf-3-review
+    title: Phase 3 review — Visual frameworks + corpus
+    phase: 3
+    folder: tasks/bcf-3-review/
+    status: passed
+    complexity: 1hr
+    default_model: opus
+    dependencies:
+      - bcf-3-1
+      - bcf-3-2
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons:
+      - cross-source-schema-parity
+    deviations: []
+
+  # =========================================================================
+  # Phase 4 — System frameworks + question corpus
+  # =========================================================================
+  - id: bcf-4-1
+    title: Author 6 System framework definition files
+    phase: 4
+    folder: tasks/bcf-4-1/
+    status: passed
+    complexity: 1hr
+    default_model: opus
+    dependencies:
+      - bcf-3-review
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: bcf-4-2
+    title: Author 6 System question corpora (index.yaml + per-question detail files)
+    phase: 4
+    folder: tasks/bcf-4-2/
+    status: passed
+    complexity: 2hr
+    default_model: opus
+    dependencies:
+      - bcf-4-1
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons:
+      - cross-source-schema-parity
+    deviations: []
+
+  - id: bcf-4-review
+    title: Phase 4 review — System frameworks + corpus
+    phase: 4
+    folder: tasks/bcf-4-review/
+    status: passed
+    complexity: 1hr
+    default_model: opus
+    dependencies:
+      - bcf-4-1
+      - bcf-4-2
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons:
+      - cross-source-schema-parity
+    deviations: []
+
+  # =========================================================================
+  # Phase 5 — Workshop machinery
+  # =========================================================================
+  - id: bcf-5-1
+    title: Author brand state-aware orchestrator SKILL
+    phase: 5
+    folder: tasks/bcf-5-1/
+    status: passed
+    complexity: 2hr
+    default_model: opus
+    dependencies:
+      - bcf-4-review
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons:
+      - conversational-vs-autonomous
+    deviations: []
+
+  - id: bcf-5-2
+    title: Author shared brand-framework per-framework runner SKILL (with Logic-Treatment tagging + provenance citations + visual artefact authoring)
+    phase: 5
+    folder: tasks/bcf-5-2/
+    status: passed
+    complexity: 4hr
+    default_model: opus
+    dependencies:
+      - bcf-5-1
+    validations: []
+    advisory_template: generator/session-skill.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons:
+      - conversational-vs-autonomous
+      - conversational-skill-validation-discipline
+      - cross-source-schema-parity
+    deviations: []
+
+  - id: bcf-5-3
+    title: Author category-retrospective SKILL
+    phase: 5
+    folder: tasks/bcf-5-3/
+    status: passed
+    complexity: 2hr
+    default_model: opus
+    dependencies:
+      - bcf-5-2
+    validations: []
+    advisory_template: generator/session-skill.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons:
+      - conversational-vs-autonomous
+      - cross-source-schema-parity
+    deviations: []
+
+  - id: bcf-5-4
+    title: Author review-questions SKILL
+    phase: 5
+    folder: tasks/bcf-5-4/
+    status: passed
+    complexity: 1hr
+    default_model: opus
+    dependencies:
+      - bcf-5-3
+    validations: []
+    advisory_template: generator/session-skill.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons:
+      - conversational-vs-autonomous
+    deviations: []
+
+  - id: bcf-5-review
+    title: Phase 5 review — workshop machinery
+    phase: 5
+    folder: tasks/bcf-5-review/
+    status: passed
+    complexity: 1hr
+    default_model: opus
+    dependencies:
+      - bcf-5-1
+      - bcf-5-2
+      - bcf-5-3
+      - bcf-5-4
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # =========================================================================
+  # Phase 6 — Synthesis + ad-hoc routes
+  # =========================================================================
+  - id: bcf-6-1
+    title: Author synthesise-system SKILL with multi-file bundle output (DESIGN.html/md + tokens.json + voice.yaml + rules.json + prompts/ + llms.txt)
+    phase: 6
+    folder: tasks/bcf-6-1/
+    status: passed
+    complexity: 4hr
+    default_model: opus
+    dependencies:
+      - bcf-5-review
+    validations: []
+    advisory_template: generator/session-skill.md
+    requires_human_review: false
+    failure_count: 1
+    last_failure_reason: ""
+    diagrams: []
+    lessons:
+      - cross-source-schema-parity
+      - conversational-skill-validation-discipline
+    deviations:
+      - description: "HTML rendering shape decisions — inline swatches vs SVG, type-sample layout, diagram embedding"
+        pre_approved: true
+        budget_counted: false
+        rationale: "Plan named index.html as 'rendered visual-rich' but did not specify rendering shape. Generator's choices are authoring-latitude; not a runtime divergence."
+      - description: "Per-content-type prompts/{content-type}.md structure — example count, system-prompt verbosity, anti-example framing"
+        pre_approved: true
+        budget_counted: false
+        rationale: "Plan named six content types but did not specify per-prompt structure. Authoring-latitude."
+      - description: "llms.txt section ordering and token-budget targets"
+        pre_approved: true
+        budget_counted: false
+        rationale: "llms.txt convention is emerging; plan named the convention but did not specify section ordering. Authoring-latitude."
+
+  - id: bcf-6-2
+    title: Author check ad-hoc route SKILL (idea-vs-brand conversational test)
+    phase: 6
+    folder: tasks/bcf-6-2/
+    status: passed
+    complexity: 1hr
+    default_model: opus
+    dependencies:
+      - bcf-6-1
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons:
+      - conversational-vs-autonomous
+    deviations: []
+
+  - id: bcf-6-3
+    title: Author foundation-impact route SKILL (on-demand discovery-change analysis with cited-section comparison)
+    phase: 6
+    folder: tasks/bcf-6-3/
+    status: passed
+    complexity: 2hr
+    default_model: opus
+    dependencies:
+      - bcf-6-2
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons:
+      - cross-source-schema-parity
+    deviations: []
+
+  - id: bcf-6-review
+    title: Phase 6 review — synthesis + ad-hoc routes
+    phase: 6
+    folder: tasks/bcf-6-review/
+    status: passed
+    complexity: 1hr
+    default_model: opus
+    dependencies:
+      - bcf-6-1
+      - bcf-6-2
+      - bcf-6-3
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # =========================================================================
+  # Phase 7 — Behavioural validation
+  # =========================================================================
+  - id: bcf-7-1
+    title: Three-scenario main-thread behavioural validation (fresh subject + populated subject + synthesis output)
+    phase: 7
+    folder: tasks/bcf-7-1/
+    status: passed
+    complexity: 4hr
+    default_model: opus
+    dependencies:
+      - bcf-6-review
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons:
+      - conversational-skill-validation-discipline
+      - test-failures-never-out-of-scope
+    deviations:
+      - description: "brand-state-authored-by-simulation — all workshop input simulated rather than real user authorship"
+        pre_approved: true
+        budget_counted: false
+        rationale: "Behavioural validation is the deliverable; the wp-component-editor brand state authored here is test-grade and should not be treated as considered brand work in downstream consumption."
+      - description: "scenario-2-setup-via-direct-runner-dispatch — init idempotence refusal blocked subject-creation when .context/brand/ existed from Scenario 1; setup adapted via brand-framework runner first dispatch"
+        pre_approved: true
+        budget_counted: false
+        rationale: "Pre-approved in predecessor-output.md briefing; runner creates subject directory on first artefact write when init cannot scaffold."
+      - description: "scenario-3-system-synthesis-minimal-stub — System category had zero real workshop artefacts; authored minimal syntheses/system.md explicitly flagging gap"
+        pre_approved: false
+        budget_counted: true
+        rationale: "System category not exercised through real workshops in Phase 7 (only Verbal + Visual ran substantively). Running six System framework workshops to populate system synthesis exceeded scenario scope. Solution: minimal-stub with gap marker. Bundle has thin-but-honest System coverage."
+
+  - id: bcf-7-review
+    title: Phase 7 review — behavioural validation outcomes
+    phase: 7
+    folder: tasks/bcf-7-review/
+    status: passed
+    complexity: 1hr
+    default_model: opus
+    dependencies:
+      - bcf-7-1
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons:
+      - conversational-skill-validation-discipline
+    deviations: []
+
+  # =========================================================================
+  # Phase 999 — Spec closure
+  # =========================================================================
+  - id: bcf-review-full
+    title: Full-spec review
+    phase: 999
+    folder: tasks/bcf-review-full/
+    status: passed
+    complexity: 2hr
+    default_model: opus
+    dependencies:
+      - bcf-1-review
+      - bcf-2-review
+      - bcf-3-review
+      - bcf-4-review
+      - bcf-5-review
+      - bcf-6-review
+      - bcf-7-review
+    validations: []
+    advisory_template: review/full-spec-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: bcf-final
+    title: Spec completion — remove from active, add to completed
+    phase: 999
+    folder: tasks/bcf-final/
+    status: passed
+    complexity: 15min
+    default_model: sonnet
+    dependencies:
+      - bcf-review-full
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []

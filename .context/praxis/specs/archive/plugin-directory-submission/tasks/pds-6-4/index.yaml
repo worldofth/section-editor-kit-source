@@ -1,0 +1,45 @@
+task_id: pds-6-4
+title: "Land the inbound [ms-6-2] README wp.org URL swap and regenerate the starter-kit ZIP (nested marketing-site repo)"
+phase: 6
+
+# Standard pipeline. The edit and the regenerated ZIP live in the NESTED
+# marketing-site repo: the orchestrator commits them there
+# (git -C marketing-site …) with the documentation step's marketing-site
+# message, and commits the monorepo bookkeeping separately. The listing URL
+# comes only from pds-6-3's `listed` submission-result. A generator result
+# starting `blocked: pds-6-3 not listed` means pds-6-3 has not passed: stop
+# and show it to the human (not counted).
+
+pipeline:
+  - step: generator
+    optional: false
+    model: sonnet
+    prompt: generator/prompt.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    optional: false
+    model: sonnet
+    prompt: evaluator/prompt.md
+    context: []
+    dynamic:
+      handoffs: from:generator
+    handoff: handoffs/evaluator-result.md
+
+  - step: documentation
+    optional: false
+    model: sonnet   # register work across two specs' registers; two-repo commit messages
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

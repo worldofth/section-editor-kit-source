@@ -1,0 +1,10 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/config-file-edit.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapts config-file-edit.md: the prompt inlines literal old/new shapes for the five free.yaml group flips and the one feature-flags.d.ts declaration addition; static context declined (canonical project files read at runtime per the general.md surgical-edit convention)."
+    - "Evaluator adapts evaluator/prompt.md for a TypeScript/YAML config task: runs only build:free, type-check, lint (php-test/browser/test stripped). Adds the 'npm run build rebuilds premium only -> must run build:free' precondition and the free-build tree-shaking sanity check (freed field chunks now present)."
+    - "Documentation uses standard.md (deterministic literal edits, no design latitude)."

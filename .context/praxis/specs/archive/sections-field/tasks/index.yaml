@@ -1,0 +1,684 @@
+spec: sections-field
+created: 2026-03-11T12:00:00Z
+current_phase: 12
+
+meta:
+  total_tasks: 43
+  phases:
+    - phase: 1
+      title: Types & Config
+    - phase: 2
+      title: Data Layer Inversion
+    - phase: 3
+      title: State Management
+    - phase: 4
+      title: Sections Field Type
+    - phase: 5
+      title: Editor Shell & Top-Level Rendering
+    - phase: 6
+      title: Validation & showWhen
+    - phase: 7
+      title: Live Preview
+    - phase: 8
+      title: WordPress PHP
+    - phase: 9
+      title: Dev Harness & Config Migration
+    - phase: 10
+      title: WordPress Integration Testing & Bug Fixes
+    - phase: 11
+      title: PHP Simplification & Front-End Rendering Fix
+    - phase: 12
+      title: Live Preview Nested Path Fix
+  rules:
+    - Avoid deleting or editing tests without understanding their purpose
+    - Do not mark passes without actually running validation
+    - Update status immediately after completing task
+    - When reality pushes back, explore before correcting
+    - Tasks can be restructured if learning reveals better approach
+    - Refactors replace old code — do not keep dual paths unless spec explicitly requires coexistence
+    - Fix all validation errors you encounter, not just ones from the current task
+  deviation_tracking:
+    expected_per_10_tasks: 3
+    current_count: 16
+    tasks_with_deviations: [sf-1-1, sf-2-3, sf-3-2, sf-4-2, sf-5-3, sf-5-4, sf-7-1, sf-7-2, sf-8-2, sf-8-3, sf-9-2, sf-9-4, sf-10-2, sf-11-1, sf-12-3, sf-12-6]
+
+tasks:
+  # Phase 1: Types & Config
+  - id: sf-1-1
+    title: Add sections field type to the type system
+    phase: 1
+    status: passed
+    complexity: 1hr
+    dependencies: []
+    validations: [type-check, test]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations:
+      - session: session-001
+        type: implementation_approach
+        description: Added fields property alongside existing sections property instead of replacing it, to avoid cascading changes across 20+ consumer files. Replacement deferred to later phases.
+
+  - id: sf-1-2
+    title: Config loading validation — reject sections inside children
+    phase: 1
+    status: passed
+    complexity: 30min
+    dependencies: [sf-1-1]
+    validations: [type-check, test]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  - id: sf-1-3
+    title: Update config lookup functions for fields-based root
+    phase: 1
+    status: passed
+    complexity: 1hr
+    dependencies: [sf-1-1]
+    validations: [type-check, test]
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  # Phase 2: Data Layer Inversion
+  - id: sf-2-1
+    title: Create top-level reconcileValues function
+    phase: 2
+    status: passed
+    complexity: 2hr
+    dependencies: [sf-1-3]
+    validations: [type-check, test]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/reconciliation-flow.md]
+    deviations: []
+
+  - id: sf-2-2
+    title: Update path navigation for new root shape
+    phase: 2
+    status: passed
+    complexity: 2hr
+    dependencies: [sf-2-1]
+    validations: [type-check, test]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/crud-operations.md]
+    deviations: []
+
+  - id: sf-2-3
+    title: Update CRUD function signatures for values record root
+    phase: 2
+    status: passed
+    complexity: 2hr
+    dependencies: [sf-2-2]
+    validations: [type-check, test]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/crud-operations.md]
+    deviations:
+      - session: session-006
+        type: implementation_approach
+        description: Consumer updates done via temporary wrap/unwrap bridge pattern instead of deferring to sf-2-4, as all consumers needed updating for type-check validation to pass.
+
+  - id: sf-2-4
+    title: Migrate sectionsDataLayer tests to new root shape
+    phase: 2
+    status: passed
+    complexity: 4hr
+    dependencies: [sf-2-3]
+    validations: [test]
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  # Phase 3: State Management
+  - id: sf-3-1
+    title: EditorStateContext root state change to values record
+    phase: 3
+    status: passed
+    complexity: 2hr
+    dependencies: [sf-2-4]
+    validations: [type-check, test]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  - id: sf-3-2
+    title: HistoryContext adaptations for new patch structure
+    phase: 3
+    status: passed
+    complexity: 2hr
+    dependencies: [sf-3-1]
+    validations: [type-check, test]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations:
+      - session: session-009
+        type: implementation_approach
+        description: Used serialized path strings ("handle.index") instead of Path[] objects for affectedPaths in history entries, for simpler deduplication and aggregation.
+
+  - id: sf-3-3
+    title: HiddenInput and DevApp state sync updates
+    phase: 3
+    status: passed
+    complexity: 30min
+    dependencies: [sf-3-1]
+    validations: [type-check, test]
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  # Phase 4: Sections Field Type
+  - id: sf-4-1
+    title: Create SectionsField component
+    phase: 4
+    status: passed
+    complexity: 4hr
+    dependencies: [sf-3-2, sf-3-3]
+    validations: [type-check, test]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  - id: sf-4-2
+    title: Register SectionsField in the field component system
+    phase: 4
+    status: passed
+    complexity: 30min
+    dependencies: [sf-4-1]
+    validations: [type-check, test]
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations:
+      - session: session-012
+        type: implementation_approach
+        description: Used special-case dispatch block instead of EAGER_FIELD_COMPONENTS map entry because SectionsField has SectionsFieldProps (Section[] value) rather than TextFieldProps, consistent with children and tabs dispatch pattern.
+
+  # Phase 5: Editor Shell & Top-Level Rendering
+  - id: sf-5-1
+    title: Replace RootComponentList with top-level field rendering
+    phase: 5
+    status: passed
+    complexity: 2hr
+    dependencies: [sf-4-2]
+    validations: [type-check, test]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/overall-architecture.md, architecture/recursive-nesting.md]
+    deviations: []
+
+  - id: sf-5-2
+    title: Update App provider props and entry points
+    phase: 5
+    status: passed
+    complexity: 1hr
+    dependencies: [sf-5-1]
+    validations: [type-check, build]
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/overall-architecture.md]
+    deviations: []
+
+  - id: sf-5-3
+    title: Remove sections from PageTypeConfig and make fields required
+    phase: 5
+    status: passed
+    complexity: 2hr
+    dependencies: [sf-5-2]
+    validations: [type-check, test]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations:
+      - session: session-015
+        type: implementation_approach
+        description: Used allSectionConfigs useMemo extraction from config.fields in EditorStateContext.addSection instead of getSectionConfig point lookup, because addSectionWithPatches needs the full section configs tree for nested path navigation.
+      - session: session-015
+        type: implementation_approach
+        description: Added configOf() test helper to testUtils.ts to reduce boilerplate across 30+ test files migrated from sections to fields.
+
+  - id: sf-5-4
+    title: Remove legacy single-Section detection from sectionsDataLayer
+    phase: 5
+    status: passed
+    complexity: 30min
+    dependencies: [sf-5-2]
+    validations: [type-check, test]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations:
+      - session: session-016
+        type: technical_constraint
+        description: Removing Location D in navigateToPath required simplifying the CurrentType union from Section[] | Record<string, Field> | Section to Section[] | Record<string, Field>, as the bare Section type was only reachable via the legacy branch.
+
+  # Phase 6: Validation & showWhen
+  - id: sf-6-1
+    title: Update validation for new root shape
+    phase: 6
+    status: passed
+    complexity: 1hr
+    dependencies: [sf-5-3]
+    validations: [type-check, test]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [architecture/validation-flow.md]
+    deviations: []
+
+  - id: sf-6-2
+    title: Update useFieldVisibility for top-level showWhen
+    phase: 6
+    status: passed
+    complexity: 30min
+    dependencies: [sf-6-1]
+    validations: [type-check, test]
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  # Phase 7: Live Preview
+  - id: sf-7-1
+    title: Add __FEATURE_LIVE_PREVIEW__ feature flag
+    phase: 7
+    status: passed
+    complexity: 1hr
+    dependencies: [sf-6-2]
+    validations: [type-check, build]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations:
+      - session: session-019
+        type: implementation_approach
+        description: Added preview:true to PageTypeConfig in loadDevConfigs() instead of dev config YAML file, because preview is a page-level setting and YAML files parse as SectionConfig which does not include a preview property.
+
+  - id: sf-7-2
+    title: Update preview dirty tracking for multiple sections fields
+    phase: 7
+    status: passed
+    complexity: 2hr
+    dependencies: [sf-7-1]
+    validations: [type-check, test]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [preview/live-update-cycle.md]
+    deviations:
+      - session: session-020
+        type: implementation_approach
+        description: Hook implementation already supported multiple sections fields from sf-3-2 and Phase 3 review. Work focused on adding 4 multi-field test cases rather than production code changes.
+
+  - id: sf-7-3
+    title: Implement triggersPreviewRefresh handling
+    phase: 7
+    status: passed
+    complexity: 1hr
+    dependencies: [sf-7-2]
+    validations: [type-check, test]
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [preview/live-update-cycle.md]
+    deviations: []
+
+  # Phase 8: WordPress PHP
+  - id: sf-8-1
+    title: Update ConfigLoader for new YAML structure
+    phase: 8
+    status: passed
+    complexity: 1hr
+    dependencies: [sf-7-3]
+    validations: [type-check]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  - id: sf-8-2
+    title: Update PostMeta and MetaBox for new data format
+    phase: 8
+    status: passed
+    complexity: 1hr
+    dependencies: [sf-8-1]
+    validations: [type-check]
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations:
+      - session: session-023
+        type: implementation_approach
+        description: Also updated SectionRenderer.php meta key from _cf_sections to _wce_data, beyond the original PostMeta/MetaBox scope, to avoid a broken intermediate state where writes and reads use different meta keys.
+
+  - id: sf-8-3
+    title: Update SectionRenderer and PreviewController for new data structure
+    phase: 8
+    status: passed
+    complexity: 2hr
+    dependencies: [sf-8-2]
+    validations: [type-check]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations:
+      - session: session-024
+        type: implementation_approach
+        description: Used duck-typing isSectionArray() to identify section fields by checking for handle property, instead of making SectionRenderer config-aware. Mirrors the JS-side approach and avoids config dependency injection.
+
+  # Phase 9: Dev Harness & Config Migration
+  - id: sf-9-1
+    title: Update dev harness YAML configs, loadConfigs, and sample data
+    phase: 9
+    status: passed
+    complexity: 2hr
+    dependencies: [sf-5-3]
+    validations: [type-check, lint]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  - id: sf-9-2
+    title: Update WordPress theme YAML configs
+    phase: 9
+    status: passed
+    complexity: 15min
+    dependencies: [sf-8-3]
+    validations: [lint]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations:
+      - session: session-026
+        type: implementation_approach
+        description: Config was already migrated to fields-based format during Phase 8 PHP work. No changes required.
+
+  - id: sf-9-3
+    title: Regenerate JSON schemas and validate all configs
+    phase: 9
+    status: passed
+    complexity: 30min
+    dependencies: [sf-9-1, sf-9-2]
+    validations: [type-check, lint, build]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  - id: sf-9-4
+    title: Migrate remaining test files to new root shape
+    phase: 9
+    status: passed
+    complexity: 4hr
+    dependencies: [sf-5-3]
+    validations: [test]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations:
+      - session: session-027
+        type: implementation_approach
+        description: No migration needed - all test files were already migrated during Phase 5 (sf-5-3) when test utilities valuesOf(), sectionsOf(), and configOf() were introduced.
+
+  - id: sf-9-5
+    title: Browser testing — full editing flow
+    phase: 9
+    status: passed
+    complexity: 1hr
+    dependencies: [sf-9-3, sf-9-4]
+    validations: [browser]
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  # Phase 10: WordPress Integration Testing & Bug Fixes
+  # These bugs were found when testing tabs-at-root with sections inside tabs
+  # in the actual WordPress environment. The theme config (main.yaml) uses:
+  #   page_tabs > content_tab > sections field
+  #   page_tabs > settings_tab > bg_color select field
+
+  - id: sf-10-1
+    title: Fix extractSectionConfigs to recurse into tabs fields
+    phase: 10
+    status: passed
+    complexity: 30min
+    dependencies: []
+    validations: [type-check, test]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  - id: sf-10-2
+    title: Fix findSectionConfigByPath and addSectionRecipe for root-level tabs
+    phase: 10
+    status: passed
+    complexity: 2hr
+    dependencies: []
+    validations: [type-check, test]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations:
+      - session: session-031
+        type: implementation_approach
+        description: Rewrote findSectionConfigByPath to navigate field configs independently instead of importing getSectionConfigAtPath from ConfigContext, to avoid coupling the pure data layer to the React context module. Changed public API from SectionConfig[] to SectionConfigField[].
+
+  - id: sf-10-3
+    title: WordPress browser testing — sections CRUD inside tabs
+    phase: 10
+    status: passed
+    complexity: 1hr
+    dependencies: [sf-10-1, sf-10-2]
+    validations: [browser]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  - id: sf-10-4
+    title: WordPress browser testing — bg_color live preview full reload
+    phase: 10
+    status: passed
+    complexity: 30min
+    dependencies: [sf-10-3]
+    validations: [browser]
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  # Phase 11: PHP Simplification & Front-End Rendering Fix
+  # The SectionRenderer used duck-typing to auto-extract sections from the data
+  # record. This doesn't work with tabs-at-root and is unnecessarily complex.
+  # Templates should navigate the data structure manually — the developer wrote
+  # the config and knows the shape. The spec explicitly states "no backwards
+  # compatibility" but legacy shims were added throughout the spec.
+
+  - id: sf-11-1
+    title: Replace SectionRenderer extraction methods with getData()
+    phase: 11
+    status: passed
+    complexity: 1hr
+    dependencies: []
+    validations: [type-check]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations:
+      - session: session-034
+        type: implementation_approach
+        description: PreviewControllerTest also required updates (not listed in task brief) because its TestablePreviewController stub called the removed getSections() method. Legacy format test was also removed.
+
+  - id: sf-11-2
+    title: Update Blade templates for manual data navigation
+    phase: 11
+    status: passed
+    complexity: 1hr
+    dependencies: [sf-11-1]
+    validations: [build]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  - id: sf-11-3
+    title: Audit and remove backward compatibility code from spec
+    phase: 11
+    status: passed
+    complexity: 2hr
+    dependencies: [sf-11-2]
+    validations: [type-check, test]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  - id: sf-11-4
+    title: Browser test — front-end rendering and live preview with tabs
+    phase: 11
+    status: passed
+    complexity: 1hr
+    dependencies: [sf-11-3]
+    validations: [browser]
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  # Phase 12: Live Preview Nested Path Fix
+  # The live preview's dirty tracking, section discovery, and
+  # triggersPreviewRefresh detection all assumed sections live at
+  # the top level of the values record. With tabs-at-root, sections
+  # are nested inside compound values (page_tabs > content_tab > content)
+  # and all three systems fail silently — producing empty fragment
+  # updates, missing full-reload triggers, and a stuck loading pulse.
+
+  - id: sf-12-1
+    title: Fix affectedPaths to identify sections field handle within nested paths
+    phase: 12
+    status: passed
+    complexity: 2hr
+    dependencies: []
+    validations: [type-check, test]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  - id: sf-12-2
+    title: Fix usePreview section discovery to recurse into compound values
+    phase: 12
+    status: passed
+    complexity: 2hr
+    dependencies: [sf-12-1]
+    validations: [type-check, test]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  - id: sf-12-3
+    title: Fix refreshFieldHandles to find nested triggersPreviewRefresh fields
+    phase: 12
+    status: passed
+    complexity: 1hr
+    dependencies: [sf-12-1]
+    validations: [type-check, test]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations:
+      - session: session-041
+        type: implementation_approach
+        description: Brief assumed dirty map key would be the leaf field handle (e.g. 'bg_color'), but buildAffectedPath returns the root-level handle ('page_tabs') for non-section paths. Implementation correctly collects root-level ancestor handles into refreshFieldHandles instead of leaf handles.
+
+  - id: sf-12-4
+    title: Fix PreviewPanel full-page reload to send values record
+    phase: 12
+    status: passed
+    complexity: 30min
+    dependencies: []
+    validations: [type-check, test]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  - id: sf-12-5
+    title: Fix loading pulse that never stops after preview update
+    phase: 12
+    status: passed
+    complexity: 1hr
+    dependencies: [sf-12-2, sf-12-3, sf-12-4]
+    validations: [type-check, test, browser]
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  - id: sf-12-6
+    title: Browser test — live preview with tabs (fragments + full reload)
+    phase: 12
+    status: passed
+    complexity: 1hr
+    dependencies: [sf-12-5]
+    validations: [browser]
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations:
+      - session: session-043
+        type: technical_constraint
+        description: Browser test uncovered ES module caching bug — document.write() does not re-execute previously-loaded module scripts, breaking the postMessage channel after full reload. Required code fix (cache-busted script injection + idempotent initPreview) in addition to the planned browser test.

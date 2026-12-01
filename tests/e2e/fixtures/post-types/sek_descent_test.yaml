@@ -1,0 +1,15 @@
+preview: false
+fields:
+  - label: Page Tabs
+    handle: page_tabs
+    type: tabs
+    fields:
+      - label: Content Tab
+        handle: content_tab
+        type: tab
+        fields:
+          - label: Content
+            handle: content
+            type: sections
+            sections:
+              - migrations-descent-section

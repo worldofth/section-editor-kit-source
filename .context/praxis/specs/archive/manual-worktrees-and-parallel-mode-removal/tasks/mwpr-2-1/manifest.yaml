@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/refactor.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Adapted refactor.md with shell-script-specific reshape guidance; the existing nine worktree scripts in .frameworks/praxis/scripts/ are being replaced (six moved + reshaped, three deleted entirely) with a smaller cleaner set under ./scripts/worktrees/."
+    - "Three static context files placed in generator/: predecessor-output.md (Phase 1 outcomes + template-catalogue updates), docker-layout-reality.md (current per-site container names, env keys, nginx mount paths, Traefik wildcard scope), and script-reshape-map.md (per-script reshape spec with old→new paths, deletion authorisation contract, and composite shapes)."
+    - "Evaluator adapted from prompt.md: kept Phase 1 mechanical checks (type-check, lint, test, build), kept the Deletion-Completeness Check (this is a deletion-driven refactor), stripped Phase 2 browser entirely (browser not in validations), and replaced Phase 3's React/PHP-flavoured qualitative dimensions with shell-script-specific dimensions (set -euo pipefail, rg vs grep alias, [script-name] log prefix, no hardcoded credentials, error-on-collision discipline, idempotency in cleanup, executable bit verification). Added a Scope Verification phase confirming no scripts remain under .frameworks/praxis/scripts/ and all new scripts exist under ./scripts/worktrees/ with executable bits set."
+    - "Documentation pre-emptively uses deviation.md instead of standard.md because the project-plan's Deviation Budget explicitly anticipates a Phase 2 deviation around docker-layout pin-points (the existing scripts assume the pre-split docker/.env and wce_mysql / wce_nginx / wce_php_cli container names; the current layout has per-site subdirs and prefixed names). The generator is instructed to verify these at runtime and record deviations from the listed pin-points faithfully."
+    - "Prescribed lesson refactors-replace embedded as a hard discipline: every named script in the deletion list must be removed (verified via rg sweep against the project tree), and the six moved scripts must not survive at their old paths. Added sweep-table-in-handoff as a non-prescribed but useful discipline given the scope of the reshape (~9 scripts touched); the generator handoff must include a candidate/decision/reason table for both the deletion sweep and the reshape pin-point matrix."

@@ -1,0 +1,14 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts general.md for three classic-PHP section templates (testimonial, team, pricing) in fieldwork-classic — the plain-PHP parity mirror of the Sage Blade blocks (skt-5-3 testimonial, skt-5-4 team/pricing). Structure mirrors skt-6-2's per-section shape."
+    - "cross-source-schema-parity (weight 5) is the prescribed, load-bearing lesson: each classic blocks/<handle>.php must be byte-symmetric in behaviour with its Sage Blade twin. The generator runtime-reads the Sage block as canonical and mirrors field access exactly, cross-checked against the source-of-truth React field component. Parity table embedded; evaluator re-greps the Blade/PHP pair."
+    - "Cluster's load-bearing gotcha: team `members` is a CHILDREN field accessed at $member['values']['<handle>'] (NEVER $member['<handle>'] — verified against ChildrenField.tsx) — the phase's dominant silent-blank failure mode. Also testimonial `rating` is a single `range` scalar (n/5, not a dual band) and pricing `plans` is a repeater with a nested feature list. The prompt + evaluator both foreground the team values-nesting explicitly."
+    - "Dialect translation rules + block-include contract (only $data/$sekAttr in scope) pinned as in skt-6-2. Live-crucible framing carries discovery-first + bundle-rebuild + agent-browser-as-gate even though cross-source-schema-parity is the only formally prescribed lesson."
+    - "Evaluator adapts prompt.md: base [browser] runs as an agent-browser parity check (confirm team members render — the wrong-nesting signature is a blank member grid); php-test + TS checks are CONDITIONAL on an in-scope plugin/bundle fix (option (a)); adds a cross-source parity dimension (Blade/PHP field-access grep, spot-checking team's values-nesting) + a convention-adherence dimension. Working directory substituted literally."
+    - "Documentation uses deviation.md; diagrams []; contributes partial evidence to A3 + A6 (both stay Pending until skt-6-review). Lessons: [cross-source-schema-parity]. Validations [lint-config, browser] with the conditional php-test/TS gate inside the evaluator (option (a), user-approved)."
+    - "Phase-6-review fix (M1): lint-config added to validations + the evaluator's Phase-1 mechanical checks (validates the three section YAMLs; evaluator handles the classic-blocks/ glob mismatch — confirm skt-6-1 extended the glob, else flag + hand-validate against a Sage section YAML). Restores the schema-lint gate Phase 5 carried on its section tasks. Phase-6-review fix (L1): the generator's parity-discipline section now names the React field components' path (src/components/fields/, not under site/web/app/plugins/)."

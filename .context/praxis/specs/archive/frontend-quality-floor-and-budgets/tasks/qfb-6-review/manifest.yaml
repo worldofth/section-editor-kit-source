@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md (single-phase). The three-section spine (Section 1 Code Findings / Section 2 Lesson Recommendations / Section 3 Template Catalogue Recommendations) is preserved verbatim; Phase-6-specific focus areas (authority boundary, contract-as-pivot, proposal artifact shape/home, deferred-anchor reconciliation, additive-edit byte-stability, green-gate, portability) are layered onto Section 1's dimensions, not as peer top-level sections."
+    - "TWO discipline/trigger-gated appendices (mirrors qfb-4-review's two-appendix pattern, not qfb-5-review's one): Appendix A — Behavioural-Evidence Reconciliation (discipline-gated: qfb-6-1 is a behavioural-validation task → conversational-skill-validation-discipline Layer 3) and Appendix B — Frontend→Brand Authority-Boundary Reconfirmation (review-TRIGGER-gated: the spec names 'Before Phase 6 — reconfirm the frontend→brand authority boundary' as an explicit Review Trigger; Appendix B discharges it). Both sit after Section 3 and before Recommendation."
+    - "human-decision.md keeps the three-gate structure; surfaces both appendices' verdicts alongside Decision 1 (Appendix A behavioural-evidence + Appendix B authority-boundary), as qfb-4-review did with its two appendices."
+    - "review-fix.md is scope-pre-decided (the human-decision handoff is passed at dispatch, honouring the known review-fix/human-decision drift); the propose-never-author authority boundary and the reconcile-don't-delete discipline are foregrounded so remediation stays inside the design-only + never-writes-brand boundary."
+    - "documentation/prompt.md adapts documentation/review.md (review pipeline shape). Models: review opus, review-fix opus (explicit task-level override so remediation runs at the review tier rather than inheriting sonnet), documentation haiku, human-decision main-thread (no model). validations []. On a passing outcome this is the last phase-review before the phase-999 full-spec review; next_task advances to qfb-review-full."

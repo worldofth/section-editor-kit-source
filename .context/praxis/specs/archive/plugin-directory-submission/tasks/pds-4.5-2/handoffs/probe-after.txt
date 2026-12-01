@@ -1,0 +1,42 @@
+--- P1 load top-level field
+{"id":"<gen>","handle":"text","values":{"label":"A","handle":"a"},"lostValues":{"x_note":"keep"}}
+--- P2 load nested repeater field
+{"id":"<gen>","handle":"text","values":{"label":"T","handle":"t"},"lostValues":{"x_inner":"keep"}}
+--- P3 load tabs > tab > field
+{"id":"<gen>","handle":"text","values":{"label":"D","handle":"d"},"lostValues":{"x_deep":"keep"}}
+--- P4 load children inline section field
+{"id":"<gen>","handle":"text","values":{"label":"H","handle":"h"},"lostValues":{"x_child":"keep"}}
+--- S1 save wrapped top-level field entry lostValues
+[{"label":"A","handle":"a","type":"text","x_note":"keep","x_map":{"owner":"tom","tags":["a","b"]}}]
+--- S2 save flat top-level field entry lostValues
+[{"label":"A","handle":"a","type":"text","x_note":"keep","x_map":{"owner":"tom","tags":["a","b"]}}]
+--- S3 save flat unmounted (configToEditor output as-is), every depth
+equal=yes [{"label":"A","handle":"a","type":"text","x_note":"keep"},{"label":"R","handle":"r","type":"repeater","fields":[{"label":"T","handle":"t","type":"text","x_inner":"keep"}]},{"label":"Tb","handle":"tb","type":"tabs","fields":[{"label":"One","handle":"one","type":"tab","fields":[{"label":"D","handle":"d","type":"text","x_deep":"keep"}]}]},{"label":"C","handle":"c","type":"children","sections":[{"label":"Card","handle":"card","fields":[{"label":"H","handle":"h","type":"text","x_child":"keep"}]}]}]
+--- S4 save nested entries carrying lostValues (wrapped and flat)
+wrapped [{"label":"R","handle":"r","type":"repeater","fields":[{"label":"T","handle":"t","type":"text","x_inner":"keep"}]},{"label":"Tb","handle":"tb","type":"tabs","fields":[{"label":"One","handle":"one","type":"tab","fields":[{"label":"T","handle":"t","type":"text","x_deep":"keep"}]}]},{"label":"C","handle":"c","type":"children","sections":[{"label":"Card","handle":"card","fields":[{"label":"T","handle":"t","type":"text","x_child":"keep"}]}]}]
+flat    [{"label":"R","handle":"r","type":"repeater","fields":[{"label":"T","handle":"t","type":"text","x_inner":"keep"}]},{"label":"Tb","handle":"tb","type":"tabs","fields":[{"label":"One","handle":"one","type":"tab","fields":[{"label":"T","handle":"t","type":"text","x_deep":"keep"}]}]},{"label":"C","handle":"c","type":"children","sections":[{"label":"Card","handle":"card","fields":[{"label":"T","handle":"t","type":"text","x_child":"keep"}]}]}]
+--- L1 editor-only values never leak (every depth, both shapes)
+wrapped leaks=[] [{"label":"N","handle":"n1","type":"number","validation":[{"type":"minLength","message":"m","value":3}],"options":{"max":5}},{"label":"R","handle":"r","type":"repeater","fields":[{"label":"N","handle":"n2","type":"number","validation":[{"type":"minLength","message":"m","value":3}],"options":{"max":5}}]}]
+flat leaks=[] [{"label":"N","handle":"n1","type":"number","validation":[{"type":"minLength","message":"m","value":3}],"options":{"max":5}},{"label":"R","handle":"r","type":"repeater","fields":[{"label":"N","handle":"n2","type":"number","validation":[{"type":"minLength","message":"m","value":3}],"options":{"max":5}}]}]
+--- L2 form handles orphaned into an entry's lostValues (wrapped)
+leaks=[] [{"label":"A","handle":"a","type":"text","x_keep":"yes"}]
+--- PREC orphan named like a transformed key
+[{"label":"New","handle":"a","type":"text"}]
+--- SUB sub-object unknown keys (unmounted round trip)
+options: in={"label":"N","handle":"n","type":"number","options":{"min":1,"x_opt":"keep"}}
+        out={"label":"N","handle":"n","type":"number","options":{"min":1}}
+validation: in={"label":"V","handle":"v","type":"text","validation":[{"type":"required","x_rule":"keep"}]}
+        out={"label":"V","handle":"v","type":"text","validation":[{"type":"required"}]}
+showWhen: in={"label":"W","handle":"w","type":"text","showWhen":{"field":"f","value":"v","x_sw":"keep"}}
+        out={"label":"W","handle":"w","type":"text","showWhen":{"field":"f","value":"v"}}
+adornment: in={"label":"D","handle":"d","type":"text","adornment":{"pre":{"icon":"i","x_adorn":"keep"}}}
+        out={"label":"D","handle":"d","type":"text","adornment":{"pre":{"icon":"i"}}}
+inline: in={"label":"C","handle":"c","type":"children","sections":[{"label":"Card","handle":"card","x_sect":"keep","fields":[{"label":"H","handle":"h","type":"text"}]}]}
+        out={"label":"C","handle":"c","type":"children","sections":[{"label":"Card","handle":"card","fields":[{"label":"H","handle":"h","type":"text"}],"x_sect":"keep"}]}
+--- X1 shortcode placeholder (schema-valid ShortcodeField key; form handle)
+load={"id":"<gen>","handle":"shortcode","values":{"label":"SC","handle":"sc","placeholder":"Pick one"}}
+save(values.placeholder)=[{"label":"SC","handle":"sc","type":"shortcode","placeholder":"Typed in the editor"}]
+--- X2 keys a type's form has no input for, as reconcile leaves them (tabs description, hidden showWhen)
+[{"label":"Tb","handle":"tb","type":"tabs","description":"Tabs help","fields":[]},{"label":"H","handle":"h","type":"hidden","value":"v","triggersPreviewRefresh":true,"showWhen":{"field":"mode","value":"on"}}]
+--- R1 corpus round trip
+files=45 strict_equal=45 loose_equal=45 differ=[]

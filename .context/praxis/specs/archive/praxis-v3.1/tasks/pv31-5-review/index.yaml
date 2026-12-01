@@ -1,0 +1,31 @@
+task_id: pv31-5-review
+title: "Phase 5 review — Evaluator Improvements"
+phase: 5
+
+pipeline:
+  - step: review
+    prompt: review/prompt.md
+    model: opus
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/review-result.md
+
+  - step: human-decision
+    prompt: review/human-decision.md
+    control_flow: pause
+
+  - step: review-fix
+    prompt: review-fix/prompt.md
+    model: opus
+    optional: true
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/review-fix-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

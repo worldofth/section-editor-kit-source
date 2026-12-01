@@ -1,0 +1,27 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/praxis-route-update.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator combines praxis-route-update.md with skill-implementation.md. The advisory template
+       is praxis-route-update.md, but this task's deliverables are a reference-schema doc
+       (task-folder-schema.md) and a NEW base-pipeline YAML (co-authoring-pipeline.yaml) — neither is a
+       route SKILL.md. Kept praxis-route-update's Sections-To-TOUCH / Sections-NOT-To-TOUCH surgical-diff
+       discipline (for the targeted schema-doc insert), Cross-Source Schema Parity, and Cold-Read
+       Pre-Flight. Stripped the SKILL.md frontmatter / trigger-phrase discipline and the Mermaid cut-list
+       discipline (no SKILL.md, no diagram in scope). Pulled type:/decisions: YAML-dialect authoring
+       conventions from skill-implementation.md for the new pipeline YAML."
+    - "Evaluator is prompt-markdown-only.md. validations: [] (markdown/YAML deliverables; lint:config
+       lints field-type configs, not praxis templates). Always-on Phases S / P / Q. Phase Po skipped
+       (praxis-framework content authored AT this project FOR this project's workflow). Added a
+       cross-source-parity confirmatory grep (flag field-name byte-identical across schema doc + YAML)
+       and a Sections-NOT-To-TOUCH scope-containment grep. No Phase C / Phase A — neither prescribed
+       lesson triggers them."
+    - "Documentation is deviation.md (not standard.md) because the exact flag name and schema semantics
+       are left open by the spec ('resolved during Phase 1'); the generator resolves them as a design
+       decision, which the deviation format is built to record."
+    - "Generator context array is empty by design; the prompt carries an annotated runtime-read list
+       (self-contained-prompt-with-runtime-read-list pattern) so the dialect example files are read live,
+       not staged as potentially-stale snapshots."

@@ -1,0 +1,108 @@
+name: sek-free
+
+services:
+  nginx:
+    image: nginx:alpine
+    container_name: sek_free_nginx
+    volumes:
+      - ../../site:/var/www/html
+      - ../../../wp-component-editor-worktrees:/var/www/worktrees
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
+      - ./nginx/worktrees/:/etc/nginx/conf.d/worktrees/:ro
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    tmpfs:
+      - /var/www/html/web/app/plugins/section-editor-kit-pro
+    depends_on:
+      - php-fpm
+    networks:
+      - default
+      - traefik
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.sek-free-rt.tls=true
+      - traefik.http.routers.sek-free-rt.tls.certresolver=cloudflare
+      - traefik.http.routers.sek-free-rt.entrypoints=websecure
+      - traefik.http.routers.sek-free-rt.rule=Host(`${APP_URL}`)
+      - traefik.http.routers.sek-free-rt.service=sek-free-service
+      - traefik.http.services.sek-free-service.loadbalancer.server.port=80
+      - traefik.docker.network=traefik
+
+  php-fpm:
+    build:
+      context: ./php
+      dockerfile: Dockerfile
+    container_name: sek_free_php_fpm
+    networks:
+      - default
+    environment:
+      DB_NAME: ${DB_NAME}
+      WP_HOME: ${WP_HOME}
+      WP_SITEURL: ${WP_SITEURL}
+      # E2E fixture-isolation env vars — empty-default preserves A4 inertness in
+      # production; the Playwright runner sets them only when fixture mounting is
+      # active. Forwarded to PHP request env via php/yz-custom-pool.conf env[].
+      SEK_E2E_FIXTURES: ${SEK_E2E_FIXTURES:-}
+      SEK_E2E_FIXTURES_PATH: ${SEK_E2E_FIXTURES_PATH:-}
+    volumes:
+      - ../../site:/var/www/html
+      - ../../packages:/var/www/packages
+      - ../../../wp-component-editor-worktrees:/var/www/worktrees
+      - composer_cache:/tmp/.composer/cache
+      - ./php/php-fpm.ini:/usr/local/etc/php/conf.d/custom.ini
+      - ./php/yz-custom-pool.conf:/usr/local/etc/php-fpm.d/yz-custom-pool.conf
+      # E2E fixtures bind-mount — rw so ConfigFileManager.writeFile() can save
+      # edits back to the host during save-path spec runs.
+      - ../../tests/e2e/fixtures:/var/www/e2e-fixtures
+    tmpfs:
+      - /var/www/html/web/app/plugins/section-editor-kit-pro
+    user: '1000:1000'
+
+  php-cli:
+    build:
+      context: ./php
+      dockerfile: Dockerfile
+    container_name: sek_free_php_cli
+    networks:
+      - default
+    environment:
+      DB_NAME: ${DB_NAME}
+      WP_HOME: ${WP_HOME}
+      WP_SITEURL: ${WP_SITEURL}
+      # E2E fixture-isolation env vars — see php-fpm service comment.
+      SEK_E2E_FIXTURES: ${SEK_E2E_FIXTURES:-}
+      SEK_E2E_FIXTURES_PATH: ${SEK_E2E_FIXTURES_PATH:-}
+    volumes:
+      - ../../site:/var/www/html
+      - ../../packages:/var/www/packages
+      - ../../../wp-component-editor-worktrees:/var/www/worktrees
+      - composer_cache:/tmp/.composer/cache
+      - wp_tests_lib_free:/tmp/wordpress-tests-lib
+      - ./php/php-cli.ini:/usr/local/etc/php/conf.d/custom.ini
+    tmpfs:
+      - /var/www/html/web/app/plugins/section-editor-kit-pro
+    command: tail -f /dev/null
+    user: '1000:1000'
+
+  mysql:
+    image: mysql:8.0
+    container_name: sek_free_mysql
+    networks:
+      - default
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-mysql8}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-wordpress_free}
+    volumes:
+      - mysql_data_free:/var/lib/mysql
+      - ./mysql/my.cnf:/etc/mysql/conf.d/custom.cnf
+
+volumes:
+  composer_cache:
+    external: true
+    name: shared_composer_cache
+  mysql_data_free:
+  wp_tests_lib_free:
+
+networks:
+  default:
+  traefik:
+    external: true

@@ -1,0 +1,10 @@
+fields:
+  - label: Content
+    handle: content
+    type: sections
+    sections:
+      - header-5
+      - cta-1
+      - content-22
+      - feature-layout-3
+      - showcase

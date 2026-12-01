@@ -1,0 +1,41 @@
+task_id: test-1-1
+title: "Add JSDoc comment to cn utility function"
+phase: 1
+
+pipeline:
+  - step: scout
+    prompt: scout/prompt.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/scout-result.md
+    optional: true
+
+  - step: coding
+    prompt: coding/prompt.md
+    context: []
+    dynamic:
+      lessons: scout-approved
+      progress: scout-approved
+      handoffs: from:scout
+    handoff: handoffs/coding-result.md
+
+  - step: validation
+    prompt: validation/prompt.md
+    context: []
+    dynamic:
+      handoffs: from:coding
+    handoff: handoffs/validation-result.md
+
+  - step: documentation
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

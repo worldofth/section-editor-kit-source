@@ -1,0 +1,40 @@
+---
+// Isolation render surface for the F3-dark-variant payoff section pin
+// (home-section-05). Serves components/sections/ProseCardDark.astro alone at
+//   http://localhost:5173/website/sections/payoff.html
+// so the section can be screenshotted, floor-checked, and browsed in the library
+// outside any page context. render-link target for the pin; the reusable artefact
+// it renders is ProseCardDark.astro, which the how-it-works payoff reuses with
+// fuller copy.
+//
+// Projects home's value-preserved payoff copy into the card's named slots, inside
+// the home placement wrapper (max-w-6xl, py-16). Imports playground.css to thread
+// the --sek-* token + determinism layer, and loads the brand fonts via the
+// @import pattern the page variants use. Static subset only.
+import '../../../../playground.css'
+import ProseCardDark from '../../../components/sections/ProseCardDark.astro'
+import ArrowLink from '../../../components/elements/ArrowLink.astro'
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <style is:inline>@import url('https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap');</style>
+    <title>F3 dark payoff — section base (home-section-05)</title>
+  </head>
+  <body class="bg-surface text-on-surface text-[length:var(--sek-font-size-md)]">
+    <section>
+      <div class="mx-auto max-w-6xl px-6 py-16">
+        <ProseCardDark>
+          <Fragment slot="eyebrow">The payoff</Fragment>
+          <Fragment slot="heading">Value preserved upward</Fragment>
+          <Fragment slot="body">The value your discovery and design work created deserves to land with the client, not erode in the tooling. Sections that carry their meaning get used, understood, and maintained. The work the team put in survives into the site's daily life instead of fading across the next handover.</Fragment>
+          <Fragment slot="link"><ArrowLink class="mt-7 text-[color:var(--sek-color-outline-variant)]">How it works</ArrowLink></Fragment>
+        </ProseCardDark>
+      </div>
+    </section>
+  </body>
+</html>

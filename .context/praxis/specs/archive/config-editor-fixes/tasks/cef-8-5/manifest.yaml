@@ -1,0 +1,16 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/coordinated-fix.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts coordinated-fix.md with a PRE-SPECIFIED scope: unlike cef-8-2 (which read its finding list from cef-8-1's audit at runtime), cef-8-5 embeds the four findings (R-1, N-1, B-1, B-2) directly from cef-8-4's arc-b-verification.md Recommendations section. The preferred fix shapes (option A for R-1, sections: list addition for N-1) are inlined."
+    - "Generator prompt retains coordinated-fix.md's sweep-table discipline (fix-all-errors lesson) and reconciliation-awareness guidance. Adds explicit fences around the architectural context introduced by cef-8-2 session-037 — B-2's category field addition must target the inline child-section schema at children.yaml lines ~120–149, NOT a standalone child-section.yaml (which was deleted in session-037 along with tab.yaml)."
+    - "Generator prompt caps B-1 scope at form-level Save validation (reject-on-empty for Label and Handle) rather than full schema-aware validation — the latter would inflate the task well beyond 2hr and is not what cef-8-3's findings demand."
+    - "Generator prompt prescribes schema-generation-invariant: if B-1's Save validation requires a TypeScript type change on SectionConfig or PostTypeConfig, run npm run generate:schema rather than hand-editing component.schema.json or post-type.schema.json."
+    - "Fixture-isolation fence: kitchen-sink.yaml (Arc-A), kitchen-sink.blade.php, showcase.yaml, content-22.yaml must not be modified. kitchen-sink-arc-b.yaml is mutable — the handle rename (R-1) is authorised. main.yaml is mutable for N-1."
+    - "Evaluator uses the default prompt.md. Runs type-check + lint + test + build + lint-config + lint-config-field-types + browser per validations. Browser scenarios exercise all four findings end-to-end (category input in B-2, save-validation UX in B-1, picker presence in N-1, Blade render of ksRangeSingle in R-1)."
+    - "Evaluator strips the no-code scope-containment phase (doesn't apply — this is a real fix task). Retains sweep-table completeness check in Phase 3 to enforce fix-all-errors discipline."
+    - "Documentation uses deviation.md. Coordinated-fix tasks that span YAML + React + config tend to surface third-level fixes (cef-8-2's session-037 is the nearby precedent). The deviation variant absorbs any such scope expansion cleanly without forcing a retroactive template switch."
+    - "No static context files. Everything the generator needs is runtime-read (cef-8-4 arc-b-verification.md as scope document, cef-8-3 arc-b-authoring-notes.md for B-1/B-2 rationale, cef-8-2 generator-result-*.md for session-037 architectural context). Embedding static copies would stale on retry."

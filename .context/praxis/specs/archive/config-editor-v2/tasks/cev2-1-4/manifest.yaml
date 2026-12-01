@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapted for YAML authoring — 16 field types across Layout, Compound, WP Media, WP Relational, and WP Content categories"
+    - "Tabs and repeater get placeholder fields repeater for subfield definition (recursive wiring deferred to Phase 4)"
+    - "Map defaultCenter flattened to defaultCenterLat/defaultCenterLng since YAML forms cannot express nested objects — transformer (Phase 5) handles reconstruction"
+    - "Link types modelled as repeater-of-strings (value field only) — transformer collapses to string array"
+    - "Address/location countries modelled as repeater with countryCode field — transformer collapses to string array"

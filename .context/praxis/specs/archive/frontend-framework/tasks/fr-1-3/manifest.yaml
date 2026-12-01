@@ -1,0 +1,27 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/skill-implementation.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts skill-implementation.md in its content-authoring mode (empty context[] + annotated
+       runtime-read list; two-level spec-assumption-verification — verify sibling-context paths at
+       authoring time AND embed a runtime re-read instruction in context-consumption.md so routes re-read
+       the live sibling artefacts rather than a frozen snapshot). Deliverables: references/
+       context-consumption.md plus five design-artefact templates (sitemap.md, priority-guide.md,
+       page-scaffold.md, pin-rationale.md, pin-meta.yaml)."
+    - "Evaluator adapts prompt-markdown-only.md. validations: []. Always-on Phases S / P / Q. Phase Po is
+       RUN: context-consumption.md must be subject-parameterised (zero hardcoded wp-component-editor in
+       the portable reference's instructions; the research doc naming the real subject is context, not
+       deliverable). Added Phase X — Cross-Source Pin-Schema Parity (the load-bearing check): pin-meta.yaml
+       + pin-rationale.md byte-match the pin schema in spec.md Data Models. This is source 1 of the
+       4-source cross-source-schema-parity set (pin template / design SKILL / library SKILL / spec Data
+       Models) reconciled at the Phase 7 audit; the deliverable carries the canonical-source pin."
+    - "Documentation is deviation.md (not standard.md): the sitemap / priority-guide / page-scaffold
+       template weight is a spec open question (light Markdown assumed) and this task seeds the pin schema —
+       the deviation format records those shape/schema design decisions."
+    - "Documentation step model overridden from the standard-pipeline default (haiku) to sonnet: the
+       deviation-format doc step is the most procedurally involved in the phase (populate the deviations
+       array with pre_approved/budget_counted, per-deviation walk, A5 AVL disposition, the deviations: []
+       mechanical check), so it runs on a stronger model."

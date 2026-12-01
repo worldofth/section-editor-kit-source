@@ -1,0 +1,44 @@
+# Build Profile: Free
+#
+# The one build profile (plan decision P1): the feature-flags plugin
+# (vite-plugins/feature-flags.ts) reads it by default for every product build.
+# Every field group is enabled. Individual field overrides can pull in
+# specific fields from a disabled group (e.g. wysiwyg).
+
+# -------------------------------------------------------------------
+# Canonical field-to-group mapping
+# -------------------------------------------------------------------
+# core-fields:            text, email, number, url, password, textarea,
+#                         select, radio, checkbox, switch, hidden, color,
+#                         calendar, datetime, date-range, time, range
+# compound-fields-free:   block-padding, link
+# compound-fields-premium: address, map, location
+# wordpress-media:        image, file, gallery
+# wordpress-relational:   post-object, taxonomy, user, menu
+# wordpress-content:      wysiwyg, oembed
+# google-maps:            address, map, location
+#                         (overlap with compound-fields-premium -- both groups
+#                         must be enabled for these 3 fields)
+# layout-fields:          children, repeater, tabs
+# advanced-ui:            icon
+# wordpress-shortcodes:   shortcode
+# -------------------------------------------------------------------
+
+features:
+  live-preview: true
+
+groups:
+  core-fields: true
+  compound-fields-free: true
+  compound-fields-premium: true
+  wordpress-media: true
+  wordpress-relational: true
+  wordpress-content: true
+  google-maps: true
+  layout-fields: true
+  advanced-ui: true
+  wordpress-shortcodes: true
+
+# Per-field overrides (takes precedence over group membership)
+fields:
+  wysiwyg: true

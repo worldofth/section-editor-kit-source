@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md from the TEMPLATE (not from sba-3-review's prompt) per the standing phase-review-format-drift feedback: the base template's non-negotiables (three-section spine, pre-spine headers, severity-prefix numbering, sub-header enforcement) are inherited by a directed full read of the template, never restated; the phase layer adds five focus areas and a four-appendix `## Phase 4-Specific Analyses` block (Independent Pipeline Reproduction / Write-Back Integrity and Brand-Contract Audit / Maker Sign-Off Verification / Phase-Exit Gate Set)."
+    - "Phase-exit gate set follows the spec's Testing Strategy full-set contract, extended from this phase onward with check:tokens; Playwright projects dispatched individually with per-project --output=test-results/sba-4-review-<name> dirs after fresh builds, mirroring sba-3-review's dispatch discipline."
+    - "human-decision.md keeps the three-gate structure intact; the closure-phase live-regression sidebar is stripped (full-spec-review-only by its own terms); Decision 2 pre-loads the schema-generation-invariant weight 2->3 promotion candidate (sba-4-1 is the lesson's third independent application, the promotion trigger its own detail file names); Decision 3 pre-loads the commands.json check:tokens key recommendation (the cli-test precedent path)."
+    - "review-fix.md adapted near-verbatim with the known semantic-drift override stated first (scoping already decided in the human-decision handoff; Steps 1-2 collapse to confirmation), plus phase-specific remediation rules: generated artefacts are never hand-edited — fixes flow through the script followed by regeneration — and any remediation that changes token values re-opens the maker sign-off surface."
+    - "documentation/prompt.md adapts documentation/review.md with phase-boundary bookkeeping resolved concretely (current_phase -> 5, next_task -> sba-5-1 on pass) and the Appendix D gate table designated for reproduction into the session prose as the phase-exit record, per sba-3-review precedent."

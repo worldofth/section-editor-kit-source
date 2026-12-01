@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Review prompt adapted with Phase 4 focus areas: architectural validation of field-type-as-section approach"
+    - "Explicit exclusion: missing save/load round-trip is NOT a finding (ConfigTransformer Phase 5)"
+    - "acceptance-criteria lesson prescribed — reviewer must verify UI goals were actually achieved"

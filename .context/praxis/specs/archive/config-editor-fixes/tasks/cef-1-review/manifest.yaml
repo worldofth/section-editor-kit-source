@@ -1,0 +1,14 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Review prompt adapts phase-review.md with a Phase 1 Focus Areas section injected near the top, prioritising root-cause discipline (sibling-mirror vs invented variant), refactors-replace verification for post_type, reconciliation-awareness reality test via the browser save round-trip with reload checkpoint, scope containment (no taxonomy or children fixes), test update in-place, Assumption Validation Log integrity (A1 / A6), and crud-operations diagram handling. The template's generic methodology is preserved verbatim."
+    - "Review prompt includes a fixture-path confirmation step: the WordPress-reachable showcase is site/web/app/themes/sage/resources/views/blocks/showcase.yaml. The review verifies the evaluator's byte-level diff targeted this path, not the dev-harness mirror at src/dev/configs/showcase.yaml — diffing against the wrong fixture means Phase 1 was not actually reality-tested."
+    - "Human-decision prompt adapts the template verbatim with minor wording — keeps the three-gate structure (code / lessons / templates) intact, references review-fix-all-scope for scoping discipline, and notes the plausible lesson-weight bumps for refactors-replace and reconciliation-awareness."
+    - "Review-fix prompt clarifies that scoping is already decided by the human-decision step — the subagent reads handoffs/human-decision-result.md as the contract rather than re-scoping with the human. Otherwise the template is used as-is."
+    - "Documentation uses templates/documentation/review.md verbatim. No customisations — the review doc template already handles the review pipeline's shape (review + human-decision + optional review-fix handoffs) correctly."
+    - "review-fix step's index.yaml entry is marked optional: true — the orchestrator skips it when the human chose APPROVE or BLOCK. The documentation step always runs."

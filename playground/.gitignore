@@ -1,0 +1,17 @@
+# DRIFT-GUARD: this file is mirrored inline in
+# .frameworks/frontend/routes/init/SKILL.md (Step 3, File 7 of 7) so a fresh
+# adopter's `/frontend init` can lay it down when this repo's copy is absent.
+# The two copies have no automated sync — any edit here MUST be mirrored there
+# (and vice-versa), or a fresh adoption will scaffold a stale playground.
+
+# Astro build-then-serve playground — generated artefacts.
+# The visual gate serves the BUILT output; none of these are committed.
+
+# astro build output (served static tree)
+dist/
+
+# astro generated types / cache
+.astro/
+
+# vite / astro cache dirs
+node_modules/

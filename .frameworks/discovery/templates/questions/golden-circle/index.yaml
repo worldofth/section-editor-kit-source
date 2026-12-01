@@ -1,0 +1,59 @@
+total_questions: 7
+weight_scale: "1-5 (1=emerging, 2=repeated, 3=established, 4=core, 5=fundamental)"
+
+framework_id: golden-circle
+framework_category: identity
+coverage_lenses:
+  - why
+  - how
+  - what
+
+questions:
+  - id: why-does-this-work-exist
+    weight: 2
+    lens: why
+    status: active
+    summary: "Opens the why lens by asking what the work is in response to, not what it produces"
+    file: why-does-this-work-exist.md
+
+  - id: belief-that-drives-the-work
+    weight: 2
+    lens: why
+    status: active
+    summary: "Surfaces the founding belief or conviction that the work expresses"
+    file: belief-that-drives-the-work.md
+
+  - id: what-you-would-do-differently-if-you-could-start-again
+    weight: 2
+    lens: why
+    status: active
+    summary: "Surfaces core purpose by examining what the subject would not compromise on if given a clean start"
+    file: what-you-would-do-differently-if-you-could-start-again.md
+
+  - id: how-you-do-what-you-do
+    weight: 2
+    lens: how
+    status: active
+    summary: "Identifies the distinctive approach or operating values that express the why in practice"
+    file: how-you-do-what-you-do.md
+
+  - id: thing-you-refuse-to-do-even-when-it-would-be-easier
+    weight: 2
+    lens: how
+    status: active
+    summary: "Surfaces how values manifest as operational constraints — what the subject will not do regardless of incentive"
+    file: thing-you-refuse-to-do-even-when-it-would-be-easier.md
+
+  - id: what-you-actually-produce
+    weight: 2
+    lens: what
+    status: active
+    summary: "Names the outputs clearly so they can be tested against the why for coherence"
+    file: what-you-actually-produce.md
+
+  - id: why-statement-draft
+    weight: 2
+    lens: why
+    status: active
+    summary: "Integrates the session into a single why statement in the contribution-impact format"
+    file: why-statement-draft.md

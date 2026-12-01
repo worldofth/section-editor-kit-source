@@ -1,0 +1,39 @@
+task_id: ipd-1-review
+title: "Phase 1 review — doc-link substrate"
+phase: 1
+
+pipeline:
+  - step: review
+    model: opus
+    prompt: review/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/review-result.md
+
+  - step: human-decision
+    prompt: review/human-decision.md
+    dynamic:
+      handoffs: from:review
+    handoff: handoffs/human-decision-result.md
+
+  - step: review-fix
+    model: opus
+    prompt: review/review-fix.md
+    context: []
+    dynamic:
+      handoffs: from:review
+    handoff: handoffs/review-fix-result.md
+
+  - step: documentation
+    model: haiku
+    prompt: documentation/prompt.md
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

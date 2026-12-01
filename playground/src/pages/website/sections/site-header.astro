@@ -1,0 +1,36 @@
+---
+// Isolation render surface for the F0 SiteHeader section pin (home-section-07,
+// variant D). Serves the shared components/sections/SiteHeader.astro alone at
+//   http://localhost:5173/website/sections/site-header.html
+// so the header can be screenshotted, floor-checked, and browsed in the library
+// outside any page context. This harness is the pin's render-link target; the
+// reusable artefact it renders is SiteHeader itself, which all five page designs
+// import directly.
+//
+// A faux page-top (eyebrow + heading) sits below the header so the nav's presence
+// reads against content, exactly as the fan-out variants were reviewed. Imports
+// playground.css to thread the --sek-* token + determinism layer, and loads the
+// brand fonts via the same @import pattern the page variants use (a font <link
+// rel="stylesheet"> would break design-motion's compiled-CSS resolution).
+// Static subset only.
+import '../../../../playground.css'
+import SiteHeader from '../../../components/sections/SiteHeader.astro'
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <style is:inline>@import url('https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap');</style>
+    <title>F0 SiteHeader — section base (home-section-07)</title>
+  </head>
+  <body class="bg-surface text-on-surface text-[length:var(--sek-font-size-md)]">
+    <SiteHeader />
+    <main class="mx-auto max-w-6xl px-6 pb-24">
+      <p class="text-[length:var(--sek-font-size-sm)] font-semibold uppercase tracking-wide text-[color:var(--sek-color-on-surface-variant)]">Page content below</p>
+      <h1 class="mt-3 max-w-2xl font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-4xl)] font-semibold leading-[1.1] tracking-tight">A section is a version-controlled unit of thought.</h1>
+    </main>
+  </body>
+</html>

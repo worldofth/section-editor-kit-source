@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/skill-implementation.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator prompt combines two patterns: (1) sweep discipline (same shape as scd-3-1) for the four praxis route SKILL.md files, and (2) lesson-authoring discipline (lesson-detail template + index.yaml registration) for the new deterministic-dispatch-vs-dynamic-execution lesson. The two deliverables are bundled because they are conceptually linked — the lesson is the codification of the boundary the sweep is enforcing — and because the spec's lesson recommendation explicitly says 'authored in Phase 3 alongside the slash-command sweep'."
+    - "Evaluator prompt uses markdown-only variant. Phase Po skipped with documented rationale (praxis-framework content). Phase Sw runs the sweep verification grep. Phase L (Lesson Verification) runs the lesson-file structural check and the lessons/index.yaml increment check."
+    - "Documentation prompt uses standard variant. Commit type override: 'docs' for the lesson authoring component is overridden to 'chore' to match the dominant deliverable shape (sweep + new reference content; no production code, no fix)."
+    - "Static context: route-catalogue.md (the praxis route names), sweep-targets.md (the four route SKILL.md files with current hit counts), lesson-body.md (the verbatim lesson content from the spec's Lesson Recommendations section)."
+    - "Working-directory placeholder substituted with literal /data/projects/wp-component-editor/."

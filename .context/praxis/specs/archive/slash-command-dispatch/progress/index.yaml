@@ -1,0 +1,121 @@
+spec: slash-command-dispatch
+total_sessions: 13
+last_session: 13
+
+sessions:
+  - number: 1
+    timestamp: 2026-05-20T16:30:00Z
+    task_id: scd-1-1
+    task_title: "Author .claude/skills/praxis.md"
+    status: passed
+    type: standard
+    file: session-001.md
+    lessons_applied: [conversational-vs-autonomous]
+
+  - number: 2
+    timestamp: 2026-05-20T16:45:00Z
+    task_id: scd-1-2
+    task_title: "Author .claude/skills/discovery.md"
+    status: passed
+    type: standard
+    file: session-002.md
+    lessons_applied: [conversational-vs-autonomous, handoff-runtime-read]
+
+  - number: 3
+    timestamp: 2026-05-20T13:50:00Z
+    task_id: scd-1-review
+    task_title: "Phase 1 review"
+    status: passed
+    type: review
+    file: session-003.md
+    lessons_applied: []
+
+  - number: 4
+    timestamp: 2026-05-20T17:00:00Z
+    task_id: scd-2-1
+    task_title: "Strip routing protocol from .frameworks/README.md"
+    status: passed
+    type: standard
+    file: session-004.md
+    lessons_applied: [refactors-replace]
+
+  - number: 5
+    timestamp: 2026-05-20T17:15:00Z
+    task_id: scd-2-2
+    task_title: "Rewrite CLAUDE.md frameworks pointer"
+    status: passed
+    type: standard
+    file: session-005.md
+    lessons_applied: [refactors-replace]
+
+  - number: 6
+    timestamp: 2026-05-20T17:30:00Z
+    task_id: scd-2-3
+    task_title: "Rewrite framework routes.md opening paragraphs"
+    status: passed
+    type: standard
+    file: session-006.md
+    lessons_applied: [cross-source-schema-parity]
+
+  - number: 7
+    timestamp: 2026-05-20T18:00:00Z
+    task_id: scd-2-review
+    task_title: "Phase 2 review"
+    status: passed
+    type: review
+    file: session-007.md
+    lessons_applied: []
+
+  - number: 8
+    timestamp: 2026-05-21T00:00:00Z
+    task_id: scd-3-1
+    task_title: "Sweep praxis docs for stale slash-command references"
+    status: passed
+    type: standard
+    file: session-008.md
+    lessons_applied: [cross-spec-test-helper-duplication-silent-drift, three-layered-portability-discipline]
+
+  - number: 9
+    timestamp: 2026-05-21T00:15:00Z
+    task_id: scd-3-2
+    task_title: "Sweep praxis route SKILL.md files and author dispatch-vs-execution lesson"
+    status: passed
+    type: standard
+    file: session-009.md
+    lessons_applied: [cross-spec-test-helper-duplication-silent-drift]
+
+  - number: 10
+    timestamp: 2026-05-21T00:30:00Z
+    task_id: scd-3-3
+    task_title: "Sweep discovery refusal-message examples"
+    status: passed
+    type: standard
+    file: session-010.md
+    lessons_applied: [cross-spec-test-helper-duplication-silent-drift]
+
+  - number: 11
+    timestamp: 2026-05-21T10:45:00Z
+    task_id: scd-3-review
+    task_title: "Phase 3 review"
+    status: passed
+    type: review-fix
+    file: session-011.md
+    lessons_applied: []
+
+  - number: 12
+    timestamp: 2026-05-21T11:00:00Z
+    task_id: scd-review-full
+    task_title: "Full-spec review"
+    status: passed
+    type: review
+    file: session-012.md
+    lessons_applied: []
+
+  - number: 13
+    timestamp: 2026-05-21T12:00:00Z
+    task_id: scd-final
+    task_title: "Spec completion — remove from active, add to completed"
+    status: passed
+    type: standard
+    file: session-013.md
+    lessons_applied: []

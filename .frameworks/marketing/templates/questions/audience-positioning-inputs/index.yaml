@@ -1,0 +1,58 @@
+framework-id: audience-positioning-inputs
+framework-category: situation-objectives
+coverage-lenses:
+  - audience-tiers
+  - positioning-anchor
+  - message-carryover
+  - voice-fit-check
+  - unresolved-tensions
+
+questions:
+  - id: audience-tiers-marketing-relevance-check
+    weight: 3
+    lens: audience-tiers
+    status: active
+    summary: "Surfaces which already-defined audience tier this cycle's marketing must reach first, and which tiers it deliberately sets aside"
+    file: audience-tiers-marketing-relevance-check.md
+
+  - id: audience-tier-language-shift
+    weight: 3
+    lens: audience-tiers
+    status: active
+    summary: "Tests whether language that works for the primary audience tier still lands with a secondary tier"
+    file: audience-tier-language-shift.md
+
+  - id: positioning-still-true-check
+    weight: 3
+    lens: positioning-anchor
+    status: active
+    summary: "Checks whether the inherited positioning statement still describes how the subject wants to be understood right now"
+    file: positioning-still-true-check.md
+
+  - id: inherited-vs-earned-language
+    weight: 3
+    lens: message-carryover
+    status: active
+    summary: "Distinguishes language customers already say back to the subject from language merely adopted because it sounded right"
+    file: inherited-vs-earned-language.md
+
+  - id: message-layers-reuse-vs-rewrite
+    weight: 3
+    lens: message-carryover
+    status: active
+    summary: "Surfaces which core-message pieces get reused without thinking and which get reworked every time"
+    file: message-layers-reuse-vs-rewrite.md
+
+  - id: voice-fit-marketing-silence-check
+    weight: 3
+    lens: voice-fit-check
+    status: active
+    summary: "Finds where the existing tone-by-context guidance goes quiet on the channel or moment this cycle needs to speak in"
+    file: voice-fit-marketing-silence-check.md
+
+  - id: unresolved-tension-marketing-surface
+    weight: 3
+    lens: unresolved-tensions
+    status: active
+    summary: "Names a tension between settled positioning and the audience actually being reached that this cycle's plan should hold rather than resolve"
+    file: unresolved-tension-marketing-surface.md

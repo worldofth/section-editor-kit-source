@@ -1,0 +1,14 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Added generator/predecessor-output.md naming the ifm-7.5-1 TS edit-time descent contract (migrateFieldsLevel in src/lib/migrations/migrateSections.ts, sectionPath shape, integration in main.tsx) — the task does NOT extend the descent, it pins the simpler shape (top-of-page section, no tabs)."
+    - "Added generator/coverage-target.md naming the matrix cell (section-level field × React reconcile, top-of-page section with NO tabs wrapper) and the multi-layer assertion shape (Layer 1 UI render of post-migration value, Layer 2 hidden-input JSON readback)."
+    - "Added generator/integration-sites.md naming the spec file location (new spec under tests/e2e/free/ — section-level migration is a free-tier capability), the fixture choice (extend wce_e2e_test.yaml's existing sections branch to declare a section-level migration, OR introduce a fresh section), and the bundle-rebuild precondition."
+    - "Evaluator Phase 1 keeps type-check/lint/test/build; strips php-test (no PHP changes expected — section-level reconcile is TS-only)."
+    - "Evaluator Phase 2 engages Playwright-Dispatch Variant (free project — spot-check-free) with bundle-rebuild precondition (lesson weight 5)."
+    - "Evaluator qualitative review focuses on the descent-symmetry contract (no path-find-then-loop), additive-only fixture edits, multi-layer assertion completeness, and fixture-isolation discipline."
+    - "Documentation prompt is standard-variant — top-of-page-no-tabs is the simplest descent shape and the runner is already proven; no expected deviation. Runtime variant choice (standard vs deviation) is deferred to the doc agent based on the generator's actual report."

@@ -1,0 +1,15 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapts general.md with bcf-1-2's per-deliverable verbatim grep sweep extended to 9 parallel framework-definition files; the H1 + Purpose + Coverage map + Facilitator notes + Primary sources spine mirrors discovery's ikigai.md / storybrand.md / three-word-brief.md exactly."
+    - "Evaluator uses markdown-only variant — validations array is empty; deliverable is nine reference markdown files under .frameworks/brand/templates/frameworks/."
+    - "Evaluator Phase Po is skipped with codified rationale — deliverable is praxis-style framework content authored AT this project FOR this project's brand framework workflow (twenty-first-consecutive-precedent default-skip per templates/evaluator/prompt-markdown-only.md Phase Po codification)."
+    - "Evaluator Phase S extended with sub-checks for: nine file presence, per-file H1 + Purpose + Coverage map + Facilitator notes + Primary sources structural verification, voice-system five-lens consolidation (concepts-vocabulary / verbosity-rhythm / grammar-punctuation / spectra-positions / context-tone-map), ai-voice smaller-scope coverage map, predecessor existence (categories/verbal.md), scope containment."
+    - "Evaluator Phase P (Pattern-Parity) compares H1 + Purpose + Coverage map + Facilitator notes + Primary sources spine against discovery's ikigai.md / storybrand.md / three-word-brief.md."
+    - "Evaluator Phase Q includes intellectual-lineage spot-check per framework (each Purpose paragraph names primary authors and works; each Primary sources block carries author + work + year + publisher / URL citations, not generic attribution)."
+    - "Generator prompt prescribes a predecessor-output runtime read of bcf-1-2 (the Verbal category template's default-ordering paragraph is the canonical framework-id sequence)."
+    - "Generator prompt prescribes a research-summary section-read per framework (research-summary.md verbal-identity section names each framework's primary authors, works, methods, and citations)."

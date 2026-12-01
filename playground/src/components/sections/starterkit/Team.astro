@@ -1,0 +1,42 @@
+---
+// S5 — showcase Team / people (starterkit). Extracted from showcase-page-01
+// (variant-b). Open 3-col on a tan band, whitespace-grouped. Renders children ->
+// image + text + email + url + select(single, as a department tag). Copy baked.
+// Tokens via the importing page's playground.css; fonts via its @import. Static
+// subset only.
+---
+<section class="bg-[var(--sek-color-surface-variant)]">
+  <div class="mx-auto max-w-6xl px-8 py-24">
+    <p class="text-[length:var(--sek-font-size-xs)] font-semibold uppercase tracking-[0.18em] text-[color:var(--sek-color-on-surface-variant)]">The people</p>
+    <h2 class="mt-3 font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-2xl)] font-semibold">A small studio</h2>
+    <div class="mt-12 grid gap-10 md:grid-cols-3">
+      <div>
+        <div class="flex h-40 w-full items-center justify-center rounded-[4px] bg-surface text-[length:var(--sek-font-size-xs)] text-[color:var(--sek-color-on-surface-variant)]">headshot</div>
+        <div class="mt-4 flex items-center justify-between">
+          <p class="text-[length:var(--sek-font-size-lg)] font-semibold">Sam Ellery</p>
+          <span class="rounded-[2px] bg-surface px-2 py-0.5 text-[length:var(--sek-font-size-xs)] text-[color:var(--sek-color-on-surface-variant)]">Design</span>
+        </div>
+        <p class="mt-1 text-[length:var(--sek-font-size-md)] text-[color:var(--sek-color-on-surface-variant)]">Design lead</p>
+        <p class="mt-2 text-[length:var(--sek-font-size-sm)] text-[color:var(--sek-color-on-surface-variant)]"><a href="#" class="underline">sam@fieldwork.studio</a> &middot; <a href="#" class="underline">/team/sam</a></p>
+      </div>
+      <div>
+        <div class="flex h-40 w-full items-center justify-center rounded-[4px] bg-surface text-[length:var(--sek-font-size-xs)] text-[color:var(--sek-color-on-surface-variant)]">headshot</div>
+        <div class="mt-4 flex items-center justify-between">
+          <p class="text-[length:var(--sek-font-size-lg)] font-semibold">Marco Reyes</p>
+          <span class="rounded-[2px] bg-surface px-2 py-0.5 text-[length:var(--sek-font-size-xs)] text-[color:var(--sek-color-on-surface-variant)]">Engineering</span>
+        </div>
+        <p class="mt-1 text-[length:var(--sek-font-size-md)] text-[color:var(--sek-color-on-surface-variant)]">Engineering</p>
+        <p class="mt-2 text-[length:var(--sek-font-size-sm)] text-[color:var(--sek-color-on-surface-variant)]"><a href="#" class="underline">marco@fieldwork.studio</a> &middot; <a href="#" class="underline">/team/marco</a></p>
+      </div>
+      <div>
+        <div class="flex h-40 w-full items-center justify-center rounded-[4px] bg-surface text-[length:var(--sek-font-size-xs)] text-[color:var(--sek-color-on-surface-variant)]">headshot</div>
+        <div class="mt-4 flex items-center justify-between">
+          <p class="text-[length:var(--sek-font-size-lg)] font-semibold">Jen Okafor</p>
+          <span class="rounded-[2px] bg-surface px-2 py-0.5 text-[length:var(--sek-font-size-xs)] text-[color:var(--sek-color-on-surface-variant)]">Care</span>
+        </div>
+        <p class="mt-1 text-[length:var(--sek-font-size-md)] text-[color:var(--sek-color-on-surface-variant)]">Support</p>
+        <p class="mt-2 text-[length:var(--sek-font-size-sm)] text-[color:var(--sek-color-on-surface-variant)]"><a href="#" class="underline">jen@fieldwork.studio</a> &middot; <a href="#" class="underline">/team/jen</a></p>
+      </div>
+    </div>
+  </div>
+</section>

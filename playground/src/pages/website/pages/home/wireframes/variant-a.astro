@@ -1,0 +1,106 @@
+---
+// Wireframe variant-a for website/home — "Single-column narrative" (refined).
+// Refinement pass: CTA lifted out of the hero into its own standalone band
+// (still held high at block-2 priority); "how it works" adopts variant-b's 2x2
+// grid; band fills re-alternated so each section reads distinctly.
+// GRAYSCALE LAYOUT ONLY: plain gray utilities, no --sek-* colour family in a
+// compositional role, single-weight adjacent-step type, smallest radius, flat
+// (no shadow), no motion. Structure only, no visual style. Static subset:
+// plain class="...", no className/class:list/{expr}/client:*.
+import '../../../../../../playground.css'
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>home — wireframe variant-a (single-column narrative)</title>
+  </head>
+  <body class="bg-gray-50 text-gray-900">
+    <!-- 1. HERO: identity anchor (block 1) only — CTA lifted into its own band below -->
+    <section class="bg-white border-b border-gray-300">
+      <div class="mx-auto max-w-2xl px-6 py-20 text-center">
+        <div class="mx-auto mb-6 h-10 w-32 border border-gray-300 bg-gray-200 text-xs text-gray-500 flex items-center justify-center rounded-sm">[ SEK logo ]</div>
+        <h1 class="text-2xl font-semibold">Section Editor Kit (SEK)</h1>
+        <p class="mt-3 text-base text-gray-600">A section editor for WordPress. Define your sections once, in config that lives in git, and compose them into pages.</p>
+      </div>
+    </section>
+
+    <!-- 2. PRIMARY CTA (block 2): standalone composite CTA band, separate from the hero, still held high -->
+    <section class="bg-gray-100 border-b border-gray-300">
+      <div class="mx-auto max-w-2xl px-6 py-12 text-center">
+        <p class="text-base text-gray-900">Run it before you read a word of docs.</p>
+        <a href="#" class="mt-3 inline-block rounded-sm bg-gray-900 px-6 py-3 text-base text-white">Get the starter kit</a>
+        <p class="mt-3 text-sm text-gray-500">The starter kit installs SEK into a real theme, so you can define a section and watch it work.</p>
+      </div>
+    </section>
+
+    <!-- 3. THE IDEA (block 3): short-measure centred statement -->
+    <section class="bg-white border-b border-gray-300">
+      <div class="mx-auto max-w-xl px-6 py-16 text-center">
+        <p class="text-lg text-gray-900">Meaning is the carrier of value. The more meaning a section holds, the more value it carries. Keep that meaning in one place and it survives; let it scatter across templates, exports, and databases, and it fades.</p>
+      </div>
+    </section>
+
+    <!-- 4. HOW IT WORKS (block 4): four beats as a 2x2 grid (adopted from variant-b) -->
+    <section class="bg-gray-100 border-b border-gray-300">
+      <div class="mx-auto max-w-5xl px-6 py-16">
+        <h2 class="text-lg font-semibold">How it works</h2>
+        <div class="mt-6 grid gap-4 md:grid-cols-2">
+          <div class="border border-gray-300 rounded-sm p-4 bg-white">
+            <p class="text-base font-semibold">Co-located config</p>
+            <p class="mt-1 text-sm text-gray-600">A section is a YAML file plus a Blade template, side by side.</p>
+            <p class="mt-2 text-sm text-gray-500 underline">How it works &rarr;</p>
+          </div>
+          <div class="border border-gray-300 rounded-sm p-4 bg-white">
+            <p class="text-base font-semibold">Source of truth in version control</p>
+            <p class="mt-1 text-sm text-gray-600">Your sections live in git, reviewable in a pull request, portable across sites.</p>
+            <p class="mt-2 text-sm text-gray-500 underline">How it works &rarr;</p>
+          </div>
+          <div class="border border-gray-300 rounded-sm p-4 bg-white">
+            <p class="text-base font-semibold">Schema-evolution safety</p>
+            <p class="mt-1 text-sm text-gray-600">Change a section's config and reconciliation re-shapes saved data to match, so a config change never breaks a saved page.</p>
+            <p class="mt-2 text-sm text-gray-500 underline">How it works &rarr;</p>
+          </div>
+          <div class="border border-gray-300 rounded-sm p-4 bg-white">
+            <p class="text-base font-semibold">Lost values</p>
+            <p class="mt-1 text-sm text-gray-600">Remove a field and its value moves to Inactive Fields, recoverable, never dropped.</p>
+            <p class="mt-2 text-sm text-gray-500 underline">How it works &rarr;</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. VALUE PRESERVED UPWARD (block 5): centred payoff band -->
+    <section class="bg-white border-b border-gray-300">
+      <div class="mx-auto max-w-xl px-6 py-16 text-center">
+        <h2 class="text-lg font-semibold">Value preserved upward</h2>
+        <p class="mt-3 text-base text-gray-600">The value your discovery and design work created deserves to land with the client, not erode in the tooling. Sections that carry their meaning get used, understood, and maintained. The work the team put in survives into the site's daily life instead of fading across the next handover.</p>
+        <p class="mt-3 text-sm text-gray-500 underline">How it works &rarr;</p>
+      </div>
+    </section>
+
+    <!-- 6. ARTICLES teaser (block 6): single card -->
+    <section class="bg-gray-100 border-b border-gray-300">
+      <div class="mx-auto max-w-2xl px-6 py-16">
+        <h2 class="text-lg font-semibold">Writing</h2>
+        <div class="mt-6 border border-gray-300 rounded-sm p-4 bg-white">
+          <div class="mb-3 h-32 w-full border border-gray-300 bg-gray-200 text-xs text-gray-500 flex items-center justify-center rounded-sm">[ article image ]</div>
+          <p class="text-base font-semibold">The reasoning that produced SEK</p>
+          <p class="mt-1 text-sm text-gray-600">Given away as craft value: useful to your thinking whether or not you adopt the tool.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FOOTER CTAs (block 7): routes row + repeat CTA -->
+    <footer class="bg-gray-800 text-gray-100">
+      <div class="mx-auto max-w-2xl px-6 py-12 text-center">
+        <div class="flex flex-wrap justify-center gap-6 text-sm">
+          <a href="#" class="underline">Compare free and paid</a>
+          <a href="#" class="underline">Read the docs</a>
+        </div>
+        <a href="#" class="mt-6 inline-block rounded-sm border border-gray-400 px-6 py-3 text-base text-gray-100">Get the starter kit</a>
+      </div>
+    </footer>
+  </body>
+</html>

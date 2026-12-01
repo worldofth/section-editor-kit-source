@@ -1,0 +1,16 @@
+# Review-Fix — ffr-3-review: Phase 3
+
+You are the review-fix step for the Phase 3 review of `frontend-flow-restructure`. Remediate the findings the human approved in the human-decision step, and apply any approved lesson and template-catalogue changes inline.
+
+Follow `.context/praxis/templates/review/review-fix.md` in full for the execution methodology (present findings, get/confirm scope, assess complexity, inline-fix vs task-creation vs sub-phase, validation, progress documentation, composition-diagram sync for any template change).
+
+Phase-3-specific notes:
+
+- **Scope is already decided.** The human-decision step recorded the approved scope (which findings, which severities, which lesson/template recommendations). Read the human-decision handoff (`handoffs/human-decision-result.md`) and honour that recorded scope — do NOT re-ask the human to scope. (The base review-fix template was written as a standalone "read review, scope with human, execute" step before the human-decision step existed; this note reconciles the drift. The orchestrator also passes you the human-decision handoff at dispatch.)
+- **This step runs only on REQUEST_CHANGES.** On APPROVE or BLOCK the orchestrator skips review-fix and goes straight to documentation. If you are running, the human chose REQUEST_CHANGES.
+- **Any schema edit stays byte-symmetric across all six sources.** This is the phase's load-bearing discipline. If a finding concerns a key name, shape, anchor note, or drift-fix in the pin schema, apply the fix in ALL SIX parity sources (`frontend-framework/spec.md`, `frontend-quality-floor-and-budgets/spec.md`, `pin-meta.yaml`, `pin-rationale.md`, `design/SKILL.md`, `library/SKILL.md`) in the same pass, plus the `frontend-flow-restructure/spec.md` anchor for the new keys — never fix one source and leave the others drifted. Re-run the paired-grep parity self-check after the fix (one `rg -Fc` per affected key across all six sources) and confirm zero-drift before closing. A single-source fix that reintroduces asymmetry is worse than the original finding.
+- **Hyphenation and single-line pins.** Keep every schema key hyphenated (never underscored). Keep every anchor/pin sentence on one physical line so the evaluator's `rg -F` audit resolves it.
+- **Do not lock beyond the schema, do not touch the mirrors.** `composition-model.md` stays conceptual (do not edit it into a locked schema). The `init/SKILL.md` inline infra mirrors are Phase 7 (ffr-7-1) — if a finding concerns them, route it forward as a coordination note, not an inline fix here.
+- **AVL A4.** If the approved scope closes the parity findings, and the human's Decision 1 was APPROVE-after-fix (CLEAN once remediated), the documentation step closes A4 to `Confirmed`; if unresolved, A4 stays `Pending`. Do not edit the AVL yourself — record what you fixed so the documentation step can disposition A4 correctly.
+
+Write the review-fix result to `handoffs/review-fix-result.md` per the base template's Output Format (findings addressed table, deferred findings, lesson changes applied, template catalogue changes applied + composition-diagram sync note, the post-fix parity self-check output). You do not run git commit — the orchestrator commits.

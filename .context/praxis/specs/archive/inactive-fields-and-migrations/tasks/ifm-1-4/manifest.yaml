@@ -1,0 +1,10 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapted from generator/general.md — PHP transformer + loader edits, no React, no praxis-infra. The model is the existing validation transformer pair at ConfigTransformer.php: transformValidationToConfig (lines 297-327) and transformValidationToEditor (line 879) form a symmetric pair. Mirror both directions for migrations: transformMigrationsToConfig AND transformMigrationsToEditor. The editor-side conversion stamps `_id` UUIDs on each entry (required by the Phase 4 drag-reorder repeater). NOTE: the original task brief carried an outdated premise asserting transformValidationToEditor did NOT exist; that premise was wrong — the method exists at ConfigTransformer.php:879. Always verify codebase facts at runtime before relying on prompt-stated assertions."
+    - "Evaluator includes php-test (PHPUnit covers both round-trip and conflict validation) and lint-config (covers existing YAML configs continue to validate after the new optional migrations field appears in the schema — overlap with ifm-1-1's lint-config gate is intentional; this gate covers PHP read-path validation, ifm-1-1's covered TS-side schema generation)."
+    - "No TypeScript validation gates — pure PHP work, no .ts/.tsx files touched."

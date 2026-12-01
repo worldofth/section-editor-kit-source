@@ -1,0 +1,20 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator: general.md reshaped as a small cross-repo edit + script regeneration brief, following spec.md § Inbound Coordination Notes [ms-6-2] exactly; the listing URL comes only from pds-6-3's listed submission-result (blocked exit otherwise)."
+    - "The marketing-site register's [ms-6-2] note names the placeholder as https://wordpress.org/plugins/ while kit/README.md carries https://wordpress-org.example.invalid; sweeps cover both and the README wins."
+    - "ZIP determinism proven by a second build:kit (fresh or identical sha256); contents checked with unzip: README byte-equal to kit/README.md, starterkit/app/filters.php's sek/render_mode returning 'sage' ([pds-2-2 → pds-6-4]), no filter in starterkit-classic (D2)."
+    - "Evaluator: evaluator/prompt.md under the Isolated Sub-Package Phase Profile (marketing-build, marketing-test; root suites N/A only after verifying the eslint/vite exclusions), plus an independent rebuild reproducing the generator's sha256 and an independent URL read from pds-6-3."
+    - "Documentation: standard.md, model raised to sonnet (closes notes in two specs' registers, appends to spec § Inbound Coordination Notes, two-repo commit messages)."
+    - "Out of scope, named: marketing-site/src/config/urls.ts WP_ORG_URL (Netlify env, owned by the marketing-site live-wiring follow-up)."
+    - "Context delivery: Mode B (empty context[] + annotated runtime-read list)."
+    - "Post-review (fix all): listing URL and slug read from pds-6-3's machine-readable submission-result lines (M3); curl -g for the plugins API (M4); the documentation step flips the quoted open [ms-6-2] token at spec.md:171 in place, not only appends (M6); touch kit/README.md before the determinism rebuild (L9); an explicit em-dash check on kit/README.md, because marketing-site's no-emdash test walks src/ only (L10); the quoted line-start copy at marketing-site session-031.md:65 is flipped too (L11)."
+    - "Second post-review (fix all): the [ms-6-2] closure sweep is scoped to progress/ and spec.md and uses the [ms-6-2 regex so the short-tag copy at session-007.md:84 is flipped too (N-M1); build:kit always rebuilds (force: true), so the touch/fresh wording is gone (N-L1); the root-rg claim restated as ignore-file dependent (root .ignore re-includes nested repos)."
+    - "Third post-review: sentence break in the documentation step's [ms-6-2] sweep instruction repaired."
+    - "Seventh post-review: on a guardrail failure the documentation step gives only a monorepo commit message and tells the orchestrator not to commit the marketing-site changes (T-L1 class)."
+    - "Eighth post-review: Step 1's nested-repo commit wording limited to a pass; on failure the marketing-site changes are recorded as left uncommitted (U-L2)."
+    - "Ninth post-review: a guardrail-failure session still re-carries the open notes."

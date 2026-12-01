@@ -1,0 +1,45 @@
+task_id: ftc-9-review
+title: "Phase 9 review"
+phase: 9
+
+pipeline:
+  - step: review
+    optional: false
+    model: opus
+    prompt: review/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/review-result.md
+
+  - step: human-decision
+    optional: false
+    prompt: review/human-decision.md
+    context: []
+    dynamic:
+      handoffs: from:review
+    handoff: handoffs/human-decision-result.md
+
+  - step: review-fix
+    optional: false
+    model: opus
+    prompt: review/review-fix.md
+    context: []
+    dynamic:
+      handoffs: from:review
+    handoff: handoffs/review-fix-result.md
+
+  - step: documentation
+    optional: false
+    model: haiku
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

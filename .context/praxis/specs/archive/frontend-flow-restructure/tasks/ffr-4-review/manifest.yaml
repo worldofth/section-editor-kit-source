@@ -1,0 +1,14 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md is a thin adapter (mirrors ffr-3-review house style): it points the reviewer at templates/review/phase-review.md for the full methodology and the three-section spine (Section 1 Code Findings / Section 2 Lesson Recommendations / Section 3 Template Catalogue Recommendations) rather than re-stating it, and layers Phase-4-specific focus areas on top."
+    - "NO phase-specific appendix — unlike ffr-3-review's six-source parity matrix (a quantitative audit), a single-SKILL scoping/boundary review has no per-key or per-source matrix to build; the three-section spine plus the focus areas suffice. The manifest records this deliberate omission so a downstream reviewer does not read the missing appendix as drift from the ffr-1/2/3-review pattern."
+    - "The load-bearing Phase-4 review dimension is scope correctness: the content-hierarchy route must be text-only AND page-only, with boundaries asserting no colour/type/LAYOUT/components (the no-layout line is what distinguishes it from wireframe, which still carries structural layout notes). Secondary dimensions: routes.md registration (entry added, Status five→six, wireframe entry correctly left for Phase 5), non-enforced bidirectional movement documented, write-path coherence against composition-model.md + the Phase-7 coordination note, artefact-format parity with priority-guide.md, boundary integrity (wireframe SKILL / priority-guide template / pin schema untouched), and conversational-route parity (phase-gated, main-thread, no subagents, pre-init refusal)."
+    - "human-decision.md carries the scope-correctness verdict into Decision 1 (APPROVE / REQUEST_CHANGES / BLOCK) rather than a parity verdict; Decisions 2 and 3 are the standard lesson and template-catalogue gates."
+    - "review-fix.md carries the Phase-4 boundary discipline: any approved fix stays within the content-hierarchy SKILL + routes.md; it must NOT touch wireframe/SKILL.md, the priority-guide.md template, or the pin schema (later phases own those). Honours the human-decision recorded scope; does not re-ask."
+    - "documentation step uses templates/documentation/review.md (review-pipeline shape), model haiku. No AVL row is scoped to Phase 4 — record the explicit 'no row closes this phase' disposition. On a passing review, advance current_phase to 4 and next_task to ffr-5-1 (deps [ffr-3-review, ffr-4-review] both then satisfied). Confirm the standing init/SKILL.md Phase-7 coordination note and the two new ffr-4-1 notes (Phase-7 altitude scaffold, Phase-5 wireframe-catalogue reword) remain correctly carried forward."

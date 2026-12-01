@@ -1,0 +1,32 @@
+session_file: .context/praxis/specs/inactive-fields-and-migrations/progress/session-001.md
+session_number: 1
+commit_message: |
+  [ifm-1-1]: feat - Add MigrationRule type + handle pattern + regen schemas
+
+  Establishes the data-model and schema groundwork for the inactive-fields-
+  and-migrations spec. Adds the MigrationRule discriminated union and an
+  optional `migrations?: MigrationRule[]` field to both SectionConfig and
+  PostTypeConfig interfaces. Reserves `.` as the dotted-path delimiter by
+  adding `^[a-zA-Z_][a-zA-Z0-9_-]*$` as the handle-pattern constraint in
+  both JSON schemas via the existing post-processor, and ships a one-shot
+  `scripts/lint-handle-pattern.js` to validate the constraint against every
+  shipped YAML config before regeneration. Regenerated both schemas via
+  `npm run generate:schema` (no hand edits).
+
+  Confirms Assumption A1 (handle-pattern compatibility) via discovery-first
+  lint: 50 files scanned, 974 handles checked, zero violations found.
+
+  Records session-001 in the spec progress index.
+
+  Co-Authored-By: {orchestrator will substitute} <noreply@anthropic.com>
+task_status_intent_received:
+  status: passed
+  failure_count: 0
+  reason: ""
+task_status_change:
+  from: pending
+  to: passed
+phase_completed: null
+deviations_recorded: []
+diagram_updates: null
+audit_summary: null

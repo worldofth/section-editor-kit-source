@@ -1,0 +1,88 @@
+/*
+ * Docs image lightbox: click-to-enlarge popup for docs screenshots.
+ *
+ * Paired with `../lib/lightbox/lightbox.client.js` (wired via
+ * `../lib/lightbox/integration.mjs`, registered in astro.config.mjs's
+ * `integrations` array). The overlay is a single reused node the client
+ * script appends to <body> on first open.
+ *
+ * Reduced-motion: per this project's determinism rule (motion gated
+ * behind `prefers-reduced-motion`), the open/close cross-fade only exists
+ * inside a `(prefers-reduced-motion: no-preference)` block. Under reduced
+ * motion the `.is-open` class toggle still shows/hides the overlay, just
+ * instantly (no transition property applies), so a reduced-motion viewer
+ * never sees the fade.
+ */
+
+.sl-markdown-content img {
+  cursor: zoom-in;
+}
+
+.sek-lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  /* Deliberately NOT flex/grid-centered: many docs screenshots are tall,
+     full-page admin captures (portrait, >2x viewport height). Centering
+     via align-items would either clip the top of the image or (depending
+     on engine) make it unreachable by scroll. A plain scrollable block
+     container with the image auto-margined horizontally guarantees the
+     image renders at its full available WIDTH (genuinely larger/more
+     readable than the inline embed) and stays fully reachable via
+     scroll: see the sizing note on `__image` below. */
+  overflow-y: auto;
+  padding: 4vh 4vw;
+  margin: 0;
+  border: 0;
+  background: rgb(0 0 0 / 0.85); /* fallback pre-color-mix */
+  opacity: 0;
+  visibility: hidden;
+  cursor: zoom-out;
+}
+
+@supports (color: color-mix(in oklab, red, red)) {
+  .sek-lightbox-overlay {
+    background: color-mix(in oklab, var(--sek-color-on-surface) 85%, transparent);
+  }
+}
+
+.sek-lightbox-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sek-lightbox-overlay {
+    transition:
+      opacity var(--sek-duration-return, 250ms) ease,
+      visibility var(--sek-duration-return, 250ms) ease;
+    /* Lets `visibility` participate in the transition as a discrete
+       property instead of snapping instantly, so the opacity fade-out is
+       actually visible before the overlay leaves the accessibility tree /
+       hit-testing. Degrades gracefully (instant visibility swap, opacity
+       still fades) on engines that don't support it yet. */
+    transition-behavior: allow-discrete;
+  }
+}
+
+.sek-lightbox-overlay__image {
+  display: block;
+  /* Width-first sizing, no max-height: the image renders at up to the
+     full padded overlay width (its natural size if narrower). This is
+     what makes the popup GENUINELY larger than the inline embed: docs
+     screenshots are typically ~3x their inline column width at natural
+     resolution. Height is unconstrained on purpose; the overlay scrolls
+     (see above) for images taller than the viewport rather than shrinking
+     the whole image down to fit, which would defeat the point of a
+     "zoom to read" affordance for tall full-page captures. */
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: var(--sek-radius-sm, 4px);
+  box-shadow: 0 0.5em 2em rgb(0 0 0 / 0.4);
+  cursor: zoom-out;
+}
+
+body.sek-lightbox-open {
+  overflow: hidden;
+}

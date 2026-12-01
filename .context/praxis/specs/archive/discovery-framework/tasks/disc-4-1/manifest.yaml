@@ -1,0 +1,13 @@
+task_id: disc-4-1
+
+pipeline_template: base/standard-pipeline.yaml
+
+generator_template: generator/skill-implementation.md
+evaluator_template: evaluator/prompt-markdown-only.md
+documentation_template: documentation/standard.md
+
+customisations:
+  - The generator prompt combines skill-implementation's base authoring discipline with runtime-read pointers to two praxis route patterns named in the plan — `create-spec/SKILL.md` (conversational phase-gating with "wait for user approval" gates) and `pause/SKILL.md` (reflection-style routes that read accumulated state and produce artefacts). The combining is explicit in the context-references file and in the Predecessor Output / Pattern Sources sections of the prompt. The plan names both as pattern sources; the generator is told to copy the shape, not the content.
+  - The evaluator prompt adapts the markdown-only four-phase template (S, P, Po, Q) plus Phase A two-pass acceptance audit. Phase C (source-citation spot-check) does not run because `spec-assumption-verification` is not prescribed. The Phase A audit fires because both `acceptance-criteria` and `two-pass-acceptance-audit` apply to the skill contract's enumerable four elements (re-entry, skip-with-reason, coverage-tracking, artefact-format) plus the phase-gate structure, frontmatter, and portability layer 1.
+  - The documentation template is the standard variant. A skill-authoring task with a well-specified enumerable contract does not warrant the deviation variant unless the generator actually reports a substantive deviation — the documentation agent switches autonomously when it reads the handoff.
+  - The context-references.md pattern is carried forward from Phase 3 (used in all three Phase 3 tasks with zero friction per disc-3-review). It contains runtime-read pointers, the authoritative 4-element contract, the identity-category framework list, the current `.context/discovery/` state (does not exist on disk; skill must handle both populated and unpopulated trees), and the portability identifier strip list.

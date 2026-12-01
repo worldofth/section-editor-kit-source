@@ -1,0 +1,27 @@
+# DnD-kit accessible-name scope hazard
+
+**What we learned**: `@dnd-kit/sortable`'s `useSortable` hook spreads `attributes` onto the sortable element, which includes `role="button"`. The Accessible Name and Description Computation algorithm computes a `role="button"` element's accessible name by concatenating all descendant text content (Step 2F of the AccName spec). Playwright's `getByRole('button', { name: /<some text>/ })` therefore matches the *outer DnD-kit sortable wrapper* whenever the wrapper encloses descendant elements whose combined text matches `<some text>` — even when the actual target is a nested button several DOM levels deeper. Clicks on the outer wrapper may *seem* to work because DOM click events propagate, but the match is brittle: any future DnD-kit update that consumes clicks (or any change in the sortable's pointer-event handling) will silently break the spec.
+
+The hazard generalises beyond DnD-kit. Any wrapper that (a) exposes `role="button"` and (b) inherits descendant text into its accessible name will exhibit the same shadowing pattern. Custom card components with `role="button"` on the outer element, `role="link"` wrappers around heading text, ARIA-composite widgets, etc. are all candidates.
+
+**Origin story**: ifm-2-1 iter-2 (May 2026). The Playwright spec for `InactiveFieldsPanel` initially used `getByRole('button', { name: /Inactive Fields/i }).first()` to address the panel's shadcn AccordionTrigger. Each section card is wrapped in a `useSortable` div with `role="button"`, and the descendant text of that wrapper includes the panel trigger's text ("Inactive Fields"). The locator matched the outer sortable wrapper, not the trigger. A test-body click on the wrapper toggled the *section card's* accordion (because the click propagated through the wrapper down to the section card's own AccordionTrigger) rather than expanding the panel inside the section card. The failure surfaced as "panel content not visible" — diagnosis took four rounds of locator inspection before the accessible-name overlap was identified.
+
+Resolved with two strategies, each addressing a distinct nesting shape:
+
+1. **Distinct triggers — use `data-slot` attributes** (preferred when authoring or modifying the component): shadcn UI primitives emit a `data-slot` attribute on the underlying Radix primitive. For panel triggers, use `locator('button[data-slot="accordion-trigger"]', { hasText: /<label>/i })` — this addresses the actual trigger button regardless of any wrapping `role="button"` elements above it. When the host component uses Radix primitives directly (without the shadcn wrapper) and lacks `data-slot`, add it: `ComponentCard.tsx` was patched in ifm-2-review M2 fix to add `data-slot="section-card-trigger"` on the raw `AccordionPrimitive.Trigger`, so the spec can address the trigger button precisely.
+
+2. **Scoped content via `aria-controls`** (when the relationship between trigger and content matters): Radix sets `aria-controls` on triggers to point at their controlled content region's `id`. Read `aria-controls` from the trigger *before* clicking, then scope subsequent locators inside `page.locator('#${controlsId}')`. This avoids ambiguity when multiple accordion items share the same trigger label and is precise regardless of nesting depth.
+
+**Click-propagation false-positive trap**: be especially wary of locators that match the wrong element but appear to work. DOM click events propagate by default, so a click on the outer sortable wrapper can still trigger the inner button — but only for clicks, and only when nothing in between calls `stopPropagation()`. Assertions that check post-click state (panel content visible, value updated) may pass for one shape and fail for another, making the hazard intermittent. Always verify the locator resolves to a single element with the expected `tagName` and `data-*` attributes during initial spec authoring — `await locator.evaluate(el => ({ tag: el.tagName, slot: el.getAttribute('data-slot') }))` is a one-shot diagnostic.
+
+**When it applies**:
+- Any Playwright spec that needs to click a button nested inside a DnD-kit sortable / draggable wrapper.
+- Any Playwright spec that needs to click a button nested inside *any* element with `role="button"` whose descendant text overlaps the target's accessible name (custom card components, link-wrapped headings, ARIA composites).
+- Specs targeting Radix Accordion / Collapsible / Disclosure widgets when the trigger label is also rendered as text elsewhere in an ancestor's accessible-name path.
+
+**Counter-examples**:
+- Specs targeting buttons outside any `role="button"` ancestor — `getByRole('button', { name })` works as expected.
+- Components where the DnD-kit wrapper's accessible name is explicitly overridden via `aria-label` to something distinct from descendant text — overrides defeat the descendant-concatenation rule.
+- Specs where the descendant text of the outer wrapper is *only* the target's label (no other inner buttons with overlapping names) — the locator coincidentally resolves to the correct element via click propagation, but this is a fragile coincidence and the `data-slot` approach is still preferred.
+
+**Validation**: 1 application — ifm-2-1 iter-2. The hazard is currently new in the codebase but the mitigation strategies (data-slot, aria-controls) are generic and will apply to any future Playwright spec interacting with DnD-kit-wrapped content. Re-validate at the next phase that authors a Playwright spec touching sortable content.

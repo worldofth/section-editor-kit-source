@@ -1,0 +1,47 @@
+task_id: cef-6-2
+title: "Wrap field editor render in implicit Content/Options tabs"
+phase: 6
+
+base_pipeline: templates/base/standard-pipeline.yaml
+
+generator_template:
+  source: templates/generator/react-component.md
+  approach: adapting
+  customisations:
+    - "Explicit 'locate the integration site empirically' direction: the plan names ComponentBody.tsx and possibly TopLevelFields.tsx, but the partition should land where a field's sub-field list is iterated. Generator must read both files, understand what the config-editor UI actually renders when editing a field-type YAML, and place the partition at the right layer"
+    - "Predecessor Output section: cef-6-1 exports COMMON_OPTION_HANDLES as a readonly tuple of 5 handles from src/components/fields/FieldRenderer.tsx. Import directly via '@/components/fields/FieldRenderer' (no barrel). Consumer uses .includes(handle as (typeof COMMON_OPTION_HANDLES)[number])"
+    - "Explicit anti-special-case guard: tab/tabs/sections YAMLs declare zero common options, so partition naturally produces an empty Options list and the code renders single view. The generator MUST NOT add a special-case check for config.type === 'tab' | 'tabs' | 'sections' — the plan explicitly calls this out. The partition logic is purely data-driven"
+    - "Explicit anti-abstraction guard: no helper utility file, no generic 'field-group' primitive, no per-field-type override mechanism. Partition is one place, hardcoded by COMMON_OPTION_HANDLES membership. This codifies the premature-abstraction lesson prescribed for this task"
+    - "Portal-container-radix lesson applied: Radix Tabs DOES use portals for some primitives but Tabs.Content is inline (verified by reading src/components/ui/tabs.tsx — TabsContent renders directly, not via Portal). Still, the prompt directs the generator to verify at runtime by reading ui/tabs.tsx and confirming the component uses TabsPrimitive.Content (inline) rather than TabsPrimitive.Portal. If the Radix version in use does portal, App.tsx's existing PortalContainerProvider covers ComponentBody and TopLevelFields — no new provider needed, but the generator must confirm the inheritance chain"
+    - "Adornment-nested-tabs non-conflict: the adornment field on every common-options field-type is itself a type: tabs (Pre/Post). It lives in the Options tab. Outer Content/Options tabs wrap an Options list containing a TabsField (Pre/Post). The prompt directs the generator to verify visually via the browser test that the nesting reads cleanly"
+    - "Test-alongside-implementation: write a unit test for the partition logic (assert partition given a mixed field list; assert empty Options list renders single view) co-located with whichever component hosts the wrapping. Browser scenarios cover text/tabs/children field editors"
+
+evaluator_template:
+  source: templates/evaluator/prompt.md
+  approach: adapting
+  customisations:
+    - "Full mechanical suite applies: type-check, lint, test, build. No php-test (no PHP change expected). lint-config not in validations array — no field-type YAML edits expected"
+    - "Browser testing required: the feature is rendering-relevant. Required scenarios: (a) edit a text field-type YAML → Content + Options tabs visible; (b) edit a tabs field-type YAML → single view, no Content/Options tabs; (c) edit the children field-type YAML (which declares common options per spec research) → Content + Options tabs; (d) save round-trip on a cloned showcase.yaml (NOT the shipped path) to confirm no transformer regression introduced by the UI change"
+    - "Save round-trip gate: per the evaluator template's fixture-isolation rule, the scenario MUST clone showcase.yaml to a throwaway path before any save — never save through the shipped fixture. If the generator's browser scenarios name src/dev/configs/showcase.yaml or site/web/app/themes/sage/resources/views/blocks/*.yaml as the save target, flag as a finding"
+    - "Qualitative review dimensions: (1) partition logic is data-driven — no special-case for config.type === 'tab'/'tabs'/'sections'; (2) no new helper utility file (premature-abstraction); (3) inner Pre/Post adornment tabs render correctly inside the Options tab (not a flat chain); (4) COMMON_OPTION_HANDLES imported from @/components/fields/FieldRenderer directly, not via a barrel; (5) partition is at the right layer — inside the component that iterates a section's fields (ComponentBody for section-card bodies; possibly TopLevelFields if top-level field iteration also needs it); (6) no changes to field-type YAMLs"
+    - "Test expectations: the unit test file should assert partition behaviour using a fabricated SectionConfig with fields whose handles span common + non-common; it should assert single-view render when commonFields is empty, tabbed render when non-empty"
+
+documentation_template:
+  source: templates/documentation/standard.md
+  approach: as-is
+  notes: "Default to standard. If generator reports a scope deviation (e.g., partition site turned out to be different from the plan's ComponentBody guess), the documentation agent auto-switches to deviation.md"
+
+context_files: []  # all references are files in the live repo, read at runtime — including cef-6-1's handoff
+
+validations:
+  - type-check
+  - lint
+  - test
+  - build
+  - browser
+
+lessons_applied:
+  - portal-container-radix
+  - premature-abstraction
+
+diagrams: []

@@ -1,0 +1,14 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Reframed the review prompt around findings.md quality rather than code changes — Phase 3 produced a document, not a diff"
+    - "Added an Audit Quality Assessment section feeding into Code Findings — severity categorisation soundness, citation plausibility, cosmetic grouping discipline"
+    - "Added a Phase-4 readiness gate — review recommends iteration if findings.md is under-specified for /create-tasks"
+    - "Human-decision prompt surfaces the post-approval workflow — /create-tasks against findings.md is a manual human step, not automatic orchestrator action"
+    - "Review-fix prompt notes that remediation in Phase 3 will most likely edit findings.md itself, not touch code or templates"
+    - "Documentation prompt uses review.md variant with Phase-3-specific next-task logic — cef-4-1 has no folder yet, /create-tasks runs after approval"

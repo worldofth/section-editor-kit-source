@@ -1,0 +1,27 @@
+entries:
+  - step: generator
+    file: generator-result-1.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-11-26T12:07:08Z
+  - step: evaluator
+    file: evaluator-result-1.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-11-26T12:12:14Z
+    next_step: generator   # orchestrator override: evaluator verdict pass, but F1 (bootstrap.test.tsx unhandled `window is not defined` flake, full-suite exit 1 on run 1) is a test failure and maker policy is that test failures are never out of scope, baseline included
+  - step: generator
+    file: generator-result-2.md
+    iteration: 2
+    status: complete
+    timestamp: 2026-11-26T12:15:44Z
+  - step: evaluator
+    file: evaluator-result-2.md
+    iteration: 2
+    status: complete
+    timestamp: 2026-11-26T12:19:09Z
+  - step: documentation
+    file: documentation-result-1.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-11-26T12:23:43Z

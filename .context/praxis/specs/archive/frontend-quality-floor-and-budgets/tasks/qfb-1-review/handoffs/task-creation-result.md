@@ -1,0 +1,23 @@
+# Task Creation Result — qfb-1-review
+
+## Task overview
+
+`qfb-1-review` is the Phase 1 gate for the `frontend-quality-floor-and-budgets` spec. It reviews the two implementation tasks — `qfb-1-1` (the value-layer generator + freshness trio) and `qfb-1-2` (the transcluded prose craft-floor body) — that together build the compiled design-contract spine. Phase 1 is the foundation every later phase reads, so this review's load-bearing job is to confirm the freshness contract, the generator determinism, the detector-parser coexistence, and the verbatim-transclusion fidelity are all sound before Phase 2's detector floor is built on top. It uses the review pipeline (review → human-decision → optional review-fix → documentation) and requires human review.
+
+## Template catalogue patterns referenced
+
+The review step adapts `templates/review/phase-review.md` for a single-phase review. The adaptation follows the structural-integrity discipline the create-next-tasks skill mandates for review prompts: the three-section spine (Section 1 Code Findings / Section 2 Lesson Recommendations / Section 3 Template Catalogue Recommendations) plus the four pre-spine headers is preserved verbatim, and the Phase-1-specific concerns are layered onto Section 1's existing dimensions rather than promoted to competing top-level sections. The one phase-specific verification cluster (generative-artefact pipeline checks + AVL closure) is rendered as a single appendix after Section 3 and before the Recommendation, per the base template's canonical appendix pattern — not as a flat numbered peer of the three sections. The prompt deliberately does not re-state the base template's severity scheme or report scaffold (that competes with the base template loaded via the "adapts" reference); it adds only the phase's focus areas.
+
+The human-decision step adapts `templates/review/human-decision.md` with its three sequential gates intact. The review-fix step adapts `templates/review/review-fix.md` and adds the note that the human-decision step already scoped the work (compensating for the known template drift where review-fix assumes it scopes interactively). The documentation step uses `templates/documentation/review.md` — the review-pipeline variant whose context contract expects the review/human-decision/review-fix handoffs.
+
+## Validations rationale
+
+`[]`. Review tasks run no mechanical checks of their own; the review step *runs* validation commands as part of its analysis (and Appendix A independently re-runs the generator/freshness/idempotence checks), but the task's `validations` array is empty because there is no generator deliverable to gate. This matches every other review task in the spec.
+
+## Prompt design choices
+
+The review prompt is optimised for catching the failure modes that would silently propagate from a weak spine: a collapsed exit-1/exit-2 distinction, a non-deterministic generator, a paraphrased (rather than verbatim) transclusion block, and a fabricated spacing set. It names each as a specific focus area and, critically, instructs the reviewer to verify the verbatim-transclusion fidelity *independently* rather than trusting the freshness test — because a deterministic paraphrase passes freshness yet breaks the drift-guard against brand, exactly the subtle gap the task evaluators' Phase T4 is designed to catch but which a review must re-confirm. Appendix A makes the independence discipline explicit (re-run, do not trust the recorded Phase T passes) and ties the AVL closure audit (chiefly A4) to concrete replayable commands. The human-decision prompt front-loads the severity weighting for Phase-1-specific findings so the human isn't left guessing whether a broken freshness contract is "just a Medium".
+
+## Concerns and risks
+
+The review depends on the two implementation tasks having produced their handoffs and progress sessions before it runs — standard for a phase-gate review, but worth noting that the reviewer's Context Loading will read task-creation handoffs, generator/evaluator handoffs, and progress sessions that do not exist until qfb-1-1 and qfb-1-2 execute. The main substantive risk is that the reviewer under-verifies the verbatim-transclusion claim by leaning on the green freshness test; the prompt mitigates this by explicitly requiring a per-source spot-check against the live brand files in both Section 1's focus areas and Appendix A. Secondarily, A4 is only partially closable in Phase 1 (full closure needs the Phase 2 flatten step) — the appendix instructs the reviewer to confirm the partial disposition is correct rather than treating an un-advanced row as a defect.

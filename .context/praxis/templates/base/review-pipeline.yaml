@@ -1,0 +1,128 @@
+# Review Pipeline
+#
+# Defines the review task pipeline structure. A review pipeline runs at the end
+# of a phase (or across all phases for a full-spec review). The pipeline has
+# four steps: review, human-decision, review-fix (conditional on the human's
+# decision), and documentation. The documentation step always runs — it is the
+# single writer of task status to `tasks/index.yaml` and records the review
+# session in the progress index, so every review task closes out the same way
+# implementation tasks do.
+#
+# Usage: The orchestrator references this pipeline definition when a phase
+# completes with `requires_human_review: true` or when all phases are done.
+
+pipeline:
+  name: review
+  description: Phase or full-spec code review with human-in-the-loop remediation
+
+  steps:
+    - id: review
+      name: Code Review
+      model: opus
+      description: AI-driven analysis of changes across multiple quality dimensions
+      template:
+        phase_review: templates/review/phase-review.md
+        full_spec_review: templates/review/full-spec-review.md
+      selection: |
+        Use phase-review.md when reviewing a single completed phase.
+        Use full-spec-review.md when reviewing the entire spec holistically:
+          - All phases are complete
+          - User explicitly requests full-spec review
+          - All phases have already been individually reviewed
+      produces: "{{spec_path}}/reviews/phase-{N}-review.md or {{spec_path}}/reviews/full-spec-review.md"
+      re_review: |
+        When a previous review report exists for the same phase, this is a
+        re-review (verification pass after remediation). The template handles
+        scoping the diff to remediation commits and verifying previous findings.
+        Output goes to phase-{N}-re-review.md instead.
+
+    - id: human-decision
+      name: Human Review Decision
+      description: Human reviews the AI report and decides next action
+      type: human
+      note: |
+        This is NOT an agent step. The orchestrator executes the human-decision
+        step in the main conversation thread, not via a subagent, because it
+        requires live dialogue with the human. The orchestrator reads the step
+        prompt, presents the findings inline, walks through the three decision
+        gates (code findings, lessons, template catalogue), and writes the
+        handoff artifact based on the human's responses.
+
+        The human reads the review report and chooses one of:
+          APPROVE         - Phase/spec passes review, skip review-fix, continue
+                            to documentation step to record the clean pass.
+          REQUEST_CHANGES - Issues need fixing, proceed to review-fix step,
+                            then documentation.
+          BLOCK           - Critical issues, mark relevant task as failed.
+                            documentation step still runs and records the
+                            blocked state.
+      decisions:
+        approve:
+          next: documentation
+          description: No further action needed. Phase passes review. Documentation step records the clean pass.
+        request_changes:
+          next: review-fix
+          description: Proceed to remediation step, then documentation.
+        block:
+          next: documentation
+          description: Mark task as failed. Human intervention required. Documentation step records the blocked state and writes the failure intent.
+          side_effect: "Set most relevant task status to 'failed' in tasks/index.yaml via the documentation step"
+
+    - id: review-fix
+      name: Review Remediation
+      description: Fix findings from the review report, either inline or by creating tasks
+      template: templates/review/review-fix.md
+      conditional: true
+      condition: "Only runs if human-decision step chose REQUEST_CHANGES"
+      produces: |
+        Inline path: code changes (no progress session — that is the documentation step's job)
+        Task creation path: new task files + updated tasks/index.yaml
+      follows_up_with: |
+        Always followed by the documentation step, which records the review
+        outcome in the progress index and updates the task status. After the
+        documentation step completes, recommend re-running the review step
+        as a re-review to verify the fixes landed correctly.
+
+    - id: documentation
+      name: Review Documentation
+      # Model rule (pds-2.5-review Rec 1): haiku is the default only for
+      # documentation steps that do no register work (a review's
+      # documentation step usually re-carries or closes notes, so expect
+      # sonnet). Task creation raises this to `model: sonnet` whenever the
+      # task closes, re-addresses or emits
+      # COORDINATION-NOTE tokens, or edits the spec's Assumption Validation Log.
+      # Evidence: three haiku register/AVL failures in plugin-directory-submission
+      # (pds-1.5-1, pds-2-2, pds-2.5-1: dropped line-start token, no self-grep,
+      # record errors) against one clean sonnet run (pds-2-5). The failures were
+      # instruction-compliance, not knowledge gaps, so the model is the lever.
+      model: haiku
+      description: Record the review outcome, write the progress session, update task status
+      template: templates/documentation/review.md
+      dynamic:
+        handoffs: all
+        progress: path
+      produces: |
+        {{spec_path}}/progress/session-{NNN}.md (type: review or review-fix)
+        updated {{spec_path}}/tasks/index.yaml (review task status, next_task, current_phase)
+        {{spec_path}}/tasks/{task_id}/handoffs/documentation-result-{iteration}.md
+      note: |
+        The documentation step runs regardless of the human-decision path.
+        It consumes all handoffs from prior steps (review + human-decision,
+        plus review-fix if it ran) and records the outcome as a single
+        progress session. This makes review tasks close the same way
+        implementation tasks do — via a documentation step that owns
+        status writes and progress-index updates. The orchestrator passes
+        a `task_status_intent` object to the documentation step:
+          - APPROVE → status: passed, failure_count unchanged
+          - REQUEST_CHANGES after successful review-fix → status: passed
+          - REQUEST_CHANGES with unresolved findings → status: failed
+          - BLOCK → status: failed
+
+  triggers:
+    phase_review:
+      - "All tasks in a phase have status 'passed' or 'superseded'"
+      - "Any task in the phase has requires_human_review: true"
+    full_spec_review:
+      - "All tasks across the spec have status 'passed' or 'superseded'"
+      - "User explicitly requests full-spec or cross-phase review"
+      - "All phases already individually reviewed (no unreviewed phase found)"

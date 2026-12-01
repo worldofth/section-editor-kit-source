@@ -1,0 +1,45 @@
+@import "tailwindcss" theme(static);
+@import "./relume.css";
+@import "./tokens.css";
+@config "../../tailwind.config.js";
+@source "../views/";
+@source "../../app/";
+@source "../../node_modules/@relume_io/relume-ui/dist/";
+
+/* SEK brand-token -> Tailwind utility-name mapping (mirrors playground.css's
+   @theme block exactly, so the Starterkit sections can use plain
+   Tailwind color utilities like bg-surface/text-on-surface alongside the
+   pinned designs' var(--sek-*) arbitrary-value classes). See tokens.css for
+   the underlying --sek-* custom properties this maps onto. */
+@theme {
+  --color-primary: var(--sek-color-primary);
+  --color-on-primary: var(--sek-color-on-primary);
+  --color-secondary: var(--sek-color-secondary);
+  --color-on-secondary: var(--sek-color-on-secondary);
+  --color-surface: var(--sek-color-surface);
+  --color-on-surface: var(--sek-color-on-surface);
+}
+
+/* Body-default font matches playground.css: elements that don't set an
+   explicit font-[family-name:var(--sek-font-family-*)] class (e.g. Hero's
+   eyebrow/intro/CTA text) inherit Manrope, matching the pinned designs'
+   unset-means-body-font convention. */
+body {
+  font-family: var(--sek-font-family-body);
+}
+
+.banner {
+  @apply bg-white shadow-xxsmall;
+}
+
+.banner .brand {
+  @apply text-lg font-semibold text-gray-900 no-underline;
+}
+
+.banner .nav-primary .nav a {
+  @apply text-sm font-medium text-gray-600 no-underline transition-colors hover:text-gray-900;
+}
+
+.banner .nav-primary .nav .current-menu-item > a {
+  @apply text-gray-900;
+}

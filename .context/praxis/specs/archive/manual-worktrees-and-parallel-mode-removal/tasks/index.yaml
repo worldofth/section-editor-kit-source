@@ -1,0 +1,272 @@
+spec: manual-worktrees-and-parallel-mode-removal
+created: 2026-05-13T00:00:00Z
+current_phase: 999
+next_task: null
+
+meta:
+  total_tasks: 13
+  phases:
+    - phase: 1
+      title: Lint-leak fix
+    - phase: 2
+      title: Worktree scripts re-home and reshape
+    - phase: 3
+      title: Makefile targets
+    - phase: 4
+      title: Praxis parallel-mode demolition
+    - phase: 5
+      title: MEMORY.md cleanup
+    - phase: 999
+      title: Spec completion
+  rules:
+    - Avoid deleting or editing tests without understanding their purpose
+    - Do not mark passes without actually running validation
+    - Update status immediately after completing task
+    - When reality pushes back, explore before correcting
+    - Tasks can be restructured if learning reveals better approach
+  deviation_tracking:
+    expected_per_10_tasks: 3
+    current_count: 5
+    tasks_with_deviations: [mwpr-2-1]
+    convention: "Only plan-level deviations that survive into the final task state count toward current_count / tasks_with_deviations. Iteration-scope-revision deviations resolved within the same task (e.g., mwpr-4-1's iter-1 → iter-2 scope adjustments) are recorded in the session narrative for audit but do not increment the running counters."
+
+tasks:
+  - id: mwpr-1-1
+    title: Add .claude/parallel-worktrees/** to ESLint globalIgnores and tsconfig excludes
+    phase: 1
+    folder: tasks/mwpr-1-1/
+    status: passed
+    complexity: 15min
+    dependencies: []
+    default_model: sonnet
+    validations: [type-check, lint]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: mwpr-1-review
+    title: Phase 1 review
+    phase: 1
+    folder: tasks/mwpr-1-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [mwpr-1-1]
+    default_model: opus
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: mwpr-2-1
+    title: Move and reshape worktree scripts to ./scripts/worktrees/, delete three, add two composites
+    phase: 2
+    folder: tasks/mwpr-2-1/
+    status: passed
+    complexity: 4hr
+    dependencies: [mwpr-1-review]
+    default_model: sonnet
+    validations: [type-check, lint, test, build]
+    advisory_template: generator/refactor.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [refactors-replace]
+    deviations:
+      - description: "D1 — docker/.env does not exist; scripts read per-site .env at docker/${SITE}-site/.env instead. Plan's gotcha 1 anticipated this; reality verified docker/.env absent while docker/{premium,free}-site/.env both exist."
+        pre_approved: false
+        budget_counted: true
+      - description: "D2 — docker-compose volume mounts only ../../site:/var/www/html, not the project root. Scripts follow the plan's stated convention (project root = /var/www/html) but container paths will not resolve until docker-compose mounts are updated to expose the worktree directory."
+        pre_approved: false
+        budget_counted: true
+        notes: "Pre-existing structural gap; surfaced during script-authoring. Embedded NOTE comments in wp-setup.sh:88-93 and nginx.sh:18-24 document the gap. Resolves alongside docker-compose volume-mount fix (out of Phase 2 scope)."
+      - description: "D3 — nginx default.conf lacks include /etc/nginx/conf.d/worktrees/*.conf directive. Worktrees/ bind mount exists but nginx won't serve per-worktree configs until the include is added — a one-line edit accompanying the D2 fix."
+        pre_approved: false
+        budget_counted: true
+        notes: "Plan's assumption about activation path was incomplete (bind mount present, include directive absent). Out of Phase 2 scope; flagged for human follow-up."
+      - description: "D4 — Traefik routing scope decision: Option A chosen. Premium site has wildcard HostRegexp router; free site does not. Per-site nginx configs written into docker/${SITE}-site/nginx/worktrees/, with free-site Traefik router gap explicitly flagged as scope expansion."
+        pre_approved: false
+        budget_counted: true
+        notes: "Adding a free Traefik wildcard router is required before end-to-end routing functions for free-site worktrees. AC#4 (from=free routability) is not fully satisfied by Phase 2 alone; follow-up infrastructure work required."
+      - description: "D5 — orchestrator-control-flow.md diagram references old script names (worktree-setup.sh, worktree-merge.sh, worktree-cleanup.sh, worktree-cleanup-all.sh) at lines 152/192/213/283. Left unchanged with correct rationale — Phase 4's mwpr-4-1 task owns the diagram rewrite."
+        pre_approved: false
+        budget_counted: true
+        notes: "Scope-boundary decision: diagram is parallel-mode orchestration flow being dismantled in Phase 4, not Phase 2's reshape surface."
+
+  - id: mwpr-2-review
+    title: Phase 2 review
+    phase: 2
+    folder: tasks/mwpr-2-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [mwpr-2-1]
+    default_model: opus
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: mwpr-3-1
+    title: Add worktree Makefile targets (worktree, worktree-docker, worktree-merge, worktree-cleanup)
+    phase: 3
+    folder: tasks/mwpr-3-1/
+    status: passed
+    complexity: 30min
+    dependencies: [mwpr-2-review]
+    default_model: sonnet
+    validations: [type-check, lint]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: mwpr-3-review
+    title: Phase 3 review
+    phase: 3
+    folder: tasks/mwpr-3-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [mwpr-3-1]
+    default_model: opus
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: mwpr-4-1
+    title: Excise parallel mode from work-next/SKILL.md and rewrite orchestrator-control-flow.md
+    phase: 4
+    folder: tasks/mwpr-4-1/
+    status: passed
+    complexity: 1hr
+    dependencies: []
+    default_model: sonnet
+    validations: []
+    advisory_template: generator/praxis-route-update.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: [../../../../frameworks/praxis/diagrams/orchestrator-control-flow.md]
+    lessons: [handoff-runtime-read, sweep-table-in-handoff]
+    deviations: []
+
+  - id: mwpr-4-2
+    title: Delete parallel-mode-debt + worktree-test-sync lessons, decrement total, fix lessons-compliance.md:31
+    phase: 4
+    folder: tasks/mwpr-4-2/
+    status: passed
+    complexity: 30min
+    dependencies: [mwpr-4-1]
+    default_model: sonnet
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [handoff-runtime-read]
+    deviations: []
+
+  - id: mwpr-4-review
+    title: Phase 4 review
+    phase: 4
+    folder: tasks/mwpr-4-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [mwpr-4-1, mwpr-4-2]
+    default_model: opus
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: mwpr-5-1
+    title: Remove Parallel Worktree Execution Notes from MEMORY.md and associated detail files
+    phase: 5
+    folder: tasks/mwpr-5-1/
+    status: passed
+    complexity: 15min
+    dependencies: []
+    default_model: sonnet
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: mwpr-5-review
+    title: Phase 5 review
+    phase: 5
+    folder: tasks/mwpr-5-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [mwpr-5-1]
+    default_model: opus
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: mwpr-review-full
+    title: Full-spec review
+    phase: 999
+    folder: tasks/mwpr-review-full/
+    status: passed
+    complexity: 2hr
+    dependencies: [mwpr-1-review, mwpr-2-review, mwpr-3-review, mwpr-4-review, mwpr-5-review]
+    default_model: opus
+    validations: []
+    advisory_template: review/full-spec-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: mwpr-final
+    title: Spec completion — remove from active, add to completed
+    phase: 999
+    folder: tasks/mwpr-final/
+    status: passed
+    complexity: 15min
+    dependencies: [mwpr-review-full]
+    default_model: sonnet
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []

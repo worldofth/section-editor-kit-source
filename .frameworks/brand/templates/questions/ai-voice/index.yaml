@@ -1,0 +1,31 @@
+total_questions: 3
+weight_scale: "1-5 (1=emerging, 2=repeated, 3=established, 4=core, 5=fundamental)"
+
+framework_id: ai-voice
+framework_category: verbal
+coverage_lenses:
+  - persona-definition
+  - content-type-coverage
+  - eval-case-design
+
+questions:
+  - id: voice-schema-persona-parameters
+    weight: 2
+    lens: persona-definition
+    status: active
+    summary: "Surfaces the persona parameters that the YAML voice schema must capture to accurately drive downstream AI prompts"
+    file: voice-schema-persona-parameters.md
+
+  - id: content-type-priority-and-volume
+    weight: 2
+    lens: content-type-coverage
+    status: active
+    summary: "Identifies which content types the brand generates at highest volume and which require the strictest voice control"
+    file: content-type-priority-and-volume.md
+
+  - id: eval-case-on-brand-off-brand-definition
+    weight: 2
+    lens: eval-case-design
+    status: active
+    summary: "Defines what a passing on-brand output looks like and what an off-brand failure looks like for the most critical content type"
+    file: eval-case-on-brand-off-brand-definition.md

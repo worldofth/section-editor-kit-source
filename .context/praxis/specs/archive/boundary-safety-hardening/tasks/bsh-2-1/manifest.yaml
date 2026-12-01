@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapts general.md for a single-finding (H3), additive PHP change across three call sites of one pattern in the FREE plugin. Self-contained prompt with an annotated runtime-read list (ConfigFileManager.php target + ConfigLoader.php reference + ground-truth research §H3 + ConfigFileManagerTest.php / ConfigLoaderTest.php test patterns); context array left empty per the self-contained-prompt pattern rather than duplicating static context files (matches bsh-1-1)."
+    - "Evaluator adapted to PHP-only: stripped TypeScript checks (type-check/lint/test/build) and the browser phase; marks them not-applicable. Keeps php-test (make test), the Docker preflight (make up free+premium + isAccessible), and the --testdox/--list-tests named-test-discovery discipline — but retargeted at the FREE container (wce_free_php_cli) and ConfigFileManagerTest, since the H3 regression tests land in the free suite."
+    - "premium-suite-default-test carried in its inverse sense: make test must run BOTH suites unconditionally so the free suite (where H3's coverage lands) is never silently skipped behind a premium-only or opt-in gate."
+    - "Documentation uses the standard (not deviation) variant: H3 is a well-specified mirror of a named in-repo sibling with no pre-flagged deviation branch (contrast bsh-1-1's XOR-at-args expression)."
+    - "All {working-directory} placeholders substituted with the literal /data/projects/wp-component-editor/ in the evaluator prompt."

@@ -1,0 +1,152 @@
+# Prefix rename allowlist (public-source-launch, decision D5 and the spec's
+# Allowlist paragraph).
+#
+# Written by psl-2-1 on 2026-11-25 at HEAD cd3116fe. Each rule names one
+# out-of-scope family that keeps its `sek` spelling by design. Read by
+# scripts/check-prefix-sweep.mjs, which drops any mapping-row match whose span
+# lies inside a span one of these patterns matches on the same line, and by
+# psl-2-7's closing sweep: after the rename, every remaining hit of a spec sweep
+# token (sek_, SEK\, SEK_, sek/, sekp_, SEKPro\, SEK_PRO_, sekpro-, wcp) or of an
+# old slug, route or handle must sit inside one of these patterns.
+#
+# RULE FIELDS
+#   id       unique, kebab-case.
+#   pattern  a JavaScript regular expression, matched per line.
+#   reason   why the family is out of scope: D5, the spec Allowlist paragraph,
+#            a maker decision, or the reconciliation row that dispositions it.
+#   example  one real tracked hit as a content anchor, `<file> :: <excerpt>`:
+#            the file path (docs-site paths carry a `docs-site/` prefix), then
+#            ` :: `, then a literal excerpt of the hit line. The excerpt must
+#            occur on exactly one line of its file (unique in the file), and
+#            the rule's pattern must match inside the excerpt;
+#            scripts/check-prefix-sweep.test.ts finds the line by content, so
+#            an edit above it never moves the anchor. Quote the whole value in
+#            single quotes (double any single quote inside). Or `none` plus the
+#            evidence when the family has no tracked occurrence. Content
+#            anchors replaced `file:line` pointers at psl-3-review (finding
+#            M2, 2026-11-27), after an edit above the pointed line broke a
+#            pointer four times in Phase 3. An anchor in a file the public
+#            export excludes (pro/, the Pro plugin, operations/,
+#            tests/e2e/premium/) is skipped, with one logged line, in a
+#            free-only checkout; an anchor never sits in a file the export
+#            replaces (the root README.md), so it holds in both trees (psl-4-1).
+#
+# A rule may never match any mapping row's `old` form (a rule broader than its
+# reason would allowlist a renamed name); scripts/check-prefix-sweep.test.ts
+# asserts this over both files. Rules that match no spec sweep token and no old
+# slug, route or handle are documentary: they record the spec's out-of-scope
+# list so the closing sweep and the phase review can grep it.
+
+rules:
+  - id: css-custom-properties
+    pattern: '--(?:sek|ease-sek)(?:-[\w-]*)?'
+    reason: D5 and the spec Allowlist paragraph keep CSS variables (the --sek-* brand tokens and the playground's --ease-sek easing aliases). Documentary.
+    example: 'site/web/app/plugins/section-editor-kit/assets/admin-chrome.css :: references `var(--sek-color-*)` instead of literal hex'
+  - id: css-classes
+    pattern: '(?<![\w-])\.sek-[\w-]+|(?<=className=")sek-[\w-]+(?=")'
+    reason: D5 keeps CSS classes. A dot selector or a className attribute value. Needed for the CSS class `sek-mass-migration` (reconciliation, form `sek-mass-migration`, className context), which spells the old Pro page slug; the slug row is anchored and this rule subtracts the className span.
+    example: 'pro/src/admin/mass-migration/MassMigrationPage.tsx :: <div className="sek-mass-migration">'
+  - id: slug-prefixed-dom-names
+    pattern: 'sek-mass-migration(?:__[\w-]+|-admin|-handle|-preview-dialog(?:__[\w-]+)?)|sek-global-sections-edit-form|sek-starter-install(?:-card|ed-panel)|sek-preview-error|sek-pro-rebuild-(?:button|progress)'
+    reason: CSS classes and DOM element ids whose names begin with an old page-slug or route spelling (reconciliation forms sek-mass-migration-admin, sek-mass-migration-handle, sek-mass-migration-preview-dialog, sek-mass-migration__*, sek-global-sections-edit-form, sek-starter-install-card, sek-starter-installed-panel, sek-preview-error), or with the spec Data Models literal sek-pro- (the Pro usage-rebuild element ids sek-pro-rebuild-button and sek-pro-rebuild-progress, added by psl-2-7 for its old-slug sweep; reconciliation already dispositioned them as DOM element ids). D5 keeps CSS classes; element ids are DOM hooks, not PHP-registered names (D5's in-scope list does not name them). The slug and route rows are anchored and never match these; the rule lets a literal old-slug sweep subtract them.
+    example: 'site/web/app/plugins/section-editor-kit-pro/includes/AdminPages.php :: echo ''<div id="sek-mass-migration-admin"></div>'';'
+  - id: data-attributes
+    pattern: 'data-sek-[\w-]+|dataset\.sek\w+|\bsek(?:GlobalSectionsRow|SectionsListRow)\b'
+    reason: The spec Allowlist paragraph keeps data-sek-* attributes (and their dataset keys, which check-package.mjs lists in Tier A). data-sek-preview spells the old route; the route row is anchored and never matches it.
+    example: 'src/preview/preview.ts :: ''script[type="application/json"][data-sek-preview]'''
+  - id: dom-events
+    pattern: '\bsek:(?:init|destroy|update|status|scroll)\b'
+    reason: The spec Allowlist paragraph keeps sek:* DOM events and postMessage types. Documentary.
+    example: 'src/preview/preview.test.ts :: dispatches bubbling sek:init/sek:destroy CustomEvents'
+  - id: selector-view-storage-key
+    pattern: 'sek-selector-view'
+    reason: The spec Allowlist paragraph keeps the sek-selector-view localStorage key. Documentary.
+    example: 'src/components/ComponentSelectorModal.test.tsx :: expect(localStorage.getItem(''sek-selector-view'')).toBe(''list'')'
+  - id: sekattr
+    pattern: '\$sekAttr\b'
+    reason: D5 keeps $sekAttr (the theme render contract). Documentary.
+    example: 'site/web/app/themes/sage/resources/views/blocks/cta-1.blade.php :: <section class="section_cta1"{!! $sekAttr !!}>'
+  - id: theme-init-globals
+    pattern: '\bsek(?:Init|Destroy)\b'
+    reason: D5 keeps window.sekInit and window.sekDestroy (a theme-facing global contract the theme defines). Documentary.
+    example: 'site/web/app/themes/sage/resources/js/app.js :: window.sekInit(container)'
+  - id: pro-version-headers
+    pattern: 'SEK (?:requires at least|tested up to)'
+    reason: The spec Allowlist paragraph keeps the custom plugin headers. Documentary.
+    example: 'site/web/app/plugins/section-editor-kit-pro/section-editor-kit-pro.php :: * SEK requires at least:'
+  - id: file-and-directory-names
+    pattern: '(?:packages|section-editor-kit|/var/www/packages)/sek-core|\bsek-core\b|sek-sections?\.blade\.php|partials[./]sek-(?:sections?|missing)\b|sek-required\.php|sek-e2e-fixtures\.php|sek-starter-template\.php|sek-(?:hero|feature-highlights)\.(?:php|yaml)|sek-dev-hide-fs-activation-notice|page\.php\.sek-backup|template-sek\.(?:php|txt)'
+    reason: D5 keeps file and directory names, including packages/sek-core and its Composer package name section-editor-kit/sek-core, sek-section.blade.php, inc/sek-required.php and the e2e mu-plugin filename. Documentary (none contains a sweep token).
+    example: 'site/web/app/plugins/section-editor-kit/composer.json :: "section-editor-kit/sek-core": "*"'
+  - id: sek-core-tooling-names
+    pattern: '\bSEK_CORE_\w+|\bCONTAINER_SEK_CORE\b|\bsek_core_\w+'
+    reason: JavaScript and shell tooling names that name the packages/sek-core package, which D5 keeps (reconciliation forms SEK_CORE_ARTIFACT_SRC, SEK_CORE_SRC_DIR, SEK_CORE_PACKAGE, CONTAINER_SEK_CORE, sek_core_plugin_repo_errors, sek_core_stub_plugin_repo_errors). Not PHP-registered.
+    example: 'scripts/check-package.mjs :: const SEK_CORE_SRC_DIR = join(REPO_ROOT, ''packages/sek-core/src'')'
+  - id: sek-yml-config-file
+    pattern: '\.sek\.yml|(?<=_)sek_yml(?=_|\b)|\bsek_yml(?=_)'
+    reason: D5 keeps .sek.yml. Covers the file name and its snake spelling inside PHPUnit method names (test_..._sek_yml_...; reconciliation forms test_*sek_yml*).
+    example: 'site/web/app/plugins/section-editor-kit/includes/ConfigLoader.php :: `.sek.yml`. The parameter exists because the plugin''s'
+  - id: sek-cli
+    pattern: '__SEK_BUNDLED__|(?<=/)sek/cli/|\bsek-cli(?:\.js)?\b|cli/sek\.js'
+    reason: D5 keeps the sek CLI. __SEK_BUNDLED__ is the CLI's own build-time define (cli/vite.config.js); sek/cli/ is a path in a docs example.
+    example: 'cli/lib/config.js :: /* global __SEK_BUNDLED__ */'
+  - id: text-domains-and-slugs
+    pattern: 'Text Domain: section-editor-kit(?:-pro)?|''section-editor-kit(?:-pro)?''|section-editor-kit(?:-pro)?/'
+    reason: D5 keeps the text domains and plugin slugs (and the Pro plugin path scripts/if-pro.mjs names). Documentary (no sek substring).
+    example: 'scripts/if-pro.mjs :: //   site/web/app/plugins/section-editor-kit-pro/section-editor-kit-pro.php'
+  - id: google-maps-library-globals
+    pattern: '__googleMapsCallback__|gm_authFailure'
+    reason: D5 keeps the Google Maps library's own callback names. Documentary (no sweep token).
+    example: none (zero tracked hits on 2026-11-25; the names appear only in the gitignored third-party bundle site/web/app/plugins/section-editor-kit/dist/assets/GoogleMapsProvider-*.js; reconciliation records them as verified-absent)
+  - id: dev-environment-variables
+    pattern: '\bWP_TESTS_LOAD_SEK_PRO\b|\bSEK_E2E_FIXTURES(?:_PATH)?\b|\bSEK_BUILD_PROFILE\b'
+    reason: The spec Allowlist paragraph keeps dev-only environment variables (WP_TESTS_LOAD_SEK_PRO, the two e2e variables SEK_E2E_FIXTURES and SEK_E2E_FIXTURES_PATH, SEK_BUILD_PROFILE). Narrowed at psl-2-review (finding H1, 2026-11-25) from a SEK_E2E_ family pattern, which also hid the e2e mu-plugin's PHP constant and class; those are renamed by mapping rows const-sek-e2e-fixtures-dir and class-sek-e2e-post-search-handler.
+    example: 'Makefile :: WP_TESTS_LOAD_SEK_PRO=1 vendor/bin/phpunit'
+  - id: e2e-console-tag
+    pattern: '\bSEK_PM_CAPTURE\b'
+    reason: An e2e-only console.log tag in tests/e2e/premium/spot-check-live-preview-fragment-update.spec.ts; text, not a PHP or PHP-registered name, like the [SEK] log prefix (maker decision 2026-11-25). Never ships.
+    example: 'tests/e2e/premium/spot-check-live-preview-fragment-update.spec.ts :: console.log(''[SEK_PM_CAPTURE]'', type);'
+  - id: docker-names
+    pattern: '\bsek[-_](?:free|premium)[\w-]*|\bsek_\$\(SITE\)|\bsek_\$\{(?:SITE|FROM)\}_\w+|\bsek-pro-sandbox\b|\bsek-premium-wt-rt\b'
+    reason: The spec Allowlist paragraph keeps Docker container and project names (sek_free_*, sek_premium_*, sek-free, sek-premium, the traefik router and service names, the sek-pro-sandbox compose project, the Makefile CONTAINER_PREFIX and the worktree scripts' container names).
+    example: 'Makefile :: CONTAINER_PREFIX := sek_$(SITE)'
+  - id: repo-and-site-names
+    pattern: '\bsek-(?:docs|marketing)-site\b'
+    reason: The GitHub repository and Netlify site names of the nested docs and marketing repos (worldofth/sek-docs-site and worldofth/sek-marketing-site, their *.netlify.app hosts, and the docs-site npm package name; reconciliation dispositions them as a GitHub repository or Netlify site name and as a site hostname). External account names, not PHP or PHP-registered names (D5). Added by psl-2-7, because sek-docs-site spells the spec Data Models literal sek-docs- that its old-slug sweep reads.
+    example: 'operations/README.md :: | Docs site repo | `worldofth/sek-docs-site` (private)'
+  - id: e2e-post-types-and-shortcodes
+    pattern: '\bsek_e2e_\w+|\bsek_descent_test\b'
+    reason: The spec Allowlist paragraph keeps e2e-only post type and shortcode keys (sek_e2e_test, sek_e2e_test_tabs, sek_descent_test, sek_e2e_fixture_shortcode, sek_e2e_fixture_user) and the e2e fixtures' sek_e2e_* locals; none ships.
+    example: 'tests/e2e/mu-plugin/sek-e2e-fixtures.php :: // /wp/v2/sek_e2e_test?search=<title>.'
+  - id: heredoc-labels
+    pattern: '\bSEK_(?:TIER_A|MU_PLUGIN)_EOF\b'
+    reason: Shell heredoc labels in the operations runbooks (SEK_TIER_A_EOF, SEK_MU_PLUGIN_EOF); not PHP names.
+    example: 'operations/release-free.md :: cat > "$tmp/tier-a.mjs" <<''SEK_TIER_A_EOF'''
+  - id: json-sentinels
+    pattern: '\$sekWrapper|__sek_global_sections\b'
+    reason: Internal JSON sentinel keys (ConfigTransformer $sekWrapper, Pro RestController __sek_global_sections), not PHP-registered names (research section 11). __sek_global_sections contains the Pro table's old form; this rule subtracts it.
+    example: 'site/web/app/plugins/section-editor-kit-pro/includes/RestController.php :: $wrapperHandle = ''__sek_global_sections'';'
+  - id: schema-id-host
+    pattern: 'schemas\.sek/'
+    reason: The JSON schema $id host https://schemas.sek/ (research section 11). It spells sek/; not a hook.
+    example: 'site/web/app/plugins/section-editor-kit/includes/AdminPages.php :: $result = $validator->validate($dataObject, ''https://schemas.sek/field-type.schema.json'');'
+  - id: log-prefix
+    pattern: '\[SEK\]'
+    reason: Maker decision 2026-11-25. The [SEK] prefix in log and error-message text is brand text, like "SEK" inside msgids. Documentary.
+    example: 'site/web/app/plugins/section-editor-kit/includes/AdminPages.php :: ''[SEK] Extension field-type "'''
+  - id: test-temp-names
+    pattern: '/sek_(?:cms_infra|docshelptabs|metabox)_test_|(?<=[''"/])sek-(?:config|sections|add-section|add-type|edit-type|test)-(?=[''"])|/sek-[\w-]*(?:test|missing|parse|theme|outside|readonly|round-trip|ext)-|sek-starter-installer-test-|sek-(?:adminpages|handler)-starter-|sek-(?:mirror-test|package-free|package-pro|pathspec|playground-nav|design-floor|page-template-test|template-tag-test|wporg-check)-|nonexistent-sek-dir-|pcp-sek-core-check|sek-recorded-theme|sek-wporg-fontconfig-cache|sek-core-src|\.sek-wp-tests-version|sek-sandbox-(?:dev\.php|install\.zip)|sek-starter-test\.jpg'
+    reason: Test and tooling temp-directory and temp-file names (psl-1-review judged them allowlisted under D5 "file and directory names"). Needed where the name contains sek_ (sek_cms_infra_test_, sek_docshelptabs_test_, sek_metabox_test_) or an old slug spelling (sek-config-, sek-config-test-, sek-starter-installer-test-).
+    example: 'site/web/app/plugins/section-editor-kit/tests/CmsInfrastructureTest.php :: ''/sek_cms_infra_test_'''
+  - id: integrity-hashes
+    pattern: 'sha512-[A-Za-z0-9+/=]+'
+    reason: npm lockfile integrity hashes; base64 that spells wcp by chance (site/web/app/themes/starterkit/package-lock.json, starterkit-classic/package-lock.json).
+    example: 'site/web/app/themes/starterkit/package-lock.json :: "integrity": "sha512-Md44bD6veX/PC5iyF8cDVnw4HBIANZepRZZ7a8DQOvkfo5WUBwcp6iAuCUz23u+4SUkhJlD3eL7hNdW8ezd/kA=="'
+  - id: legacy-nonce-assertion
+    pattern: '\bsek_global_sections_action\b'
+    reason: A pre-sek legacy nonce name that Pro AdminPagesTest asserts never appears in the list page; renaming it would make the absence assertion vacuous. It contains the Pro table's old form; this rule subtracts it.
+    example: 'site/web/app/plugins/section-editor-kit-pro/tests/AdminPagesTest.php :: ''sek_global_sections_action'','
+  - id: rename-notice-old-calls
+    pattern: '`sek\(\)` or `sek_render_sections\(\)`'
+    reason: The 1.0.1 changelog entry and Upgrade Notice in the free readme, and the docs-site changelog entry, name the pre-rename calls on purpose (D7, no compatibility layer), so a theme author knows which calls to change. The readme is a shipped input and is not edited. Anchored on the backticked pair joined by " or ", so the rule never matches a mapping row's bare old form or an ordinary call. Added at psl-3-review (finding H2, 2026-11-27).
+    example: 'site/web/app/plugins/section-editor-kit/readme.txt :: If your theme calls `sek()` or `sek_render_sections()`, change those calls'

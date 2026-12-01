@@ -1,0 +1,20 @@
+entries:
+  - step: review
+    file: review-result-1.md
+    iteration: 1
+    verdict: approve
+    status: complete
+    timestamp: 2026-05-12T23:59:59Z
+  - step: human-decision
+    file: human-decision-result-1.md
+    iteration: 1
+    decision_1: approve
+    decision_2: no-recommendations
+    decision_3: no-recommendations
+    status: complete
+    timestamp: 2026-05-12T23:59:59Z
+  - step: documentation
+    file: documentation-result-1.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-05-12T23:59:59Z

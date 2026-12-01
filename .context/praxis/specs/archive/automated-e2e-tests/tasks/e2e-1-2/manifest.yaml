@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/php-evaluator.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator prompt encodes the default-preserves-behaviour invariant (filter default MUST be get_template_directory() exactly) as a structural directive, not a footnote"
+    - "Generator prompt encodes cross-source-schema-parity for the filter name `wpce/theme_directory` (underscore, not hyphen) — the same name will be referenced by Phase 3's mu-plugin override; pin the canonical source explicitly"
+    - "Evaluator selects php-evaluator.md (validations: [php-test]) and adds a structural verification step: `rg -F \"apply_filters('wpce/theme_directory'\"` against wp-component-editor.php must return exactly two matches at lines 24 and 30"
+    - "Evaluator's qualitative review tuned to the PHP filter convention: single arg, default value as second apply_filters argument, no other code paths touched"
+    - "Lesson premium-suite-default-test referenced as a structural reminder — `make test` already runs both suites unconditionally per pa-9.5-review M1, so the canonical command-config invocation is sufficient; no special handling needed in this task"

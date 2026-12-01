@@ -1,0 +1,18 @@
+task_id: psl-1-4
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/refactor.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Combining: refactor.md backbone (registries replace the hard-coded maps, the flag branches and both __globalWrapper enrichments; old paths deleted) with react-component.md conventions (direct imports, rules of hooks, provider order)."
+    - "Generator model opus (task default_model opus; 8hr refactor of the editor entry and data-layer ordering), a deliberate departure from the route's sonnet default."
+    - "Predecessor runtime reads: psl-1-1 (outcome, any multi-select rule, any note addressed to psl-1-4 about the children-field lookup) and psl-1-3 (the extensions helper and the deleted FeatureFlags chain)."
+    - "Behaviour change recorded at authoring (maker-approved, 2026-11-24): the free build ships GLOBAL_SECTION_WRAPPER_CONFIG unconditionally today, so a saved wrapper currently reconciles on a free site; after this task it becomes a preserved lostValues stub. The generator records it as a pre-approved, uncounted deviation and proves it safe with a Vitest save round trip."
+    - "P2 applied here: the modal stops rendering GreyedOutTab (the registered tab's isVisible hides it); GreyedOutTab.tsx and upsell.ts stay for psl-1-5's deletion list."
+    - "Generator runs its own gates and the browser round trips (premium: add, insert-between, tab visibility on three screens, orphan reconciliation; free: smoke round trip) before handing off; the evaluator re-runs everything."
+    - "Evaluator adapted from evaluator/prompt.md: mechanical set; a refactor-completeness phase (five self-signalling sweeps, named registration-order and stub tests, no new descent, toast ordering with a real Toaster, a free-dist sweep with a premium positive control); five browser flows with _sek_data readback."
+    - "Documentation: standard.md (runtime switch kept; the behaviour-change deviation goes to sanctioned_count), model sonnet for six diagram judgements and the possible psl-1-1 note closure. A1's share recorded, not flipped (psl-1-6 flips)."
+    - "Context delivery: Mode B (empty context[] plus an annotated runtime-read list)."
+    - "Round-1 fixes (task-creation-review-1.md): H1 the free-dist sweep checks tokens this task actually removes (__global_wrapper__, GLOBAL_SECTION_WRAPPER_CONFIG, useGlobalSectionOrphanReconciliation, function GlobalSectionField/GlobalSectionsTab), with globalSectionsTabLabel and the strings-block comments expected until psl-1-5; H9h validation-flow has no global mention; L8 self-run reason stated; L9 cross-task prompt reference removed."

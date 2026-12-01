@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/skill-implementation.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapted from skill-implementation.md for YAML/markdown content authoring rather than skill-file authoring — the deliverable is a seed question corpus for four frameworks (index.yaml + question detail files + framework definition) rather than a praxis SKILL.md. Embeds spec-assumption-verification as layer 1 (every question must cite a primary source verified by reading it) and three-layered-portability-discipline as layer 1 (no authoring-project identifiers). Acceptance-criteria and two-pass-acceptance-audit are prescribed because the deliverable is a multi-file enumerable contract."
+    - "Evaluator uses prompt-markdown-only.md (post-phase-1 variant) — Phase 1 mechanical checks are skipped, Structural / Pattern-Parity / Portability / Qualitative phases are promoted to first-class. Added two-pass acceptance audit (pass 1 reads handoff Acceptance Reasoning, pass 2 independently re-reads the deliverable files) and a Source-Citation Spot-Check phase (every question detail file's history field must cite a specific source; spot-check 2-3 per framework against the cited source)."
+    - "Static context file generator/category-1-specification.md encodes per-framework coverage maps, primary source citations to pursue, the full question-detail schema, and the filesystem layout. Keeps generator/prompt.md focused on discipline while the specification file carries the per-framework details."
+    - "Static context file generator/context-references.md lists runtime reads (spec, plan, research artefact, praxis lessons/index.yaml and a lesson detail file as shape references, four prescribed lesson files, handoff templates). Following the phase-1 review recommendation, handoff template paths are named explicitly in the runtime-reads list."

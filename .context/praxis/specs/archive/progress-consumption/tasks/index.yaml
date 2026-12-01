@@ -1,0 +1,64 @@
+spec: progress-consumption
+created: 2026-03-16T00:00:00Z
+current_phase: 1
+
+meta:
+  total_tasks: 3
+  phases:
+    - phase: 1
+      title: work-next Dependency Loading
+    - phase: 2
+      title: review-agent Phase Loading
+    - phase: 3
+      title: Pause Redesign
+  rules:
+    - These are prompt instruction edits — verify by reading the modified file, not by running application tests
+    - Grep for old patterns after editing to catch missed references
+    - Do not change what the documentation-agent writes, only what consumers read
+    - The two-step progress write pattern (write .md then edit index) must not be altered
+    - When reality pushes back, explore before correcting
+    - Tasks can be restructured if learning reveals better approach
+  deviation_tracking:
+    expected_per_10_tasks: 1
+    current_count: 0
+    tasks_with_deviations: []
+
+tasks:
+  - id: pc-1-1
+    title: Rewrite progress loading and remove pause threshold in work-next SKILL.md
+    phase: 1
+    status: passed
+    complexity: 30min
+    dependencies: []
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  - id: pc-2-1
+    title: Rewrite progress loading in review-agent.md to use phase-based filtering
+    phase: 2
+    status: passed
+    complexity: 15min
+    dependencies: []
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []
+
+  - id: pc-3-1
+    title: Rewrite pause SKILL.md with user-initiated phase selection model
+    phase: 3
+    status: passed
+    complexity: 1hr
+    dependencies: []
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    deviations: []

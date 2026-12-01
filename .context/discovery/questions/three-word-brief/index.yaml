@@ -1,0 +1,44 @@
+total_questions: 5
+weight_scale: "1-5 (1=emerging, 2=repeated, 3=established, 4=core, 5=fundamental)"
+
+framework_id: three-word-brief
+framework_category: positioning
+coverage_lenses:
+  - brand-filter-words
+  - trade-offs-declared
+
+questions:
+  - id: three-words-that-describe-the-brand-at-its-best
+    weight: 3
+    lens: brand-filter-words
+    status: active
+    summary: "Surfaces the three words that honestly describe the brand's essential character — not aspirational labels but words insiders would recognise"
+    file: three-words-that-describe-the-brand-at-its-best.md
+
+  - id: would-you-object-if-a-competitor-claimed-these-words
+    weight: 2
+    lens: brand-filter-words
+    status: active
+    summary: "Tests whether the chosen words are specific enough to differentiate by asking if a competitor using the same words would feel like a violation"
+    file: would-you-object-if-a-competitor-claimed-these-words.md
+
+  - id: does-this-decision-feel-like-us
+    weight: 2
+    lens: brand-filter-words
+    status: active
+    summary: "Tests the three words operationally by asking whether a current or recent decision would pass the three-word filter"
+    file: does-this-decision-feel-like-us.md
+
+  - id: what-are-you-explicitly-not
+    weight: 3
+    lens: trade-offs-declared
+    status: active
+    summary: "Surfaces the implicit negatives that the chosen words make visible — what the brand has chosen not to be by choosing these words"
+    file: what-are-you-explicitly-not.md
+
+  - id: which-generic-word-did-you-almost-choose
+    weight: 2
+    lens: trade-offs-declared
+    status: active
+    summary: "Probes the near-miss word choices to reveal the real trade-off the brand is making — or avoiding — in its positioning"
+    file: which-generic-word-did-you-almost-choose.md

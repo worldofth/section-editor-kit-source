@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/react-component.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts react-component.md with research/sek-motion-surfaces.md named as THE authoritative per-surface decision table — the prompt pins OUTCOMES (accordion workhorse@250ms, global default-transition-timing swap, PreviewPanel curve, 1ms reduced-motion floor, stagger shape) and routes mechanisms to the research file; the two greenfield surfaces (reduced-motion block, arrival stagger) carry explicit shape pins including the 1ms-never-0 Radix animationend rule, no-iteration-clamp, and the first-render-only stagger guard; tw-animate override keys read from the shipped tw-animate.css at runtime, never guessed."
+    - "Authoring-time verified corrections embedded: ease-in-out survives in exactly one .tsx file (PreviewPanel); InactiveFieldsPanel/ComponentList carry zero motion classes today (stagger is new work); dnd-kit pinned untouched with diff-surface checks on both generator and evaluator sides."
+    - "Mandatory Step 0 predecessor runtime read (sba-5-1 + sba-5-2 handoffs, live index.css); motion vars are a documented ADDENDUM to the slot-mapping contract."
+    - "Evaluator adapts evaluator/prompt.md: mechanical checks scoped to [type-check, lint, test, build:premium] (lint added at phase-review REQUEST_CHANGES — the stagger's first-render guard is new stateful React logic and hooks-rule violations are lint-only); Phase R motion-residue sweeps incl. 0-duration and iteration-clamp anti-pattern greps; agent-browser Phase 2 with prose-recorded temporal observations and the plan-sanctioned code-path fallback for reduced-motion when CDP emulation is unavailable."
+    - "Documentation adapts documentation/deviation.md by runtime read: per-surface mechanism table + exemption/stagger shapes into session prose; reduced-motion fallback (if used) recorded explicitly so Phase 8 inherits the residual verification; commit type refactor; next_task sba-5-4."

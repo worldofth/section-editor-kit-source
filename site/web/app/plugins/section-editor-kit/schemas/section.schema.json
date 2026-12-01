@@ -1,0 +1,4676 @@
+{
+  "$ref": "#/definitions/SectionConfig",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "./section.schema.json",
+  "title": "Section Config",
+  "definitions": {
+    "AddressFieldOptions": {
+      "additionalProperties": false,
+      "description": "Options for address fields. Renders a Google Maps Places autocomplete input that resolves typed text into a structured address. Requires a Google Maps API key with the Places library enabled.",
+      "properties": {
+        "countries": {
+          "description": "ISO 3166-1 alpha-2 country codes to restrict autocomplete results. When omitted, results are not filtered by country.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "placeholder": {
+          "description": "Placeholder text shown in the autocomplete input before the user types.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "BlockPaddingEntry": {
+      "additionalProperties": false,
+      "description": "A single breakpoint's padding values within a block-padding field's `defaults` array. Each entry maps a named breakpoint to its start (top) and end (bottom) padding values.",
+      "properties": {
+        "breakpoint": {
+          "description": "Breakpoint name matching a `value` in `BlockPaddingFieldOptions.breakpoints`.",
+          "type": "string"
+        },
+        "end": {
+          "description": "Bottom (block-end) padding value, typically a CSS length (e.g. `'16px'`).",
+          "type": "string"
+        },
+        "start": {
+          "description": "Top (block-start) padding value, typically a CSS length (e.g. `'16px'`).",
+          "type": "string"
+        }
+      },
+      "required": [
+        "breakpoint",
+        "start",
+        "end"
+      ],
+      "type": "object"
+    },
+    "BlockPaddingFieldOptions": {
+      "additionalProperties": false,
+      "description": "Options for block-padding fields. Configures responsive padding with named breakpoints, preset size values, and optional default padding per breakpoint. The field renders a tab per breakpoint with start/end preset selectors.",
+      "properties": {
+        "breakpoints": {
+          "description": "Named breakpoints rendered as tabs. Each entry's `label` is displayed in the tab bar and `value` is the breakpoint identifier used in the stored JSON and in `defaults` entries.",
+          "items": {
+            "$ref": "#/definitions/FieldOption"
+          },
+          "type": "array"
+        },
+        "defaults": {
+          "description": "Initial padding values per breakpoint. When omitted, all breakpoints start with empty start/end values. Only breakpoints listed here receive defaults; unlisted breakpoints remain empty.",
+          "items": {
+            "$ref": "#/definitions/BlockPaddingEntry"
+          },
+          "type": "array"
+        },
+        "presets": {
+          "description": "Preset padding sizes shown as selectable options for start and end values. Each entry's `label` is the display name (e.g. \"SM\") and `value` is the CSS length stored in the field data (e.g. `'16px'`).",
+          "items": {
+            "$ref": "#/definitions/FieldOption"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "breakpoints",
+        "presets"
+      ],
+      "type": "object"
+    },
+    "ButtonGroupFieldOptions": {
+      "additionalProperties": false,
+      "description": "Options for button-group fields. Renders a row of toggle buttons that can display text labels, icons from an SVG sprite, or both.",
+      "properties": {
+        "display": {
+          "description": "Visual mode for the buttons. Defaults to `'text'`.",
+          "enum": [
+            "icon",
+            "text",
+            "icon-text"
+          ],
+          "type": "string"
+        },
+        "multiple": {
+          "description": "When `true`, allows selecting more than one button.",
+          "type": "boolean"
+        },
+        "options": {
+          "description": "The list of toggle-button options.",
+          "items": {
+            "$ref": "#/definitions/FieldOption"
+          },
+          "type": "array"
+        },
+        "svgPath": {
+          "description": "Path to SVG sprite file. Required when `display` is `'icon'` or `'icon-text'`; each option's `icon` property references a symbol ID within this sprite. Relative paths (no URL scheme, not starting with `/`) resolve against the active theme's URL, the directory that holds `.sek.yml`, and a single leading `./` is dropped; absolute URLs and root-relative paths (`/...`) are used as given. The plugin resolves the path before the editor loads it; the YAML keeps the value as written.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "options"
+      ],
+      "type": "object"
+    },
+    "CalendarFieldOptions": {
+      "additionalProperties": false,
+      "description": "Options for calendar (date picker) fields. Renders a calendar popover for selecting a single date.",
+      "properties": {
+        "format": {
+          "description": "Date display format string (e.g. `'yyyy-MM-dd'`).",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "CheckboxFieldOptions": {
+      "additionalProperties": false,
+      "description": "Options for checkbox fields. Renders a group of independently toggleable checkboxes. The stored value is an array of selected option values (e.g. `[\"animations\", \"dark-mode\"]`).",
+      "properties": {
+        "options": {
+          "description": "The list of toggleable options.",
+          "items": {
+            "$ref": "#/definitions/FieldOption"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "options"
+      ],
+      "type": "object"
+    },
+    "ColorFieldOptions": {
+      "additionalProperties": false,
+      "description": "Options for color fields. Supports freeform hex color input, a predefined swatch palette, or both. When no options are provided the field renders as a freeform color picker.",
+      "properties": {
+        "freeform": {
+          "description": "When `true`, enables the freeform hex color input alongside swatches.",
+          "type": "boolean"
+        },
+        "svgPath": {
+          "description": "Path to SVG sprite file. Required when swatches use the `icon` property to display icons within swatch buttons. Relative paths (no URL scheme, not starting with `/`) resolve against the active theme's URL, the directory that holds `.sek.yml`, and a single leading `./` is dropped; absolute URLs and root-relative paths (`/...`) are used as given. The plugin resolves the path before the editor loads it; the YAML keeps the value as written.",
+          "type": "string"
+        },
+        "swatches": {
+          "description": "Predefined color swatches. Each swatch's `value` is a hex color string. When swatches use the `icon` property, `svgPath` must also be provided.",
+          "items": {
+            "$ref": "#/definitions/FieldOption"
+          },
+          "type": "array"
+        },
+        "swatchesOnly": {
+          "description": "When `true`, hides the freeform input and only allows swatch selection.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "DateRangeFieldOptions": {
+      "additionalProperties": false,
+      "description": "Options for date-range fields. Renders a calendar popover that allows selecting a start and end date as a contiguous range.",
+      "properties": {
+        "format": {
+          "description": "Date display format string applied to both start and end dates.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "DatetimeFieldOptions": {
+      "additionalProperties": false,
+      "description": "Options for datetime fields. Combines a calendar date picker with a time selector for choosing a specific moment.",
+      "properties": {
+        "format": {
+          "description": "Datetime display format string (e.g. `'yyyy-MM-dd HH:mm'`).",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "FieldOption": {
+      "additionalProperties": false,
+      "description": "A single option entry used by options-based fields (select, radio, checkbox, button group, etc.).",
+      "properties": {
+        "icon": {
+          "description": "SVG sprite symbol ID, used by button-group icon/icon-text display modes, color swatch icons, and icon field options.",
+          "type": "string"
+        },
+        "label": {
+          "description": "Human-readable text displayed for this option in the UI.",
+          "type": "string"
+        },
+        "value": {
+          "description": "Machine-readable identifier stored as the field's value when this option is selected.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "value"
+      ],
+      "type": "object"
+    },
+    "GalleryFieldOptions": {
+      "additionalProperties": false,
+      "description": "Options for gallery fields. Renders a WordPress media gallery picker that allows selecting and reordering multiple images. Opens the `wp.media` modal for image selection.",
+      "properties": {
+        "max": {
+          "description": "Maximum number of images allowed in the gallery. The \"Add\" button is disabled once this limit is reached. When omitted, no upper limit is enforced.",
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "IconFieldOptions": {
+      "additionalProperties": false,
+      "description": "Options for icon picker fields. Displays a grid of icons from an SVG sprite file with optional search filtering.",
+      "properties": {
+        "icons": {
+          "description": "The available icons. Each entry's `value` is a symbol ID within the sprite.",
+          "items": {
+            "$ref": "#/definitions/FieldOption"
+          },
+          "type": "array"
+        },
+        "searchable": {
+          "description": "When `true` (the default), shows a search input to filter icons by label. Set to `false` to hide the search input.",
+          "type": "boolean"
+        },
+        "svgPath": {
+          "description": "Path to the SVG sprite file containing icon symbols. Relative paths (no URL scheme, not starting with `/`) resolve against the active theme's URL, the directory that holds `.sek.yml`, and a single leading `./` is dropped; absolute URLs and root-relative paths (`/...`) are used as given. The plugin resolves the path before the editor loads it; the YAML keeps the value as written.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "svgPath",
+        "icons"
+      ],
+      "type": "object"
+    },
+    "LinkFieldOptions": {
+      "additionalProperties": false,
+      "description": "Options for link fields. Configures which link types are available (URL, page, anchor) and provides a list of named anchors for the anchor picker. The field stores an object with `type`, `url`, `label`, and `target` properties.",
+      "properties": {
+        "anchors": {
+          "description": "Named anchors available in the anchor picker dropdown. Each entry's `label` is the display name and `value` is the anchor href (e.g. `'#header'`). Only relevant when `'anchor'` is included in `types`.",
+          "items": {
+            "$ref": "#/definitions/FieldOption"
+          },
+          "type": "array"
+        },
+        "types": {
+          "description": "Allowed link type modes. Each string corresponds to a tab in the link type switcher. Common values are `'url'`, `'page'`, and `'anchor'`. When omitted, all types are available.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "LocationFieldOptions": {
+      "additionalProperties": false,
+      "description": "Options for location fields. Combines an address autocomplete input with an interactive map, keeping both in sync: selecting an address moves the map pin, and clicking the map updates the address. Requires a Google Maps API key with the Places library enabled.",
+      "properties": {
+        "countries": {
+          "description": "ISO 3166-1 alpha-2 country codes to restrict autocomplete results. When omitted, results are not filtered by country.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "defaultCenter": {
+          "additionalProperties": false,
+          "description": "Initial center coordinates when no location has been selected yet.",
+          "properties": {
+            "lat": {
+              "type": "number"
+            },
+            "lng": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "lat",
+            "lng"
+          ],
+          "type": "object"
+        },
+        "defaultZoom": {
+          "description": "Initial zoom level for the map. Higher values zoom in closer.",
+          "type": "number"
+        },
+        "height": {
+          "description": "Height of the map container in pixels.",
+          "type": "number"
+        },
+        "placeholder": {
+          "description": "Placeholder text shown in the autocomplete input before the user types.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "MapFieldOptions": {
+      "additionalProperties": false,
+      "description": "Options for map fields. Renders an interactive Google Map where the user can click to place a pin. Optionally reverse-geocodes the pin position into a human-readable address. Requires a Google Maps API key.",
+      "properties": {
+        "defaultCenter": {
+          "additionalProperties": false,
+          "description": "Initial center coordinates when no pin has been placed yet.",
+          "properties": {
+            "lat": {
+              "type": "number"
+            },
+            "lng": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "lat",
+            "lng"
+          ],
+          "type": "object"
+        },
+        "defaultZoom": {
+          "description": "Initial zoom level for the map. Higher values zoom in closer.",
+          "type": "number"
+        },
+        "height": {
+          "description": "Height of the map container in pixels.",
+          "type": "number"
+        },
+        "reverseGeocode": {
+          "description": "When `true`, reverse-geocodes the pin coordinates into a formatted address string stored alongside the lat/lng.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "MenuFieldOptions": {
+      "additionalProperties": false,
+      "description": "Options for menu fields. Renders a dropdown that lists registered WordPress navigation menus, allowing the user to select one.",
+      "properties": {
+        "placeholder": {
+          "description": "Placeholder text shown in the menu selector.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "MigrationRule": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "type": "string"
+            },
+            "to": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "delete": {
+              "const": true,
+              "type": "boolean"
+            },
+            "from": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "from",
+            "delete"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A single rule that maps a field handle from its old path to a new path, or marks it for deletion.\n\nThe discriminated union makes the two shapes mutually exclusive:\n- `{ from, to }` — rename/move the field at `from` to `to`\n- `{ from, delete: true }` — remove the field at `from`\n\nBoth `from` and `to` are dotted-path handles using `.` as the path delimiter (e.g. `\"tabs.content.heading\"`). The `.` character is explicitly reserved by the handle-pattern constraint and must not appear inside a single handle segment."
+    },
+    "NumberFieldOptions": {
+      "additionalProperties": false,
+      "description": "Options for number fields. Controls the allowed numeric range and increment.",
+      "properties": {
+        "max": {
+          "description": "Maximum allowed value. The input rejects values above this.",
+          "type": "number"
+        },
+        "min": {
+          "description": "Minimum allowed value. The input rejects values below this.",
+          "type": "number"
+        },
+        "step": {
+          "description": "Increment step for the stepper arrows and keyboard nudge.",
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "OEmbedFieldOptions": {
+      "additionalProperties": false,
+      "description": "Options for oembed fields. Renders a URL input with a live oEmbed preview that fetches and displays embedded content (videos, tweets, etc.) from the entered URL via the WordPress oEmbed proxy endpoint.",
+      "properties": {
+        "placeholder": {
+          "description": "Placeholder text shown in the URL input.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "PostObjectFieldOptions": {
+      "additionalProperties": false,
+      "description": "Options for post-object fields. Renders a search input that queries the WordPress REST API for posts and pages, allowing the user to select a related post.",
+      "properties": {
+        "placeholder": {
+          "description": "Placeholder text shown in the search input.",
+          "type": "string"
+        },
+        "post_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          ],
+          "description": "WordPress post type(s) to search. Accepts a single string (e.g. `\"posts\"`) or an array of strings (e.g. `[\"posts\", \"pages\"]`) to allow searching across multiple post types. When omitted, defaults to `\"posts\"`."
+        }
+      },
+      "type": "object"
+    },
+    "RadioFieldOptions": {
+      "additionalProperties": false,
+      "description": "Options for radio fields. Renders a group of mutually exclusive radio buttons, one per option.",
+      "properties": {
+        "options": {
+          "description": "The list of mutually exclusive options.",
+          "items": {
+            "$ref": "#/definitions/FieldOption"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "options"
+      ],
+      "type": "object"
+    },
+    "RangeFieldOptions": {
+      "additionalProperties": false,
+      "description": "Options for range (slider) fields. Supports both single-handle and dual-handle modes. In dual mode the field stores a comma-separated pair of values representing the lower and upper bounds.",
+      "properties": {
+        "defaultMax": {
+          "description": "Default upper bound for dual mode. Only meaningful when `dual` is `true`.",
+          "type": "number"
+        },
+        "defaultMin": {
+          "description": "Default lower bound for dual mode. Only meaningful when `dual` is `true`.",
+          "type": "number"
+        },
+        "defaultValue": {
+          "description": "Default value for single mode.",
+          "type": "number"
+        },
+        "dual": {
+          "description": "When `true`, renders two handles for selecting a range.",
+          "type": "boolean"
+        },
+        "max": {
+          "description": "Upper bound of the slider track.",
+          "type": "number"
+        },
+        "min": {
+          "description": "Lower bound of the slider track.",
+          "type": "number"
+        },
+        "step": {
+          "description": "Snap increment for the handle(s).",
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "RepeaterFieldOptions": {
+      "additionalProperties": false,
+      "description": "Options for repeater fields. Controls entry limits and collapsibility for a repeater that stores an array of structured entry objects.",
+      "properties": {
+        "collapsible": {
+          "description": "When `true`, each repeater entry can be collapsed to save vertical space. Defaults to `false`.",
+          "type": "boolean"
+        },
+        "maxEntries": {
+          "description": "Maximum number of entries the user can add. The \"Add\" button is disabled once this limit is reached. When omitted, no upper limit is enforced.",
+          "type": "number"
+        },
+        "minEntries": {
+          "description": "Minimum number of entries required. When omitted, defaults to `0` (no entries required).",
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "SectionConfig": {
+      "additionalProperties": false,
+      "description": "Defines a component type that users can add to the page.\n\n`SectionConfig` is the **schema** side of the system: it describes what a section looks like and what fields it contains, but holds no user data. Each runtime `Section` references a `SectionConfig` via the shared `handle` string. Think of `SectionConfig` as the class and `Section` as the instance.\n\nLoaded from YAML in development (via `js-yaml`) or from a `<script type=\"application/json\" data-config>` tag in WordPress.\n\n`SectionConfig` is recursive: a field with `type: 'children'` carries its own `SectionConfig[]` defining the section types available for nesting. This recursion terminates naturally when a section has no children fields.",
+      "properties": {
+        "category": {
+          "description": "Grouping category shown in the add-component selector.",
+          "type": "string"
+        },
+        "description": {
+          "description": "Short description displayed beneath the label in the add-component selector.",
+          "type": "string"
+        },
+        "fields": {
+          "description": "Ordered list of field definitions for this section.",
+          "items": {
+            "$ref": "#/definitions/SectionConfigField"
+          },
+          "type": "array"
+        },
+        "handle": {
+          "description": "Unique identifier for this section type. Must match across config and runtime data for reconciliation to work.",
+          "type": "string",
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$"
+        },
+        "icon": {
+          "description": "Lucide icon name rendered next to the section label (e.g. 'layout').",
+          "type": "string"
+        },
+        "image": {
+          "description": "Thumbnail image URL shown in the add-component selector.",
+          "type": "string"
+        },
+        "label": {
+          "description": "Display name shown in the add-component selector and accordion header.",
+          "type": "string"
+        },
+        "migrations": {
+          "description": "Optional list of field-handle migrations to apply when loading saved data for this section. Evaluated by the migration runner (Phase 3) in order. Each rule either renames a field (`from`→`to`) or deletes it (`delete: true`).",
+          "items": {
+            "$ref": "#/definitions/MigrationRule"
+          },
+          "type": "array"
+        },
+        "templatePath": {
+          "description": "Blade template path used by WordPress for server-side rendering. Required for root-level sections; nested sections omit this because they render inside their parent's template.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "handle",
+        "category",
+        "fields"
+      ],
+      "type": "object"
+    },
+    "SectionConfigField": {
+      "description": "Discriminated union of all field config types.\n\nThe `type` property acts as a discriminator. TypeScript narrows the available properties based on which `type` variant is active. For example, `options.min` is only accessible when the type is narrowed to `'number'` or `'range'`.\n\nFor `children` fields, `sections` lists the `SectionConfig` types the user can add, and `multiple` controls whether the UI allows zero-or-one items (single mode) or unlimited items (multiple mode).",
+      "type": "object",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "adornment": {
+              "additionalProperties": false,
+              "description": "Optional prefix/suffix adornments rendered inside the input container. Each position supports an icon (lucide name) and/or text label.",
+              "properties": {
+                "post": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "pre": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "description": {
+              "description": "Optional help text displayed below the field input.",
+              "type": "string"
+            },
+            "handle": {
+              "description": "Unique identifier within this section, used as the key in `Section.values` at runtime.",
+              "type": "string",
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$"
+            },
+            "label": {
+              "description": "Display name shown above the field input.",
+              "type": "string"
+            },
+            "showWhen": {
+              "additionalProperties": false,
+              "description": "Conditional visibility rule. When present, this field is only visible when the sibling field identified by `field` has a value equal to `value`. Hidden fields are not rendered and skip validation.",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "boolean"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "value"
+              ],
+              "type": "object"
+            },
+            "triggersPreviewRefresh": {
+              "description": "When `true`, changes to this field trigger a preview refresh. Defaults to `false`.",
+              "type": "boolean"
+            },
+            "type": {
+              "const": "text",
+              "type": "string"
+            },
+            "validation": {
+              "description": "Validation rules evaluated by `ValidationProvider`. When omitted or empty, the field has no validation constraints.",
+              "items": {
+                "$ref": "#/definitions/ValidationRule"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "handle",
+            "label",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "adornment": {
+              "additionalProperties": false,
+              "description": "Optional prefix/suffix adornments rendered inside the input container. Each position supports an icon (lucide name) and/or text label.",
+              "properties": {
+                "post": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "pre": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "description": {
+              "description": "Optional help text displayed below the field input.",
+              "type": "string"
+            },
+            "handle": {
+              "description": "Unique identifier within this section, used as the key in `Section.values` at runtime.",
+              "type": "string",
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$"
+            },
+            "label": {
+              "description": "Display name shown above the field input.",
+              "type": "string"
+            },
+            "showWhen": {
+              "additionalProperties": false,
+              "description": "Conditional visibility rule. When present, this field is only visible when the sibling field identified by `field` has a value equal to `value`. Hidden fields are not rendered and skip validation.",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "boolean"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "value"
+              ],
+              "type": "object"
+            },
+            "triggersPreviewRefresh": {
+              "description": "When `true`, changes to this field trigger a preview refresh. Defaults to `false`.",
+              "type": "boolean"
+            },
+            "type": {
+              "const": "email",
+              "type": "string"
+            },
+            "validation": {
+              "description": "Validation rules evaluated by `ValidationProvider`. When omitted or empty, the field has no validation constraints.",
+              "items": {
+                "$ref": "#/definitions/ValidationRule"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "handle",
+            "label",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "adornment": {
+              "additionalProperties": false,
+              "description": "Optional prefix/suffix adornments rendered inside the input container. Each position supports an icon (lucide name) and/or text label.",
+              "properties": {
+                "post": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "pre": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "description": {
+              "description": "Optional help text displayed below the field input.",
+              "type": "string"
+            },
+            "handle": {
+              "description": "Unique identifier within this section, used as the key in `Section.values` at runtime.",
+              "type": "string",
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$"
+            },
+            "label": {
+              "description": "Display name shown above the field input.",
+              "type": "string"
+            },
+            "multiple": {
+              "type": "boolean"
+            },
+            "sections": {
+              "anyOf": [
+                {
+                  "items": {
+                    "$ref": "#/definitions/SectionConfig"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "showWhen": {
+              "additionalProperties": false,
+              "description": "Conditional visibility rule. When present, this field is only visible when the sibling field identified by `field` has a value equal to `value`. Hidden fields are not rendered and skip validation.",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "boolean"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "value"
+              ],
+              "type": "object"
+            },
+            "triggersPreviewRefresh": {
+              "description": "When `true`, changes to this field trigger a preview refresh. Defaults to `false`.",
+              "type": "boolean"
+            },
+            "type": {
+              "const": "children",
+              "type": "string"
+            },
+            "validation": {
+              "description": "Validation rules evaluated by `ValidationProvider`. When omitted or empty, the field has no validation constraints.",
+              "items": {
+                "$ref": "#/definitions/ValidationRule"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "handle",
+            "label",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "adornment": {
+              "additionalProperties": false,
+              "description": "Optional prefix/suffix adornments rendered inside the input container. Each position supports an icon (lucide name) and/or text label.",
+              "properties": {
+                "post": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "pre": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "description": {
+              "description": "Optional help text displayed below the field input.",
+              "type": "string"
+            },
+            "handle": {
+              "description": "Unique identifier within this section, used as the key in `Section.values` at runtime.",
+              "type": "string",
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$"
+            },
+            "label": {
+              "description": "Display name shown above the field input.",
+              "type": "string"
+            },
+            "options": {
+              "$ref": "#/definitions/NumberFieldOptions"
+            },
+            "showWhen": {
+              "additionalProperties": false,
+              "description": "Conditional visibility rule. When present, this field is only visible when the sibling field identified by `field` has a value equal to `value`. Hidden fields are not rendered and skip validation.",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "boolean"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "value"
+              ],
+              "type": "object"
+            },
+            "triggersPreviewRefresh": {
+              "description": "When `true`, changes to this field trigger a preview refresh. Defaults to `false`.",
+              "type": "boolean"
+            },
+            "type": {
+              "const": "number",
+              "type": "string"
+            },
+            "validation": {
+              "description": "Validation rules evaluated by `ValidationProvider`. When omitted or empty, the field has no validation constraints.",
+              "items": {
+                "$ref": "#/definitions/ValidationRule"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "handle",
+            "label",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "adornment": {
+              "additionalProperties": false,
+              "description": "Optional prefix/suffix adornments rendered inside the input container. Each position supports an icon (lucide name) and/or text label.",
+              "properties": {
+                "post": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "pre": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "description": {
+              "description": "Optional help text displayed below the field input.",
+              "type": "string"
+            },
+            "handle": {
+              "description": "Unique identifier within this section, used as the key in `Section.values` at runtime.",
+              "type": "string",
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$"
+            },
+            "label": {
+              "description": "Display name shown above the field input.",
+              "type": "string"
+            },
+            "showWhen": {
+              "additionalProperties": false,
+              "description": "Conditional visibility rule. When present, this field is only visible when the sibling field identified by `field` has a value equal to `value`. Hidden fields are not rendered and skip validation.",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "boolean"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "value"
+              ],
+              "type": "object"
+            },
+            "triggersPreviewRefresh": {
+              "description": "When `true`, changes to this field trigger a preview refresh. Defaults to `false`.",
+              "type": "boolean"
+            },
+            "type": {
+              "const": "password",
+              "type": "string"
+            },
+            "validation": {
+              "description": "Validation rules evaluated by `ValidationProvider`. When omitted or empty, the field has no validation constraints.",
+              "items": {
+                "$ref": "#/definitions/ValidationRule"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "handle",
+            "label",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "adornment": {
+              "additionalProperties": false,
+              "description": "Optional prefix/suffix adornments rendered inside the input container. Each position supports an icon (lucide name) and/or text label.",
+              "properties": {
+                "post": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "pre": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "description": {
+              "description": "Optional help text displayed below the field input.",
+              "type": "string"
+            },
+            "handle": {
+              "description": "Unique identifier within this section, used as the key in `Section.values` at runtime.",
+              "type": "string",
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$"
+            },
+            "label": {
+              "description": "Display name shown above the field input.",
+              "type": "string"
+            },
+            "showWhen": {
+              "additionalProperties": false,
+              "description": "Conditional visibility rule. When present, this field is only visible when the sibling field identified by `field` has a value equal to `value`. Hidden fields are not rendered and skip validation.",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "boolean"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "value"
+              ],
+              "type": "object"
+            },
+            "triggersPreviewRefresh": {
+              "description": "When `true`, changes to this field trigger a preview refresh. Defaults to `false`.",
+              "type": "boolean"
+            },
+            "type": {
+              "const": "url",
+              "type": "string"
+            },
+            "validation": {
+              "description": "Validation rules evaluated by `ValidationProvider`. When omitted or empty, the field has no validation constraints.",
+              "items": {
+                "$ref": "#/definitions/ValidationRule"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "handle",
+            "label",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "adornment": {
+              "additionalProperties": false,
+              "description": "Optional prefix/suffix adornments rendered inside the input container. Each position supports an icon (lucide name) and/or text label.",
+              "properties": {
+                "post": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "pre": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "description": {
+              "description": "Optional help text displayed below the field input.",
+              "type": "string"
+            },
+            "handle": {
+              "description": "Unique identifier within this section, used as the key in `Section.values` at runtime.",
+              "type": "string",
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$"
+            },
+            "label": {
+              "description": "Display name shown above the field input.",
+              "type": "string"
+            },
+            "options": {
+              "$ref": "#/definitions/TextareaFieldOptions"
+            },
+            "showWhen": {
+              "additionalProperties": false,
+              "description": "Conditional visibility rule. When present, this field is only visible when the sibling field identified by `field` has a value equal to `value`. Hidden fields are not rendered and skip validation.",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "boolean"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "value"
+              ],
+              "type": "object"
+            },
+            "triggersPreviewRefresh": {
+              "description": "When `true`, changes to this field trigger a preview refresh. Defaults to `false`.",
+              "type": "boolean"
+            },
+            "type": {
+              "const": "textarea",
+              "type": "string"
+            },
+            "validation": {
+              "description": "Validation rules evaluated by `ValidationProvider`. When omitted or empty, the field has no validation constraints.",
+              "items": {
+                "$ref": "#/definitions/ValidationRule"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "handle",
+            "label",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "adornment": {
+              "additionalProperties": false,
+              "description": "Optional prefix/suffix adornments rendered inside the input container. Each position supports an icon (lucide name) and/or text label.",
+              "properties": {
+                "post": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "pre": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "description": {
+              "description": "Optional help text displayed below the field input.",
+              "type": "string"
+            },
+            "handle": {
+              "description": "Unique identifier within this section, used as the key in `Section.values` at runtime.",
+              "type": "string",
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$"
+            },
+            "label": {
+              "description": "Display name shown above the field input.",
+              "type": "string"
+            },
+            "options": {
+              "$ref": "#/definitions/RangeFieldOptions"
+            },
+            "showWhen": {
+              "additionalProperties": false,
+              "description": "Conditional visibility rule. When present, this field is only visible when the sibling field identified by `field` has a value equal to `value`. Hidden fields are not rendered and skip validation.",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "boolean"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "value"
+              ],
+              "type": "object"
+            },
+            "triggersPreviewRefresh": {
+              "description": "When `true`, changes to this field trigger a preview refresh. Defaults to `false`.",
+              "type": "boolean"
+            },
+            "type": {
+              "const": "range",
+              "type": "string"
+            },
+            "validation": {
+              "description": "Validation rules evaluated by `ValidationProvider`. When omitted or empty, the field has no validation constraints.",
+              "items": {
+                "$ref": "#/definitions/ValidationRule"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "handle",
+            "label",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "adornment": {
+              "additionalProperties": false,
+              "description": "Optional prefix/suffix adornments rendered inside the input container. Each position supports an icon (lucide name) and/or text label.",
+              "properties": {
+                "post": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "pre": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "description": {
+              "description": "Optional help text displayed below the field input.",
+              "type": "string"
+            },
+            "handle": {
+              "description": "Unique identifier within this section, used as the key in `Section.values` at runtime.",
+              "type": "string",
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$"
+            },
+            "label": {
+              "description": "Display name shown above the field input.",
+              "type": "string"
+            },
+            "options": {
+              "$ref": "#/definitions/SelectFieldOptions"
+            },
+            "showWhen": {
+              "additionalProperties": false,
+              "description": "Conditional visibility rule. When present, this field is only visible when the sibling field identified by `field` has a value equal to `value`. Hidden fields are not rendered and skip validation.",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "boolean"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "value"
+              ],
+              "type": "object"
+            },
+            "triggersPreviewRefresh": {
+              "description": "When `true`, changes to this field trigger a preview refresh. Defaults to `false`.",
+              "type": "boolean"
+            },
+            "type": {
+              "const": "select",
+              "type": "string"
+            },
+            "validation": {
+              "description": "Validation rules evaluated by `ValidationProvider`. When omitted or empty, the field has no validation constraints.",
+              "items": {
+                "$ref": "#/definitions/ValidationRule"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "handle",
+            "label",
+            "options",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "adornment": {
+              "additionalProperties": false,
+              "description": "Optional prefix/suffix adornments rendered inside the input container. Each position supports an icon (lucide name) and/or text label.",
+              "properties": {
+                "post": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "pre": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "description": {
+              "description": "Optional help text displayed below the field input.",
+              "type": "string"
+            },
+            "handle": {
+              "description": "Unique identifier within this section, used as the key in `Section.values` at runtime.",
+              "type": "string",
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$"
+            },
+            "label": {
+              "description": "Display name shown above the field input.",
+              "type": "string"
+            },
+            "options": {
+              "$ref": "#/definitions/RadioFieldOptions"
+            },
+            "showWhen": {
+              "additionalProperties": false,
+              "description": "Conditional visibility rule. When present, this field is only visible when the sibling field identified by `field` has a value equal to `value`. Hidden fields are not rendered and skip validation.",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "boolean"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "value"
+              ],
+              "type": "object"
+            },
+            "triggersPreviewRefresh": {
+              "description": "When `true`, changes to this field trigger a preview refresh. Defaults to `false`.",
+              "type": "boolean"
+            },
+            "type": {
+              "const": "radio",
+              "type": "string"
+            },
+            "validation": {
+              "description": "Validation rules evaluated by `ValidationProvider`. When omitted or empty, the field has no validation constraints.",
+              "items": {
+                "$ref": "#/definitions/ValidationRule"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "handle",
+            "label",
+            "options",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "adornment": {
+              "additionalProperties": false,
+              "description": "Optional prefix/suffix adornments rendered inside the input container. Each position supports an icon (lucide name) and/or text label.",
+              "properties": {
+                "post": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "pre": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "description": {
+              "description": "Optional help text displayed below the field input.",
+              "type": "string"
+            },
+            "handle": {
+              "description": "Unique identifier within this section, used as the key in `Section.values` at runtime.",
+              "type": "string",
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$"
+            },
+            "label": {
+              "description": "Display name shown above the field input.",
+              "type": "string"
+            },
+            "options": {
+              "$ref": "#/definitions/CheckboxFieldOptions"
+            },
+            "showWhen": {
+              "additionalProperties": false,
+              "description": "Conditional visibility rule. When present, this field is only visible when the sibling field identified by `field` has a value equal to `value`. Hidden fields are not rendered and skip validation.",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "boolean"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "value"
+              ],
+              "type": "object"
+            },
+            "triggersPreviewRefresh": {
+              "description": "When `true`, changes to this field trigger a preview refresh. Defaults to `false`.",
+              "type": "boolean"
+            },
+            "type": {
+              "const": "checkbox",
+              "type": "string"
+            },
+            "validation": {
+              "description": "Validation rules evaluated by `ValidationProvider`. When omitted or empty, the field has no validation constraints.",
+              "items": {
+                "$ref": "#/definitions/ValidationRule"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "handle",
+            "label",
+            "options",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "adornment": {
+              "additionalProperties": false,
+              "description": "Optional prefix/suffix adornments rendered inside the input container. Each position supports an icon (lucide name) and/or text label.",
+              "properties": {
+                "post": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "pre": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "description": {
+              "description": "Optional help text displayed below the field input.",
+              "type": "string"
+            },
+            "handle": {
+              "description": "Unique identifier within this section, used as the key in `Section.values` at runtime.",
+              "type": "string",
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$"
+            },
+            "label": {
+              "description": "Display name shown above the field input.",
+              "type": "string"
+            },
+            "showWhen": {
+              "additionalProperties": false,
+              "description": "Conditional visibility rule. When present, this field is only visible when the sibling field identified by `field` has a value equal to `value`. Hidden fields are not rendered and skip validation.",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "boolean"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "value"
+              ],
+              "type": "object"
+            },
+            "triggersPreviewRefresh": {
+              "description": "When `true`, changes to this field trigger a preview refresh. Defaults to `false`.",
+              "type": "boolean"
+            },
+            "type": {
+              "const": "switch",
+              "type": "string"
+            },
+            "validation": {
+              "description": "Validation rules evaluated by `ValidationProvider`. When omitted or empty, the field has no validation constraints.",
+              "items": {
+                "$ref": "#/definitions/ValidationRule"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "handle",
+            "label",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "adornment": {
+              "additionalProperties": false,
+              "description": "Optional prefix/suffix adornments rendered inside the input container. Each position supports an icon (lucide name) and/or text label.",
+              "properties": {
+                "post": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "pre": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "description": {
+              "description": "Optional help text displayed below the field input.",
+              "type": "string"
+            },
+            "handle": {
+              "description": "Unique identifier within this section, used as the key in `Section.values` at runtime.",
+              "type": "string",
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$"
+            },
+            "label": {
+              "description": "Display name shown above the field input.",
+              "type": "string"
+            },
+            "options": {
+              "$ref": "#/definitions/ButtonGroupFieldOptions"
+            },
+            "showWhen": {
+              "additionalProperties": false,
+              "description": "Conditional visibility rule. When present, this field is only visible when the sibling field identified by `field` has a value equal to `value`. Hidden fields are not rendered and skip validation.",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "boolean"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "value"
+              ],
+              "type": "object"
+            },
+            "triggersPreviewRefresh": {
+              "description": "When `true`, changes to this field trigger a preview refresh. Defaults to `false`.",
+              "type": "boolean"
+            },
+            "type": {
+              "const": "button-group",
+              "type": "string"
+            },
+            "validation": {
+              "description": "Validation rules evaluated by `ValidationProvider`. When omitted or empty, the field has no validation constraints.",
+              "items": {
+                "$ref": "#/definitions/ValidationRule"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "handle",
+            "label",
+            "options",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "adornment": {
+              "additionalProperties": false,
+              "description": "Optional prefix/suffix adornments rendered inside the input container. Each position supports an icon (lucide name) and/or text label.",
+              "properties": {
+                "post": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "pre": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "description": {
+              "description": "Optional help text displayed below the field input.",
+              "type": "string"
+            },
+            "handle": {
+              "description": "Unique identifier within this section, used as the key in `Section.values` at runtime.",
+              "type": "string",
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$"
+            },
+            "label": {
+              "description": "Display name shown above the field input.",
+              "type": "string"
+            },
+            "options": {
+              "$ref": "#/definitions/ColorFieldOptions"
+            },
+            "showWhen": {
+              "additionalProperties": false,
+              "description": "Conditional visibility rule. When present, this field is only visible when the sibling field identified by `field` has a value equal to `value`. Hidden fields are not rendered and skip validation.",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "boolean"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "value"
+              ],
+              "type": "object"
+            },
+            "triggersPreviewRefresh": {
+              "description": "When `true`, changes to this field trigger a preview refresh. Defaults to `false`.",
+              "type": "boolean"
+            },
+            "type": {
+              "const": "color",
+              "type": "string"
+            },
+            "validation": {
+              "description": "Validation rules evaluated by `ValidationProvider`. When omitted or empty, the field has no validation constraints.",
+              "items": {
+                "$ref": "#/definitions/ValidationRule"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "handle",
+            "label",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "adornment": {
+              "additionalProperties": false,
+              "description": "Optional prefix/suffix adornments rendered inside the input container. Each position supports an icon (lucide name) and/or text label.",
+              "properties": {
+                "post": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "pre": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "description": {
+              "description": "Optional help text displayed below the field input.",
+              "type": "string"
+            },
+            "handle": {
+              "description": "Unique identifier within this section, used as the key in `Section.values` at runtime.",
+              "type": "string",
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$"
+            },
+            "label": {
+              "description": "Display name shown above the field input.",
+              "type": "string"
+            },
+            "options": {
+              "$ref": "#/definitions/CalendarFieldOptions"
+            },
+            "showWhen": {
+              "additionalProperties": false,
+              "description": "Conditional visibility rule. When present, this field is only visible when the sibling field identified by `field` has a value equal to `value`. Hidden fields are not rendered and skip validation.",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "boolean"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "value"
+              ],
+              "type": "object"
+            },
+            "triggersPreviewRefresh": {
+              "description": "When `true`, changes to this field trigger a preview refresh. Defaults to `false`.",
+              "type": "boolean"
+            },
+            "type": {
+              "const": "calendar",
+              "type": "string"
+            },
+            "validation": {
+              "description": "Validation rules evaluated by `ValidationProvider`. When omitted or empty, the field has no validation constraints.",
+              "items": {
+                "$ref": "#/definitions/ValidationRule"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "handle",
+            "label",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "adornment": {
+              "additionalProperties": false,
+              "description": "Optional prefix/suffix adornments rendered inside the input container. Each position supports an icon (lucide name) and/or text label.",
+              "properties": {
+                "post": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "pre": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "description": {
+              "description": "Optional help text displayed below the field input.",
+              "type": "string"
+            },
+            "handle": {
+              "description": "Unique identifier within this section, used as the key in `Section.values` at runtime.",
+              "type": "string",
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$"
+            },
+            "label": {
+              "description": "Display name shown above the field input.",
+              "type": "string"
+            },
+            "options": {
+              "$ref": "#/definitions/TimeFieldOptions"
+            },
+            "showWhen": {
+              "additionalProperties": false,
+              "description": "Conditional visibility rule. When present, this field is only visible when the sibling field identified by `field` has a value equal to `value`. Hidden fields are not rendered and skip validation.",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "boolean"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "value"
+              ],
+              "type": "object"
+            },
+            "triggersPreviewRefresh": {
+              "description": "When `true`, changes to this field trigger a preview refresh. Defaults to `false`.",
+              "type": "boolean"
+            },
+            "type": {
+              "const": "time",
+              "type": "string"
+            },
+            "validation": {
+              "description": "Validation rules evaluated by `ValidationProvider`. When omitted or empty, the field has no validation constraints.",
+              "items": {
+                "$ref": "#/definitions/ValidationRule"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "handle",
+            "label",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "adornment": {
+              "additionalProperties": false,
+              "description": "Optional prefix/suffix adornments rendered inside the input container. Each position supports an icon (lucide name) and/or text label.",
+              "properties": {
+                "post": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "pre": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "description": {
+              "description": "Optional help text displayed below the field input.",
+              "type": "string"
+            },
+            "handle": {
+              "description": "Unique identifier within this section, used as the key in `Section.values` at runtime.",
+              "type": "string",
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$"
+            },
+            "label": {
+              "description": "Display name shown above the field input.",
+              "type": "string"
+            },
+            "options": {
+              "$ref": "#/definitions/DatetimeFieldOptions"
+            },
+            "showWhen": {
+              "additionalProperties": false,
+              "description": "Conditional visibility rule. When present, this field is only visible when the sibling field identified by `field` has a value equal to `value`. Hidden fields are not rendered and skip validation.",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "boolean"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "value"
+              ],
+              "type": "object"
+            },
+            "triggersPreviewRefresh": {
+              "description": "When `true`, changes to this field trigger a preview refresh. Defaults to `false`.",
+              "type": "boolean"
+            },
+            "type": {
+              "const": "datetime",
+              "type": "string"
+            },
+            "validation": {
+              "description": "Validation rules evaluated by `ValidationProvider`. When omitted or empty, the field has no validation constraints.",
+              "items": {
+                "$ref": "#/definitions/ValidationRule"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "handle",
+            "label",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "adornment": {
+              "additionalProperties": false,
+              "description": "Optional prefix/suffix adornments rendered inside the input container. Each position supports an icon (lucide name) and/or text label.",
+              "properties": {
+                "post": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "pre": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "description": {
+              "description": "Optional help text displayed below the field input.",
+              "type": "string"
+            },
+            "handle": {
+              "description": "Unique identifier within this section, used as the key in `Section.values` at runtime.",
+              "type": "string",
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$"
+            },
+            "label": {
+              "description": "Display name shown above the field input.",
+              "type": "string"
+            },
+            "options": {
+              "$ref": "#/definitions/DateRangeFieldOptions"
+            },
+            "showWhen": {
+              "additionalProperties": false,
+              "description": "Conditional visibility rule. When present, this field is only visible when the sibling field identified by `field` has a value equal to `value`. Hidden fields are not rendered and skip validation.",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "boolean"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "value"
+              ],
+              "type": "object"
+            },
+            "triggersPreviewRefresh": {
+              "description": "When `true`, changes to this field trigger a preview refresh. Defaults to `false`.",
+              "type": "boolean"
+            },
+            "type": {
+              "const": "date-range",
+              "type": "string"
+            },
+            "validation": {
+              "description": "Validation rules evaluated by `ValidationProvider`. When omitted or empty, the field has no validation constraints.",
+              "items": {
+                "$ref": "#/definitions/ValidationRule"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "handle",
+            "label",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "adornment": {
+              "additionalProperties": false,
+              "description": "Optional prefix/suffix adornments rendered inside the input container. Each position supports an icon (lucide name) and/or text label.",
+              "properties": {
+                "post": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "pre": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "description": {
+              "description": "Optional help text displayed below the field input.",
+              "type": "string"
+            },
+            "handle": {
+              "description": "Unique identifier within this section, used as the key in `Section.values` at runtime.",
+              "type": "string",
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$"
+            },
+            "label": {
+              "description": "Display name shown above the field input.",
+              "type": "string"
+            },
+            "options": {
+              "$ref": "#/definitions/IconFieldOptions"
+            },
+            "showWhen": {
+              "additionalProperties": false,
+              "description": "Conditional visibility rule. When present, this field is only visible when the sibling field identified by `field` has a value equal to `value`. Hidden fields are not rendered and skip validation.",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "boolean"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "value"
+              ],
+              "type": "object"
+            },
+            "triggersPreviewRefresh": {
+              "description": "When `true`, changes to this field trigger a preview refresh. Defaults to `false`.",
+              "type": "boolean"
+            },
+            "type": {
+              "const": "icon",
+              "type": "string"
+            },
+            "validation": {
+              "description": "Validation rules evaluated by `ValidationProvider`. When omitted or empty, the field has no validation constraints.",
+              "items": {
+                "$ref": "#/definitions/ValidationRule"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "handle",
+            "label",
+            "options",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "adornment": {
+              "additionalProperties": false,
+              "description": "Optional prefix/suffix adornments rendered inside the input container. Each position supports an icon (lucide name) and/or text label.",
+              "properties": {
+                "post": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "pre": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "description": {
+              "description": "Optional help text displayed below the field input.",
+              "type": "string"
+            },
+            "fields": {
+              "items": {
+                "$ref": "#/definitions/TabFieldConfig"
+              },
+              "type": "array"
+            },
+            "handle": {
+              "description": "Unique identifier within this section, used as the key in `Section.values` at runtime.",
+              "type": "string",
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$"
+            },
+            "label": {
+              "description": "Display name shown above the field input.",
+              "type": "string"
+            },
+            "options": {
+              "$ref": "#/definitions/TabsFieldOptions"
+            },
+            "showWhen": {
+              "additionalProperties": false,
+              "description": "Conditional visibility rule. When present, this field is only visible when the sibling field identified by `field` has a value equal to `value`. Hidden fields are not rendered and skip validation.",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "boolean"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "value"
+              ],
+              "type": "object"
+            },
+            "triggersPreviewRefresh": {
+              "description": "When `true`, changes to this field trigger a preview refresh. Defaults to `false`.",
+              "type": "boolean"
+            },
+            "type": {
+              "const": "tabs",
+              "type": "string"
+            },
+            "validation": {
+              "description": "Validation rules evaluated by `ValidationProvider`. When omitted or empty, the field has no validation constraints.",
+              "items": {
+                "$ref": "#/definitions/ValidationRule"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "fields",
+            "handle",
+            "label",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "$ref": "#/definitions/TabFieldConfig"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "adornment": {
+              "additionalProperties": false,
+              "description": "Optional prefix/suffix adornments rendered inside the input container. Each position supports an icon (lucide name) and/or text label.",
+              "properties": {
+                "post": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "pre": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "description": {
+              "description": "Optional help text displayed below the field input.",
+              "type": "string"
+            },
+            "fields": {
+              "items": {
+                "$ref": "#/definitions/SectionConfigField"
+              },
+              "type": "array"
+            },
+            "handle": {
+              "description": "Unique identifier within this section, used as the key in `Section.values` at runtime.",
+              "type": "string",
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$"
+            },
+            "label": {
+              "description": "Display name shown above the field input.",
+              "type": "string"
+            },
+            "options": {
+              "$ref": "#/definitions/RepeaterFieldOptions"
+            },
+            "showWhen": {
+              "additionalProperties": false,
+              "description": "Conditional visibility rule. When present, this field is only visible when the sibling field identified by `field` has a value equal to `value`. Hidden fields are not rendered and skip validation.",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "boolean"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "value"
+              ],
+              "type": "object"
+            },
+            "triggersPreviewRefresh": {
+              "description": "When `true`, changes to this field trigger a preview refresh. Defaults to `false`.",
+              "type": "boolean"
+            },
+            "type": {
+              "const": "repeater",
+              "type": "string"
+            },
+            "validation": {
+              "description": "Validation rules evaluated by `ValidationProvider`. When omitted or empty, the field has no validation constraints.",
+              "items": {
+                "$ref": "#/definitions/ValidationRule"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "fields",
+            "handle",
+            "label",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "adornment": {
+              "additionalProperties": false,
+              "description": "Optional prefix/suffix adornments rendered inside the input container. Each position supports an icon (lucide name) and/or text label.",
+              "properties": {
+                "post": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "pre": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "description": {
+              "description": "Optional help text displayed below the field input.",
+              "type": "string"
+            },
+            "handle": {
+              "description": "Unique identifier within this section, used as the key in `Section.values` at runtime.",
+              "type": "string",
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$"
+            },
+            "label": {
+              "description": "Display name shown above the field input.",
+              "type": "string"
+            },
+            "options": {
+              "$ref": "#/definitions/BlockPaddingFieldOptions"
+            },
+            "showWhen": {
+              "additionalProperties": false,
+              "description": "Conditional visibility rule. When present, this field is only visible when the sibling field identified by `field` has a value equal to `value`. Hidden fields are not rendered and skip validation.",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "boolean"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "value"
+              ],
+              "type": "object"
+            },
+            "triggersPreviewRefresh": {
+              "description": "When `true`, changes to this field trigger a preview refresh. Defaults to `false`.",
+              "type": "boolean"
+            },
+            "type": {
+              "const": "block-padding",
+              "type": "string"
+            },
+            "validation": {
+              "description": "Validation rules evaluated by `ValidationProvider`. When omitted or empty, the field has no validation constraints.",
+              "items": {
+                "$ref": "#/definitions/ValidationRule"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "handle",
+            "label",
+            "options",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "adornment": {
+              "additionalProperties": false,
+              "description": "Optional prefix/suffix adornments rendered inside the input container. Each position supports an icon (lucide name) and/or text label.",
+              "properties": {
+                "post": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "pre": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "description": {
+              "description": "Optional help text displayed below the field input.",
+              "type": "string"
+            },
+            "handle": {
+              "description": "Unique identifier within this section, used as the key in `Section.values` at runtime.",
+              "type": "string",
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$"
+            },
+            "label": {
+              "description": "Display name shown above the field input.",
+              "type": "string"
+            },
+            "options": {
+              "$ref": "#/definitions/LinkFieldOptions"
+            },
+            "showWhen": {
+              "additionalProperties": false,
+              "description": "Conditional visibility rule. When present, this field is only visible when the sibling field identified by `field` has a value equal to `value`. Hidden fields are not rendered and skip validation.",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "boolean"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "value"
+              ],
+              "type": "object"
+            },
+            "triggersPreviewRefresh": {
+              "description": "When `true`, changes to this field trigger a preview refresh. Defaults to `false`.",
+              "type": "boolean"
+            },
+            "type": {
+              "const": "link",
+              "type": "string"
+            },
+            "validation": {
+              "description": "Validation rules evaluated by `ValidationProvider`. When omitted or empty, the field has no validation constraints.",
+              "items": {
+                "$ref": "#/definitions/ValidationRule"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "handle",
+            "label",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "adornment": {
+              "additionalProperties": false,
+              "description": "Optional prefix/suffix adornments rendered inside the input container. Each position supports an icon (lucide name) and/or text label.",
+              "properties": {
+                "post": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "pre": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "description": {
+              "description": "Optional help text displayed below the field input.",
+              "type": "string"
+            },
+            "handle": {
+              "description": "Unique identifier within this section, used as the key in `Section.values` at runtime.",
+              "type": "string",
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$"
+            },
+            "label": {
+              "description": "Display name shown above the field input.",
+              "type": "string"
+            },
+            "options": {
+              "$ref": "#/definitions/AddressFieldOptions"
+            },
+            "showWhen": {
+              "additionalProperties": false,
+              "description": "Conditional visibility rule. When present, this field is only visible when the sibling field identified by `field` has a value equal to `value`. Hidden fields are not rendered and skip validation.",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "boolean"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "value"
+              ],
+              "type": "object"
+            },
+            "triggersPreviewRefresh": {
+              "description": "When `true`, changes to this field trigger a preview refresh. Defaults to `false`.",
+              "type": "boolean"
+            },
+            "type": {
+              "const": "address",
+              "type": "string"
+            },
+            "validation": {
+              "description": "Validation rules evaluated by `ValidationProvider`. When omitted or empty, the field has no validation constraints.",
+              "items": {
+                "$ref": "#/definitions/ValidationRule"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "handle",
+            "label",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "adornment": {
+              "additionalProperties": false,
+              "description": "Optional prefix/suffix adornments rendered inside the input container. Each position supports an icon (lucide name) and/or text label.",
+              "properties": {
+                "post": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "pre": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "description": {
+              "description": "Optional help text displayed below the field input.",
+              "type": "string"
+            },
+            "handle": {
+              "description": "Unique identifier within this section, used as the key in `Section.values` at runtime.",
+              "type": "string",
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$"
+            },
+            "label": {
+              "description": "Display name shown above the field input.",
+              "type": "string"
+            },
+            "options": {
+              "$ref": "#/definitions/MapFieldOptions"
+            },
+            "showWhen": {
+              "additionalProperties": false,
+              "description": "Conditional visibility rule. When present, this field is only visible when the sibling field identified by `field` has a value equal to `value`. Hidden fields are not rendered and skip validation.",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "boolean"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "value"
+              ],
+              "type": "object"
+            },
+            "triggersPreviewRefresh": {
+              "description": "When `true`, changes to this field trigger a preview refresh. Defaults to `false`.",
+              "type": "boolean"
+            },
+            "type": {
+              "const": "map",
+              "type": "string"
+            },
+            "validation": {
+              "description": "Validation rules evaluated by `ValidationProvider`. When omitted or empty, the field has no validation constraints.",
+              "items": {
+                "$ref": "#/definitions/ValidationRule"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "handle",
+            "label",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "adornment": {
+              "additionalProperties": false,
+              "description": "Optional prefix/suffix adornments rendered inside the input container. Each position supports an icon (lucide name) and/or text label.",
+              "properties": {
+                "post": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "pre": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "description": {
+              "description": "Optional help text displayed below the field input.",
+              "type": "string"
+            },
+            "handle": {
+              "description": "Unique identifier within this section, used as the key in `Section.values` at runtime.",
+              "type": "string",
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$"
+            },
+            "label": {
+              "description": "Display name shown above the field input.",
+              "type": "string"
+            },
+            "options": {
+              "$ref": "#/definitions/LocationFieldOptions"
+            },
+            "showWhen": {
+              "additionalProperties": false,
+              "description": "Conditional visibility rule. When present, this field is only visible when the sibling field identified by `field` has a value equal to `value`. Hidden fields are not rendered and skip validation.",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "boolean"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "value"
+              ],
+              "type": "object"
+            },
+            "triggersPreviewRefresh": {
+              "description": "When `true`, changes to this field trigger a preview refresh. Defaults to `false`.",
+              "type": "boolean"
+            },
+            "type": {
+              "const": "location",
+              "type": "string"
+            },
+            "validation": {
+              "description": "Validation rules evaluated by `ValidationProvider`. When omitted or empty, the field has no validation constraints.",
+              "items": {
+                "$ref": "#/definitions/ValidationRule"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "handle",
+            "label",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "adornment": {
+              "additionalProperties": false,
+              "description": "Optional prefix/suffix adornments rendered inside the input container. Each position supports an icon (lucide name) and/or text label.",
+              "properties": {
+                "post": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "pre": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "description": {
+              "description": "Optional help text displayed below the field input.",
+              "type": "string"
+            },
+            "handle": {
+              "description": "Unique identifier within this section, used as the key in `Section.values` at runtime.",
+              "type": "string",
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$"
+            },
+            "label": {
+              "description": "Display name shown above the field input.",
+              "type": "string"
+            },
+            "showWhen": {
+              "additionalProperties": false,
+              "description": "Conditional visibility rule. When present, this field is only visible when the sibling field identified by `field` has a value equal to `value`. Hidden fields are not rendered and skip validation.",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "boolean"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "value"
+              ],
+              "type": "object"
+            },
+            "triggersPreviewRefresh": {
+              "description": "When `true`, changes to this field trigger a preview refresh. Defaults to `false`.",
+              "type": "boolean"
+            },
+            "type": {
+              "const": "image",
+              "type": "string"
+            },
+            "validation": {
+              "description": "Validation rules evaluated by `ValidationProvider`. When omitted or empty, the field has no validation constraints.",
+              "items": {
+                "$ref": "#/definitions/ValidationRule"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "handle",
+            "label",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "adornment": {
+              "additionalProperties": false,
+              "description": "Optional prefix/suffix adornments rendered inside the input container. Each position supports an icon (lucide name) and/or text label.",
+              "properties": {
+                "post": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "pre": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "description": {
+              "description": "Optional help text displayed below the field input.",
+              "type": "string"
+            },
+            "handle": {
+              "description": "Unique identifier within this section, used as the key in `Section.values` at runtime.",
+              "type": "string",
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$"
+            },
+            "label": {
+              "description": "Display name shown above the field input.",
+              "type": "string"
+            },
+            "showWhen": {
+              "additionalProperties": false,
+              "description": "Conditional visibility rule. When present, this field is only visible when the sibling field identified by `field` has a value equal to `value`. Hidden fields are not rendered and skip validation.",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "boolean"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "value"
+              ],
+              "type": "object"
+            },
+            "triggersPreviewRefresh": {
+              "description": "When `true`, changes to this field trigger a preview refresh. Defaults to `false`.",
+              "type": "boolean"
+            },
+            "type": {
+              "const": "file",
+              "type": "string"
+            },
+            "validation": {
+              "description": "Validation rules evaluated by `ValidationProvider`. When omitted or empty, the field has no validation constraints.",
+              "items": {
+                "$ref": "#/definitions/ValidationRule"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "handle",
+            "label",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "adornment": {
+              "additionalProperties": false,
+              "description": "Optional prefix/suffix adornments rendered inside the input container. Each position supports an icon (lucide name) and/or text label.",
+              "properties": {
+                "post": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "pre": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "description": {
+              "description": "Optional help text displayed below the field input.",
+              "type": "string"
+            },
+            "handle": {
+              "description": "Unique identifier within this section, used as the key in `Section.values` at runtime.",
+              "type": "string",
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$"
+            },
+            "label": {
+              "description": "Display name shown above the field input.",
+              "type": "string"
+            },
+            "options": {
+              "$ref": "#/definitions/GalleryFieldOptions"
+            },
+            "showWhen": {
+              "additionalProperties": false,
+              "description": "Conditional visibility rule. When present, this field is only visible when the sibling field identified by `field` has a value equal to `value`. Hidden fields are not rendered and skip validation.",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "boolean"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "value"
+              ],
+              "type": "object"
+            },
+            "triggersPreviewRefresh": {
+              "description": "When `true`, changes to this field trigger a preview refresh. Defaults to `false`.",
+              "type": "boolean"
+            },
+            "type": {
+              "const": "gallery",
+              "type": "string"
+            },
+            "validation": {
+              "description": "Validation rules evaluated by `ValidationProvider`. When omitted or empty, the field has no validation constraints.",
+              "items": {
+                "$ref": "#/definitions/ValidationRule"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "handle",
+            "label",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "adornment": {
+              "additionalProperties": false,
+              "description": "Optional prefix/suffix adornments rendered inside the input container. Each position supports an icon (lucide name) and/or text label.",
+              "properties": {
+                "post": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "pre": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "description": {
+              "description": "Optional help text displayed below the field input.",
+              "type": "string"
+            },
+            "handle": {
+              "description": "Unique identifier within this section, used as the key in `Section.values` at runtime.",
+              "type": "string",
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$"
+            },
+            "label": {
+              "description": "Display name shown above the field input.",
+              "type": "string"
+            },
+            "options": {
+              "$ref": "#/definitions/PostObjectFieldOptions"
+            },
+            "showWhen": {
+              "additionalProperties": false,
+              "description": "Conditional visibility rule. When present, this field is only visible when the sibling field identified by `field` has a value equal to `value`. Hidden fields are not rendered and skip validation.",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "boolean"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "value"
+              ],
+              "type": "object"
+            },
+            "triggersPreviewRefresh": {
+              "description": "When `true`, changes to this field trigger a preview refresh. Defaults to `false`.",
+              "type": "boolean"
+            },
+            "type": {
+              "const": "post-object",
+              "type": "string"
+            },
+            "validation": {
+              "description": "Validation rules evaluated by `ValidationProvider`. When omitted or empty, the field has no validation constraints.",
+              "items": {
+                "$ref": "#/definitions/ValidationRule"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "handle",
+            "label",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "adornment": {
+              "additionalProperties": false,
+              "description": "Optional prefix/suffix adornments rendered inside the input container. Each position supports an icon (lucide name) and/or text label.",
+              "properties": {
+                "post": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "pre": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "description": {
+              "description": "Optional help text displayed below the field input.",
+              "type": "string"
+            },
+            "handle": {
+              "description": "Unique identifier within this section, used as the key in `Section.values` at runtime.",
+              "type": "string",
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$"
+            },
+            "label": {
+              "description": "Display name shown above the field input.",
+              "type": "string"
+            },
+            "options": {
+              "$ref": "#/definitions/TaxonomyFieldOptions"
+            },
+            "showWhen": {
+              "additionalProperties": false,
+              "description": "Conditional visibility rule. When present, this field is only visible when the sibling field identified by `field` has a value equal to `value`. Hidden fields are not rendered and skip validation.",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "boolean"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "value"
+              ],
+              "type": "object"
+            },
+            "triggersPreviewRefresh": {
+              "description": "When `true`, changes to this field trigger a preview refresh. Defaults to `false`.",
+              "type": "boolean"
+            },
+            "type": {
+              "const": "taxonomy",
+              "type": "string"
+            },
+            "validation": {
+              "description": "Validation rules evaluated by `ValidationProvider`. When omitted or empty, the field has no validation constraints.",
+              "items": {
+                "$ref": "#/definitions/ValidationRule"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "handle",
+            "label",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "adornment": {
+              "additionalProperties": false,
+              "description": "Optional prefix/suffix adornments rendered inside the input container. Each position supports an icon (lucide name) and/or text label.",
+              "properties": {
+                "post": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "pre": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "description": {
+              "description": "Optional help text displayed below the field input.",
+              "type": "string"
+            },
+            "handle": {
+              "description": "Unique identifier within this section, used as the key in `Section.values` at runtime.",
+              "type": "string",
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$"
+            },
+            "label": {
+              "description": "Display name shown above the field input.",
+              "type": "string"
+            },
+            "options": {
+              "$ref": "#/definitions/UserFieldOptions"
+            },
+            "showWhen": {
+              "additionalProperties": false,
+              "description": "Conditional visibility rule. When present, this field is only visible when the sibling field identified by `field` has a value equal to `value`. Hidden fields are not rendered and skip validation.",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "boolean"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "value"
+              ],
+              "type": "object"
+            },
+            "triggersPreviewRefresh": {
+              "description": "When `true`, changes to this field trigger a preview refresh. Defaults to `false`.",
+              "type": "boolean"
+            },
+            "type": {
+              "const": "user",
+              "type": "string"
+            },
+            "validation": {
+              "description": "Validation rules evaluated by `ValidationProvider`. When omitted or empty, the field has no validation constraints.",
+              "items": {
+                "$ref": "#/definitions/ValidationRule"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "handle",
+            "label",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "adornment": {
+              "additionalProperties": false,
+              "description": "Optional prefix/suffix adornments rendered inside the input container. Each position supports an icon (lucide name) and/or text label.",
+              "properties": {
+                "post": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "pre": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "description": {
+              "description": "Optional help text displayed below the field input.",
+              "type": "string"
+            },
+            "handle": {
+              "description": "Unique identifier within this section, used as the key in `Section.values` at runtime.",
+              "type": "string",
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$"
+            },
+            "label": {
+              "description": "Display name shown above the field input.",
+              "type": "string"
+            },
+            "options": {
+              "$ref": "#/definitions/MenuFieldOptions"
+            },
+            "showWhen": {
+              "additionalProperties": false,
+              "description": "Conditional visibility rule. When present, this field is only visible when the sibling field identified by `field` has a value equal to `value`. Hidden fields are not rendered and skip validation.",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "boolean"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "value"
+              ],
+              "type": "object"
+            },
+            "triggersPreviewRefresh": {
+              "description": "When `true`, changes to this field trigger a preview refresh. Defaults to `false`.",
+              "type": "boolean"
+            },
+            "type": {
+              "const": "menu",
+              "type": "string"
+            },
+            "validation": {
+              "description": "Validation rules evaluated by `ValidationProvider`. When omitted or empty, the field has no validation constraints.",
+              "items": {
+                "$ref": "#/definitions/ValidationRule"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "handle",
+            "label",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "adornment": {
+              "additionalProperties": false,
+              "description": "Optional prefix/suffix adornments rendered inside the input container. Each position supports an icon (lucide name) and/or text label.",
+              "properties": {
+                "post": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "pre": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "description": {
+              "description": "Optional help text displayed below the field input.",
+              "type": "string"
+            },
+            "handle": {
+              "description": "Unique identifier within this section, used as the key in `Section.values` at runtime.",
+              "type": "string",
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$"
+            },
+            "label": {
+              "description": "Display name shown above the field input.",
+              "type": "string"
+            },
+            "options": {
+              "$ref": "#/definitions/WysiwygFieldOptions"
+            },
+            "showWhen": {
+              "additionalProperties": false,
+              "description": "Conditional visibility rule. When present, this field is only visible when the sibling field identified by `field` has a value equal to `value`. Hidden fields are not rendered and skip validation.",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "boolean"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "value"
+              ],
+              "type": "object"
+            },
+            "triggersPreviewRefresh": {
+              "description": "When `true`, changes to this field trigger a preview refresh. Defaults to `false`.",
+              "type": "boolean"
+            },
+            "type": {
+              "const": "wysiwyg",
+              "type": "string"
+            },
+            "validation": {
+              "description": "Validation rules evaluated by `ValidationProvider`. When omitted or empty, the field has no validation constraints.",
+              "items": {
+                "$ref": "#/definitions/ValidationRule"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "handle",
+            "label",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "adornment": {
+              "additionalProperties": false,
+              "description": "Optional prefix/suffix adornments rendered inside the input container. Each position supports an icon (lucide name) and/or text label.",
+              "properties": {
+                "post": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "pre": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "description": {
+              "description": "Optional help text displayed below the field input.",
+              "type": "string"
+            },
+            "handle": {
+              "description": "Unique identifier within this section, used as the key in `Section.values` at runtime.",
+              "type": "string",
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$"
+            },
+            "label": {
+              "description": "Display name shown above the field input.",
+              "type": "string"
+            },
+            "options": {
+              "$ref": "#/definitions/OEmbedFieldOptions"
+            },
+            "showWhen": {
+              "additionalProperties": false,
+              "description": "Conditional visibility rule. When present, this field is only visible when the sibling field identified by `field` has a value equal to `value`. Hidden fields are not rendered and skip validation.",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "boolean"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "value"
+              ],
+              "type": "object"
+            },
+            "triggersPreviewRefresh": {
+              "description": "When `true`, changes to this field trigger a preview refresh. Defaults to `false`.",
+              "type": "boolean"
+            },
+            "type": {
+              "const": "oembed",
+              "type": "string"
+            },
+            "validation": {
+              "description": "Validation rules evaluated by `ValidationProvider`. When omitted or empty, the field has no validation constraints.",
+              "items": {
+                "$ref": "#/definitions/ValidationRule"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "handle",
+            "label",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "adornment": {
+              "additionalProperties": false,
+              "description": "Optional prefix/suffix adornments rendered inside the input container. Each position supports an icon (lucide name) and/or text label.",
+              "properties": {
+                "post": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "pre": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "description": {
+              "description": "Optional help text displayed below the field input.",
+              "type": "string"
+            },
+            "handle": {
+              "description": "Unique identifier within this section, used as the key in `Section.values` at runtime.",
+              "type": "string",
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$"
+            },
+            "label": {
+              "description": "Display name shown above the field input.",
+              "type": "string"
+            },
+            "showWhen": {
+              "additionalProperties": false,
+              "description": "Conditional visibility rule. When present, this field is only visible when the sibling field identified by `field` has a value equal to `value`. Hidden fields are not rendered and skip validation.",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "boolean"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "value"
+              ],
+              "type": "object"
+            },
+            "triggersPreviewRefresh": {
+              "description": "When `true`, changes to this field trigger a preview refresh. Defaults to `false`.",
+              "type": "boolean"
+            },
+            "type": {
+              "const": "hidden",
+              "type": "string"
+            },
+            "validation": {
+              "description": "Validation rules evaluated by `ValidationProvider`. When omitted or empty, the field has no validation constraints.",
+              "items": {
+                "$ref": "#/definitions/ValidationRule"
+              },
+              "type": "array"
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "handle",
+            "label",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "adornment": {
+              "additionalProperties": false,
+              "description": "Optional prefix/suffix adornments rendered inside the input container. Each position supports an icon (lucide name) and/or text label.",
+              "properties": {
+                "post": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "pre": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "description": {
+              "description": "Optional help text displayed below the field input.",
+              "type": "string"
+            },
+            "handle": {
+              "description": "Unique identifier within this section, used as the key in `Section.values` at runtime.",
+              "type": "string",
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$"
+            },
+            "label": {
+              "description": "Display name shown above the field input.",
+              "type": "string"
+            },
+            "showWhen": {
+              "additionalProperties": false,
+              "description": "Conditional visibility rule. When present, this field is only visible when the sibling field identified by `field` has a value equal to `value`. Hidden fields are not rendered and skip validation.",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "boolean"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "value"
+              ],
+              "type": "object"
+            },
+            "triggersPreviewRefresh": {
+              "description": "When `true`, changes to this field trigger a preview refresh. Defaults to `false`.",
+              "type": "boolean"
+            },
+            "type": {
+              "const": "auto-uuid",
+              "type": "string"
+            },
+            "validation": {
+              "description": "Validation rules evaluated by `ValidationProvider`. When omitted or empty, the field has no validation constraints.",
+              "items": {
+                "$ref": "#/definitions/ValidationRule"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "handle",
+            "label",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "adornment": {
+              "additionalProperties": false,
+              "description": "Optional prefix/suffix adornments rendered inside the input container. Each position supports an icon (lucide name) and/or text label.",
+              "properties": {
+                "post": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "pre": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "description": {
+              "description": "Optional help text displayed below the field input.",
+              "type": "string"
+            },
+            "handle": {
+              "description": "Unique identifier within this section, used as the key in `Section.values` at runtime.",
+              "type": "string",
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$"
+            },
+            "label": {
+              "description": "Display name shown above the field input.",
+              "type": "string"
+            },
+            "sections": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/definitions/SectionConfig"
+                  }
+                }
+              ]
+            },
+            "showWhen": {
+              "additionalProperties": false,
+              "description": "Conditional visibility rule. When present, this field is only visible when the sibling field identified by `field` has a value equal to `value`. Hidden fields are not rendered and skip validation.",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "boolean"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "value"
+              ],
+              "type": "object"
+            },
+            "triggersPreviewRefresh": {
+              "description": "When `true`, changes to this field trigger a preview refresh. Defaults to `false`.",
+              "type": "boolean"
+            },
+            "type": {
+              "const": "sections",
+              "type": "string"
+            },
+            "validation": {
+              "description": "Validation rules evaluated by `ValidationProvider`. When omitted or empty, the field has no validation constraints.",
+              "items": {
+                "$ref": "#/definitions/ValidationRule"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "handle",
+            "label",
+            "sections",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "adornment": {
+              "additionalProperties": false,
+              "description": "Optional prefix/suffix adornments rendered inside the input container. Each position supports an icon (lucide name) and/or text label.",
+              "properties": {
+                "post": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "pre": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "description": {
+              "description": "Optional help text displayed below the field input.",
+              "type": "string"
+            },
+            "handle": {
+              "description": "Unique identifier within this section, used as the key in `Section.values` at runtime.",
+              "type": "string",
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$"
+            },
+            "label": {
+              "description": "Display name shown above the field input.",
+              "type": "string"
+            },
+            "sections": {
+              "type": "string"
+            },
+            "showWhen": {
+              "additionalProperties": false,
+              "description": "Conditional visibility rule. When present, this field is only visible when the sibling field identified by `field` has a value equal to `value`. Hidden fields are not rendered and skip validation.",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "boolean"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "value"
+              ],
+              "type": "object"
+            },
+            "triggersPreviewRefresh": {
+              "description": "When `true`, changes to this field trigger a preview refresh. Defaults to `false`.",
+              "type": "boolean"
+            },
+            "type": {
+              "const": "section-picker",
+              "type": "string"
+            },
+            "validation": {
+              "description": "Validation rules evaluated by `ValidationProvider`. When omitted or empty, the field has no validation constraints.",
+              "items": {
+                "$ref": "#/definitions/ValidationRule"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "handle",
+            "label",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "adornment": {
+              "additionalProperties": false,
+              "description": "Optional prefix/suffix adornments rendered inside the input container. Each position supports an icon (lucide name) and/or text label.",
+              "properties": {
+                "post": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "pre": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "description": {
+              "description": "Optional help text displayed below the field input.",
+              "type": "string"
+            },
+            "handle": {
+              "description": "Unique identifier within this section, used as the key in `Section.values` at runtime.",
+              "type": "string",
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$"
+            },
+            "label": {
+              "description": "Display name shown above the field input.",
+              "type": "string"
+            },
+            "showWhen": {
+              "additionalProperties": false,
+              "description": "Conditional visibility rule. When present, this field is only visible when the sibling field identified by `field` has a value equal to `value`. Hidden fields are not rendered and skip validation.",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "boolean"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "value"
+              ],
+              "type": "object"
+            },
+            "triggersPreviewRefresh": {
+              "description": "When `true`, changes to this field trigger a preview refresh. Defaults to `false`.",
+              "type": "boolean"
+            },
+            "type": {
+              "const": "migration-path",
+              "type": "string"
+            },
+            "validation": {
+              "description": "Validation rules evaluated by `ValidationProvider`. When omitted or empty, the field has no validation constraints.",
+              "items": {
+                "$ref": "#/definitions/ValidationRule"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "handle",
+            "label",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "adornment": {
+              "additionalProperties": false,
+              "description": "Optional prefix/suffix adornments rendered inside the input container. Each position supports an icon (lucide name) and/or text label.",
+              "properties": {
+                "post": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "pre": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "description": {
+              "description": "Optional help text displayed below the field input.",
+              "type": "string"
+            },
+            "handle": {
+              "description": "Unique identifier within this section, used as the key in `Section.values` at runtime.",
+              "type": "string",
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$"
+            },
+            "label": {
+              "description": "Display name shown above the field input.",
+              "type": "string"
+            },
+            "placeholder": {
+              "type": "string"
+            },
+            "showWhen": {
+              "additionalProperties": false,
+              "description": "Conditional visibility rule. When present, this field is only visible when the sibling field identified by `field` has a value equal to `value`. Hidden fields are not rendered and skip validation.",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "boolean"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "value"
+              ],
+              "type": "object"
+            },
+            "triggersPreviewRefresh": {
+              "description": "When `true`, changes to this field trigger a preview refresh. Defaults to `false`.",
+              "type": "boolean"
+            },
+            "type": {
+              "const": "shortcode",
+              "type": "string"
+            },
+            "validation": {
+              "description": "Validation rules evaluated by `ValidationProvider`. When omitted or empty, the field has no validation constraints.",
+              "items": {
+                "$ref": "#/definitions/ValidationRule"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "handle",
+            "label",
+            "type"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "SelectFieldOptions": {
+      "additionalProperties": false,
+      "description": "Options for select fields. Supports single-select dropdown, multi-select with chips, transfer-list, and combobox display variants.",
+      "properties": {
+        "display": {
+          "description": "Visual variant for the select control. Defaults to `'dropdown'`.",
+          "enum": [
+            "dropdown",
+            "transfer",
+            "combobox"
+          ],
+          "type": "string"
+        },
+        "multiple": {
+          "description": "When `true`, allows selecting more than one option.",
+          "type": "boolean"
+        },
+        "options": {
+          "description": "The list of selectable options.",
+          "items": {
+            "$ref": "#/definitions/FieldOption"
+          },
+          "type": "array"
+        },
+        "searchable": {
+          "description": "Enables a search/filter input within the options list.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "options"
+      ],
+      "type": "object"
+    },
+    "TabFieldConfig": {
+      "additionalProperties": false,
+      "description": "A tab field config entry, used exclusively inside a tabs field's `fields` array.",
+      "properties": {
+        "adornment": {
+          "additionalProperties": false,
+          "description": "Optional prefix/suffix adornments rendered inside the input container. Each position supports an icon (lucide name) and/or text label.",
+          "properties": {
+            "post": {
+              "additionalProperties": false,
+              "properties": {
+                "icon": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "pre": {
+              "additionalProperties": false,
+              "properties": {
+                "icon": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            }
+          },
+          "type": "object"
+        },
+        "description": {
+          "description": "Optional help text displayed below the field input.",
+          "type": "string"
+        },
+        "fields": {
+          "items": {
+            "$ref": "#/definitions/SectionConfigField"
+          },
+          "type": "array"
+        },
+        "handle": {
+          "description": "Unique identifier within this section, used as the key in `Section.values` at runtime.",
+          "type": "string",
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$"
+        },
+        "label": {
+          "description": "Display name shown above the field input.",
+          "type": "string"
+        },
+        "showWhen": {
+          "additionalProperties": false,
+          "description": "Conditional visibility rule. When present, this field is only visible when the sibling field identified by `field` has a value equal to `value`. Hidden fields are not rendered and skip validation.",
+          "properties": {
+            "field": {
+              "type": "string"
+            },
+            "value": {
+              "type": [
+                "string",
+                "boolean"
+              ]
+            }
+          },
+          "required": [
+            "field",
+            "value"
+          ],
+          "type": "object"
+        },
+        "triggersPreviewRefresh": {
+          "description": "When `true`, changes to this field trigger a preview refresh. Defaults to `false`.",
+          "type": "boolean"
+        },
+        "type": {
+          "const": "tab",
+          "type": "string"
+        },
+        "validation": {
+          "description": "Validation rules evaluated by `ValidationProvider`. When omitted or empty, the field has no validation constraints.",
+          "items": {
+            "$ref": "#/definitions/ValidationRule"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "fields",
+        "handle",
+        "label",
+        "type"
+      ],
+      "type": "object"
+    },
+    "TabsFieldOptions": {
+      "additionalProperties": false,
+      "description": "Options for tabs layout fields. Controls display behavior of the tabs container that groups child tab fields.",
+      "properties": {
+        "showTitle": {
+          "description": "When `true`, displays the tabs field label above the tab bar. Defaults to `true`. Set to `false` to hide the label.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "TaxonomyFieldOptions": {
+      "additionalProperties": false,
+      "description": "Options for taxonomy fields. Renders a search input that queries the WordPress REST API for taxonomy terms (categories, tags, or custom taxonomies), with optional multi-select.",
+      "properties": {
+        "multiple": {
+          "description": "When `true`, allows selecting more than one term.",
+          "type": "boolean"
+        },
+        "placeholder": {
+          "description": "Placeholder text shown in the search input.",
+          "type": "string"
+        },
+        "taxonomy": {
+          "description": "WordPress taxonomy slug to query (e.g. `\"category\"`, `\"post_tag\"`, or a custom taxonomy slug).",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "TextareaFieldOptions": {
+      "additionalProperties": false,
+      "description": "Options for textarea fields. Controls character length constraints and enables the character-count indicator when limits are set.",
+      "properties": {
+        "maxLength": {
+          "description": "Maximum number of characters. Input is soft-capped at this length.",
+          "type": "number"
+        },
+        "minLength": {
+          "description": "Minimum number of characters. Shown in the character-count indicator.",
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "TimeFieldOptions": {
+      "additionalProperties": false,
+      "description": "Options for time picker fields. Renders hour/minute selectors for choosing a time of day.",
+      "properties": {
+        "format": {
+          "description": "Time display format string (e.g. `'HH:mm'`).",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "UserFieldOptions": {
+      "additionalProperties": false,
+      "description": "Options for user fields. Renders a search input that queries the WordPress REST API for users by name or email.",
+      "properties": {
+        "placeholder": {
+          "description": "Placeholder text shown in the search input.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ValidationRule": {
+      "additionalProperties": false,
+      "description": "A single validation rule attached to a field in the config.",
+      "examples": [
+        {
+          "message": "Heading cannot be blank",
+          "type": "required"
+        },
+        {
+          "type": "email"
+        }
+      ],
+      "properties": {
+        "message": {
+          "description": "Custom error message displayed when the rule fails. When omitted, the validator supplies a sensible default per rule type.",
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/definitions/ValidationRuleType",
+          "description": "Which validation check to perform."
+        },
+        "value": {
+          "description": "Threshold value for minLength/maxLength rules.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object"
+    },
+    "ValidationRuleType": {
+      "description": "Validation rule types supported by the validation engine.\n\n- `required`: value must not be `undefined`, `null`, or empty string\n- `email`: value must match `/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/` (only checked   when value is non-empty, so an optional email field should omit `required`)\n\nRules are evaluated in order. Multiple rules on the same field can each produce an independent `ValidationError`.",
+      "enum": [
+        "required",
+        "email",
+        "minLength",
+        "maxLength"
+      ],
+      "type": "string"
+    },
+    "WysiwygFieldOptions": {
+      "additionalProperties": false,
+      "description": "Options for wysiwyg fields. Renders a TinyMCE rich text editor instance with configurable toolbar presets.",
+      "properties": {
+        "toolbar": {
+          "description": "TinyMCE toolbar preset name. Controls which formatting buttons are available in the editor toolbar.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/react-component.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts react-component.md with the live-surface verification discipline front-loaded (all three mount-markup sites live-verified at authoring: MetaBox.php, free + pro AdminPages.php incl. the initSectionEditors detection comment); the prompt pins the boundary LAW (three-arena contract, inviolable mount contract, four-principles acceptance gate, existing-slot-vocabulary constraint) and leaves the edge's aesthetic to browser-led iteration; in-loop agent-browser use sanctioned as implementation tooling with the bundle-rebuild discipline applied to the generator's own loop."
+    - "Evaluator adapts evaluator/prompt.md: mechanical checks [test, php-test] (php-test added at phase-review REQUEST_CHANGES — the task may touch MetaBox/AdminPages markup — with the mandatory Docker preflight); mount-contract/scope sweep phase; DUAL-SITE agent-browser phase (six scenarios: premium metabox edge, pro admin page, preview isolation, non-default admin colour scheme with mandatory restore, free metabox, free config-editor pages) with an evaluator-side independent four-principles judgement; the colour-scheme profile switch named as the single sanctioned state change."
+    - "Documentation adapts documentation/deviation.md by runtime read: four-principles + arena + colour-scheme tables into session prose (the audit trail for spec unknown #3); Step 3a targets A2's Confirmed transition gated on clean phase-wide verdicts; phase-completion note (next_task sba-5-review)."
+    - "Static context declined: self-contained prompt with annotated runtime-read list."

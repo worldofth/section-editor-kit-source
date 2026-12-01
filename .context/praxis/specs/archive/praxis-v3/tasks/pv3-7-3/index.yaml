@@ -1,0 +1,30 @@
+task_id: pv3-7-3
+title: "Post-cutover verification and cleanup"
+phase: 7
+
+pipeline:
+  - step: coding
+    prompt: coding/prompt.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/coding-result.md
+
+  - step: validation
+    prompt: validation/prompt.md
+    context: []
+    dynamic:
+      handoffs: from:coding
+    handoff: handoffs/validation-result.md
+
+  - step: documentation
+    prompt: documentation/prompt.md
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

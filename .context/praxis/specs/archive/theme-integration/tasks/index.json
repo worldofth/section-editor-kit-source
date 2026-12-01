@@ -1,0 +1,711 @@
+{
+  "spec": "theme-integration",
+  "created": "2026-03-03T00:00:00Z",
+  "meta": {
+    "spec_path": ".claude/specs/theme-integration",
+    "total_tasks": 28,
+    "completed_tasks": 0,
+    "phases": [
+      {
+        "phase": 1,
+        "title": "Theme Config Bridge"
+      },
+      {
+        "phase": 2,
+        "title": "Relume CSS Integration"
+      },
+      {
+        "phase": 3,
+        "title": "CLI Scaffolding Tool"
+      },
+      {
+        "phase": 3.5,
+        "title": "CLI Refactor & Packaging"
+      },
+      {
+        "phase": 4,
+        "title": "Frontend Rendering Pipeline"
+      },
+      {
+        "phase": 4.5,
+        "title": "Section Renderer Abstraction"
+      },
+      {
+        "phase": 5,
+        "title": "Block Conversion"
+      },
+      {
+        "phase": 6,
+        "title": "End-to-End Validation"
+      },
+      {
+        "phase": 7,
+        "title": "Review"
+      }
+    ],
+    "rules": [
+      "Avoid deleting or editing tests without understanding their purpose and impact",
+      "Do not mark passes: true without actually running validation",
+      "Update status immediately after completing task",
+      "When reality pushes back, explore before correcting",
+      "Tasks can be restructured if learning reveals better approach",
+      "PHP changes use Symfony YAML (already in Composer), Node.js CLI uses js-yaml (already in npm)",
+      "All YAML configs must pass schema validation before being committed",
+      "Theme-side files live in site/web/app/themes/sage/, plugin-side in site/web/app/plugins/wp-component-editor/"
+    ],
+    "deviation_tracking": {
+      "expected_per_10_tasks": 3,
+      "current_count": 8,
+      "alert_threshold_exceeded": false,
+      "tasks_with_deviations": [
+        "deviation-1",
+        "deviation-2",
+        "ti-3.5-2",
+        "ti-3.5-5",
+        "ti-5-3",
+        "ti-6-1"
+      ]
+    }
+  },
+  "tasks": [
+    {
+      "id": "ti-1-1",
+      "title": "Add .wce.yml parsing and theme-aware config resolution to ConfigLoader",
+      "phase": 1,
+      "status": "passed",
+      "complexity": "2hr",
+      "dependencies": [],
+      "validations": [
+        "php-test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [
+        "architecture/overall-architecture.md"
+      ],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ti-1-2",
+      "title": "Update plugin bootstrap to pass active theme directory to ConfigLoader",
+      "phase": 1,
+      "status": "passed",
+      "complexity": "15min",
+      "dependencies": [
+        "ti-1-1"
+      ],
+      "validations": [
+        "php-test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [
+        "architecture/overall-architecture.md"
+      ],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ti-1-3",
+      "title": "Create .wce.yml in the Sage theme",
+      "phase": 1,
+      "status": "passed",
+      "complexity": "15min",
+      "dependencies": [],
+      "validations": [],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ti-1-4",
+      "title": "Add PHPUnit tests for theme-aware ConfigLoader",
+      "phase": 1,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "ti-1-1"
+      ],
+      "validations": [
+        "php-test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ti-1-5",
+      "title": "Update VS Code YAML schema associations for theme configs",
+      "phase": 1,
+      "status": "passed",
+      "complexity": "15min",
+      "dependencies": [
+        "ti-1-3"
+      ],
+      "validations": [],
+      "requires_human_review": true,
+      "human_review_reason": "Phase 1 complete — ConfigLoader is foundational, verify before building on top",
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ti-2-1",
+      "title": "Install Relume packages and configure Tailwind 4 compatibility",
+      "phase": 2,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [],
+      "validations": [
+        "build"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ti-2-2",
+      "title": "Verify Relume CSS classes render correctly with a static test page",
+      "phase": 2,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "ti-2-1"
+      ],
+      "validations": [
+        "browser"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "Phase 2 complete — highest-risk assumption (Relume + TW4), visual verification needed before block conversion",
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ti-3-1",
+      "title": "Create CLI entry point and .wce.yml resolver",
+      "phase": 3,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "ti-1-5"
+      ],
+      "validations": [],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ti-3-2",
+      "title": "Implement add-section command",
+      "phase": 3,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "ti-3-1"
+      ],
+      "validations": [
+        "lint-config"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ti-3-3",
+      "title": "Implement add-type and edit-type commands with interactive section selection",
+      "phase": 3,
+      "status": "passed",
+      "complexity": "2hr",
+      "dependencies": [
+        "ti-3-1"
+      ],
+      "validations": [
+        "lint-config"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ti-3-4",
+      "title": "Add wce script entry to Sage theme's package.json",
+      "phase": 3,
+      "status": "passed",
+      "complexity": "15min",
+      "dependencies": [
+        "ti-3-2",
+        "ti-3-3"
+      ],
+      "validations": [],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "ti-3-4"
+      ],
+      "validations": [],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "id": "ti-3.5-1",
+      "title": "Move CLI to top-level cli/ directory with its own package.json",
+      "phase": 3.5
+    },
+    {
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "ti-3.5-1"
+      ],
+      "validations": [],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 1,
+        "details": [
+          {
+            "session_id": "session-15",
+            "timestamp": "2026-03-05T10:00:00Z",
+            "type": "implementation_approach",
+            "description": "Added __WCE_BUNDLED__ compile-time define for pluginDir resolution branching (not in brief); omitted shebang banner since esbuild preserves the original from bin.js"
+          }
+        ]
+      },
+      "id": "ti-3.5-2",
+      "title": "Add esbuild bundling to produce single-file CLI in plugin",
+      "phase": 3.5
+    },
+    {
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "ti-3.5-1"
+      ],
+      "validations": [
+        "lint-config"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "id": "ti-3.5-3",
+      "title": "Fix lint:config paths and .yml extension consistency",
+      "phase": 3.5
+    },
+    {
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "ti-3.5-1"
+      ],
+      "validations": [],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "id": "ti-3.5-4",
+      "title": "Extract shared utilities and fix minor issues",
+      "phase": 3.5
+    },
+    {
+      "status": "passed",
+      "complexity": "2hr",
+      "dependencies": [
+        "ti-3.5-1",
+        "ti-3.5-3",
+        "ti-3.5-4"
+      ],
+      "validations": [
+        "test"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "Phase 3.5 complete — CLI refactored, bundled, and tested. Review before proceeding to rendering pipeline.",
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 1,
+        "details": [
+          {
+            "session_id": "session-18",
+            "timestamp": "2026-03-05T13:00:00Z",
+            "type": "technical_constraint",
+            "description": "Post-type schema has additionalProperties:false, so the suggested test for preserving non-sections keys was replaced with a test that verifies complete section list replacement. Schema constraint makes extra keys impossible."
+          }
+        ]
+      },
+      "id": "ti-3.5-5",
+      "title": "Add CLI unit tests with vitest",
+      "phase": 3.5
+    },
+    {
+      "id": "ti-4-1",
+      "title": "Create Blade section renderer partial",
+      "phase": 4,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "ti-1-5"
+      ],
+      "validations": [],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ti-4-2",
+      "title": "Create helper functions for field value resolution in Blade templates",
+      "phase": 4,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [],
+      "validations": [],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ti-4-3",
+      "title": "Update page template to use section renderer",
+      "phase": 4,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "ti-4-1",
+        "ti-4-2"
+      ],
+      "validations": [],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ti-4.5-1",
+      "title": "Create SectionRenderer class in plugin",
+      "phase": 4.5,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "ti-4-1"
+      ],
+      "validations": [
+        "php-test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ti-4.5-2",
+      "title": "Add PHPUnit tests for SectionRenderer",
+      "phase": 4.5,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "ti-4.5-1"
+      ],
+      "validations": [
+        "php-test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ti-4.5-3",
+      "title": "Refactor Blade templates to use SectionRenderer",
+      "phase": 4.5,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "ti-4.5-1"
+      ],
+      "validations": [],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ti-4.5-4",
+      "title": "Move image helpers to SectionRenderer and clean up theme helpers",
+      "phase": 4.5,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "ti-4.5-1",
+        "ti-4-2"
+      ],
+      "validations": [
+        "php-test"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "Phase 4.5 complete — SectionRenderer abstraction ready, review before block conversion",
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ti-5-1",
+      "title": "Create YAML configs for all four Relume blocks",
+      "phase": 5,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "ti-2-2",
+        "ti-3.5-5",
+        "ti-4.5-4"
+      ],
+      "validations": [
+        "lint-config"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ti-5-2",
+      "title": "Convert Blade templates to use field data interpolation",
+      "phase": 5,
+      "status": "passed",
+      "complexity": "2hr",
+      "dependencies": [
+        "ti-5-1"
+      ],
+      "validations": [],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "ti-5-3",
+      "title": "Create post-type config for test page and verify editor loads",
+      "phase": 5,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "ti-5-1"
+      ],
+      "validations": [
+        "browser"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "Phase 5 complete — all blocks converted, verify editor loads correctly before E2E validation",
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 2,
+        "details": [
+          {
+            "session_id": "session-028",
+            "timestamp": "2026-03-05T22:00:00Z",
+            "type": "technical_constraint",
+            "description": "Section YAML configs from ti-5-1 used underscored handles (header_5, cta_1, etc.) while filenames and post-type references use hyphens. Fixed all four handles to kebab-case."
+          },
+          {
+            "session_id": "session-028",
+            "timestamp": "2026-03-05T22:00:00Z",
+            "type": "implementation_approach",
+            "description": "Test post (post 46) is post_type=post not page. Added Relume sections to main.yaml fallback config instead of relying solely on page.yaml."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ti-6-1",
+      "title": "Browser test: fill section data in admin and verify frontend rendering",
+      "phase": 6,
+      "status": "passed",
+      "complexity": "2hr",
+      "dependencies": [
+        "ti-5-2",
+        "ti-5-3"
+      ],
+      "validations": [
+        "browser"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "End-to-end validation — full round trip must be visually confirmed",
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 2,
+        "details": [
+          {
+            "session_id": "session-029",
+            "timestamp": "2026-03-05T23:30:00Z",
+            "type": "implementation_approach",
+            "description": "wce-sections partial was created in Phase 4.5 but never included in content-single.blade.php; required one-line fix"
+          },
+          {
+            "session_id": "session-029",
+            "timestamp": "2026-03-05T23:30:00Z",
+            "type": "technical_constraint",
+            "description": "WordPress get_post_meta deserializes stored values so repeater data arrives as PHP array, not JSON string; Blade templates must use type-safe access"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ti-7-1",
+      "title": "Phase review",
+      "phase": 7,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "ti-6-1"
+      ],
+      "validations": [
+        "php-test",
+        "test",
+        "type-check",
+        "build"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "Final review — full test suite, code quality, no regressions",
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+---
+// product-showcase - a large product-screenshot section (home S3b, between "The idea" and "The
+// mechanism"). Just the image: the full-screen SEK-in-WordPress capture - the WP admin chrome around
+// the live-preview split-pane, caught mid-edit (Hero headline being typed on the left, the same
+// words rendering live on the right). Click to enlarge via the shared Lightbox element (ms-2-4).
+//
+// Lifted from playground/src/components/sections/ProductShowcase.astro (ms-2-5), with two
+// production-hardening changes the playground source flagged and deferred:
+//   - The screenshot moves from a `public/`-relative absolute-path `<img src>` to an
+//     imported `astro:assets` asset, optimized at build with sharp.
+//   - The playground's self-contained CSS-only lightbox (a visually-hidden checkbox plus a
+//     `:checked ~ overlay` sibling-combinator reveal, no client JS, static-subset compliant) is
+//     replaced by the shared `Lightbox` element: the frame becomes a real, labelled <button>
+//     carrying `data-lightbox-full` / `data-lightbox-alt` (ms-2-4's trigger contract). This
+//     section emits ONLY the trigger <button> - the single shared `<Lightbox />` is mounted once
+//     per page in `BaseLayout` (ms-2-review M1), so composing this section alongside another
+//     lightbox-triggering section on the same page can no longer collide on `id="sek-lightbox"`.
+//     The delegated document-level listener in Lightbox.astro finds this button with no per-section
+//     mount.
+//
+// HOVER ELEVATION (ms-review-full L6): the playground source transitioned `box-shadow`
+// (shadow-md to shadow-lg), which repaints on every frame. The trigger now uses the same
+// opacity cross-fade as Card.astro: the resting shadow sits on ::before, the elevated shadow
+// on ::after, and hover swaps their opacity, so only opacity animates. The pseudo-element
+// shadows paint outside the button box, so the button can no longer carry `overflow-hidden`
+// (it would clip them); the screenshot's rounded clip moves to an inner wrapper span instead
+// (3px = the 4px outer radius minus the 1px border). Under `prefers-reduced-motion: reduce`
+// the cross-fade has no transition, so the swap is instant (consistent with H1's gating).
+// Band set by the composing context.
+import { Image } from 'astro:assets';
+import shot from '../../assets/screenshots/editor-fullscreen-midedit.png';
+---
+<div class="mx-auto max-w-5xl px-6">
+  <button
+    type="button"
+    class="block cursor-zoom-in relative isolate rounded-[4px] border border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-surface-variant)] before:pointer-events-none before:absolute before:inset-0 before:z-[-1] before:rounded-[4px] before:shadow-md before:transition-opacity before:duration-[250ms] before:ease-[var(--sek-ease-out)] before:content-[''] hover:before:opacity-0 after:pointer-events-none after:absolute after:inset-0 after:z-[-1] after:rounded-[4px] after:opacity-0 after:shadow-lg after:transition-opacity after:duration-[250ms] after:ease-[var(--sek-ease-out)] after:content-[''] hover:after:opacity-100 motion-reduce:before:transition-none motion-reduce:after:transition-none motion-reduce:before:duration-0 motion-reduce:after:duration-0"
+    aria-label="Enlarge screenshot"
+    data-lightbox-full={shot.src}
+    data-lightbox-alt="SEK running in WordPress, enlarged: the editor mid-edit with the live-preview split-pane, framed by the WordPress admin."
+  >
+    <span class="grid overflow-hidden rounded-[3px]"><Image src={shot} alt="SEK running in WordPress: the editor open on the Fieldwork demo page - the Hero section's fields on the left with the headline being typed, the page rendering live on the right, framed by the WordPress admin." class="block h-auto w-full" /></span>
+  </button>
+</div>

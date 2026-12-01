@@ -1,0 +1,14 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Review prompt adapted from review/phase-review.md: added Phase 8-specific focus on verifying the four sub-phase outputs were captured verbatim, the decay audit classification table was defended per rewrite entry, the simulation-lossiness caveat was recorded explicitly in the Phase 1c traversal handoff, and the Assumption Validation Log entry A1 (natural-language routing) was updated to reflect Phase 8's evidence."
+    - "Review prompt reinforced: if the bootstrap cycle surfaces an init bug, the review must flag this as a Phase 5 gap worth carrying into the full-spec review, not just a Phase 8 remediation."
+    - "Human-decision prompt adapted from review/human-decision.md: preamble adjusted to name Phase 8's end-of-content-phases character — REQUEST_CHANGES is preferred over deferring to full-spec review when blocking issues surface, because remediation scoped to the phase that surfaced them is cleaner than cross-phase deferral."
+    - "Review-fix prompt adapted from review/review-fix.md: added a note on the documented semantic drift between the template (which re-asks the human) and the actual pipeline (where human-decision handles scoping). The subagent honours the human-decision handoff's scope rather than re-asking. Inline execution remains the default for routing-prose refinements; task-creation path applies if an init bug surfaces; sub-phase creation is unlikely since Phase 9 is already planned."
+    - "Documentation prompt adapted from documentation/review.md: added Phase 8 session specifics (four sub-phase outcomes, decay audit classification counts, A1 assumption-log update) and reinforced the commit-includes-review-report discipline from the project memory (the review report file is committed alongside the session/index updates)."
+    - "Validations array left empty — review tasks do not run validation commands; their checks are the review itself. Consistent with all prior phase-review tasks in this spec (far-1-review through far-7-review)."

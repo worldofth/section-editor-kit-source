@@ -1,0 +1,230 @@
+---
+// Lightbox (shared element, from-scratch build, ms-2-4). One accessible
+// screenshot-enlargement dialog per page, replacing the playground's two
+// CSS checkbox-hack "lightbox" mechanisms (home hero, ProductShowcase /
+// LivePreview - see playground/src/components/sections/ProductShowcase.astro
+// and LivePreview.astro, and the research doc's production-hardening
+// backlog, marketing-site-research.md §8: "replace the checkbox hack with
+// an accessible <dialog>").
+//
+// CORE: a real <dialog> opened via .showModal(). That call gives us, for
+// free and spec-correct, the top-layer modal render, the focus trap (Tab
+// cycles within the dialog), Escape-to-close (native `cancel` -> `close`),
+// and the ::backdrop pseudo-element. None of that is re-implemented here -
+// see docs-site/src/lib/lightbox/lightbox.client.js for the DIY version of
+// the same mechanics (delegated click, hand-rolled overlay + Escape
+// listener + deferred-blur focus-restore) this element intentionally does
+// NOT repeat, because <dialog> already provides it.
+//
+// TRIGGER CONTRACT (the API a caller uses to open this dialog - ms-2-5
+// depends on this, do not rename without updating that task):
+//   Any element that carries `data-lightbox-full` is a trigger. It MUST be
+//   a real, keyboard-operable, labelled <button> (never a bare <div>/<img>
+//   with a click handler - see brief item 2). This element's inline script
+//   listens for clicks DELEGATED at `document`, via
+//   `.closest('[data-lightbox-full]')`, so a caller can nest markup (an
+//   <img> thumbnail, an <Icon>) inside the trigger <button> and still be
+//   found.
+//     data-lightbox-full="<absolute or root-relative full-size image src>"  (required)
+//     data-lightbox-alt="<alt text for the enlarged image>"                 (optional; "" if omitted)
+//   Example:
+//     <button type="button" data-lightbox-full="/media/full.png" data-lightbox-alt="…">
+//       <img src="/media/thumb.png" alt="…" />
+//     </button>
+//
+// ONE INSTANCE PER PAGE. This file renders one <dialog id="sek-lightbox">;
+// it is mounted once per page in `layouts/BaseLayout.astro` (NOT self-mounted
+// by each media section - see ms-2-review M1), anywhere in the DOM (it is
+// `position: fixed` / top-layer once open), and every trigger on that page
+// opens the same dialog. Sections emit only their trigger <button>s; the
+// delegated document-level listener below finds them. Mounting it twice on
+// one page would collide on the id, which is exactly why the mount lives in
+// the shared layout rather than in the sections.
+//
+// BACKDROP-CLICK CLOSE (brief item 3): native <dialog> does not close on
+// backdrop click. The classic light-dismiss detection - a click handler on
+// the <dialog> element itself, closing only when `event.target === dialog`
+// - relies on the backdrop's click event target being the dialog element,
+// which is only true if the dialog's own box has no padding for a click to
+// land on "inside the dialog but outside the content". So all padding/
+// radius/shadow lives on an inner wrapper (`.sek-lightbox__frame`), and the
+// <dialog> itself stays a bare, unpadded box; any click that reaches the
+// <dialog> as `event.target` is therefore a backdrop click.
+//
+// FOCUS RESTORE (brief item 4): the dialog's native `close` event fires on
+// every close path alike (Escape, backdrop click, the close button calling
+// `.close()`) - so a single `close` listener that refocuses the tracked
+// trigger button covers all three uniformly, no per-path duplication.
+//
+// REDUCED MOTION (brief item 6): the open/close cross-fade (dialog +
+// ::backdrop opacity, via the @starting-style + `allow-discrete` pattern -
+// the only way to transition the dialog's native hidden-to-shown toggle
+// without a hand-rolled class-toggle) collapses to a 1ms transition under
+// `prefers-reduced-motion: reduce`, so motion-sensitive users get an
+// effectively instant open/close with no hand-rolled motion-detection JS.
+//
+// TOKENS: styling rides the global --sek-* custom properties from
+// global.css (radius, colour, duration, ease) - no cross-tree import, no
+// framework, no client:* island; this is a plain inline-script element, no
+// UI framework runtime.
+//
+// NOTE: this comment deliberately avoids writing the literal lowercase
+// `<` + `script` tag string. Astro 7.3.2-7.3.5's dev dependency scanner
+// locates client scripts by regex-matching that literal substring in raw
+// `.astro` source and false-matches it inside frontmatter comments, failing
+// the dev-server dep scan (withastro/astro#18068; fixed upstream by #18069,
+// landing in a 7.3.6 patch). `astro build` is unaffected. Remove this note
+// once the dependency is on >= 7.3.6.
+import Icon from './elements/Icon.astro';
+---
+<dialog id="sek-lightbox" class="sek-lightbox" aria-label="Enlarged screenshot">
+  <div class="sek-lightbox__frame">
+    <button type="button" class="sek-lightbox__close" data-lightbox-close aria-label="Close enlarged screenshot">
+      <Icon name="close" class="h-5 w-5" />
+    </button>
+    <img class="sek-lightbox__image" data-lightbox-image alt="" />
+  </div>
+</dialog>
+<style>
+  .sek-lightbox {
+    /* Native <dialog> auto-centers via the UA stylesheet's `position: fixed;
+       inset: 0; margin: auto;` - but Tailwind's preflight reset zeroes
+       margin on every element, which silently defeats that centering (the
+       dialog renders pinned to the top-left instead). Restate it explicitly
+       rather than relying on the UA default surviving the cascade. */
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    padding: 0;
+    border: none;
+    max-width: min(92vw, 1400px);
+    max-height: 92vh;
+    background: transparent;
+    color-scheme: light dark;
+    opacity: 1;
+    transition:
+      opacity var(--sek-duration-return) var(--sek-ease-out),
+      overlay var(--sek-duration-return) var(--sek-ease-out) allow-discrete,
+      display var(--sek-duration-return) var(--sek-ease-out) allow-discrete;
+  }
+
+  @starting-style {
+    .sek-lightbox[open] {
+      opacity: 0;
+    }
+  }
+
+  .sek-lightbox::backdrop {
+    background: color-mix(in srgb, var(--sek-color-on-surface) 72%, transparent);
+    opacity: 1;
+    transition:
+      opacity var(--sek-duration-return) var(--sek-ease-out),
+      overlay var(--sek-duration-return) var(--sek-ease-out) allow-discrete,
+      display var(--sek-duration-return) var(--sek-ease-out) allow-discrete;
+  }
+
+  @starting-style {
+    .sek-lightbox[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  .sek-lightbox__frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--sek-radius-sm);
+    background: var(--sek-color-surface);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+  }
+
+  .sek-lightbox__image {
+    /* vertical-align (rather than a display change) removes the inline
+       image's baseline descender gap beneath the frame. */
+    vertical-align: bottom;
+    max-width: min(92vw, 1400px);
+    max-height: 92vh;
+    width: auto;
+    height: auto;
+  }
+
+  .sek-lightbox__close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--sek-radius-pill);
+    border: 1px solid var(--sek-color-outline-variant);
+    background: var(--sek-color-surface);
+    color: var(--sek-color-on-surface);
+    cursor: pointer;
+    transition: background-color var(--sek-duration-return) var(--sek-ease-out);
+  }
+
+  .sek-lightbox__close:hover {
+    background: var(--sek-color-surface-variant);
+  }
+
+  .sek-lightbox__close:focus-visible {
+    outline: 2px solid var(--sek-color-primary);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sek-lightbox,
+    .sek-lightbox::backdrop {
+      transition-duration: 1ms;
+    }
+  }
+</style>
+<script>
+  // Vanilla, dependency-free, delegated. See the trigger contract in this
+  // file's header comment - `data-lightbox-full` / `data-lightbox-alt`.
+  const dialog = document.getElementById('sek-lightbox');
+
+  if (dialog instanceof HTMLDialogElement) {
+    const image = dialog.querySelector('[data-lightbox-image]');
+    const closeButton = dialog.querySelector('[data-lightbox-close]');
+    let lastTrigger: HTMLElement | null = null;
+
+    function openFromTrigger(trigger: HTMLElement) {
+      const full = trigger.getAttribute('data-lightbox-full');
+      if (!full || !(image instanceof HTMLImageElement) || !(dialog instanceof HTMLDialogElement)) return;
+      lastTrigger = trigger;
+      image.src = full;
+      image.alt = trigger.getAttribute('data-lightbox-alt') ?? '';
+      dialog.showModal();
+    }
+
+    // Delegated: any current or future trigger on the page is caught, no
+    // per-trigger listener wiring needed by callers.
+    document.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const trigger = target.closest<HTMLElement>('[data-lightbox-full]');
+      if (trigger) openFromTrigger(trigger);
+    });
+
+    closeButton?.addEventListener('click', () => {
+      if (dialog instanceof HTMLDialogElement) dialog.close();
+    });
+
+    // Backdrop-click close: a click whose target IS the <dialog> element
+    // (not the inner `.sek-lightbox__frame` or its descendants) landed on
+    // the backdrop / the dialog's own unpadded box, not the content.
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+
+    // Fires on every close path alike (Escape's native cancel-then-close,
+    // backdrop click above, and the close button's dialog.close()) - one
+    // listener restores focus to the trigger uniformly.
+    dialog.addEventListener('close', () => {
+      lastTrigger?.focus({ preventScroll: true });
+      lastTrigger = null;
+    });
+  }
+</script>

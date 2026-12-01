@@ -1,0 +1,159 @@
+spec: in-plugin-docs
+total_sessions: 18
+last_session: 18
+
+# Example session entry:
+#   - number: 1
+#     timestamp: 2026-01-01T00:00:00Z
+#     task_id: ipd-1-1
+#     task_title: "Task title"
+#     status: passed
+#     type: standard  # Valid types: standard, deviation, retry, review-fix
+#     file: session-001.md
+#     lessons_applied: [lesson-id-1]
+
+sessions:
+  - number: 1
+    timestamp: 2026-09-21T00:00:00Z
+    task_id: ipd-1-1
+    task_title: "Substrate: SEK_DOCS_BASE_URL + sek_docs_url() helper/filter + DocsLinks registry + version-gate bump"
+    status: passed
+    type: deviation
+    file: session-001.md
+    lessons_applied: [wp-cross-plugin-hook-contract, verify-framework-specifics-against-installed-source, spec-assumption-verification, premium-suite-default-test, test-failures-never-out-of-scope, agent-git-discipline]
+  - number: 2
+    timestamp: 2026-09-21T00:00:00Z
+    task_id: ipd-1-review
+    task_title: "Review-fix: Phase 1 doc-link substrate (M1 spec.md AVL evidence, L1 test-count, Rec 1 Docker preflight, Rec 2 coding/general.md alias)"
+    status: passed
+    type: review-fix
+    file: session-002.md
+    lessons_applied: []
+  - number: 3
+    timestamp: 2026-09-21T00:00:00Z
+    task_id: ipd-1-review
+    task_title: "Phase 1 review documentation — doc-link substrate"
+    status: passed
+    type: review
+    file: session-003.md
+    lessons_applied: []
+  - number: 4
+    timestamp: 2026-09-21T00:00:00Z
+    task_id: ipd-2-1
+    task_title: "Free help-tab registrar + 4 admin Help tabs (Sections, Content Types, Config Edit, Google Maps)"
+    status: passed
+    type: deviation
+    file: session-004.md
+    lessons_applied: [negative-enqueue-assertion-discipline, detector-must-not-contain-its-own-token, premium-suite-default-test, test-failures-never-out-of-scope, agent-git-discipline]
+  - number: 5
+    timestamp: 2026-09-21T00:00:00Z
+    task_id: ipd-2-2
+    task_title: "Inline Learn-more links on the empty-state panel and Google Maps settings description"
+    status: passed
+    type: standard
+    file: session-005.md
+    lessons_applied: [handoff-runtime-read, config-enablement, detector-must-not-contain-its-own-token, agent-git-discipline, premium-suite-default-test, test-failures-never-out-of-scope]
+  - number: 6
+    timestamp: 2026-09-21T00:00:00Z
+    task_id: ipd-2-review
+    task_title: "Review-fix: Phase 2 (config-enablement weight 1→2, commands.json admin-url-quoting note, evaluator/prompt.md admin-chrome @ref idiom + composition-diagram sync, ipd-3-1/ipd-5-1 carry-forward)"
+    status: passed
+    type: review-fix
+    file: session-006.md
+    lessons_applied: [agent-git-discipline]
+  - number: 7
+    timestamp: 2026-09-21T00:00:00Z
+    task_id: ipd-2-review
+    task_title: "Phase 2 review documentation — free admin help tabs + inline links"
+    status: passed
+    type: review
+    file: session-007.md
+    lessons_applied: []
+  - number: 8
+    timestamp: 2026-09-21T00:00:00Z
+    task_id: ipd-3-1
+    task_title: "Editor MetaBox tips Help tab gated on hasConfig()"
+    status: passed
+    type: deviation
+    file: session-008.md
+    lessons_applied: [negative-enqueue-assertion-discipline, config-enablement, premium-suite-default-test, test-failures-never-out-of-scope, agent-git-discipline, detector-must-not-contain-its-own-token]
+  - number: 9
+    timestamp: 2026-09-21T00:00:00Z
+    task_id: ipd-3-review
+    task_title: "Review-fix: Phase 3 (M1 spec.md AVL A5+A3 partial evidence; Rec 1 AVL edit-and-verify enforcement in documentation/deviation.md + standard.md + composition-diagram sync)"
+    status: passed
+    type: review-fix
+    file: session-009.md
+    lessons_applied: []
+  - number: 10
+    timestamp: 2026-09-21T12:28:56Z
+    task_id: ipd-3-review
+    task_title: "Phase 3 review documentation — editor MetaBox help tab"
+    status: passed
+    type: review
+    file: session-010.md
+    lessons_applied: []
+  - number: 11
+    timestamp: 2026-09-22T07:57:07Z
+    task_id: ipd-4-1
+    task_title: "Premium help-tab registrar + 4 premium Help tabs (Section Usage, Mass Migration, Global Sections list + edit)"
+    status: passed
+    type: deviation
+    file: session-011.md
+    lessons_applied: [wp-cross-plugin-hook-contract, premium-suite-default-test, negative-enqueue-assertion-discipline, detector-must-not-contain-its-own-token, test-failures-never-out-of-scope, agent-git-discipline]
+  - number: 12
+    timestamp: 2026-09-22T00:00:00Z
+    task_id: ipd-4-review
+    task_title: "Review-fix: Phase 4 (M1 spec.md AVL A1+A4 partial evidence; Rec 1 premium --testdox invocation shape + Rec 2 config-gated pre-navigation subsection in evaluator/prompt.md + composition-diagram sync)"
+    status: passed
+    type: review-fix
+    file: session-012.md
+    lessons_applied: [agent-git-discipline]
+  - number: 13
+    timestamp: 2026-09-22T00:00:00Z
+    task_id: ipd-4-review
+    task_title: "Phase 4 review documentation — premium admin help tabs"
+    status: passed
+    type: review
+    file: session-013.md
+    lessons_applied: []
+  - number: 14
+    timestamp: 2026-09-22T00:00:00Z
+    task_id: ipd-5-1
+    task_title: "Help & Resources hub submenu (link-outs + editor tips list)"
+    status: passed
+    type: deviation
+    file: session-014.md
+    lessons_applied: [shared-helper-vs-inline-decision-rationale-for-cross-callsite-descents, handoff-runtime-read, detector-must-not-contain-its-own-token, test-failures-never-out-of-scope, agent-git-discipline]
+  - number: 15
+    timestamp: 2026-09-22T00:00:00Z
+    task_id: ipd-5-review
+    task_title: "Review-fix: Phase 5 (M1 spec.md AVL A3 partial evidence; L1 shared tip-paragraph markup renderTipParagraph(); Rec 1 evaluator --testdox multi-path caveat + Rec 2 deviation.md AVL prescribed-row enumeration + composition-diagram sync)"
+    status: passed
+    type: review-fix
+    file: session-015.md
+    lessons_applied: [shared-helper-vs-inline-decision-rationale-for-cross-callsite-descents, test-failures-never-out-of-scope, agent-git-discipline]
+  - number: 16
+    timestamp: 2026-09-22T12:00:00Z
+    task_id: ipd-5-review
+    task_title: "Phase 5 review documentation — Help & Resources hub"
+    status: passed
+    type: review
+    file: session-016.md
+    lessons_applied: []
+  - number: 17
+    timestamp: 2026-09-22T13:00:00Z
+    task_id: ipd-review-full
+    task_title: "Full-spec review documentation"
+    status: passed
+    type: review
+    file: session-017.md
+    lessons_applied: []
+  - number: 18
+    timestamp: 2026-09-22T14:00:00Z
+    task_id: ipd-final
+    task_title: "Spec completion — remove from active, add to completed"
+    status: passed
+    type: standard
+    file: session-018.md
+    lessons_applied: [spec-trajectory-decisions-in-spec-durable-records]

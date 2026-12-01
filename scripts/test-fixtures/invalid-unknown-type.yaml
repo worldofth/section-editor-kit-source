@@ -1,0 +1,7 @@
+label: Unknown Type Section
+handle: unknown_type
+category: general
+fields:
+  - label: Mystery Field
+    handle: mystery
+    type: foobar

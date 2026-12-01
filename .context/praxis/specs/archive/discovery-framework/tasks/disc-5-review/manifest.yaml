@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Adapted phase-review.md to prioritise replication-debt risks for Phase 5: cross-source schema parity across the four sibling SKILL.md files (discovery-identity + three new), stale-identity-reference grep across the three new files, per-framework facilitator-note quality (not generic, grounded in framework definition files), trigger-phrase discrimination per category, IS-vs-SOUNDS-split discipline in discovery-messaging, routes.md trigger-phrase alignment with the three new SKILL.md frontmatters."
+    - "Adapted human-decision.md and review-fix.md from their templates with minimal changes — the templates are already generic."
+    - "Adapted documentation/review.md for the Phase 5 review documentation step (single writer of task status to tasks/index.yaml plus progress session)."

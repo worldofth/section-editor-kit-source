@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Adapted phase-review.md with Phase 5-specific focus areas (F1 scaffold reality audit, F2 idempotence evidence trace, F3 wipe-and-regen evidence trace, F4 portability discipline at review level, F5 two-pass acceptance audit at review level, F6 scope containment, F7 Phase 6 readiness). The F-areas adapt the reviewer's lens for a filesystem artefact (the produced context/praxis/ tree) rather than a prose deliverable, and route any output-bug fix through SKILL.md per the same discipline as far-5-1's generator."
+    - "human-decision.md adapted near-verbatim with Phase 5-specific rationale wording on each decision option: APPROVE notes Phase 6 entry is gated on this pass, REQUEST_CHANGES notes init bugs caught here are cheaper than at Phase 6, BLOCK notes project-agnostic discipline as a candidate triggering concern. Three-gate structure (code findings, lessons, template catalogue) preserved verbatim."
+    - "review-fix.md adapted with the same semantic-drift compensation as far-4-review (human-decision step has already scoped, review-fix reads handoff and does NOT re-ask), plus Phase 5-specific guardrails: any fix to context/praxis/ output goes via frameworks/praxis/routes/init/SKILL.md edit + re-run init against wiped target, not by hand-editing the produced tree. Inline-fix path is the expected case (Phase 5 deliverables are small)."
+    - "documentation/review.md adapted near-verbatim with this spec's paths and Phase 5 specifics: next_task after pass becomes far-6-1; current_phase advances to 5."
+    - "Empty validations array — review tasks run validation commands inline as part of analysis, not as orchestrator gates. No prescribed lessons (review tasks analyse lessons in the work under review, do not embed lessons in their own execution)."

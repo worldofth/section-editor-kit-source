@@ -1,0 +1,32 @@
+---
+// S7 — showcase Job listing (starterkit). Extracted from showcase-page-01
+// (variant-b). INNER-CONTENT component (no band / no grid wrapper): it is one
+// half of the job+event paired rhythm row, so the composing page and the
+// isolation page own the band + placement (website "component = inner content,
+// page = placement" precedent). Renders range(dual) as a salary band + radio as
+// the contract type + select(multiple) as a skills tag set. Copy baked. Tokens
+// via the importing page's playground.css; fonts via its @import. Static subset.
+---
+<div>
+  <p class="text-[length:var(--sek-font-size-xs)] font-semibold uppercase tracking-[0.18em] text-[color:var(--sek-color-on-surface-variant)]">We're hiring</p>
+  <h2 class="mt-3 font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-xl)] font-semibold">Front-end developer</h2>
+  <p class="mt-1 text-[length:var(--sek-font-size-md)] text-[color:var(--sek-color-on-surface-variant)]">Roots / Sage</p>
+  <div class="mt-6 space-y-4 text-[length:var(--sek-font-size-sm)] text-[color:var(--sek-color-on-surface-variant)]">
+    <div>
+      <p class="text-[length:var(--sek-font-size-xs)] uppercase tracking-wide text-[color:var(--sek-color-on-surface-variant)]">Salary band</p>
+      <div class="mt-2 flex items-center gap-2">
+        <span>&pound;40k</span>
+        <span class="h-1.5 flex-1 rounded-full bg-surface"><span class="ml-4 mr-6 block h-1.5 rounded-full bg-[var(--sek-color-outline)]"></span></span>
+        <span>&pound;55k</span>
+      </div>
+    </div>
+    <p><span class="text-[color:var(--sek-color-on-surface-variant)]">Contract:</span> &#9679; Full-time &nbsp; &#9711; Part-time</p>
+    <p class="flex flex-wrap items-center gap-1.5"><span class="text-[color:var(--sek-color-on-surface-variant)]">Skills:</span>
+      <span class="rounded-[2px] bg-surface px-2 py-0.5">Sage</span>
+      <span class="rounded-[2px] bg-surface px-2 py-0.5">Blade</span>
+      <span class="rounded-[2px] bg-surface px-2 py-0.5">TypeScript</span>
+      <span class="rounded-[2px] bg-surface px-2 py-0.5">WordPress</span>
+    </p>
+  </div>
+  <a href="#" class="mt-6 inline-block rounded-full bg-on-surface px-6 py-2.5 text-[length:var(--sek-font-size-sm)] font-semibold text-surface">Apply for this role</a>
+</div>

@@ -1,0 +1,44 @@
+---
+// Isolation render surface for the E6 ArrowLink element pin (home-element-04).
+// Serves the shared components/elements/ArrowLink.astro across its palettes at
+//   http://localhost:5173/website/elements/arrow-link.html
+// so the element can be screenshotted, floor-checked, and browsed in the library.
+// render-link target for the pin. Static subset; playground.css threads the token layer.
+import '../../../../playground.css'
+import ArrowLink from '../../../components/elements/ArrowLink.astro'
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <style is:inline>@import url('https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap');</style>
+    <title>ArrowLink — element (home-element-04)</title>
+  </head>
+  <body class="bg-surface text-on-surface text-[length:var(--sek-font-size-md)]">
+    <div class="mx-auto max-w-3xl px-6 py-16">
+      <p class="text-[length:var(--sek-font-size-xs)] font-semibold uppercase tracking-[0.14em] text-[color:var(--sek-color-on-surface-variant)]">Element · E6 · ArrowLink</p>
+      <h1 class="mt-2 font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-3xl)] font-semibold">Arrow link</h1>
+      <p class="mt-2 max-w-xl text-[length:var(--sek-font-size-sm)] leading-relaxed text-[color:var(--sek-color-on-surface-variant)]">Inline "go read / see more" link with a trailing arrow. Colour is currentColor (caller sets it); the underline reveals on hover. Hover any link to see it.</p>
+
+      <section class="mt-10">
+        <p class="mb-4 text-[length:var(--sek-font-size-xs)] font-semibold uppercase tracking-[0.12em] text-[color:var(--sek-color-on-surface-variant)]">On light · palettes</p>
+        <div class="flex flex-col items-start gap-4">
+          <ArrowLink>docs</ArrowLink>
+          <ArrowLink class="text-secondary">Read the article</ArrowLink>
+          <ArrowLink class="text-[color:var(--sek-color-on-surface-variant)]">How it works</ArrowLink>
+        </div>
+      </section>
+
+      <section class="mt-8 rounded-[4px] bg-[var(--sek-color-brand-anchor)] px-8 py-8">
+        <p class="mb-4 text-[length:var(--sek-font-size-xs)] font-semibold uppercase tracking-[0.12em] text-[color:var(--sek-color-neutral-variant-60)]">On dark</p>
+        <div class="flex flex-col items-start gap-4">
+          <ArrowLink class="text-[color:var(--sek-color-lavender-80)]">Read the article</ArrowLink>
+          <ArrowLink class="text-[color:var(--sek-color-surface)]">Browse the docs</ArrowLink>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

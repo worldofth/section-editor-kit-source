@@ -1,0 +1,10 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/react-component.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Adapted generator for cross-boundary React+PHP task — added PHP integration sections for AdminPages content-type branch and ConfigTransformer content-type path"
+    - "Evaluator uses unified prompt.md — validations array includes both TypeScript checks and php-test plus browser testing"
+    - "Generator prompt includes predecessor output section covering cev2-3-1 (multi-select modal API), cev2-5-1 (transformer direct handles), and current AdminPages/ConfigTransformer content-type code paths"

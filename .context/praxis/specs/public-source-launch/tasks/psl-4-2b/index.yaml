@@ -1,0 +1,37 @@
+task_id: psl-4-2b
+title: "Replace demo image gallery-03.jpg (Picsum 1024, no Unsplash record) with an Unsplash-linked Picsum photo in the free plugin and its archive copy, manifests updated (maker decision item 2 at psl-4-2 generator iteration 1, option b)"
+phase: 4
+
+pipeline:
+  - step: generator
+    optional: false
+    model: sonnet
+    prompt: generator/prompt.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    optional: false
+    model: sonnet
+    prompt: evaluator/prompt.md
+    context: []
+    dynamic:
+      handoffs: from:generator
+    handoff: handoffs/evaluator-result.md
+
+  - step: documentation
+    optional: false
+    model: sonnet   # register work: emits [psl-4-2b → psl-4-2] (THIRD-PARTY.md row, A6 input)
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

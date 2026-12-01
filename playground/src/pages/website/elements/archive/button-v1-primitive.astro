@@ -1,0 +1,77 @@
+---
+// DIRECTION CONTRACT — website/button — element variant V1 (in-box, conservative)
+// thesis: Extend the primitive, invent no new registers. Today's primary pill is
+//         kept byte-for-byte; the only additions are the two dimensions the current
+//         element is missing — SIZE (sm / md / lg, size-as-data) and an optional
+//         leading/trailing ICON. The button stays primary-only and one-per-surface;
+//         anything quieter than a primary is a link, not a button. Safest possible
+//         port: F1/F2 stay no-ops, the header regains its compact size.
+// budget-profile:
+//   color-strategy:          considered
+//   typographic-expression:  restrained
+//   depth-materiality:       considered
+//   motion:                  considered
+//   delight:                 restrained
+// variant-basis: in-box
+//
+// Specimen board: the primary pill shown at three sizes, with/without icon, disabled,
+// across the three live palettes (green on-light, lavender on-dark, inverted on-green).
+// Inline literal anchors (exploring size/icon beyond the current Button element pin).
+// Icon is the sanctioned {expr} exception element. Static subset: plain class="...",
+// real markup, no className / class:list / {expr} / client:*.
+import '../../../../../playground.css'
+import Icon from '../../../../components/elements/Icon.astro'
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <style is:inline>@import url('https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap');</style>
+    <title>Button V1 — extend the primitive (in-box)</title>
+  </head>
+  <body class="bg-surface text-on-surface text-[length:var(--sek-font-size-md)]">
+    <div class="mx-auto max-w-4xl px-6 py-16">
+      <header class="mb-10">
+        <p class="text-[length:var(--sek-font-size-xs)] font-semibold uppercase tracking-[0.14em] text-[color:var(--sek-color-on-surface-variant)]">Button · Variant 1 · in-box</p>
+        <h1 class="mt-2 font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-3xl)] font-semibold">Extend the primitive</h1>
+        <p class="mt-2 max-w-2xl text-[length:var(--sek-font-size-sm)] leading-relaxed text-[color:var(--sek-color-on-surface-variant)]">One register — the primary pill — widened only to the two dimensions it lacks today: size-as-data and an optional icon. No secondary, ghost, or destructive button; anything quieter is a link.</p>
+      </header>
+
+      <section class="mb-8">
+        <p class="mb-4 text-[length:var(--sek-font-size-xs)] font-semibold uppercase tracking-[0.12em] text-[color:var(--sek-color-on-surface-variant)]">Primary · on light · sizes</p>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="#" class="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--sek-color-primary)] px-5 py-2 text-[length:var(--sek-font-size-sm)] font-semibold text-[color:var(--sek-color-on-primary)] transition-all duration-[250ms] ease-[var(--sek-ease-out)] hover:bg-[var(--sek-color-green-30)] active:bg-[var(--sek-color-green-20)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sek-color-primary)]">Get the starter kit</a>
+          <a href="#" class="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--sek-color-primary)] px-6 py-3 text-[length:var(--sek-font-size-md)] font-semibold text-[color:var(--sek-color-on-primary)] transition-all duration-[250ms] ease-[var(--sek-ease-out)] hover:bg-[var(--sek-color-green-30)] active:bg-[var(--sek-color-green-20)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sek-color-primary)]">Get the starter kit</a>
+          <a href="#" class="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--sek-color-primary)] px-8 py-4 text-[length:var(--sek-font-size-lg)] font-semibold text-[color:var(--sek-color-on-primary)] transition-all duration-[250ms] ease-[var(--sek-ease-out)] hover:bg-[var(--sek-color-green-30)] active:bg-[var(--sek-color-green-20)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sek-color-primary)]">Get the starter kit</a>
+        </div>
+      </section>
+
+      <section class="mb-8">
+        <p class="mb-4 text-[length:var(--sek-font-size-xs)] font-semibold uppercase tracking-[0.12em] text-[color:var(--sek-color-on-surface-variant)]">Icon-bearing · disabled</p>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="#" class="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--sek-color-primary)] px-6 py-3 text-[length:var(--sek-font-size-md)] font-semibold text-[color:var(--sek-color-on-primary)] transition-all duration-[250ms] ease-[var(--sek-ease-out)] hover:bg-[var(--sek-color-green-30)] active:bg-[var(--sek-color-green-20)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sek-color-primary)]"><Icon name="check" class="inline-block h-[1em] w-[1em] shrink-0" />Download the kit</a>
+          <a href="#" class="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--sek-color-primary)] px-6 py-3 text-[length:var(--sek-font-size-md)] font-semibold text-[color:var(--sek-color-on-primary)] transition-all duration-[250ms] ease-[var(--sek-ease-out)] hover:bg-[var(--sek-color-green-30)] active:bg-[var(--sek-color-green-20)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sek-color-primary)]">Read the guide<Icon name="arrow-right" class="inline-block h-[1em] w-[1em] shrink-0" /></a>
+          <span class="inline-flex cursor-not-allowed items-center justify-center gap-2 rounded-full bg-[var(--sek-color-neutral-variant-80)] px-6 py-3 text-[length:var(--sek-font-size-md)] font-semibold text-[color:var(--sek-color-neutral-variant-50)]">Get the starter kit</span>
+        </div>
+      </section>
+
+      <section class="mb-8 rounded-[4px] bg-[var(--sek-color-brand-anchor)] px-8 py-10">
+        <p class="mb-4 text-[length:var(--sek-font-size-xs)] font-semibold uppercase tracking-[0.12em] text-[color:var(--sek-color-neutral-variant-60)]">Primary · on dark · lavender (default palette)</p>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="#" class="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--sek-color-secondary)] px-6 py-3 text-[length:var(--sek-font-size-md)] font-semibold text-[color:var(--sek-color-on-secondary)] transition-all duration-[250ms] ease-[var(--sek-ease-out)] hover:bg-[var(--sek-color-lavender-30)] active:bg-[var(--sek-color-lavender-20)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sek-color-lavender-80)]">Get the starter kit</a>
+          <a href="#" class="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--sek-color-secondary)] px-6 py-3 text-[length:var(--sek-font-size-md)] font-semibold text-[color:var(--sek-color-on-secondary)] transition-all duration-[250ms] ease-[var(--sek-ease-out)] hover:bg-[var(--sek-color-lavender-30)] active:bg-[var(--sek-color-lavender-20)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sek-color-lavender-80)]">Get the starter kit<Icon name="arrow-right" class="inline-block h-[1em] w-[1em] shrink-0" /></a>
+        </div>
+      </section>
+
+      <section class="rounded-[4px] bg-[var(--sek-color-primary)] px-8 py-10">
+        <p class="mb-4 text-[length:var(--sek-font-size-xs)] font-semibold uppercase tracking-[0.12em] text-[color:var(--sek-color-primary-container)]">Inverted · on green band</p>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="#" class="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--sek-color-surface)] px-6 py-3 text-[length:var(--sek-font-size-md)] font-semibold text-[color:var(--sek-color-primary)] transition-all duration-[250ms] ease-[var(--sek-ease-out)] hover:bg-[var(--sek-color-primary-container)] active:bg-[var(--sek-color-green-80)] active:text-[color:var(--sek-color-on-primary-container)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sek-color-surface)]">Download the starter kit</a>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md points the reviewer at templates/review/phase-review.md for the full methodology and the three-section spine (Section 1 Code Findings / Section 2 Lesson Recommendations / Section 3 Template Catalogue Recommendations) rather than re-stating it, and layers Phase-3-specific focus areas on top."
+    - "Adds a Phase 3-Specific appendix after Section 3 and before the Recommendation — 'Appendix A: Six-Source Byte-Symmetric Parity Audit' — presenting a per-key × six-source parity matrix built from the reviewer's OWN independent rg -Fc re-run (not the handoff counts), with a CLEAN / DRIFT verdict feeding Decision 1. Mirrors the ffr-2-review Appendix-A pattern but scoped to the parity audit rather than schema-lock readiness."
+    - "The load-bearing Phase-3 review dimension is the six-source byte-symmetric parity audit: every schema key (originals + budget-profile sub-keys + the new reference/link keys) must resolve in every source it belongs to under the three-way anchor asymmetry; an underscored-variant grep and an independent enumerate-then-reconcile sweep are the anti-drift backstops. Verifies both drift fixes (design-SKILL five→six count; 'four sources'/'Phase 7' → 'six sources'/Phase-3-audit) closed."
+    - "human-decision.md carries the parity-audit verdict into Decision 1: APPROVE (CLEAN, schema byte-symmetric, A4 closes to Confirmed), REQUEST_CHANGES (fix findings — any schema fix stays byte-symmetric across all six sources), or BLOCK (DRIFT — a key is not byte-symmetric or a drift fix is unclosed; do not consume the schema downstream)."
+    - "review-fix.md carries the byte-symmetric discipline: any approved schema fix lands in all six sources plus the anchor in one pass, with a post-fix paired-grep parity self-check before closing — a single-source fix that reintroduces asymmetry is worse than the original finding."
+    - "documentation step uses templates/documentation/review.md (review-pipeline shape), model haiku; scopes the AVL audit to this spec's own log, closes A4 to Confirmed on an APPROVE/CLEAN verdict backed by the independent audit, and on a passing review advances next_task to ffr-4-1."

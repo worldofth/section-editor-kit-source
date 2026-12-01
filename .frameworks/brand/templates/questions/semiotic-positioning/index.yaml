@@ -1,0 +1,54 @@
+total_questions: 6
+weight_scale: "1-5 (1=emerging, 2=repeated, 3=established, 4=core, 5=fundamental)"
+
+framework_id: semiotic-positioning
+framework_category: visual
+coverage_lenses:
+  - a-corner
+  - not-a-corner
+  - b-corner
+  - not-b-corner
+  - square-articulation
+
+questions:
+  - id: primary-visual-claim
+    weight: 2
+    lens: a-corner
+    status: active
+    summary: "Surfaces the brand's primary positive visual claim by drawing directly from the three-words and archetype outputs"
+    file: primary-visual-claim.md
+
+  - id: visual-rejection-constraint
+    weight: 2
+    lens: not-a-corner
+    status: active
+    summary: "Names the visual territory the brand actively rejects, turning the not-A corner into a productive differentiation boundary"
+    file: visual-rejection-constraint.md
+
+  - id: constructive-tension-territory
+    weight: 2
+    lens: b-corner
+    status: active
+    summary: "Identifies the adjacent visual territory the brand holds in dialogue without fully inhabiting — the orthogonal axis partner"
+    file: constructive-tension-territory.md
+
+  - id: b-corner-exclusion
+    weight: 2
+    lens: not-b-corner
+    status: active
+    summary: "Closes the four-corner structure by naming what the B axis also excludes, completing the logical space"
+    file: b-corner-exclusion.md
+
+  - id: four-corner-square-articulation
+    weight: 3
+    lens: square-articulation
+    status: active
+    summary: "Prompts the full four-corner articulation with named axes — the depth-anchor of the semiotic-positioning framework"
+    file: four-corner-square-articulation.md
+
+  - id: semiotic-square-competitor-placement
+    weight: 2
+    lens: square-articulation
+    status: active
+    summary: "Places two or three named competitors onto the square to verify the brand's differentiation is genuinely distinct"
+    file: semiotic-square-competitor-placement.md

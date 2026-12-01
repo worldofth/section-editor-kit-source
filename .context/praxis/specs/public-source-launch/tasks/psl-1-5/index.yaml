@@ -1,0 +1,37 @@
+task_id: psl-1-5
+title: "Move Pro TypeScript to pro/src/ with its own entry, Vite config, tsconfig, Vitest and CSS; free build defaults to free; collapse to one build profile (P1); delete the upsell (P2); Pro manifest keys"
+phase: 1
+
+pipeline:
+  - step: generator
+    optional: false
+    model: opus   # task default_model opus: 8hr build split across both plugins and both packagers
+    prompt: generator/prompt.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    optional: false
+    model: sonnet
+    prompt: evaluator/prompt.md
+    context: []
+    dynamic:
+      handoffs: from:generator
+    handoff: handoffs/evaluator-result.md
+
+  - step: documentation
+    optional: false
+    model: sonnet   # four diagrams to judge; records A1's psl-1-5 share for psl-1-6's flip
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

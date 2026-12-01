@@ -1,0 +1,251 @@
+# Irreversible-Operation Pipeline
+#
+# prepare -> rehearse -> gate -> execute -> verify. The standard pipeline
+# (generator -> evaluator -> documentation) extended for a task whose core step
+# cannot be undone by a re-run: a repo extraction or history surgery, a first
+# public push, a published immutable release, a destructive data migration, a
+# deletion a later step depends on. The shape makes the irreversible step
+# boring: everything reversible is built and proven first, the whole operation
+# is rehearsed in a throwaway copy, a maker decides, and a read-only verifier
+# checks the result without any route back to the generator.
+#
+# Origin: marketing-site ms-8-2 (the first use: extracting docs-site/ and
+# marketing-site/ into nested git repos), recorded as a catalogue note in
+# composition-diagram.md § Pipeline Types; promoted at its second use, go-live
+# gl-7-2 (the first public push and the immutable 1.0.0 GitHub release), as the
+# note and go-live gl-5-review Section 3 Rec 4 directed. go-live gl-2-4 (the
+# Freemius sandbox proof) was weighed and is NOT an instance: it could not be
+# rehearsed in a scratch copy and its uploads were deletable, so it used
+# base/human-gate-pipeline.yaml rule (g) instead. Amended after that first
+# composition at go-live phase-7-review (Section 3 Recs 1 and 2): rule (a)
+# identity-independent rehearsal values and re-run on any input change, rule
+# (b) the pipefail early-exit item, rule (d) two-artefact content parity, rule
+# (f) the orchestrator's labelled confirmation as evidence. Amended at
+# public-source-launch psl-3-review (Section 3 Recs 5 and 6): rule (f) block
+# files in a repo-local gitignored directory, never `/tmp`; rule (d) the
+# repeat-release checks.
+#
+# Use it when ALL of these hold:
+#   - the core step cannot be undone by re-running anything (a pushed public
+#     commit, a published immutable release, a removed history);
+#   - the operation can be rehearsed end to end in a `mktemp -d` scratch copy
+#     that never touches the real target;
+#   - the rehearsal yields values the real run must reproduce (file counts,
+#     tree hashes, artefact sha256s).
+# If the external system cannot be rehearsed locally, or its "irreversible"
+# objects turn out deletable, use base/human-gate-pipeline.yaml (rule (g) for
+# several maker actions in a vendor dashboard) instead.
+#
+# Rules (the orchestrator and the task prompts apply these; a task's
+# index.yaml need not restate them, only name the gate, its runbook and its
+# rehearsal values):
+#
+#   (a) Generator = prepare + rehearse. It makes only reversible edits (the
+#       scripts and tests the operation needs) and writes a reviewed
+#       SINGLE-CALL rehearsal script (handoffs/rehearse-<op>.sh) that performs
+#       the whole operation inside a `mktemp -d` scratch dir asserted OUTSIDE
+#       the repo with `realpath`. Write-capable git is confined to that scratch
+#       dir under lesson agent-git-discipline's fenced rehearsal exception
+#       (`git -C <scratch>` on every call, a `--show-toplevel` assertion before
+#       any add/commit, the dir deleted afterwards). The script prints the
+#       values the real run must reproduce as greppable `key: value` lines.
+#       Those values must not depend on who runs it (tree ids, content
+#       hashes, artefact sha256s; never commit or tag ids, which change with
+#       author, date and signature), so the rehearsal may use a throwaway
+#       identity with signing off. Rehearse on the final edit state; if the
+#       pre-gate commit (rule (e)) or any later step changes an input byte,
+#       re-run the rehearsal and compare again (lesson
+#       rehearse-by-identity-independent-values; go-live gl-7-2, where one
+#       README edit moved both the tree hash and the tree id, and its
+#       evaluator had to warn that the values held only for the uncommitted
+#       state; phase-7-review Section 3 Rec 2).
+#   (b) The runbook is the handbook chapter where one exists. When the project
+#       has an operations handbook, the generator does NOT write a fresh
+#       lettered runbook: the runbook is the chapter's lettered blocks, cited
+#       by letter, and the chapter's block contract (operations/README.md here)
+#       is the runbook format. Only when no chapter exists does the generator
+#       write a task-local lettered runbook, in that same contract:
+#       `set -euo pipefail`, an absolute `cd`, no cross-block variables,
+#       literal placeholders, hard stops as `if …; then echo …; exit 1; fi`
+#       (never `a && b` or a bare `! cmd`, which `set -e` ignores), no
+#       pipeline ending in an early-exit reader (`head`, `rg -q`, `grep -q`:
+#       write the output to a file and read the file, shared/shell-hazards.md
+#       hazard 12; go-live gl-7-2 D1 and phase-7-review M1, Section 3 Rec 1),
+#       each irreversible step opening its own block, and the rehearsal's values
+#       carried in as literal assertions. A task-local runbook whose letters
+#       differ from an existing chapter's drifts from it at once (go-live: the
+#       plan's A-F runbook for gl-7-2 against release-free.md Blocks A-P).
+#   (c) Evaluator = independent re-run. It runs the rehearsal script itself
+#       (never trusting the generator's printed values) and must reproduce
+#       every value exactly; any difference is `iterate`. It also runs the
+#       task's mechanical validations and the generator template's audit.
+#   (d) Mandatory rehearsal checks (ms-8-review):
+#         - Tracked-set and ignore parity. When the operation moves files into
+#           a git repo, prove every file that should be tracked IS tracked
+#           after the rehearsal's commit (`git -C <scratch> ls-files` count
+#           equals the source file count, `git status --porcelain --ignored`
+#           shows no `!!`), and, when ignore rules move between repos, compare
+#           the RULES with `git check-ignore -q --no-index` over a probe list
+#           (`.env.local`, `.env.*`, `*.log`, `logs/`, `.vscode/`, `.idea/`,
+#           `*.sw?`, `test-results/`, `dist-ssr/`) plus a control that real
+#           source files stay un-ignored. A tracked-file comparison alone
+#           cannot see lost coverage for files that do not exist yet (lesson
+#           nested-repo-extraction-inheritance-breaks).
+#         - The scratch-clean assertion: `git -C <scratch> status --porcelain`
+#           is empty after the rehearsal's commit.
+#         - Two-artefact content parity. When the operation publishes the same
+#           content twice (a repo tree and a release asset), the runbook
+#           compares the two by content before the first irreversible block
+#           (for example `diff -rq` of the mirror against an unzip of the
+#           asset), not each against a shared intermediate such as the build
+#           tree: a file changed in place between the two passes every
+#           name-only or tree-relative check and publishes two codebases
+#           (go-live phase-7-review L1, Section 3 Rec 2).
+#         - Repeat release on an existing target. The second run of an
+#           irreversible chapter is where first-run assumptions show, so
+#           when the target already holds an earlier release the rehearsal
+#           clones the public state and asserts its start tree equals the
+#           previous release's recorded tree (git tree id); expects a
+#           non-zero `removed` count with `mirror files = files + removed`
+#           (files the new build dropped); and records which target-setup
+#           branch ran (empty remote, fresh clone, existing working copy).
+#           Origin: public-source-launch psl-3-6 (free 1.0.1, the second
+#           release): `clone_start_tree` equalled 1.0.0's `db6e9119…` and
+#           the rehearsal read 33 removed (449 = 416 + 33); the chapter
+#           needed two corrections (Block H's third target branch, Block
+#           I's Pass) because only the first-release shape had been written
+#           (psl-3-review Section 3 Rec 6).
+#   (e) Commit the reversible edits narrowly BEFORE the gate. After the
+#       evaluator passes and before the gate is presented, the orchestrator
+#       commits the generator's reversible edits by explicit path (as
+#       human-gate-pipeline.yaml rule (g) does for a harness), so the real run
+#       starts from a committed tree (a release gate may refuse uncommitted
+#       inputs) and the gate can span sessions. Bookkeeping files stay for the
+#       end-of-task commit.
+#   (f) The gate (`type: human`, renamed `execute`) runs in the main thread.
+#       Present: the evaluator verdict, the rehearsal values, the runbook
+#       blocks to run (cited by letter), and which blocks are irreversible.
+#       Decisions:
+#         - `execute` -> the orchestrator works through the runbook with the
+#           maker over several messages (clarifying questions and block
+#           reports are not decisions). It runs only the shell steps the
+#           chapter's Who lines give to AI, after the maker's go, each block
+#           written to a file in a repo-local gitignored directory (this
+#           project: `build/release-run/`), never the session scratchpad
+#           under `/tmp`, and run with `bash <file> > <file>.log 2>&1` (the
+#           Bash tool's shell is zsh): the gate can span sessions (rule (e)),
+#           and a restart clears `/tmp` (public-source-launch psl-3-6 lost
+#           its Block A to D fences and logs overnight, and Block E's first
+#           attempt failed on a missing file; psl-3-review Section 3 Rec 5).
+#           The maker runs the rest and pastes the
+#           output. BEFORE THE FIRST IRREVERSIBLE BLOCK the orchestrator
+#           compares the real run's values with the rehearsal's; any
+#           difference stops the run as `blocked` (nothing public yet). The
+#           result is written per templates/handoff/runbook-result.md (bare
+#           header lines, each block's Pass and Record verbatim,
+#           `## Chapter corrections`, `## Deviations` with flags,
+#           `For <task-id>:` carry-forwards) and routes to verify.
+#         - `blocked` -> `next: stop` (human-gate-pipeline.yaml rule (d)):
+#           record what ran (name every irreversible block already done),
+#           commit only the record, skip documentation, and resume at the
+#           first unfinished block on the next work-next.
+#         - `abort` -> documentation with task_status_intent failed,
+#           failure_count 3 (rule (c) of human-gate-pipeline.yaml) and the
+#           maker's reason. The record names every irreversible block that
+#           already ran, because an abort after one is not a rollback.
+#       Where the maker confirms a block without pasting its output, the
+#       orchestrator's read-only confirmation (a config listing, a remote
+#       hash, an API field) is the evidence, quoted in the record and
+#       labelled as the orchestrator's, not the maker's (go-live gl-7-2
+#       execute-result-1.md Blocks H and K; phase-7-review Section 3 Rec 2).
+#       A maker-stated departure from a chapter step during execute is a
+#       `D{n}` with `pre_approved: true`, `budget_counted: false` (the
+#       handbook's departure rule sanctions it); a label or menu-path
+#       difference alone is a chapter correction.
+#   (g) The verifier is read-only (state-changing work only in disposable
+#       scratch: a `mktemp -d` clone, a throwaway container stack it tears
+#       down and port-probes) and never loops back to the generator: the
+#       operation already happened. Its line 1 is `verdict: <pass|iterate|fail>`
+#       and line 2 exactly `next_step: <documentation|execute|stop-no-commit>`:
+#         - `pass` -> documentation;
+#         - `iterate` -> the execute step again, for a gap the maker can
+#           still close without redoing the irreversible step (a missing
+#           record item, a setting, a release flag);
+#         - a defect in the irreversible result itself (the published thing
+#           is wrong) -> `next_step: documentation` with task_status_intent
+#           failed, failure_count 3, and a reason naming the forward fix (a new
+#           version, a follow-up task) and a spec review;
+#         - `fail` -> `stop-no-commit`, reserved for an exposed secret or
+#           personal address in a file that would be committed;
+#         - the third counted `iterate` closes the task failed, as in
+#           human-gate-pipeline.yaml rule (i).
+#   (h) Documentation applies every chapter correction and `D{n}` the execute
+#       record holds to the chapter it names (documentation/standard.md Step
+#       3f), updates the diagrams the operation changed, and is raised to
+#       `model: sonnet` under the register-work rule.
+#   (i) Announce the gate before dispatch. When create-next-tasks or
+#       work-next presents the task, tell the human an in-pipeline
+#       execute/abort gate is coming, which blocks are irreversible, and that
+#       blocks which delete or publish may need per-command approval in auto
+#       mode (the classifier refused ms-8-2's `rm netlify.toml` until
+#       per-command approval was used).
+#   (j) On resume, every step's iteration number continues from
+#       handoffs/index.yaml (highest existing plus one), never from 1.
+
+pipeline:
+  - step: generator
+    optional: false
+    model: sonnet
+    prompt: generator/prompt.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    optional: false
+    model: sonnet
+    prompt: evaluator/prompt.md
+    context: []
+    dynamic:
+      handoffs: from:generator
+    handoff: handoffs/evaluator-result.md
+
+  - step: execute
+    optional: false
+    type: human
+    prompt: execute/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+    handoff: handoffs/execute-result.md
+    decisions:
+      execute:
+        next: verify
+        description: The maker approves. The orchestrator works through the runbook blocks with the maker, compares the rehearsal values before the first irreversible block, and records every block's output verbatim.
+      blocked:
+        next: stop
+        description: The run stops before it finishes (a rehearsal mismatch, a failed Pass, the maker not ready). The record names what ran; it is committed alone; the step resumes at the first unfinished block on the next work-next.
+      abort:
+        next: documentation
+        description: The maker stops the task. Documentation records it as failed with failure_count 3 and the maker's reason, naming any irreversible block that already ran.
+
+  - step: verify
+    optional: false
+    model: sonnet
+    prompt: verify/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+    handoff: handoffs/verify-result.md
+
+  - step: documentation
+    optional: false
+    model: sonnet   # register-work rule: an irreversible task almost always closes notes, applies chapter corrections and updates a diagram
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md

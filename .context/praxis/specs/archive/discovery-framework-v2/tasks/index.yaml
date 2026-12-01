@@ -1,0 +1,353 @@
+spec: discovery-framework-v2
+created: 2026-06-04T00:00:00Z
+current_phase: 999
+next_task: null
+
+meta:
+  total_tasks: 16
+  phases:
+    - phase: 1
+      title: Author discovery-framework SKILL
+    - phase: 2
+      title: Rewrite discovery orchestrator SKILL
+    - phase: 3
+      title: Author per-category guidance files
+    - phase: 4
+      title: Sweep-delete dangling concepts
+    - phase: 5
+      title: Delete category SKILLs, update init, rewrite routes.md
+    - phase: 6
+      title: End-to-end behavioural validation
+    - phase: 999
+      title: Spec closure (full-spec review + admin)
+  rules:
+    - Avoid deleting or editing tests without understanding their purpose
+    - Do not mark passes without actually running validation
+    - Update status immediately after completing task
+    - When reality pushes back, explore before correcting
+    - Tasks can be restructured if learning reveals better approach
+    - Markdown-only tasks have empty validations arrays — the evaluator template handles markdown structural review internally
+    - Sweep-target ripgrep verifications must produce zero matches outside historical commit messages and progress sessions
+  deviation_tracking:
+    expected_per_10_tasks: 2
+    current_count: 2
+    tasks_with_deviations:
+      - df2-5-2
+
+tasks:
+  - id: df2-1-1
+    title: Author discovery-framework SKILL
+    phase: 1
+    folder: tasks/df2-1-1/
+    status: passed
+    complexity: 4hr
+    default_model: opus
+    dependencies: []
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons:
+      - conversational-vs-autonomous
+    deviations: []
+
+  - id: df2-1-review
+    title: Phase 1 review — discovery-framework SKILL
+    phase: 1
+    folder: tasks/df2-1-review/
+    status: passed
+    complexity: 1hr
+    default_model: opus
+    dependencies:
+      - df2-1-1
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: df2-2-1
+    title: Rewrite discovery orchestrator SKILL
+    phase: 2
+    folder: tasks/df2-2-1/
+    status: passed
+    complexity: 4hr
+    default_model: opus
+    dependencies:
+      - df2-1-1
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons:
+      - conversational-vs-autonomous
+      - deterministic-dispatch-vs-dynamic-execution
+    deviations: []
+
+  - id: df2-2-review
+    title: Phase 2 review — discovery orchestrator rewrite
+    phase: 2
+    folder: tasks/df2-2-review/
+    status: passed
+    complexity: 1hr
+    default_model: opus
+    dependencies:
+      - df2-2-1
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: df2-3-1
+    title: Author per-category guidance files (templates plus context placements)
+    phase: 3
+    folder: tasks/df2-3-1/
+    status: passed
+    complexity: 2hr
+    default_model: sonnet
+    dependencies: []
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: df2-3-review
+    title: Phase 3 review — per-category guidance files
+    phase: 3
+    folder: tasks/df2-3-review/
+    status: passed
+    complexity: 1hr
+    default_model: opus
+    dependencies:
+      - df2-3-1
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: df2-4-1
+    title: Sweep-delete dangling concept references across surviving routes and templates
+    phase: 4
+    folder: tasks/df2-4-1/
+    status: passed
+    complexity: 2hr
+    default_model: sonnet
+    dependencies:
+      - df2-1-1
+      - df2-2-1
+    validations: []
+    advisory_template: generator/refactor.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: df2-4-review
+    title: Phase 4 review — sweep verification
+    phase: 4
+    folder: tasks/df2-4-review/
+    status: passed
+    complexity: 1hr
+    default_model: opus
+    dependencies:
+      - df2-4-1
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: df2-5-1
+    title: Update init SKILL to seed categories and skip question-ledger
+    phase: 5
+    folder: tasks/df2-5-1/
+    status: passed
+    complexity: 1hr
+    default_model: sonnet
+    dependencies:
+      - df2-3-1
+      - df2-4-1
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: df2-5-2
+    title: Delete four category SKILL directories
+    phase: 5
+    folder: tasks/df2-5-2/
+    status: passed
+    complexity: 15min
+    default_model: sonnet
+    dependencies:
+      - df2-1-1
+      - df2-2-1
+      - df2-4-1
+    validations: []
+    advisory_template: generator/refactor.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons:
+      - refactors-replace
+    deviations:
+      - description: "Within-task in-scope pointer update inside init/SKILL.md's inline File 2 YAML comment block — narrowed reference from a deleted category SKILL to the surviving discovery-framework SKILL, per refactors-replace's Cross-task contract-shift boundary extension sub-pattern."
+        budget_counted: true
+        pre_approved: false
+      - description: "Within-task in-scope pointer updates inside category-retrospective/SKILL.md (Element 1 canonical-source citation, audience facilitator-notes paragraph, Boundaries section) — narrowed references from the four deleted category SKILLs to the surviving discovery-framework SKILL, per refactors-replace's Cross-task contract-shift boundary extension sub-pattern."
+        budget_counted: true
+        pre_approved: false
+
+  - id: df2-5-3
+    title: Rewrite routes.md catalogue to reflect six surviving routes
+    phase: 5
+    folder: tasks/df2-5-3/
+    status: passed
+    complexity: 1hr
+    default_model: sonnet
+    dependencies:
+      - df2-5-2
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: df2-5-review
+    title: Phase 5 review — init update, category SKILL deletion, routes.md rewrite
+    phase: 5
+    folder: tasks/df2-5-review/
+    status: passed
+    complexity: 1hr
+    default_model: opus
+    dependencies:
+      - df2-5-1
+      - df2-5-2
+      - df2-5-3
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [refactors-replace]
+    deviations: []
+
+  - id: df2-6-1
+    title: End-to-end behavioural validation against fresh and post-completion subjects
+    phase: 6
+    folder: tasks/df2-6-1/
+    status: passed
+    complexity: 2hr
+    default_model: opus
+    dependencies:
+      - df2-1-1
+      - df2-2-1
+      - df2-3-1
+      - df2-4-1
+      - df2-5-1
+      - df2-5-2
+      - df2-5-3
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons:
+      - test-failures-never-out-of-scope
+    deviations: []
+
+  - id: df2-6-review
+    title: Phase 6 review — behavioural validation outcomes
+    phase: 6
+    folder: tasks/df2-6-review/
+    status: passed
+    complexity: 1hr
+    default_model: opus
+    dependencies:
+      - df2-6-1
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons:
+      - test-failures-never-out-of-scope
+      - conversational-skill-validation-discipline
+    deviations: []
+
+  - id: df2-review-full
+    title: Full-spec review
+    phase: 999
+    folder: tasks/df2-review-full/
+    status: passed
+    complexity: 2hr
+    default_model: opus
+    dependencies:
+      - df2-1-review
+      - df2-2-review
+      - df2-3-review
+      - df2-4-review
+      - df2-5-review
+      - df2-6-review
+    validations: []
+    advisory_template: review/full-spec-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons:
+      - refactors-replace
+    deviations: []
+
+  - id: df2-final
+    title: Spec completion — remove from active, add to completed
+    phase: 999
+    folder: tasks/df2-final/
+    status: passed
+    complexity: 15min
+    default_model: sonnet
+    dependencies:
+      - df2-review-full
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []

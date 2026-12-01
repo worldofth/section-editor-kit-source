@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapted from general.md: node-build-script backbone kept; the composer/PHP/React/Playwright/opis sidebars stripped; task-specific 'clone the generate:tokens trio' guidance and the schema-generation-invariant idempotence discipline foregrounded. No Predecessor Output section (Phase 1, no dependencies)."
+    - "Evaluator composes evaluator/prompt.md (Phase 1 mechanical: type-check, lint, test only — no build/php-test/browser) with the generative-artefact-pipeline-verification.md overlay (Phase T). Parameters: GENERATOR_CMD=npm run generate:design-contract, FRESHNESS_CMD=npm run check:design-contract, single freshly-emitted artefact, SOURCE_OF_TRUTH=brand tokens.json. T2 (inner gate) skipped — the contract has no domain gate beyond staleness. T4 augmented with a detector parseFrontmatter round-trip to verify the A4 parser-coexistence claim and a no-spacing-set sweep."
+    - "Documentation uses deviation.md — the task carries design latitude (contract location, parser-coexistence verification, colour-subset choice)."
+    - "Static context generator/frontmatter-contract.md distils the external detector's YAML-subset parser shape + resolved location/no-spacing decisions (signal the generator cannot cheaply infer from ~1000 lines of external design-system.mjs). Clone-source scripts + tokens.json declared as runtime-reads, not frozen snapshots, per general.md's canonical-file discipline."
+    - "{working-directory} substituted with the literal /data/projects/wp-component-editor/ across generator, evaluator, and documentation prompts."

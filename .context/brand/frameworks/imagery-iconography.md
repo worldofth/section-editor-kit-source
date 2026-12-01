@@ -1,0 +1,24 @@
+# Imagery and Iconography
+
+## Purpose
+
+Imagery and Iconography establishes the photographic and illustrative style direction — tone, treatment, anti-direction, and the rationale behind each — and the icon grammar: stroke style, grid discipline, and the usage rules that govern when icons appear and when they do not. The framework recruits reference-gathering at session-time, using the aspirational and adjacent references that session surfaced as the photographic and illustration style filter; the reference set is the concrete evidence that grounds style choices (natural-light candid vs high-contrast editorial, for instance) rather than forcing the subject to describe style in the abstract. It also recruits aaker-visual-bridge: the Aaker-dimension-to-shape translation that session produced informs the icon stroke style — a competence-primary brand with geometric shape vocabulary will resolve toward geometric-stroke icon sets, while a sincerity-primary brand with organic shapes will favour humanist icon treatments.
+
+The intellectual precedent for the framework's atomic-vocabulary handling is Brad Frost's subatomic-and-recipes extension to Atomic Design (*Introducing Subatomic*, bradfrost.com, 2024): tokens are the subatomic tier beneath atoms, and imagery-iconography establishes the asset-surface rules that sit alongside tokens in the subatomic vocabulary. Icon-grid practice across major icon systems — Material Symbols (Google), Lucide (lucide.dev), and Phosphor Icons (phosphoricons.com) — provides the concrete grid, stroke-width, and optical-size conventions this framework's icon-grammar section draws from; these systems demonstrate how a coherent stroke-weight and grid discipline enables cross-context icon legibility while preserving stylistic coherence.
+
+## Coverage map
+
+- `photographic-illustration-style` — photographic or illustrative style with tone and treatment direction; at least one affirmative style note and one anti-direction (what the brand's imagery is not); the rationale grounded in the reference-gathering and aaker-visual-bridge outputs
+- `icon-grammar` — stroke width, grid size, corner-radius convention, and optical-size rules; the icon set reference or custom-set specification; when icons are appropriate vs when they should be withheld
+- `asset-usage-rules` — contexts where photographic imagery, illustration, and iconography are used or intentionally withheld; guidelines on photography-vs-illustration substitution and accessibility requirements for decorative vs informational assets
+
+## Facilitator notes
+
+Imagery and Iconography sessions carry the structured form-fill bias of the System category: the session is closer to capturing decisions with rationale than to open exploration of visual possibilities. The most productive entry point is the photographic-illustration style lens, where the reference-gathering artefacts are most directly actionable — the facilitator can display the aspirational references side by side and ask the subject to articulate the shared qualities before naming a style direction, grounding the answer in evidence rather than intuition. Friction typically appears at anti-direction: subjects often want to name only what their imagery IS, not what it is NOT; the facilitator's move is to present a contrasting reference and ask whether it would pass or fail as a brand-conformant image, which forces the anti-direction articulation. The icon-grammar step follows the structure of whichever icon system the brand will adopt or extend — presenting the grid and stroke conventions as a table and asking the subject to confirm or specify exceptions is more efficient than open derivation. The embedding affordances at session-close are visual and spatial: image-reference layouts showing aspirational, anti, and treatment examples inline, and an icon SVG grid displaying the chosen stroke style and grid system with a sample set of icons confirming the grammar.
+
+## Primary sources
+
+- Brad Frost — *Introducing Subatomic: The Complete Guide to Design Tokens* (Brad Frost Web, 2024, bradfrost.com/blog/post/introducing-subatomic-the-complete-guide-to-design-tokens/). Subatomic tier positioning imagery and iconography as part of the token-adjacent asset vocabulary.
+- Google — *Material Symbols* (Google, fonts.google.com/icons). Stroke-weight, grid, and optical-size conventions; icon-set design discipline demonstrating scale-consistent stroke behaviour.
+- Lucide — *Lucide Icons Design Guidelines* (Lucide, lucide.dev/guide/design-principles). Pixel-grid, stroke-width, and corner-radius discipline for a coherent icon grammar in UI contexts.
+- Phosphor Icons — *Design Philosophy* (Phosphor Icons, phosphoricons.com). Multi-weight stroke system with consistent grid and optical-size discipline; demonstrates weight-range approach to icon-grammar specification.

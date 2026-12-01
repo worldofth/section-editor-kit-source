@@ -1,0 +1,13 @@
+task_id: psl-4-2c
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Inserted during psl-4-2b's pipeline (orchestrator, 2026-12-01) under the maker's standing rule that test failures are never out of scope (fix them, never pass them through). psl-4-2b's generator iteration 2 saw `npm run test -- --run` exit 1 once (137 files, 3611 tests passed, plus 1 uncaught error: `window is not defined` at src/integrations/yoast/index.ts:250, from the readiness-poll setInterval at :310-314 firing after the jsdom environment was torn down), then exit 0 on two reruns. The poll was added by psl-3-4a (8551fd49). It is not psl-4-2b's code, so it is a sibling task; psl-4-2b's evaluator runs the suite and gains psl-4-2c as a dependency, and psl-4-review gains it too."
+    - "Binding constraint: test-only fix. psl-4-2's reproducibility gate builds the export and compares FREE/dist byte for byte with the published free 1.0.1 release, so any change to src/ that reaches the bundle would break it. The generator may change src/integrations/yoast/index.test.ts only (and test setup files only if the leak's cause is there), and proves build:free's dist tree hash is unchanged."
+    - "Validations: [type-check, lint, test, build:free] (build:free to prove the dist hash is unchanged)."
+    - "Models: generator sonnet, evaluator sonnet, documentation sonnet."
+    - "No task-creation review rounds: inserted mid-pipeline for a flake with a mechanical acceptance (repeated runs clean, a deterministic no-leaked-timer assertion, unchanged dist hash)."

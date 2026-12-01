@@ -1,0 +1,279 @@
+spec: in-plugin-docs
+created: 2026-09-18T00:00:00Z
+current_phase: 999
+next_task: null
+
+meta:
+  total_tasks: 13
+  phases:
+    - phase: 1
+      title: Doc-link substrate
+    - phase: 2
+      title: Free admin help tabs + inline links
+    - phase: 3
+      title: Editor MetaBox help tab
+    - phase: 4
+      title: Premium admin help tabs
+    - phase: 5
+      title: Help & Resources hub
+    - phase: 999
+      title: Review & closure
+  rules:
+    - Avoid deleting or editing tests without understanding their purpose
+    - Do not mark passes without actually running validation
+    - Update status immediately after completing task
+    - When reality pushes back, explore before correcting
+    - Tasks can be restructured if learning reveals better approach
+    - PHP-only feature — dist/ must stay byte-identical; no bundle rebuild
+    - make test must run BOTH PHPUnit suites (premium-suite-default-test)
+    - browser gate is agent-browser, not Playwright (WP admin Help dropdowns)
+  deviation_tracking:
+    expected_per_10_tasks: 3
+    current_count: 1
+    tasks_with_deviations: [ipd-4-1]
+
+tasks:
+  - id: ipd-1-1
+    title: "Substrate: SEK_DOCS_BASE_URL + sek_docs_url() helper/filter + DocsLinks registry + version-gate bump"
+    phase: 1
+    default_model: sonnet
+    folder: tasks/ipd-1-1/
+    status: passed
+    complexity: 2hr
+    dependencies: []
+    validations: [php-test]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [spec-assumption-verification, verify-framework-specifics-against-installed-source, wp-cross-plugin-hook-contract]
+    deviations:
+      - description: "fieldTypeAnchor anchor scheme verified at authoring time against emitted HTML rather than left as provisional. Generator ran `cd docs-site && npm run build`, grepped emitted index.html for heading ids, confirmed all 43 field types produced exact-match `id=\"{type}\"` — anchor scheme is currently sound."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Prompt flagged the scheme as provisional and asked verification or evidence before finalising. Pre-approved as an expected verify-at-authoring gate."
+      - description: "SEK_PRO_REQUIRES_SEK_VERSION test placed in premium plugin's own tests/ directory rather than guarded with defined() in free suite. Premium suite runs only during WP_TESTS_LOAD_SEK_PRO=1 pass; free suite never invokes premium tests. Placing the assertion where the premium suite runs ensures the assertion always executes and always asserts a concrete value."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Prompt offered two options (assert in premium suite vs guard with defined()). Generator chose premium-suite option after reading bootstrap.php and Makefile to verify which suites run when. Pre-approved as an expected verification-driven divergence from outlined options, not a plan departure."
+
+  - id: ipd-2-1
+    title: "Free help-tab registrar + 4 admin Help tabs (Sections, Content Types, Config Edit, Google Maps)"
+    phase: 2
+    default_model: sonnet
+    folder: tasks/ipd-2-1/
+    status: passed
+    complexity: 4hr
+    dependencies: [ipd-1-1]
+    validations: [php-test, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [negative-enqueue-assertion-discipline, detector-must-not-contain-its-own-token]
+    deviations: []
+
+  - id: ipd-2-2
+    title: "Inline Learn-more links on the empty-state panel and Google Maps settings description"
+    phase: 2
+    default_model: sonnet
+    folder: tasks/ipd-2-2/
+    status: passed
+    complexity: 1hr
+    dependencies: [ipd-1-1, ipd-2-1]
+    validations: [php-test, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [detector-must-not-contain-its-own-token, config-enablement]
+    deviations: []
+
+  - id: ipd-3-1
+    title: "Editor MetaBox tips Help tab gated on hasConfig()"
+    phase: 3
+    default_model: sonnet
+    folder: tasks/ipd-3-1/
+    status: passed
+    complexity: 3hr
+    dependencies: [ipd-1-1]
+    validations: [php-test, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [negative-enqueue-assertion-discipline, config-enablement]
+    deviations: []
+    carry_forward:
+      - "From ipd-2-review (Decision 3.2): when authoring this task's evaluator prompt, pre-state that neither default Docker site (free or premium) ships an unconfigured/eligible theme for the config-gated branch — the MetaBox tips tab gates on hasConfig(), so its unconfigured branch is unreachable live. Instruct the evaluator to go straight to the PHPUnit-render fallback (browser-crash-fallback-via-analysis) with one confirmatory screenshot rather than burning a navigate-and-fail cycle discovering the configured-theme fact. Same config-enablement precondition proven in ipd-2-2."
+
+  - id: ipd-4-1
+    title: "Premium help-tab registrar + 4 premium Help tabs (Section Usage, Mass Migration, Global Sections list + edit)"
+    phase: 4
+    default_model: sonnet
+    folder: tasks/ipd-4-1/
+    status: passed
+    complexity: 4hr
+    dependencies: [ipd-1-1, ipd-2-1]
+    validations: [php-test, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [wp-cross-plugin-hook-contract, premium-suite-default-test, negative-enqueue-assertion-discipline]
+    deviations:
+      - description: "Section Usage docs-target decision: reused DocsLinks::massMigration() rather than adding a new sectionUsage() method. Generator re-verified live docs-site/astro.config.mjs sidebar and confirmed no dedicated section-usage / where-used page exists in the structure, so the reuse choice is sound. All four consumed slugs (massMigration, globalSections, globalSectionsAuthoring, and the Section Usage reuse of massMigration) verified byte-for-byte against live sidebar."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Prompt offered two options (add new method vs. reuse existing). This is a prompt-anticipated verification-driven choice, not a plan departure, following the same pattern as ipd-1-1's fieldTypeAnchor scheme verification."
+
+  - id: ipd-5-1
+    title: "Help & Resources hub submenu (link-outs + editor tips list)"
+    phase: 5
+    default_model: sonnet
+    folder: tasks/ipd-5-1/
+    status: passed
+    complexity: 3hr
+    dependencies: [ipd-1-1, ipd-2-2, ipd-3-1]
+    validations: [php-test, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [shared-helper-vs-inline-decision-rationale-for-cross-callsite-descents, handoff-runtime-read]
+    deviations:
+      - description: "Shared-tips placement: placed `editorTips()` on `DocsHelpTabs` (alongside the tips it already owned) rather than moving them to `Strings`. The choice was offered in the prompt's Concerns and Risks section and was pre-approved because `DocsHelpTabs` already owned the private tips array and the tip→link pairing logic; promoting the array to public static kept the pairing co-located with the authoring class, requiring fewer file edits and maintaining a single source of truth."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Prompt offered two options (place `editorTips()` on `DocsHelpTabs` vs. move to `Strings`). This is a prompt-anticipated structural choice, not a plan departure. The generator chose the option that co-locates the tips with the class that authored them, following ipd-1-1's precedent pattern for pre-approved verification-driven choices."
+      - description: "Link-out grouping and per-link labels: used the prompt's exact suggested grouping (Defining sections / Reference / Editing) with descriptive per-link `Strings` labels for all 11 links rather than defaulting any to the generic `docsFullGuideLabel()`. This was offered in the prompt as a judgement call for a landing-page context and was pre-approved because descriptive labels 'read better on a landing page' — specificity was preferred throughout rather than mixing generic and descriptive labels inconsistently."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Prompt offered two options (exact suggested grouping vs. alternative grouping). The generator chose the suggested grouping with consistently descriptive per-link labels. This is a prompt-anticipated judgement call on information architecture, not a plan departure."
+    carry_forward:
+      - "From ipd-2-review (Decision 3.2): when authoring this task's evaluator prompt, pre-state that neither default Docker site (free or premium) ships an unconfigured/eligible theme for the config-gated branch — the hub touches the same config-enablement surfaces. Instruct the evaluator to go straight to the PHPUnit-render fallback (browser-crash-fallback-via-analysis) with one confirmatory screenshot for any config-gated branch rather than burning a navigate-and-fail cycle rediscovering the configured-theme fact. Same precondition proven in ipd-2-2 and carried through ipd-3-1."
+
+  - id: ipd-1-review
+    title: "Phase 1 review — doc-link substrate"
+    phase: 1
+    default_model: opus
+    folder: tasks/ipd-1-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [ipd-1-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: ipd-2-review
+    title: "Phase 2 review — free admin help tabs + inline links"
+    phase: 2
+    default_model: opus
+    folder: tasks/ipd-2-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [ipd-2-1, ipd-2-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: ipd-3-review
+    title: "Phase 3 review — editor MetaBox help tab"
+    phase: 3
+    default_model: opus
+    folder: tasks/ipd-3-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [ipd-3-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: ipd-4-review
+    title: "Phase 4 review — premium admin help tabs"
+    phase: 4
+    default_model: opus
+    folder: tasks/ipd-4-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [ipd-4-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: ipd-5-review
+    title: "Phase 5 review — Help & Resources hub"
+    phase: 5
+    default_model: opus
+    folder: tasks/ipd-5-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [ipd-5-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: ipd-review-full
+    title: "Full-spec review"
+    phase: 999
+    default_model: opus
+    folder: tasks/ipd-review-full/
+    status: passed
+    complexity: 2hr
+    dependencies: [ipd-1-review, ipd-2-review, ipd-3-review, ipd-4-review, ipd-5-review]
+    validations: []
+    advisory_template: review/full-spec-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: ipd-final
+    title: "Spec completion — remove from active, add to completed"
+    phase: 999
+    default_model: sonnet
+    folder: tasks/ipd-final/
+    status: passed
+    complexity: 15min
+    dependencies: [ipd-review-full]
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [spec-trajectory-decisions-in-spec-durable-records]
+    deviations: []

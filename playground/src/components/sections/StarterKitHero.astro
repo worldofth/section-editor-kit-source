@@ -1,0 +1,68 @@
+---
+// F5 — hero, split variant (starter-kit signature). Bakes starter-kit's split
+// hero: display copy + the green Download primary on the left, a framed
+// terminal-visual panel on the right that renders "the download is the install"
+// as a concrete three-step mechanic. Out-of-box: 5xl Bitter display, a dark
+// brand-anchor terminal panel with window chrome, and a staggered entrance on the
+// sek motion ladder (prefers-reduced-motion honoured, collapse baked below). The
+// green on-light Download primary is baked inline here — the shared Button is the
+// on-dark lavender variant; an on-light green primary is a future element-
+// promotion candidate. Placement baked; the render harness just serves it.
+// Static subset: plain class, real markup, no className / class:list / {expr} /
+// client:*. Tokens resolve through the importing page's playground.css.
+import Button from '../elements/Button.astro'
+---
+<section>
+  <div class="mx-auto grid max-w-6xl gap-12 px-6 md:grid-cols-2 md:items-center">
+    <div>
+      <p class="sek-in text-[length:var(--sek-font-size-sm)] font-semibold uppercase tracking-[0.18em] text-primary">Starter kit</p>
+      <div class="sek-in sek-d1 mt-5 h-px w-10 bg-primary"></div>
+      <h1 class="sek-in-slow sek-d1 mt-7 font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-5xl)] font-semibold leading-[1.02] tracking-tight">The download is the install.</h1>
+      <p class="sek-in-slow sek-d2 mt-6 max-w-md text-[length:var(--sek-font-size-lg)] leading-relaxed text-[color:var(--sek-color-on-surface-variant)]">A starter kit that installs SEK into a real theme. Download it, activate it, and the example sections are already composed onto a real page — yours to read, edit, and build on.</p>
+      <div class="sek-in sek-d3 mt-8 flex flex-wrap items-center gap-4 [--sek-btn-bg:var(--sek-color-primary)] [--sek-btn-fg:var(--sek-color-on-primary)] [--sek-btn-bg-hover:var(--sek-color-green-30)] [--sek-btn-bg-active:var(--sek-color-green-20)]">
+        <Button>Download the starter kit</Button>
+        <span class="text-[length:var(--sek-font-size-sm)] text-[color:var(--sek-color-on-surface-variant)]">Free — the plugin comes with it.</span>
+      </div>
+    </div>
+    <div class="sek-in-slow sek-d3 overflow-hidden rounded-[4px] border border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-brand-anchor)] shadow-md">
+      <div class="flex items-center gap-1.5 border-b border-[color:var(--sek-color-outline)] px-4 py-3">
+        <span class="h-2.5 w-2.5 rounded-full bg-[var(--sek-color-outline)]"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-[var(--sek-color-outline)]"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-[var(--sek-color-outline)]"></span>
+      </div>
+      <div class="px-6 py-7 text-[length:var(--sek-font-size-sm)] leading-relaxed text-[color:var(--sek-color-outline-variant)]">
+        <p><span class="text-[color:var(--sek-color-primary-container)]">1.</span> Download the kit — a theme that requires the SEK plugin.</p>
+        <p class="mt-3"><span class="text-[color:var(--sek-color-primary-container)]">2.</span> Activate the theme. The plugin comes with it.</p>
+        <p class="mt-3"><span class="text-[color:var(--sek-color-primary-container)]">3.</span> Example sections are already on a real page — in git, yours to edit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  @keyframes sekFadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .sek-in {
+    animation-name: sekFadeUp;
+    animation-duration: var(--sek-duration-short);
+    animation-timing-function: var(--sek-ease-out-expo);
+    animation-fill-mode: both;
+  }
+  .sek-in-slow {
+    animation-name: sekFadeUp;
+    animation-duration: var(--sek-duration-mid);
+    animation-timing-function: var(--sek-ease-out-expo);
+    animation-fill-mode: both;
+  }
+  .sek-d1 { animation-delay: var(--sek-motion-stagger-sm); }
+  .sek-d2 { animation-delay: var(--sek-motion-stagger-md); }
+  .sek-d3 { animation-delay: var(--sek-motion-stagger-lg); }
+  @media (prefers-reduced-motion: reduce) {
+    .sek-in,
+    .sek-in-slow {
+      animation-duration: 1ms;
+      animation-delay: 0ms;
+    }
+  }
+</style>

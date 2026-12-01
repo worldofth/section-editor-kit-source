@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/react-component.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator combines react-component.md (spine: patterns-first, tests-alongside, portal discipline, predecessor runtime read) with refactor.md's deletion-list-as-authorisation-contract grafted onto the six-row hardcoded-colour cleanup (three MUST rows, three JUDGEMENT rows with retain-with-rationale semantics); every named literal live-verified UNIQUE in src/ at authoring so post-fix sweeps are safe must-be-zero checks; rules.json named as authority over the prompt's own pins."
+    - "Mandatory Step 0 predecessor runtime read of sba-5-1's handoff (mapping table) since sba-5-1 had not executed at authoring time; selection remap implemented as a documented ADDENDUM to the slot-mapping contract."
+    - "Evaluator adapts evaluator/prompt.md: mechanical checks scoped to [type-check, lint, test]; Phase R residue sweeps; agent-browser Phase 2 with nine scenarios and an explicit dual-build precondition (no build keys in the validations array, so the freshness gate runs both builds itself); PHP/Playwright machinery stripped."
+    - "Documentation adapts documentation/deviation.md by runtime read: disposition/audit/addendum tables into session prose; A2/A7 conservative Step 3a targets; commit type refactor; next_task sba-5-3."
+    - "Static context declined: self-contained prompt with annotated runtime-read list."

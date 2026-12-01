@@ -1,0 +1,227 @@
+total_sessions: 31
+last_session: 31
+sessions:
+  - number: 1
+    task_id: pv31-1-1
+    status: passed
+    timestamp: 2026-04-03T00:00:00Z
+    file: session-001.md
+  - number: 2
+    task_id: pv31-1-2
+    status: passed
+    timestamp: 2026-04-03T12:00:00Z
+    file: session-002.md
+  - number: 3
+    task_id: pv31-1-3
+    status: passed
+    timestamp: 2026-04-03T12:30:00Z
+    file: session-003.md
+  - number: 4
+    task_id: pv31-1-review
+    status: passed
+    timestamp: 2026-04-03T13:00:00Z
+    file: session-004.md
+  - number: 5
+    task_id: pv31-2-1
+    status: passed
+    timestamp: 2026-04-03T14:00:00Z
+    file: session-005.md
+  - number: 6
+    task_id: pv31-2-2
+    status: passed
+    timestamp: 2026-04-03T15:30:00Z
+    file: session-006.md
+  - number: 7
+    task_id: pv31-2-3
+    status: passed
+    timestamp: 2026-04-03T16:00:00Z
+    file: session-007.md
+  - number: 8
+    task_id: pv31-2-review
+    status: passed
+    timestamp: 2026-04-03T17:00:00Z
+    file: session-008.md
+  - number: 9
+    timestamp: 2026-04-03T18:00:00Z
+    task_id: pv31-3-1
+    task_title: "Rewrite composition diagram as pattern catalogue"
+    status: passed
+    type: standard
+    file: session-009.md
+    lessons_applied: [conversational-vs-autonomous]
+  - number: 10
+    timestamp: 2026-04-03T18:50:00Z
+    task_id: pv31-3-2
+    task_title: "Restructure create-tasks as the architect — index structure only, no prompt content"
+    status: passed
+    type: retry
+    file: session-010.md
+    lessons_applied: [conversational-vs-autonomous]
+  - number: 11
+    timestamp: 2026-04-03T19:30:00Z
+    task_id: pv31-3-review
+    task_title: "Review fix: Phase 3 findings M1, M2, M3, L1"
+    status: passed
+    type: review-fix
+    file: session-011.md
+    lessons_applied: []
+  - number: 12
+    timestamp: 2026-04-03T20:15:00Z
+    task_id: pv31-4-1
+    task_title: "Create the task-creation-result handoff template"
+    status: passed
+    type: standard
+    file: session-012.md
+    lessons_applied: []
+  - number: 13
+    timestamp: 2026-04-03T20:45:00Z
+    task_id: pv31-4-2
+    task_title: "Author the create-next-task skill — core prompt authoring flow"
+    status: passed
+    type: retry
+    file: session-013.md
+    lessons_applied: []
+  - number: 14
+    timestamp: 2026-04-03T21:00:00Z
+    task_id: pv31-4-3
+    task_title: "Add subagent review and human decision gate to create-next-task"
+    status: passed
+    type: standard
+    file: session-014.md
+    lessons_applied: [conversational-vs-autonomous]
+  - number: 15
+    timestamp: 2026-04-03T22:00:00Z
+    task_id: pv31-4-review
+    task_title: "Review fix: Phase 4 findings M1, M2, M3, L1"
+    status: passed
+    type: review-fix
+    file: session-015.md
+    lessons_applied: []
+  - number: 16
+    timestamp: 2026-04-04T00:00:00Z
+    task_id: pv31-5-1
+    task_title: "Change evaluator from fail-early to collect-all errors"
+    status: passed
+    type: retry
+    file: session-016.md
+    lessons_applied: []
+  - number: 17
+    timestamp: 2026-04-04T00:00:00Z
+    task_id: pv31-5-2
+    task_title: "Update evaluator for validations-driven checks and browser testing improvements"
+    status: passed
+    type: standard
+    file: session-017.md
+    lessons_applied: []
+  - number: 18
+    timestamp: 2026-04-04T01:00:00Z
+    task_id: pv31-5-review
+    task_title: "Review fix: Phase 5 findings M1, M2, L1 + handoff versioning + reflection focus shift"
+    status: passed
+    type: review-fix
+    file: session-018.md
+    lessons_applied: []
+  - number: 19
+    timestamp: 2026-04-04T02:00:00Z
+    task_id: pv31-6-1
+    task_title: "Create evaluator-first pipeline YAML and update catalogue"
+    status: passed
+    type: standard
+    file: session-019.md
+    lessons_applied: []
+  - number: 20
+    timestamp: 2026-04-04T03:00:00Z
+    task_id: pv31-6-review
+    task_title: "Review fix: Phase 6 finding M1 — add lessons: path to evaluator-first-pipeline"
+    status: passed
+    type: review-fix
+    file: session-020.md
+    lessons_applied: []
+  - number: 21
+    timestamp: 2026-04-07T00:00:00Z
+    task_id: pv31-7-1
+    task_title: "Expand human-decision template to three sequential decisions"
+    status: passed
+    type: standard
+    file: session-021.md
+    lessons_applied: [review-fix-all-scope]
+  - number: 22
+    timestamp: 2026-04-07T14:30:00Z
+    task_id: pv31-7-2
+    task_title: "Update phase-review template — add task-creation context, prominent lesson/template sections"
+    status: passed
+    type: standard
+    file: session-022.md
+    lessons_applied: [review-fix-all-scope]
+  - number: 23
+    timestamp: 2026-04-07T15:30:00Z
+    task_id: pv31-7-3
+    task_title: "Update full-spec-review template — same changes as phase-review plus cross-phase patterns"
+    status: passed
+    type: standard
+    file: session-023.md
+    lessons_applied: [review-fix-all-scope]
+  - number: 24
+    timestamp: 2026-04-07T16:30:00Z
+    task_id: pv31-7-4
+    task_title: "Update review-fix to handle three categories of approved changes"
+    status: passed
+    type: standard
+    file: session-024.md
+    lessons_applied: [review-fix-all-scope]
+  - number: 25
+    timestamp: 2026-04-07T17:30:00Z
+    task_id: pv31-7-review
+    task_title: "Review fix: Phase 7 findings M1, M2, L1"
+    status: passed
+    type: review-fix
+    file: session-025.md
+    lessons_applied: []
+  - number: 26
+    timestamp: 2026-04-07T18:00:00Z
+    task_id: pv31-8-1
+    task_title: "Remove .claude/README.md and update getting-started.md"
+    status: passed
+    type: standard
+    file: session-026.md
+    lessons_applied: []
+  - number: 27
+    timestamp: 2026-04-07T19:00:00Z
+    task_id: pv31-8-2
+    task_title: "Update skills-reference.md for v3.1"
+    status: passed
+    type: standard
+    file: session-027.md
+    lessons_applied: []
+  - number: 28
+    timestamp: 2026-04-07T19:00:00Z
+    task_id: pv31-8-3
+    task_title: "Update troubleshooting.md and create-spec context loading"
+    status: passed
+    type: standard
+    file: session-028.md
+    lessons_applied: []
+  - number: 29
+    timestamp: 2026-04-07T20:00:00Z
+    task_id: pv31-8-review
+    task_title: "Phase 8 review — Documentation Restoration"
+    status: passed
+    type: review-fix
+    file: session-029.md
+    lessons_applied: []
+  - number: 30
+    timestamp: 2026-04-07T21:00:00Z
+    task_id: pv31-review-full
+    task_title: "Full-spec review — fix H1, M1, M2, L2, L3"
+    status: passed
+    type: review-fix
+    file: session-030.md
+    lessons_applied: []
+  - number: 31
+    timestamp: 2026-04-07T22:00:00Z
+    task_id: pv31-final
+    task_title: "Spec completion — remove from active, add to completed"
+    status: passed
+    type: standard
+    file: session-031.md
+    lessons_applied: []

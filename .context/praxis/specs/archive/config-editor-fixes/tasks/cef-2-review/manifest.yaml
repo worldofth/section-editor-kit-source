@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Review prompt adapts phase-review.md with a Phase 2 Focus Areas section injected near the top, prioritising fixture-path discipline (the dev mirror at src/dev/configs/showcase.yaml is out of scope for this entire spec — verify it is byte-identical to HEAD), inline-children shape correctness (sections array holds full SectionConfig objects, not handle strings), hidden-field minimal shape, presence of at least one triggersPreviewRefresh: true, scope containment (no field-type YAML or transformer edits), and confirmation that lint-config (not lint-config-dev) was the validation actually run. The template's generic methodology is preserved verbatim."
+    - "Human-decision prompt adapts the template verbatim with minor wording — keeps the three-gate structure (code / lessons / templates) intact. No lessons were prescribed for cef-2-1, so Decision 2 is expected to be a no-op for this review unless the review surfaces a candidate new lesson worth recording."
+    - "Review-fix prompt clarifies that scoping is already decided by the human-decision step — the subagent reads handoffs/human-decision-result.md as the contract rather than re-scoping with the human. Otherwise the template is used as-is. Phase 2 is small enough that REQUEST_CHANGES is unlikely; if it occurs the fixes will almost certainly be one or two surgical YAML edits."
+    - "Documentation uses templates/documentation/review.md verbatim. No customisations — the review doc template already handles the review pipeline's shape (review + human-decision + optional review-fix handoffs) correctly, including writing the review session, updating the cef-2-review status, and bumping current_phase / next_task per the human-decision verdict."
+    - "review-fix step's index.yaml entry is marked optional: true — the orchestrator skips it when the human chose APPROVE or BLOCK. The documentation step always runs."

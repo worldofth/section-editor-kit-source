@@ -1,0 +1,131 @@
+---
+import { Font } from 'astro:assets';
+import Analytics from '../components/Analytics.astro';
+import Lightbox from '../components/Lightbox.astro';
+import StructuredData from '../components/StructuredData.astro';
+import '../styles/global.css';
+
+export interface Props {
+  /** Page `<title>` and `og:title`. */
+  title: string;
+  /** `<meta name="description">` and `og:description`. */
+  description: string;
+  /** Absolute or root-relative path to a 1200x630 share-card image. */
+  ogImage?: string;
+  /** `og:image:alt` text for the share card. Only emitted with `ogImage`. */
+  ogImageAlt?: string;
+  /** Also emit the `SoftwareApplication` JSON-LD entity (the home and starter-kit pages). */
+  softwareApplication?: boolean;
+  /** Emit `<meta name="robots" content="noindex">` when true. */
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  ogImage,
+  ogImageAlt = 'Section Editor Kit',
+  softwareApplication = false,
+  noindex = false,
+} = Astro.props;
+
+// Canonical + OG URLs derive from `Astro.site`, which astro.config.mjs
+// populates from the `SITE_URL` env var (the single swap point for the
+// site's own domain; see src/config/urls.ts's `siteUrl` for the same
+// value exposed to page-level code).
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const ogImageURL = ogImage ? new URL(ogImage, Astro.site) : undefined;
+
+// JSON-LD: one @graph object, so the shared @context is stated once and the
+// whole page's structured data is a single parse. Every URL derives from
+// `Astro.site` (never a literal host), so SITE_URL stays the one swap point.
+// No address, email, sameAs or rating is published (spec D12).
+const siteName = 'Section Editor Kit';
+const siteRoot = new URL('/', Astro.site).href;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', name: siteName, url: siteRoot },
+    {
+      '@type': 'Organization',
+      name: siteName,
+      url: siteRoot,
+      logo: new URL('/apple-touch-icon.png', Astro.site).href,
+    },
+    ...(softwareApplication
+      ? [
+          {
+            '@type': 'SoftwareApplication',
+            name: siteName,
+            applicationCategory: 'DeveloperApplication',
+            operatingSystem: 'WordPress',
+            url: siteRoot,
+            offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' },
+          },
+        ]
+      : []),
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link rel="canonical" href={canonicalURL} />
+    {noindex && <meta name="robots" content="noindex" />}
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:locale" content="en_GB" />
+    {ogImageURL && <meta property="og:image" content={ogImageURL} />}
+    {ogImageURL && <meta property="og:image:width" content="1200" />}
+    {ogImageURL && <meta property="og:image:height" content="630" />}
+    {ogImageURL && <meta property="og:image:alt" content={ogImageAlt} />}
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Self-hosted brand typefaces (Astro Fonts API + Fontsource provider,
+         registered in astro.config.mjs). `preload` is scoped to the
+         `normal` style only: the hero content above the fold (page
+         title, lede copy) never renders italic, so the `italic` face for
+         each family stays registered (available if a page ever needs it)
+         but is fetched lazily instead of blocking initial paint. -->
+    <Font cssVariable="--font-bitter" preload={[{ style: 'normal' }]} />
+    <Font cssVariable="--font-manrope" preload={[{ style: 'normal' }]} />
+    <StructuredData data={structuredData} />
+    <slot name="head" />
+  </head>
+  <body class="bg-surface text-on-surface font-[family-name:var(--sek-font-family-body)] text-[length:var(--sek-font-size-md)]">
+    <!-- Skip link (first focusable element): hidden until focused, then pinned above
+         the header. Targets the main landmark each page wraps its content in. -->
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[4px] focus:bg-[var(--sek-color-primary)] focus:px-4 focus:py-2 focus:text-[length:var(--sek-font-size-sm)] focus:font-semibold focus:text-[color:var(--sek-color-on-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--sek-color-on-surface)]"
+    >Skip to content</a>
+    <slot />
+    <!-- Single shared screenshot-enlargement dialog for the whole page (ms-2-review
+         M1). Hoisted here rather than self-mounted by each media section, so a page
+         composing more than one lightbox-triggering section (e.g. the home hero
+         alongside the product showcase) emits exactly one lightbox dialog and
+         registers one document-level click listener, with no id collision. The
+         delegated trigger contract (the data-lightbox attributes on a real button,
+         see Lightbox.astro) means every trigger on the page opens this one dialog. -->
+    <Lightbox />
+    <!-- Analytics (ms-7-1): single shared mount, same pattern as <Lightbox />
+         above - one instance per page, inherited by every page through this
+         shared layout. Inert without PUBLIC_POSTHOG_KEY; see
+         components/Analytics.astro and lib/analytics/index.ts. -->
+    <Analytics />
+  </body>
+</html>

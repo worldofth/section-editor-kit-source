@@ -1,0 +1,523 @@
+{
+  "spec": "layout-and-fields",
+  "created": "2026-02-13T12:00:00Z",
+  "meta": {
+    "spec_path": ".claude/specs/layout-and-fields",
+    "total_tasks": 19,
+    "completed_tasks": 0,
+    "phases": [
+      {
+        "phase": 1,
+        "title": "Type System & Data Layer"
+      },
+      {
+        "phase": 2,
+        "title": "Tabs UI"
+      },
+      {
+        "phase": 3,
+        "title": "Conditional Fields (showWhen)"
+      },
+      {
+        "phase": 4,
+        "title": "Repeater Field"
+      },
+      {
+        "phase": 5,
+        "title": "Final Testing & Validation"
+      }
+    ],
+    "rules": [
+      "Avoid deleting or editing tests without understanding their purpose and impact",
+      "Do not mark passes: true without actually running validation",
+      "Update status immediately after completing task",
+      "When reality pushes back, explore before correcting",
+      "Tasks can be restructured if learning reveals better approach",
+      "TabsValue is Record<string, Record<string, Field>> — distinguish from Section by absence of handle/id properties",
+      "showWhen only supports same-section scope — the watched field must be a sibling",
+      "Repeater sub-fields are string-value types only — no nested children, tabs, or repeaters"
+    ],
+    "deviation_tracking": {
+      "expected_per_10_tasks": 3,
+      "current_count": 3,
+      "alert_threshold_exceeded": false,
+      "tasks_with_deviations": [
+        "lf-1-1",
+        "lf-1-2"
+      ]
+    }
+  },
+  "tasks": [
+    {
+      "id": "lf-1-1",
+      "title": "Expand type system with TabsValue, showWhen, and new field config variants",
+      "phase": 1,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [],
+      "validations": [
+        "type-check"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 2,
+        "details": [
+          {
+            "session_id": "session-001",
+            "timestamp": "2026-02-13T10:00:00Z",
+            "type": "technical_constraint",
+            "description": "TabsValue declared as interface instead of type alias to avoid circular reference restriction in TypeScript. Semantically identical but structurally different from planned Record<string, Record<string, Field>> alias."
+          },
+          {
+            "session_id": "session-001",
+            "timestamp": "2026-02-13T10:00:00Z",
+            "type": "validation_failure",
+            "description": "Expanding Field union from string | Section[] to string | Section[] | TabsValue broke 3 existing as-Section casts in sectionsDataLayer.ts. Fixed with as-unknown-as-Section double casts at lines 82, 166, 228."
+          }
+        ]
+      }
+    },
+    {
+      "id": "lf-1-2",
+      "title": "Update createEmptyValues and reconcileFields to handle tabs",
+      "phase": 1,
+      "status": "passed",
+      "complexity": "2hr",
+      "dependencies": [
+        "lf-1-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [
+        "architecture/reconciliation-flow.md"
+      ],
+      "deviations": {
+        "count": 1,
+        "details": [
+          {
+            "session_id": "session-2",
+            "timestamp": "2026-02-13T10:30:00Z",
+            "type": "implementation_approach",
+            "description": "Used dotted prefix notation for lost tabs tracking instead of reusing children Step 3 array-based mechanism, because tabs are nested Records not arrays"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lf-1-3",
+      "title": "Update navigateToPath, updateField, and flattenSectionToLostValues for tabs traversal",
+      "phase": 1,
+      "status": "passed",
+      "complexity": "2hr",
+      "dependencies": [
+        "lf-1-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "lf-1-4",
+      "title": "Update findSectionConfigByPath in both sectionsDataLayer and ValidationContext for tabs navigation",
+      "phase": 1,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "lf-1-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "lf-1-5",
+      "title": "Update validateSectionsRecursive to walk into tabs and respect showWhen",
+      "phase": 1,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "lf-1-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "Phase 1 completion — verify data layer changes don't break existing functionality",
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [
+        "architecture/validation-flow.md"
+      ],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "lf-1-2",
+        "lf-1-5"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "id": "lf-1-6",
+      "title": "Fix tab lost-value recovery and children-inside-tabs validation gap",
+      "phase": 1
+    },
+    {
+      "status": "passed",
+      "complexity": "15min",
+      "dependencies": [
+        "lf-1-1"
+      ],
+      "validations": [
+        "type-check"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      },
+      "id": "lf-1-7",
+      "title": "Add isTabsValue discriminant warning comment and fix Section JSDoc example",
+      "phase": 1
+    },
+    {
+      "id": "lf-2-1",
+      "title": "Install shadcn Tabs component",
+      "phase": 2,
+      "status": "passed",
+      "complexity": "15min",
+      "dependencies": [
+        "lf-1-5"
+      ],
+      "validations": [
+        "type-check",
+        "build"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "lf-2-2",
+      "title": "Build TabsField component and integrate into FieldRenderer",
+      "phase": 2,
+      "status": "passed",
+      "complexity": "2hr",
+      "dependencies": [
+        "lf-2-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [
+        "architecture/recursive-nesting.md"
+      ],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "lf-2-3",
+      "title": "Add tabs showcase config and browser-verify tabs inside accordion cards",
+      "phase": 2,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "lf-2-2"
+      ],
+      "validations": [
+        "type-check",
+        "test",
+        "browser"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "Phase 2 completion — browser review of tabs inside accordion cards, validates assumption A2",
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "lf-3-1",
+      "title": "Build subscription registry and integrate into EditorStateContext",
+      "phase": 3,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "lf-1-5"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [
+        "architecture/overall-architecture.md",
+        "architecture/crud-operations.md"
+      ],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "lf-3-2",
+      "title": "Build useFieldVisibility hook and integrate showWhen into FieldRenderer",
+      "phase": 3,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "lf-3-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "lf-3-3",
+      "title": "Add showWhen showcase config and browser-verify conditional visibility",
+      "phase": 3,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "lf-3-2"
+      ],
+      "validations": [
+        "type-check",
+        "test",
+        "browser"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "Phase 3 completion — verify subscription lifecycle is clean, no memory leaks",
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "lf-4-1",
+      "title": "Build RepeaterField component with JSON parse/serialize and entry rendering",
+      "phase": 4,
+      "status": "passed",
+      "complexity": "2hr",
+      "dependencies": [
+        "lf-1-5"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "lf-4-2",
+      "title": "Add drag-to-reorder and remove button for repeater entries",
+      "phase": 4,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "lf-4-1"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "lf-4-3",
+      "title": "Integrate RepeaterField into FieldRenderer, add showcase config and browser-verify",
+      "phase": 4,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "lf-4-2"
+      ],
+      "validations": [
+        "type-check",
+        "test",
+        "browser"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "Phase 4 completion — browser review of repeater add/remove/reorder",
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [
+        "architecture/recursive-nesting.md"
+      ],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "lf-5-1",
+      "title": "Run full validation suite and fix any issues",
+      "phase": 5,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "lf-2-3",
+        "lf-3-3",
+        "lf-4-3"
+      ],
+      "validations": [
+        "type-check",
+        "lint",
+        "test",
+        "build"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "lf-5-2",
+      "title": "Browser audit of all three features in dev harness",
+      "phase": 5,
+      "status": "passed",
+      "complexity": "30min",
+      "dependencies": [
+        "lf-5-1"
+      ],
+      "validations": [
+        "browser"
+      ],
+      "requires_human_review": false,
+      "human_review_reason": null,
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    },
+    {
+      "id": "lf-5-3",
+      "title": "Cross-feature integration verification",
+      "phase": 5,
+      "status": "passed",
+      "complexity": "1hr",
+      "dependencies": [
+        "lf-5-2"
+      ],
+      "validations": [
+        "type-check",
+        "test"
+      ],
+      "requires_human_review": true,
+      "human_review_reason": "Phase 5 completion — full visual review comparing with field-refinements baseline",
+      "failure_count": 0,
+      "last_failure_reason": "",
+      "diagrams": [],
+      "deviations": {
+        "count": 0,
+        "details": []
+      }
+    }
+  ]
+}

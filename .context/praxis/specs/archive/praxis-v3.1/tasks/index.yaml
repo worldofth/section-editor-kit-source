@@ -1,0 +1,534 @@
+spec: praxis-v3.1
+created: 2026-04-03T00:00:00Z
+current_phase: 8
+next_task: pv31-final
+
+meta:
+  total_tasks: 29
+  phases:
+    - phase: 1
+      title: Pipeline Cleanup
+    - phase: 2
+      title: Ownership and Work-Next Fixes
+    - phase: 3
+      title: Template Philosophy Shift
+    - phase: 4
+      title: create-next-task Skill
+    - phase: 5
+      title: Evaluator Improvements
+    - phase: 6
+      title: Evaluator-First Pipeline
+    - phase: 7
+      title: Review Pipeline Updates
+    - phase: 8
+      title: Documentation Restoration
+    - phase: 999
+      title: Final Review and Closure
+  rules:
+    - Avoid deleting or editing tests without understanding their purpose
+    - Do not mark passes without actually running validation
+    - Update status immediately after completing task
+    - When reality pushes back, explore before correcting
+    - Tasks can be restructured if learning reveals better approach
+    - Do NOT modify task artifacts within .claude/specs/praxis-v3.1/tasks/ — this spec uses v3 conventions (bootstrap rule)
+  deviation_tracking:
+    expected_per_10_tasks: 3
+    current_count: 0
+    tasks_with_deviations: []
+
+tasks:
+  - id: pv31-1-1
+    title: "Remove scout step — delete files and strip all references"
+    phase: 1
+    folder: tasks/pv31-1-1/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: []
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [praxis/scout-agent-flow.md, praxis/task-execution-pipeline.md]
+    lessons: [refactors-replace]
+    deviations: []
+
+  - id: pv31-1-2
+    title: "Remove token tracking — strip context_stats and monitoring from all templates, skills, and diagrams"
+    phase: 1
+    folder: tasks/pv31-1-2/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: [pv31-1-1]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [praxis/orchestrator-control-flow.md, praxis/task-execution-pipeline.md, praxis/feedback-loop.md]
+    lessons: [refactors-replace]
+    deviations: []
+
+  - id: pv31-1-3
+    title: "Update standard pipeline YAML and task-folder schema examples"
+    phase: 1
+    folder: tasks/pv31-1-3/
+    default_model: sonnet
+    status: passed
+    complexity: 1hr
+    dependencies: [pv31-1-1]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: pv31-1-review
+    title: "Phase 1 review — Pipeline Cleanup"
+    phase: 1
+    folder: tasks/pv31-1-review/
+    default_model: opus
+    status: passed
+    complexity: 1hr
+    dependencies: [pv31-1-1, pv31-1-2, pv31-1-3]
+    validations: []
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: pv31-2-1
+    title: "Add next_task field and update documentation templates to own all index writes"
+    phase: 2
+    folder: tasks/pv31-2-1/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: [pv31-1-review]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [acceptance-criteria]
+    deviations: []
+
+  - id: pv31-2-2
+    title: "Remove task status writes from work-next and add failure intent passing"
+    phase: 2
+    folder: tasks/pv31-2-2/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: [pv31-2-1]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [praxis/orchestrator-control-flow.md]
+    lessons: [acceptance-criteria]
+    deviations: []
+
+  - id: pv31-2-3
+    title: "Fix work-next phase boundary logic and remove unnecessary operations"
+    phase: 2
+    folder: tasks/pv31-2-3/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: [pv31-2-2]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: [praxis/orchestrator-control-flow.md]
+    lessons: []
+    deviations: []
+
+  - id: pv31-2-review
+    title: "Phase 2 review — Ownership and Work-Next Fixes"
+    phase: 2
+    folder: tasks/pv31-2-review/
+    default_model: opus
+    status: passed
+    complexity: 1hr
+    dependencies: [pv31-2-1, pv31-2-2, pv31-2-3]
+    validations: []
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: pv31-3-1
+    title: "Rewrite composition diagram as pattern catalogue"
+    phase: 3
+    folder: tasks/pv31-3-1/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: [pv31-2-review]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [praxis/template-composition-flow.md]
+    lessons: [conversational-vs-autonomous]
+    deviations: []
+
+  - id: pv31-3-2
+    title: "Restructure create-tasks as the architect — index structure only, no prompt content"
+    phase: 3
+    folder: tasks/pv31-3-2/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: [pv31-3-1]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [praxis/template-composition-flow.md]
+    lessons: [conversational-vs-autonomous]
+    deviations: []
+
+  - id: pv31-3-review
+    title: "Phase 3 review — Template Philosophy Shift"
+    phase: 3
+    folder: tasks/pv31-3-review/
+    default_model: opus
+    status: passed
+    complexity: 1hr
+    dependencies: [pv31-3-1, pv31-3-2]
+    validations: []
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: pv31-4-1
+    title: "Create the task-creation-result handoff template"
+    phase: 4
+    folder: tasks/pv31-4-1/
+    default_model: sonnet
+    status: passed
+    complexity: 1hr
+    dependencies: [pv31-3-review]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [yaml-frontmatter]
+    deviations: []
+
+  - id: pv31-4-2
+    title: "Author the create-next-task skill — core prompt authoring flow"
+    phase: 4
+    folder: tasks/pv31-4-2/
+    default_model: sonnet
+    status: passed
+    complexity: 4hr
+    dependencies: [pv31-4-1]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [yaml-frontmatter, conversational-vs-autonomous]
+    deviations: []
+
+  - id: pv31-4-3
+    title: "Add subagent review and human decision gate to create-next-task"
+    phase: 4
+    folder: tasks/pv31-4-3/
+    default_model: sonnet
+    status: passed
+    complexity: 1hr
+    dependencies: [pv31-4-2]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [conversational-vs-autonomous]
+    deviations: []
+
+  - id: pv31-4-review
+    title: "Phase 4 review — create-next-task Skill"
+    phase: 4
+    folder: tasks/pv31-4-review/
+    default_model: opus
+    status: passed
+    complexity: 1hr
+    dependencies: [pv31-4-1, pv31-4-2, pv31-4-3]
+    validations: []
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: pv31-5-1
+    title: "Change evaluator from fail-early to collect-all errors"
+    phase: 5
+    folder: tasks/pv31-5-1/
+    default_model: sonnet
+    status: passed
+    complexity: 1hr
+    dependencies: [pv31-1-review]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [praxis/task-execution-pipeline.md]
+    lessons: []
+    deviations: []
+
+  - id: pv31-5-2
+    title: "Update evaluator for validations-driven checks and browser testing improvements"
+    phase: 5
+    folder: tasks/pv31-5-2/
+    default_model: sonnet
+    status: passed
+    complexity: 1hr
+    dependencies: [pv31-5-1]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: pv31-5-review
+    title: "Phase 5 review — Evaluator Improvements"
+    phase: 5
+    folder: tasks/pv31-5-review/
+    default_model: opus
+    status: passed
+    complexity: 1hr
+    dependencies: [pv31-5-1, pv31-5-2]
+    validations: []
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: pv31-6-1
+    title: "Create evaluator-first pipeline YAML and update catalogue"
+    phase: 6
+    folder: tasks/pv31-6-1/
+    default_model: sonnet
+    status: passed
+    complexity: 1hr
+    dependencies: [pv31-5-review]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: pv31-6-review
+    title: "Phase 6 review — Evaluator-First Pipeline"
+    phase: 6
+    folder: tasks/pv31-6-review/
+    default_model: opus
+    status: passed
+    complexity: 1hr
+    dependencies: [pv31-6-1]
+    validations: []
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: pv31-7-1
+    title: "Expand human-decision template to three sequential decisions"
+    phase: 7
+    folder: tasks/pv31-7-1/
+    default_model: sonnet
+    status: passed
+    complexity: 1hr
+    dependencies: [pv31-4-review, pv31-6-review]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [praxis/feedback-loop.md]
+    lessons: [review-fix-all-scope]
+    deviations: []
+
+  - id: pv31-7-2
+    title: "Update phase-review template — add task-creation context, prominent lesson/template sections"
+    phase: 7
+    folder: tasks/pv31-7-2/
+    default_model: sonnet
+    status: passed
+    complexity: 1hr
+    dependencies: [pv31-7-1]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: [praxis/feedback-loop.md]
+    lessons: [review-fix-all-scope]
+    deviations: []
+
+  - id: pv31-7-3
+    title: "Update full-spec-review template — same changes as phase-review plus cross-phase patterns"
+    phase: 7
+    folder: tasks/pv31-7-3/
+    default_model: sonnet
+    status: passed
+    complexity: 1hr
+    dependencies: [pv31-7-2]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [review-fix-all-scope]
+    deviations: []
+
+  - id: pv31-7-4
+    title: "Update review-fix to handle three categories of approved changes"
+    phase: 7
+    folder: tasks/pv31-7-4/
+    default_model: sonnet
+    status: passed
+    complexity: 1hr
+    dependencies: [pv31-7-3]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [review-fix-all-scope]
+    deviations: []
+
+  - id: pv31-7-review
+    title: "Phase 7 review — Review Pipeline Updates"
+    phase: 7
+    folder: tasks/pv31-7-review/
+    default_model: opus
+    status: passed
+    complexity: 1hr
+    dependencies: [pv31-7-1, pv31-7-2, pv31-7-3, pv31-7-4]
+    validations: []
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: pv31-8-1
+    title: "Remove .claude/README.md and update getting-started.md"
+    phase: 8
+    folder: tasks/pv31-8-1/
+    default_model: sonnet
+    status: passed
+    complexity: 1hr
+    dependencies: [pv31-7-review]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: pv31-8-2
+    title: "Update skills-reference.md for v3.1"
+    phase: 8
+    folder: tasks/pv31-8-2/
+    default_model: sonnet
+    status: passed
+    complexity: 2hr
+    dependencies: [pv31-8-1]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: pv31-8-3
+    title: "Update troubleshooting.md and create-spec context loading"
+    phase: 8
+    folder: tasks/pv31-8-3/
+    default_model: sonnet
+    status: passed
+    complexity: 1hr
+    dependencies: [pv31-8-1]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: pv31-8-review
+    title: "Phase 8 review — Documentation Restoration"
+    phase: 8
+    folder: tasks/pv31-8-review/
+    default_model: opus
+    status: passed
+    complexity: 1hr
+    dependencies: [pv31-8-1, pv31-8-2, pv31-8-3]
+    validations: []
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: pv31-review-full
+    title: "Full-spec review"
+    phase: 999
+    folder: tasks/pv31-review-full/
+    default_model: opus
+    status: passed
+    complexity: 2hr
+    dependencies: [pv31-1-review, pv31-2-review, pv31-3-review, pv31-4-review, pv31-5-review, pv31-6-review, pv31-7-review, pv31-8-review]
+    validations: []
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: pv31-final
+    title: "Spec completion — remove from active, add to completed"
+    phase: 999
+    folder: tasks/pv31-final/
+    default_model: sonnet
+    status: passed
+    complexity: 15min
+    dependencies: [pv31-review-full]
+    validations: []
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []

@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Evaluator uses markdown-only variant — validations array is empty; deliverable is three small markdown reference files (one per workshop category)."
+    - "Evaluator Phase Po is skipped with codified rationale — deliverable is praxis-style framework content authored AT this project FOR this project's brand framework workflow (eighteenth-consecutive-precedent default-skip per templates/evaluator/prompt-markdown-only.md Phase Po codification)."
+    - "Evaluator Phase S extended with per-file structural sub-checks: H1 category name, exactly two H2 sections (Character / Default ordering), one-paragraph body per H2."
+    - "Evaluator Phase P (Pattern-Parity) compares H1 + H2 + paragraph shape against discovery's identity.md / positioning.md / audience.md / messaging.md category templates."
+    - "Evaluator Phase Q includes a verbatim verification of each category's default-ordering content (the orchestrator's default ordering depends on the literal framework sequence per category)."
+    - "Generator prompt prescribes a predecessor-output runtime read of bcf-1-1 (the brand framework tree must exist before the templates can land at .frameworks/brand/templates/categories/)."

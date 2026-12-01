@@ -1,0 +1,29 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/praxis-route-update.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator uses praxis-route-update.md as a clean fit — the deliverables are a route SKILL.md edit
+       (work-next/SKILL.md) plus two Mermaid diagram edits (task-execution-pipeline.md,
+       orchestrator-control-flow.md). Applies the template's Sections-To-TOUCH / Sections-NOT-To-TOUCH
+       surgical-diff discipline, the Cut-List Discipline for Mermaid Diagrams (per-identifier
+       subgraph-source annotation), Cold-Read Pre-Flight, and Predecessor-Output Runtime-Read."
+    - "Two-static-context-file scaffolding reduced to ONE file (generator/sections-to-touch.md) because
+       the load-bearing anchors that depend on cg-1-1's resolved flag name cannot be pinned at authoring
+       time; the flag name is obtained via a Predecessor-Output runtime-read of cg-1-1's deliverables
+       instead. sections-to-touch.md carries the touch/not-touch scope for work-next/SKILL.md and the
+       diagram node map, which are stable and knowable now."
+    - "Evaluator is prompt-markdown-only.md (validations: []). Structural S / P / Q + a cross-source
+       flag-parity phase across SKILL.md + the two diagrams + cg-1-1's schema/YAML. Phase Po skipped."
+    - "A1 REALITY-TEST CARVE-OUT: cg-1-2 modifies work-next's MAIN-THREAD conversational orchestration
+       branch. Per lesson conversational-skill-validation-discipline (weight 4), behavioural validation of
+       a main-thread conversational SKILL must run main-thread, not inside a subagent evaluator. The
+       subagent evaluator therefore verifies the edits STRUCTURALLY only; reality_test is false. The
+       actual A1 inert-by-default behavioural proof (existing standard pipeline runs unchanged / a flagged
+       step pauses+loops+resumes) is carved to a main-thread gate at the cg-1-review human-decision step,
+       aligned with the spec's own 'After Phase 1' review trigger. Human-approved at task-creation."
+    - "Documentation is deviation.md — cg-1-2 introduces a genuinely new orchestration mode (main-thread
+       pause-loop) that work-next does not implement today; the plan flags flag-name/semantics and the
+       exact execution-branch shape as the likely deviation surface."

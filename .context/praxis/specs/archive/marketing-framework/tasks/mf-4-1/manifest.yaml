@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/skill-implementation.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator model opus per tasks/index.yaml default_model (4hr suggestion-driven orchestrator SKILL; catalogue's four-instance non-phase-gated precedent routes this shape to skill-implementation.md, NOT session-skill.md — phase gates would break the single-response contract)"
+    - "Evaluator Phase Po ACTIVE (project-portable framework deliverable, ships across projects) with neutral instance-id example carve-out (email, linkedin, launch are not portability hits) — established Phase 2/3 convention"
+    - "Phase A enumerable contract: Acceptance Criterion 3's response elements + zero-write + read ceiling + cadence machinery (grace 3/7/14, stub discrimination) + per-instance completeness model (double-hyphen parse)"
+    - "Documentation deviation variant: completeness-model prose is the plan's pre-identified likely deviation site (A1); AVL rows A1/A5 accumulate evidence here, closure deferred to mf-4-review Appendix C ratification"
+    - "Cross-source parity verbatim quotes embedded directly in the generator prompt's parity table rather than a separate static context file (spec's established no-third-describing-surface convention since mf-1-2); init SKILL line refs verified against disk 2026-07-21 with live-file-wins override stated"

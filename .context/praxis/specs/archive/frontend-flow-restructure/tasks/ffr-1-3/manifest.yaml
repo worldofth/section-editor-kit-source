@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Documentation variant is deviation.md: the built-output URL/path shape is emergent from ffr-1-1 and the wrapper turns out to be largely built-model-agnostic, so a near-no-op-with-evidence outcome is legitimate."
+    - "Prompt reframed against reality: design-floor.mjs is URL-driven (flattenVariant takes variantUrl) and design-floor.test.ts uses pre-flattened detector fixtures under scripts/__fixtures__/design-floor/ that are unrelated to playground URLs — so the prompt scopes the change to URL-shape doc reconciliation + a built-page flatten smoke + keeping the spec green, not the heavy fixture surgery the plan's line refs imply."
+    - "Self-contained prompt with an annotated runtime-read list + Predecessor Output section (ffr-1-1 handoff); context[] empty."
+    - "Validations widened from the plan's [test] to [type-check, lint, test] (test-failures-never-out-of-scope, weight 5)."

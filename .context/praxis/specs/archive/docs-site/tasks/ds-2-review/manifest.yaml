@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md for Phase 2 (IA + navigation shell): the three-section spine (Section 1 Code Findings / Section 2 Lesson Recommendations / Section 3 Template Catalogue Recommendations) is preserved verbatim; Phase-2-specific focus areas (every sidebar entry resolves with no silent 404s; dev/editor fork visible; a stub exists for every spine leaf; ds-2-1 path convention is coherent for the content phases that inherit it; the ds-2-2 Premium marker is a product-tier label ONLY with no tier-mechanics exposition; underscore-routing guardrail on ds-2-1; sidebar + component APIs verified against the resolved Starlight 0.42 live docs) are layered as Section 1 subsections/findings, not spine peers. No phase-specific appendix required."
+    - "human-decision and review-fix adapt the canonical templates with minimal change; the three-gate structure is intact and the human-decision step owns scoping (review-fix honours the recorded decisions, does not re-ask)."
+    - "documentation uses documentation/review.md (review-pipeline documentation variant); it is the single writer of the review task's status and progress session, and advances current_phase to 2 + sets next_task (ds-3-1 after a clean Phase 2 review)."

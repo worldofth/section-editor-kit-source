@@ -1,0 +1,58 @@
+framework-id: repurposing-engine
+framework-category: content-system
+coverage-lenses:
+  - anchor-selection
+  - derivative-mapping
+  - adaptation-discipline
+  - per-derivative-costing
+  - channel-fit-per-derivative
+
+questions:
+  - id: right-anchor-this-cycle
+    weight: 3
+    lens: anchor-selection
+    status: active
+    summary: "Names what makes a specific piece the right anchor for this cycle's repurposing rather than just the most recent one"
+    file: right-anchor-this-cycle.md
+
+  - id: derivative-set-from-anchor
+    weight: 3
+    lens: derivative-mapping
+    status: active
+    summary: "Maps the realistic derivative set this anchor can produce and the channels each one is destined for"
+    file: derivative-set-from-anchor.md
+
+  - id: unmapped-channel-gap
+    weight: 3
+    lens: derivative-mapping
+    status: active
+    summary: "Surfaces which planned channel has no derivative mapped to it from this anchor"
+    file: unmapped-channel-gap.md
+
+  - id: what-changes-per-channel
+    weight: 3
+    lens: adaptation-discipline
+    status: active
+    summary: "Names specifically what changes about a piece when it moves to its destination channel"
+    file: what-changes-per-channel.md
+
+  - id: strip-to-the-difference
+    weight: 3
+    lens: adaptation-discipline
+    status: active
+    summary: "Tests genuineness of adaptation by asking whether enough would remain if only the changed words stayed"
+    file: strip-to-the-difference.md
+
+  - id: true-cost-per-derivative
+    weight: 3
+    lens: per-derivative-costing
+    status: active
+    summary: "Names the actual time a genuinely-adapted derivative takes, checked against the plan's assumed pace"
+    file: true-cost-per-derivative.md
+
+  - id: derivative-shape-fits-destination
+    weight: 3
+    lens: channel-fit-per-derivative
+    status: active
+    summary: "Checks whether a derivative's length and format actually fit its destination channel"
+    file: derivative-shape-fits-destination.md

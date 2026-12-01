@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Evaluator uses the markdown-only variant rather than the standard evaluator: the deliverable is two YAML index edits with validations [], so Phase 1 Mechanical Checks is dropped and Structural Verification / Pattern-Parity / Qualitative Review are first-class (mirrors the sba-final precedent)"
+    - "Evaluator Phase S carries the survivor check (marketing-framework must survive exactly once in active.yaml) and the in-place-path check (spec folder NOT moved to archive/); Phase P pattern-parity compares against the sek-brand-application entry (most recent completed); Phase Po documented-skip (praxis-framework content, exempt from the portability grep); Phase Q faithfulness explicitly fails a summary omitting the two Deferred Follow-ups"
+    - "Generator summary contract requires the two Deferred Follow-ups (open __global_wrapper__ editor-unmount crash; accepted A8 fragments-empty degradation) in the completed.yaml retrospective so they survive into the cross-spec durable record — the lpl analogue of sba-final's Phase-5 rejection requirement"
+    - "completed: date resolved at execution time, not hardcoded at authoring (sba-final precedent)"
+    - "Documentation adapts standard.md as the terminal task: next_task null, AVL walk confirms nine terminal rows with no edit in scope"

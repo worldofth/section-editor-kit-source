@@ -1,0 +1,300 @@
+---
+// Wireframe variant-b for starterkit/showcase — "Magazine, varied widths".
+// Layout direction: break the 12-block monotony with width and column
+// variation. Hero splits text/image left-right; feature/team/pricing become
+// 3-up card grids; testimonial, FAQ, and find-us pair into two-column layouts;
+// showreel goes full-bleed. A wider outer container (max-w-6xl) with internal
+// width shifts, so density reads as rhythm rather than a single stacked column.
+// GRAYSCALE LAYOUT ONLY: plain gray utilities, no --sek-* colour family in a
+// compositional role, single-weight adjacent-step type, smallest radius, flat
+// (no shadow), no motion. Structure only, no visual style. Static subset:
+// plain class="...", no className/class:list/{expr}/client:*.
+import '../../../../../../playground.css'
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>showcase — wireframe variant-b (magazine, varied widths)</title>
+  </head>
+  <body class="bg-gray-50 text-gray-900">
+
+    <!-- 1. HERO (block 1): split text-left / image-right. text/wysiwyg/image/link/icon/block-padding/hidden(anchor) -->
+    <section id="hero" class="bg-white border-b border-gray-300">
+      <div class="mx-auto grid max-w-6xl items-center gap-10 px-6 py-20 md:grid-cols-2">
+        <div>
+          <p class="text-xs uppercase tracking-wide text-gray-500">Web studio</p>
+          <h1 class="mt-4 text-3xl font-semibold">We build WordPress sites that outlast their launch.</h1>
+          <p class="mt-4 text-base text-gray-600">Fieldwork is a small Roots and Sage studio. We design, build, and hand over sites the people who run them can actually keep using.</p>
+          <a href="#" class="mt-6 inline-block rounded-sm bg-gray-900 px-6 py-3 text-base text-white">See our work</a>
+        </div>
+        <div class="h-72 w-full border border-gray-300 bg-gray-200 text-xs text-gray-500 flex items-center justify-center rounded-sm">[ backdrop image ]</div>
+      </div>
+    </section>
+
+    <!-- 2. FEATURE HIGHLIGHTS (block 2): 3-up card grid. repeater -> icon + text + textarea -->
+    <section class="bg-gray-100 border-b border-gray-300">
+      <div class="mx-auto max-w-6xl px-6 py-16">
+        <h2 class="text-lg font-semibold">What we do</h2>
+        <div class="mt-6 grid gap-4 md:grid-cols-3">
+          <div class="border border-gray-300 rounded-sm bg-white p-5">
+            <div class="mb-3 h-8 w-8 border border-gray-300 bg-gray-200 text-xs text-gray-500 flex items-center justify-center rounded-sm">ic</div>
+            <p class="text-base font-semibold">Design</p>
+            <p class="mt-1 text-sm text-gray-600">Interface and brand work grounded in how the site will actually be run.</p>
+          </div>
+          <div class="border border-gray-300 rounded-sm bg-white p-5">
+            <div class="mb-3 h-8 w-8 border border-gray-300 bg-gray-200 text-xs text-gray-500 flex items-center justify-center rounded-sm">ic</div>
+            <p class="text-base font-semibold">Build</p>
+            <p class="mt-1 text-sm text-gray-600">Roots and Sage front ends, version-controlled and reviewable.</p>
+          </div>
+          <div class="border border-gray-300 rounded-sm bg-white p-5">
+            <div class="mb-3 h-8 w-8 border border-gray-300 bg-gray-200 text-xs text-gray-500 flex items-center justify-center rounded-sm">ic</div>
+            <p class="text-base font-semibold">Care</p>
+            <p class="mt-1 text-sm text-gray-600">Handover and support that keep the site legible after we leave.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEDIA / SHOWREEL (block 3): full-bleed reel + gallery strip. gallery + oembed + file + image -->
+    <section class="bg-gray-800 text-gray-100 border-b border-gray-300">
+      <div class="mx-auto max-w-6xl px-6 py-16">
+        <div class="grid gap-4 lg:grid-cols-3">
+          <div class="lg:col-span-2 h-80 border border-gray-600 bg-gray-700 text-xs text-gray-400 flex items-center justify-center rounded-sm">[ embedded studio reel — oembed video, 90s ]</div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="border border-gray-600 bg-gray-700 text-xs text-gray-400 flex items-center justify-center rounded-sm min-h-24">Ridgeline</div>
+            <div class="border border-gray-600 bg-gray-700 text-xs text-gray-400 flex items-center justify-center rounded-sm min-h-24">Atlas</div>
+            <div class="border border-gray-600 bg-gray-700 text-xs text-gray-400 flex items-center justify-center rounded-sm min-h-24">Bench</div>
+            <div class="border border-gray-600 bg-gray-700 text-xs text-gray-400 flex items-center justify-center rounded-sm min-h-24">+3 more</div>
+          </div>
+        </div>
+        <a href="#" class="mt-6 inline-block rounded-sm border border-gray-500 px-5 py-2 text-sm text-gray-100">Download our capabilities deck (PDF)</a>
+      </div>
+    </section>
+
+    <!-- 4. TESTIMONIAL (block 4): two-column, portrait left / quote right. wysiwyg + text + image + range(single) -->
+    <section class="bg-white border-b border-gray-300">
+      <div class="mx-auto grid max-w-4xl items-center gap-8 px-6 py-16 sm:grid-cols-[auto_1fr]">
+        <div class="h-28 w-28 border border-gray-300 bg-gray-200 text-xs text-gray-500 flex items-center justify-center rounded-sm">[ portrait ]</div>
+        <div>
+          <p class="text-xl text-gray-900">&ldquo;They handed over a site our editor understood on day one. Nothing got lost.&rdquo;</p>
+          <p class="mt-3 text-sm text-gray-600">Priya Nandakumar, Ridgeline Coffee</p>
+          <p class="mt-2 text-sm text-gray-500">&#9632;&#9632;&#9632;&#9632;&#9632; 5 / 5</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. TEAM / PEOPLE (block 5): 3-up card grid. children -> image + text + email + url + select -->
+    <section class="bg-gray-100 border-b border-gray-300">
+      <div class="mx-auto max-w-6xl px-6 py-16">
+        <h2 class="text-lg font-semibold">The people</h2>
+        <div class="mt-6 grid gap-4 md:grid-cols-3">
+          <div class="border border-gray-300 rounded-sm bg-white p-5">
+            <div class="h-28 w-full border border-gray-300 bg-gray-200 text-xs text-gray-500 flex items-center justify-center rounded-sm">headshot</div>
+            <div class="mt-3 flex items-center justify-between">
+              <p class="text-base font-semibold">Sam Ellery</p>
+              <span class="border border-gray-300 rounded-sm px-2 py-0.5 text-xs text-gray-600">Design</span>
+            </div>
+            <p class="text-sm text-gray-600">Design lead</p>
+            <p class="mt-2 text-sm text-gray-500"><a href="#" class="underline">sam@fieldwork.studio</a></p>
+            <p class="text-sm text-gray-500"><a href="#" class="underline">/team/sam</a></p>
+          </div>
+          <div class="border border-gray-300 rounded-sm bg-white p-5">
+            <div class="h-28 w-full border border-gray-300 bg-gray-200 text-xs text-gray-500 flex items-center justify-center rounded-sm">headshot</div>
+            <div class="mt-3 flex items-center justify-between">
+              <p class="text-base font-semibold">Marco Reyes</p>
+              <span class="border border-gray-300 rounded-sm px-2 py-0.5 text-xs text-gray-600">Engineering</span>
+            </div>
+            <p class="text-sm text-gray-600">Engineering</p>
+            <p class="mt-2 text-sm text-gray-500"><a href="#" class="underline">marco@fieldwork.studio</a></p>
+            <p class="text-sm text-gray-500"><a href="#" class="underline">/team/marco</a></p>
+          </div>
+          <div class="border border-gray-300 rounded-sm bg-white p-5">
+            <div class="h-28 w-full border border-gray-300 bg-gray-200 text-xs text-gray-500 flex items-center justify-center rounded-sm">headshot</div>
+            <div class="mt-3 flex items-center justify-between">
+              <p class="text-base font-semibold">Jen Okafor</p>
+              <span class="border border-gray-300 rounded-sm px-2 py-0.5 text-xs text-gray-600">Care</span>
+            </div>
+            <p class="text-sm text-gray-600">Support</p>
+            <p class="mt-2 text-sm text-gray-500"><a href="#" class="underline">jen@fieldwork.studio</a></p>
+            <p class="text-sm text-gray-500"><a href="#" class="underline">/team/jen</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PRICING PLANS (block 6): 3-up plan columns. number + button-group + switch + checkbox + color + link -->
+    <section class="bg-white border-b border-gray-300">
+      <div class="mx-auto max-w-6xl px-6 py-16">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-semibold">What it costs</h2>
+          <div class="inline-flex overflow-hidden rounded-sm border border-gray-300 text-xs">
+            <span class="bg-gray-900 px-3 py-1 text-white">Per project</span>
+            <span class="px-3 py-1 text-gray-600">Monthly retainer</span>
+          </div>
+        </div>
+        <div class="mt-6 grid gap-4 md:grid-cols-3">
+          <div class="flex flex-col border border-gray-300 rounded-sm p-5">
+            <p class="text-base font-semibold">Starter</p>
+            <p class="mt-2 text-2xl font-semibold">&pound;2,400</p>
+            <ul class="mt-4 flex-1 space-y-1 text-sm text-gray-600">
+              <li>&#10003; Discovery</li>
+              <li>&#10003; Design</li>
+              <li>&#10003; Build</li>
+            </ul>
+            <a href="#" class="mt-4 inline-block rounded-sm border border-gray-400 px-5 py-2 text-center text-sm text-gray-900">Choose Starter</a>
+          </div>
+          <div class="flex flex-col border-2 border-gray-500 rounded-sm p-5">
+            <div class="flex items-center gap-2">
+              <p class="text-base font-semibold">Studio</p>
+              <span class="border border-gray-400 rounded-sm px-2 py-0.5 text-xs text-gray-700">Most popular</span>
+            </div>
+            <p class="mt-2 text-2xl font-semibold">&pound;6,000</p>
+            <ul class="mt-4 flex-1 space-y-1 text-sm text-gray-600">
+              <li>&#10003; Discovery</li>
+              <li>&#10003; Design</li>
+              <li>&#10003; Build</li>
+              <li>&#10003; 3-month care</li>
+            </ul>
+            <a href="#" class="mt-4 inline-block rounded-sm bg-gray-900 px-5 py-2 text-center text-sm text-white">Choose Studio</a>
+          </div>
+          <div class="flex flex-col border border-gray-300 rounded-sm p-5">
+            <p class="text-base font-semibold">Partner</p>
+            <p class="mt-2 text-2xl font-semibold">Custom</p>
+            <ul class="mt-4 flex-1 space-y-1 text-sm text-gray-600">
+              <li>&#10003; Everything in Studio</li>
+              <li>&#10003; Ongoing retainer</li>
+            </ul>
+            <a href="#" class="mt-4 inline-block rounded-sm border border-gray-400 px-5 py-2 text-center text-sm text-gray-900">Talk to us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 + 8 pair: JOB LISTING (block 7) beside EVENT (block 8) — two structurally-different blocks share a rhythm row -->
+    <section class="bg-gray-100 border-b border-gray-300">
+      <div class="mx-auto grid max-w-6xl gap-4 px-6 py-16 md:grid-cols-2">
+        <!-- 7. JOB LISTING: range(dual) salary + radio contract + select(multiple) skills -->
+        <div class="border border-gray-300 rounded-sm bg-white p-5">
+          <h2 class="text-lg font-semibold">We're hiring</h2>
+          <p class="mt-3 text-base font-semibold">Front-end developer (Roots/Sage)</p>
+          <div class="mt-3 space-y-3 text-sm text-gray-600">
+            <div>
+              <p class="text-xs uppercase tracking-wide text-gray-500">Salary band</p>
+              <div class="mt-1 flex items-center gap-2">
+                <span>&pound;40k</span>
+                <span class="h-1.5 flex-1 rounded-sm bg-gray-300"><span class="ml-4 mr-6 block h-1.5 rounded-sm bg-gray-500"></span></span>
+                <span>&pound;55k</span>
+              </div>
+            </div>
+            <p><span class="text-gray-500">Contract:</span> &#9679; Full-time &nbsp; &#9711; Part-time</p>
+            <p class="flex flex-wrap gap-1"><span class="text-gray-500">Skills:</span>
+              <span class="border border-gray-300 rounded-sm px-2 py-0.5">Sage</span>
+              <span class="border border-gray-300 rounded-sm px-2 py-0.5">Blade</span>
+              <span class="border border-gray-300 rounded-sm px-2 py-0.5">TypeScript</span>
+              <span class="border border-gray-300 rounded-sm px-2 py-0.5">WordPress</span>
+            </p>
+          </div>
+          <a href="#" class="mt-4 inline-block rounded-sm bg-gray-900 px-5 py-2 text-sm text-white">Apply for this role</a>
+        </div>
+        <!-- 8. EVENT / SCHEDULE: calendar + time + datetime + date-range -->
+        <div class="border border-gray-300 rounded-sm bg-white p-5">
+          <h2 class="text-lg font-semibold">What's on</h2>
+          <div class="mt-3 flex gap-4">
+            <div class="flex h-20 w-20 shrink-0 flex-col items-center justify-center border border-gray-300 bg-gray-100 rounded-sm">
+              <span class="text-xs text-gray-500">SEP</span>
+              <span class="text-2xl font-semibold">12</span>
+            </div>
+            <div>
+              <p class="text-base font-semibold">Studio open house</p>
+              <p class="mt-1 text-sm text-gray-600">Doors 6:00pm &middot; Starts 6:30pm</p>
+              <p class="text-sm text-gray-600">Runs 12&ndash;13 September 2026</p>
+            </div>
+          </div>
+          <a href="#" class="mt-4 inline-block rounded-sm border border-gray-400 px-5 py-2 text-sm text-gray-900">Add to calendar</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. TABBED DETAILS / FAQ (block 9): left tab rail / right panel. tabs -> text + wysiwyg -->
+    <section class="bg-white border-b border-gray-300">
+      <div class="mx-auto grid max-w-4xl gap-6 px-6 py-16 sm:grid-cols-[12rem_1fr]">
+        <div class="space-y-1 text-sm">
+          <p class="border-l-2 border-gray-800 bg-gray-100 px-3 py-2 font-semibold">Process</p>
+          <p class="px-3 py-2 text-gray-500">Tech</p>
+          <p class="px-3 py-2 text-gray-500">Handover</p>
+        </div>
+        <div class="border border-gray-300 rounded-sm p-5">
+          <p class="text-base font-semibold">Process</p>
+          <p class="mt-2 text-sm text-gray-600">How an engagement runs, from discovery to handover.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. RELATED ARTICLES (block 10): 3-up teaser cards + tags/author/menu. post-object + taxonomy + user + menu -->
+    <section class="bg-gray-100 border-b border-gray-300">
+      <div class="mx-auto max-w-6xl px-6 py-16">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-semibold">More reading</h2>
+          <a href="#" class="text-sm text-gray-500 underline">More reading &rarr;</a>
+        </div>
+        <div class="mt-6 grid gap-4 md:grid-cols-3">
+          <div class="border border-gray-300 rounded-sm bg-white p-4">
+            <div class="mb-3 h-28 w-full border border-gray-300 bg-gray-200 text-xs text-gray-500 flex items-center justify-center rounded-sm">image</div>
+            <p class="text-base font-semibold">Why we split concerns by section</p>
+            <p class="mt-2 text-xs text-gray-500">By Sam Ellery</p>
+          </div>
+          <div class="border border-gray-300 rounded-sm bg-white p-4">
+            <div class="mb-3 h-28 w-full border border-gray-300 bg-gray-200 text-xs text-gray-500 flex items-center justify-center rounded-sm">image</div>
+            <p class="text-base font-semibold">Config that lives in git</p>
+            <p class="mt-2 text-xs text-gray-500">By Sam Ellery</p>
+          </div>
+          <div class="border border-gray-300 rounded-sm bg-white p-4">
+            <div class="mb-3 h-28 w-full border border-gray-300 bg-gray-200 text-xs text-gray-500 flex items-center justify-center rounded-sm">image</div>
+            <p class="text-base font-semibold">Nothing gets lost on handover</p>
+            <p class="mt-2 text-xs text-gray-500">By Sam Ellery</p>
+          </div>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-2 text-xs text-gray-500">
+          <span class="border border-gray-300 rounded-sm px-2 py-0.5">Architecture</span>
+          <span class="border border-gray-300 rounded-sm px-2 py-0.5">Roots</span>
+          <span class="border border-gray-300 rounded-sm px-2 py-0.5">Handover</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. FIND US (block 11): two-column address / map. location/address + map + email + text(phone) -->
+    <section class="bg-white border-b border-gray-300">
+      <div class="mx-auto grid max-w-6xl gap-4 px-6 py-16 md:grid-cols-2">
+        <div class="border border-gray-300 rounded-sm p-5 text-sm text-gray-600">
+          <h2 class="text-lg font-semibold text-gray-900">Find us</h2>
+          <p class="mt-3 text-base font-semibold text-gray-900">Fieldwork</p>
+          <p class="mt-1">Unit 4, Bench Works<br />Bristol BS1</p>
+          <p class="mt-2"><a href="#" class="underline">hello@fieldwork.studio</a></p>
+          <p>+44 117 000 0000</p>
+        </div>
+        <div class="min-h-56 border border-gray-300 bg-gray-200 text-xs text-gray-500 flex items-center justify-center rounded-sm">[ map pin ]</div>
+      </div>
+    </section>
+
+    <!-- 12. REUSABLE CALLOUT (block 12): full-bleed closing CTA + newsletter. global-section + sections + shortcode + link -->
+    <section class="bg-gray-800 text-gray-100">
+      <div class="mx-auto grid max-w-5xl items-center gap-8 px-6 py-20 md:grid-cols-2">
+        <div>
+          <h2 class="text-2xl font-semibold">Start a project with us.</h2>
+          <p class="mt-3 text-base text-gray-300">Tell us what you are building and we will come back with a plan.</p>
+          <a href="#" class="mt-6 inline-block rounded-sm bg-white px-6 py-3 text-base text-gray-900">Start a project</a>
+        </div>
+        <div class="border border-gray-600 rounded-sm p-5">
+          <p class="text-sm text-gray-300">Get occasional notes on building sites that last.</p>
+          <div class="mt-3 flex gap-2">
+            <span class="flex-1 rounded-sm border border-gray-600 bg-gray-700 px-3 py-2 text-left text-sm text-gray-400">you@example.com</span>
+            <span class="rounded-sm border border-gray-500 px-4 py-2 text-sm">Sign up</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </body>
+</html>

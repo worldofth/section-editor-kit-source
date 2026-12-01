@@ -1,0 +1,23 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md for a single-phase (Phase 1, Enablement) review. The
+       three-section spine (Section 1 Code Findings / Section 2 Lesson Recommendations / Section 3
+       Template Catalogue Recommendations) is preserved verbatim. Phase-specific concerns are layered as
+       a '## Phase 1-Specific Analyses' appendix AFTER Section 3: (A) A1 Inert-Default Reality-Test — the
+       main-thread behavioural gate carved out of cg-1-2's subagent pipeline; (B) Cross-Source Flag Parity
+       Audit — the step-type flag byte-identical across the five Phase-1 surfaces."
+    - "review/human-decision.md adapts human-decision.md; the three decision gates are intact, plus a
+       Phase-1 sidebar (modelled on the template's Closure-Phase live-regression sidebar) requiring the
+       human to run/confirm the A1 inert-default reality-test as part of Decision 1 before APPROVE."
+    - "review/review-fix.md adapts review-fix.md (minimal — the template is already generic)."
+    - "documentation/prompt.md adapts documentation/review.md (the review-pipeline context contract:
+       review_handoff, human_decision_handoff, review_fix_handoff, task_status_intent)."
+    - "A1 reality-test ownership: this review task is the designated main-thread runner of the inert-by-
+       default behavioural proof that cg-1-2's subagent pipeline could not run (per lesson
+       conversational-skill-validation-discipline and the spec's 'After Phase 1' review trigger)."

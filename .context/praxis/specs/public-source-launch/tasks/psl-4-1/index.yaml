@@ -1,0 +1,37 @@
+task_id: psl-4-1
+title: "Export manifest and script: fail-closed classification over git ls-files (monorepo + nested sites), index-only staging outside the repo, D12 derived-file transforms, dangling-link report"
+phase: 4
+
+pipeline:
+  - step: generator
+    optional: false
+    model: opus   # task default_model opus: 8hr, privacy-sensitive classification of ~21,000 paths
+    prompt: generator/prompt.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    optional: false
+    model: sonnet
+    prompt: evaluator/prompt.md
+    context: []
+    dynamic:
+      handoffs: from:generator
+    handoff: handoffs/evaluator-result.md
+
+  - step: documentation
+    optional: false
+    model: sonnet   # register work: closes [psl-1-6 → psl-4-1], emits notes to psl-4-2 and psl-4-3, records a pre-approved deviation
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

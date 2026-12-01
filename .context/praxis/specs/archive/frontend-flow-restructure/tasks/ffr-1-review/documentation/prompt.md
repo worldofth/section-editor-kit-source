@@ -1,0 +1,17 @@
+# Documentation — ffr-1-review (review-pipeline variant)
+
+You are the documentation step for the Phase 1 review task. The review step produced a report, the human-decision step recorded the human's decisions, and (if REQUEST_CHANGES was chosen) the review-fix step applied remediation. Record the outcome, update the review task's status and the top-level index, and craft a commit message. You do not modify source, run tests, revisit findings, or run state-changing git (the orchestrator commits).
+
+Follow `.context/praxis/templates/documentation/review.md` in full. Read the prior handoffs (`handoffs/review-result.md`, `handoffs/human-decision-result.md`, and `handoffs/review-fix-result.md` if it ran) and write a review session that captures the concrete decisions and outcomes.
+
+Phase-1-specific notes:
+
+- **Record the go/no-go outcome prominently.** The review's Appendix A carried an Astro Playground GO / NO-GO verdict and the human's Decision 1 resolved it (APPROVE=GO / REQUEST_CHANGES / BLOCK=NO-GO). State it plainly in the session Summary, since it gates whether Phase 2 begins.
+- **`task_status_intent`**: APPROVE → `status: passed`; REQUEST_CHANGES after successful review-fix → `status: passed`; REQUEST_CHANGES with unresolved findings → `status: failed`; BLOCK → `status: failed`. Honour the orchestrator's passed intent over the raw verdict.
+- **Durable trajectory record.** This spec reopens two closed governing specs and its Phase 1 is a go/no-go gate; per `spec-trajectory-decisions-in-spec-durable-records`, if the human's decision is a NO-GO (or a consequential GO-with-conditions), ensure the decision is written into a spec-level durable record (the review session plus, where the review-fix or a follow-up edits `spec.md`, the Assumption Validation Log / a phases-table note) — not left only in this handoff. Note in your handoff where the trajectory decision is durably recorded.
+- **A1 closure.** Confirm the review's disposition of Assumption Validation Log row A1 landed in `spec.md` (the review or review-fix should have closed A1 to Confirmed/Challenged/Refined based on the aggregate Phase 1 evidence). If A1 still reads `Pending` after a GO verdict, flag it — the go/no-go GO is exactly the evidence that closes A1. Run `git diff -- spec.md` if you edit it.
+- **Open coordination notes.** Confirm the `COORDINATION-NOTE (open)` for `.frameworks/frontend/routes/init/SKILL.md` remains correctly carried forward to Phase 7 (re-carried, not silently dropped, and not falsely closed — Phase 7/ffr-7-1 owns it).
+- **current_phase / next_task**: on a passing review, advance `current_phase` to reflect Phase 1 completion and recompute `next_task` (the first pending task whose dependencies are satisfied — ffr-2-1, which depends on ffr-1-review). On a BLOCK, set status failed and leave routing per the priority order.
+- **Commit message**: `[ffr-1-review]: chore - Mark Phase 1 review <passed|failed>, record session-NNN`. Use your actual model name in the `Co-Authored-By` line (the review documentation template fills this in, unlike the implementation-task templates).
+
+Write the process reflection to `handoffs/process-reflection-documentation.md` and return the documentation-result handoff per `.context/praxis/templates/handoff/documentation-result.md`, including whether a re-review is recommended (usually yes for REQUEST_CHANGES with non-trivial remediation).

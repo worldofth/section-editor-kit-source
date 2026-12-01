@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Adapted phase-review.md to prioritise Phase 6's cross-cutting evolution-loop risks: cross-source schema parity of disc-6-1 against discovery-identity Element 4 + init File 2/3; cross-source schema parity of disc-6-2 against init Files 6/7/8; human-approval gate placement in both skills (Phase 2 → Phase 3 for retrospective; Phase 2 → Phase 3 per operation for review-questions); write-scope discipline (shared-corpus-only for review-questions — no subject; three-path-scope for retrospective); tension-holding prose discipline in retrospective's synthesis format; history-field mandate across all mutations with provenance markers distinguishing the two skills' mutations; three-phase vs three-operation structural distinction."
+    - "Adapted human-decision.md with Phase 6-specific decision-gate wording. Three decision points (code findings, lessons, template catalogue). cross-source-schema-parity is at weight 3 and a candidate for weight 4 promotion if Phase 6 cleanly consumed the aligned schema without re-derivation — explicitly flagged in Decision 2."
+    - "Adapted review-fix.md with Phase 6 remediation patterns: schema-drift fixes realign to canonical sources (init Files 2/3 for retrospective; init Files 6/7/8 for review-questions); write-scope fixes tighten paths (remove any subjects/ write targets from review-questions); tension-holding fixes replace resolution-prose with holding-prose in retrospective's Element 3; gate-placement fixes move gates to precede mutation phases."
+    - "Adapted documentation/review.md for the Phase 6 review documentation step. This is the phase-boundary review — the documentation step advances current_phase to 7 and next_task to disc-7-1 on APPROVE."

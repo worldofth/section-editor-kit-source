@@ -1,0 +1,20 @@
+# Documentation: dvr-final (spec completion)
+
+You are the documentation step for task `dvr-final` ("Spec completion — remove from active, add to completed"). Follow the standard documentation template at `.context/praxis/templates/documentation/standard.md` for the full procedure and field semantics; this prompt records the task-specific facts.
+
+The standard variant (not deviation) is used because the deliverable is a well-specified mechanical three-file edit (two YAML index edits plus the planned `in-plugin-docs/spec.md` reference rename) with no design latitude; no deviation is anticipated. The in-plugin-docs rename is a planned Edit 3, NOT a deviation — the generator prompt is explicit on that. If the generator nonetheless reports a genuine deviation (e.g. an active.yaml block that had drifted from the expected shape), record it per the template.
+
+Spec path: `.context/praxis/specs/docs-voice-remediation`. Task id: `dvr-final`. Phase: 999. Complexity: 15min.
+
+Apply the template's steps with these task-specific notes:
+
+- **Deliverable is git-tracked.** All three edited files (`active.yaml`, `completed.yaml`, and `in-plugin-docs/spec.md` — the Edit 3 cross-spec reference rename that discharges Acceptance Criterion 6) live under `.context/praxis/specs/`, inside the repo — the Not-Git-Tracked Addendum does NOT apply. Ground the session with `git status` and `git diff --stat`; expect exactly those three files.
+- **Validations are empty.** There is no type-check/lint/test/build. The evaluator's PASS/FAIL and per-phase evidence (Phase S structural + em-dash-free summary, Phase C reference resolution, Phase Q accuracy/containment) are the validation record — summarise them in the session prose.
+- **Assumption Validation Log (Step 3a) — the spec HAS one.** Do not skip on an unverified absence claim: `rg -n 'Assumption Validation Log' .context/praxis/specs/docs-voice-remediation/spec.md` first. This close-out task closes no A-row (A1–A5 were all closed across Phases 2–4 and confirmed at the full-spec review). Record the explicit "no row closes this task; A1–A5 already Confirmed" disposition per the template, and run the mandatory `git diff -- spec.md` verification only if you narrate any row change (you should narrate none).
+- **Lessons.** The task's `lessons` array is empty. Omit the `### Lessons Applied` section unless the generator cited a load-bearing universal it applied; if so, record it briefly.
+- **Coordination notes (Step 3d).** None expected. If the generator deferred any out-of-scope drift, emit a literal `COORDINATION-NOTE (open):` token per the template and self-grep the session to confirm the count. Otherwise skip.
+- **Diagrams.** The task's `diagrams` array is empty — skip diagram evaluation.
+- **Commit type.** Use `chore` (spec-tracking index bookkeeping + a cross-spec reference rename under `.context/`, no product code or tests). First line under 72 chars. Leave the `Co-Authored-By` line as the literal placeholder `{orchestrator will substitute}`. A suggested first line: `[dvr-final]: chore - Close docs-voice-remediation, record session-NNN`. Note in the body that the commit also renames the in-plugin-docs `docs-voice-rewrite` reference to `docs-voice-remediation` (Acceptance Criterion 6).
+- **Task status and next_task (Step 3).** Set `dvr-final` status=passed. `current_phase` stays 999 (unchanged). Recompute `next_task`: `dvr-final` is the last task in the spec and every other task is `passed`, so `next_task` becomes `null`. This is the final ledger entry for the spec — note phase-999 (and whole-spec) completion in your output.
+
+Own the task-status writes in `tasks/index.yaml` and register the progress session in `progress/index.yaml` (write the `.md` first, then edit the index) per the template. You do not run git commands and you do not commit — return the commit message in your handoff. Write a process reflection to `handoffs/process-reflection-documentation.md`. Return the documentation-result handoff per `.context/praxis/templates/handoff/documentation-result.md`.

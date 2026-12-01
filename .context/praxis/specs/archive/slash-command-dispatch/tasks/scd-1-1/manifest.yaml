@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/skill-implementation.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Evaluator uses markdown-only variant (prompt-markdown-only.md) because validations array is empty and the deliverable is markdown."
+    - "Phase Po skipped with documented rationale: the dispatch skill is project-bound by design (it names the praxis framework's route directory by path)."
+    - "Generator prompt embeds the spec's A1-mitigation directive verbatim: skill body must instruct Claude not to preload, not to summarise, and not to insert clarifying questions between dispatch and route execution."
+    - "Working-directory placeholder substituted with literal /data/projects/wp-component-editor/."
+    - "Added generator/context-references.md as the runtime-reads list for the generator step."

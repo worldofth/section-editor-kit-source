@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md for a single-task phase (lpl-1-1); the three-section spine and pre-spine headers are preserved verbatim, with Phase 1-specific focus (flag-flip completeness/minimality, free-bundle un-tree-shaking verification, test-inversion quality incl. the resetModules/dynamic-import rider-test mechanics, browser-smoke evidence audit, premature-AVL-edit check) layered as Section 1 subsections / a Phase 1-Specific Analyses appendix after Section 3 — not as top-level peers of the spine."
+    - "Phase 1 has no spec Review Trigger and validates no AVL rows (A1–A9 all land in Phases 2–4); the review prompt therefore inverts the usual AVL check — it flags any PREMATURE advancement of an AVL row as a finding rather than flagging an unadvanced row."
+    - "review/human-decision.md keeps the three decision gates intact and surfaces the appendix verdicts (bundle-shape sanity, rider-test mechanics) inline at Decision 1 so the human decides with full context; it also names the Phase 2 seam (lpl-2-1 builds on the enabled surface) as the forward-looking consideration."
+    - "review/review-fix.md adapts review-fix.md with the human-decision-handoff-first scoping directive (the human-decision step owns scoping in this pipeline; review-fix honours recorded verdicts rather than re-asking), defaulting to the inline path given Phase 1's three-file scope; lists the likely Phase 1 fix shapes."
+    - "documentation/prompt.md adapts documentation/review.md; the AVL audit step is an explicit expected no-op for all nine rows, with premature edits treated as the anomaly to surface."

@@ -1,0 +1,58 @@
+framework-id: reporting-rhythm
+framework-category: measurement
+coverage-lenses:
+  - cadence-selection
+  - review-content-shape
+  - abandonment-risk-check
+  - recovery-framing
+  - decision-closure
+
+questions:
+  - id: review-dates-you-can-protect
+    weight: 3
+    lens: cadence-selection
+    status: active
+    summary: "Settles the monthly and quarterly review dates and checks whether they land on days that can actually be protected"
+    file: review-dates-you-can-protect.md
+
+  - id: what-a-review-must-answer
+    weight: 3
+    lens: review-content-shape
+    status: active
+    summary: "Names what a review needs to answer to be worth having done, separating that from thoroughness for its own sake"
+    file: what-a-review-must-answer.md
+
+  - id: review-streak-honesty
+    weight: 3
+    lens: abandonment-risk-check
+    status: active
+    summary: "Checks the subject's actual track record of consecutive reviews kept before any rhythm slipped"
+    file: review-streak-honesty.md
+
+  - id: lighter-rhythm-versus-abandoned-rhythm
+    weight: 3
+    lens: abandonment-risk-check
+    status: active
+    summary: "Chooses between a lighter cadence that gets kept and a heavier one that risks abandonment"
+    file: lighter-rhythm-versus-abandoned-rhythm.md
+
+  - id: catch-up-you-would-actually-do
+    weight: 3
+    lens: recovery-framing
+    status: active
+    summary: "Tests whether the planned recovery from a missed review is something the subject would actually do"
+    file: catch-up-you-would-actually-do.md
+
+  - id: missed-period-is-evidence-not-fault
+    weight: 3
+    lens: recovery-framing
+    status: active
+    summary: "Confirms a missed period is treated as evidence about the rhythm rather than a personal failure"
+    file: missed-period-is-evidence-not-fault.md
+
+  - id: decision-per-channel-and-pillar
+    weight: 3
+    lens: decision-closure
+    status: active
+    summary: "Names the double-down, adjust, or stop decision for each channel and pillar reviewed this quarter, in one sentence"
+    file: decision-per-channel-and-pillar.md

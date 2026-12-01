@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/praxis-reference-or-template-authoring.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator is praxis-reference-or-template-authoring.md (matches advisory_template) — a TARGETED update to a reviewer prompt (`design/adversarial-pre-read.md`), not a from-scratch author and not a full route rewrite. The template's reviewer-prompt-authoring shape plus the runtime-read + predecessor-output discipline (the input contract must match ffr-6-1's reworked design handover) is the fit."
+    - "House convention (mirrors ffr-2-1 / ffr-3-1 / ffr-4-1 / ffr-5-1 / ffr-6-1): NO separate static context-references.md file; empty context[] on the generator step. The reviewer prompt is authored against the live-drifting `adversarial-pre-read.md`, the reworked `design/SKILL.md` (ffr-6-1's Phase 3 adversarial dispatch handover), and `composition-model.md`; a frozen snapshot would go stale, so the reads are a folded-in annotated runtime-read list with a live-files-win override."
+    - "Evaluator is prompt-markdown-only.md (validations: []) — the deliverable is a targeted markdown edit to a reviewer prompt with no application source and no browser gate (the reviewer itself has no browser access by contract). Phases S (Structural) / P (Pattern-Parity against the reviewer-prompt archetype) / Po (portability) / Q (Qualitative), plus `npm run test` once as a no-source-regression guard. No type-check/lint/build; no Phase Br."
+    - "Documentation variant is standard.md (not deviation.md): this is a well-specified targeted contract update with low latitude — the input contract must simply match the reworked design handover. No plan-deferred design decision is settled here. No AVL row is scoped to Phase 6."
+    - "Dependency on ffr-6-1 is a RUNTIME dependency: ffr-6-2 depends on ffr-6-1's reworked design/SKILL.md Phase 3 adversarial dispatch handover, which does not exist until ffr-6-1 runs. The prompt carries a Predecessor Output section instructing the generator to runtime-read the by-then-reworked design/SKILL.md rather than trusting this prompt's paraphrase of the not-yet-existing handover. The producer-side (design SKILL handover list) and consumer-side (this reviewer prompt's input contract) must reconcile cell-for-cell (the qfb-5-review M1/L1 drift shape)."
+    - "Models: generator sonnet (matches default_model sonnet; a small targeted reviewer-prompt update), evaluator sonnet, documentation haiku."

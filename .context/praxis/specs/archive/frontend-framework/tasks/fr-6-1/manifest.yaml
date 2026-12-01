@@ -1,0 +1,90 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/session-skill.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Conversational-vs-autonomous departure in generator: MAIN-THREAD execution, no subagent dispatch.
+       fr-6-1 both AUTHORS the conversational design SKILL and BEHAVIOURALLY VALIDATES it in one step, and
+       the validation includes a LIVE agent-browser road-test of the render -> screenshot -> pin loop against
+       the Phase 2 playground. The validation makes the generator the SKILL's runtime, and conversational-
+       skill-validation-discipline (w4) forbids a subagent dispatch (a subagent lacks the conversation surface
+       the SKILL targets, and per the project's agent-browser notes a dispatched browser-testing subagent has
+       restricted permissions, so a subagent collapses the validation into a static-prose audit). The
+       index.yaml generator step carries the boundary as a prominent comment; the generator prompt's role
+       statement carries it verbatim; work-next runs the step in the main conversation thread and drives
+       agent-browser directly. `model: opus` records intent since the orchestrator executes inline (fr-4-1 /
+       fr-5-1 / mf-8-1 / bcf-7-1 / df2-6-1 precedent)."
+    - "Generator COMBINES two templates plus an agent-browser leg. Structural backbone: templates/generator/
+       session-skill.md — the conversational phase-gated route archetype (frontmatter / Philosophy & Lifecycle /
+       Context Loading / Pre-init Refusal / Phase-Gated Session Flow with verbatim gates / a named multi-element
+       contract / Boundaries / What This Route Does NOT Do), mirroring .frameworks/brand/routes/brand-framework/
+       SKILL.md and the fr-4-1 / fr-5-1 frontend realisations. Validation discipline grafted from templates/
+       generator/general.md's Conversational-vs-Autonomous Validation section (main-thread execution / verbatim-
+       recording-from-SKILL-prose / simulated-input vocabulary). The behavioural validation additionally runs a
+       real agent-browser road-test (render throwaway variants into the playground, serve via design:dev,
+       navigate + screenshot deterministically, record the visual-gate diff loop, write a throwaway pin, then
+       clean up), because fr-6-1's validations array is [browser] and the design route's defining surface is the
+       render -> screenshot -> pin loop. Deliverables: the SKILL and generator/validation-evidence.md."
+    - "Design-route-specific content differences from the fr-5-1 wireframe twin (all realised in JOB 1 of the
+       generator prompt): (a) the phase flow is the CORE LOOP — variant fan-out (N raw-Tailwind-HTML variants
+       into playground/{target}/{page}/, in-box + out-of-box, with a machine-written recommendation) -> gate ->
+       agent-browser visual gate (navigate -> deterministic screenshot -> compare to the human-selected
+       reference -> list diffs -> fix) -> gate -> pin to library/{pin-id}/ — not a per-page IA loop or a two-
+       stage content-then-layout flow; (b) TWO authoring guardrails from research §3 embedded as hard SKILL
+       constraints — only COMPLETE LITERAL Tailwind class strings (no interpolated fragments, which break
+       silently in a production Tailwind build) and JS interactivity FLAGGED in meta.yaml, never assumed to
+       port; (c) the artefact is a four-file PIN at library/{pin-id}/ (index.html + rationale.md + content.md +
+       meta.yaml), whose schema fr-6-1 OWNS and which must be byte-symmetric with the fr-1-3 pin templates and
+       spec Data Models (cross-source-schema-parity, weight 5 — fr-6-1 is the 3rd of 4 parity sources, the
+       library SKILL fr-7-1 being the 4th; the four-way audit is the Phase 7 boundary)."
+    - "PORTABILITY SWEEP IS NARROWER than the sitemap/wireframe routes'. The design route is NOT a pure
+       conversational facilitator — it legitimately drives the playground and agent-browser, which are framework-
+       standard, project-agnostic infra (the design:dev script is added by init to any adopting project's
+       package.json; agent-browser is a generic CLI). So the generator prompt's portability rule and the
+       evaluator's Phase Po ban only the subject/project-identity tokens (wp-component-editor, wce-config,
+       sek.dev, tom-hopkins) and baked literal target/page/pin-id, and EXPLICITLY PERMIT playground/, design:dev,
+       and agent-browser. This is a deliberate divergence from fr-5-1's Po (which banned npm run / docker /
+       agent-browser outright because the wireframe route touches none of them) and is recorded here so the
+       phase review does not mis-flag the permitted infra as a leak."
+    - "Self-contained prompt with an annotated runtime-read list (empty context[]) per the session-skill /
+       general.md runtime-read-list pattern: the brand conversational archetype, the fr-4-1 / fr-5-1 frontend
+       realisations, context-consumption.md, the fr-1-3 pin-meta.yaml + pin-rationale.md templates, the fr-2
+       playground infra (vite.config, playground.css, determinism.css, generate-playground-nav.mjs), and the
+       live sibling artefacts (brand tokens.json / voice.yaml / rules.json, marketing + discovery context) are
+       runtime-read — NO static context files staged, because spec-assumption-verification's two-level sub-
+       pattern requires the SKILL to embed a runtime re-read (the live file wins) AND the pin templates are
+       canonical stable in-repo sources the generator reads live; a frozen snapshot would undermine the
+       runtime-re-read discipline and risk the exact drift cross-source-schema-parity warns about. The pin-
+       schema parity keys are enumerated in the prompt itself instead."
+    - "Evaluator adapts templates/evaluator/prompt-markdown-only.md: Phase 1 (Mechanical Checks) dropped (the
+       deliverable is a markdown SKILL — no type-check/lint/build); always-on Phases S/P/Q retained; Phase
+       Behavioural-S added (quote-source / routing-and-no-auto-dispatch at each gate / cleanup of the throwaway
+       target + playground-variant + library-pin fixtures). TWO task-specific phases grafted on top of the
+       markdown-only base: Phase Br (Browser-Road-Test Evidence Verification) confirms the recorded agent-browser
+       road-test actually ran (screenshots present as artefacts, deterministic capture asserted, the visual-gate
+       diff loop recorded faithfully) and INDEPENDENTLY confirms cleanup via git status + ls — it does NOT re-run
+       the loop (the evaluator is a dispatched subagent with restricted browser perms, and re-execution
+       introduces evidence-drift); and Phase Pin-Parity (the load-bearing cross-source-schema-parity confirmatory
+       grep) verifies the SKILL's pin-writing section is byte-symmetric with pin-meta.yaml + pin-rationale.md +
+       spec Data Models across every key. Phase Po RUNS with the NARROWER token set (permits playground/design:
+       dev/agent-browser). A Runtime-Re-verification-Embedding check runs in place of Phase C. Do-NOT-re-execute
+       the conversational scenario. Literal working-directory substituted for {working-directory}."
+    - "Documentation uses templates/documentation/deviation.md (not standard.md): the task carries genuine
+       planner-delegated latitude the session-skill template leaves to the author — the core-loop phase
+       decomposition, the shape of the named four-element contract, the pin-id naming scheme, and the self-
+       commit-vs-defer-to-human decision for the pin artefact. Model overridden haiku -> sonnet (matching
+       fr-4-1 / fr-5-1): the deviation-format doc step here also runs the AVL audit (A4 model-judged visual diff,
+       A6 the port hypothesis's render half, and A7 interactivity-judged-statically are all FIRST exercised this
+       phase; A1 route-decomposition's design seam is first exercised) AND runs the diagram-evaluation step
+       (fr-6-1's diagrams array is non-empty: architecture/frontend-framework-flow.md — the doc step assesses
+       whether the design loop / pin schema as authored diverges materially from the prescriptive diagram, per
+       the plan's 'update in the same task that changes it' clause), the phase's most procedurally-involved step."
+    - "validations: [browser] confirmed against config/commands.json — the deliverable is a markdown SKILL, so
+       no type-check/lint/test/build gate applies, BUT the design route's defining surface is a live agent-
+       browser render -> screenshot -> pin road-test against the Phase 2 playground, so the browser gate is real
+       and load-bearing (it is the generator's JOB 2, main-thread). The verification surface is the evaluator's
+       Phase Behavioural-S + Phase Br + Phase Pin-Parity + Phase Po (narrower) + Runtime-Re-verification check,
+       plus the reviewer's Appendix-A behavioural+browser-evidence reconciliation and Appendix-B pin-schema
+       parity at fr-6-review."

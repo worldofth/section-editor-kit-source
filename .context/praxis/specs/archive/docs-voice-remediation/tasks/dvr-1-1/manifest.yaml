@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/skill-implementation.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts skill-implementation.md but the deliverable is a brand system/-tier compiled digest (voice-rulebook.md), not a skill/agent/praxis-template: stripped the SKILL/agent YAML-frontmatter, dispatch-mechanics, and composition-diagram registration guidance; kept the markdown-authoring conventions, provenance-header awareness, count-from-the-list, minimalism, and self-containment checks."
+    - "Applied the Content-Authoring Adaptation default (item 1): empty context[] + annotated runtime-read list with voice.yaml as the live authority (live-file-wins over the pre-distilled research artefact), because voice.yaml is a stable canonical anchor that would drift if snapshotted."
+    - "Evaluator uses the markdown-only variant (validations: []): dropped Phase 1 mechanical checks entirely; Phase E (completeness) is the load-bearing phase (enumerate-then-reconcile the rulebook against every hard rule + persona + signature + terminology bank + 13 do/dont pairs in voice.yaml); stripped Phase P, Phase Po, Phase A, Phase Behavioural-S/D, Phase R as inapplicable."
+    - "Documentation uses deviation.md rather than standard.md because the deliverable is compile-from-source authoring with condensation judgement (the generator decides how to digest voice.yaml faithfully)."
+    - "Corrected a stale plan path: the digest-spirit exemplar is at .context/brand/subjects/wp-component-editor/system/prompts/system-prompt.md, NOT .../system/system-prompt.md (the plan's dvr-1-1 context reference was stale; verified via git ls-files at task-creation time)."

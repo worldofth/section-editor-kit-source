@@ -1,0 +1,46 @@
+task_id: pds-998-review
+title: "Phase 998 review — Tailwind source restriction (pds-998-1), closure re-proof re-run and browser spot-check"
+phase: 998
+
+pipeline:
+  - step: review
+    optional: false
+    model: opus
+    prompt: review/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/review-result.md
+
+  - step: human-decision
+    optional: false
+    type: human   # main thread; runs browser-runbook-1.md first if the review marked Appendix B PENDING-MAIN-THREAD
+    prompt: review/human-decision.md
+    context: []
+    dynamic:
+      handoffs: from:review
+    handoff: handoffs/human-decision-result.md
+
+  - step: review-fix
+    optional: true
+    model: opus
+    prompt: review/review-fix.md
+    context: []
+    dynamic:
+      handoffs: all   # review-fix needs the human-decision handoff as its authoritative scope, not only the review report
+    handoff: handoffs/review-fix-result.md
+
+  - step: documentation
+    optional: false
+    model: sonnet   # register work: records the H1 token closure and register dispositions (session-033 closure tokens stay in place for go-live); edits spec.md and follow-up.md
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

@@ -1,0 +1,39 @@
+task_id: cef-4-4
+title: "Stabilise select.options key ordering (SD-1)"
+phase: 4
+
+base_pipeline: templates/base/standard-pipeline.yaml
+
+generator_template:
+  source: templates/generator/general.md
+  approach: adapting
+  customisations:
+    - "Inlined SD-1 verbatim — short enough that no separate findings extract is needed"
+    - "Pre-decided fix shape: reorder the appends in case 'select' so options precedes display/searchable/multiple"
+    - "Added Predecessor Output instruction to read all three prior cef-4 task handoffs at runtime — three predecessors all touched ConfigTransformer.php"
+    - "Added regression-check instruction: confirm no other case in buildTypeOptionsForConfig depends on the old order"
+    - "Cross-cutting grep for any other select-options ordering site"
+
+evaluator_template:
+  source: templates/evaluator/php-evaluator.md
+  approach: adapting
+  customisations:
+    - "Validations are [php-test, browser] — php-evaluator handles by default"
+    - "Pre-filled PHP/WordPress qualitative review dimensions retained"
+    - "Browser scenario tuned to verify fontSize select.options ordering (options before display)"
+    - "Expected-drift list updated: DL-1/DL-2/DL-3/DL-4/SD-2a should already be fixed (regressions are hard failures); SD-1 must be fixed by this task; SD-2b still expected"
+    - "Added regression check: other selects in showcase.yaml that already round-trip cleanly must continue to do so"
+
+documentation_template:
+  source: templates/documentation/standard.md
+  approach: as-is
+
+context_files: []  # SD-1 inlined in prompt; predecessor handoffs read at runtime via dynamic context
+
+validations:
+  - php-test
+  - browser
+
+lessons_applied: []  # no lessons prescribed in tasks/index.yaml
+
+diagrams: []

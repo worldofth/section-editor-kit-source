@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "generator/prompt.md adapts general.md for a mechanical execFileSync conversion across ~40 docker-exec call sites in two premium Playwright specs plus a lesson-folding sub-deliverable. Carries the empty-`context`-array + annotated runtime-read-list shape (the spec files, docker-config.ts, the subprocess lesson, lessons/index.yaml are all live canonical files; runtime-read avoids snapshot staleness)."
+    - "Sync-variant exception is named explicitly: execFileSync (not the async execFileAsync the subprocess-injection-via-args-array lesson generally prefers) is the correct target for this surface, because Playwright beforeAll/afterAll setup is synchronous and the project's two exemplar sites at migrations-recursive-descent.spec.ts:212-227 plus the docker-config.ts docblock establish execFileSync('docker', [...]) as the canonical pattern. The lesson's no-Sync sub-rule is NOT applied here; the load-bearing sub-rules are no-shell and args-as-array."
+    - "Conversion gate is `rg -F 'execSync(' tests/e2e/premium/*.spec.ts` returns zero — NOT a fixed site count. The plan estimated ~31 sites in mass-migration-admin.spec.ts but the live file has more (inline cleanup execSync in catch blocks + wp post meta get reads); the sweep-table-in-handoff discipline requires enumerating every site including cleanup/read calls."
+    - "evaluator/prompt.md adapts prompt.md: mechanical checks reduced to type-check + lint (test/build/php-test/browser stripped — the premium e2e suite needs a live Docker site, so it is an evaluator rg-sweep + where-reachable check, not a mechanical gate); two structural phases added (subprocess zero-residue sweep with the execFileSync-not-a-violation guard; lesson-fold verification). {working-directory} substituted with the literal absolute path /data/projects/wp-component-editor/."
+    - "documentation/prompt.md adapts documentation/standard.md; AVL audit scoped out (no Phase-1 A-row reality-tested by this task — A1/A2 resolve in Phase 5, A3 in Phase 2, A4 at scheduling)."

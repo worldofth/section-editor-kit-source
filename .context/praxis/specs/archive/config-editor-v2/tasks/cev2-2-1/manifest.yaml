@@ -1,0 +1,9 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/php-evaluator.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Evaluator uses php-evaluator.md variant — PHP-only task with php-test validation, no TypeScript checks"
+    - "Generator prompt includes Predecessor Output section referencing Phase 1 field-type YAML outputs"

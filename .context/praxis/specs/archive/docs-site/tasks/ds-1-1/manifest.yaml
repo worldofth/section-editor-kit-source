@@ -1,0 +1,14 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts generator/general.md as a package/build/config scaffolding brief (no React/JSX). Static context declined: cli/package.json, root package.json, .nvmrc, config/commands.json, and spec.md are canonical versioned files read at runtime per the general.md 'static context declined for canonical project files' convention. The project-plan cites the template as coding/general.md, but the real catalogue file is generator/general.md — recorded here for provenance."
+    - "Template-selection note: the two config-file edits (root package.json delegates + commands.json tokens) fit generator/config-file-edit.md's inline-literal-edits discipline, and that discipline (literal old/new shapes, JSON-vs-JSONC nuance, rg-sweep acceptance gates) is hand-rolled into this prompt. general.md is kept as the backbone because the task is scaffold-dominant (5 new files + 2 edits), which general.md's own selection guidance (its 'one-off … inlining is simpler' clause) sanctions over reaching for the config-file-edit variant."
+    - "Generator carries a Version Gate (do-first) instruction: verify @astrojs/starlight peer range covers astro@6.4.8 before pinning, else pin an isolated Astro version (acceptable because the package is isolated); record the resolved versions and the A5 outcome in the handoff."
+    - "Generator owns commands.json token registration: ds-1-1 adds the docs-build and docs-test tokens (cd docs-site && npm run build|test) that every Phase 1+ task's validations array references — the tasks index rules make this ds-1-1's responsibility."
+    - "Evaluator adapts evaluator/prompt.md for a TS/config-scaffolding task: runs docs-build AND docs-test as Phase 1 mechanical checks (both named literally as `cd docs-site && npm run build|test` because ds-1-1 is the task that registers the tokens); the root type-check/lint/test/php-test/browser tokens are stripped as not-applicable (they do not cover the isolated docs package). Adds a token-registration verification (docs-build/docs-test now present + valid JSON in commands.json), a root-delegate check, and a version-resolution-recorded check."
+    - "Documentation uses documentation/deviation.md because the Starlight peer-range gate may force an isolated Astro version — a planned conditional divergence from 'version-aligned vs astro@6.4.8' (A5 is a front-loaded deviation source per the plan's Deviation Budget)."
+    - "Phase-1 lesson astro-underscore-prefix-excludes-pages-routing folded into the scaffold guidance: keep the Starlight content root correct and reserve the underscore-prefix for later non-routed dirs (the _generated fragment dir in Phase 3), not for routed pages."

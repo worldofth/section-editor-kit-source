@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/skill-implementation.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator prompt adapted from skill-implementation.md: YAML-frontmatter and agent-file-specific sections stripped (routes.md is not a skill file and has no frontmatter); substituted with routes.md-specific structural contract (preamble in Claude's voice, six group headings, per-route entry shape seeded from SKILL.md frontmatter descriptions), disambiguation-quality guidance (adjacent-route pairs to test against, strong verbs over generic phrasing), init Bootstrap-group placeholder convention (Phase 4 far-4-2 inserts the real entry), skills-reference information-loss check, predecessor-context summary from far-2-1 migration."
+    - "Evaluator prompt heavy adaptation of evaluator/prompt.md: Phase 1 mechanical checks stripped (no TypeScript/PHP/lint/test/build — pure markdown authoring), Phase 2 browser stripped. Added lightweight stale-path grep check on routes.md as a mechanical gate. Qualitative-review phase retuned for routes.md: preamble-teaches-Claude (not user-onboarding) framing, per-route disambiguation assessment across the named adjacent-route pairs (manage-progress vs review-progress, generate-diagram vs mermaid-diagram, create-spec vs create-plan vs create-tasks), route inventory completeness (12 entries + init placeholder = 13), group-heading correctness, description-vs-SKILL.md-frontmatter fidelity."
+    - "One static context file authored: generator/route-inventory.md (authoritative 13-route grouped inventory with SKILL.md paths, frontmatter-description seed text per route, and the disambiguation-pair map for use during authoring)."
+    - "Documentation prompt adapted from documentation/standard.md: this spec's paths filled in; the documentation agent autonomously switches to the deviation format if the generator handoff reports one."
+    - "Validations array empty: pure markdown authoring. The stale-path grep sweep lives inside the evaluator prompt as a lightweight mechanical gate, not as a declared validation — matches Phase 1 and Phase 2 pattern."

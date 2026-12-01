@@ -1,0 +1,22 @@
+agent_step: generator
+predecessor_reads:
+  - task_id: "dvr-1-1"
+    handoff: "handoffs/generator-result-1.md"
+    notes: "Load-bearing for confirming the rulebook's actual on-disk path, its sentence-case H2 section-heading convention, and that it shipped with no deviation from the task-creation-time plan — so the three references authored into product-docs-content.md, skill-implementation.md, and prompt-markdown-only.md cite the rulebook accurately rather than an assumed shape."
+tool_friction:
+  - pattern: "Edit tool rejected a surgical Edit on skill-implementation.md with 'File has not been read yet'"
+    detail: "The file had already been Read once at session start (a 361-of-433-line partial view, hitting the 25k-token truncation cap), and I judged that sufficient since the target region (lines 61-106, the Content-Authoring Adaptation section) was inside the read window. The Edit tool still rejected the first attempt on this file. A follow-up small-range Read (offset 60, limit 15) targeting the exact edit region satisfied the tool and the next Edit succeeded. Net effect: one extra Read round-trip."
+    count: 1
+  - pattern: "First-draft anchor mismatch on the skill-implementation.md convention placement"
+    detail: "My first Edit attempt tried to insert the new convention as a numbered '4.' item appended to the existing three-item numbered list, following the task prompt's plan hypothesis literally. On composing the edit I noticed the section's own framing sentence ('three customisations recurred... apply all three by default') and a later sub-pattern paragraph's language ('a fourth customisation attaches to the three above', naming a different, narrower fourth item) would both go stale or collide if I renumbered to a plain item 4. I caught this before issuing the Edit (self-caught during old_string/new_string composition, not from an Edit-tool error) and re-authored the insertion as an un-numbered bold-lead standalone paragraph matching the file's existing 'Portability sweep scope' / 'Named sub-pattern' sibling paragraphs instead. Recorded in the handoff Deviations section."
+    count: 1
+  - pattern: "Self-caught em-dash introduced while drafting the zero-em-dash discipline's own explanatory text"
+    detail: "My first draft of the new Discipline 5 text in product-docs-content.md used a literal em dash inside a parenthetical explaining the em-dash ban itself. Caught on the post-edit `rg '—'` confirmatory sweep I ran as part of the acceptance-reasoning discipline, not by an external check; fixed with a follow-up Edit to bracketed-parenthetical phrasing before handoff."
+    count: 1
+clean_runs:
+  - "All rg -F / rg -n anchor-verification greps (run before every Edit to confirm the live anchor text, and after every Edit to confirm the new text landed) succeeded first-attempt with the exact anchors quoted from the live files read at session start — no drifted-line-number surprises across the seven edit sites."
+  - "The five parallel read calls at session start (task prompt, lessons index, progress index, predecessor handoff-index + generator-result, rulebook + voice.yaml + context-references-conventions.md, and the three edit-target files) batched cleanly with no failed reads or truncation surprises except the one noted above for skill-implementation.md."
+  - "The final full-file re-read of product-docs-content.md (post all five edits) confirmed end-to-end coherence in a single pass with no further corrections needed."
+suggestions:
+  - "For the 'File has not been read yet' Edit-tool friction: when a file's initial Read hit the token-truncation cap and the target edit region falls near or past the truncation boundary, proactively issue a small offset+limit Read scoped to the exact edit region before the first Edit attempt on that file, rather than relying on the partial initial Read to satisfy the tool's read-before-edit gate."
+  - "For the numbered-list insertion collision: when a task prompt's plan hypothesis names an edit as 'add item N to an existing N-1-item numbered list', treat that as a structural hypothesis to verify against the live file's actual numbering semantics (not just its anchor text) before drafting the Edit — a numbered list's own framing sentence (an explicit count, like 'three customisations') and any sibling section that already uses the ordinal being introduced (a 'fourth customisation' used for something else) are both signals worth a quick rg pass before committing to the numbering shape."

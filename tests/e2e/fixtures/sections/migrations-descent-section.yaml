@@ -1,0 +1,18 @@
+label: Migrations Descent Section
+handle: migrations-descent-section
+templatePath: blocks.migrations-descent-section
+category: content
+fields:
+  - label: Header
+    handle: header
+    type: text
+    description: Destination of the rename migration
+  - label: Body
+    handle: body
+    type: textarea
+    description: Untouched by migrations (control field)
+migrations:
+  - from: old_heading
+    to: header
+  - from: deprecated_field
+    delete: true

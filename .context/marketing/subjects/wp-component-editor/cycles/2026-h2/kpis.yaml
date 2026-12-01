@@ -1,0 +1,53 @@
+# KPI register. Written once by the KPI-definition workshop; referenced by the
+# measurement-setup framework and the review routes, never redefined. Each entry
+# carries a stable id — downstream reads cite the id, so it must not change once
+# assigned within a cycle.
+
+kpis:
+  - kpi-id: kpi-1
+    objective: "Publish substantive reasoning pieces (Caregiver architectural-reasoning / why-I-built-it content)"
+    race-stage: reach
+    type: engagement
+    source: "Marketing site (manual count of published pieces)"
+    target: "1-2 pieces per month (input-based; refined from 2-3 per production-workflow's honest cadence, via measurement-setup-v1 + kpi-definition-v2)"
+    baseline: none
+
+  - kpi-id: kpi-2
+    objective: "Sustain a social posting cadence across the founder-led channels"
+    race-stage: reach
+    type: engagement
+    source: "Platform-native analytics (LinkedIn, Bluesky, Mastodon); manual count"
+    target: "1 post per week per platform (~3/week aggregate, cross-posted with light adaptation)"
+    baseline: none
+
+  - kpi-id: kpi-3
+    objective: "Grow the relevant follower base across channels"
+    race-stage: reach
+    type: engagement
+    source: "Each platform's native analytics; manual monthly sum"
+    target: "Establish baseline and modest growth (tracked, not a staked target)"
+    baseline: "~15-20 relevant (LinkedIn) / 0 (Bluesky) / 0 (Mastodon)"
+
+  - kpi-id: kpi-4
+    objective: "Draw traceable visits to the website (conversion hub)"
+    race-stage: act
+    type: engagement
+    source: "PostHog"
+    target: "Establish baseline (tracked, not a staked target)"
+    baseline: none
+
+  - kpi-id: kpi-5
+    objective: "Drive free plugin adoption"
+    race-stage: convert
+    type: business-impact
+    source: "PRIMARY: first-party starter-kit download count (self-hosted, instrumented on a surface SEK owns). SECONDARY: WordPress.org plugin stats (plugin-direct path), reconciled against site outbound-click events — under-counts the free-plugin-direct-via-Composer/wpackagist slice (VERIFY wp.org active-install reporting for Composer/Bedrock-managed sites). Source-of-truth folded to the primary path via kpi-definition-v2 (measurement-setup-v1 finding); objective/id/stage/type/target unchanged."
+    target: "10-15 downloads (tracked hope, no evidence base this cycle)"
+    baseline: none
+
+  - kpi-id: kpi-6
+    objective: "Convert premium purchases"
+    race-stage: convert
+    type: business-impact
+    source: "Freemius dashboard"
+    target: "1-2 purchases (tracked hope, lowest-evidence; premium is nurture-at-scale so unlikely this cycle by design)"
+    baseline: none

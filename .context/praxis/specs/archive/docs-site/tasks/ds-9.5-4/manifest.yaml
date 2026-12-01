@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "generator/general.md reshaped as a capture + seeding brief mirroring ds-4-2's proven capture shape, combining: provisioning-runbook disciplines (Docker preflight, container name via make ps, docker-db-query TLS fallbacks, wp-eval-bootstrap-globals re-instantiation, agent-browser --full ABSOLUTE-path + reduced-motion-first + snapshot -i); fixture-isolation-for-round-trip-tests (seed orphaned/usage/global-section state via DB/importer, NEVER a committed-YAML edit; revert; expect git-checkout denial); live-user-reproductions-belong-to-agent-browser-not-playwright (capture is agent-browser, never Playwright); capture-evidence-verified-not-re-run-for-asset-gates (record road-test evidence for the evaluator to verify)."
+    - "Empty context[] + annotated runtime-read list: the manifest, RECIPE.md, commands.json (seeding + screenshot discipline), ds-4-2 validation-evidence + deviations, and the premium plugin's global-sections + usage-index source for reachability/seeding — all read live."
+    - "Evaluator adapted to the capture-evidence-VERIFY shape (not re-run): Phase 1 = manifest YAML parse (no docs-build token in validations); Phase 2 = reconcile each affected shot id → present non-empty PNG, confirm NO deferral remains, Read the re-shot admin PNGs to confirm the WP_DEBUG_DISPLAY banner is gone, confirm committed-fixture git status is clean (seeding reverted), tier-discipline anti-grep over manifest text (no global.yaml / gating-mechanism prose — ds-4-2 evaluator flagged this leak). Does NOT re-run agent-browser."
+    - "documentation/deviation.md chosen: capture tasks reliably surface seeding/reachability deviations; the step also CLOSES ds-4-2's two COORDINATION-NOTE (open) carry-forwards, emitting (closed: ds-9.5-4) lines that reproduce the origin bodies per the carry-forward integrity check."

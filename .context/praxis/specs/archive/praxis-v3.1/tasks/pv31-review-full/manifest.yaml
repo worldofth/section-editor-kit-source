@@ -1,0 +1,6 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/full-spec-review.md
+    review-fix: templates/review/review-fix.md
+  customisations: []

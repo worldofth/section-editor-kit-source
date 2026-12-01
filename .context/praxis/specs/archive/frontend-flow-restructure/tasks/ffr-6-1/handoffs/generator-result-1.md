@@ -1,0 +1,82 @@
+# Generator Result — ffr-6-1: Rework the `design` route SKILL (Astro composition model, rendered-wireframe ingestion, altitude-keyed pins)
+
+## What was implemented
+
+Migrated the `design` route's **substrate** while preserving its house structure and load-bearing framing verbatim. The route's job is unchanged — per-page design session that fans out variants, runs the model-judged `agent-browser` visual gate against the human-selected reference, and pins the chosen variant — but four substrate axes moved:
+
+1. **Render primitive → Astro composition model.** Fan-out is now **N styled `.astro` variants under `playground/src/pages/{target}/{page}/`** (was raw standalone Tailwind-HTML under `playground/{target}/{page}/`), authored to the composition-model static subset (plain `class`, real `<slot>`, no `className`/`class:list`/`{expr}`/`client:*`), importing `playground.css` in frontmatter. The direction-contract moved from a rendering HTML comment to a **frontmatter comment block** so it never reaches built HTML yet stays in the `.astro` source the adversarial reviewer is handed. Where a variant composes a page from section variants, it uses the named-slot re-pointable reference mechanism.
+2. **Input → rendered wireframe variants.** design now consumes the page's **rendered wireframe `.astro` variants** plus the `pages/{page}/wireframes/` notes as its starting variants (was the flat `wireframes/{page}.md` and "page-scaffold sections"). Kept a **soft** input — no-wireframe path offers sitemap+sketch or a `/frontend wireframe` recommendation. Still reads `sitemap.md` for `purpose`/`intent`/`primary-cta`.
+3. **Pin-write → altitude-keyed `design/` folders.** The pin lands in `pages/{page}/design/{pin-id}/` (page), `sections/{section}/design/{pin-id}/` (section), or `elements/{element}/design/{pin-id}/` (element) — created ad hoc pre-Phase-7. Durable half is **three files** (`rationale.md`, `content.md`, `meta.yaml`); rendered half is the `.astro`, bound by `render-link`.
+4. **Rendered-half naming → `.astro`, two-tree shape** — reconciled everywhere in design/SKILL.md plus the three sibling parity sources in lockstep.
+
+**Full apparatus preserved** — detector floor, motion pass, expressive-budget direction-contract, and the one first-level `Task` adversarial pre-read all retained, now driving **built** output. The four phase gates (verbatim praxis gate phrase, count = 4), the human-selects-the-reference gate at Phase 2's close, the taste-cannot-fit-in-a-sentence framing, the Frontend→Brand Feedback Loop, and the design-only boundary are all intact. Documented the non-enforced **bidirectional loop** back to wireframe / content-hierarchy. Rewrote the frontmatter `description` (authorised override). Reworded the `design` catalogue entry in `routes.md`.
+
+## Files changed
+
+- `/data/projects/wp-component-editor/.frameworks/frontend/routes/design/SKILL.md` — Primary deliverable. Frontmatter `description` rewritten; Philosophy, Context Loading (steps 3/5/7/8/9), Pre-init Refusal message, Phase 2/3/4, Elements 1–4, Boundaries, and What-This-Route-Does-NOT-Do all migrated to the Astro substrate, rendered-wireframe ingestion, altitude `design/` pin-write, and `.astro` two-tree naming.
+- `/data/projects/wp-component-editor/.frameworks/frontend/templates/pin-meta.yaml` — `interactivity-flags` comment `index.html` → `rendered .astro` (two lines). Eight keys / shapes / order untouched.
+- `/data/projects/wp-component-editor/.frameworks/frontend/templates/pin-rationale.md` — durable-half sentence and `## Interactivity carried forward` `index.html` → `rendered .astro` (two lines). Schema-anchor block untouched.
+- `/data/projects/wp-component-editor/.frameworks/frontend/routes/library/SKILL.md` — every rendered-half `index.html` naming → `rendered .astro` (Context Loading step 6, priority step 2, Element 1, Element 3 ×2, Boundaries, What-This-Route-Does-NOT-Do). Read-and-suggest behaviour and every `library/{pin-id}/` read-location left untouched (Phase 8 / ffr-8-1).
+- `/data/projects/wp-component-editor/.frameworks/frontend/routes.md` — `## Design` catalogue entry reworded to the Astro substrate, rendered-wireframe ingestion, altitude `design/` pins, bidirectional loop. `## Status` "All six routes" count untouched; no other route's entry touched.
+- `/data/projects/wp-component-editor/.context/praxis/specs/frontend-flow-restructure/tasks/ffr-6-1/handoffs/validation-evidence.md` (+ `screenshots/rtvar-cap1.png`, `rtvar-cap2.png`) — the live road-test record.
+
+## Deviations
+
+Each item below is a **pre-approved** design decision named in the task prompt (`budget_counted: false`) — none is a scope expansion.
+
+1. **Frontmatter `description` rewrite (pre-approved override).** `praxis-route-update.md` forbids frontmatter changes; the task explicitly overrides that because the substrate changed. Old description advertised "raw-Tailwind-HTML variants", "wireframes/{page}.md", "library/{pin-id}/". New description advertises Astro composition-model variants, rendered-wireframe ingestion as starting points, the preserved floor/motion/adversarial gate against the human-selected reference, and pinning into the altitude-keyed `design/` folder bound by `render-link`, plus the bidirectional loop. `name: design`, `argument-hint: <target> <page>`, `user-invocable: true`, `model: opus`, `effort: max` preserved verbatim. Trigger phrases: the substrate-neutral triggers ("design a page", "fan out variants", "run the visual gate", "pin a design", "design {page}", "/frontend design") were kept — none named the stale substrate, so no trigger reword was needed.
+2. **Reuse-vs-heavier Astro convention decision (deferred to me by the plan).** Resolved against the live composition model and Astro tree: design's full-apparatus variants **reuse the composition model's static-subset render conventions verbatim** (the same fence wireframe renders under). What makes a design variant heavier than a grayscale wireframe render is the **expressive budget it spends** (colour/type/depth/motion/delight) within that same static subset, plus the **named-slot re-pointable composition** it uses when assembling a page from section variants — not a different or looser Astro convention. Recorded in Element 3.
+3. **Altitude pin-write path + pre-Phase-7 ad-hoc directory.** Pins write into `pages/{page}/design/{pin-id}/` etc. Because `init` does not scaffold the `pages/`/`sections/`/`elements/` altitude until Phase 7, the route creates its own altitude `design/` directory ad hoc under an existing target tree (mirroring content-hierarchy and wireframe). Pre-init Refusal still fires only when the *target* tree is absent (Context Loading step 3, Pre-init Refusal, Boundaries).
+4. **Four-source rendered-half `index.html` → `.astro` reconciliation.** Prose sweep only — no schema key touched. Acceptance grep returns zero rendered-half `index.html` residue across the four sources (the two remaining `index.html` hits in design/SKILL.md name `playground/dist/index.html`, the generated nav shell — a genuinely different, non-pin file, explicitly permitted).
+5. **Direction-contract relocated to the frontmatter fence.** A rendering HTML comment would have shipped into built HTML; a frontmatter `//` comment block keeps it out of the built output while remaining in the `.astro` source handed to the adversarial reviewer. Substrate-forced adaptation of "an HTML comment that does not render."
+
+## Coordination notes
+
+### Closed by this task
+
+- **`[ffr-5-1]` → ffr-6-1 (closed: ffr-6-1).** design consumed wireframe's "page-scaffold sections the wireframe route settled" and the flat `wireframes/{page}.md` path across ~15 sites (description, Philosophy, Context Loading step 5, Phase 1, Element 1 routing, Element 2 grounding, Boundaries). All reworked to **rendered-wireframe ingestion** — design now reads the rendered wireframe `.astro` variants plus the `pages/{page}/wireframes/` notes as starting variants. No flat `wireframes/{page}.md` reference and no "page-scaffold" phrasing remains in design/SKILL.md.
+- **`[ffr-3-1]` → ffr-6-1 (closed: ffr-6-1).** The `index.html` → `.astro` rendered-half reconciliation ffr-3-1 deliberately deferred is now done across all four sources (design/SKILL.md, library/SKILL.md, pin-meta.yaml, pin-rationale.md). The pin's durable half is three files under `.context/` + the rendered `.astro` bound by `render-link`; zero rendered-half `index.html` residue remains. The eight keys were not touched.
+
+### Opened by this task
+
+- **`[ffr-6-1]` → ffr-8-1 (open).** `.frameworks/frontend/routes/library/SKILL.md` still **READS** pins from the flat `library/{pin-id}/` location, but design now **WRITES** them into the altitude-keyed `design/` folders (`pages/{page}/design/{pin-id}/`, `sections/{section}/design/`, `elements/{element}/design/`). This task reconciled library's rendered-half **naming** in scope but deliberately did NOT rework its read-**location** — library will not discover design's new altitude pins until Phase 8 (ffr-8-1) makes it graph-aware. The producer/consumer disconnect is real: `rg -n 'library/\{pin-id\}' .frameworks/frontend/routes/library/SKILL.md` returns a hit after the sweep, because only naming (not the read-location) was touched.
+
+### Standing notes carried forward untouched
+
+- **`init/SKILL.md` DRIFT-GUARD playground-mirror note** (origin `[ffr-1-1]`, Phase 7 / ffr-7-1) — the inline mirrors of the playground infra in init still describe the retired model; re-verified against `scripts/generate-playground-nav.mjs`'s own `COORDINATION-NOTE (open) [ffr-1-2]`/`[ffr-7-1]` header comments. Untouched by this task.
+- **`[ffr-5-1]` → ffr-7-1 (open)** — init lists the deleted `page-scaffold.md` among templates it does not seed (init/SKILL.md lines ~18 and ~460). Re-verified against ffr-5-1's `generator-result-1.md` Coordination notes. Untouched.
+- **`[ffr-4-1]` → ffr-7-1 (open)** — init must scaffold the `pages/`/`sections/`/`elements/` altitude; this task's ad-hoc altitude-directory creation is the pre-Phase-7 workaround that note anticipates. Untouched.
+- **`[ffr-3-1]` → ffr-9-2 (open)** — both governing specs carry stale "four source"/"Phase 7" prose outside their Data Models (frontend-framework spec Testing Strategy / Acceptance / Review Triggers). Re-verified against ffr-3-1's `generator-result-1.md`. Untouched — Data Models are Phase-3-locked and out of scope here.
+
+## Lessons applied
+
+- **`cross-source-schema-parity` (weight 5)** — the parity spine. The `index.html` → `.astro` reconciliation is subdiscipline 4 (renamed-identifier prose sweep across sources, not just data rows): I swept the four rendered-half-naming sources in lockstep and confirmed zero residue by the whole-file grep (the acceptance authority), while confirming the eight schema keys / shapes / order in the two templates were untouched. design/SKILL.md Element 4 restates the eight keys byte-symmetric with the templates (design is parity source 5) — I aligned the SKILL to the templates, never the reverse.
+- **`deterministic-dispatch-vs-dynamic-execution` (weight 3)** — kept the deterministic dispatch surface (`/frontend design {target} {page}` resolving to this file, args parsed positionally in Context Loading step 1) distinct from the dynamic playground-drive-and-gate facilitation; did not fold arg-resolution into the gate loop.
+- **`conversational-skill-validation-discipline`** — the `[browser]` road-test ran main-thread, no nested subagent dispatch (I am the runtime); recorded verbatim in `validation-evidence.md`.
+- **`handoff-runtime-read` (weight 5)** — runtime-read ffr-5-1's and ffr-3-1's `generator-result-1.md` Coordination notes for the exact notes to close/carry, and re-read every live source (SKILLs, templates, composition-model, gate-script contract comments, the Astro tree, `design-contract.md`) rather than trusting the prompt's paraphrase.
+- **`spec-assumption-verification` (two-level)** — verified the substrate against the live Astro tree/scripts/config at authoring time AND kept the SKILL's standing runtime-re-read instructions so its future runs re-check the live tree, pin templates, gate-script contracts, and `design-contract.md`.
+- **`content-equality-dirty-tracking-neuters-force-refresh`** — see Acceptance Reasoning; no dead re-emit/refresh affordance was introduced.
+
+## Acceptance Reasoning
+
+**Substrate migrations and which sections carried each.**
+- *Render primitive → Astro:* frontmatter `description`; Philosophy (§12); Context Loading step 7 (§36, Astro infra) + step 8 (§35, two-tree pin); Phase 2 (§83, `.astro` fan-out + frontmatter direction-contract + named-slot composition + rebuild-before-review); Element 3 (§145, static-subset conventions + reuse-vs-heavier decision).
+- *Input → rendered wireframe variants:* `description`; Philosophy (§12); Context Loading step 5 (§32); Phase 1 (§75); Element 1 altitude-descent (§125); Element 2 grounding (§137); Boundaries (§178).
+- *Pin-write → altitude `design/` folders:* Context Loading step 3 (§31, ad-hoc dir) + step 9 (§37, re-entry probe); Pre-init Refusal (§42); Phase 4 (§115); Element 1 (§125); Element 4 (§156); Boundaries (§178).
+- *Rendered-half → `.astro`:* Context Loading step 8 (§35); Phase 4 (§115); Element 1 refine option (§125); Element 4 (§156); plus the three sibling sources.
+
+**Full-apparatus preservation.** Floor (Phase 3, `node scripts/design-floor.mjs {variantUrl}`, inside determinism envelope), motion pass (Phase 3, `node scripts/design-motion.mjs {variantUrl}`, outside envelope, self-contained media reset preserved), expressive-budget direction-contract (Phase 2 + Element 3), and the one first-level `Task` adversarial pre-read (Phase 3 close, handover now the variant's `.astro` markup + floor findings + motion manifest + direction-contract) all retained with the "sharpens the human's read, never gates" framing and the two-gates-only rule. Gate structure intact — 4 phases, verbatim praxis gate phrase count = **4** (`rg -c` "Wait for user to explicitly approve moving forward" = 4); human-selects-the-reference gate at Phase 2's close preserved. Reuse-vs-heavier decision recorded in Element 3 (§145) and Deviation 2.
+
+**Frontmatter rewrite.** Old vs new recorded in Deviation 1; `name`/`argument-hint`/`user-invocable`/`model`/`effort` preserved; no trigger reword needed (triggers named no stale substrate).
+
+**Four-source lockstep `index.html` → `.astro`.** Post-sweep `rg -n 'index\.html'` over the four sources returns only two hits, both `playground/dist/index.html` (the nav shell — a genuinely different, non-pin file, permitted). Rendered-half naming residue = **zero**. Eight keys confirmed untouched in both templates: pin-meta.yaml keys in order `page`/`altitude`/`variant-basis`/`interactivity-flags`/`provenance`/`budget-profile`/`child-references`/`render-link` (grep confirmed); pin-rationale.md schema-anchor block unchanged.
+
+**`routes.md` reword + scope containment.** `git status --short` shows exactly five modified files (design/SKILL.md, library/SKILL.md, pin-meta.yaml, pin-rationale.md, routes.md) and nothing else. `## Status` "All six routes" line unchanged; no sibling route entry reworded.
+
+**Two closed coordination notes + standing notes carried forward.** Enumerated above.
+
+**Content-equality watch outcome.** No re-emit/refresh affordance was introduced. The composition model's slot re-point is described as a **real edit** (changing which child variant fills a slot — Phase 2, §83), explicitly NOT a re-emit of an unchanged reference; the SKILL states there is no "refresh in place" affordance because a re-emitted identical reference would render nothing new. No dead control that a content-equality/reference-identity gate would swallow.
+
+**Path-reference preflight.** All 16 paths the SKILL names (Astro infra, gate scripts, references, templates, the placeholder `.astro` + `PlaceholderCard.astro`, `design-contract.md`) resolve on disk (`ls`/`-e` all OK).
+
+**Browser road-test outcome.** PASS — build (`design:build`, throwaway built to `dist/`), serve (`design:preview`), direct-URL nav (token/determinism `<link>` applied, direction-contract not leaked, zero client JS), floor (findings array) + motion (manifest with `limitations`) against built output, determinism (identical md5 `c2ceb4bc…`), altitude-pin + `render-link` round-trip (resolves to the existing `.astro`), cleanup (three `ls` error, server stopped via port probe → connection refused). Full verbatim record in `validation-evidence.md`.

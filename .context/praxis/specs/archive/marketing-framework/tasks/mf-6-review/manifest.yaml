@@ -1,0 +1,14 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md verified against the canonical phase-review template at authoring time (not inherited from the Phase 5 predecessor, per the phase-review-format-drift lesson): the spine, pre-spine headers, sub-header enforcement, and severity scheme are runtime-read and not restated; the prompt adds phase context, six Section 1 focus areas, the Validation Results N/A adaptation, and three appendices in the canonical after-Section-3 position"
+    - "Appendix C upgraded from Phase 5's shape: seam 3 (quarterly Decisions → new-cycle pre-seed) is now EXERCISED with both counterparties landed — three-way byte-check (new-cycle SKILL / review SKILL / init File 12) plus a mechanical parse walk — closing the 'reasoned, not exercised' verdict mf-5-review carried; two new seams added (runner sessions grammar → synthesise-plan reads; synthesise-plan plan.md sections → check reads); plus ratified-design-decision verification (pointer-plus-surface pre-seed, sessions-required/syntheses-enrichment, verdict-vocabulary rename)"
+    - "Two-directional gate-contract audit carried from Phase 5's pattern: mf-6-2 exactly three verbatim gates; mf-6-1 and mf-6-3 zero — the phase again holds both polarities of Requirement 11"
+    - "human-decision near-verbatim with the three gates intact; presenter notes route appendix findings into Decision 1 with provenance, present seam verdicts verbatim even when clean, name the Phase 7 inheritance cost, and carry the conditional AVL-ratification clause (no row expected to move; A6 accumulates)"
+    - "review-fix carries the semantic-drift compensation as its lead section (scoping already decided; honour the human-decision record verbatim); fix surface is the three Phase 6 routes; escalation surfaces are init File blocks, spec Data Models, definition files, and the landed Phase 4/5 SKILLs; review-fix index entry keeps dynamic: handoffs: all with the inline departure comment (the spec's settled convention)"
+    - "documentation adapts templates/documentation/review.md with Phase 6 boundary mechanics (current_phase → 7, next_task → mf-7-1) and two phase obligations: the session re-carries the seam verdicts verbatim (Phase 7's brand-adaptation authors and Phase 8's scenario e read them), and Step 4a expects the explicit 'no row closes this phase' AVL disposition with the ratified-edit exception"

@@ -1,0 +1,17 @@
+# Written retroactively by pds-4-review's review-fix (finding L4): the task was
+# inserted mid-phase by the orchestrator and dispatched without a manifest.
+# Everything below is reconstructed from index.yaml's header comment, the three
+# step prompts and the task's handoffs; nothing here changes what ran.
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md   # advisory (tasks/index.yaml advisory_template)
+    evaluator: templates/evaluator/prompt.md    # with php-evaluator.md for the verdict format
+    documentation: templates/documentation/deviation.md   # the prompt names standard.md, or deviation.md when the generator records deviations; it recorded three (D1 to D3)
+  customisations:
+    - "Inserted mid-phase (2026-10-06) by the orchestrator from the pds-4-3 visual-approval gate's first answer (revise): screenshot-1 showed the hero's Backdrop Image field empty ('Select Image') while the live preview rendered the image. Cause: DemoImporter::expandLeafValue() stored a bare attachment ID; ImageField.tsx reads only the {id, url, alt, thumbnail} object the editor itself saves."
+    - "Maker decision (binding): the importer changes, the field does not. {id, url, alt, thumbnail} is the canonical stored image shape by design (it keeps templates free of ad-hoc attachment lookups). ImageField.tsx gains no bare-ID branch; the render logic stays tolerant of bare IDs already stored on existing sites."
+    - "Generator model raised sonnet -> opus (shared importer change with nested descent paths); evaluator and documentation on sonnet."
+    - "Live check folded into the generator (agent-browser on the free site under pds-4-3's state bracket: throwaway twentytwentyone, starter install, editor + front-end capture, restore to an identical state dump); the evaluator verifies the capture and the state, it does not re-run it (lesson capture-evidence-verified-not-re-run-for-asset-gates)."
+    - "Documentation step also registers the task in tasks/index.yaml (it was not there at dispatch), adds pds-4-3a to pds-4-review's dependencies, sets next_task back to pds-4-3 and emits [pds-4-3a -> pds-4-3] for the screenshot-1 retake."
+    - "Context delivery: Mode B (empty context[] plus runtime reads named in each prompt)."

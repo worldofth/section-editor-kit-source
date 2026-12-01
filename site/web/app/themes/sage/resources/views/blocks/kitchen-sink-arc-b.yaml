@@ -1,0 +1,223 @@
+label: 'Kitchen Sink (Arc B)'
+handle: kitchen-sink-arc-b
+templatePath: blocks.kitchen-sink
+category: examples
+fields:
+  - label: 'Section ID'
+    handle: sectionId
+    type: hidden
+    value: kitchen-sink-section-id
+  - label: 'Kitchen Sink Text'
+    handle: ksText
+    type: text
+    triggersPreviewRefresh: true
+    showWhen:
+      field: ksSwitch
+      value: 'true'
+    adornment:
+      pre:
+        icon: info
+  - label: 'Kitchen Sink Email'
+    handle: ksEmail
+    type: email
+  - label: 'Kitchen Sink URL'
+    handle: ksUrl
+    type: url
+  - label: 'Kitchen Sink Password'
+    handle: ksPassword
+    type: password
+  - label: 'Kitchen Sink Number'
+    handle: ksNumber
+    type: number
+  - label: 'Kitchen Sink Textarea'
+    handle: ksTextarea
+    type: textarea
+    showWhen:
+      field: ksSwitch
+      value: 'true'
+  - label: 'Kitchen Sink WYSIWYG'
+    handle: ksWysiwyg
+    type: wysiwyg
+  - label: 'Kitchen Sink oEmbed'
+    handle: ksOembed
+    type: oembed
+  - label: 'Kitchen Sink Select'
+    handle: ksSelect
+    type: select
+    options:
+      options:
+        - label: 'Option One'
+          value: opt-1
+          icon: ''
+        - label: 'Option Two'
+          value: opt-2
+          icon: ''
+  - label: 'Kitchen Sink Select Multiple'
+    handle: ksSelectMultiple
+    type: select
+    options:
+      options:
+        - label: 'Option A'
+          value: opt-a
+          icon: ''
+        - label: 'Option B'
+          value: opt-b
+          icon: ''
+      multiple: true
+  - label: 'Kitchen Sink Radio'
+    handle: ksRadio
+    type: radio
+    options:
+      options:
+        - label: 'Yes'
+          value: 'yes'
+        - label: 'No'
+          value: 'no'
+  - label: 'Kitchen Sink Checkbox'
+    handle: ksCheckbox
+    type: checkbox
+    options:
+      options:
+        - label: 'Check One'
+          value: check-1
+        - label: 'Check Two'
+          value: check-2
+  - label: 'Kitchen Sink Switch'
+    handle: ksSwitch
+    type: switch
+  - label: 'Kitchen Sink Button Group'
+    handle: ksButtonGroup
+    type: button-group
+    options:
+      options:
+        - label: Left
+          value: left
+          icon: ''
+        - label: Right
+          value: right
+          icon: ''
+  - label: 'Kitchen Sink Color'
+    handle: ksColor
+    type: color
+    triggersPreviewRefresh: true
+  - label: 'Kitchen Sink Calendar'
+    handle: ksCalendar
+    type: calendar
+  - label: 'Kitchen Sink Date Range'
+    handle: ksDateRange
+    type: date-range
+  - label: 'Kitchen Sink Time'
+    handle: ksTime
+    type: time
+  - label: 'Kitchen Sink Datetime'
+    handle: ksDatetime
+    type: datetime
+  - label: 'Kitchen Sink Range'
+    handle: ksRangeSingle
+    type: range
+  - label: 'Kitchen Sink Range Dual'
+    handle: ksRangeDual
+    type: range
+    options:
+      dual: true
+  - label: 'Kitchen Sink Icon'
+    handle: ksIcon
+    type: icon
+    options:
+      svgPath: icons/feature-icons.svg
+      icons:
+        - label: Home
+          value: home
+        - label: Star
+          value: star
+  - label: 'Kitchen Sink Image'
+    handle: ksImage
+    type: image
+  - label: 'Kitchen Sink File'
+    handle: ksFile
+    type: file
+  - label: 'Kitchen Sink Gallery'
+    handle: ksGallery
+    type: gallery
+  - label: 'Kitchen Sink Link'
+    handle: ksLink
+    type: link
+  - label: 'Kitchen Sink Address'
+    handle: ksAddress
+    type: address
+  - label: 'Kitchen Sink Map'
+    handle: ksMap
+    type: map
+  - label: 'Kitchen Sink Location'
+    handle: ksLocation
+    type: location
+  - label: 'Kitchen Sink Block Padding'
+    handle: ksBlockPadding
+    type: block-padding
+    options:
+      breakpoints:
+        - label: Mobile
+          value: mobile
+        - label: Desktop
+          value: desktop
+      presets:
+        - label: None
+          value: '0'
+        - label: MD
+          value: 24px
+  - label: 'Kitchen Sink Repeater'
+    handle: ksRepeater
+    type: repeater
+    fields:
+      - label: Platform
+        handle: platform
+        type: text
+      - label: URL
+        handle: url
+        type: url
+  - label: 'Kitchen Sink Tabs'
+    handle: ksTabs
+    type: tabs
+    fields:
+      - label: 'Tab One'
+        handle: tabOne
+        type: tab
+        fields:
+          - label: 'Tab One Heading'
+            handle: tabOneHeading
+            type: text
+          - label: 'Tab One Number'
+            handle: tabOneNumber
+            type: number
+      - label: 'Tab Two'
+        handle: tabTwo
+        type: tab
+        fields:
+          - label: 'Tab Two Color'
+            handle: tabTwoColor
+            type: color
+          - label: 'Tab Two Switch'
+            handle: tabTwoSwitch
+            type: switch
+  - label: 'Kitchen Sink Sections'
+    handle: ksSections
+    type: sections
+    sections:
+      - cta-1
+  - label: 'Kitchen Sink Children'
+    handle: ksChildren
+    type: children
+    sections:
+      - label: 'Child Item'
+        handle: childItem
+        category: examples
+        fields:
+          - label: 'Item Title'
+            handle: itemTitle
+            type: text
+          - label: 'Item Description'
+            handle: itemDescription
+            type: textarea
+          - label: 'Item Image'
+            handle: itemImage
+            type: image

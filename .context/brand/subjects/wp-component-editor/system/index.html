@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<!-- Provenance:
+  - Mirror of index.md (canonical markdown); sources cited there per section
+  - Colour values: sessions/colour-system-v1.md (Lab-approximated; CAM16 regeneration pending)
+  - Type: sessions/typography-system-v1.md · Radius/motion: sessions/spacing-shape-motion-v1.md
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEK — Section Editor Kit: Brand System</title>
+<style>
+  :root {
+    --surface: #F4F0E9; --on-surface: #1E1B16; --surface-variant: #E9E2D3;
+    --on-surface-variant: #4C463A; --outline: #7D7669; --outline-variant: #CDC6B8;
+    --primary: #486556; --anchor: #1B3629; --secondary: #744D99; --tertiary: #77592A;
+    --error: #A7382D;
+  }
+  body { margin: 0; background: var(--surface); color: var(--on-surface);
+         font-family: Manrope, -apple-system, sans-serif; font-size: 18px; line-height: 1.45; }
+  main { max-width: 880px; margin: 0 auto; padding: 48px 24px 96px; }
+  h1 { font-family: Bitter, Georgia, serif; font-weight: 500; font-size: 45px; line-height: 1.15; letter-spacing: -0.015em; }
+  h2 { font-family: Bitter, Georgia, serif; font-weight: 500; font-size: 31px; line-height: 1.25; letter-spacing: -0.01em; margin-top: 2.5em; }
+  h3 { font-size: 21.5px; font-weight: 600; line-height: 1.45; }
+  p  { max-width: 68ch; }
+  code, .mono { font-family: 'Roboto Mono', monospace; font-size: 0.9em; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin: 16px 0; }
+  .sw { border-radius: 4px; padding: 14px 12px; font-size: 12.5px; line-height: 1.4; border: 1px solid var(--outline-variant); }
+  .sw .hex { opacity: .8; }
+  .dark-panel { background: #1E1B16; color: #E6E2DB; border-radius: 4px; padding: 20px; }
+  .dark-panel h3 { color: #E6E2DB; margin-top: 0; }
+  table { border-collapse: collapse; margin: 16px 0; font-size: 15px; }
+  th, td { text-align: left; padding: 8px 14px 8px 0; border-bottom: 1px solid var(--outline-variant); vertical-align: top; }
+  .axis { position: relative; width: 260px; height: 10px; border-radius: 3px;
+          background: linear-gradient(90deg, var(--surface-variant), var(--primary)); }
+  .axis span { position: absolute; top: -5px; font-size: 11px; }
+  .radius-row { display: flex; gap: 16px; align-items: flex-end; margin: 16px 0; }
+  .radius-demo { background: #fff; border: 1px solid var(--outline); width: 110px; height: 64px;
+                 display: flex; align-items: center; justify-content: center; font-size: 12.5px; }
+  .pill-btn { background: var(--anchor); color: var(--surface); border-radius: 9999px;
+              padding: 12px 26px; font-weight: 600; font-size: 15px; display: inline-block; }
+  .note { font-size: 15px; color: var(--on-surface-variant); }
+  .tag { display: inline-block; background: var(--surface-variant); color: var(--on-surface-variant);
+         border-radius: 2px; padding: 1px 8px; font-size: 12.5px; letter-spacing: .02em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>SEK — Section Editor Kit</h1>
+  <p><strong>A section system for WordPress.</strong> Meaning is the carrier of value: SEK exists so the value a maker builds into their sections survives into the client's daily operation of the site. This page renders the brand system; the canonical source is <code>index.md</code>, the machine files are <code>tokens.json</code>, <code>voice.yaml</code>, and <code>rules.json</code>.</p>
+  <p><span class="tag">IS</span> flow · agency · grounded &nbsp; <span class="tag">SOUNDS</span> considered · grounded · precise</p>
+
+  <h2>Colour — light scheme</h2>
+  <p class="note">Seed <code>#1B3629</code> (HCT 165/19/20). Triadic structure: green identity, amber warm reserve, lavender cold highlight. Values Lab-approximated; regenerate with CAM16 before use in code.</p>
+  <div class="swatches">
+    <div class="sw" style="background:#F4F0E9">surface <span class="hex">#F4F0E9</span></div>
+    <div class="sw" style="background:#E9E2D3">surface-variant <span class="hex">#E9E2D3</span></div>
+    <div class="sw" style="background:#486556;color:#fff">primary <span class="hex">#486556</span></div>
+    <div class="sw" style="background:#C9EAD8;color:#052014">primary-container <span class="hex">#C9EAD8</span></div>
+    <div class="sw" style="background:#1B3629;color:#F4F0E9">brand-anchor <span class="hex">#1B3629</span></div>
+    <div class="sw" style="background:#744D99;color:#fff">secondary <span class="hex">#744D99</span></div>
+    <div class="sw" style="background:#EFDBFF;color:#28074D">secondary-container <span class="hex">#EFDBFF</span></div>
+    <div class="sw" style="background:#77592A;color:#fff">tertiary <span class="hex">#77592A</span></div>
+    <div class="sw" style="background:#FFDDB1;color:#281900">tertiary-container <span class="hex">#FFDDB1</span></div>
+    <div class="sw" style="background:#A7382D;color:#fff">error <span class="hex">#A7382D</span></div>
+    <div class="sw" style="background:#FFDAD4;color:#3E0500">error-container <span class="hex">#FFDAD4</span></div>
+  </div>
+
+  <div class="dark-panel">
+    <h3>Dark scheme — warm darks, never cool near-blacks</h3>
+    <div class="swatches">
+      <div class="sw" style="background:#1E1B16;color:#E6E2DB;border-color:#4C463A">surface <span class="hex">#1E1B16</span></div>
+      <div class="sw" style="background:#AECEBD;color:#1B3629">primary <span class="hex">#AECEBD</span></div>
+      <div class="sw" style="background:#314C3F;color:#C9EAD8">primary-container <span class="hex">#314C3F</span></div>
+      <div class="sw" style="background:#DEB7FF;color:#411E65">secondary <span class="hex">#DEB7FF</span></div>
+      <div class="sw" style="background:#E7C08C;color:#442C00">tertiary <span class="hex">#E7C08C</span></div>
+      <div class="sw" style="background:#FFB4A7;color:#6B0000">error <span class="hex">#FFB4A7</span></div>
+    </div>
+  </div>
+  <p class="note">WCAG 2.2 AA floor with zero exceptions; tones move instead. AA is the target, not AAA: the headroom is kept as design flexibility.</p>
+
+  <h2>Type</h2>
+  <p class="note">Bitter (display, ≥26px only; never inside the React editor) · Manrope (body and UI) · Roboto Mono (technical register). Base 18px, minor third. Renders faithfully only where the fonts are installed.</p>
+  <div style="font-family:Bitter,Georgia,serif;font-weight:500;font-size:45px;line-height:1.15;letter-spacing:-0.015em">Sections carry meaning forward</div>
+  <p>The section is the unit of thought. Its config lives beside it, its meaning survives the handover, and the person who inherits it can read <code>theme.json</code> without archaeology.</p>
+  <p style="font-size:15px;font-weight:600;margin-bottom:2px">Field label at editor sizes — Manrope 600</p>
+  <p style="font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--on-surface-variant);margin-top:0">Overline · grouping label</p>
+  <table>
+    <tr><th>Token</th><th>Size / line-height</th><th>Face</th></tr>
+    <tr><td><code>xs</code></td><td>12.5px / 1.4</td><td>Manrope — captions, overlines</td></tr>
+    <tr><td><code>sm</code></td><td>15px / 1.5</td><td>Manrope — editor body, labels</td></tr>
+    <tr><td><code>md</code></td><td>18px / 1.45</td><td>Manrope — body</td></tr>
+    <tr><td><code>lg</code></td><td>21.5px / 1.45</td><td>Manrope — lead, h5/h6</td></tr>
+    <tr><td><code>xl</code></td><td>26px / 1.35</td><td>Bitter enters — h4</td></tr>
+    <tr><td><code>2xl</code>–<code>5xl</code></td><td>31 / 37.5 / 45 / 54px</td><td>Bitter — h3, h2, h1, marketing display</td></tr>
+  </table>
+
+  <h2>Shape</h2>
+  <div class="radius-row">
+    <div class="radius-demo" style="border-radius:0">none · 0</div>
+    <div class="radius-demo" style="border-radius:2px">xs · 2px</div>
+    <div class="radius-demo" style="border-radius:4px">sm · 4px</div>
+    <span class="pill-btn">pill · the moment</span>
+  </div>
+  <p class="note">The 6–16px middle band is deliberately absent: the jump from 4px to pill is field-and-moments in shape. Nested rounding: inner = outer − padding.</p>
+
+  <h2>Motion</h2>
+  <p>SEK moves like a well-made drawer closing: a confident start, a long soft settle, and the warmth in the timing, not the bounce. The warmth device is the stagger, never the spring.</p>
+  <table>
+    <tr><th>Tier</th><th>Easing</th><th>cubic-bezier</th><th>Duration</th></tr>
+    <tr><td>Return</td><td><code>ease-out</code></td><td>(0.3, 0.15, 0.18, 1)</td><td>250ms</td></tr>
+    <tr><td>Short</td><td><code>ease-out</code></td><td>(0.3, 0.15, 0.18, 1)</td><td>400ms</td></tr>
+    <tr><td>Mid</td><td><code>ease-out-cubic</code></td><td>(0.33, 1, 0.68, 1)</td><td>1000ms</td></tr>
+    <tr><td>Long</td><td><code>ease-out-expo</code></td><td>(0.16, 1, 0.3, 1)</td><td>1500ms</td></tr>
+    <tr><td>Stagger</td><td colspan="3">25 / 50 / 100 / 150ms, smaller trailing amplitudes</td></tr>
+    <tr><td>Reduced motion</td><td colspan="3">all durations → 1ms; events preserved</td></tr>
+  </table>
+
+  <h2>The axes (bimodal nets, never middles)</h2>
+  <table>
+    <tr><td>cool → warm</td><td><div class="axis"><span style="left:41%">▼</span></div></td><td>40–45</td></tr>
+    <tr><td>geometric → organic</td><td><div class="axis"><span style="left:39%">▼</span></div></td><td>40</td></tr>
+    <tr><td>restrained → expressive</td><td><div class="axis"><span style="left:44%">▼</span></div></td><td>45</td></tr>
+    <tr><td>dense → open</td><td><div class="axis"><span style="left:39%">▼</span><span style="left:66%">▽</span></div></td><td>40 editor · 67 marketing</td></tr>
+  </table>
+  <p class="note">Each position encodes a field lean + a sanctioned break + a budget. Designing to the literal middle is off-brand.</p>
+
+  <h2>Voice, in one breath</h2>
+  <p>Creator primary, Caregiver secondary. 80% serious, 55% casual, 80% matter-of-fact. The three-beat: here it is, then why it is built that way, then how that creates and protects meaning. No em dashes, ever. Say <em>section</em>, never component or block. Never "solution". Full schema: <code>voice.yaml</code>; per-component rules: <code>rules.json</code>; AI entry point: <code>llms.txt</code>.</p>
+</main>
+</body>
+</html>

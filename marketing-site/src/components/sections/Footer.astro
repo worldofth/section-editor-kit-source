@@ -1,0 +1,56 @@
+---
+// F1  -  Footer / exit band (shared base). The dark exit band used on all five
+// website pages: a wordmark, a per-page set of secondary route links, and a
+// repeat starter-kit CTA. Extracted from the settled home design (design-c) as
+// the first reuse-by-reference section - restyle here propagates to every
+// page that imports it.
+//
+// Per-page variation is the `links` named slot: the chrome (brand-anchor band,
+// wordmark, lavender CTA pill) is shared; each page projects its own secondary
+// links via <Fragment slot="links">. Plain class="...", real <slot>, no
+// className / class:list / client:*; no {expr}. Tokens resolve through the
+// importing page's global.css layer - this section imports no CSS itself,
+// exactly as PlaceholderCard does.
+//
+// Default (every-page) content added at ms-5-1: a second row carrying the
+// maker identity + contact line and the in-site /privacy + /terms legal links.
+// These are NOT the per-page links slot - they render on all five pages. The
+// top row (wordmark, links slot, "Get the starter kit" button) is unchanged;
+// only an outer wrapper and the bottom row are added. Since gl-4-2 the contact
+// line links the /contact/ page (a Netlify form) instead of showing an email
+// address: no email address or postal address is published on the site (spec
+// D12), so the shared contact-address module the three legal surfaces once read
+// has been deleted.
+// The playground's static subset (no {expr}) is right for a design source and
+// is set aside here, as the spec does for the deployable site.
+//
+// Composes the shared Button element (E3) as the starter-kit CTA - the on-dark
+// button treatment was lifted from this footer, so adopting the shared element
+// leaves the footer a visual no-op while making a button restyle propagate here
+// automatically. The "Get the starter kit" label is projected as the button's
+// content.
+//
+// Lifted from playground/src/components/sections/Footer.astro verbatim - same
+// markup, classes, and slots (ms-2-2). Button's href is now threaded to the
+// in-site /starter-kit route (ms-3-3, the site-wide URL-threading pass) -
+// there is no external URL in this section to route through src/config/urls.ts.
+import Button from '../elements/Button.astro'
+---
+<footer class="bg-[var(--sek-color-brand-anchor)] text-[color:var(--sek-color-surface)]">
+  <div class="mx-auto flex max-w-6xl flex-col gap-10 px-6 py-14">
+    <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+      <p class="font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-lg)] font-semibold">Section Editor Kit</p>
+      <div class="flex flex-wrap items-center gap-6 text-[length:var(--sek-font-size-sm)] [--sek-btn-pad:0.5rem_1.25rem] [--sek-btn-text:var(--sek-font-size-sm)]">
+        <slot name="links" />
+        <Button href="/starter-kit/">Get the starter kit</Button>
+      </div>
+    </div>
+    <div class="flex flex-col gap-4 text-[length:var(--sek-font-size-sm)] md:flex-row md:items-center md:justify-between">
+      <p>Section Editor Kit is made and maintained in the UK. Get in touch through the <a href="/contact/" class="underline decoration-[var(--sek-color-outline)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:decoration-[var(--sek-color-surface)]">contact page</a>.</p>
+      <div class="flex flex-wrap gap-6">
+        <a href="/privacy/" class="underline decoration-[var(--sek-color-outline)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:decoration-[var(--sek-color-surface)]">Privacy</a>
+        <a href="/terms/" class="underline decoration-[var(--sek-color-outline)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:decoration-[var(--sek-color-surface)]">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>

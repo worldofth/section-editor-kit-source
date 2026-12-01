@@ -1,0 +1,54 @@
+total_questions: 6
+weight_scale: "1-5 (1=emerging, 2=repeated, 3=established, 4=core, 5=fundamental)"
+
+framework_id: pattern-surfacing
+framework_category: visual
+coverage_lenses:
+  - recurring-qualities
+  - connotative-patterns
+  - tensions-and-contradictions
+  - surprising-connections
+  - myth-layer-reading
+
+questions:
+  - id: denotative-property-inventory
+    weight: 2
+    lens: recurring-qualities
+    status: active
+    summary: "Surfaces the specific visual properties recurring across the reference set at the denotative layer — colour temperatures, shape vocabularies, typographic registers, density behaviours"
+    file: denotative-property-inventory.md
+
+  - id: connotative-meaning-across-set
+    weight: 2
+    lens: connotative-patterns
+    status: active
+    summary: "Identifies the emotional and cultural meanings that the recurring visual properties carry at the Barthes connotation layer"
+    file: connotative-meaning-across-set.md
+
+  - id: productive-tension-within-set
+    weight: 2
+    lens: tensions-and-contradictions
+    status: active
+    summary: "Names qualities within the reference set that pull in opposite directions and identifies which tensions the brand should hold rather than resolve"
+    file: productive-tension-within-set.md
+
+  - id: anti-reference-rejection-quality-contrast
+    weight: 2
+    lens: tensions-and-contradictions
+    status: active
+    summary: "Contrasts the anti-reference rejection qualities against the aspirational recurring qualities to surface where the brand's character is sharpest"
+    file: anti-reference-rejection-quality-contrast.md
+
+  - id: rhetorical-figure-across-unlike-references
+    weight: 2
+    lens: surprising-connections
+    status: active
+    summary: "Identifies references that appear formally unlike each other but share a Bonsiepe rhetorical figure — the unexpected common thread that is typically the most generative finding"
+    file: rhetorical-figure-across-unlike-references.md
+
+  - id: myth-layer-worldview-reading
+    weight: 2
+    lens: myth-layer-reading
+    status: active
+    summary: "Surfaces the implicit worldview or belief system the references collectively assume at the Barthes myth layer"
+    file: myth-layer-worldview-reading.md

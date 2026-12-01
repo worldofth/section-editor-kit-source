@@ -1,0 +1,22 @@
+---
+// F3 — Prose statement band (shared base). A left-set prose band in the page
+// spine: an eyebrow, a display statement line, a supporting paragraph, and an
+// optional link. Carries single ideas and section intros on the light surface
+// (home "The idea"; the how-it-works and compare intros reuse this base). The
+// value-preserved-upward payoff is an F3 *variant* on a dark card — a separate
+// treatment with its own surface and structure, not this base.
+//
+// Per-instance content is projected via named slots: `eyebrow`, `statement`,
+// `support`, and an optional `link` (omit it and nothing renders). The section
+// wrapper and the page-level vertical rhythm stay on the instance; this base is
+// just the inner measured column (max-w-4xl in the max-w-6xl spine), so a page
+// places it where its spine wants it. Static subset only: plain class, real
+// <slot>, no className / class:list / {expr} / client:*. Tokens resolve through
+// the importing page's playground.css.
+---
+<div class="max-w-4xl">
+  <p class="text-[length:var(--sek-font-size-sm)] font-semibold uppercase tracking-[0.18em] text-[color:var(--sek-color-on-surface-variant)]"><slot name="eyebrow" /></p>
+  <p class="mt-6 max-w-3xl font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-3xl)] font-medium leading-[1.2]"><slot name="statement" /></p>
+  <p class="mt-7 max-w-xl text-[length:var(--sek-font-size-md)] leading-relaxed text-[color:var(--sek-color-on-surface-variant)]"><slot name="support" /></p>
+  <slot name="link" />
+</div>

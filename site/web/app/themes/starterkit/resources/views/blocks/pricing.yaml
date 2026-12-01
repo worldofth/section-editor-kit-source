@@ -1,0 +1,92 @@
+label: Pricing
+handle: pricing
+templatePath: blocks.pricing
+category: content
+icon: tag
+description: Eyebrow + heading and a period toggle above a 3-up repeater grid of pricing plan columns.
+
+fields:
+  - label: Eyebrow
+    handle: eyebrow
+    type: text
+    description: Uppercase label above the heading
+
+  - label: Heading
+    handle: heading
+    type: text
+    description: Section heading
+    validation:
+      - type: required
+        message: Heading is required
+
+  - label: Period Toggle
+    handle: periodToggle
+    type: button-group
+    description: Per-project vs. monthly-retainer period label
+    options:
+      display: text
+      options:
+        - label: Per project
+          value: per-project
+        - label: Monthly retainer
+          value: monthly-retainer
+
+  - label: Plans
+    handle: plans
+    type: repeater
+    description: Pricing plan columns (name, price, popular badge, included items, accent, CTA)
+    options:
+      maxEntries: 4
+    fields:
+      - label: Plan Name
+        handle: planName
+        type: text
+
+      - label: Price
+        handle: price
+        type: number
+        description: Leave empty for a "Custom" price (e.g. the bespoke/talk-to-us plan)
+
+      - label: Most Popular
+        handle: popular
+        type: switch
+        description: Highlights this plan as the featured/most-popular column
+
+      - label: Included
+        handle: included
+        type: checkbox
+        description: Ticked list of what's included in this plan
+        options:
+          options:
+            - label: Discovery
+              value: discovery
+            - label: Design
+              value: design
+            - label: Build
+              value: build
+            - label: 3-month care
+              value: care-3-month
+            - label: Everything in Studio
+              value: everything-in-studio
+            - label: Ongoing retainer
+              value: ongoing-retainer
+
+      - label: Accent Color
+        handle: accentColor
+        type: color
+        description: Per-plan accent fill, shown only on the featured (Most Popular) plan. Held neutral per brand constraint -- demo values are off-white tones, not saturated colors.
+
+      - label: CTA
+        handle: cta
+        type: link
+        description: Choose-plan CTA
+        options:
+          types:
+            - url
+            - page
+            - anchor
+          anchors:
+            - label: Top
+              value: "#top"
+            - label: Footer
+              value: "#footer"

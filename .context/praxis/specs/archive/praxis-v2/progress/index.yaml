@@ -1,0 +1,418 @@
+spec: praxis-v2
+total_sessions: 46
+last_session: 46
+
+sessions:
+  - number: 1
+    timestamp: 2026-03-18T00:00:00Z
+    task_id: pv2-1-1
+    task_title: Create .claude-new directory skeleton and carry over unchanged files
+    status: passed
+    type: standard
+    file: session-001.md
+    lessons_applied: [directory-structure]
+
+  - number: 2
+    timestamp: 2026-03-18T00:00:00Z
+    task_id: pv2-1-2
+    task_title: Extract coding step templates from coding-agent.md
+    status: passed
+    type: standard
+    file: session-002.md
+    lessons_applied: [premature-abstraction, refactors-replace]
+
+  - number: 3
+    timestamp: 2026-03-18T00:00:00Z
+    task_id: pv2-1-3
+    task_title: Extract validation step templates from validation-agent.md
+    status: passed
+    type: deviation
+    file: session-003.md
+    lessons_applied: []
+
+  - number: 4
+    timestamp: 2026-03-18T00:00:00Z
+    task_id: pv2-1-4
+    task_title: Extract documentation step templates from documentation-agent.md
+    status: passed
+    type: standard
+    file: session-004.md
+    lessons_applied: []
+
+  - number: 5
+    timestamp: 2026-03-18T00:00:00Z
+    task_id: pv2-1-5
+    task_title: Extract review pipeline templates from review-agent.md and review-fix skill
+    status: passed
+    type: standard
+    file: session-005.md
+    lessons_applied: [refactors-replace]
+
+  - number: 6
+    timestamp: 2026-03-18T00:00:00Z
+    task_id: pv2-1-6
+    task_title: Extract scout agent template and integrate diagrams into documentation step
+    status: passed
+    type: standard
+    file: session-006.md
+    lessons_applied: []
+
+  - number: 7
+    timestamp: 2026-03-18T00:00:00Z
+    task_id: pv2-1-7
+    task_title: Create base pipeline templates and composition diagram
+    status: passed
+    type: standard
+    file: session-007.md
+    lessons_applied: []
+
+  - number: 8
+    timestamp: 2026-03-18T00:00:00Z
+    task_id: pv2-1-8
+    task_title: Create task folder index schema and manifest format reference documents
+    status: passed
+    type: standard
+    file: session-008.md
+    lessons_applied: []
+
+  - number: 9
+    timestamp: 2026-03-18T10:15:00Z
+    task_id: phase-1-review-fix
+    task_title: Phase 1 review remediation
+    status: passed
+    type: review-fix
+    file: session-009.md
+    lessons_applied: []
+
+  - number: 10
+    timestamp: 2026-03-18T11:00:00Z
+    task_id: pv2-2-1
+    task_title: Write thin work-next SKILL.md — sequential execution path
+    status: passed
+    type: standard
+    file: session-010.md
+    lessons_applied: [conversational-vs-autonomous, out-of-scope-validation, yaml-frontmatter]
+
+  - number: 11
+    timestamp: 2026-03-18T11:00:00Z
+    task_id: pv2-2-4
+    task_title: Adapt manage-tasks skill for folder-based tasks
+    status: passed
+    type: standard
+    file: session-011.md
+    lessons_applied: []
+
+  - number: 12
+    timestamp: 2026-03-18T11:00:00Z
+    task_id: pv2-2-5
+    task_title: Adapt remaining carried-over skills for new system
+    status: passed
+    type: standard
+    file: session-012.md
+    lessons_applied: []
+
+  - number: 13
+    timestamp: 2026-03-18T14:20:00Z
+    task_id: pv2-2-2
+    task_title: Write thin work-next — parallel execution path with worktree integration
+    status: passed
+    type: standard
+    file: session-013.md
+    lessons_applied: [conversational-vs-autonomous]
+
+  - number: 14
+    timestamp: 2026-03-18T14:20:00Z
+    task_id: pv2-2-3
+    task_title: Compose a test task folder by hand and execute through new work-next
+    status: passed
+    type: standard
+    file: session-014.md
+    lessons_applied: [acceptance-criteria, out-of-scope-validation]
+
+  - number: 15
+    timestamp: 2026-03-18T16:00:00Z
+    task_id: phase-2-review-fix
+    task_title: Phase 2 review remediation
+    status: passed
+    type: review-fix
+    file: session-015.md
+    lessons_applied: []
+
+  - number: 16
+    timestamp: 2026-03-18T17:48:00Z
+    task_id: pv2-3-1
+    task_title: Update create-tasks for folder-based task output with template composition
+    status: passed
+    type: standard
+    file: session-016.md
+    lessons_applied: [acceptance-criteria]
+
+  - number: 17
+    timestamp: 2026-03-18T17:48:00Z
+    task_id: pv2-3-2
+    task_title: Update create-plan for richer task structure with template suggestions
+    status: passed
+    type: standard
+    file: session-017.md
+    lessons_applied: []
+
+  - number: 18
+    timestamp: 2026-03-18T17:48:00Z
+    task_id: pv2-3-3
+    task_title: Run the component-selector-preview test feature through create-spec
+    status: superseded
+    type: standard
+    file: session-018.md
+    lessons_applied: []
+
+  - number: 19
+    timestamp: 2026-03-18T19:00:00Z
+    task_id: pv2-3-4
+    task_title: Run the test feature through create-plan
+    status: superseded
+    type: standard
+    file: session-019.md
+    lessons_applied: []
+
+  - number: 20
+    timestamp: 2026-03-18T20:15:00Z
+    task_id: pv2-3-6
+    task_title: Execute one task from the test feature through new work-next
+    status: passed
+    type: standard
+    file: session-020.md
+    lessons_applied: [acceptance-criteria, out-of-scope-validation]
+
+  - number: 21
+    timestamp: 2026-03-18T21:00:00Z
+    task_id: phase-3-review-fix
+    task_title: Phase 3 review remediation
+    status: passed
+    type: review-fix
+    file: session-021.md
+    lessons_applied: []
+
+  - number: 22
+    timestamp: 2026-03-18T22:30:00Z
+    task_id: pause
+    task_title: Contemplative pause — Phases 1, 2, 3
+    status: passed
+    type: pause
+    file: session-022.md
+    lessons_applied: []
+
+  - number: 23
+    timestamp: 2026-03-19T00:00:00Z
+    task_id: pv2-4-1
+    task_title: Update review skill for task-folder-based reviews
+    status: passed
+    type: standard
+    file: session-023.md
+    lessons_applied: [refactors-replace]
+
+  - number: 24
+    timestamp: 2026-03-19T01:00:00Z
+    task_id: pv2-4-2
+    task_title: Implement generative review-fix with task and sub-phase creation
+    status: passed
+    type: standard
+    file: session-024.md
+    lessons_applied: [review-fix-all-scope]
+
+  - number: 25
+    timestamp: 2026-03-19T02:00:00Z
+    task_id: pv2-4-3
+    task_title: Implement frozen snapshot comparison for template evolution guidance
+    status: passed
+    type: standard
+    file: session-025.md
+    lessons_applied: []
+
+  - number: 26
+    timestamp: 2026-03-19T03:00:00Z
+    task_id: phase-4-review-fix
+    task_title: Phase 4 review remediation
+    status: passed
+    type: review-fix
+    file: session-026.md
+    lessons_applied: [review-fix-all-scope, refactors-replace]
+
+  - number: 27
+    timestamp: 2026-03-19T04:00:00Z
+    task_id: pv2-5-1
+    task_title: Update create-spec with research subagent phase
+    status: passed
+    type: standard
+    file: session-027.md
+    lessons_applied: [conversational-vs-autonomous]
+
+  - number: 28
+    timestamp: 2026-03-19T05:00:00Z
+    task_id: pv2-5-2
+    task_title: Update create-spec for template library awareness
+    status: passed
+    type: standard
+    file: session-028.md
+    lessons_applied: []
+
+  - number: 29
+    timestamp: 2026-03-19T06:00:00Z
+    task_id: phase-5-review-fix
+    task_title: Phase 5 review remediation
+    status: passed
+    type: review-fix
+    file: session-029.md
+    lessons_applied: []
+
+  - number: 30
+    timestamp: 2026-03-19T07:00:00Z
+    task_id: pv2-6-1
+    task_title: Define context window stats collection in all handoff templates
+    status: passed
+    type: standard
+    file: session-030.md
+    lessons_applied: []
+
+  - number: 31
+    timestamp: 2026-03-19T08:00:00Z
+    task_id: pv2-6-2
+    task_title: Add orchestrator-level context monitoring to work-next
+    status: passed
+    type: standard
+    file: session-031.md
+    lessons_applied: [premature-abstraction]
+
+  - number: 32
+    timestamp: 2026-03-19T08:00:00Z
+    task_id: pv2-6-3
+    task_title: Integrate context stats into review template feedback loop
+    status: passed
+    type: standard
+    file: session-032.md
+    lessons_applied: [premature-abstraction]
+
+  - number: 33
+    timestamp: 2026-03-19T10:00:00Z
+    task_id: phase-6-review-fix
+    task_title: Phase 6 review remediation
+    status: passed
+    type: review-fix
+    file: session-033.md
+    lessons_applied: []
+
+  - number: 34
+    timestamp: 2026-03-19T10:24:52Z
+    task_id: review-fix
+    task_title: "Phase 6 re-review remediation (N1)"
+    status: passed
+    type: review-fix
+    file: session-034.md
+    lessons_applied: []
+
+  - number: 35
+    timestamp: 2026-03-19T11:00:00Z
+    task_id: pv2-7-1
+    task_title: Create task execution pipeline diagram
+    status: passed
+    type: standard
+    file: session-035.md
+    lessons_applied: [diagrams-during-planning]
+
+  - number: 36
+    timestamp: 2026-03-19T11:00:00Z
+    task_id: pv2-7-2
+    task_title: Create template composition flow diagram
+    status: passed
+    type: standard
+    file: session-036.md
+    lessons_applied: []
+
+  - number: 37
+    timestamp: 2026-03-19T11:00:00Z
+    task_id: pv2-7-3
+    task_title: Create scout agent flow diagram
+    status: passed
+    type: standard
+    file: session-037.md
+    lessons_applied: []
+
+  - number: 38
+    timestamp: 2026-03-19T11:00:00Z
+    task_id: pv2-7-4
+    task_title: Create feedback loop diagram
+    status: passed
+    type: standard
+    file: session-038.md
+    lessons_applied: []
+
+  - number: 39
+    timestamp: 2026-03-19T11:00:00Z
+    task_id: pv2-7-5
+    task_title: Create orchestrator control flow diagram
+    status: passed
+    type: standard
+    file: session-039.md
+    lessons_applied: []
+
+  - number: 40
+    timestamp: 2026-03-19T12:00:00Z
+    task_id: phase-7-review-fix
+    task_title: Phase 7 review remediation
+    status: passed
+    type: review-fix
+    file: session-040.md
+    lessons_applied: []
+
+  - number: 41
+    timestamp: 2026-03-19T13:00:00Z
+    task_id: pv2-8-1
+    task_title: Pre-cutover verification checklist
+    status: passed
+    type: standard
+    file: session-041.md
+    lessons_applied: [fix-all-errors]
+
+  - number: 42
+    timestamp: 2026-03-19T14:00:00Z
+    task_id: pv2-8-2
+    task_title: Execute the rename ceremony (.claude-new to .claude)
+    status: passed
+    type: deviation
+    file: session-042.md
+    lessons_applied: [refactors-replace]
+
+  - number: 43
+    timestamp: 2026-03-19T15:00:00Z
+    task_id: pv2-8-3
+    task_title: Archive completed specs
+    status: passed
+    type: standard
+    file: session-043.md
+    lessons_applied: []
+
+  - number: 44
+    timestamp: 2026-03-19T16:00:00Z
+    task_id: pv2-8-4
+    task_title: End-to-end pipeline verification in final .claude location
+    status: passed
+    type: standard
+    file: session-044.md
+    lessons_applied: [acceptance-criteria, out-of-scope-validation]
+
+  - number: 45
+    timestamp: 2026-03-19T17:00:00Z
+    task_id: pv2-8-5
+    task_title: Update CLAUDE.md and write system documentation
+    status: passed
+    type: standard
+    file: session-045.md
+    lessons_applied: []
+
+  - number: 46
+    timestamp: 2026-03-19T18:00:00Z
+    task_id: pv2-8-6
+    task_title: Clean up .claude-old directory
+    status: passed
+    type: standard
+    file: session-046.md
+    lessons_applied: []

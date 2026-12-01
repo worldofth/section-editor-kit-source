@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapted from general.md in its Mode-B self-contained-astro shape (empty context[] + runtime-read list). Three deliverables: (1) build the Article route (src/pages/article.astro) from playground article/designs/variant-c under BaseLayout but leave it unlinked; (2) author a SINGLE SHOW_ARTICLES constant in src/config/ gating the Home ArticlesTeaser render and the How-it-works article links (one toggle the later content spec flips); (3) thread EVERY external href (nav, footer, CTAs, Compare/Home outbound doors) through src/config/urls.ts so zero external hosts are hardcoded outside urls.ts."
+    - "Embeds the general.md 'Cross-cutting capability/constant changes' discipline for the URL threading: grep the whole marketing-site/src for hardcoded external hosts first, decide each site, fix all in one pass — the evaluator's sweep is must-be-zero across both src/ and the built dist/."
+    - "Evaluator adapted to the Isolated Sub-Package profile (marketing-type-check + marketing-test + marketing-build) PLUS a must-be-zero hardcoded-external-host sweep over src/ AND dist/, a single-flag audit (exactly one SHOW_ARTICLES definition; flipping it is the only edit needed to reveal articles), and a browser confirmation that article surfaces are ABSENT when the flag is false and the /article route is unlinked."
+    - "Documentation uses deviation.md: the flag-mechanism design + cross-file URL threading involve real adaptation choices across many files, so deviations are expected and recorded inline."

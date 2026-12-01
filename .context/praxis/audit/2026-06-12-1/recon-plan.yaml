@@ -1,0 +1,345 @@
+audit: "2026-06-12-1"
+scope: "full codebase"
+sample_selection_rationale: >
+  Seven source files were sampled across the codebase's primary layers to ground
+  area boundaries in observed code. Selection was constrained by the close-delta
+  context: the only source-code change since yesterday's audit (2026-06-11-1)
+  is commit 788be87f, which modifies only framework template files inside
+  .frameworks/ and .context/praxis/templates/ — no src/, tests/, site/, or
+  vite-plugins/ paths changed. The baseline signals (clean type-check, lint, and
+  build) are byte-identical to yesterday's. Given this, sampling was targeted at
+  the areas where yesterday's audit returned the highest-density finding clusters
+  and at one new area (src/hooks/) that was not covered in yesterday's plan.
+
+  (1) src/lib/migrations/migrateSections.ts (lines 1–80) — the cross-language
+  algorithmic core. Sampled to confirm the cross-source-schema-parity surface
+  (weight 5 lesson) is still the primary boundary-contract-drift risk and to
+  verify the comment density observed yesterday is unchanged.
+
+  (2) src/lib/apiFetchClient.ts (lines 1–80) — the apiFetch bootstrap.
+  Sampled to reconfirm the error-handling-theater surface in src/lib/ and to
+  verify no new patterns were added since yesterday.
+
+  (3) src/types/index.ts (lines 1–80) — core type module. Sampled to assess
+  whether the types surface has grown or accumulated unreferenced exports since
+  the ftc/wpi spec cycles closed.
+
+  (4) src/admin/mass-migration/MassMigrationPage.tsx (lines 1–80) — the admin
+  island with the highest dead-code concentration in yesterday's audit
+  (admin-dead-code-1 through admin-dead-code-7). Sampled to confirm the dead
+  exported interfaces are still present (no fix landed since yesterday).
+
+  (5) tests/e2e/premium/kitchen-sink.spec.ts (lines 1–80) — the primary e2e
+  regression net. Sampled to reconfirm the test-quality and inconsistent-patterns
+  signals that yesterday's audit found in tests/e2e/.
+
+  (6) site/web/app/plugins/wp-component-editor/includes/RestController.php
+  (lines 1–80) — the free plugin's REST controller. Sampled to confirm the
+  error-handling-theater and inconsistent-patterns signals yesterday's audit
+  found in php-free-plugin.
+
+  (7) site/web/app/plugins/wp-component-editor-pro/includes/Migrations/Runner.php
+  (lines 1–80) — the pro plugin's migrations runner. Sampled to confirm the
+  boundary-contract-drift pairing with src/lib/migrations/ that yesterday's
+  lib-migrations area targeted.
+
+  Sampling rationale: the close-delta context (zero source changes) means
+  yesterday's audit's signals are authoritative for all areas carried forward.
+  Sampling confirmed those signals are unchanged and grounded the one new area
+  (src/hooks/) whose absence from yesterday's plan is a genuine gap — the
+  file inventory shows 15 hook files with paired tests, none of which appeared
+  in any of yesterday's area paths (src/lib/, src/components/fields/,
+  src/components/ui/, src/admin/, src/lib/migrations/, tests/e2e/).
+
+areas:
+  - name: src-lib
+    path: "src/lib/"
+    category_set:
+      - dead-code
+      - premature-abstraction-and-overengineering
+      - error-handling-theater
+    cross_cutting: false
+    effort: medium
+    reasoning: >
+      Restored at the step-2 gate (Decision 1: MODIFY — full sweep). Yesterday's
+      audit (2026-06-11-1) covered this area with the same three categories and
+      returned clean-to-moderate finding density. The human's directive for this
+      cycle is a full re-sweep using the newly wired TypeScript LSP server as the
+      default evidence mechanism, to test whether semantic reference analysis
+      (findReferences, call hierarchy) surfaces issues that yesterday's text-search
+      pass missed. Category set carried forward from yesterday's approved scope.
+
+  - name: components-fields
+    path: "src/components/fields/"
+    category_set:
+      - dead-code
+      - inconsistent-patterns
+      - barrel-files
+    cross_cutting: true
+    effort: medium
+    reasoning: >
+      Restored at the step-2 gate (Decision 1: MODIFY — full sweep). Yesterday's
+      audit covered this area with the same three categories and produced one
+      verified medium-severity inconsistent-patterns finding (GlobalSectionField.tsx
+      bypassing the hook-delegation layer). dead-code and barrel-files are
+      LSP-relevant categories: re-running them with findReferences-backed evidence
+      is a direct test of the tool change against unchanged source. cross_cutting
+      carried forward from yesterday's approved scope (inconsistent-patterns here
+      participates in the spec-cycle drift horizontal axis).
+
+  - name: components-ui
+    path: "src/components/ui/"
+    category_set:
+      - dead-code
+      - inconsistent-patterns
+    cross_cutting: false
+    effort: low
+    reasoning: >
+      Restored at the step-2 gate (Decision 1: MODIFY — full sweep). Yesterday's
+      audit covered this bounded shadcn-derived primitive layer with the same two
+      categories at low effort. dead-code re-runs with LSP findReferences evidence;
+      unused UI primitive exports are a classic shape this layer accumulates.
+
+  - name: admin
+    path: "src/admin/"
+    category_set:
+      - dead-code
+      - error-handling-theater
+      - inconsistent-patterns
+    cross_cutting: false
+    effort: medium
+    reasoning: >
+      Yesterday's audit (2026-06-11-1) produced seven verified dead-code findings
+      in this area (admin-dead-code-1 through admin-dead-code-7), the highest
+      concentration of any area in the dead-code category. All seven were
+      module-only exported interfaces in MassMigrationPage.tsx, ScopeHandleSelect.tsx,
+      MassMigrationPendingChangeList.tsx, MassMigrationPreviewDialog.tsx, and
+      RowActions.tsx. No source fix has landed since that audit (zero src/ changes
+      in git-log-recent.txt between the audit commit e110c6d0 and today). The
+      dead-code pre-filter (ts-prune) is deterministic and these symbols are
+      unchanged; re-auditing confirms findings persist and sets up the fix-dispatch.
+      error-handling-theater was also verified in this area yesterday: the
+      mass-migration island uses a raw wp.apiFetch global declaration rather than
+      the bootstrapped apiFetch module used in the main editor, and the reducer's
+      error-handling surface diverges from the free editor's pattern. Effort medium:
+      bounded area with well-identified candidates from yesterday's outputs.
+
+  - name: tests-e2e
+    path: "tests/e2e/"
+    category_set:
+      - test-quality
+      - inconsistent-patterns
+    cross_cutting: true
+    effort: medium
+    reasoning: >
+      Yesterday's audit returned verified medium-severity findings in both
+      test-quality and inconsistent-patterns for this area. The two
+      inconsistent-patterns findings (tests-e2e-inconsistent-patterns-1 and
+      tests-e2e-inconsistent-patterns-2) involve the premium migration specs
+      bypassing the docker-config.ts constant extraction that all other specs
+      adopt, and migrations-recursive-descent.spec.ts using execSync alongside
+      execFileSync while citing the subprocess-injection lesson in an inline
+      comment — the awareness-without-resolution pattern. The test-quality
+      findings also remain unaddressed (no tests/ changes since yesterday).
+      cross_cutting is true because inconsistent-patterns findings here span the
+      free/ and premium/ suites and correlate with the same pattern observed in
+      components-fields and the PHP plugins. Effort medium: bounded e2e suite
+      with clearly identified target files.
+
+  - name: php-free-plugin
+    path: "site/web/app/plugins/wp-component-editor/"
+    category_set:
+      - error-handling-theater
+      - inconsistent-patterns
+      - comments
+      - entry-point-audit
+    cross_cutting: true
+    effort: medium
+    reasoning: >
+      Yesterday's audit produced verified findings in all three categories for
+      this area. error-handling-theater: ConfigFileManager.php silently suppresses
+      parse errors without surfacing them through the addAdminNotice() path, leaving
+      operators no visibility of configuration failures; multiple other error paths
+      in includes/ were also flagged. inconsistent-patterns: ConfigFileManager.php
+      omits the is-dismissible CSS class on admin notices carried by all other notice
+      sites in the plugin, and does not call addAdminNotice() on parse failure as
+      ConfigLoader.php (the reference implementation) does — a reference-implementation
+      asymmetry pattern. entry-point-audit: the plugin's hook-registration surface
+      (wp-component-editor.php + AdminPages.php bootstrap) was found to have
+      entry-point discipline issues. cross_cutting is true because inconsistent-patterns
+      here contributes to the codebase-wide spec-cycle boundary drift pattern
+      confirmed across all four cross-cutting areas yesterday. Effort medium: 17
+      source classes with clear target files identified.
+
+  - name: php-pro-plugin
+    path: "site/web/app/plugins/wp-component-editor-pro/"
+    category_set:
+      - error-handling-theater
+      - inconsistent-patterns
+      - entry-point-audit
+    cross_cutting: true
+    effort: medium
+    reasoning: >
+      Yesterday's audit produced verified findings in all three retained categories
+      for this area. inconsistent-patterns: three coexisting permission_callback
+      idioms in RestController::register() from three different spec cycles; and
+      GlobalSectionsRepository.php documenting current_time('mysql', true) as the
+      UTC convention while sibling class UsageIndexer.php uses gmdate() instead —
+      a reference-implementation asymmetry pattern that mirrors the one found in the
+      free plugin. error-handling-theater: error surfaces in the migration and
+      global-sections REST endpoints diverge in quality from the pattern the earlier
+      spec cycles established. entry-point-audit: Bootstrap.php's hook registration
+      surface carries the same discipline questions as the free plugin's entry point.
+      NOTE: boundary-contract-drift (language: ts) was initially proposed for this
+      area to capture cross-language contract parity between the PHP Runner and the
+      TS migrations runner. The category's applicability is language: ts (TypeScript
+      interfaces and types only) — it is not applicable to a PHP-only area. The
+      cross-language parity concern is covered by the lib-migrations area's
+      boundary-contract-drift entry, which is the TS-side half of the same contract.
+      Rejected pair recorded in out_of_scope_observations. cross_cutting is true
+      because inconsistent-patterns contributes to the spec-cycle-drift horizontal
+      axis. Effort medium: 14 source classes with well-identified findings from
+      yesterday's audit.
+
+  - name: lib-migrations
+    path: "src/lib/migrations/"
+    category_set:
+      - boundary-contract-drift
+      - comments
+    cross_cutting: true
+    effort: medium
+    reasoning: >
+      Yesterday's audit produced verified findings in both categories for this area.
+      boundary-contract-drift: verified findings established that the TS/PHP contract
+      at the PendingChange shape, migration-rule wire format, and runner input/output
+      types must be re-checked against the three ifm phases. The cross-source-schema-
+      parity lesson (weight 5) and the section-callsites-must-mirror-reconciliations-
+      recursive-descent lesson (weight 5) both flag this layer as requiring byte-
+      symmetric parity with the PHP runner in php-pro-plugin. Sampled Runner.php
+      confirms the pairing is live and the comment density in migrateSections.ts
+      is unchanged (the file-header block references ifm phase numbers and design
+      choices that are phase-specific; comments category applies to assess whether
+      these phase-tagged rationale blocks are still load-bearing or have outlived
+      their context). cross_cutting is true because boundary-contract-drift findings
+      here must synthesise horizontally with php-pro-plugin's boundary-contract-drift
+      findings to form a complete picture of the TS/PHP contract surface. Effort
+      medium: algorithmically non-trivial; PHP parity surface adds depth.
+
+  - name: src-hooks
+    path: "src/hooks/"
+    category_set:
+      - dead-code
+      - error-handling-theater
+    cross_cutting: false
+    effort: low
+    reasoning: >
+      The file inventory (file-inventory.txt lines 14–39) shows 15 hook files in
+      src/hooks/ (usePreview.ts, useGlobalSectionOrphanReconciliation.ts,
+      useRegisteredShortcodes.ts, usePostSearch.ts, useOEmbedPreview.ts,
+      useUserSearch.ts, useUndoRedoShortcuts.ts, useTermSearch.ts,
+      useRegisteredShortcodes.ts, useSvgSprite.tsx, useMigrationFailureDrain.ts,
+      useMenuList.ts, useUndoRedoShortcuts.ts, useGlobalSectionOrphanReconciliation.ts,
+      useFieldVisibility.ts, useChildrenFieldValue.ts). This layer was not covered
+      in yesterday's audit — it sat between src/lib/ and src/components/ without
+      being assigned to either area. The wpi spec cycle added useRegisteredShortcodes
+      and the apiFetch-hook migration (usePostSearch, useUserSearch, useTermSearch
+      migrated to TanStack Query in wpi-5-2/5-3). dead-code is applicable because
+      hook exports that were superseded during the TanStack Query migration may
+      remain as dead exports. error-handling-theater is applicable because hooks that
+      wrap apiFetch (useOEmbedPreview.ts, usePostSearch.ts, useUserSearch.ts,
+      useTermSearch.ts, useMenuList.ts) present error surfaces that may silently
+      drop errors or surface them inconsistently. Effort low: a bounded set of 15
+      files with paired tests; the wpi-5-x refactor scope is well-documented.
+
+  - name: project-aware
+    path: "project-aware"
+    category_set:
+      - lessons-compliance
+    cross_cutting: false
+    effort: low
+    reasoning: >
+      The lessons index contains 61 lessons across five categories, with the
+      highest-weight lessons (5) being: data-layer-context-flow, review-fix-all-scope,
+      out-of-scope-validation, handoff-runtime-read, test-failures-never-out-of-scope,
+      regression-net-chain-pair-and-reachability, bundle-rebuild-precondition-for-
+      typescript-regressions, playwright-spec-multi-layer-assertion-shape, and
+      cross-source-schema-parity. The lessons-compliance category is project-aware
+      and scopes its candidate set to the lessons corpus; it runs once for the full
+      project at this singleton area entry. Yesterday's audit confirmed violations of
+      the subprocess-injection-via-args-array lesson (weight 2) in
+      migrations-recursive-descent.spec.ts, which was flagged but not fixed.
+      A fresh lessons-compliance pass will assess whether the weight-5 lessons are
+      reflected in current code patterns across the breadth of the codebase and whether
+      any new lessons added since the last compliance check have uninspected code
+      counterparts. Effort low: targeted catalogue check against a bounded lessons set;
+      the audit's baseline is clean so no systematic lesson-violation backlog is expected.
+
+out_of_scope_observations:
+  - observation: >
+      APPLICABILITY REJECTION — php-pro-plugin area, boundary-contract-drift
+      category. boundary-contract-drift has applicability language: ts; it covers
+      TypeScript interfaces and types only. The php-pro-plugin area contains PHP
+      source files; there are no .ts/.tsx files in its path glob. The rejection is
+      correct even though the motivation (cross-language contract parity between
+      WCEPro\Migrations\Runner.php and src/lib/migrations/runner.ts) is a genuine
+      concern. The TS-side coverage is handled by the lib-migrations area's
+      boundary-contract-drift entry. For the PHP-side, the inconsistent-patterns
+      category (language-agnostic) can surface structural divergences from the TS
+      contract that manifest as PHP-level inconsistency; this is a partial
+      substitute. A future catalogue entry scoped to cross-language parity (language:
+      agnostic, covering algorithmic mirrors between TS and PHP) would be the correct
+      vehicle for the full concern.
+    type: applicability-rejection
+    area: php-pro-plugin
+    rejected_category: boundary-contract-drift
+    applicability_reason: "language: ts — php-pro-plugin contains only PHP source files; category is incompatible"
+    substitute: "The TS-side is covered by lib-migrations / boundary-contract-drift. PHP-side divergences will be surfaced via inconsistent-patterns (language-agnostic) in the same area."
+
+  - observation: >
+      The only source-code change since yesterday's audit (e110c6d0) is commit
+      788be87f, which modified four framework template files:
+      .context/praxis/templates/generator/audit-finder.md,
+      .context/praxis/templates/generator/audit-verifier.md,
+      .frameworks/praxis/routes/audit/SKILL.md, and
+      .frameworks/praxis/routes/audit/categories/dead-code.md.
+      No src/, tests/, site/, or vite-plugins/ files changed. This means all
+      verified findings from yesterday's audit (2026-06-11-1) are still present
+      in the codebase and no fix-dispatch has run since that audit. The proposed
+      areas are therefore a targeted re-audit of the highest-signal areas from
+      yesterday, scoped to the categories with the most actionable verified findings.
+    type: baseline-signal
+    source: "git-log-recent.txt (commits e110c6d0 → 788be87f)"
+
+  - observation: >
+      STEP-2 GATE REVISION — the recon agent originally proposed a 7-area targeted
+      follow-on (omitting src/lib/, src/components/fields/, and src/components/ui/
+      as unchanged-since-yesterday). At the step-2 gate the human responded
+      MODIFY on Decision 1: the purpose of this run is a full sweep with the
+      TypeScript LSP server as the default evidence mechanism, to test whether
+      semantic code-relationship analysis surfaces issues the prior text-search
+      pass missed. The three omitted areas were restored with their category sets
+      from yesterday's approved scope, admin regained inconsistent-patterns
+      (union with yesterday's set), and the plan now carries 10 areas / 25
+      (area, category) pairs. Decisions 2 and 3 were both APPROVE on the revised
+      plan.
+    type: gate-revision
+    source: "gates/step2-decision.md"
+
+  - observation: >
+      The file inventory includes hundreds of site/web/app/plugins/wordpress-seo/
+      PHP files (the Yoast SEO vendor plugin) and site/web/app/themes/twentytwentyfive/
+      patterns/ PHP files. These are third-party or generated files not authored by
+      the project team; they are excluded from all proposed areas.
+    type: scope-exclusion
+    source: "file-inventory.txt lines 445-568"
+
+  - observation: >
+      packages/wpce-core/src/ contains four PHP files (Contracts/Table.php,
+      Contracts/ExtensionRegistry.php, Contracts/FieldType.php,
+      ValueObjects/FieldTypeImpl.php). This small package is not given a standalone
+      area — its PHP surface falls under php-pro-plugin's language-agnostic
+      categories (the boundary-contract-drift category was rejected from
+      php-pro-plugin on applicability; the TS side of the contract is covered
+      by lib-migrations / boundary-contract-drift).
+    type: scope-note
+    source: "file-inventory.txt lines 304-307"

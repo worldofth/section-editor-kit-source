@@ -1,0 +1,272 @@
+---
+// Wireframe variant-c for starterkit/showcase — "Catalog with sticky section index".
+// Layout direction: treat the page as what it structurally IS — a browsable
+// palette of section/field types. A persistent left rail lists all 12 sections
+// as an anchored jump index (sticky on scroll); the right column runs the
+// blocks as labelled catalogue cards, each tagged with the section type so a
+// dev reads the whole vocabulary at once and can jump to any demo. Denser and
+// more utility-forward than a-/b-; the hero still opens full-width above the
+// two-column split.
+// GRAYSCALE LAYOUT ONLY: plain gray utilities, no --sek-* colour family in a
+// compositional role, single-weight adjacent-step type, smallest radius, flat
+// (no shadow), no motion. Structure only, no visual style. Static subset:
+// plain class="...", no className/class:list/{expr}/client:*.
+import '../../../../../../playground.css'
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>showcase — wireframe variant-c (catalog with sticky section index)</title>
+  </head>
+  <body class="bg-gray-50 text-gray-900">
+
+    <!-- 1. HERO (block 1): full-width opener above the rail split. text/wysiwyg/image/link/icon/block-padding/hidden(anchor) -->
+    <section id="hero" class="bg-white border-b border-gray-300">
+      <div class="mx-auto max-w-6xl px-6 py-16">
+        <p class="text-xs uppercase tracking-wide text-gray-500">Web studio</p>
+        <h1 class="mt-3 max-w-3xl text-3xl font-semibold">We build WordPress sites that outlast their launch.</h1>
+        <p class="mt-3 max-w-2xl text-base text-gray-600">Fieldwork is a small Roots and Sage studio. We design, build, and hand over sites the people who run them can actually keep using.</p>
+        <a href="#" class="mt-5 inline-block rounded-sm bg-gray-900 px-6 py-3 text-base text-white">See our work</a>
+      </div>
+    </section>
+
+    <!-- TWO-COLUMN SPLIT: sticky section index (left) + catalogue column (right) -->
+    <div class="mx-auto grid max-w-6xl gap-8 px-6 py-12 lg:grid-cols-[16rem_1fr]">
+
+      <!-- SECTION INDEX RAIL: sticky jump-nav across all 12 blocks (menu-like) -->
+      <aside class="hidden lg:block">
+        <div class="sticky top-6">
+          <p class="text-xs uppercase tracking-wide text-gray-500">On this page</p>
+          <nav class="mt-3 space-y-1 border-l border-gray-300 text-sm">
+            <a href="#s2" class="block border-l-2 border-transparent px-3 py-1 text-gray-600 hover:border-gray-800">Feature highlights</a>
+            <a href="#s3" class="block border-l-2 border-transparent px-3 py-1 text-gray-600 hover:border-gray-800">Media / showreel</a>
+            <a href="#s4" class="block border-l-2 border-transparent px-3 py-1 text-gray-600 hover:border-gray-800">Testimonial</a>
+            <a href="#s5" class="block border-l-2 border-transparent px-3 py-1 text-gray-600 hover:border-gray-800">Team / people</a>
+            <a href="#s6" class="block border-l-2 border-transparent px-3 py-1 text-gray-600 hover:border-gray-800">Pricing plans</a>
+            <a href="#s7" class="block border-l-2 border-transparent px-3 py-1 text-gray-600 hover:border-gray-800">Job listing</a>
+            <a href="#s8" class="block border-l-2 border-transparent px-3 py-1 text-gray-600 hover:border-gray-800">Event / schedule</a>
+            <a href="#s9" class="block border-l-2 border-transparent px-3 py-1 text-gray-600 hover:border-gray-800">Tabbed details / FAQ</a>
+            <a href="#s10" class="block border-l-2 border-transparent px-3 py-1 text-gray-600 hover:border-gray-800">Related articles</a>
+            <a href="#s11" class="block border-l-2 border-transparent px-3 py-1 text-gray-600 hover:border-gray-800">Find us</a>
+            <a href="#s12" class="block border-l-2 border-transparent px-3 py-1 text-gray-600 hover:border-gray-800">Reusable callout</a>
+          </nav>
+        </div>
+      </aside>
+
+      <!-- CATALOGUE COLUMN: each block a labelled card tagged with its section type -->
+      <main class="space-y-6">
+
+        <!-- 2. FEATURE HIGHLIGHTS: repeater -> icon + text + textarea -->
+        <section id="s2" class="border border-gray-300 rounded-sm bg-white p-6">
+          <div class="mb-4 flex items-center justify-between border-b border-gray-200 pb-3">
+            <h2 class="text-lg font-semibold">Feature highlights</h2>
+            <span class="text-xs text-gray-500">repeater &middot; icon &middot; text &middot; textarea</span>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-3">
+            <div><p class="text-base font-semibold">Design</p><p class="mt-1 text-sm text-gray-600">Interface and brand work grounded in how the site will actually be run.</p></div>
+            <div><p class="text-base font-semibold">Build</p><p class="mt-1 text-sm text-gray-600">Roots and Sage front ends, version-controlled and reviewable.</p></div>
+            <div><p class="text-base font-semibold">Care</p><p class="mt-1 text-sm text-gray-600">Handover and support that keep the site legible after we leave.</p></div>
+          </div>
+        </section>
+
+        <!-- 3. MEDIA / SHOWREEL: gallery + oembed + file + image -->
+        <section id="s3" class="border border-gray-300 rounded-sm bg-white p-6">
+          <div class="mb-4 flex items-center justify-between border-b border-gray-200 pb-3">
+            <h2 class="text-lg font-semibold">Media / showreel</h2>
+            <span class="text-xs text-gray-500">gallery &middot; oembed &middot; file &middot; image</span>
+          </div>
+          <div class="h-56 w-full border border-gray-300 bg-gray-200 text-xs text-gray-500 flex items-center justify-center rounded-sm">[ embedded studio reel — oembed video ]</div>
+          <div class="mt-3 grid grid-cols-6 gap-2">
+            <div class="aspect-square border border-gray-300 bg-gray-200 text-xs text-gray-500 flex items-center justify-center rounded-sm">1</div>
+            <div class="aspect-square border border-gray-300 bg-gray-200 text-xs text-gray-500 flex items-center justify-center rounded-sm">2</div>
+            <div class="aspect-square border border-gray-300 bg-gray-200 text-xs text-gray-500 flex items-center justify-center rounded-sm">3</div>
+            <div class="aspect-square border border-gray-300 bg-gray-200 text-xs text-gray-500 flex items-center justify-center rounded-sm">4</div>
+            <div class="aspect-square border border-gray-300 bg-gray-200 text-xs text-gray-500 flex items-center justify-center rounded-sm">5</div>
+            <div class="aspect-square border border-gray-300 bg-gray-200 text-xs text-gray-500 flex items-center justify-center rounded-sm">6</div>
+          </div>
+          <a href="#" class="mt-3 inline-block text-sm text-gray-600 underline">Download our capabilities deck (PDF)</a>
+        </section>
+
+        <!-- 4. TESTIMONIAL: wysiwyg + text + image + range(single) -->
+        <section id="s4" class="border border-gray-300 rounded-sm bg-white p-6">
+          <div class="mb-4 flex items-center justify-between border-b border-gray-200 pb-3">
+            <h2 class="text-lg font-semibold">Testimonial</h2>
+            <span class="text-xs text-gray-500">wysiwyg &middot; text &middot; image &middot; range</span>
+          </div>
+          <div class="flex gap-4">
+            <div class="h-16 w-16 shrink-0 border border-gray-300 bg-gray-200 text-xs text-gray-500 flex items-center justify-center rounded-sm">img</div>
+            <div>
+              <p class="text-base text-gray-900">&ldquo;They handed over a site our editor understood on day one. Nothing got lost.&rdquo;</p>
+              <p class="mt-2 text-sm text-gray-600">Priya Nandakumar, Ridgeline Coffee &middot; <span class="text-gray-500">&#9632;&#9632;&#9632;&#9632;&#9632; 5/5</span></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. TEAM / PEOPLE: children -> image + text + email + url + select -->
+        <section id="s5" class="border border-gray-300 rounded-sm bg-white p-6">
+          <div class="mb-4 flex items-center justify-between border-b border-gray-200 pb-3">
+            <h2 class="text-lg font-semibold">Team / people</h2>
+            <span class="text-xs text-gray-500">children &middot; image &middot; text &middot; email &middot; url &middot; select</span>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-3">
+            <div class="border border-gray-200 rounded-sm p-3">
+              <div class="h-20 w-full border border-gray-300 bg-gray-200 text-xs text-gray-500 flex items-center justify-center rounded-sm">img</div>
+              <p class="mt-2 text-base font-semibold">Sam Ellery</p>
+              <p class="text-sm text-gray-600">Design lead &middot; <span class="text-gray-500">Design</span></p>
+              <p class="text-sm text-gray-500"><a href="#" class="underline">sam@fieldwork.studio</a></p>
+            </div>
+            <div class="border border-gray-200 rounded-sm p-3">
+              <div class="h-20 w-full border border-gray-300 bg-gray-200 text-xs text-gray-500 flex items-center justify-center rounded-sm">img</div>
+              <p class="mt-2 text-base font-semibold">Marco Reyes</p>
+              <p class="text-sm text-gray-600">Engineering &middot; <span class="text-gray-500">Engineering</span></p>
+              <p class="text-sm text-gray-500"><a href="#" class="underline">marco@fieldwork.studio</a></p>
+            </div>
+            <div class="border border-gray-200 rounded-sm p-3">
+              <div class="h-20 w-full border border-gray-300 bg-gray-200 text-xs text-gray-500 flex items-center justify-center rounded-sm">img</div>
+              <p class="mt-2 text-base font-semibold">Jen Okafor</p>
+              <p class="text-sm text-gray-600">Support &middot; <span class="text-gray-500">Care</span></p>
+              <p class="text-sm text-gray-500"><a href="#" class="underline">jen@fieldwork.studio</a></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. PRICING PLANS: number + button-group + switch + checkbox + color + link -->
+        <section id="s6" class="border border-gray-300 rounded-sm bg-white p-6">
+          <div class="mb-4 flex items-center justify-between border-b border-gray-200 pb-3">
+            <h2 class="text-lg font-semibold">Pricing plans</h2>
+            <span class="text-xs text-gray-500">number &middot; button-group &middot; switch &middot; checkbox &middot; color &middot; link</span>
+          </div>
+          <div class="mb-4 inline-flex overflow-hidden rounded-sm border border-gray-300 text-xs">
+            <span class="bg-gray-900 px-3 py-1 text-white">Per project</span>
+            <span class="px-3 py-1 text-gray-600">Monthly retainer</span>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-3 text-sm">
+            <div class="border border-gray-200 rounded-sm p-3">
+              <p class="text-base font-semibold">Starter</p>
+              <p class="text-lg font-semibold">&pound;2,400</p>
+              <ul class="mt-2 space-y-1 text-gray-600"><li>&#10003; Discovery</li><li>&#10003; Design</li><li>&#10003; Build</li></ul>
+              <a href="#" class="mt-3 inline-block text-gray-600 underline">Choose Starter</a>
+            </div>
+            <div class="border-2 border-gray-500 rounded-sm p-3">
+              <p class="text-base font-semibold">Studio <span class="ml-1 border border-gray-400 rounded-sm px-1 text-xs text-gray-700">Popular</span></p>
+              <p class="text-lg font-semibold">&pound;6,000</p>
+              <ul class="mt-2 space-y-1 text-gray-600"><li>&#10003; Discovery</li><li>&#10003; Design</li><li>&#10003; Build</li><li>&#10003; 3-month care</li></ul>
+              <a href="#" class="mt-3 inline-block text-gray-900 underline">Choose Studio</a>
+            </div>
+            <div class="border border-gray-200 rounded-sm p-3">
+              <p class="text-base font-semibold">Partner</p>
+              <p class="text-lg font-semibold">Custom</p>
+              <ul class="mt-2 space-y-1 text-gray-600"><li>&#10003; Everything in Studio</li><li>&#10003; Ongoing retainer</li></ul>
+              <a href="#" class="mt-3 inline-block text-gray-600 underline">Talk to us</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. JOB LISTING: range(dual) salary + radio contract + select(multiple) skills -->
+        <section id="s7" class="border border-gray-300 rounded-sm bg-white p-6">
+          <div class="mb-4 flex items-center justify-between border-b border-gray-200 pb-3">
+            <h2 class="text-lg font-semibold">Job listing</h2>
+            <span class="text-xs text-gray-500">range (dual) &middot; radio &middot; select (multiple)</span>
+          </div>
+          <p class="text-base font-semibold">Front-end developer (Roots/Sage)</p>
+          <div class="mt-3 space-y-2 text-sm text-gray-600">
+            <div class="flex items-center gap-2"><span class="text-gray-500">Salary</span><span>&pound;40k</span><span class="h-1.5 w-40 rounded-sm bg-gray-300"><span class="ml-3 mr-5 block h-1.5 rounded-sm bg-gray-500"></span></span><span>&pound;55k</span></div>
+            <p><span class="text-gray-500">Contract:</span> &#9679; Full-time &nbsp; &#9711; Part-time &nbsp; &#9711; Contract</p>
+            <p class="flex flex-wrap gap-1"><span class="text-gray-500">Skills:</span>
+              <span class="border border-gray-300 rounded-sm px-2 py-0.5">Sage</span>
+              <span class="border border-gray-300 rounded-sm px-2 py-0.5">Blade</span>
+              <span class="border border-gray-300 rounded-sm px-2 py-0.5">TypeScript</span>
+              <span class="border border-gray-300 rounded-sm px-2 py-0.5">WordPress</span>
+            </p>
+          </div>
+          <a href="#" class="mt-3 inline-block text-sm text-gray-900 underline">Apply for this role</a>
+        </section>
+
+        <!-- 8. EVENT / SCHEDULE: calendar + time + datetime + date-range -->
+        <section id="s8" class="border border-gray-300 rounded-sm bg-white p-6">
+          <div class="mb-4 flex items-center justify-between border-b border-gray-200 pb-3">
+            <h2 class="text-lg font-semibold">Event / schedule</h2>
+            <span class="text-xs text-gray-500">calendar &middot; time &middot; datetime &middot; date-range</span>
+          </div>
+          <div class="flex gap-4">
+            <div class="flex h-16 w-16 shrink-0 flex-col items-center justify-center border border-gray-300 bg-gray-100 rounded-sm">
+              <span class="text-xs text-gray-500">SEP</span><span class="text-xl font-semibold">12</span>
+            </div>
+            <div class="text-sm text-gray-600">
+              <p class="text-base font-semibold text-gray-900">Studio open house</p>
+              <p class="mt-1">Doors 6:00pm &middot; Starts 6:30pm &middot; Runs 12&ndash;13 September 2026</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. TABBED DETAILS / FAQ: tabs -> text + wysiwyg -->
+        <section id="s9" class="border border-gray-300 rounded-sm bg-white p-6">
+          <div class="mb-4 flex items-center justify-between border-b border-gray-200 pb-3">
+            <h2 class="text-lg font-semibold">Tabbed details / FAQ</h2>
+            <span class="text-xs text-gray-500">tabs &middot; text &middot; wysiwyg</span>
+          </div>
+          <div class="flex gap-2 border-b border-gray-300 text-sm">
+            <span class="border-b-2 border-gray-800 px-3 py-2 font-semibold">Process</span>
+            <span class="px-3 py-2 text-gray-500">Tech</span>
+            <span class="px-3 py-2 text-gray-500">Handover</span>
+          </div>
+          <p class="mt-3 text-sm text-gray-600">How an engagement runs, from discovery to handover.</p>
+        </section>
+
+        <!-- 10. RELATED ARTICLES: post-object + taxonomy + user + menu -->
+        <section id="s10" class="border border-gray-300 rounded-sm bg-white p-6">
+          <div class="mb-4 flex items-center justify-between border-b border-gray-200 pb-3">
+            <h2 class="text-lg font-semibold">Related articles</h2>
+            <span class="text-xs text-gray-500">post-object &middot; taxonomy &middot; user &middot; menu</span>
+          </div>
+          <ul class="space-y-2 text-base">
+            <li><a href="#" class="hover:underline">Why we split concerns by section</a></li>
+            <li><a href="#" class="hover:underline">Config that lives in git</a></li>
+            <li><a href="#" class="hover:underline">Nothing gets lost on handover</a></li>
+          </ul>
+          <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-gray-500">
+            <span class="border border-gray-300 rounded-sm px-2 py-0.5">Architecture</span>
+            <span class="border border-gray-300 rounded-sm px-2 py-0.5">Roots</span>
+            <span class="border border-gray-300 rounded-sm px-2 py-0.5">Handover</span>
+            <span class="ml-auto">By Sam Ellery</span>
+          </div>
+        </section>
+
+        <!-- 11. FIND US: location/address + map + email + text(phone) -->
+        <section id="s11" class="border border-gray-300 rounded-sm bg-white p-6">
+          <div class="mb-4 flex items-center justify-between border-b border-gray-200 pb-3">
+            <h2 class="text-lg font-semibold">Find us</h2>
+            <span class="text-xs text-gray-500">location / address &middot; map &middot; email &middot; text</span>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div class="text-sm text-gray-600">
+              <p class="text-base font-semibold text-gray-900">Fieldwork</p>
+              <p class="mt-1">Unit 4, Bench Works, Bristol BS1</p>
+              <p class="mt-1"><a href="#" class="underline">hello@fieldwork.studio</a> &middot; +44 117 000 0000</p>
+            </div>
+            <div class="h-32 border border-gray-300 bg-gray-200 text-xs text-gray-500 flex items-center justify-center rounded-sm">[ map pin ]</div>
+          </div>
+        </section>
+
+        <!-- 12. REUSABLE CALLOUT: global-section + sections + shortcode + link -->
+        <section id="s12" class="border border-gray-300 rounded-sm bg-gray-800 p-6 text-gray-100">
+          <div class="mb-4 flex items-center justify-between border-b border-gray-600 pb-3">
+            <h2 class="text-lg font-semibold">Reusable callout</h2>
+            <span class="text-xs text-gray-400">global-section &middot; sections &middot; shortcode &middot; link</span>
+          </div>
+          <p class="text-xl font-semibold">Start a project with us.</p>
+          <p class="mt-2 text-sm text-gray-300">Tell us what you are building and we will come back with a plan.</p>
+          <a href="#" class="mt-4 inline-block rounded-sm bg-white px-5 py-2 text-sm text-gray-900">Start a project</a>
+          <div class="mt-5 flex max-w-md gap-2 border-t border-gray-600 pt-4">
+            <span class="flex-1 rounded-sm border border-gray-600 bg-gray-700 px-3 py-2 text-sm text-gray-400">you@example.com</span>
+            <span class="rounded-sm border border-gray-500 px-4 py-2 text-sm">Sign up</span>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+  </body>
+</html>

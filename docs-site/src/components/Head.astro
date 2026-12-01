@@ -1,0 +1,27 @@
+---
+// Starlight has no fonts hook, so this override is the only way to emit the Astro
+// Fonts API <Font> tags (the @font-face rules and preload links) on every page.
+// <Default /> keeps every Starlight default tag and every user `head` entry from
+// astro.config.mjs. Only the normal style is preloaded: content above the fold
+// never renders italic, so the italic faces stay registered but load lazily
+// (same reasoning as marketing-site/src/layouts/BaseLayout.astro).
+//
+// Analytics mount: the module script at the end calls initAnalytics from the
+// copy in src/lib/analytics (see the drift-guard block there). It is inert
+// without PUBLIC_POSTHOG_KEY, which is set only on Netlify Production. The
+// plugin host and source are constants (src/config/plugin.ts), not env, so
+// there is no config element to read them from. A div here would make the HTML
+// parser close the head early and push the Font tags below into the body, which
+// is why the marketing site's config-div shape is not used.
+import Default from '@astrojs/starlight/components/Head.astro';
+import { Font } from 'astro:assets';
+---
+<Default />
+<Font cssVariable="--font-bitter" preload={[{ style: 'normal' }]} />
+<Font cssVariable="--font-manrope" preload={[{ style: 'normal' }]} />
+<script>
+  import { initAnalytics } from '../lib/analytics';
+  import { PLUGIN_HOST, PLUGIN_SOURCE } from '../config/plugin';
+
+  initAnalytics({ pluginHost: PLUGIN_HOST, pluginSource: PLUGIN_SOURCE });
+</script>

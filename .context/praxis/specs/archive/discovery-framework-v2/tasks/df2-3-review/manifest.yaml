@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Phase-review prompt preserves the three-section spine verbatim (Section 1: Code Findings / Section 2: Lesson Recommendations / Section 3: Template Catalogue Recommendations) and layers Phase 3-specific verifications as a `## Phase 3-Specific Analyses` appendix after Section 3 — covering eight-file presence, file-pair byte-identity audit, H1/H2 spine conformance, verbatim-extraction parity audit against the four v1 source SKILLs (Character paragraph parity; Default ordering paragraph parity with light-naturalising-edit allowance), framework-in-registry-order conformance against the framework registry, communication-style sweep (no bullets, no numbered lists), spec Data Models and Acceptance Criteria conformance, and A5 (Assumption Validation Log row) supporting-evidence assessment without premature promotion."
+    - "Human-decision prompt is structurally a copy of the df2-2-review human-decision prompt with Phase 3 wording — three decision gates (code findings, lessons, template catalogue) presented sequentially. The BLOCK criteria are tuned to Phase 3 stakes (Phase 5 init scaffolding propagates the template half into new projects; a missing or malformed template-half file blocks the Phase 5 init scaffold)."
+    - "Review-fix prompt mirrors the df2-2-review review-fix prompt with Phase 3-specific sweep targets (the eight new files; the four v1 source SKILLs; the framework registry for registry-order conformance) and explicit clauses that the v1 category SKILLs and the framework registry remain untouched — fixes that modify either are out of scope (v1 SKILLs are deleted in Phase 5 by a different task; the framework registry's shape is the source-of-truth, not a fix surface)."
+    - "Documentation prompt adapts documentation/review.md to capture Phase 3 closure (mark df2-3-review passed; mark Phase 3 complete; advance current_phase to 4; set next_task to df2-4-1). A5 Assumption-Validation-Log row stays Pending — the spec names Phase 6 user review as the validation method; Phase 3's structural parity is supporting evidence only, not full validation."
+    - "Review task has no prescribed lessons; Decision 2 is expected to be empty unless the review surfaces new lesson candidates."

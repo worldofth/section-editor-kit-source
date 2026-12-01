@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Review prompt layers five Phase 5 focus areas (theme-contract integrity, removal completeness, browser-gate evidence quality, three-arena + mount-contract discipline, cross-task boundary hygiene) onto the base template, with four appendices after Section 3 per the Phase-Specific Adaptation rules: A independent agent-browser visual spot-pass, B independent removal re-sweep, C theme-contract audit, D phase-exit gate set (mirrors sba-4-review's Appendix D shape, Playwright per-project with --output dirs)."
+    - "human-decision adapts the three-gate template with Phase 5 wording: Appendix A/D outcomes presented as first-class Decision 1 evidence; expected Section 2/3 leads named for Decisions 2 and 3."
+    - "review-fix adapts the template minimally; per the standing semantic-drift note, scoping comes from the human-decision handoff passed at dispatch — the subagent must not re-ask; Phase 5 specifics: theme-contract sync, post-fix re-sweeps, fresh-bundle browser verification, boundary discipline (dnd-kit/preview/strings/mount contract)."
+    - "documentation uses the review variant with A2 closure as its explicit assumption-log target and next_task routing to sba-6-1 / current_phase 6 on pass."

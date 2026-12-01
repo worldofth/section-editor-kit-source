@@ -1,0 +1,58 @@
+# Task Creation Result: e2e-6-1
+
+## Task overview
+
+e2e-6-1 authors six independent Playwright spot-check spec files distributed across `tests/e2e/free/` and `tests/e2e/premium/` to pin the contracts that historical PHP-WP-React-PHP cycle regressions revealed. The deliverables are: `spot-check-section-yaml-save.spec.ts` (free + premium), `spot-check-post-type-yaml-save.spec.ts` (free + premium), `spot-check-live-preview-fragment-update.spec.ts` (premium-only), and `spot-check-clipboard-between-pages.spec.ts` (free). Each spec is independent (no `describe.serial`), parallel-safe within its project, and consumes the per-project storageState that e2e-2-1 wrote — no per-test login. The save-path specs apply a multi-layer assertion shape (UI Save click → on-disk YAML at `tests/e2e/fixtures/sections/<handle>.yaml` → optional REST meta), which is the regression-net mechanism for `data-layer-context-flow`'s load-time reconciliation and provider-mutation-wiring surfaces.
+
+This task fills the Phase 6 gap between the infrastructure (Phase 1–3), the dispatch route (Phase 4–5), and the kitchen-sink scenario (Phase 7). It is the first phase to exercise Phase 3's mu-plugin filter override and `WCE_E2E_FIXTURES_PATH` env-var propagation in a real test-driven save flow — which is why the prompt embeds an explicit Carry-forward Reality Check directing the generator to verify Docker → PHP-FPM env-var propagation before authoring on-disk YAML assertions, and to escalate via the handoff Deviations section if propagation is broken (rather than working around it by editing specs to read from the wrong path).
+
+## Template catalogue patterns referenced
+
+The structural backbone is `generator/playwright-spec.md` — its four invariants (WHATWG URL trailing-slash, two-URL design, pre-imports `WP_BASE_URL` assignment, build-types directory as the contract) carry over verbatim, and the cross-source-schema-parity discipline for Playwright project topology applies transitively. But spot-check authoring needs guidance the template does not cover: the multi-layer assertion shape, fixture-isolation as a runtime invariant (not just a save-target-selection lesson), the `apiFetch parse:false` rejection-shape discipline (relevant if any spec asserts on production code that handles non-2xx responses), the independent-spec discipline (no `describe.serial`, no shared state — the kitchen-sink owns serial chains), and the Carry-forward Reality Check protocol for verifying e2e-3-3's S7 propagation chain end-to-end before committing to assertion authoring.
+
+So the approach is **combining**: `playwright-spec.md` provides the four-invariant spine (its sections imported verbatim with task-specific framing — invariant 1 carries because the storageState topology depends on URL discipline; invariants 2 and 3 don't apply directly because spot-checks consume the project-level baseURL via the test fixture rather than calling `setupRest()` themselves; invariant 4 applies whenever the spec calls into the package's public API). On top, the prompt adds task-specific sections: Spec Authoring Patterns (canonical `import`/`test()` shape against `@wordpress/e2e-test-utils-playwright`'s `admin` and `requestUtils` fixtures), Multi-Layer Assertion Shape (the regression-net mechanism), Fixture-Isolation Runtime Invariant, Carry-forward Reality Check, and the lesson-prescribed disciplines.
+
+The evaluator template adapts `evaluator/prompt.md` rather than `evaluator/prompt-markdown-only.md` (this task touches `.ts` source) and rather than `evaluator/php-evaluator.md` (no PHP). The Phase 2 browser-testing section is rewritten from `agent-browser`-flavoured to Playwright-dispatch-flavoured because the `browser` validation in this task is `npx playwright test --project=spot-check-{free,premium}` dispatch, not `agent-browser` driving. The post-run cleanup verification (three named failure modes: modified shipping theme, leftover runtime mu-plugin, drifted fixture YAML) is the load-bearing addition that catches `tests-never-commit` violations.
+
+The documentation template is `documentation/standard.md`. Spot-check authoring is well-specified by the project plan's named initial set, so the `deviation` variant would be over-flagged. If the generator does deviate (drops a spot-check, adds a different one), the documentation agent autonomously applies the deviation framing per its own template's guidance.
+
+## Validations rationale
+
+The task's `validations` array is `[type-check, lint, test, build, browser]`. Each was confirmed against `.context/praxis/config/commands.json`:
+
+- `type-check` (config: `npm run type-check`) — included because the new files are TypeScript.
+- `lint` (config: `npm run lint`) — included because TypeScript source needs lint coverage.
+- `test` (config: `npm run test --`) — included as the Vitest sanity check; the new `.spec.ts` files MUST NOT be picked up by Vitest (they're Playwright specs), and a passing Vitest run confirms the exclude rules in `vite.config.ts` still hold.
+- `build` (config: `npm run build`) — included to verify the spec files don't break the build (they shouldn't be bundled, but a TypeScript error in one of them could surface during build).
+- `browser` (no direct config; means Playwright dispatch in the evaluator's Phase 2) — included because the spec files exist to be dispatched against the live Docker sites; a "passes mechanical checks but fails when actually run" outcome would be a useless spec.
+
+The evaluator's Phase 2 additionally pre-builds both free and premium dist artefacts via `build:free` and `build:premium` (config-aliased commands) and runs Docker preflight via `make up-all` and `make isAccessible SITE={free,premium}`. These are not in the validations array because they are pre-conditions for the `browser` check, not separate gates.
+
+## Prompt design choices
+
+The generator prompt is optimised for two outcomes: the spec files apply the multi-layer assertion shape correctly on the four save-path specs, AND the generator catches a broken Phase 3 carry-forward S7 propagation chain before burning failure-count slots. The prompt is structured so the four-invariant spine (which has not failed in any prior task) is concise and the spot-check-specific sections (which have not been authored before in this spec) are detailed.
+
+Specific design choices:
+
+- **Predecessor briefing as static context** rather than inlined in the prompt. The cross-source-schema-parity surface for eight predecessors (e2e-1-1 through e2e-5-2) is voluminous; embedding it inline would bloat the prompt and bury the task-specific guidance. The briefing is read ONCE; then the live files win on drift.
+- **Carry-forward Reality Check as a separate section before any save-path authoring** — not embedded in the multi-layer-assertion section. The verification protocol (Docker container env-var inspection + optional manual save check) must run BEFORE the generator commits to authoring six specs against an unverified assumption. If the propagation is broken, escalation costs one handoff iteration; if it's working, the generator proceeds with confidence.
+- **Out-of-Scope list is explicit and lists seven specific non-goals** including POM (deferred to e2e-7-1), `describe.serial` (kitchen-sink territory), `playwright.config.ts` modification (the topology is in place), `package.json` modification (deps installed), all Phase 1/2/3/5 artefact modification (each named explicitly), `npm run e2e` aliases (route uses `npx` directly), and kitchen-sink/deliberate-regression scenarios (e2e-7 territory).
+- **Acceptance Reasoning Enumeration with concrete citations** — each contract element gets a `file:line` or `rg -F` count specification, not abstractions. The evaluator's qualitative review reads this section to spot-check; thin enumerations force expensive Pass-2 read-from-scratch and were a pattern flagged in prior phase reviews.
+
+The generator step's `context` array names ONE static context file: `generator/predecessor-briefing.md`. No additional context files are needed — the live spec files, the live config, the live fixture tree, and the lessons (read via the `dynamic.lessons: path` mechanism) are accessible at runtime through the standard tools.
+
+The evaluator step's `context` array is empty — the evaluator template handles its own context loading from `commands.json` and the task index.
+
+## Concerns and risks
+
+The biggest risk is the e2e-3-3 carry-forward S7 propagation chain. The mu-plugin's source code at `wce-e2e-fixtures.php:13-14` reads `WCE_E2E_FIXTURES_PATH` with a `dirname(__FILE__)` fallback, so the PHP-side fix is in place. But the runner-process env var has to propagate through Docker compose's `environment:` block AND PHP-FPM's pool conf `env[]` directive to reach the container's PHP runtime. If either layer is missing — and at task-creation time, neither has been verified — the mu-plugin's `getenv()` returns `false`, the fallback resolves to a non-existent path inside the container, ConfigLoader cannot find `.wce.yml`, and saves never land at the fixture tree.
+
+The generator prompt directs the generator to verify this BEFORE authoring assertions. If the verification fails, the generator escalates and e2e-6-1 stalls; the orchestrator routes the propagation fix as a separate commit (likely a Docker-compose / FPM pool conf change scoped under `docker/` and `site/web/app/...` paths) before re-running e2e-6-1. This costs one handoff iteration but avoids three failed iterations of authoring against a broken assumption. If the verification succeeds, e2e-3-3's S7 carry-forward is effectively closed and the documentation step records the closure in the Assumption Validation Log audit.
+
+A secondary risk is wall-clock budget. The acceptance criterion is "spot-check suite runs in under two minutes per environment", which the project plan sizes as "each spec ~30s × 6 specs at parallel-2 ≈ 90s" — comfortably under 120s. But Docker-on-shared-host sometimes adds latency, and React+WP boot inside `admin.visitAdminPage()` can vary. If iteration 1 lands at, say, 145s, the generator gets one iteration to optimise (parallelisation via `workers`, smaller fixture data, faster locator strategies); iteration 3 with budget still over forces `fail`. The evaluator surfaces the wall-clock per environment so the iteration outcome is visible.
+
+A tertiary risk is the fixture-isolation invariant under partial failure. If a spec creates a new YAML at `tests/e2e/fixtures/sections/<handle>.yaml` and Playwright kills the test mid-run before `afterEach`, the fixture YAML is left on disk and `git status tests/e2e/fixtures/` is dirty. The cleanup contract documented in the route's SKILL.md handles this for crashed runs (the AI cleanup subagent removes orphan fixture mutations) — but the spec-level discipline ought to be: tests should clean up even on assertion failure, via try/finally inside `afterEach`. The prompt doesn't mandate try/finally explicitly; the evaluator's qualitative review will catch it if the generator omits it.
+
+Validation coverage is appropriate (`[type-check, lint, test, build, browser]`) — no thinness. The `browser` check IS the live exercise of the spec files, not a separate sanity test.
+
+The prompt is long but stratified into clearly-labelled sections, so the generator can navigate by heading. Total length is comparable to e2e-5-1's generator prompt (which was successful first-iter on most acceptance criteria modulo the unzip-vs-adm-zip retroactive deviation). The Acceptance Reasoning section places concrete pressure on the generator to enumerate verification points, which has worked across this spec's prior phases.

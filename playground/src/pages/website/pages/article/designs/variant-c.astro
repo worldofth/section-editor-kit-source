@@ -1,0 +1,113 @@
+---
+// DIRECTION CONTRACT — website/article — design variant C (out-of-box) [PINNED: article-page-01]
+// thesis: Treat the give-away essay as the page's earned moment and spend the
+//         expressive budget on the READING experience itself — a maxed editorial
+//         register — while every fundamental stays intact and the body copy stays
+//         legible and calm. A large Bitter display title (5xl) enters on a staggered
+//         fade-up; a drop-cap opens the essay; a full-measure pull-quote sets off a
+//         line mid-read; the byline foregrounds the person. The invitation is the
+//         shared F2 CtaBand placed late as the page's one dark moment, because the
+//         header — not the close — now carries the noise. This deliberately pushes the
+//         maxed typographic/delight register onto an article surface, which brand's
+//         brandWeight tiering reserves for its expressive-tier component surfaces
+//         (button, toast, ...) — a considered push worth surfacing, not a floor break:
+//         contrast, on-token colour, legibility, the 0/2/4/pill radius grid and
+//         reduced-motion are all held.
+// budget-profile:
+//   color-strategy:          considered   (deliberately NOT maxed — the give-away reading experience needs a quiet warm field; green stays reserved for the starter-kit CTA, one dark invitation card, amber absent per I6)
+//   typographic-expression:  maxed        (5xl Bitter display title, drop-cap, a full-measure pull-quote — the ramp spanned from a display moment down to xs meta, concentrated on the header/reading moment)
+//   depth-materiality:       considered   (framed material lead image + the dark invitation card + bordered cards; 4px/pill grid, no middle band — depth is not where C spends)
+//   motion:                  maxed        (a staggered hero entrance fade-up across eyebrow/rule/title/standfirst/byline on the sek duration + stagger ladder, ease-out-expo, prefers-reduced-motion collapsed to 1ms)
+//   delight:                 maxed        (drop-cap, pull-quote, the entrance choreography, the person-forward byline — multiple composed editorial moments, none introducing a fundamentals violation)
+// variant-basis: out-of-box
+// Concentrates its max on the type / delight / motion axes (colour + depth held
+// considered on purpose — maxing colour would fight the give-away's required quiet).
+//
+// COMPOSED BY REFERENCE (post-extraction): the page's two signatures were extracted
+// so future articles reference them — the F5 editorial hero is ArticleHero
+// (components/sections/ArticleHero.astro, section pin article-section-01), which bakes
+// the header + its own entrance motion; the S3 reading body is ArticleReadingBody
+// (components/sections/ArticleReadingBody.astro, section pin article-section-02), which
+// bakes the four movements + drop-cap + pull-quote. The invitation (F2) is CtaBand,
+// keep-reading (F4) composes the shared E2 ContentCard, the footer (F1) is Footer.
+// Only the header nav and the invitation/keep-reading section wrappers remain inline
+// connective tissue. A restyle of any composed component propagates here by reference.
+// See the page pin (article-page-01). Static subset: plain class="...", real <slot>,
+// no className / class:list / {expr} / client:*.
+import '../../../../../../playground.css'
+import SiteHeader from '../../../../../components/sections/SiteHeader.astro'
+import ArticleHero from '../../../../../components/sections/ArticleHero.astro'
+import ArticleReadingBody from '../../../../../components/sections/ArticleReadingBody.astro'
+import CtaBand from '../../../../../components/sections/CtaBand.astro'
+import ContentCard from '../../../../../components/elements/ContentCard.astro'
+import Footer from '../../../../../components/sections/Footer.astro'
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <style is:inline>@import url('https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap');</style>
+    <title>article — design variant C (out-of-box, editorial max)</title>
+  </head>
+  <body class="bg-surface text-on-surface text-[length:var(--sek-font-size-md)]">
+    <SiteHeader />
+
+    <!-- 1. HERO (F5 editorial, maxed) — ArticleHero (components/sections/ArticleHero.astro),
+         extracted to section pin article-section-01. Bakes the header + entrance motion. -->
+    <section class="section">
+      <ArticleHero />
+    </section>
+
+    <!-- 2. READING BODY (S3 signature) — ArticleReadingBody
+         (components/sections/ArticleReadingBody.astro), extracted to section pin
+         article-section-02. Bakes the four movements + drop-cap + pull-quote. -->
+    <section class="section">
+      <ArticleReadingBody />
+    </section>
+
+    <!-- 3. THE INVITATION (F2 CtaBand, shared) — late, the page's one dark moment.
+         Full width (max-w-6xl) to match every other page's band placement; the earlier
+         max-w-3xl reading-measure alignment was retired for one consistent site-wide band. -->
+    <section class="section">
+      <div class="mx-auto max-w-6xl px-6">
+        <CtaBand>
+          <Fragment slot="framing">If this way of thinking fits how you work, try it in a real theme.</Fragment>
+          <Fragment slot="support">The starter kit installs SEK into a real theme, so you can define a section and watch it work. No sign-up, no push — the reasoning above is yours either way.</Fragment>
+        </CtaBand>
+      </div>
+    </section>
+
+    <!-- 4. KEEP READING (F4, launch-light) — two real destinations via the shared E2
+         ContentCard, authored to grow into a fuller row as more articles ship. -->
+    <section class="section background-strip bg-[var(--sek-color-surface-variant)] [--sek-card-surface:var(--sek-color-surface)]">
+      <div class="mx-auto max-w-6xl px-6">
+        <p class="text-[length:var(--sek-font-size-sm)] font-semibold uppercase tracking-[0.18em] text-[color:var(--sek-color-on-surface-variant)]">Keep reading</p>
+        <div class="mt-8 grid gap-6 md:grid-cols-2">
+          <ContentCard>
+            <Fragment slot="image">craft-register lead image</Fragment>
+            <Fragment slot="title">Config as the source of truth</Fragment>
+            <Fragment slot="description">Why a section's definition belongs in version control, not the database.</Fragment>
+            <Fragment slot="cta">Read the writing</Fragment>
+          </ContentCard>
+          <ContentCard>
+            <Fragment slot="image">mechanism diagram</Fragment>
+            <Fragment slot="title">How SEK works</Fragment>
+            <Fragment slot="description">The four moves that keep a section's meaning intact across every handover.</Fragment>
+            <Fragment slot="cta">See the mechanism</Fragment>
+          </ContentCard>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FOOTER (F1 shared base); article projects its own exit links -->
+    <Footer>
+      <Fragment slot="links">
+        <a href="#" class="underline decoration-[var(--sek-color-outline)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:decoration-[var(--sek-color-surface)]">How it works</a>
+        <a href="#" class="underline decoration-[var(--sek-color-outline)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:decoration-[var(--sek-color-surface)]">Read the docs</a>
+      </Fragment>
+    </Footer>
+  </body>
+</html>

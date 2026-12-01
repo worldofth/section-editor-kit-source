@@ -1,0 +1,16 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/praxis-route-update.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator: adapted praxis-route-update.md to a paired-file targeted edit (SKILL.md + diagram). Sections-To-TOUCH / Sections-NOT-To-TOUCH discipline is applied to both files; for the diagram, the discipline maps onto Mermaid subgraph boundaries (parallel_exec) and the Key Design Decisions prose bullets"
+    - "Generator: embedded reverse-order-deletion discipline (apply highest line range first) directly in the prompt body, operationalising the prescribed handoff-runtime-read lesson for this specific multi-deletion surface. Per-deletion anchor sentences are carried in generator/cut-list.md so the generator does not depend on the live file's line numbers (which shift after each deletion)"
+    - "Generator: sweep-table-in-handoff lesson operationalised as a required 20-row sweep table in the generator handoff — candidate-anchor / decision (delete / preserve / surgical-edit) / reason — covering all nine SKILL.md cuts (six contiguous deletions, three surgical edits) and eleven diagram cuts (D1-D10 plus the dynamic-anchor Cut D9b — orphan-identifier sweep in the `class … decision` and `class … action` assignment lines, anchor constructed at runtime after Cuts D3/D5/D7 land)"
+    - "Generator: two static context files — sections-to-touch.md (the formal Sections-To-TOUCH / Sections-NOT-To-TOUCH enumeration for both files with verbatim heading text) and cut-list.md (the six SKILL.md deletions with verbatim opening + closing anchor sentences, three surgical edits with verbatim before/after, and four diagram blocks). No predecessor-output.md file is provided because Phase 4 is plan-declared independent of Phases 1-3 (no cross-phase predecessor)"
+    - "Generator: Phase Po skip rationale (five clauses) carried verbatim in the prompt so the generator knows to cite it in the Acceptance Reasoning and the evaluator can re-cite from the handoff"
+    - "Evaluator: prompt-markdown-only.md — validations array is []. Phase Po skipped per the project-bound rationale (the SKILL.md and diagram name this project's praxis-route conventions by design). Phases S, P, Q always-on; Phase A not triggered (acceptance-criteria not prescribed) but acceptance is enumerable and the prompt directs the evaluator to verify the generator's Acceptance Reasoning sweep table against the live files"
+    - "Evaluator: surgical-diff scope-containment phase verifies git diff hunks touch ONLY Sections-To-TOUCH headings. Any hunk against a Sections-NOT-To-TOUCH heading is a finding"
+    - "Evaluator: post-edit verification commands codified — wc -l (target ~330 ±50 for SKILL.md), rg -c 'parallel|worktree|wt-|praxis/task-' (must return 0 in non-archive contexts), rg -c 'parallel|worktree|wt-|WAS_PARALLEL' (must return 0 for the diagram)"
+    - "Documentation: deviation.md (not standard.md). Multi-deletion surface with line-number drift risk means line-shift deviations are plausible; the deviation template's deviation section captures them cleanly. The diagram-rewrite collateral may also surface novel Mermaid-syntax adjustments (orphan arrow removal) that warrant deviation capture"

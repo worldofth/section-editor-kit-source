@@ -1,0 +1,15 @@
+---
+// JSON-LD emitter. Renders `data` as a JSON-LD script tag in the head. The
+// serialiser lives in lib/structured-data.ts (pure and unit-tested) and escapes
+// every less-than sign, so a value can never close the tag early. `is:inline`
+// keeps Astro from bundling or rewriting the tag.
+import { serialise } from '../lib/structured-data'
+
+export interface Props {
+  /** One JSON-LD object, or an array of them. */
+  data: object | object[]
+}
+
+const { data } = Astro.props
+---
+<script type="application/ld+json" is:inline set:html={serialise(data)} />

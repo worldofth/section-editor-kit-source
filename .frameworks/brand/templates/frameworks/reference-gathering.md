@@ -1,0 +1,22 @@
+# Reference Gathering
+
+## Purpose
+
+Reference Gathering populates the brand's visual direction with a structured inventory of aspirational, adjacent, and anti-references — each tagged by visual category (typography, colour, layout, photography, motion, density, hierarchy) and accompanied by articulated reasoning for its placement. The framework is the highest-volume exercise in the Visual category: the session's volume lives in the reference inventory itself (minimum 8 aspirational references, 5 adjacent references with the COLLINS non-design adjacency requirement, and 5 anti-references), not in the question corpus, which stays intentionally small at 3–4 questions authored by bcf-3-2. Aspirational references are brands or artefacts the subject actively admires and aspires toward; adjacent references are drawn from adjacent industries or cultural contexts (the COLLINS agency requirement is that adjacent references must come from outside the design category — a financial brand looking at Swiss modernist posters is not an adjacent reference, but looking at high-end hospitality or precision instruments is); anti-references are explicit rejections that define the territory the brand will not inhabit. The framework recruits archetype-expression (the archetype pair informs the reasoning behind aspirational choices — a Sage/Creator pair will choose different aspirational references than a Rebel/Explorer pair) and the discovery framework's three-words as the selection filter anchors.
+
+COLLINS's discipline of non-design adjacency — requiring that adjacent references cross the design category boundary — grounds the adjacent-reference requirement in the framework. The discipline prevents the adjacent category from collapsing into a second aspirational tier of design-adjacent brands; the cross-category move surfaces unexpected qualities that the brand's own category has normalised away.
+
+## Coverage map
+
+- `aspirational-references` — minimum 8 references the brand actively aspires toward; each tagged by visual category and accompanied by articulated reasoning
+- `adjacent-references` — minimum 5 references from outside the design category; each must satisfy the COLLINS non-design adjacency requirement with explicit cross-category reasoning
+- `anti-references` — minimum 5 explicit rejections; each names the specific visual quality being rejected, not just the brand
+
+## Facilitator notes
+
+Reference Gathering's volume lives in the reference inventory, not in the conversation — the framework's session artefacts grow the largest in the Visual category because they include the reference list itself with inline image references and articulated reasoning per entry. The question corpus (authored by bcf-3-2) is intentionally structurally simpler than other Visual frameworks, holding to 3–4 questions that prompt for the reference categorisation and reasoning rather than generating new directional content. Image files for references go to `.context/brand/subjects/{subject-id}/assets/references/{category}/` (where `{category}` is `aspirational`, `adjacent`, or `anti`); the init route creates this directory structure at scaffold time, and this framework's session populates it. Reference URLs and file paths go inline in the session prose alongside the articulated reasoning. The most common friction point is the adjacent-reference requirement: subjects conflate adjacent (outside the design category, cross-industry) with inspirational-but-in-a-different-style; the facilitator names the COLLINS non-design adjacency requirement explicitly and asks the subject to identify an industry or cultural domain that the brand's ethos shares something with, then find references within that domain. The framework recruits archetype-expression and the discovery three-words as upstream anchors at session open; the visual-artefact authoring affordance is image references (file paths or URLs) inline with prose articulation.
+
+## Primary sources
+
+- COLLINS — agency writing on reference-collection discipline and the non-design adjacency requirement (weareCollins.com). The canonical framing of aspirational / adjacent / anti-reference categorisation; the requirement that adjacent references cross the design category boundary.
+- Archetype expression research — Mark and Pearson, *The Hero and the Outlaw: Building Extraordinary Brands Through the Power of Archetypes* (2001, McGraw-Hill). The archetype pair as the selection-filter anchor for aspirational reference reasoning.

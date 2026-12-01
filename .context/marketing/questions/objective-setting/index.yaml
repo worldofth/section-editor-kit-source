@@ -1,0 +1,58 @@
+framework-id: objective-setting
+framework-category: situation-objectives
+coverage-lenses:
+  - current-baseline
+  - input-vs-outcome-framing
+  - assumption-surfacing
+  - objective-to-race-mapping
+  - capacity-sanity-check
+
+questions:
+  - id: current-baseline-known-vs-guessed
+    weight: 3
+    lens: current-baseline
+    status: active
+    summary: "Separates what is already known or measurable from what would be a guess when naming where things stand today"
+    file: current-baseline-known-vs-guessed.md
+
+  - id: baseline-first-cycle-honesty
+    weight: 3
+    lens: current-baseline
+    status: active
+    summary: "Presses for the honest starting point on a first-tracked metric rather than the number the subject wishes they'd started from"
+    file: baseline-first-cycle-honesty.md
+
+  - id: input-or-outcome-honest-check
+    weight: 3
+    lens: input-vs-outcome-framing
+    status: active
+    summary: "Reframes a proposed target as a specific activity commitment when outcome evidence is thin"
+    file: input-or-outcome-honest-check.md
+
+  - id: objective-graduation-readiness
+    weight: 3
+    lens: input-vs-outcome-framing
+    status: active
+    summary: "Tests whether the subject's own track record now supports an outcome-based target or is still building the evidence for one"
+    file: objective-graduation-readiness.md
+
+  - id: evidence-behind-target
+    weight: 3
+    lens: assumption-surfacing
+    status: active
+    summary: "Names the evidence supporting an objective's achievability and what would need to be true where evidence is thin"
+    file: evidence-behind-target.md
+
+  - id: objective-race-stage-home
+    weight: 3
+    lens: objective-to-race-mapping
+    status: active
+    summary: "Identifies which RACE stage an objective actually lives in"
+    file: objective-race-stage-home.md
+
+  - id: capacity-plausibility-raised-eyebrow
+    weight: 3
+    lens: capacity-sanity-check
+    status: active
+    summary: "A light plausibility check on whether the stated ambitions already feel like more than a normal week could hold"
+    file: capacity-plausibility-raised-eyebrow.md

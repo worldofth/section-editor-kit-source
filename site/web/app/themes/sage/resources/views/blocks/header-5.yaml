@@ -1,0 +1,44 @@
+label: Hero Header
+handle: header-5
+templatePath: blocks.header-5
+category: heroes
+icon: layout
+fields:
+  - label: Header
+    handle: heading
+    type: text
+    description: Main heading displayed prominently over the background image
+    validation:
+      - type: required
+        message: Heading is required
+
+  - label: Description
+    handle: description
+    type: textarea
+    description: Supporting paragraph text beneath the heading
+
+  - label: Primary Button Text
+    handle: primary_button_text
+    type: text
+    description: Label for the primary call-to-action button
+
+  - label: Primary Button URL
+    handle: primary_button_url
+    type: url
+    description: Link destination for the primary button
+
+  - label: Secondary Button Text
+    handle: secondary_button_text
+    type: text
+    description: Label for the secondary call-to-action button
+
+  - label: Secondary Button URL
+    handle: secondary_button_url
+    type: url
+    description: Link destination for the secondary button
+
+  - label: Background Image
+    handle: background_image
+    type: image
+    description: Full-width background image behind the hero content
+

@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Review prompt adapted from templates/review/phase-review.md — Phase 1 focus areas: handle-pattern lint result (canonical A1 validation), TS/PHP cross-source parity precursor surface in the path utility (Phase 5 forward-link), data-layer-context-flow application in top-level lostValues threading, schema-generation-invariant adherence after type changes, asymmetric transformer pattern adherence in PHP migrations round-trip."
+    - "Phase-specific appendix scoped to four canonical Phase 1 verifications layered AFTER Section 3 (the three-section spine is preserved verbatim): handle-pattern audit outcome, TS↔PHP path utility parity precursor verification, data-layer threading three-entry-point trace, schema-freshness invariant signal."
+    - "Human-decision prompt is the canonical three-gate script — code findings, lesson recommendations, template catalogue recommendations."
+    - "Review-fix prompt is the canonical template — minimal adaptation."
+    - "Documentation template is review.md (review-task variant), not standard.md."

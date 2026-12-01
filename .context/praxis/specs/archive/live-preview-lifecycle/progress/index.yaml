@@ -1,0 +1,143 @@
+spec: live-preview-lifecycle
+total_sessions: 16
+last_session: 16
+
+# Example session entry:
+#   - number: 1
+#     timestamp: 2026-01-01T00:00:00Z
+#     task_id: lpl-1-1
+#     task_title: "Task title"
+#     status: passed
+#     type: standard  # Valid types: standard, deviation, retry, review-fix
+#     file: session-001.md
+#     lessons_applied: [lesson-id-1]
+
+sessions:
+  - number: 1
+    timestamp: 2026-07-16T10:00:00Z
+    task_id: lpl-1-1
+    task_title: "Flip live-preview flag in free build profile + manifest assertion + Yoast debounce rider coverage"
+    status: passed
+    type: standard
+    file: session-001.md
+    lessons_applied: [config-enablement]
+  - number: 2
+    timestamp: 2026-07-16T12:00:00Z
+    task_id: lpl-1-review
+    task_title: "Phase 1 review: free-tier enablement"
+    status: passed
+    type: review-fix
+    file: session-002.md
+    lessons_applied: [config-enablement]
+  - number: 3
+    timestamp: 2026-07-16T14:00:00Z
+    task_id: lpl-2-1
+    task_title: "Invert anchor contract in both render engines"
+    status: passed
+    type: standard
+    file: session-003.md
+    lessons_applied: [refactors-replace, cross-source-schema-parity, section-callsites-must-mirror-reconciliations-recursive-descent]
+  - number: 4
+    timestamp: 2026-07-16T16:00:00Z
+    task_id: lpl-2-2
+    task_title: "Migrate every section blade to {!! $sekAttr !!}; double-emission fix; value-asserting spec re-run"
+    status: passed
+    type: standard
+    file: session-004.md
+    lessons_applied: [refactors-replace, string-rename-breaks-value-asserting-e2e-specs, playwright-concurrent-dispatch-shared-docker-race]
+  - number: 5
+    timestamp: 2026-07-16T18:00:00Z
+    task_id: lpl-2-review
+    task_title: "Phase 2 review-fix: L1 include_envelope comment + new lesson + 3 template catalogue changes"
+    status: passed
+    type: review-fix
+    file: session-005.md
+    lessons_applied: [refactors-replace, protected-seam-for-untestable-global-helper]
+  - number: 6
+    timestamp: 2026-07-16T20:00:00Z
+    task_id: lpl-2-review
+    task_title: "Phase 2 review: server anchor contract — closeout documentation"
+    status: passed
+    type: review
+    file: session-006.md
+    lessons_applied: [protected-seam-for-untestable-global-helper]
+  - number: 7
+    timestamp: 2026-07-16T21:00:00Z
+    task_id: lpl-3-1
+    task_title: "Rewrite preview.ts as set-based mutations with the lifecycle contract"
+    status: passed
+    type: deviation
+    file: session-007.md
+    lessons_applied: [refactors-replace, section-callsites-must-mirror-reconciliations-recursive-descent, handoff-runtime-read, string-rename-breaks-value-asserting-e2e-specs, playwright-concurrent-dispatch-shared-docker-race]
+  - number: 8
+    timestamp: 2026-07-16T23:00:00Z
+    task_id: lpl-3-2
+    task_title: "Exercise and record the global-wrapper fragment path (A8)"
+    status: passed
+    type: deviation
+    file: session-008.md
+    lessons_applied: [three-outcome-diagnostic-framework]
+  - number: 9
+    timestamp: 2026-07-17T09:00:00Z
+    task_id: lpl-3-review
+    task_title: "Phase 3 review-fix: M1/M2/L1/L2/L3 + new react lesson + 3O weight bump + 3 template catalogue changes"
+    status: passed
+    type: review-fix
+    file: session-009.md
+    lessons_applied: [review-fix-all-scope, refactors-replace, spec-trajectory-decisions-in-spec-durable-records, test-failures-never-out-of-scope, content-equality-dirty-tracking-neuters-force-refresh, handoff-runtime-read]
+  - number: 10
+    timestamp: 2026-07-17T09:30:00Z
+    task_id: lpl-4-1
+    task_title: "Reference sekInit/sekDestroy implementation in Sage app.js + interactive measuring kitchen-sink widget; agent-browser road test across all four mutation paths validating A1, A3, A6, A7"
+    status: passed
+    type: standard
+    file: session-010.md
+    lessons_applied: [live-user-reproductions-belong-to-agent-browser-not-playwright, bundle-rebuild-precondition-for-typescript-regressions, config-enablement]
+  - number: 11
+    timestamp: 2026-07-17T11:15:00Z
+    task_id: lpl-4-review
+    task_title: "Phase 4 review-fix: L1/L2 guide obligations (durable record) + lesson summary-broaden + 2 template catalogue changes"
+    status: passed
+    type: review-fix
+    file: session-011.md
+    lessons_applied: [review-fix-all-scope, spec-trajectory-decisions-in-spec-durable-records, handoff-runtime-read, test-failures-never-out-of-scope]
+  - number: 12
+    timestamp: 2026-07-17T12:00:00Z
+    task_id: lpl-5-1
+    task_title: "Theme-author guide, README live-preview section, diagram refresh, spec closure prep (documentation step)"
+    status: passed
+    type: retry
+    file: session-012.md
+    lessons_applied: [two-pass-acceptance-audit, spec-trajectory-decisions-in-spec-durable-records]
+  - number: 13
+    timestamp: 2026-07-17T13:00:00Z
+    task_id: lpl-5-review
+    task_title: "Phase 5 review-fix: L1 diagram splice-vs-enqueue correction + 3 template catalogue changes (mermaid self-check, Phase-0-single-gate clause, product-docs catalogue note)"
+    status: passed
+    type: review-fix
+    file: session-013.md
+    lessons_applied: [review-fix-all-scope, test-failures-never-out-of-scope, handoff-runtime-read, agent-git-discipline]
+  - number: 14
+    timestamp: 2026-07-17T14:00:00Z
+    task_id: lpl-5-review
+    task_title: "Phase 5 review documentation closeout: guide-truthfulness TRUTHFUL, closure-readiness READY, advance to closure phase"
+    status: passed
+    type: review
+    file: session-014.md
+    lessons_applied: [review-fix-all-scope, test-failures-never-out-of-scope, handoff-runtime-read, agent-git-discipline]
+  - number: 15
+    timestamp: 2026-07-20T14:30:00Z
+    task_id: lpl-review-full
+    task_title: "Full-spec review (documentation step)"
+    status: passed
+    type: review
+    file: session-015.md
+    lessons_applied: []
+  - number: 16
+    timestamp: 2026-07-20T15:00:00Z
+    task_id: lpl-final
+    task_title: "Spec completion — remove from active, add to completed"
+    status: passed
+    type: standard
+    file: session-016.md
+    lessons_applied: []

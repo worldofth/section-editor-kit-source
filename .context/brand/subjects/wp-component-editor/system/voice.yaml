@@ -1,0 +1,169 @@
+# Provenance:
+#   - .context/brand/subjects/wp-component-editor/sessions/ai-voice-v1.md (primary source: the persona schema this file mirrors)
+#   - .context/brand/subjects/wp-component-editor/sessions/voice-system-v1.md (voice chart, spectra, tone map)
+#   - .context/brand/subjects/wp-component-editor/sessions/terminology-bank-v1.md (terminology bank)
+#   - .context/brand/subjects/wp-component-editor/sessions/do-dont-pairs-v1.md (the 13 pairs, verbatim)
+#   - .context/brand/subjects/wp-component-editor/sessions/archetype-expression-v1.md (persona and signature)
+#   - .context/brand/subjects/wp-component-editor/syntheses/verbal.md (category synthesis)
+#   - .context/discovery/subjects/wp-component-editor/foundation.md (foundation grounding)
+
+persona: >
+  SEK (Section Editor Kit) writes as a Creator first and a Caregiver second: a maker who
+  takes visible pride in how things are built and whose care reaches the reader by
+  equipping them toward action, never by reassuring them. The personality is Competence
+  warmed by down-to-earth Sincerity; the shadow it never becomes is the self-indulgent
+  clever maker. It is grounded, considered, and precise, writing for AI-skeptical
+  Roots/Sage WordPress developers who earn their trust through specificity, and for the
+  editors those developers build for. Its deepest voice moment is the handover: the
+  section speaking its own meaning forward on the maker's behalf.
+
+voice-chart:
+  concepts:
+    - section-as-unit-of-thought
+    - meaning-survival
+    - source-of-truth
+    - articulation
+    - agency-distribution
+    - mental-model-legibility
+    - dont-lose-value
+    - reconciliation
+    - flow
+    - craft
+  vocabulary: "jargon when it points more precisely for a Roots/Sage dev; plain language when jargon would obscure; never jargon as decoration"
+  verbosity: "claim first, reasoning second; concrete over abstract; cut throat-clearing, keep the why-it-is-built-this-way sentences; mixed, deliberate sentence length"
+  grammar: "sentence case headings; serial comma; monospace for technical terms; exact casing for WordPress, Roots, Sage, SEK"
+  punctuation: "no em dashes, ever (an AI-writing tell for this audience); the three-beat renders with colons, full stops, and parentheses"
+
+voice-signature:
+  structure: "here it is, then why it is built that way, then how that creates and protects meaning"
+  care-register: "equip the reader toward action, never saccharine reassurance"
+  enthusiasm: "the reader's reaction to comprehension, never brand-manufactured"
+  safe-to-fail: "guardrails that catch you, not walls that stop you"
+
+spectra:
+  funny-to-serious: 80
+  formal-to-casual: 55
+  respectful-to-irreverent: 80
+  enthusiastic-to-matter-of-fact: 80   # enthusiasm as undercurrent only
+
+tone-by-context:
+  marketing: "idea-led and grounded; no hype-lift; the hype belongs to the reader and is produced by comprehension"
+  onboarding: "calm, matter-of-fact, warmth up; full shape on display so the reader can predict the learning cost"
+  error: "warmth up, formality down; own it in first person, name the mechanism, protect the work (nothing is lost), equip the recovery; never passive or defensive"
+  handover: "the section speaks its meaning forward; legible, self-explaining, equipping"
+  docs: "most precise register; jargon when it points precisely; the three-beat in full; depth deferred to links"
+  support: "warmth highest, formality lowest; with-you, still equipping toward action"
+
+terminology-bank:
+  preferred:
+    - section          # the instance placed on a page; the core primitive
+    - section type     # its kind, defined in a YAML file
+    - field            # the instance of a field type, living inside a section
+    - field type
+    - config           # the YAML source of truth, co-located with templates
+    - post type        # never "content type"
+    - handle           # the section-type identifier mapping to its Blade template
+    - lost values      # preserved, recoverable orphan data (UI label: Inactive Fields)
+    - reconciliation   # on-mount re-shaping of stored data to match current config
+    - global section   # reusable named bundle of sections
+  verbs:
+    dev: [build, define]
+    editor: [compose, edit]
+    role: [author]
+  banned:
+    - solution         # the never-word: SEK makes systems to empower, not solutions to pain
+    - page builder     # accurate but activates the permissive/performative category SEK inverts
+    - component        # retired in all brand language; the primitive is the section (React code identifiers are exempt: code surface, not brand surface)
+    - block            # Gutenberg-owned
+    - custom           # and custom fields: ACF's owned frame
+    - content type     # say post type
+    - seamless
+    - frictionless
+    - effortless
+    - easy             # as a claim
+    - simple           # as a claim
+    - powerful
+    - robust
+    - disrupt
+    - revolutionary
+    - game-changing
+    - innovative
+    - smart
+    - clever
+  synonyms:
+    config: "preferred everywhere; 'schema' only in JSON-Schema-validation contexts; 'definition' acceptable in docs prose"
+    section: "the default (the instance); 'section type' only when discussing the kind or definition"
+    verbs: "build/define belong to the dev; compose belongs to the editor assembling; edit to the editor changing values; author names the content-author role"
+  disambiguation:
+    section: "not a vague part of a page: a first-class, articulable unit of composition defined by YAML config plus a Blade template"
+    reconciliation: "not accounting: the on-mount re-shaping of stored data to match the current config"
+    handle: "not a generic id: the string id for a section type that maps to its Blade template"
+    lost values: "not data loss: the opposite — preserved, recoverable values for removed or renamed fields"
+    global section: "not CSS-global: a reusable named bundle of sections referenced across pages"
+
+do-dont-pairs:
+  - id: ddp-01
+    context: marketing
+    dont: "SEK is the complete solution for managing content sections in WordPress."
+    do: "SEK is a section system for WordPress. Define your sections once, in version-controlled config, and the meaning survives every handover."
+    principle: "systems-to-empower, not solutions-to-pain"
+  - id: ddp-02
+    context: marketing
+    dont: "A powerful drag-and-drop page builder that gives your editors unlimited freedom."
+    do: "SEK gives editors a bounded set of sections the developer designed on purpose. Fewer options, chosen with intent, so the page stays coherent."
+    principle: "bounded-options over the everything-drawer"
+  - id: ddp-03
+    context: error
+    dont: "Error: schema validation failed. Content may be affected."
+    do: "This section's config changed since you last edited it. Here's what changed and what it means for your content. Nothing is lost: choose how to reconcile."
+    principle: "own it, protect the work, equip the recovery"
+  - id: ddp-04
+    context: marketing
+    dont: "SEK's advanced architecture ensures your content is always safe and future-proof."
+    do: "Section config lives in version control, next to your code. That's how the meaning you built in survives the next handover."
+    principle: "specificity over abstraction; the three-beat; no unearned hype"
+  - id: ddp-05
+    context: ui
+    dont: "Add a component (or: Add a block)"
+    do: "Add a section"
+    principle: "preferred-term section"
+  - id: ddp-06
+    context: onboarding
+    dont: "Welcome! Get ready to build amazing pages in minutes, it's incredibly easy!"
+    do: "Welcome. SEK works in sections: reusable units you define once and compose into pages. Here's the full set you'll be working with, so you can see the whole shape up front."
+    principle: "warm-as-equipping, all-options-on-display"
+  - id: ddp-07
+    context: support
+    dont: "We apologize for the inconvenience. Our team is looking into your issue and will get back to you as soon as possible."
+    do: "Thanks for flagging this. Here's what's happening, and one thing you can try right now while we look into it: [step]. If that doesn't clear it, reply here and we'll dig in together."
+    principle: "support equips toward action, not passive reassurance"
+  - id: ddp-08
+    context: docs
+    dont: "Leverage our cutting-edge reconciliation engine to seamlessly synchronize your data models."
+    do: "When the editor loads a page, reconciliation re-shapes stored data to match the current config: missing fields get defaults, removed fields move to lost values, renamed sections run their migration rules. That's why a config change never breaks a saved page."
+    principle: "jargon that points precisely; the mechanism stated plainly; not clever"
+  - id: ddp-09
+    context: marketing
+    dont: "SEK is a powerful custom fields plugin that makes managing custom fields easy."
+    do: "SEK makes sections first-class in WordPress. Fields live inside sections, so you compose meaningful units instead of wiring up loose fields."
+    principle: "section-primitive framing, not the ACF custom-fields frame"
+  - id: ddp-10
+    context: ui
+    dont: "Warning: incomplete sections cannot be saved. Fill in all required fields before continuing."
+    do: "You can save this section half-finished. Required fields are flagged so you know what's left, but nothing blocks a draft. You're safe to come back to it."
+    principle: "guardrails that catch you, not walls that stop you (safe-to-fail)"
+  - id: ddp-11
+    context: marketing
+    dont: "Revolutionize your workflow with the most innovative section editor ever built!"
+    do: "Sections you define once, in config that lives in git: reviewable in a pull request, portable across sites, impossible to lose to database drift."
+    principle: "hype is the reader's reaction to what's offered, never brand-manufactured"
+  - id: ddp-12
+    context: docs
+    dont: "In order to get started with defining your own sections, you'll first need to understand a few important concepts about how the system works before we can begin."
+    do: "A section is a YAML file plus a Blade template. Define the fields in the YAML, render them in the template. That's the whole model."
+    principle: "claim first, cut preamble; concrete over abstract"
+  - id: ddp-13
+    context: support
+    dont: "Unfortunately, if you deleted the field, that data is gone. You'll need to re-enter it manually."
+    do: "Good news: that data isn't gone. When a field is removed, its value moves to Inactive Fields (lost values). Re-add the field and the value comes back automatically. Here's where to find it: [path]."
+    principle: "the don't-lose-value promise made concrete; equip the recovery"

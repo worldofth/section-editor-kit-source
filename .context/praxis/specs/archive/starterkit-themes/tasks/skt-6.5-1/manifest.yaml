@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts general.md for a markdown convention-edit: it EXTENDS the existing `.context/praxis/specs/starterkit-themes/conventions/commented-template-convention.md` (does not rewrite it wholesale) with (a) an explicit no-build/decision-narration rule that names the exact praxis-archaeology forms to forbid and (b) a keep-vs-cut razor distinguishing load-bearing teaching notes from build archaeology, then (c) adds the live callout comment as a worked over-narrated anti-example alongside the doc's existing uncommented cta-1 contrast. This is the razor every skt-6.5-2..6 cluster task applies, so the doc must be self-contained and quotable."
+    - "Evaluator uses the markdown-only variant (validations: []). Phase 1 (Mechanical Checks) is dropped; Phases S (structural — the doc gained the named sections, the anti-example quotes the real callout comment verbatim), P (pattern-parity — the new sections match the doc's existing terse register + the three-part-comment spine), and Q (qualitative — the no-build-narration rule is unambiguous and the keep/cut razor is operational, not vague) are first-class. Phase Po is skipped with documented rationale (praxis-spec content authored AT this project FOR this spec's theme work; the doc names this project's theme paths by design). Working directory substituted literally."
+    - "Documentation uses deviation.md — tightening a convention has genuine phrasing latitude (how sharply to draw the keep/cut line, which anti-example phrases to quote), so a deviation from the plan's exact wording is expected and recordable. Diagrams []; validations []. AVL: A6 (terse header comments stay accurate without a checker) is already Confirmed — this task does NOT re-open it; the documentation step records the explicit 'no row closes this phase; A6 stays Confirmed, the phase is a voice-quality refinement layered on the already-confirmed accuracy' disposition. Lessons: []."
+    - "Validations []: the deliverable is a single markdown convention doc with no automated check surface. No browser (nothing renders), no lint-config (not a section YAML)."

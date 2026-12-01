@@ -1,0 +1,13 @@
+task_id: disc-4-2
+
+pipeline_template: base/standard-pipeline.yaml
+
+generator_template: generator/audit.md
+evaluator_template: evaluator/prompt-markdown-only.md
+documentation_template: documentation/standard.md
+
+customisations:
+  - Paired with `generator/audit-procedure.md` (runbook) following the disc-3-2 precedent. The audit exercises `.frameworks/discovery/routes/discovery-identity/SKILL.md` end-to-end against the user's own brand as the test subject. The procedure includes a simulated init run (same pattern as disc-3-2) so the audit has a populated `.context/discovery/` tree to exercise discovery-identity against. Step 4 of the procedure (restore) `rm -rf .context/discovery/` before handoff — the tree must not persist.
+  - The audit has an explicit autonomous-vs-live-facilitation boundary. The coding agent can autonomously assess documented structure, schema consistency, phase-gate language, artefact-format validity against the session template, and hypothetical-trace coverage through the four elements. It cannot autonomously exercise a live dialogic workshop — that requires human-paired facilitation. The prompt scopes the audit to the autonomously-exercisable surface and directs the generator to record "live facilitation not exercisable autonomously" as a named out-of-scope observation (not a finding) so the phase review has the signal. This adaptation reflects the project memory on conversational-task delegation: a coding agent cannot meaningfully execute a conversational workshop as a subagent.
+  - The evaluator is the markdown-only four-phase template (S, P, Po, Q) following disc-3-2's shape. Phase A (two-pass acceptance audit) does NOT fire because `acceptance-criteria` is not prescribed for this task and the deliverable is a findings report, not an enumerable-contract artefact. Phase C does NOT fire. The evaluator's Phase S includes the critical no-fix-discipline check (no modifications outside the deliverable, `.context/discovery/` tree cleaned up, SKILL.md untouched).
+  - The documentation template is the standard variant. The audit either passes cleanly or reports findings that flow to disc-4-review; no deviation template needed.

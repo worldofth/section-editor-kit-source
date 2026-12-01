@@ -1,0 +1,41 @@
+task_id: psl-2-7
+title: "Rename completeness gate: fresh enumeration, zero-hit check:prefix, Plugin Check with prefixes enforced (planted control), full suites; flip A3 and A8"
+phase: 2
+
+# Evaluator-first pipeline (templates/base/evaluator-first-pipeline.yaml); the
+# orchestrator applies its loop rules (a)-(e). The generator may escalate a form
+# that D5, D6 and P8 do not settle with a first-line `decision: needed`.
+pipeline:
+  - step: evaluator
+    optional: false
+    model: opus   # task default_model opus: the assessment is the load-bearing step
+    prompt: evaluator/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/evaluator-result.md
+
+  - step: generator
+    optional: true
+    model: opus   # task default_model opus; runs only on residue
+    prompt: generator/prompt.md
+    context: []
+    dynamic:
+      lessons: path
+      handoffs: from:evaluator
+    handoff: handoffs/generator-result.md
+
+  - step: documentation
+    optional: false
+    model: sonnet   # register work: flips AVL A3 and A8; emits a docs-site inventory note to psl-5-1
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

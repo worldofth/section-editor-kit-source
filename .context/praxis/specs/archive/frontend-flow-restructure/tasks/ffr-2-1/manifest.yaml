@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/praxis-reference-or-template-authoring.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator combines the advisory praxis-reference-or-template-authoring.md with skill-implementation.md's Content-Authoring Adaptation. The advisory targets praxis reference docs under .frameworks/praxis/references/ and is written for surgical edits of existing files; this deliverable is a NEW frontend-framework reference doc authored from scratch, so the surgical Sections-to-TOUCH / NOT-to-TOUCH and Cold-Read Pre-Flight disciplines are dropped, while the cross-source-parity-lite, self-containment, and embedded runtime-re-verification disciplines are kept."
+    - "Empty context[] + annotated runtime-read list (skill-implementation.md Content-Authoring Adaptation item 1): the doc is authored against live-drifting sources (the ffr-1-1/1-2 Astro tree, the sibling context-consumption.md, the two pin templates), so a frozen context/ snapshot would go stale by dispatch time."
+    - "Load-bearing Phase-3 boundary: the prompt instructs the generator to describe the reference entity {altitude, id, variant}, the link key, and altitude-as-folder as ARCHITECTURE + CONVENTIONS but NOT to lock the byte-exact pin field schema — Phase 3 (ffr-3-1) owns the six-source byte-symmetric Data Models migration; a locked schema here would create a rogue seventh parity source."
+    - "Evaluator is prompt-markdown-only.md (validations: []). Phase Po uses the infra-driving narrower stratum-2 sweep (bans project-identity tokens; permits framework-standard infra tokens playground / agent-browser / design:*), because composition-model.md legitimately names the framework's own render infra but must not leak project-identity."
+    - "Documentation variant is deviation.md (not standard.md): authoring a new reference doc carries structural/naming latitude and the Phase-3 boundary is a judgment call, so the generator may depart from the plan's predicted section shape."

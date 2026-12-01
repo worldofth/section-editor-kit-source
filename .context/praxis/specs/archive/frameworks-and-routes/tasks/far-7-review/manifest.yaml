@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Adapted phase-review.md with Phase 7-specific focus areas (F1 file-presence and canonical-path audit, F2 CLAUDE.md preservation audit, F3 routing-protocol cold-read traversal at review level — re-runs the four-prompt cold-read independently, F4 sweep-table-in-handoff for preserved CLAUDE.md content, F5 two-pass acceptance audit at review level, F6 Phase 8 readiness — does the routing chain look traversable end-to-end). The F-areas adapt the reviewer's lens for the most load-bearing markdown authoring in the spec, where prose quality is the primary correctness condition."
+    - "human-decision.md adapted near-verbatim with Phase 7-specific rationale on each decision option: APPROVE notes Phase 8 entry depends on this pass (the routing chain Phase 8 exercises is built here), REQUEST_CHANGES notes ambiguous routing prose caught here is cheaper than fixing it after a failed Phase 8 traversal, BLOCK notes scenarios like CLAUDE.md being moved off its canonical path or commands.json pointer not rewritten as candidates triggering a structural blocker. Three-gate structure preserved verbatim."
+    - "review-fix.md adapted with the same semantic-drift compensation as prior review tasks (human-decision has already scoped, review-fix reads handoff and does NOT re-ask), plus Phase 7-specific guardrails: prose findings are fixed inline by editing frameworks/README.md or .claude/CLAUDE.md directly; preservation misses (e.g., dropped Tools section) are fixed by carrying the section back from the original .claude/CLAUDE.md (read source); path-pointer misses (commands.json pointer still pointing at .claude/...) are fixed in place. Inline-fix path is the expected case (two markdown files, small surface)."
+    - "documentation/review.md adapted near-verbatim with this spec's paths and Phase 7 specifics: next_task after pass becomes far-8-1; current_phase advances to 7."
+    - "Empty validations array — review tasks run validation commands inline as part of analysis, not as orchestrator gates. No prescribed lessons (review tasks analyse lessons in the work under review, do not embed lessons in their own execution)."

@@ -1,0 +1,33 @@
+# Application
+web/app/plugins/*
+!web/app/plugins/.gitkeep
+!web/app/plugins/section-editor-kit/
+!web/app/plugins/section-editor-kit-pro/
+web/app/mu-plugins/*/
+web/app/themes/*
+!web/app/themes/sage/
+!web/app/themes/starterkit/
+!web/app/themes/starterkit-classic/
+web/app/upgrade
+web/app/uploads/*
+!web/app/uploads/.gitkeep
+web/app/cache/*
+
+# WordPress
+web/wp
+web/.htaccess
+
+# Logs
+*.log
+
+# Dotenv
+.env
+.env.*
+!.env.example
+
+# Composer
+/vendor
+auth.json
+
+# WP-CLI
+wp-cli.local.yml

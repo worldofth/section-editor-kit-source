@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Review prompt adapts phase-review.md: three-section spine preserved verbatim (Section 1 Code Findings / Section 2 Lesson Recommendations / Section 3 Template Catalogue Recommendations). Phase-specific dimensions layered as four appendices after Section 3 per the canonical Phase 4 worked-example pattern: Appendix A Group-Narrowing Disposition, Appendix B Cross-Source Schema Parity Verdict, Appendix C YAML Migration Audit Trail, Appendix D Predecessor-Scaffolding-Cleanup Audit"
+    - "Human-decision prompt adapts human-decision.md: three-gate structure preserved intact; minimal phase-specific wording adjustments (Phase 7.5 is single-task; bounded review surface)"
+    - "Review-fix prompt adopts review-fix.md as-is; the template is already generic and accepts inline-edit scoping; explicit note added that spec.md data-model edits and coverage table edits are inline-eligible (markdown edits, no task-creation route warranted)"
+    - "Documentation prompt adapts documentation/review.md: standard review-task documentation flow; diagram-evaluation section is conditional on whether review-fix touched the coverage table or prevention diagram during remediation"
+    - "Review task has no static context files — the review subagent reads everything from the spec path + task folder paths it is dispatched against"

@@ -1,0 +1,16 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/markdown-content-authoring.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator uses markdown-content-authoring.md (codified at the Phase 2 review-fix FROM mf-2-1/mf-2-2's reshape of general.md) rather than the advisory general.md — the catalogue's selection guidance now routes net-new schema-conformant content authoring to the dedicated template; mf-3-1 is its first prescribed use in this spec"
+    - "Evaluator uses the markdown-only variant per the plan's uniform Evaluator Selection decision (2026-07-20)"
+    - "Evaluator Phase Po ACTIVE (project-portable framework deliverable); same grep set and scope rules as mf-2-1"
+    - "Evaluator Phase C ACTIVE (spec-assumption-verification prescribed): Primary-sources citation spot-check with generic-attribution anti-grep"
+    - "Evaluator Phase A ACTIVE: two-pass-acceptance-audit prescribed and the 8-file x section-spine x registry-sync (incl. repeatable-flag) contract is enumerable"
+    - "Registry-sync greps carry TWO named substring caveats: 'channel-plan' is a substring of the category id 'channel-plans', and 'measurement-setup' contains the category id 'measurement' — anchored per-line greps required"
+    - "Documentation uses the deviation variant (mirroring mf-2-1): Category 3-6 registry-id finalisation with the File 1 backport contract is a pre-identified deviation site tracked regardless of outcome"
+    - "Predecessor deviations inherited into the prompt: mf-2-1's Consumes short-label citation shape (foundation-section:/discovery-session:/brand-artefact:, not filesystem paths) is stated as the canonical form up front; referral-first counsel already placed in tactical-mandate.md — channel-plan carries honest per-channel time-to-results only, not a duplicate of the counsel"
+    - "Lessons embedded: cross-category-schema-parity-via-predecessor-read (runtime-read of mf-2-1's nine live definitions + init SKILL File 1/File 2 before drafting; latest predecessor wins), spec-assumption-verification (consumes paths and primary sources verified against live files/works), two-pass-acceptance-audit (generator Acceptance Reasoning + evaluator Phase A independent re-verification)"

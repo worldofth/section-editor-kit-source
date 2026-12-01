@@ -1,0 +1,10 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Stripped Phase 1 (mechanical checks) from evaluator — validations array is [browser] only; no type-check / lint / test / build commands run for this task."
+    - "Adapted evaluator Phase 2 to favour a docker-exec wp-cli verification path plus a targeted admin smoke test, rather than full agent-browser scenario exercise — the deliverable is a theme-active state, not a UI flow."
+    - "Added static context file generator/sage-activation-notes.md capturing the H1 finding text, the existing development.php E2E-conditional pattern, and the wce_free_php_cli container invocation shape."

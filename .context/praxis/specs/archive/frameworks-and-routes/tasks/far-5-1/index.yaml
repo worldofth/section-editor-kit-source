@@ -1,0 +1,40 @@
+task_id: far-5-1
+title: "Validate init against empty context/praxis target (evaluator-first pipeline)"
+phase: 5
+
+pipeline:
+  - step: evaluator
+    optional: false
+    model: sonnet
+    prompt: evaluator/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/evaluator-result.md
+
+  # Orchestrator checks evaluator verdict before running this step:
+  # if `pass`, skip generator; if `iterate` or `fail`, run generator.
+  - step: generator
+    optional: true
+    model: sonnet
+    prompt: generator/prompt.md
+    context: []
+    dynamic:
+      lessons: path
+      handoffs: from:evaluator
+    handoff: handoffs/generator-result.md
+
+  - step: documentation
+    optional: false
+    model: haiku
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

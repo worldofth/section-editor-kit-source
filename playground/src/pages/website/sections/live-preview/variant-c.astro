@@ -1,0 +1,67 @@
+---
+// DIRECTION CONTRACT — website/starter-kit — section "live-preview" — variant C (out-of-box, maxed)
+// thesis: The signature-moment read. Lift the product beat onto a full-bleed brand-anchor dark band and
+//         treat the live-preview screenshot as a hero object — large, centred, elevated on a layered
+//         shadow with a soft on-token glow behind it, a lavender eyebrow pill and two bold pane markers
+//         calling out edit-vs-render. The kit's one loud beat: the screenshot IS the moment.
+//         Maxed budget, fundamentals intact: AA on-dark contrast, on-token colour, 4px/pill radii only,
+//         ease-out family, prefers-reduced-motion honoured.
+// budget-profile:
+//   color-strategy:          maxed
+//   typographic-expression:  maxed
+//   depth-materiality:       maxed
+//   motion:                  maxed
+//   delight:                 maxed
+// variant-basis: out-of-box
+// Section-isolation render for the starter-kit live-preview section fan-out. Full-bleed dark band.
+// Static subset: plain class="...", real markup, no className/class:list/{expr}/client:*.
+import '../../../../../playground.css'
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <style is:inline>@import url('https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap');</style>
+    <title>starter-kit · live-preview — variant C (out-of-box, maxed)</title>
+  </head>
+  <body class="bg-surface text-on-surface text-[length:var(--sek-font-size-md)]">
+    <section class="section bg-[var(--sek-color-brand-anchor)] py-28">
+      <div class="mx-auto max-w-3xl px-6 text-center">
+        <span class="sek-in inline-flex items-center rounded-full bg-[var(--sek-color-secondary-container)] px-3 py-1 text-[length:var(--sek-font-size-xs)] font-semibold uppercase tracking-[0.16em] text-[color:var(--sek-color-on-secondary-container)]">In the editor</span>
+        <h2 class="sek-in-slow sek-d1 mt-6 font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-4xl)] font-semibold leading-[1.06] tracking-tight text-[color:var(--sek-color-surface)]">Edit on the left, watch it render on the right.</h2>
+        <p class="sek-in-slow sek-d2 mx-auto mt-6 max-w-xl text-[length:var(--sek-font-size-lg)] leading-relaxed text-[color:var(--sek-color-outline-variant)]">Activate the theme and the kit's example sections are already composed onto a page. Edit the content and it renders live beside it — exactly what ships, as you work.</p>
+      </div>
+      <figure class="sek-rise sek-d3 relative mx-auto mt-14 max-w-6xl px-6">
+        <div class="absolute inset-x-10 inset-y-0 rounded-[4px] bg-primary opacity-25 blur-2xl"></div>
+        <div class="relative overflow-hidden rounded-[4px] ring-1 ring-[var(--sek-color-outline)]/40 shadow-2xl">
+          <img src="/screenshots/editor-live-preview-split-pane.png" alt="The SEK editor: a section's fields on the left, the page rendering live on the right." class="block h-auto w-full" />
+          <span class="absolute left-5 top-5 rounded-full bg-primary px-3.5 py-1.5 text-[length:var(--sek-font-size-xs)] font-semibold text-[color:var(--sek-color-on-primary)] shadow-lg">You edit here</span>
+          <span class="absolute right-5 top-5 rounded-full bg-[var(--sek-color-secondary-container)] px-3.5 py-1.5 text-[length:var(--sek-font-size-xs)] font-semibold text-[color:var(--sek-color-on-secondary-container)] shadow-lg">It renders here, live</span>
+        </div>
+      </figure>
+    </section>
+
+    <style>
+      @keyframes sekFadeUp {
+        from { opacity: 0; transform: translateY(18px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes sekRise {
+        from { opacity: 0; transform: translateY(28px) scale(0.985); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      .sek-in { animation-name: sekFadeUp; animation-duration: var(--sek-duration-short); animation-timing-function: var(--sek-ease-out-expo); animation-fill-mode: both; }
+      .sek-in-slow { animation-name: sekFadeUp; animation-duration: var(--sek-duration-mid); animation-timing-function: var(--sek-ease-out-expo); animation-fill-mode: both; }
+      .sek-rise { animation-name: sekRise; animation-duration: var(--sek-duration-long); animation-timing-function: var(--sek-ease-out-expo); animation-fill-mode: both; }
+      .sek-d1 { animation-delay: var(--sek-motion-stagger-sm); }
+      .sek-d2 { animation-delay: var(--sek-motion-stagger-md); }
+      .sek-d3 { animation-delay: var(--sek-motion-stagger-lg); }
+      @media (prefers-reduced-motion: reduce) {
+        .sek-in, .sek-in-slow, .sek-rise { animation-duration: 1ms; animation-delay: 0ms; transform: none; }
+      }
+    </style>
+  </body>
+</html>

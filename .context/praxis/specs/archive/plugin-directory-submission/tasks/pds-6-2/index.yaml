@@ -1,0 +1,42 @@
+task_id: pds-6-2
+title: "Author the wp.org submission + SVN trunk/tags/assets release runbook"
+phase: 6
+
+# Standard pipeline. The deliverable is one markdown file at the repo root
+# (RELEASING-WPORG.md); validations are [] and the evaluator checks it by
+# reading, command parity and live citation spot-checks. Nothing in this task
+# touches wp.org, SVN or the packaged artifact.
+
+pipeline:
+  - step: generator
+    optional: false
+    model: sonnet
+    prompt: generator/prompt.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    optional: false
+    model: sonnet
+    prompt: evaluator/prompt.md
+    context: []
+    dynamic:
+      handoffs: from:generator
+    handoff: handoffs/evaluator-result.md
+
+  - step: documentation
+    optional: false
+    model: sonnet   # register work: closes three -> pds-6-2 notes across every copy, re-addresses Contributors to pds-6-3, ledger re-carry
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

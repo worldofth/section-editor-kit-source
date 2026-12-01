@@ -1,0 +1,20 @@
+label: Call to Action
+handle: cta
+templatePath: blocks.cta
+category: content
+icon: megaphone
+description: Starterkit-Classic-local CTA copy block. Exists purely as an embed target for callout.yaml's embeddedCta field (ConfigLoader only discovers sections in the active theme, so sage's cta-1 -- and starterkit's own cta -- are both invisible here). Not part of the top-level showcase list -- reachable only through callout's embeddedCta picker.
+
+fields:
+  - label: Heading
+    handle: heading
+    type: text
+    description: Primary call-to-action heading
+    validation:
+      - type: required
+        message: Heading is required
+
+  - label: Description
+    handle: description
+    type: textarea
+    description: Supporting text beneath the heading

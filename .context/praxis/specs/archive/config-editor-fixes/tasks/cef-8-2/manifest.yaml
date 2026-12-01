@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/coordinated-fix.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts coordinated-fix.md with a scope-from-audit dependency: the findings list is not hardcoded in the prompt because cef-8-1 has not run at task-creation time. The generator reads cef-8-authoring-audit.md's Recommendations section at runtime and treats it as the fix scope. The prompt explicitly instructs the generator to halt and surface to the orchestrator if the scope exceeds ~2hr, rather than silently ballooning."
+    - "Generator prompt retains coordinated-fix.md's sweep-table discipline (fix-all-errors + reconciliation-awareness lessons), required when multiple findings share a root cause. The prompt adds scope-containment language: do not fix any form NOT named in cef-8-1's Recommendations (out-of-scope-validation)."
+    - "Evaluator is the default prompt.md. Runs type-check + lint + test + build + browser per the task validations. Browser scenario walks each fixed form post-fix via the config-editor UI (no save against shipped fixtures — use Strategy A create-flow or Strategy B scratch-copy per cef-8-1's procedure)."
+    - "Documentation uses deviation.md because the fix scope is not pre-specified (audit-driven). Almost any fix batch here carries a deviation from the plan's placeholder 2hr estimate."
+    - "No static context files — everything the generator needs is runtime-read (audit deliverable, lessons, predecessor handoffs via handoff-runtime-read). Embedding static copies would stale."

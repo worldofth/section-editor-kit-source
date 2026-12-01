@@ -1,0 +1,10 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    coding: templates/coding/react-component.md
+    validation: templates/validation/full-suite.md
+    browser-testing: templates/validation/browser.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Scout step skipped — 4 context files, all directly involved"
+    - "Browser testing included — popover behaviour needs visual verification"

@@ -1,0 +1,34 @@
+---
+// F2 variant  -  convert band (starter-kit final CTA). A saturated green (bg-primary)
+// full-width band carrying a Bitter headline and an inverted (surface-fill) Download
+// pill - the page's bold closing convert moment. Out-of-box color-strategy: green is
+// the reserved Download action throughout the page, so here where the band itself is
+// green the pill inverts to a surface fill with primary text (hover to
+// primary-container). Static, no entrance motion - the band is the page's final
+// resting emphasis. Placement baked (pb-20 gives the gap to the footer; the top gap
+// comes from the preceding section). Static subset: plain class, real markup, no
+// className / class:list / {expr} / client:*. Tokens resolve through the importing
+// page's global.css.
+//
+// The Download pill is the shared Button element with its palette supplied as data
+// (the inverted variant: surface fill / primary text / hover primary-container),
+// since green - the reserved Download action colour - is the band itself here.
+//
+// Lifted from playground/src/components/sections/ConvertBand.astro verbatim -
+// same markup, classes, and props (ms-2-2). DOWNLOAD HREF (ms-6-2): wired to
+// the emitted kit ZIP's public path, same first-party, same-origin relative
+// path as StarterKitHero.astro's own Download Button on this same page - not
+// an external host, so it sits outside the urls.ts external-URL threading bar
+// (ms-3-3) and is inlined here directly.
+import Button from '../elements/Button.astro'
+---
+<section>
+  <div class="mx-auto max-w-6xl px-6">
+    <div class="rounded-[4px] bg-primary px-10 py-16 text-center shadow-md [--sek-btn-bg:var(--sek-color-surface)] [--sek-btn-fg:var(--sek-color-primary)] [--sek-btn-bg-hover:var(--sek-color-primary-container)] [--sek-btn-bg-active:var(--sek-color-green-80)] [--sek-btn-fg-active:var(--sek-color-on-primary-container)]">
+      <p class="mx-auto max-w-2xl font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-3xl)] font-semibold leading-snug text-on-primary">The fastest way to have SEK running in something real.</p>
+      <div class="mt-8">
+        <Button href="/downloads/starterkit-kit.zip">Download the starter kit</Button>
+      </div>
+    </div>
+  </div>
+</section>

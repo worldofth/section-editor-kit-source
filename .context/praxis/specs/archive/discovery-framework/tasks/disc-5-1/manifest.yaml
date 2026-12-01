@@ -1,0 +1,10 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/session-skill.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Adapted session-skill.md generator template to substitute the positioning category (frameworks: dunford-positioning, three-word-brief, jobs-to-be-done) for the identity category, with positioning-specific facilitator-note seeds drawn from the framework definition files."
+    - "Added two static context files: generator/predecessor-output.md (quotes discovery-identity's Element 4 schema verbatim and pins it as the canonical source siblings must mirror) and generator/category-context.md (names the three positioning frameworks, their definition file paths, and the default sequence rationale)."
+    - "Adapted evaluator prompt-markdown-only.md to make the cross-source schema parity check first-class (Phase A explicitly verifies Element 4 mirrors discovery-identity verbatim; Phase Q runs a stale-identity-reference grep for `identity|ikigai|dharma|golden-circle|archetypes|purpose` against the new SKILL.md)."

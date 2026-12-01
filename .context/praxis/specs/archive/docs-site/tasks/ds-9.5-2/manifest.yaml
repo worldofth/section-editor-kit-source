@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "generator/general.md reshaped as a product-documentation-brief (composition-diagram.md line 179; lpl-5-1 archetype): truthfulness pin — getting-started must describe adopter-standard WordPress, NOT the reference repo's Docker/make/Bedrock local-dev harness. Pure content edit, no code surface; the coding/build/test disciplines are stripped."
+    - "Empty context[] + annotated runtime-read list: both getting-started MDX pages + the .sek.yml reference page read live, no frozen snapshots staged."
+    - "Evaluator adapted via the Isolated Sub-Package Phase Profile: docs-build only; root type-check/lint/test/build N/A. Adds a residue anti-grep over both pages (Local development with Docker / make…SITE= / Bedrock / README-rebuild pointer / site/web/app/themes → zero matches) and a path-rewrite reconciliation (every former site/web/app/themes/… now wp-content/themes/…)."
+    - "documentation/standard.md chosen (not deviation): a well-specified removal + path-rewrite with no design latitude and no expected finding-corrects-assumption deviation; spec-assumption-verification here is verifying the adopter-standard framing, not discovering a new fact."

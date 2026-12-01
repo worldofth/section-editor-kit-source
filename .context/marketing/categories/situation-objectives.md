@@ -1,0 +1,13 @@
+# Situation & Objectives
+
+## Character
+
+Situation & Objectives is the first of the marketing framework's six ordered categories and maps the S(ituation) and O(bjectives) stages of SOSTAC. It opens the cycle: five frameworks establish where the subject stands today — market and competitive landscape, the audience and positioning inputs drawn from the discovery foundation and brand bundle, capacity as a hard constraint, and objectives anchored to measurable KPIs — before Strategy (Category 2) can convert that analysis into RACE-structured tactical direction. What this category hands forward is the situation analysis itself plus two artefacts later categories depend on without re-deriving: the capacity envelope, recorded once here and enforced as a hard weekly-hours ceiling by every later workshop that proposes activity, and `kpis.yaml`, written once here — each entry a stable id tagged to one of the framework's four RACE stages (reach, act, convert, engage) — and only ever referenced, never redefined, downstream, most directly by Measurement's Category 6 workshops.
+
+One of this category's five frameworks is the one place in the entire framework where live web research is a required facilitation move — the competitor and landscape scan — because market conditions and competitor positioning are the one input class that dates fastest; every other question corpus in the framework stays question-shaped precisely so it does not need that kind of refresh. Cycle-one objectives default to input-based rather than outcome-based, since a subject's first cycle rarely has enough history to set a defensible outcome target.
+
+A note on SOSTAC's sixth stage: Action gets no category of its own anywhere in this six-category spine. It is deliberately absorbed into the cadence system rather than surfaced as a workshop — the rolling 90-day operational focus Action would otherwise carry lives instead in quarterly themes and monthly calendar entries, machinery introduced here at the start of the cycle and driven throughout by Measurement's cadence config.
+
+## Default ordering
+
+A useful default sequence runs the competitor and landscape scan early, since its live-research findings ground how ambitious the objectives can honestly be; moves through the audience and positioning inputs pulled from the discovery foundation and brand bundle; then fixes capacity, because the envelope must be named as a hard constraint before objectives are set against it, not discovered as a shortfall afterward; and closes with the KPI workshop, which can only assign stable, stage-tagged ids once the objectives it measures already exist. This is a default, not a prescription — the user's preference overrides it.

@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md (single-phase). The three-section spine is preserved verbatim; Phase-2-specific focus areas (deps-pinned-not-deps-less full-engine-live invariant, explicit design-system injection vs walk-up resolver, the real-flatten A1 check, subprocess-injection discipline, sharpens-not-gates for the Phase 3 wiring, behavioural-validation integrity, determinism placement) are layered onto Section 1's dimensions, NOT added as competing top-level sections. One appendix — 'Appendix A — Borrow-and-Flatten Reality-Test & AVL Closure' — is placed after Section 3 and before the Recommendation, operationalising the spec's designated post-Phase-2 contemplative pause (A1/A4)."
+    - "human-decision.md keeps the three-gate structure intact; adds a Phase-2 note weighting deps-less-degrade / raw-unflattened-DOM / resolver-reliance / subprocess-injection-gap / auto-gate findings as at least High, and surfaces the Appendix A reality-test verdict alongside Decision 1 since Phase 2 is the contemplative pause."
+    - "review-fix.md notes the scope is pre-decided by the human-decision step (compensating for the base template's semantic drift) and foregrounds the deps-pin/full-engine-live invariant and the surgical sharpens-not-gates SKILL-edit discipline."
+    - "documentation uses documentation/review.md (review pipeline shape: review + human-decision + optional review-fix handoffs), NOT standard/deviation."
+    - "review-fix step marked optional: true — the orchestrator skips it on APPROVE/BLOCK and runs it on REQUEST_CHANGES. {working-directory} substituted with the literal /data/projects/wp-component-editor/ where referenced."

@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator prompt adapted from general.md — embeds the explicit file manifest (25+ templates, 4 references, 4 docs, 4 praxis diagrams, 9 worktree scripts), the full path-rewrite table, and requires a sweep table in the handoff with columns (source, dest, rewrites applied, refs remaining)."
+    - "Evaluator prompt heavily adapted from evaluator/prompt.md — Phase 1 mechanical checks (type-check / lint / test / build) stripped because only markdown / YAML / shell files move. Phase 2 browser section stripped. Replaced with a Migration Sweep phase that runs the documented `rg` stale-path sweep, verifies file counts at destinations, reads high-density files for spot-check rewrite verification, and confirms `.claude/` sources are untouched."
+    - "Added two static context files: generator/file-manifest.md (authoritative inventory + path-rewrite families with worked examples) and generator/gotchas.md (shell script $(dirname $0) preservation, composition-diagram line 5 wording fix, diagram frontmatter .claude/specs/ → .claude/specs/archive/ rewrite)."
+    - "Validations array is empty — no TypeScript / PHP / browser checks apply to this migration; the path-sweep discipline lives in the evaluator as a qualitative check."

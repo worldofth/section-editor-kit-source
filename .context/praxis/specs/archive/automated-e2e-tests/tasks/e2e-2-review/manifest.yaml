@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Adapted templates/review/phase-review.md: preserved the three-section spine verbatim (Section 1: Code Findings, Section 2: Lesson Recommendations, Section 3: Template Catalogue Recommendations) per the create-next-task structural-integrity rule; added Phase-2-specific focus areas as Section 1 subsections (Auth-Flow API Correctness, Project Topology Integrity, Cross-Source Schema Parity Verification, No-Hardcoded-Credentials Audit) and an appendix after Section 3 (Phase 2-Specific Analyses: Assumption Validation Log Status for A5 and A1 follow-up) following the Phase 4 worked-example pattern; injected the e2e-1-review template-recommendation context (Baseline-Failure Triage TR1, Known peer-dep TR2 — were they applied during e2e-2-1 evaluator runs?) so the reviewer can audit whether the Phase 1 catalogue evolution actually held its weight in Phase 2."
+    - "Adapted templates/review/human-decision.md: kept the three-gate structure (Decision 1 code findings, Decision 2 lessons, Decision 3 template catalogue) intact; only the surrounding prose references Phase 2 specifically. The orchestrator fills in the bullet-list placeholders from the review report at dispatch time."
+    - "Adapted templates/review/review-fix.md: minimal adaptation — the base template is already generic. The orchestrator additionally passes the human-decision handoff to review-fix at dispatch time so the subagent honours recorded scoping decisions rather than re-asking (per the documented semantic-drift workaround in the create-next-task skill)."
+    - "Adapted templates/documentation/review.md: standard review-task documentation flow; reads review/human-decision/review-fix handoffs; honours task_status_intent (passed for APPROVE or successful REQUEST_CHANGES; failed for BLOCK or unresolved REQUEST_CHANGES); advances current_phase from 2 to 3 on passed verdict; sets next_task to e2e-3-1 per priority logic; commit type chore, message format follows the review-documentation convention."

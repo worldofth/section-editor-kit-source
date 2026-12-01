@@ -1,0 +1,1397 @@
+# Prefix rename mapping (public-source-launch, decisions D5, D6, D7, P8).
+#
+# Written by psl-2-1 on 2026-11-25 at HEAD cd3116fe. Read by
+# scripts/check-prefix-sweep.mjs (`npm run check:prefix`) and by every rename
+# slice, psl-2-2 to psl-2-6. Built from the spec's Data Models tables, the
+# committed reconciliation (scripts/prefix-rename/reconciliation.md) and the
+# Phase-1 identifier list (progress/session-007.md), not from the research list
+# alone.
+#
+# ROW FIELDS
+#   id             unique, kebab-case.
+#   old            always the LITERAL old form. For a `regex` row it is a display
+#                  example, so any tool can build a fixed-string token file from
+#                  the literal rows.
+#   new            the new form. `null` only on a `drop: true` row. Two
+#                  placeholders appear:
+#                    {theme}  P8: the prefix of the theme the occurrence belongs
+#                             to, `sage`, `starterkit` or `starterkit_classic`
+#                             (a plugin test or a doc page that names a theme's
+#                             helper takes that theme's prefix).
+#                  A row whose new form depends on the owning plugin says so in
+#                  `notes` (the bare `sek/v1` row: free sekeditor/v1, Pro
+#                  sekeditorp/v1).
+#   class          namespace, function, constant, global, theme-helper, tooling,
+#                  hook, meta, option, transient, table, nonce-or-field,
+#                  shortcode, view-data, rest, handle, slug, screen-id, help-tab,
+#                  route, query-var, window-global, prose.
+#   assigned_task  the slice that renames EVERY occurrence of the row across the
+#                  sweep domain, prose included (slice ownership rule,
+#                  2026-11-25). Later steps may add rows owned by psl-2-7 or
+#                  psl-2-review; the checker derives its slice list from the
+#                  distinct values here.
+#   match          `literal` (case-sensitive substring) or `regex` (with
+#                  `pattern`, a JavaScript regular expression, anchored so it
+#                  cannot match an allowlisted neighbour).
+#   drop           true for the three dead `wcp*` localizations (removed, not
+#                  renamed).
+#   notes          optional.
+#
+# NO STATUS FIELD, NO SWEEP RECORD. A slice does not flip a per-row status:
+# `npm run check:prefix -- --slice <id>` reaching zero hits IS the record that
+# the slice's rows are gone from the domain. Slices skip refactor.md's "flip
+# each owned row's status" clause.
+#
+# OVERLAPS. Every row is a complete old form, never a bare `sek_` or `SEK_`
+# family. Where one row's old form contains another's (SEK_VERSION inside
+# SEK_PRO_REQUIRES_SEK_VERSION, sek_text inside sek_text_value), the checker
+# attributes the hit to the LONGEST overlapping match, so a slice's --slice count
+# never includes a sibling's form.
+#
+# NEW-FORM RULE. No row's `new` contains any row's `old` or any spec sweep token
+# (sek_, SEK\, SEK_, sek/, sekp_, SEKPro\, SEK_PRO_, sekpro-, wcp in any case).
+# scripts/check-prefix-sweep.test.ts asserts it over this file.
+
+rows:
+  # ---------------------------------------------------------------- psl-2-2
+  # Namespaces and their autoload entries. A literal `SEK\` matches every
+  # escaped spelling: `\SEK\Foo` in code, `'SEK\\Foo'` in PHP strings,
+  # `"SEK\\"` in composer.json and composer.lock, and the longer runs inside
+  # test fixtures.
+  - id: ns-sek
+    old: 'SEK\'
+    new: 'SEKEditor\'
+    class: namespace
+    assigned_task: psl-2-2
+    match: literal
+    notes: Free root namespace. Covers use lines, FQCN strings, class_exists() strings, composer PSR-4 keys, the sek-core lock autoload block, plugin-check.sh smoke checks, test fixtures and prose naming the namespace.
+  - id: ns-sek-core
+    old: 'SEK\Core'
+    new: 'SEKEditor\Core'
+    class: namespace
+    assigned_task: psl-2-2
+    match: literal
+    notes: packages/sek-core namespace (the directory and Composer package name stay, D5).
+  - id: ns-sek-migrations
+    old: 'SEK\Migrations'
+    new: 'SEKEditor\Migrations'
+    class: namespace
+    assigned_task: psl-2-2
+    match: literal
+  - id: ns-sek-tests
+    old: 'SEK\Tests'
+    new: 'SEKEditor\Tests'
+    class: namespace
+    assigned_task: psl-2-2
+    match: literal
+  - id: ns-sekpro
+    old: 'SEKPro\'
+    new: 'SEKEditorPro\'
+    class: namespace
+    assigned_task: psl-2-2
+    match: literal
+    notes: Pro root namespace, including SEKPro\Migrations, SEKPro\Tests and the Phase-1 classes SEKPro\EditorExtensions, SEKPro\GlobalConfig and SEKPro\Bootstrap::registerExtensionListener().
+  - id: ns-root-sek
+    old: 'namespace SEK;'
+    new: 'namespace SEKEditor;'
+    class: namespace
+    assigned_task: psl-2-2
+    match: regex
+    pattern: 'namespace SEK;'
+    notes: Root namespace declarations carry no backslash, so ns-sek misses them. No \b before `namespace`.
+  - id: ns-root-sekpro
+    old: 'namespace SEKPro;'
+    new: 'namespace SEKEditorPro;'
+    class: namespace
+    assigned_task: psl-2-2
+    match: regex
+    pattern: 'namespace SEKPro;'
+    notes: Includes the string in scripts/check-package-pro.test.ts, where it follows a literal \n, hence no \b before `namespace`.
+
+  # ---------------------------------------------------------------- psl-2-3
+  # Functions, constants, $GLOBALS slots, file-scope variables, theme helpers
+  # and the tooling regexes that hard-code them.
+  - id: fn-sek
+    old: 'sek()'
+    new: 'sekeditor()'
+    class: function
+    assigned_task: psl-2-3
+    match: regex
+    pattern: '(?<![\w$>.:-])sek(?=\s*\()|(?<=function_exists\(\s*[''"])sek(?=[''"])'
+    notes: The theme-facing accessor, its definition, every call and every function_exists('sek') guard (themes, starter, tests, plugin-check.sh, docs-site, prose `sek()`).
+  - id: fn-sek-runbook-inventory
+    old: "printf '%s\\n' sek "
+    new: "printf '%s\\n' sekeditor "
+    class: function
+    assigned_task: psl-2-3
+    match: regex
+    pattern: '(?<=printf ''%s\\n'' )sek(?= )'
+    notes: The bare function name `sek` in the global-function inventory list of operations/release-wporg-svn.md (Block 5, compared with Block J); the other names on that line are their own rows.
+  - id: fn-sek-test-name
+    old: 'test_sek_returns_'
+    new: 'test_sekeditor_returns_'
+    class: function
+    assigned_task: psl-2-3
+    match: literal
+    notes: PHPUnit method names in BootstrapTest that name sek().
+  - id: fn-sek-text
+    old: 'sek_text'
+    new: 'sekeditor_text'
+    class: function
+    assigned_task: psl-2-3
+    match: literal
+  - id: fn-sek-render-sections
+    old: 'sek_render_sections'
+    new: 'sekeditor_render_sections'
+    class: function
+    assigned_task: psl-2-3
+    match: literal
+    notes: Includes StarterInstaller::PAGE_PHP_REPLACEMENT (PHP source written into a theme page.php) and its test and docs pins.
+  - id: fn-sek-docs-url
+    old: 'sek_docs_url'
+    new: 'sekeditor_docs_url'
+    class: function
+    assigned_task: psl-2-3
+    match: literal
+    notes: The function and the filter of the same name (one string). Includes Pro's `\sek_docs_url`.
+  - id: fn-sek-compose-shortcode-value
+    old: 'sek_compose_shortcode_value'
+    new: 'sekeditor_compose_shortcode_value'
+    class: function
+    assigned_task: psl-2-3
+    match: literal
+  - id: fn-sek-theme-uri
+    old: 'sek_theme_uri'
+    new: 'sekeditor_theme_uri'
+    class: function
+    assigned_task: psl-2-3
+    match: literal
+    notes: The function. The hook `sek/theme_uri` is hook-sek-theme-uri.
+  - id: fn-sek-extension-registry
+    old: 'sek_extension_registry'
+    new: 'sekeditor_extension_registry'
+    class: function
+    assigned_task: psl-2-3
+    match: literal
+    notes: The function and the $GLOBALS['sek_extension_registry'] slot (one string), including the Phase-1 reader AdminPages::getExtensionFieldTypesDirectories() and Pro's BootstrapTest calls.
+  - id: fn-sek-bootstrap
+    old: 'sek_bootstrap'
+    new: 'sekeditor_bootstrap'
+    class: function
+    assigned_task: psl-2-3
+    match: literal
+  - id: fn-sekp-fs
+    old: 'sekp_fs'
+    new: 'sekeditorp_fs'
+    class: function
+    assigned_task: psl-2-3
+    match: literal
+    notes: Pro Freemius helper and `global $sekp_fs`. The hook sekp_fs_loaded is hook-sekp-fs-loaded (longer, wins). The gitignored, untracked dev mu-plugin site/web/app/mu-plugins/sek-dev-hide-fs-activation-notice/*.php also calls sekp_fs and sekp_fs_loaded; no sweep reads it, so psl-2-3 (with the maker, who owns that edit) updates it by hand.
+  - id: global-sek-section-renderer
+    old: 'sek_section_renderer'
+    new: 'sekeditor_section_renderer'
+    class: global
+    assigned_task: psl-2-3
+    match: literal
+  - id: global-sek-section-render-service
+    old: 'sek_section_render_service'
+    new: 'sekeditor_section_render_service'
+    class: global
+    assigned_task: psl-2-3
+    match: literal
+  - id: var-sek-starter-by-bp
+    old: '$sek_starter_by_bp'
+    new: '$sekeditor_starter_by_bp'
+    class: global
+    assigned_task: psl-2-3
+    match: literal
+    notes: Starter file-scope variable (starter/ ships and is copied into user themes; PrefixAllGlobals checks it).
+  - id: var-sek-starter-cta
+    old: '$sek_starter_cta'
+    new: '$sekeditor_starter_cta'
+    class: global
+    assigned_task: psl-2-3
+    match: literal
+  - id: var-sek-starter-desktop
+    old: '$sek_starter_desktop'
+    new: '$sekeditor_starter_desktop'
+    class: global
+    assigned_task: psl-2-3
+    match: literal
+  - id: var-sek-starter-entries
+    old: '$sek_starter_entries'
+    new: '$sekeditor_starter_entries'
+    class: global
+    assigned_task: psl-2-3
+    match: literal
+  - id: var-sek-starter-entry
+    old: '$sek_starter_entry'
+    new: '$sekeditor_starter_entry'
+    class: global
+    assigned_task: psl-2-3
+    match: literal
+  - id: var-sek-starter-features
+    old: '$sek_starter_features'
+    new: '$sekeditor_starter_features'
+    class: global
+    assigned_task: psl-2-3
+    match: literal
+  - id: var-sek-starter-id
+    old: '$sek_starter_id'
+    new: '$sekeditor_starter_id'
+    class: global
+    assigned_task: psl-2-3
+    match: literal
+  - id: var-sek-starter-image
+    old: '$sek_starter_image'
+    new: '$sekeditor_starter_image'
+    class: global
+    assigned_task: psl-2-3
+    match: literal
+  - id: var-sek-starter-image-id
+    old: '$sek_starter_image_id'
+    new: '$sekeditor_starter_image_id'
+    class: global
+    assigned_task: psl-2-3
+    match: literal
+  - id: var-sek-starter-mobile
+    old: '$sek_starter_mobile'
+    new: '$sekeditor_starter_mobile'
+    class: global
+    assigned_task: psl-2-3
+    match: literal
+  - id: var-sek-starter-row
+    old: '$sek_starter_row'
+    new: '$sekeditor_starter_row'
+    class: global
+    assigned_task: psl-2-3
+    match: literal
+  - id: var-sek-starter-sections
+    old: '$sek_starter_sections'
+    new: '$sekeditor_starter_sections'
+    class: global
+    assigned_task: psl-2-3
+    match: literal
+  - id: var-sek-out
+    old: '$sek_out'
+    new: '$sekeditor_out'
+    class: global
+    assigned_task: psl-2-3
+    match: literal
+    notes: Variable inside StarterInstaller::PAGE_PHP_REPLACEMENT (written into a theme page.php), its StarterInstallerTest pin and docs-site demo-sections.mdx (escaped there as `\$sek_out`).
+  - id: var-sek-env-path
+    old: '$sek_env_path'
+    new: '$sekeditor_env_path'
+    class: global
+    assigned_task: psl-2-3
+    match: literal
+    notes: File-scope variable in the e2e mu-plugin tests/e2e/mu-plugin/sek-e2e-fixtures.php (the filename stays, D5).
+  - id: class-sek-e2e-post-search-handler
+    old: 'SEK_E2E_Post_Search_Handler'
+    new: 'SEKEDITOR_E2E_Post_Search_Handler'
+    class: global
+    assigned_task: psl-2-3
+    match: literal
+    notes: Global PHP class in the e2e mu-plugin. Added at psl-2-review (finding H1, 2026-11-25); the dev-environment-variables rule hid it until then. Owned by psl-2-3 so `--slice psl-2-3` covers it with the file's other globals.
+  - id: const-sek-plugin-dir
+    old: 'SEK_PLUGIN_DIR'
+    new: 'SEKEDITOR_PLUGIN_DIR'
+    class: constant
+    assigned_task: psl-2-3
+    match: literal
+  - id: const-sek-plugin-url
+    old: 'SEK_PLUGIN_URL'
+    new: 'SEKEDITOR_PLUGIN_URL'
+    class: constant
+    assigned_task: psl-2-3
+    match: literal
+  - id: const-sek-version
+    old: 'SEK_VERSION'
+    new: 'SEKEDITOR_VERSION'
+    class: constant
+    assigned_task: psl-2-3
+    match: literal
+    notes: Read by Pro's three version-predicate copies (priority 4, 10, 20); move them in one edit (lesson wp-cross-plugin-hook-contract, edit-order facet).
+  - id: const-sek-docs-base-url
+    old: 'SEK_DOCS_BASE_URL'
+    new: 'SEKEDITOR_DOCS_BASE_URL'
+    class: constant
+    assigned_task: psl-2-3
+    match: literal
+    notes: Includes the regex in scripts/export-docs-links.mjs and the sed in operations/release-wporg-svn.md.
+  - id: const-sek-pro-plugin-dir
+    old: 'SEK_PRO_PLUGIN_DIR'
+    new: 'SEKEDITORP_PLUGIN_DIR'
+    class: constant
+    assigned_task: psl-2-3
+    match: literal
+  - id: const-sek-pro-plugin-url
+    old: 'SEK_PRO_PLUGIN_URL'
+    new: 'SEKEDITORP_PLUGIN_URL'
+    class: constant
+    assigned_task: psl-2-3
+    match: literal
+  - id: const-sek-pro-version
+    old: 'SEK_PRO_VERSION'
+    new: 'SEKEDITORP_VERSION'
+    class: constant
+    assigned_task: psl-2-3
+    match: literal
+    notes: Includes the regex in scripts/pro-test-build.mjs and the sed in operations/release-pro.md.
+  - id: const-sek-pro-requires-sek-version
+    old: 'SEK_PRO_REQUIRES_SEK_VERSION'
+    new: 'SEKEDITORP_REQUIRES_SEKEDITOR_VERSION'
+    class: constant
+    assigned_task: psl-2-3
+    match: literal
+    notes: Inner SEK_VERSION renamed too, so the new form carries no sweep token. Three predicate copies move together with const-sek-version.
+  - id: const-test-sek-docs-base-url
+    old: 'sek_docs_base_url'
+    new: 'sekeditor_docs_base_url'
+    class: constant
+    assigned_task: psl-2-3
+    match: literal
+    notes: Lowercase spelling inside a PHPUnit method name (HelpersTest).
+  - id: const-test-sek-version
+    old: 'test_sek_version_is_'
+    new: 'test_sekeditor_version_is_'
+    class: constant
+    assigned_task: psl-2-3
+    match: literal
+    notes: PHPUnit method names pinning SEK_VERSION (and an operations reference to one).
+  - id: const-test-sek-pro-requires-sek-version
+    old: 'sek_pro_requires_sek_version'
+    new: 'sekeditorp_requires_sekeditor_version'
+    class: constant
+    assigned_task: psl-2-3
+    match: literal
+    notes: Lowercase spelling inside a Pro PHPUnit method name (VersionGateTest).
+  - id: const-sek-e2e-fixtures-dir
+    old: 'SEK_E2E_FIXTURES_DIR'
+    new: 'SEKEDITOR_E2E_FIXTURES_DIR'
+    class: constant
+    assigned_task: psl-2-3
+    match: literal
+    notes: PHP constant defined by the e2e mu-plugin from the SEK_E2E_FIXTURES_PATH environment variable; not itself an environment variable. Added at psl-2-review (finding H1, 2026-11-25); the dev-environment-variables rule hid it until then.
+  - id: theme-sek-resolve-attachment-id
+    old: 'sek_resolve_attachment_id'
+    new: '{theme}_resolve_attachment_id'
+    class: theme-helper
+    assigned_task: psl-2-3
+    match: literal
+    notes: P8, defined in all three themes. Free SectionRendererTest loads sage/app/helpers.php, so it takes sage_resolve_attachment_id.
+  - id: theme-sek-image
+    old: 'sek_image'
+    new: '{theme}_image'
+    class: theme-helper
+    assigned_task: psl-2-3
+    match: literal
+    notes: P8. docs-site pages that name it as the starter kit's helper take starterkit_image.
+  - id: theme-sek-image-url
+    old: 'sek_image_url'
+    new: '{theme}_image_url'
+    class: theme-helper
+    assigned_task: psl-2-3
+    match: literal
+  - id: theme-sek-static-map
+    old: 'sek_static_map'
+    new: '{theme}_static_map'
+    class: theme-helper
+    assigned_task: psl-2-3
+    match: literal
+    notes: starterkit and starterkit-classic only.
+  - id: theme-sek-download-url
+    old: 'sek_download_url'
+    new: 'starterkit_download_url'
+    class: theme-helper
+    assigned_task: psl-2-3
+    match: literal
+    notes: starterkit's namespaced App\sek_download_url (P8).
+  - id: theme-starterkit-classic-sek-download-url
+    old: 'starterkit_classic_sek_download_url'
+    new: 'starterkit_classic_download_url'
+    class: theme-helper
+    assigned_task: psl-2-3
+    match: literal
+    notes: Already carries the theme prefix; the inner sek_ goes (P8).
+  - id: theme-starterkit-classic-sek-docs-url
+    old: 'starterkit_classic_sek_docs_url'
+    new: 'starterkit_classic_docs_url'
+    class: theme-helper
+    assigned_task: psl-2-3
+    match: literal
+  - id: theme-starterkit-classic-sek-missing-notice
+    old: 'starterkit_classic_sek_missing_notice'
+    new: 'starterkit_classic_plugin_missing_notice'
+    class: theme-helper
+    assigned_task: psl-2-3
+    match: literal
+    notes: The file's docblock calls this "missing-plugin handling".
+  - id: theme-starterkit-classic-sek-missing-markup
+    old: 'starterkit_classic_sek_missing_markup'
+    new: 'starterkit_classic_plugin_missing_markup'
+    class: theme-helper
+    assigned_task: psl-2-3
+    match: literal
+  - id: tooling-plugin-check-mark-re
+    old: 'MARK_RE=''section-editor-kit|SEK\\|sek_'''
+    new: 'MARK_RE=''section-editor-kit|SEKEditor\\|sekeditor_'''
+    class: tooling
+    assigned_task: psl-2-3
+    match: regex
+    pattern: '(?<=MARK_RE='')section-editor-kit\|SEK\\\\\|sek_(?='')'
+    notes: scripts/plugin-check.sh debug-log attribution regex; it must match the renamed namespace and prefix or it misses every leftover. Longer than ns-sek, so it wins that span.
+
+  # ---------------------------------------------------------------- psl-2-4
+  # Hooks, meta, options, Settings API group and section, transients, tables,
+  # the Blade-shared variable, nonce actions and fields, form field names,
+  # file-mod contexts, the shortcode.
+  - id: hook-sek-theme-directory
+    old: 'sek/theme_directory'
+    new: 'sekeditor/theme_directory'
+    class: hook
+    assigned_task: psl-2-4
+    match: literal
+  - id: hook-sek-theme-uri
+    old: 'sek/theme_uri'
+    new: 'sekeditor/theme_uri'
+    class: hook
+    assigned_task: psl-2-4
+    match: literal
+  - id: hook-sek-render-mode
+    old: 'sek/render_mode'
+    new: 'sekeditor/render_mode'
+    class: hook
+    assigned_task: psl-2-4
+    match: literal
+  - id: hook-sek-register-extensions
+    old: 'sek/register_extensions'
+    new: 'sekeditor/register_extensions'
+    class: hook
+    assigned_task: psl-2-4
+    match: literal
+    notes: Free fires at priority 5; Pro's priority-4 listener (psl-1-2) moves in the same slice.
+  - id: hook-sek-render-global-section
+    old: 'sek/render_global_section'
+    new: 'sekeditor/render_global_section'
+    class: hook
+    assigned_task: psl-2-4
+    match: literal
+    notes: Also fired by the theme partials (sage, starterkit sek-section.blade.php; classic inc/render.php).
+  - id: hook-sek-editor-extensions
+    old: 'sek/editor_extensions'
+    new: 'sekeditor/editor_extensions'
+    class: hook
+    assigned_task: psl-2-4
+    match: literal
+    notes: Phase-1 filter (psl-1-3); free fires, Pro answers. Includes the comments in src/contexts/CmsContext.tsx and pro/src/globalSections/globalSectionsExtension.ts.
+  - id: hook-sek-text-value
+    old: 'sek_text_value'
+    new: 'sekeditor_text_value'
+    class: hook
+    assigned_task: psl-2-4
+    match: literal
+    notes: Contains fn-sek-text's old form; longest match attributes it here.
+  - id: hook-sek-migrations-sweep-chunk
+    old: 'sek_migrations_sweep_chunk'
+    new: 'sekeditorp_migrations_sweep_chunk'
+    class: hook
+    assigned_task: psl-2-4
+    match: literal
+    notes: Pro-owned hook with the free prefix today (D6).
+  - id: hook-sek-migrations-sweep-chunk-size
+    old: 'sek_migrations_sweep_chunk_size'
+    new: 'sekeditorp_migrations_sweep_chunk_size'
+    class: hook
+    assigned_task: psl-2-4
+    match: literal
+  - id: hook-sekp-fs-loaded
+    old: 'sekp_fs_loaded'
+    new: 'sekeditorp_fs_loaded'
+    class: hook
+    assigned_task: psl-2-4
+    match: literal
+  - id: hook-admin-post-sek-save-config
+    old: 'admin_post_sek_save_config'
+    new: 'admin_post_sekeditor_save_config'
+    class: hook
+    assigned_task: psl-2-4
+    match: literal
+  - id: hook-admin-post-sek-create-config
+    old: 'admin_post_sek_create_config'
+    new: 'admin_post_sekeditor_create_config'
+    class: hook
+    assigned_task: psl-2-4
+    match: literal
+  - id: hook-admin-post-sek-import-demo
+    old: 'admin_post_sek_import_demo'
+    new: 'admin_post_sekeditor_import_demo'
+    class: hook
+    assigned_task: psl-2-4
+    match: literal
+  - id: hook-admin-post-sek-remove-demo
+    old: 'admin_post_sek_remove_demo'
+    new: 'admin_post_sekeditor_remove_demo'
+    class: hook
+    assigned_task: psl-2-4
+    match: literal
+  - id: hook-admin-post-sek-install-starter
+    old: 'admin_post_sek_install_starter'
+    new: 'admin_post_sekeditor_install_starter'
+    class: hook
+    assigned_task: psl-2-4
+    match: literal
+  - id: hook-admin-post-sek-remove-starter
+    old: 'admin_post_sek_remove_starter'
+    new: 'admin_post_sekeditor_remove_starter'
+    class: hook
+    assigned_task: psl-2-4
+    match: literal
+  - id: field-sek-save-config
+    old: 'sek_save_config'
+    new: 'sekeditor_save_config'
+    class: nonce-or-field
+    assigned_task: psl-2-4
+    match: literal
+    notes: The admin-post action name as a form `action` value.
+  - id: field-sek-create-config
+    old: 'sek_create_config'
+    new: 'sekeditor_create_config'
+    class: nonce-or-field
+    assigned_task: psl-2-4
+    match: literal
+    notes: Form `action` value and the wp_is_file_mod_allowed context (AdminPages).
+  - id: field-sek-import-demo
+    old: 'sek_import_demo'
+    new: 'sekeditor_import_demo'
+    class: nonce-or-field
+    assigned_task: psl-2-4
+    match: literal
+    notes: Form action value and nonce action.
+  - id: field-sek-remove-demo
+    old: 'sek_remove_demo'
+    new: 'sekeditor_remove_demo'
+    class: nonce-or-field
+    assigned_task: psl-2-4
+    match: literal
+  - id: field-sek-install-starter
+    old: 'sek_install_starter'
+    new: 'sekeditor_install_starter'
+    class: nonce-or-field
+    assigned_task: psl-2-4
+    match: literal
+  - id: field-sek-remove-starter
+    old: 'sek_remove_starter'
+    new: 'sekeditor_remove_starter'
+    class: nonce-or-field
+    assigned_task: psl-2-4
+    match: literal
+  - id: meta-sek-data
+    old: '_sek_data'
+    new: '_sekeditor_data'
+    class: meta
+    assigned_task: psl-2-4
+    match: literal
+    notes: Post meta key (also the string `view()->share('_sek_data', ...)` shares, and test locals such as $flat_sek_data whose `_sek_data` run it matches). Makefile help text and readme.txt included.
+  - id: meta-sek-demo-content
+    old: '_sek_demo_content'
+    new: '_sekeditor_demo_content'
+    class: meta
+    assigned_task: psl-2-4
+    match: literal
+    notes: Post, attachment and user meta (DemoImporter::MARKER_META_KEY).
+  - id: meta-generated-id-prefix
+    old: "uniqid('sek_'"
+    new: "uniqid('sekeditor_'"
+    class: meta
+    assigned_task: psl-2-4
+    match: literal
+    notes: ConfigTransformer::generateId() fallback prefix for repeater entry ids stored in post meta (zero users, D7).
+  - id: view-sek-data
+    old: '$_sek_data'
+    new: '$_sekeditor_data'
+    class: view-data
+    assigned_task: psl-2-4
+    match: literal
+    notes: Blade-shared variable read by the sage and starterkit content blades.
+  - id: option-sek-google-maps
+    old: 'sek_google_maps'
+    new: 'sekeditor_google_maps'
+    class: option
+    assigned_task: psl-2-4
+    match: literal
+  - id: option-sek-google-maps-group
+    old: 'sek_google_maps_group'
+    new: 'sekeditor_google_maps_group'
+    class: option
+    assigned_task: psl-2-4
+    match: literal
+    notes: Settings API group.
+  - id: option-sek-google-maps-section
+    old: 'sek_google_maps_section'
+    new: 'sekeditor_google_maps_section'
+    class: option
+    assigned_task: psl-2-4
+    match: literal
+    notes: Settings API section.
+  - id: option-sek-google-maps-api-key
+    old: 'sek_google_maps_api_key'
+    new: 'sekeditor_google_maps_api_key'
+    class: option
+    assigned_task: psl-2-4
+    match: literal
+    notes: Settings field id.
+  - id: option-sek-google-maps-map-id
+    old: 'sek_google_maps_map_id'
+    new: 'sekeditor_google_maps_map_id'
+    class: option
+    assigned_task: psl-2-4
+    match: literal
+    notes: Settings field id.
+  - id: option-sek-starter-install
+    old: 'sek_starter_install'
+    new: 'sekeditor_starter_install'
+    class: option
+    assigned_task: psl-2-4
+    match: literal
+    notes: StarterInstaller::OPTION and the same string as the wp_is_file_mod_allowed context.
+  - id: option-sek-demo-content-version
+    old: 'sek_demo_content_version'
+    new: 'sekeditor_demo_content_version'
+    class: option
+    assigned_task: psl-2-4
+    match: literal
+  - id: option-sek-demo-content-page-id
+    old: 'sek_demo_content_page_id'
+    new: 'sekeditor_demo_content_page_id'
+    class: option
+    assigned_task: psl-2-4
+    match: literal
+  - id: option-sek-starter-demo-version
+    old: 'sek_starter_demo_version'
+    new: 'sekeditor_starter_demo_version'
+    class: option
+    assigned_task: psl-2-4
+    match: literal
+  - id: option-sek-starter-demo-page-id
+    old: 'sek_starter_demo_page_id'
+    new: 'sekeditor_starter_demo_page_id'
+    class: option
+    assigned_task: psl-2-4
+    match: literal
+  - id: transient-sek-demo-notice
+    old: 'sek_demo_notice_'
+    new: 'sekeditor_demo_notice_'
+    class: transient
+    assigned_task: psl-2-4
+    match: literal
+    notes: DemoContentHandler::NOTICE_TRANSIENT_PREFIX; the key is built as prefix . userId, so the row is the literal fragment.
+  - id: table-sek-clipboard
+    old: 'sek_clipboard'
+    new: 'sekeditor_clipboard'
+    class: table
+    assigned_task: psl-2-4
+    match: literal
+    notes: Built as $wpdb->prefix . 'sek_clipboard'; also wp_sek_clipboard in docblocks and tests.
+  - id: table-sek-global-sections
+    old: 'sek_global_sections'
+    new: 'sekeditorp_global_sections'
+    class: table
+    assigned_task: psl-2-4
+    match: literal
+    notes: Pro table with the free prefix today (D6). The JSON sentinel __sek_global_sections and the legacy assertion string sek_global_sections_action are allowlisted (allowlist.yaml json-sentinels, legacy-nonce-assertion).
+  - id: table-sek-section-usage
+    old: 'sek_section_usage'
+    new: 'sekeditorp_section_usage'
+    class: table
+    assigned_task: psl-2-4
+    match: literal
+  - id: nonce-sek-save-data
+    old: 'sek_save_data'
+    new: 'sekeditor_save_data'
+    class: nonce-or-field
+    assigned_task: psl-2-4
+    match: literal
+  - id: nonce-sek-data-nonce
+    old: 'sek_data_nonce'
+    new: 'sekeditor_data_nonce'
+    class: nonce-or-field
+    assigned_task: psl-2-4
+    match: literal
+  - id: nonce-sek-config-action
+    old: 'sek_config_action'
+    new: 'sekeditor_config_action'
+    class: nonce-or-field
+    assigned_task: psl-2-4
+    match: literal
+  - id: nonce-sek-config-nonce
+    old: 'sek_config_nonce'
+    new: 'sekeditor_config_nonce'
+    class: nonce-or-field
+    assigned_task: psl-2-4
+    match: literal
+  - id: nonce-sek-config-nonce-field
+    old: 'sek_config_nonce_field'
+    new: 'sekeditor_config_nonce_field'
+    class: nonce-or-field
+    assigned_task: psl-2-4
+    match: literal
+  - id: nonce-sek-create-config-nonce
+    old: 'sek_create_config_nonce'
+    new: 'sekeditor_create_config_nonce'
+    class: nonce-or-field
+    assigned_task: psl-2-4
+    match: literal
+  - id: nonce-sek-create-config-nonce-field
+    old: 'sek_create_config_nonce_field'
+    new: 'sekeditor_create_config_nonce_field'
+    class: nonce-or-field
+    assigned_task: psl-2-4
+    match: literal
+  - id: nonce-sek-import-demo-nonce
+    old: 'sek_import_demo_nonce'
+    new: 'sekeditor_import_demo_nonce'
+    class: nonce-or-field
+    assigned_task: psl-2-4
+    match: literal
+  - id: nonce-sek-remove-demo-nonce
+    old: 'sek_remove_demo_nonce'
+    new: 'sekeditor_remove_demo_nonce'
+    class: nonce-or-field
+    assigned_task: psl-2-4
+    match: literal
+  - id: nonce-sek-install-starter-nonce
+    old: 'sek_install_starter_nonce'
+    new: 'sekeditor_install_starter_nonce'
+    class: nonce-or-field
+    assigned_task: psl-2-4
+    match: literal
+  - id: nonce-sek-remove-starter-nonce
+    old: 'sek_remove_starter_nonce'
+    new: 'sekeditor_remove_starter_nonce'
+    class: nonce-or-field
+    assigned_task: psl-2-4
+    match: literal
+  - id: field-sek-data
+    old: 'sek_data'
+    new: 'sekeditor_data'
+    class: nonce-or-field
+    assigned_task: psl-2-4
+    match: literal
+    notes: $_POST key and data-field-id value; also PHP locals $sek_data. Where `_sek_data` precedes, meta-sek-data (longer) wins.
+  - id: field-sek-config-data
+    old: 'sek_config_data'
+    new: 'sekeditor_config_data'
+    class: nonce-or-field
+    assigned_task: psl-2-4
+    match: literal
+  - id: field-sek-config-type
+    old: 'sek_config_type'
+    new: 'sekeditor_config_type'
+    class: nonce-or-field
+    assigned_task: psl-2-4
+    match: literal
+  - id: field-sek-config-path
+    old: 'sek_config_path'
+    new: 'sekeditor_config_path'
+    class: nonce-or-field
+    assigned_task: psl-2-4
+    match: literal
+    notes: Also the HTML id src/components FilePathSync reads.
+  - id: field-sek-config-original-path
+    old: 'sek_config_original_path'
+    new: 'sekeditor_config_original_path'
+    class: nonce-or-field
+    assigned_task: psl-2-4
+    match: literal
+  - id: field-sek-sections-dir
+    old: 'sek_sections_dir'
+    new: 'sekeditor_sections_dir'
+    class: nonce-or-field
+    assigned_task: psl-2-4
+    match: literal
+  - id: field-sek-post-types-dir
+    old: 'sek_post_types_dir'
+    new: 'sekeditor_post_types_dir'
+    class: nonce-or-field
+    assigned_task: psl-2-4
+    match: literal
+  - id: field-sek-starter-edit-page-php
+    old: 'sek_starter_edit_page_php'
+    new: 'sekeditor_starter_edit_page_php'
+    class: nonce-or-field
+    assigned_task: psl-2-4
+    match: literal
+  - id: field-sek-gs-action
+    old: 'sek_gs_action'
+    new: 'sekeditorp_gs_action'
+    class: nonce-or-field
+    assigned_task: psl-2-4
+    match: literal
+    notes: Pro form field, also read by Pro admin/global-sections-edit.js.
+  - id: field-sek-gs-id
+    old: 'sek_gs_id'
+    new: 'sekeditorp_gs_id'
+    class: nonce-or-field
+    assigned_task: psl-2-4
+    match: literal
+  - id: field-sek-gs-list-url
+    old: 'sek_gs_list_url'
+    new: 'sekeditorp_gs_list_url'
+    class: nonce-or-field
+    assigned_task: psl-2-4
+    match: literal
+  - id: field-sek-global-section-data
+    old: 'sek_global_section_data'
+    new: 'sekeditorp_global_section_data'
+    class: nonce-or-field
+    assigned_task: psl-2-4
+    match: literal
+  - id: shortcode-sek-newsletter-signup
+    old: 'sek_newsletter_signup'
+    new: 'sekeditor_newsletter_signup'
+    class: shortcode
+    assigned_task: psl-2-4
+    match: literal
+    notes: DemoShortcodes and the demo fixture starterkit-showcase.json.
+  - id: tooling-seed-sek-data
+    old: 'SEED_SEK_DATA'
+    new: 'SEED_SEKEDITOR_DATA'
+    class: tooling
+    assigned_task: psl-2-4
+    match: literal
+    notes: e2e seeding constants (SEED_SEK_DATA, _VALUES, _LOST_VALUES) that mirror the meta key meta-sek-data renames in the same files.
+
+  # ---------------------------------------------------------------- psl-2-5
+  # REST namespaces, handles, admin page slugs and the screen ids WordPress
+  # derives from them, help-tab ids, the preview route and query vars, window
+  # globals, the check-package.mjs Tier A entry, and prose-only forms that occur
+  # in a theme tree (the theme trees are committed before psl-2-6 rebuilds the
+  # kit ZIP).
+  - id: rest-sek-v1
+    old: 'sek/v1'
+    new: 'sekeditor/v1'
+    class: rest
+    assigned_task: psl-2-5
+    match: literal
+    notes: >-
+      Bare namespace. Free (free RestController NAMESPACE and its docblocks)
+      takes sekeditor/v1. Every Pro occurrence takes sekeditorp/v1 (D6 split):
+      Pro RestController NAMESPACE and docblocks, Pro AdminPages restRoot
+      rest_url('sek/v1/') x4 and its docblock, Pro RestEndpointsTest
+      get_routes('sek/v1'), the restRoot fixtures in pro/src mass-migration
+      tests, and the tests/e2e/premium kitchen-sink comments. Route-qualified
+      forms are the longer rows below and win.
+  - id: rest-sek-v1-clipboard
+    old: 'sek/v1/clipboard'
+    new: 'sekeditor/v1/clipboard'
+    class: rest
+    assigned_task: psl-2-5
+    match: literal
+  - id: rest-sek-v1-render-content
+    old: 'sek/v1/render-content'
+    new: 'sekeditor/v1/render-content'
+    class: rest
+    assigned_task: psl-2-5
+    match: literal
+  - id: rest-sek-v1-shortcodes
+    old: 'sek/v1/shortcodes'
+    new: 'sekeditor/v1/shortcodes'
+    class: rest
+    assigned_task: psl-2-5
+    match: literal
+  - id: rest-sek-v1-global-sections
+    old: 'sek/v1/global-sections'
+    new: 'sekeditorp/v1/global-sections'
+    class: rest
+    assigned_task: psl-2-5
+    match: literal
+    notes: Pro route (D6 split).
+  - id: rest-sek-v1-migrations
+    old: 'sek/v1/migrations'
+    new: 'sekeditorp/v1/migrations'
+    class: rest
+    assigned_task: psl-2-5
+    match: literal
+  - id: rest-sek-v1-usage
+    old: 'sek/v1/usage'
+    new: 'sekeditorp/v1/usage'
+    class: rest
+    assigned_task: psl-2-5
+    match: literal
+  - id: rest-sek-v1-sections
+    old: 'sek/v1/sections'
+    new: 'sekeditorp/v1/sections'
+    class: rest
+    assigned_task: psl-2-5
+    match: literal
+    notes: Pro route /sections/{handle}/usage.
+  - id: rest-sek-pro-v1
+    old: 'sek-pro/v1'
+    new: 'sekeditorp/v1'
+    class: rest
+    assigned_task: psl-2-5
+    match: literal
+    notes: Pro RestController docblock ("does NOT introduce a sek-pro/v1"); the split makes the sentence wrong, so psl-2-5 rewrites the docblock with the namespace.
+  - id: handle-sek-editor-script
+    old: 'sek-editor-script'
+    new: 'sekeditor-editor-script'
+    class: handle
+    assigned_task: psl-2-5
+    match: literal
+    notes: Includes the WordPress-derived id sek-editor-script-js and Pro's dequeue.
+  - id: handle-sek-editor-style
+    old: 'sek-editor-style'
+    new: 'sekeditor-editor-style'
+    class: handle
+    assigned_task: psl-2-5
+    match: literal
+    notes: Built as 'sek-editor-style-' . $index; the literal fragment covers it.
+  - id: handle-sek-editor-family-prose
+    old: 'sek-editor-*'
+    new: 'sekeditor-editor-*'
+    class: handle
+    assigned_task: psl-2-5
+    match: regex
+    pattern: 'sek-editor-(?=\*)'
+    notes: Prose naming the free editor handle family (Pro AssetLoaderTest docblock).
+  - id: handle-sek-fonts
+    old: 'sek-fonts'
+    new: 'sekeditor-fonts'
+    class: handle
+    assigned_task: psl-2-5
+    match: literal
+  - id: handle-sek-admin-chrome
+    old: 'sek-admin-chrome'
+    new: 'sekeditor-admin-chrome'
+    class: handle
+    assigned_task: psl-2-5
+    match: literal
+  - id: handle-sek-yoast-integration
+    old: 'sek-yoast-integration'
+    new: 'sekeditor-yoast-integration'
+    class: handle
+    assigned_task: psl-2-5
+    match: literal
+    notes: Covers sek-yoast-integration-style and the built -style-{n} handles.
+  - id: handle-sekpro-admin-chrome
+    old: 'sekpro-admin-chrome'
+    new: 'sekeditorp-admin-chrome'
+    class: handle
+    assigned_task: psl-2-5
+    match: literal
+  - id: handle-sekpro-editor-script
+    old: 'sekpro-editor-script'
+    new: 'sekeditorp-editor-script'
+    class: handle
+    assigned_task: psl-2-5
+    match: literal
+  - id: handle-sekpro-editor-style
+    old: 'sekpro-editor-style'
+    new: 'sekeditorp-editor-style'
+    class: handle
+    assigned_task: psl-2-5
+    match: literal
+  - id: handle-sekpro-editor-family-prose
+    old: 'sekpro-editor-*'
+    new: 'sekeditorp-editor-*'
+    class: handle
+    assigned_task: psl-2-5
+    match: regex
+    pattern: 'sekpro-editor-(?=\*)'
+    notes: Prose naming the Pro editor handle family (Pro AssetLoaderTest docblock).
+  - id: handle-sekpro-global-sections-list
+    old: 'sekpro-global-sections-list'
+    new: 'sekeditorp-global-sections-list'
+    class: handle
+    assigned_task: psl-2-5
+    match: literal
+    notes: Covers -js, -style and the built -style-{n} handles.
+  - id: handle-sekpro-global-sections-edit
+    old: 'sekpro-global-sections-edit'
+    new: 'sekeditorp-global-sections-edit'
+    class: handle
+    assigned_task: psl-2-5
+    match: literal
+  - id: handle-sekpro-section-usage-list
+    old: 'sekpro-section-usage-list'
+    new: 'sekeditorp-section-usage-list'
+    class: handle
+    assigned_task: psl-2-5
+    match: literal
+  - id: handle-sekpro-sections-list-usage-button
+    old: 'sekpro-sections-list-usage-button'
+    new: 'sekeditorp-sections-list-usage-button'
+    class: handle
+    assigned_task: psl-2-5
+    match: literal
+  - id: handle-sekpro-mass-migration-admin
+    old: 'sekpro-mass-migration-admin'
+    new: 'sekeditorp-mass-migration-admin'
+    class: handle
+    assigned_task: psl-2-5
+    match: literal
+  - id: handle-sekpro-usage-rebuild
+    old: 'sekpro-usage-rebuild'
+    new: 'sekeditorp-usage-rebuild'
+    class: handle
+    assigned_task: psl-2-5
+    match: literal
+  - id: handle-test-sekpro
+    old: 'test_sekpro_'
+    new: 'test_sekeditorp_'
+    class: handle
+    assigned_task: psl-2-5
+    match: literal
+    notes: Pro PHPUnit method names that name the sekpro-* handles (no sweep token, renamed so the names stay true).
+  - id: slug-sek-config
+    old: 'sek-config'
+    new: 'sekeditor-config'
+    class: slug
+    assigned_task: psl-2-5
+    match: regex
+    pattern: '(?<![\w.#-])sek-config(?![\w-])'
+    notes: Top-level page (also the parent of every Pro submenu and the Freemius menu config). Anchored so the longer slugs, screen ids and test temp names never match.
+  - id: slug-sek-config-content-types
+    old: 'sek-config-content-types'
+    new: 'sekeditor-config-content-types'
+    class: slug
+    assigned_task: psl-2-5
+    match: regex
+    pattern: '(?<![\w.#-])sek-config-content-types(?![\w-])'
+  - id: slug-sek-config-edit
+    old: 'sek-config-edit'
+    new: 'sekeditor-config-edit'
+    class: slug
+    assigned_task: psl-2-5
+    match: regex
+    pattern: '(?<![\w.#-])sek-config-edit(?![\w-])'
+  - id: slug-sek-config-settings
+    old: 'sek-config-settings'
+    new: 'sekeditor-config-settings'
+    class: slug
+    assigned_task: psl-2-5
+    match: regex
+    pattern: '(?<![\w.#-])sek-config-settings(?![\w-])'
+  - id: slug-sek-help-resources
+    old: 'sek-help-resources'
+    new: 'sekeditor-help-resources'
+    class: slug
+    assigned_task: psl-2-5
+    match: regex
+    pattern: '(?<![\w.#-])sek-help-resources(?![\w-])'
+  - id: slug-sek-starter-install
+    old: 'sek-starter-install'
+    new: 'sekeditor-starter-install'
+    class: slug
+    assigned_task: psl-2-5
+    match: regex
+    pattern: '(?<![\w.#-])sek-starter-install(?![\w-])'
+    notes: Anchored so the CSS/DOM names sek-starter-install-card and sek-starter-installed-panel never match.
+  - id: slug-sek-pro-section-usage
+    old: 'sek-pro-section-usage'
+    new: 'sekeditorp-section-usage'
+    class: slug
+    assigned_task: psl-2-5
+    match: regex
+    pattern: '(?<![\w.#-])sek-pro-section-usage(?![\w-])'
+  - id: slug-sek-mass-migration
+    old: 'sek-mass-migration'
+    new: 'sekeditorp-mass-migration'
+    class: slug
+    assigned_task: psl-2-5
+    match: regex
+    pattern: '(?<![\w.#-])sek-mass-migration(?![\w-])'
+    notes: Pro page slug. The CSS class `sek-mass-migration` (className="..." and .sek-mass-migration selectors) and the DOM ids sek-mass-migration-admin / -handle are allowlisted (css-classes, slug-prefixed-dom-names).
+  - id: slug-sek-pro-licence
+    old: 'sek-pro-licence'
+    new: 'sekeditorp-licence'
+    class: slug
+    assigned_task: psl-2-5
+    match: regex
+    pattern: '(?<![\w.#-])sek-pro-licence(?![\w-])'
+  - id: slug-sek-global-sections
+    old: 'sek-global-sections'
+    new: 'sekeditorp-global-sections'
+    class: slug
+    assigned_task: psl-2-5
+    match: regex
+    pattern: '(?<![\w.#-])sek-global-sections(?![\w-])'
+    notes: Anchored so data-sek-global-sections-row (allowlisted data attribute) never matches.
+  - id: slug-sek-global-sections-edit
+    old: 'sek-global-sections-edit'
+    new: 'sekeditorp-global-sections-edit'
+    class: slug
+    assigned_task: psl-2-5
+    match: regex
+    pattern: '(?<![\w.#-])sek-global-sections-edit(?![\w-])'
+    notes: Anchored so the form id sek-global-sections-edit-form (allowlisted) never matches.
+  - id: slug-snake-sek-config
+    old: 'sek_config'
+    new: 'sekeditor_config'
+    class: slug
+    assigned_task: psl-2-5
+    match: literal
+    notes: Snake spelling of the sek-config slug inside PHPUnit method names, and the e2e comment `_sek_config`. Every longer sek_config_* nonce or field row wins its own span.
+  - id: slug-snake-sek-global-sections
+    old: 'returns_sek_global_sections'
+    new: 'returns_sekeditorp_global_sections'
+    class: slug
+    assigned_task: psl-2-5
+    match: literal
+    notes: Pro PHPUnit method name naming the sek-global-sections slug; longer than table-sek-global-sections, so it wins.
+  - id: slug-snake-sek-highlighting
+    old: 'with_sek_highlighting'
+    new: 'with_sekeditor_highlighting'
+    class: slug
+    assigned_task: psl-2-5
+    match: literal
+    notes: PHPUnit method name (menu highlighting of the sek-config parent).
+  - id: screen-toplevel-sek-config
+    old: 'toplevel_page_sek-config'
+    new: 'toplevel_page_sekeditor-config'
+    class: screen-id
+    assigned_task: psl-2-5
+    match: literal
+    notes: Includes the load-{screen} hook form.
+  - id: screen-sek-config-content-types
+    old: 'config-editor_page_sek-config-content-types'
+    new: 'config-editor_page_sekeditor-config-content-types'
+    class: screen-id
+    assigned_task: psl-2-5
+    match: literal
+  - id: screen-sek-config-settings
+    old: 'config-editor_page_sek-config-settings'
+    new: 'config-editor_page_sekeditor-config-settings'
+    class: screen-id
+    assigned_task: psl-2-5
+    match: literal
+  - id: screen-sek-global-sections
+    old: 'config-editor_page_sek-global-sections'
+    new: 'config-editor_page_sekeditorp-global-sections'
+    class: screen-id
+    assigned_task: psl-2-5
+    match: literal
+  - id: screen-sek-mass-migration
+    old: 'config-editor_page_sek-mass-migration'
+    new: 'config-editor_page_sekeditorp-mass-migration'
+    class: screen-id
+    assigned_task: psl-2-5
+    match: literal
+  - id: screen-sek-pro-section-usage
+    old: 'config-editor_page_sek-pro-section-usage'
+    new: 'config-editor_page_sekeditorp-section-usage'
+    class: screen-id
+    assigned_task: psl-2-5
+    match: literal
+  - id: screen-sek-config-edit
+    old: 'admin_page_sek-config-edit'
+    new: 'admin_page_sekeditor-config-edit'
+    class: screen-id
+    assigned_task: psl-2-5
+    match: literal
+  - id: screen-sek-global-sections-edit
+    old: 'admin_page_sek-global-sections-edit'
+    new: 'admin_page_sekeditorp-global-sections-edit'
+    class: screen-id
+    assigned_task: psl-2-5
+    match: literal
+  - id: screen-sek-starter-install
+    old: 'admin_page_sek-starter-install'
+    new: 'admin_page_sekeditor-starter-install'
+    class: screen-id
+    assigned_task: psl-2-5
+    match: literal
+  - id: screen-test-non-sek-hook
+    old: 'non_sek_hook'
+    new: 'non_sekeditor_hook'
+    class: screen-id
+    assigned_task: psl-2-5
+    match: literal
+    notes: PHPUnit method name.
+  - id: screen-test-non-sek-screen
+    old: 'non_sek_screen'
+    new: 'non_sekeditor_screen'
+    class: screen-id
+    assigned_task: psl-2-5
+    match: literal
+    notes: PHPUnit method name.
+  - id: helptab-sek-docs-config-edit
+    old: 'sek-docs-config-edit'
+    new: 'sekeditor-docs-config-edit'
+    class: help-tab
+    assigned_task: psl-2-5
+    match: literal
+  - id: helptab-sek-docs-editor-tips
+    old: 'sek-docs-editor-tips'
+    new: 'sekeditor-docs-editor-tips'
+    class: help-tab
+    assigned_task: psl-2-5
+    match: literal
+  - id: helptab-sek-docs-google-maps-settings
+    old: 'sek-docs-google-maps-settings'
+    new: 'sekeditor-docs-google-maps-settings'
+    class: help-tab
+    assigned_task: psl-2-5
+    match: literal
+  - id: helptab-sek-docs-post-types-list
+    old: 'sek-docs-post-types-list'
+    new: 'sekeditor-docs-post-types-list'
+    class: help-tab
+    assigned_task: psl-2-5
+    match: literal
+  - id: helptab-sek-docs-sections-list
+    old: 'sek-docs-sections-list'
+    new: 'sekeditor-docs-sections-list'
+    class: help-tab
+    assigned_task: psl-2-5
+    match: literal
+  - id: helptab-sek-pro-docs-global-sections-edit
+    old: 'sek-pro-docs-global-sections-edit'
+    new: 'sekeditorp-docs-global-sections-edit'
+    class: help-tab
+    assigned_task: psl-2-5
+    match: literal
+  - id: helptab-sek-pro-docs-global-sections-list
+    old: 'sek-pro-docs-global-sections-list'
+    new: 'sekeditorp-docs-global-sections-list'
+    class: help-tab
+    assigned_task: psl-2-5
+    match: literal
+  - id: helptab-sek-pro-docs-mass-migration
+    old: 'sek-pro-docs-mass-migration'
+    new: 'sekeditorp-docs-mass-migration'
+    class: help-tab
+    assigned_task: psl-2-5
+    match: literal
+  - id: helptab-sek-pro-docs-section-usage
+    old: 'sek-pro-docs-section-usage'
+    new: 'sekeditorp-docs-section-usage'
+    class: help-tab
+    assigned_task: psl-2-5
+    match: literal
+  - id: route-sek-preview
+    old: 'sek-preview'
+    new: 'sekeditor-preview'
+    class: route
+    assigned_task: psl-2-5
+    match: regex
+    pattern: '(?<![\w-])sek-preview(?![\w-])'
+    notes: The rewrite route sek-preview/(\d+)/(full|fragments|popup) and every /sek-preview/ URL. Anchored so data-sek-preview (allowlisted) and the CSS class sek-preview-error never match.
+  - id: query-sek-preview-post-id
+    old: 'sek_preview_post_id'
+    new: 'sekeditor_preview_post_id'
+    class: query-var
+    assigned_task: psl-2-5
+    match: literal
+  - id: query-sek-preview-mode
+    old: 'sek_preview_mode'
+    new: 'sekeditor_preview_mode'
+    class: query-var
+    assigned_task: psl-2-5
+    match: literal
+  - id: query-sek-r
+    old: '_sek_r'
+    new: '_sekeditor_r'
+    class: query-var
+    assigned_task: psl-2-5
+    match: regex
+    pattern: '(?<![\w$])_sek_r(?!\w)'
+    notes: Cache-busting query parameter PreviewPanel.tsx appends to re-executed preview scripts.
+  - id: window-sek-current-values
+    old: 'sekCurrentValues'
+    new: 'sekeditorCurrentValues'
+    class: window-global
+    assigned_task: psl-2-5
+    match: literal
+  - id: window-sek-preview-cleanup
+    old: '__sekPreviewCleanup'
+    new: '__sekeditorPreviewCleanup'
+    class: window-global
+    assigned_task: psl-2-5
+    match: literal
+  - id: window-wcp-mass-migration
+    old: 'wcpMassMigration'
+    new: 'sekeditorpMassMigration'
+    class: window-global
+    assigned_task: psl-2-5
+    match: literal
+    notes: D6. Includes the check-package.mjs TIER_A_IDENTIFIERS entry, which check:free-source imports (re-measure its `orphaned` exclusion after the rename).
+  - id: window-wcp-global-test-const
+    old: 'WCP_GLOBAL'
+    new: 'SEKEDITORP_GLOBAL'
+    class: window-global
+    assigned_task: psl-2-5
+    match: literal
+    notes: Test constant in pro/src MassMigrationPreviewDialog.test.tsx holding the stubbed wcpMassMigration value.
+  - id: window-setup-wcp-mass-migration
+    old: 'setupWcpMassMigration'
+    new: 'setupSekeditorpMassMigration'
+    class: window-global
+    assigned_task: psl-2-5
+    match: literal
+    notes: Test helper in pro/src MassMigrationPage.test.tsx.
+  - id: window-wcp-global-sections-list
+    old: 'wcpGlobalSectionsList'
+    new: null
+    drop: true
+    class: window-global
+    assigned_task: psl-2-5
+    match: literal
+    notes: Dead wp_localize_script object (nothing reads it); dropped, not renamed (D6).
+  - id: window-wcp-section-usage-list
+    old: 'wcpSectionUsageList'
+    new: null
+    drop: true
+    class: window-global
+    assigned_task: psl-2-5
+    match: literal
+    notes: Dead; dropped (D6).
+  - id: window-wcp-sections-list-usage-button
+    old: 'wcpSectionsListUsageButton'
+    new: null
+    drop: true
+    class: window-global
+    assigned_task: psl-2-5
+    match: literal
+    notes: Dead; dropped (D6).
+  - id: prose-theme-sek-url
+    old: 'sek_url'
+    new: '{theme}_url'
+    class: prose
+    assigned_task: psl-2-5
+    match: literal
+    notes: Prose-only (starterkit-classic inc/helpers.php "There is no sek_url() helper"); a theme tree, so psl-2-5, not psl-2-6.
+  - id: theme-starterkit-composer-name
+    old: 'sek/starterkit'
+    new: 'sekeditor/starterkit'
+    class: tooling
+    assigned_task: psl-2-5
+    match: literal
+    notes: The starterkit theme's Composer package name (site/web/app/themes/starterkit/composer.json). psl-2-1 allowlisted it (rule starterkit-composer-name) and raised it as decision needed; the maker decided on 2026-11-25 to rename it. A theme tree, so psl-2-5 commits it before psl-2-6 rebuilds the kit ZIP.
+
+  # ---------------------------------------------------------------- psl-2-6
+  # Forms that occur only in prose outside the theme trees.
+  - id: prose-bare-sek-underscore
+    old: 'sek_'
+    new: 'sekeditor_'
+    class: prose
+    assigned_task: psl-2-6
+    match: regex
+    pattern: '(?<![\w$\\/-])sek_(?![\w$])'
+    notes: The bare prefix named in prose (operations/release-wporg-svn.md Block J). Anchored so it never matches a complete form.
+  - id: prose-bare-sek-slash
+    old: 'sek/'
+    new: 'sekeditor/'
+    class: prose
+    assigned_task: psl-2-6
+    match: regex
+    pattern: '(?<![\w/.-])sek/(?![\w])'
+    notes: The bare hook prefix named in prose (operations/release-wporg-svn.md Block J).
+  - id: prose-wp-v2-sek-global
+    old: 'wp/v2/sek_global'
+    new: 'wp/v2/sekeditorp_global'
+    class: prose
+    assigned_task: psl-2-6
+    match: literal
+    notes: tests/e2e/premium/kitchen-sink.spec.ts comment naming a REST path that never existed.

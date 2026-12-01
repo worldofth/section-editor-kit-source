@@ -1,0 +1,66 @@
+---
+// DIRECTION CONTRACT — website/button — element variant V5 (out-of-box, branded)
+// thesis: A distinctive brand SILHOUETTE rather than a motion trick. The primary action
+//         is a "chip pill" — a leading circular icon badge nested inside the pill — giving
+//         the button a product-y, ownable shape that a plain pill lacks. Delight is
+//         structural (the composed chip moment), and colour is spent to the family the
+//         tokens license (primary + on-primary tonal chip; lavender on dark). A download
+//         action carries a check chip so the CTA states its own payoff. Fundamentals held:
+//         on-token only, AA on every text pair, pill + inner rounded-full both on the grid.
+// budget-profile:
+//   color-strategy:          maxed
+//   typographic-expression:  considered
+//   depth-materiality:       considered
+//   motion:                  considered
+//   delight:                 maxed
+// variant-basis: out-of-box
+//
+// Specimen board: the chip pill across light / dark / green surfaces, plus a check-chip
+// download. The chip icon is decorative (aria-hidden via Icon). Inline literal anchors;
+// Icon = sanctioned {expr} exception. Static subset: plain class="...", real markup, no
+// className / class:list / {expr} / client:*.
+import '../../../../../playground.css'
+import Icon from '../../../../components/elements/Icon.astro'
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <style is:inline>@import url('https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap');</style>
+    <title>Button V5 — branded chip pill (out-of-box)</title>
+  </head>
+  <body class="bg-surface text-on-surface text-[length:var(--sek-font-size-md)]">
+    <div class="mx-auto max-w-4xl px-6 py-16">
+      <header class="mb-10">
+        <p class="text-[length:var(--sek-font-size-xs)] font-semibold uppercase tracking-[0.14em] text-[color:var(--sek-color-secondary)]">Button · Variant 5 · out-of-box</p>
+        <h1 class="mt-2 font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-3xl)] font-semibold">Branded chip pill</h1>
+        <p class="mt-2 max-w-2xl text-[length:var(--sek-font-size-sm)] leading-relaxed text-[color:var(--sek-color-on-surface-variant)]">An ownable silhouette — a leading icon chip nested in the pill — so the primary action is recognisably SEK's, not a default pill. Delight is structural, colour is spent to the family the tokens license.</p>
+      </header>
+
+      <section class="mb-8">
+        <p class="mb-4 text-[length:var(--sek-font-size-xs)] font-semibold uppercase tracking-[0.12em] text-[color:var(--sek-color-on-surface-variant)]">Chip pill · on light</p>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="#" class="group inline-flex items-center gap-2.5 rounded-full bg-[var(--sek-color-primary)] py-2 pl-2 pr-6 text-[length:var(--sek-font-size-md)] font-semibold text-[color:var(--sek-color-on-primary)] transition-all duration-[250ms] ease-[var(--sek-ease-out)] hover:bg-[var(--sek-color-green-30)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sek-color-primary)]"><span class="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--sek-color-on-primary)] text-[color:var(--sek-color-primary)] transition-transform duration-[250ms] ease-[var(--sek-ease-out)] group-hover:translate-x-0.5"><Icon name="arrow-right" class="inline-block h-4 w-4 shrink-0" /></span>Get the starter kit</a>
+          <a href="#" class="group inline-flex items-center gap-2.5 rounded-full bg-[var(--sek-color-primary)] py-2 pl-2 pr-6 text-[length:var(--sek-font-size-md)] font-semibold text-[color:var(--sek-color-on-primary)] transition-all duration-[250ms] ease-[var(--sek-ease-out)] hover:bg-[var(--sek-color-green-30)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sek-color-primary)]"><span class="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--sek-color-on-primary)] text-[color:var(--sek-color-primary)]"><Icon name="check" class="inline-block h-4 w-4 shrink-0" /></span>Download the kit</a>
+        </div>
+      </section>
+
+      <section class="mb-8">
+        <p class="mb-4 text-[length:var(--sek-font-size-xs)] font-semibold uppercase tracking-[0.12em] text-[color:var(--sek-color-on-surface-variant)]">Secondary chip · tonal</p>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="#" class="group inline-flex items-center gap-2.5 rounded-[4px] bg-[var(--sek-color-primary-container)] py-2 pl-2 pr-6 text-[length:var(--sek-font-size-md)] font-semibold text-[color:var(--sek-color-on-primary-container)] transition-all duration-[250ms] ease-[var(--sek-ease-out)] hover:bg-[var(--sek-color-green-80)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sek-color-primary)]"><span class="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--sek-color-primary)] text-[color:var(--sek-color-on-primary)]"><Icon name="arrow-right" class="inline-block h-4 w-4 shrink-0" /></span>See how it works</a>
+        </div>
+      </section>
+
+      <section class="rounded-[4px] bg-[var(--sek-color-brand-anchor)] px-8 py-12">
+        <p class="mb-4 text-[length:var(--sek-font-size-xs)] font-semibold uppercase tracking-[0.12em] text-[color:var(--sek-color-neutral-variant-60)]">Chip pill · on dark · lavender</p>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="#" class="group inline-flex items-center gap-2.5 rounded-full bg-[var(--sek-color-secondary)] py-2 pl-2 pr-6 text-[length:var(--sek-font-size-md)] font-semibold text-[color:var(--sek-color-on-secondary)] transition-all duration-[250ms] ease-[var(--sek-ease-out)] hover:bg-[var(--sek-color-lavender-30)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sek-color-lavender-80)]"><span class="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--sek-color-on-secondary)] text-[color:var(--sek-color-secondary)] transition-transform duration-[250ms] ease-[var(--sek-ease-out)] group-hover:translate-x-0.5"><Icon name="arrow-right" class="inline-block h-4 w-4 shrink-0" /></span>Get the starter kit</a>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

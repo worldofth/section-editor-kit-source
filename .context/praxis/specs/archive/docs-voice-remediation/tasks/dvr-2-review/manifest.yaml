@@ -1,0 +1,14 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md for a small single-task code phase (dvr-2-1): the three-section spine is preserved verbatim (Section 1 Code Findings / Section 2 Lesson Recommendations / Section 3 Template Catalogue Recommendations); the Validation Results table records real docs-* gate outcomes (docs-test / docs-build / docs-check-field-reference) with root type-check/lint/test/build marked N/A per the Isolated Sub-Package profile."
+    - "One Phase-2-Specific appendix ('Generator-Fix Verification') added AFTER Section 3 and BEFORE the Recommendation: reality-tests assumption A3 (the two-format-string assumption) via the regenerated _generated/ tree being em-dash-free; verifies schema-generation-invariant compliance (fragments regenerated not hand-edited; idempotence); confirms the docs-check-field-reference token addition and the approved subsystem-comment cleanup."
+    - "Acceptance-criterion-coverage section (findings M1/L1 from this phase's create-next-tasks review): the reviewer enumerates docs-site em dashes owned by no phase (outside content/generated/field-reference scopes) and emits a literal COORDINATION-NOTE (open) so the spec-level R1-vs-`rg -c '—' docs-site/`=0 tension surfaces now rather than at full-spec closure. Appendix A quotes the emitted note."
+    - "human-decision.md keeps the three-gate structure intact (code findings / lessons / template catalogue)."
+    - "review-fix.md adapted minimally; carries the semantic-drift compensation (honour the human-decision handoff's recorded scope rather than re-asking the human) and the schema-generation-invariant boundary (any fragment fix is via regeneration, never hand-edit)."
+    - "documentation uses documentation/review.md (review pipeline shape: inputs are the review / human-decision / optional review-fix handoffs); notes that this review's evidence closes AVL row A3."

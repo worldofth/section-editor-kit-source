@@ -1,0 +1,45 @@
+entries:
+  - step: coding
+    file: coding-result.md
+    status: complete
+    context_stats:
+      tokens_used: 23275
+      window_percentage: 2
+    timestamp: 2026-04-01T00:10:00Z
+  - step: validation
+    file: validation-result.md
+    status: failed
+    context_stats:
+      tokens_used: 14656
+      window_percentage: 1
+    timestamp: 2026-04-01T00:12:00Z
+    next_step: coding
+  - step: coding
+    file: coding-result.md
+    status: complete
+    context_stats:
+      tokens_used: 21650
+      window_percentage: 2
+    timestamp: 2026-04-01T00:14:00Z
+  - step: validation
+    file: validation-result.md
+    status: failed
+    context_stats:
+      tokens_used: 15875
+      window_percentage: 2
+    timestamp: 2026-04-01T00:16:00Z
+    next_step: coding
+  - step: coding
+    file: coding-result.md
+    status: complete
+    context_stats:
+      tokens_used: 15313
+      window_percentage: 2
+    timestamp: 2026-04-01T00:18:00Z
+  - step: validation
+    file: validation-result.md
+    status: complete
+    context_stats:
+      tokens_used: 28028
+      window_percentage: 3
+    timestamp: 2026-04-01T00:20:00Z

@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "generator/general.md reshaped as a page-removal + link-reconcile brief. Delete docs-site/src/content/docs/reference/rest-endpoints.mdx (the app-internal REST reference), remove its sidebar entry (astro.config.mjs:74), and reconcile every dangling reference so the build has no broken internal link: the two in-page cross-links defining-sections/render-pipeline.mdx:151 and schema-evolution/mass-migration.mdx:96, plus the index.mdx:74 LinkCard blurb that mentions 'REST reference' (its href already points at /reference/configuration/, so the WORD is what needs reconciling, not the link)."
+    - "Load-bearing lesson enumerate-then-reconcile-for-completeness-contracts (weight 3): the 'nothing dangles' claim is a completeness contract — sweep the whole docs-site tree for the rest-endpoints slug + `REST` cross-references inventory-independently and reconcile each hit to a disposition (delete / relink / reword). Starlight's build link-validation is the backstop: a surviving /reference/rest-endpoints/ link fails docs-build."
+    - "spec-assumption-verification (weight 3): the security-hardening deferral target plans/rest-security-hardening.md ALREADY EXISTS in the repo (recon-confirmed) — verify it carries the deferred REST-security rationale for a future spec; do NOT create a competing plan. If the deferral rationale is thin, add a one-line pointer rather than duplicating content."
+    - "Evaluator = evaluator/prompt.md Isolated Sub-Package Profile (docs-build only) + a zero-residue slug sweep (`rg 'rest-endpoints'` over docs-site/ returns zero, and the file is gone) + confirmation the sidebar entry was removed and no in-page link dangles. documentation/deviation.md. Diagrams: none. Empty context[] + annotated in-prompt runtime-read list (the page, astro.config.mjs, the two cross-linking pages, index.mdx, plans/rest-security-hardening.md)."
+    - "Scope pin: this removes the app-INTERNAL REST reference DOCS page only. It does NOT touch the plugin's actual REST endpoints (product code) and does NOT do the security hardening itself — that is explicitly deferred to a future spec via plans/rest-security-hardening.md."

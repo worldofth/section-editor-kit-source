@@ -1,0 +1,10 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Evaluator stripped to php-test + lint-config-field-types + browser only (no TypeScript checks — this task modifies PHP and YAML only)"
+    - "Generator prompt includes exact code references for injectChildrenSections bug and current tab.yaml/sections.yaml content to trim"
+    - "Documentation step should reset cev2-6.5-4 status to passed after this task passes"

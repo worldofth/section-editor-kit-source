@@ -1,0 +1,69 @@
+# Standard Pipeline
+#
+# Defines the default three-step task pipeline. This is the base template that
+# `create-tasks` uses as a starting point when composing task folders. Each
+# step's prompt path and context entries are TEMPLATE SLOTS -- `create-tasks`
+# replaces them with specific template variants (e.g., generator/react-component.md
+# instead of the default generator/general.md) based on the composition diagram's
+# selection criteria.
+#
+# Steps execute in order. The orchestrator supports out-of-order signals (e.g.,
+# evaluator fails and signals "go back to generator") within the three-failures
+# guardrail.
+#
+# Multi-suite PHPUnit projects:
+# If the project ships separate free + premium (or core + addon) PHPUnit suites,
+# ensure the canonical validation gate (`make test` or equivalent) runs ALL
+# suites unconditionally — never gated behind an opt-in env var. Three sessions
+# in the premium-architecture-and-section-tools spec shipped green while five
+# premium tests silently failed because the premium suite was opt-in. See
+# lesson `premium-suite-default-test` for the trap and the fix pattern.
+#
+# Comment-only / behaviour-preserving phases:
+# When a phase's contract is to edit only comments/docblocks/narration (or
+# otherwise change no runtime behaviour) and touch no markup, helper body, loop
+# logic, or data value, scope validations to the named comment-only /
+# behaviour-preserving profile rather than the default type-check/lint/test/build
+# set: a deterministic anti-pattern grep gate over the edited files + a per-file
+# parse check (php -l / node --check / YAML-JSON parse) + a NARROW render-
+# regression browser guard (renders identically, no fatal/blank, byte-parity
+# across engines — explicitly not a design A/B). See templates/evaluator/prompt.md
+# § "Comment-Only / Behaviour-Preserving Phase Profile" for the full definition.
+
+pipeline:
+  - step: generator
+    optional: false
+    model: sonnet
+    prompt: generator/general.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    optional: false
+    model: sonnet
+    prompt: evaluator/prompt.md
+    context: []
+    dynamic:
+      handoffs: from:generator
+    handoff: handoffs/evaluator-result.md
+
+  - step: documentation
+    optional: false
+    # Model rule (pds-2.5-review Rec 1): haiku is the default only for
+    # documentation steps that do no register work. Task creation raises this
+    # to `model: sonnet` whenever the task closes, re-addresses or emits
+    # COORDINATION-NOTE tokens, or edits the spec's Assumption Validation Log.
+    # Evidence: three haiku register/AVL failures in plugin-directory-submission
+    # (pds-1.5-1, pds-2-2, pds-2.5-1: dropped line-start token, no self-grep,
+    # record errors) against one clean sonnet run (pds-2-5). The failures were
+    # instruction-compliance, not knowledge gaps, so the model is the lever.
+    model: haiku
+    prompt: documentation/standard.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md

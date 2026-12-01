@@ -1,0 +1,45 @@
+entries:
+  - step: review
+    file: review-result-1.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-04-15T00:00:00Z
+    recommendation: REQUEST_CHANGES
+    report: .claude/specs/config-editor-v2/reviews/full-spec-review.md
+  - step: review
+    file: process-reflection-review.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-04-15T00:00:00Z
+    kind: process-reflection
+  - step: human-decision
+    file: human-decision-result-1.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-04-15T00:00:00Z
+    verdict: proceed-with-scoped-fixes
+  - step: review-fix
+    file: review-fix-result-1.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-04-15T12:00:00Z
+    execution_path: inline
+    findings_fixed: [M2, M3]
+    findings_corrected_via_spec: [H1]
+    findings_noop: [L1]
+    findings_deferred: [M1, L2, L3, L4]
+    spec_updates: [assumption-log, field-type-scope]
+    lesson_changes: [reconciliation-awareness-weight-bump, spec-category-assumption-verification-new]
+    template_changes: [add-field-type-yaml-new, refactor-backport, phase-review-augment, composition-diagram-sync]
+    validations: {type-check: pass, lint: pass, test: pass, build: pass, php-test: pass}
+  - step: review-fix
+    file: process-reflection-review-fix.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-04-15T12:00:00Z
+    kind: process-reflection
+  - step: documentation
+    file: documentation-result-1.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-04-15T12:00:00Z

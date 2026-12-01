@@ -1,0 +1,10 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/skill-implementation.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Adapted skill-implementation.md to a small-edit task: update routes.md Status paragraph and confirm trigger-phrase alignment between routes.md and the four category SKILL.md files (discovery-identity already exists; discovery-positioning, discovery-audience, discovery-messaging from disc-5-1/2/3)."
+    - "No static context files — the prompt names the file paths directly; the runtime-read of the four SKILL.md frontmatters is the load-bearing signal."
+    - "Evaluator runs S/P/Po/Q only; no Phase A (no acceptance-criteria prescribed) and no Phase C (no spec-assumption-verification)."

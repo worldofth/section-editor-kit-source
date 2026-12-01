@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md for Phase 3 (theme-agnostic live preview): the three-section spine is preserved verbatim; Phase-3-specific focus areas (render-mode selected by the theme-registered sek/render_mode filter, NOT function_exists('view') sniffing; the five-part traversal hardening complete with a rejection test per vector; classic<->Sage byte-parity of the render contract via cross-source-schema-parity grep; blast-radius test coverage — callView's REST /render-content route and renderTemplate's renderPopupPage caller; both PHPUnit suites green; no Sage-path regression; live conformance correctly DEFERRED to Phase 6, not claimed here; A1/A2 disposition) fold into Section 1 as findings/subsections. A 'Preview Seam Parity' table (two seams x Sage/classic contract points) is rendered as a '## Phase 3-Specific Analyses' appendix after Section 3 (per the canonical Phase 4 appendix pattern), keeping the spine intact."
+    - "human-decision and review-fix adapt the canonical templates with minimal change; the three-gate structure is intact. review-fix scope note: PHP fixes run BOTH suites; no browser this phase (live conformance is a Phase 6 concern)."
+    - "documentation uses documentation/review.md (review-pipeline documentation variant): dispositions A1/A2, advances current_phase to 3, and sets next_task to skt-4-1 after a clean review. This is a spec-designated review-trigger phase (spec Review Triggers: 'After Phase 3 — theme-agnostic preview, load-bearing plugin surgery')."

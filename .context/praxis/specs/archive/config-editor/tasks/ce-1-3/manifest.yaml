@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Evaluator stripped of TypeScript checks — PHP-only task with php-test as sole validation"
+    - "Evaluator qualitative review tuned to form security: nonce/capability/JSON gate fidelity vs PostMeta.php, redirect correctness, exception handling, plugin integration coexistence with ce-1-2"
+    - "Generator prompt emphasises PostMeta.php security pattern as the exact model to follow, with specific line references"
+    - "Generator prompt notes ce-1-2 will have already modified wp-component-editor.php — agent must read current state before integrating"

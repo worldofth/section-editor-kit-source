@@ -1,0 +1,32 @@
+---
+// Isolation render surface for the F4 mechanism-grid section pin
+// (home-section-04). Serves components/sections/MechanismGrid.astro alone at
+//   http://localhost:5173/website/sections/mechanism-grid.html
+// so the section can be screenshotted, floor-checked, and browsed in the library
+// outside any page context. render-link target for the pin; the reusable
+// artefacts it renders are MechanismGrid.astro and, four times over, the unified
+// E1 Card.astro (starter-kit-element-01), which other pages' grids reuse directly.
+//
+// MechanismGrid bakes home's heading + four cards and its own placement, so this
+// harness only wraps it in a <section>. Imports playground.css to thread the
+// --sek-* token + determinism layer, and loads the brand fonts via the @import
+// pattern the page variants use. Static subset only.
+import '../../../../playground.css'
+import MechanismGrid from '../../../components/sections/MechanismGrid.astro'
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <style is:inline>@import url('https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap');</style>
+    <title>F4 mechanism grid — section base (home-section-04)</title>
+  </head>
+  <body class="bg-surface text-on-surface text-[length:var(--sek-font-size-md)]">
+    <section>
+      <MechanismGrid />
+    </section>
+  </body>
+</html>

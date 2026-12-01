@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator + evaluator model set to opus (inherits task default_model), not the standard-pipeline sonnet default: this is the spec's riskiest integration (the URL->on-disk-sibling-write model) and is requires_human_review: true."
+    - "Documentation variant is deviation.md: the built-output path math and static-serving behaviour (dotfile serving, hashed stylesheet links, removal of the Vite ?direct CSS trick) are emergent and the generator has latitude to depart from the plan's predicted shape."
+    - "Prompt enumerates the four concrete build-vs-dev concerns discovered by reading the live file: (1) urlToLocalPath's PLAYGROUND_DIR base must retarget the built tree; (2) dot-prefixed sibling temp files must be served by the static server, not filtered; (3) the ?direct CSS-fetch trick is a Vite-dev-mode artifact a real static .css no longer needs; (4) STYLESHEET_LINK_RE/playground.css may not match a built, possibly hashed, stylesheet link. Plus the spec's hard-coded variant-a.html fixtures."
+    - "Self-contained prompt with an annotated runtime-read list + Predecessor Output section (ffr-1-1 handoff); context[] empty."
+    - "Validations widened from the plan's [test] to [type-check, lint, test] (test-failures-never-out-of-scope, weight 5)."

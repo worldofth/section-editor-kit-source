@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator prompt adapts general.md by inlining the literal Edit shapes for the two YAML edits (remove the slash-command-dispatch entry from .context/praxis/specs/active.yaml; append a corresponding entry to .context/praxis/specs/completed.yaml). The task is admin-closure and entirely mechanical — the prompt removes ambiguity about source/destination shape by quoting the literal entry block verbatim and naming the post-edit invariants (active.yaml has zero entries left after the removal IF the spec was the only active spec; completed.yaml gained one new entry with name, path, summary fields; no other entries touched)."
+    - "Evaluator prompt adapts prompt-markdown-only.md with Phase Po default-skipped (rationale: the deliverable is two YAML edits to praxis spec-tracking files at .context/praxis/specs/, which is praxis-framework content authored AT this project FOR this project's workflow — the project-bound framing applies per the codified nine-consecutive-recurrence precedent). Phase S is the load-bearing check: verify the active.yaml entry was removed cleanly and the completed.yaml entry was appended with the expected shape. Phase P is a parity check against completed.yaml's existing entries (name + path + summary structure). Phase Q is a qualitative read confirming the summary is informative and accurately reflects the spec's scope."
+    - "Documentation prompt adapts documentation/standard.md to advance current_phase from 999 to a sentinel-or-null state (the spec is complete; no further tasks remain in the index). Step 4a (Assumption Validation Log) is skipped for this task — the Assumption Log audit was authoritatively closed out by scd-review-full's documentation step. Step 4b (Deviation Meta-Counter) applies normally. The commit message format is `[scd-final]: chore - Move slash-command-dispatch from active to completed`."
+    - "Working-directory placeholder substituted with literal /data/projects/wp-component-editor/ throughout all three prompts."

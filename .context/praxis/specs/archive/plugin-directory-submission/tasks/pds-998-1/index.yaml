@@ -1,0 +1,37 @@
+task_id: pds-998-1
+title: "Fix: restrict Tailwind's sources so the shipped admin CSS depends only on release inputs (and widen package:free's release-input snapshot)"
+phase: 998
+
+pipeline:
+  - step: generator
+    optional: false
+    model: opus   # maker choice at task creation (2026-10-13): closure fix runs opus for generator and evaluator
+    prompt: generator/prompt.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    optional: false
+    model: opus   # maker choice at task creation (2026-10-13)
+    prompt: evaluator/prompt.md
+    context: []
+    dynamic:
+      handoffs: from:generator
+    handoff: handoffs/evaluator-result.md
+
+  - step: documentation
+    optional: false
+    model: sonnet   # register work (flips [pds-review-full → pds-998-1] to closed) + release-pipeline.md update
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

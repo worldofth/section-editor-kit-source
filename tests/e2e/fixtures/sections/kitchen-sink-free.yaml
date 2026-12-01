@@ -1,0 +1,264 @@
+label: Kitchen Sink Free
+handle: kitchen-sink-free
+templatePath: blocks.kitchen-sink-free
+category: content
+icon: layout
+fields:
+  - label: Heading
+    handle: heading
+    type: text
+    description: Primary heading for the free kitchen-sink section
+
+  - label: Body Text
+    handle: body_text
+    type: textarea
+    description: Supporting body copy beneath the heading
+
+  - label: Button Label
+    handle: button_label
+    type: text
+    description: Label for the call-to-action button
+
+  # ── Simple value fields (ftc-8-1) ────────────────────────────────────────
+
+  - label: Email Address
+    handle: email_field
+    type: email
+    description: Sample email field for kitchen-sink coverage
+
+  - label: Phone Extension
+    handle: number_field
+    type: number
+    description: Sample number field for kitchen-sink coverage
+
+  - label: Website URL
+    handle: url_field
+    type: url
+    description: Sample URL field for kitchen-sink coverage
+
+  - label: Access Password
+    handle: password_field
+    type: password
+    description: Sample password field for kitchen-sink coverage
+
+  - label: Hidden Value
+    handle: hidden_field
+    type: hidden
+    description: Sample hidden field for kitchen-sink coverage
+
+  # ── Selection fields (ftc-8-1) ────────────────────────────────────────────
+
+  - label: Style Variant
+    handle: select_field
+    type: select
+    description: Sample single-choice select field
+    options:
+      options:
+        - label: Primary
+          value: primary
+        - label: Secondary
+          value: secondary
+
+  - label: Alignment
+    handle: radio_field
+    type: radio
+    description: Sample radio field for kitchen-sink coverage
+    options:
+      options:
+        - label: Left
+          value: left
+        - label: Center
+          value: center
+        - label: Right
+          value: right
+
+  - label: Features Enabled
+    handle: checkbox_field
+    type: checkbox
+    description: Sample checkbox field for kitchen-sink coverage
+    options:
+      options:
+        - label: Feature A
+          value: feature_a
+        - label: Feature B
+          value: feature_b
+
+  - label: Show on Mobile
+    handle: switch_field
+    type: switch
+    description: Sample boolean toggle for kitchen-sink coverage
+
+  - label: Size
+    handle: button_group_field
+    type: button-group
+    description: Sample button-group field for kitchen-sink coverage
+    options:
+      display: text
+      options:
+        - label: Small
+          value: sm
+        - label: Medium
+          value: md
+        - label: Large
+          value: lg
+
+  # ── Colour (ftc-8-1) ──────────────────────────────────────────────────────
+
+  - label: Accent Color
+    handle: color_field
+    type: color
+    description: Sample color picker for kitchen-sink coverage
+
+  # ── Date / time fields (ftc-8-1) ──────────────────────────────────────────
+
+  - label: Event Date
+    handle: calendar_field
+    type: calendar
+    description: Sample single-date calendar field
+
+  - label: Event Datetime
+    handle: datetime_field
+    type: datetime
+    description: Sample date+time picker field
+
+  - label: Booking Window
+    handle: date_range_field
+    type: date-range
+    description: Sample date-range picker field
+
+  - label: Start Time
+    handle: time_field
+    type: time
+    description: Sample time picker field
+
+  # ── Numeric range (ftc-8-1) ───────────────────────────────────────────────
+
+  - label: Width Percentage
+    handle: range_field
+    type: range
+    description: Sample range slider field
+    options:
+      min: 0
+      max: 100
+      step: 5
+
+  # ── Media fields (ftc-8-1) ────────────────────────────────────────────────
+
+  - label: Hero Image
+    handle: image_field
+    type: image
+    description: Sample single-image field
+
+  - label: Attachment File
+    handle: file_field
+    type: file
+    description: Sample file attachment field
+
+  - label: Photo Gallery
+    handle: gallery_field
+    type: gallery
+    description: Sample gallery (multiple images) field
+
+  # ── Rich text (ftc-8-1) ───────────────────────────────────────────────────
+
+  - label: Rich Body Copy
+    handle: wysiwyg_field
+    type: wysiwyg
+    description: Sample wysiwyg rich-text editor field
+
+  # ── Layout / compound fields (ftc-8-1) ────────────────────────────────────
+
+  - label: Feature List
+    handle: repeater_field
+    type: repeater
+    description: Sample repeater (array of objects) field
+    fields:
+      - label: Feature Title
+        handle: feature_title
+        type: text
+      - label: Feature Description
+        handle: feature_description
+        type: textarea
+
+  - label: Content Tabs
+    handle: tabs_field
+    type: tabs
+    description: Sample tabs field
+    fields:
+      - label: Overview
+        handle: overview_tab
+        type: tab
+        fields:
+          - label: Summary
+            handle: summary
+            type: textarea
+      - label: Details
+        handle: details_tab
+        type: tab
+        fields:
+          - label: Detail Text
+            handle: detail_text
+            type: textarea
+
+  - label: Sub-Sections
+    handle: sections_field
+    type: sections
+    description: Sample sections field (allows nesting kitchen-sink-free)
+    sections:
+      - kitchen-sink-free
+
+  - label: Author Block
+    handle: children_field
+    type: children
+    description: Sample children (inline child sections) field
+    multiple: true
+    sections:
+      - label: Author Item
+        handle: author-item
+        category: content
+        fields:
+          - label: Author Name
+            handle: author_name
+            type: text
+          - label: Author Role
+            handle: author_role
+            type: text
+
+  # ── Phase-7.5 reclassified free-tier compound fields (ftc-8-1) ────────────
+
+  - label: Section Padding
+    handle: block_padding_field
+    type: block-padding
+    description: Sample block-padding field (reclassified free in Phase 7.5)
+    options:
+      breakpoints:
+        - label: Mobile
+          value: mobile
+        - label: Desktop
+          value: desktop
+      presets:
+        - label: None
+          value: "0"
+        - label: SM
+          value: 16px
+        - label: MD
+          value: 32px
+
+  - label: Call to Action
+    handle: link_field
+    type: link
+    description: Sample link picker (url + label + target)
+
+  - label: Feature Icon
+    handle: icon_field
+    type: icon
+    description: Sample icon picker field
+    options:
+      svgPath: icons/feature-icons.svg
+      icons:
+        - label: Star
+          value: star
+        - label: Heart
+          value: heart
+        - label: Home
+          value: home

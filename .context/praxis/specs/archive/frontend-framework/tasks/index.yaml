@@ -1,0 +1,451 @@
+spec: frontend-framework
+created: 2026-08-04T00:00:00Z
+current_phase: 999
+next_task: null
+
+meta:
+  total_tasks: 19
+  phases:
+    - phase: 1
+      title: Skeleton & registration
+    - phase: 2
+      title: Playground infrastructure
+    - phase: 3
+      title: init route
+    - phase: 4
+      title: sitemap route
+    - phase: 5
+      title: wireframe route
+    - phase: 6
+      title: design route
+    - phase: 7
+      title: library route
+    - phase: 999
+      title: Review & closure
+  rules:
+    - Avoid deleting or editing tests without understanding their purpose
+    - Do not mark passes without actually running validation
+    - Update status immediately after completing task
+    - When reality pushes back, explore before correcting
+    - Tasks can be restructured if learning reveals better approach
+  deviation_tracking:
+    expected_per_10_tasks: 3
+    current_count: 0
+    tasks_with_deviations: []
+
+tasks:
+  # ---- Phase 1: Skeleton & registration ----
+  - id: fr-1-1
+    title: "Author the .frameworks/frontend/ tree — routes.md catalogue, references/communication-style.md, docs/README.md"
+    phase: 1
+    default_model: sonnet
+    folder: tasks/fr-1-1/
+    status: passed
+    complexity: 1hr
+    dependencies: []
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [three-layered-portability-discipline]
+    deviations: []
+
+  - id: fr-1-2
+    title: "Registration + host dispatch skill — append ### frontend to .frameworks/README.md, create .claude/skills/frontend/SKILL.md"
+    phase: 1
+    default_model: sonnet
+    folder: tasks/fr-1-2/
+    status: passed
+    complexity: 30min
+    dependencies: []
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [deterministic-dispatch-vs-dynamic-execution]
+    deviations: []
+
+  - id: fr-1-3
+    title: "references/context-consumption.md + design-artefact templates (sitemap, priority-guide, page-scaffold, pin-rationale, pin-meta)"
+    phase: 1
+    default_model: sonnet
+    folder: tasks/fr-1-3/
+    status: passed
+    complexity: 1hr
+    dependencies: []
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [three-layered-portability-discipline, cross-source-schema-parity]
+    deviations:
+      - description: "Planning-template weight resolved to light Markdown + small embedded YAML blocks for sitemap.md, priority-guide.md, and page-scaffold.md — the spec's own default assumption for its explicitly-open 'artefact weight' question, exercised concretely for the first time."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Spec's 'What We Don't Know' section leaves the sitemap/wireframe artefact weight open ('light Markdown + small YAML blocks vs heavier structured schemas') with light Markdown as the plan's carried-forward default. The generator resolved it at authoring time: one YAML block per repeating unit (page/content-block/layout-section) nested under a prose heading, with heading numbering carrying hierarchy/order rather than a YAML list, matching the spec's 'sorted by hierarchy top to bottom' language. Each template carries an inline HTML comment stating the choice explicitly. Not a runtime divergence from an instruction — a planner-delegated shape decision within granted latitude, recorded here because fr-4-1 and fr-5-1 consume this shape downstream."
+
+  # ---- Phase 2: Playground infrastructure (runtime code) ----
+  - id: fr-2-1
+    title: "Playground render surface — isolated root-level Vite config + entry, unscoped Tailwind playground stylesheet, design:dev script, sample target"
+    phase: 2
+    default_model: sonnet
+    folder: tasks/fr-2-1/
+    status: passed
+    complexity: 4hr
+    dependencies: []
+    validations: [type-check, lint, build, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [test-failures-never-out-of-scope]
+    deviations:
+      - description: "Unscoped-stylesheet @theme mode resolved to plain (not inline) with six mapped primitives (primary/on-primary, secondary/on-secondary, surface/on-surface). Rationale: src/index.css documents that inline mode is required only inside nested selector scopes (.sek-editor/.sek-admin); the playground body is unscoped top-level CSS, so var()-resolution works correctly with plain @theme and inline is unnecessary."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The spec's 'What We Don't Know' section flagged this as an open design decision the generator should resolve. The decision is grounded in existing codebase patterns: src/index.css's own design choice about @theme modes, and the principle that stylesheet scoping decisions are tied to cascade context. The six-primitive map covers both sample variants without over-mapping for a throwaway fixture. Recorded in the CSS file itself as an inline comment so the reasoning survives independently of this handoff."
+      - description: "Config-separation strategy used root: __dirname (the playground config file's own directory) rather than a path.resolve call, avoiding a redundant path import that would have triggered noUnusedLocals violation under the project's strict tsconfig settings."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The spec explicitly required a self-contained defineConfig with 'precise root/base mechanics left to the generator'. __dirname is the idiomatic Node.js pattern and resolves to the absolute playground/ path when the config module loads. This choice preserves tsconfig strict-mode compliance (no unused imports) and follows established patterns in the root vite.config.ts. Recorded as a deviation because the task's runtime-read list flagged the TypeScript coverage ('either option acceptable') as an open question, and the generator resolved it by choosing the 'covered by project references' branch over leaving the file implicitly validated."
+
+  - id: fr-2-2
+    title: "Navigation device — generated nav shell (target/page/variant) roamable by human + deterministic for agent-browser, determinism config"
+    phase: 2
+    default_model: sonnet
+    folder: tasks/fr-2-2/
+    status: passed
+    complexity: 2hr
+    dependencies: [fr-2-1]
+    validations: [type-check, lint, build, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [handoff-runtime-read]
+    deviations:
+      - description: "Nav-generation approach resolved to on-demand script (scripts/generate-playground-nav.mjs) wired into design:dev as a pre-step, not a Vite plugin or static hand-authored file. Rationale: regenerates fresh on every dev-server start, keeping the index in sync with whatever variants exist on disk without manual intervention; generated artefact mirrors the project's existing convention (tokens.generated.css, *.schema.json)."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The task prompt explicitly left the nav-generation mechanism as an open design decision for the generator to resolve. The on-demand-script approach directly addresses the spec's stated constraint ('keeps the index in sync with the playground/ target's actual variant files'). Not a runtime divergence from an instruction — a planner-delegated shape decision within granted latitude."
+      - description: "Determinism mechanism resolved to unconditional CSS neutralisation (playground/determinism.css), not gated behind @media (prefers-reduced-motion: reduce). Rationale: headless browser contexts do not reliably carry the OS prefers-reduced-motion signal by default, so a media-query gate would silently fail under the automated-capture consumer the config exists to serve."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The task prompt explicitly left the determinism mechanism as an open design decision for the generator to resolve. The unconditional-neutralisation approach directly addresses a load-bearing constraint (byte-identical screenshots under headless capture). Applied unconditionally to every variant with zero per-page opt-in, as every variant page already links playground.css. Not a runtime divergence — a planner-delegated shape decision within granted latitude."
+
+  # ---- Phase 3: init route ----
+  - id: fr-3-1
+    title: "Author .frameworks/frontend/routes/init/SKILL.md — scaffold .context/frontend/ + instantiate a playground per target, idempotence refusal"
+    phase: 3
+    default_model: sonnet
+    folder: tasks/fr-3-1/
+    status: passed
+    complexity: 2hr
+    dependencies: [fr-1-1, fr-1-2, fr-1-3, fr-2-1, fr-2-2]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [three-layered-portability-discipline]
+    deviations:
+      - description: "Playground-instantiation resolution (present-then-skip / absent-then-lay-down) for the shared Phase 2 playground infra, plus four sub-decisions: empty wireframes/library dirs with no sitemap.md stub; design-artefact templates read in place from .frameworks/frontend/templates/, never copied per-target; three-step subject resolution order (existing subject dir -> cross-framework sibling consensus -> ask); idempotence check spans both the state tree and the playground subtree."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The spec and project-plan's Phase 3 gotcha ('confirm the Phase 2 infra is parameterised by target, not hardcoded to website') explicitly left the playground-instantiation shape open, and the task prompt directed the generator to resolve and record it via the deviation format. A version of init that only assumes shared infra pre-exists cannot bootstrap a fresh adopter with no Phase 2 committed; a version that always lays it down unconditionally risks clobbering committed infra with a stale inline copy. The conditional resolves both failure modes; the four sub-decisions follow the same explicit-boundary, no-duplicated-source-of-truth thread. A known, explicitly-flagged trade-off: because the task's deliverable is exactly one file, the shared-infra scaffold content is embedded inline as a literal (lightly reworded to avoid the banned 'npm run' substring) copy of the currently-committed playground/vite.config.ts, playground/playground.css, playground/determinism.css, and scripts/generate-playground-nav.mjs rather than sourced from a seed directory — a real, accepted maintenance-drift cost flagged for the Phase 3 review's awareness. Evaluator independently verified the resolution is implemented as claimed and confirmed the reworded package.json script value is functionally equivalent."
+
+  # ---- Phase 4: sitemap route ----
+  - id: fr-4-1
+    title: "Author .frameworks/frontend/routes/sitemap/SKILL.md — conversational whole-site IA authoring from sibling context"
+    phase: 4
+    default_model: opus
+    folder: tasks/fr-4-1/
+    status: passed
+    complexity: 2hr
+    dependencies: [fr-1-3, fr-3-1]
+    validations: []
+    advisory_template: generator/session-skill.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [conversational-skill-validation-discipline, spec-assumption-verification]
+    deviations:
+      - description: "Phase decomposition resolved to four phases: Phase 1 Target load and re-entry check; Phase 2 Sibling-context convergence (marketing inventory + primary conversion door, pushable candidate page set); Phase 3 Per-page IA loop (purpose/intent/primary-cta/user-flow + placement per page); Phase 4 Artefact close (synthesise + write sitemap.md)."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The task prompt explicitly flagged the phase decomposition as delegated latitude for the generator to resolve and record. The chosen shape maps cleanly onto the artefact's structure — the per-page loop produces exactly the per-page YAML blocks Element 4 mirrors — and follows the session-skill archetype's phase-gated discipline."
+      - description: "Four-element contract shape adapted from the brand archetype's generic four elements (re-entry / skip-with-reason logging / coverage-map tracking / session-artefact format), which do not map onto the sitemap route (no question corpus, no coverage lenses). Authored task-appropriate elements instead: Re-entry Detection / Sibling-Context Ingestion and Runtime Re-read / Whole-Site Map Ownership / Sitemap-Artefact Format."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Preserves the archetype's four-independently-spot-checkable-elements discipline while carrying the sitemap route's real load-bearing concerns (sibling ingestion and the runtime re-read; frontend's ownership of the whole-site map). The task prompt named this exact mapping gap as delegated latitude."
+      - description: "Self-commit vs defer-to-human resolved to defer: the route does not self-commit its sitemap.md artefact, contrasting the brand archetype's Element 4 commit discipline. Recorded in the SKILL's Boundaries (\"Does not commit its own artefact\") and Phase 4 (\"Do not commit the file — leave the commit to the user\")."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The frontend spec is silent on route self-commit; deferring the commit to the human present in the main-thread session keeps agent-git-discipline simple and matches the human-in-the-loop framing the task prompt directed the generator to resolve."
+
+  # ---- Phase 5: wireframe route ----
+  - id: fr-5-1
+    title: "Author .frameworks/frontend/routes/wireframe/SKILL.md — Priority-Guide B&W content stage + layout-variant stage"
+    phase: 5
+    default_model: opus
+    folder: tasks/fr-5-1/
+    status: passed
+    complexity: 2hr
+    dependencies: [fr-1-3, fr-3-1]
+    validations: []
+    advisory_template: generator/session-skill.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [conversational-skill-validation-discipline, spec-assumption-verification]
+    deviations:
+      - description: "Two-stage phase decomposition resolved to four phases: Phase 1 Page load and re-entry check; Phase 2 Priority-Guide content stage (taste-free); Phase 3 Layout/grouping-variant stage; Phase 4 Artefact close, mapping the content-before-layout gate onto the Phase 2 -> Phase 3 boundary."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The task prompt named the phase decomposition as delegated latitude with a sensible-decomposition sketch; the chosen shape mirrors the sitemap sibling's four-phase rhythm for house-style consistency while making the content-before-layout gate the Phase 2/3 boundary — the route's defining discipline."
+      - description: "Four-element contract shape adapted from the session-skill template's generic four elements (which assume a question corpus + coverage lenses the wireframe route lacks) to: Re-entry Detection / Sibling-Context Ingestion, Derived Messaging, and Runtime Re-read / Taste-Free Content-First Discipline / Wireframe-Artefact Format."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Preserves the archetype's four-independently-spot-checkable-elements discipline while carrying this route's real load-bearing concerns; follows the fr-4-1 precedent of re-deriving the contract, which the session-skill template explicitly sanctions as the expected resolution rather than a deviation."
+      - description: "Compose-two-template-schemas-into-one-file decision for Element 4: the priority-guide content section leads and one-or-more page-scaffold variant sections follow under it in a single {page}.md, keeping both templates' YAML blocks and key names intact."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Spec Data Models frames the per-page file as \"Priority-Guide content + layout notes\" — one file — but the two fr-1-3 templates (priority-guide.md, page-scaffold.md) are standalone, so a composition rule was needed and the task prompt directed the generator to resolve it. Chosen to invent no new keys and drop neither sitemap-ref nor built-from."
+      - description: "Self-commit vs defer resolved to defer: the route does not self-commit its {page}.md artefact, recorded in Boundaries (\"Does not commit its own artefact\") and Phase 4 (\"Do not commit the file — leave the commit to the user\")."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Follows the fr-4-1 sitemap precedent for consistency; the frontend spec is silent on route self-commit, and deferring keeps agent-git-discipline simple and matches the human-in-the-loop framing."
+
+  # ---- Phase 6: design route ----
+  - id: fr-6-1
+    title: "Author .frameworks/frontend/routes/design/SKILL.md — variant fan-out, agent-browser visual gate, pin to library; owns the pin schema"
+    phase: 6
+    default_model: opus
+    folder: tasks/fr-6-1/
+    status: passed
+    complexity: 4hr
+    dependencies: [fr-2-2, fr-3-1, fr-5-1]
+    validations: [browser]
+    advisory_template: generator/session-skill.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: [architecture/frontend-framework-flow.md]
+    lessons: [conversational-skill-validation-discipline, spec-assumption-verification, cross-source-schema-parity]
+    deviations:
+      - description: "Core-loop phase decomposition resolved to Phase 1 Page load and re-entry check; Phase 2 Variant fan-out (closing at the human-selects-the-reference gate); Phase 3 Model-judged agent-browser visual gate; Phase 4 Pin to the library."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Mirrors the fr-4-1/fr-5-1 four-phase rhythm for house-style consistency, and makes the load-bearing human-selects-the-reference sequencing the Phase 2/3 boundary — the discipline that keeps taste in the loop rather than letting the machine recommendation drive the visual gate."
+      - description: "Four-element contract shape re-derived (the session-skill template's generic elements — re-entry / skip-log / coverage-map / artefact-format — do not map, since the design route has no question corpus or coverage lenses) to: Element 1 Re-entry Detection; Element 2 Wireframe + Sibling-Context Ingestion and Runtime Re-read; Element 3 Variant Fan-out and Visual-Gate Discipline; Element 4 Pin-Artefact Format."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Preserves the four-independently-spot-checkable-elements discipline while carrying this route's real load-bearing concerns; follows the fr-4-1/fr-5-1 precedent the template explicitly sanctions for domain-specific re-derivation."
+      - description: "pin-id naming scheme resolved to {page}-{altitude}-{nn} (two-digit zero-padded ordinal per page-and-altitude, e.g. home-layout-01)."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Page-prefixed so a page's pins sort together in the library listing, altitude-tagged for at-a-glance reading, ordinal-suffixed so a fresh fan-out for an already-designed altitude does not collide. The authoritative re-entry match remains the meta.yaml page field, not the pin-id string."
+      - description: "Self-commit vs defer resolved to defer — the route does not self-commit its variants or pin; it leaves the commit to the human present in the main-thread session."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Follows the fr-4-1/fr-5-1 precedent; the frontend spec is silent on route self-commit, and deferring keeps agent-git-discipline simple."
+
+  # ---- Phase 7: library route ----
+  - id: fr-7-1
+    title: "Author .frameworks/frontend/routes/library/SKILL.md — suggestion-driven browse/reuse of pins (brownfield path)"
+    phase: 7
+    default_model: sonnet
+    folder: tasks/fr-7-1/
+    status: passed
+    complexity: 2hr
+    dependencies: [fr-6-1]
+    validations: []
+    advisory_template: generator/skill-implementation.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: [architecture/frontend-framework-flow.md]
+    lessons: [cross-source-schema-parity]
+    deviations:
+      - description: "Suggestion-surface shape re-derived from the brand orchestrator to a four-step pin-domain priority: (1) {page} supplied with a pin -> suggest reusing/refining it; (2) {page} supplied with no pin, others do -> suggest composing from the most-relevant cross-page pin, named explicitly as a manual starting reference; (3) {page} not supplied -> suggest the most-recently-modified pin library-wide; (4) zero pins -> empty-library soft message, no suggestion computed."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The task prompt named the brand orchestrator as the structural archetype but left the concrete suggestion-priority logic delegated latitude — the orchestrator's own priority walks a 24-framework registry with no pin-domain analogue. Mirrors the orchestrator's 'produces exactly one suggestion, never a menu' discipline while staying honest about what design's re-entry flow does and does not do automatically."
+      - description: "Element-contract shape re-derived to three elements (not the orchestrator's or design's own element counts), per the task prompt's explicit instruction not to copy the orchestrator's registry-walk-specific elements verbatim: Element 1 Pin-Library Ingestion and Runtime Re-read; Element 2 Suggestion / Reuse-Dispatch Discipline; Element 3 Pin-Schema Read Contract."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Preserves the archetype's independently-spot-checkable-elements discipline while carrying this route's real load-bearing concerns, and makes the pin-schema read contract one of the three as the task explicitly required."
+      - description: "Pin-grouping approach resolved to key on meta.yaml's page field, never the pin-id string, mirroring the design route's own Element 1 re-entry probe verbatim."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Confirmed by reading design's live Element 1 at authoring time ('the meta.yaml page value is the authoritative match'); the discipline is stated twice in library's own deliverable for defence-in-depth exactly as design states its own version."
+      - description: "Write-scope resolved to zero, matching the brand orchestrator's precedent rather than granting this route any write surface of its own."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The routes.md catalogue entry only bans writing a pin's own files, leaving open whether the route could write something else (e.g. a browse-history log); resolved that it writes nothing at all, because every invocation recomputes the state summary and suggestion fresh from the live library, and the dispatch to /frontend design is where any new artefact gets written, by a different route."
+
+  # ---- Phase reviews (auto-created) ----
+  - id: fr-1-review
+    title: "Phase 1 review — Skeleton & registration"
+    phase: 1
+    default_model: opus
+    folder: tasks/fr-1-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [fr-1-1, fr-1-2, fr-1-3]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [three-layered-portability-discipline]
+    deviations: []
+
+  - id: fr-2-review
+    title: "Phase 2 review — Playground infrastructure"
+    phase: 2
+    default_model: opus
+    folder: tasks/fr-2-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [fr-2-1, fr-2-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: fr-3-review
+    title: "Phase 3 review — init route"
+    phase: 3
+    default_model: opus
+    folder: tasks/fr-3-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [fr-3-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: [inline-embedded-infra-copy-drifts-without-a-seed-directory]
+    deviations: []
+
+  - id: fr-4-review
+    title: "Phase 4 review — sitemap route"
+    phase: 4
+    default_model: opus
+    folder: tasks/fr-4-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [fr-4-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: fr-5-review
+    title: "Phase 5 review — wireframe route"
+    phase: 5
+    default_model: opus
+    folder: tasks/fr-5-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [fr-5-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: fr-6-review
+    title: "Phase 6 review — design route"
+    phase: 6
+    default_model: opus
+    folder: tasks/fr-6-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [fr-6-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: fr-7-review
+    title: "Phase 7 review — library route"
+    phase: 7
+    default_model: opus
+    folder: tasks/fr-7-review/
+    status: passed
+    complexity: 1hr
+    dependencies: [fr-7-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  # ---- Phase 999: Review & closure (auto-created) ----
+  - id: fr-review-full
+    title: "Full-spec review"
+    phase: 999
+    default_model: opus
+    folder: tasks/fr-review-full/
+    status: passed
+    complexity: 2hr
+    dependencies: [fr-1-review, fr-2-review, fr-3-review, fr-4-review, fr-5-review, fr-6-review, fr-7-review]
+    validations: []
+    advisory_template: review/full-spec-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: [architecture/frontend-framework-flow.md]
+    lessons: []
+    deviations: []
+
+  - id: fr-final
+    title: "Spec completion — remove from active, add to completed"
+    phase: 999
+    default_model: sonnet
+    folder: tasks/fr-final/
+    status: passed
+    complexity: 15min
+    dependencies: [fr-review-full]
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []

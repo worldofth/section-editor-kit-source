@@ -1,0 +1,51 @@
+task_id: cef-5-3
+title: "Build visual distinction between handle-ref and inline child sections in children-field editor"
+phase: 5
+
+base_pipeline: templates/base/standard-pipeline.yaml
+
+generator_template:
+  source: templates/generator/react-component.md
+  approach: combining
+  combined_with: templates/generator/general.md
+  customisations:
+    - "Primary structure from react-component.md: React component editing, hook patterns, shadcn/Radix portal awareness, FIELD_COMPONENTS registry import conventions"
+    - "Predecessor Output + cross-cutting-file-touches subsections from general.md: task modifies ChildrenField.tsx and ComponentCard.tsx (or equivalent). Must read cef-5-2's actual output before changing anything — the EditorStateContext sectionLists threading from iteration 3 must not be broken"
+    - "Explicit scope fence: this is a RENDER/INTERACTION fix, not a STORAGE/TRANSFORMER fix. The storage shape was fixed in cef-4-1 (inline objects preserved through transformer). The issue is purely visual: inline and handle-ref render identically, so users cannot distinguish them"
+    - "Data loss recovery: restore site/web/app/themes/sage/resources/views/blocks/content-22.yaml to its pre-regression state via git checkout 9eee6f80 — must be part of this task's commit, not a separate operation"
+    - "Shape discrimination predicate should live in sectionsDataLayer.ts or sectionLists.ts as a pure function, not duplicated across component files"
+    - "Reference the H1 finding in phase-5-review.md (around line 87) as the canonical problem statement"
+
+evaluator_template:
+  source: templates/evaluator/prompt.md
+  approach: adapting
+  customisations:
+    - "Mechanical suite: type-check, lint, test, build (no php-test — no PHP changes; no lint-config-field-types — no YAML changes)"
+    - "Browser scenario is the critical check: visit content-22.yaml AFTER the generator's recovery commit, verify the pre-existing meta_tag inline section renders distinctly from a newly-added handle-ref child section in the same children field; test the delete flow on an inline section and verify it has a stronger confirmation affordance (e.g., showing nested field count, or a secondary confirm on the nested content)"
+    - "Round-trip verification: save content-22.yaml through the editor without structural changes, git diff should show no data loss"
+    - "Qualitative review: visual distinction is clear without reading the spec; no regression of cef-5-2's add-child-section flow; component file organisation follows the FIELD_COMPONENTS registry pattern; no barrel exports"
+    - "Regression guard: the iteration-3 fix in EditorStateContext (sectionLists threading) must still be intact"
+
+documentation_template:
+  source: templates/documentation/standard.md
+  approach: as-is
+
+context_files: []  # Phase 5 review + integration notes + current source files are read at runtime from canonical paths
+
+validations:
+  - type-check
+  - lint
+  - test
+  - build
+  - browser
+
+lessons_applied: []
+# Note: two lessons will be catalogued during cef-5-review's review-fix step
+# (mutation-context-wiring + no-dev-harness-testing, both approved during human-decision).
+# Until those lesson files exist, guidance is provided inline in this task's prompts:
+# - Generator prompt's "What you do NOT do" section forbids breaking EditorStateContext's
+#   sectionLists threading (mutation-context-wiring pattern).
+# - Generator prompt's step 4 and validation section explicitly require WordPress-app
+#   browser testing, never the dev harness (no-dev-harness-testing pattern).
+
+diagrams: []

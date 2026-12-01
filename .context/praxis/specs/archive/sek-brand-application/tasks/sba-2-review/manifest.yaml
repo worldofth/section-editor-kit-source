@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Three-section spine and pre-spine headers preserved verbatim; phase-specific content layered as a '## Phase 2-Specific Analyses' appendix after Section 3 (four appendices: Zero-Grep Closure Re-Verification with inventory-independent distinct-token enumeration re-run; Ledger Closure Audit; Atomic-Group Verification covering the handshake file line-by-line, the three-layer env alignment probe, and PHP-JS pair spot-checks; Assumption Log Closure for A1/A5)"
+    - "Human-decision Decision 1 gains an acceptance-criteria sub-gate (zero-grep, fresh installs under new names, CLI answers to sek) that must be confirmed before APPROVE"
+    - "Review-fix near-verbatim with the human-decision-handoff-first scoping directive (the orchestrator passes the human-decision handoff at dispatch; the review-fix honours its recorded scope rather than re-asking)"
+    - "review-fix step is conditional in practice: the orchestrator skips it on APPROVE or BLOCK"

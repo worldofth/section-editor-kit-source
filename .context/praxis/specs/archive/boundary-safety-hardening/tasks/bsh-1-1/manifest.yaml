@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/coordinated-fix.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Evaluator adapted to PHP-only: stripped TypeScript checks (type-check/lint/test/build), kept php-test (make test); marks the stripped checks not-applicable. Browser phase removed (browser not in validations)."
+    - "Evaluator carries the Docker preflight (make up free+premium + isAccessible) and the PHPUnit --testdox/--list-tests named-test-discovery discipline, plus premium-suite-default-test enforcement (make test must run both suites; the H1/H2/H5/XOR regression tests land in the premium suite)."
+    - "Documentation uses the deviation variant: the plan pre-flags the XOR-at-args expression (per-arg vs route-level validate_callback) as the one likely in-scope deviation, and the coordinated-fix shape licenses third-level fixes."
+    - "All {working-directory} placeholders substituted with the literal /data/projects/wp-component-editor/ in the evaluator prompt."
+    - "Generator prompt is self-contained with an annotated runtime-read list (RestController.php target + ground-truth research + RestControllerTest.php + Migrations/RestEndpointsTest.php); context array left empty per the self-contained-prompt pattern rather than placing duplicate static context files."

@@ -1,0 +1,23 @@
+entries:
+  - step: generator
+    file: generator-result-1.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-04-19T16:45:00Z
+  - step: evaluator
+    file: evaluator-result-1.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-04-19T16:52:00Z
+    verdict: pass
+  - step: ad-hoc
+    file: ad-hoc-inline-structural-sections.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-04-19T17:15:00Z
+    note: "Supersedes generator iteration 1's narrow repeater.yaml fix with a broader architectural cleanup (delete child-section.yaml + tab.yaml, inline their schemas, remove pickerFieldTypes + hiddenFromPicker). All validation gates green; browser-test deferred to documentation continuation."
+  - step: documentation
+    file: documentation-result-1.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-04-19T20:15:00Z

@@ -1,0 +1,173 @@
+task_id: ifm-review-full
+created: 2026-05-19T00:00:00Z
+
+base_pipeline_template: templates/base/review-pipeline.yaml
+
+steps:
+  review: templates/review/full-spec-review.md
+  human-decision: templates/review/human-decision.md
+  review-fix: templates/review/review-fix.md
+  documentation: templates/documentation/review.md
+
+template_approach: adapting
+
+customisations:
+  - section: review
+    notes: |
+      Adapted templates/review/full-spec-review.md with an "Inactive-Fields-and-Migrations-Specific
+      Analyses" appendix after Section 3 (peer to the three-section spine, not nested). Eight
+      phase-specific dimensions (D1–D8) cover concerns surfaced across the spec's lifetime that
+      generic full-spec review methodology does not enforce by default:
+
+      D1 — Acceptance Criteria coverage table (all 12 spec.md ACs cross-referenced against shipped
+        state with concrete evidence per criterion + Met/Partially Met/Unmet/Out-of-Scope verdict).
+
+      D2 — Assumption Validation Log final-status sweep (A1–A7 from spec.md lines 56–66 + any
+        A-supplements; every row must be in a final state at closure; flag any Pending/Invalidated
+        rows still open).
+
+      D3 — Recursive-descent contract verification (the section-callsites-must-mirror-
+        reconciliations-recursive-descent lesson is the spec's load-bearing architectural anchor;
+        verify both TS callsite in src/main.tsx:177 and PHP callsite in RestController.php:1352
+        mirror reconcileFields' descent contract; verify the wp-component-editor-pro
+        SectionDescent helper is the canonical PHP entry; verify zero hardcoded path enumeration
+        remains).
+
+      D4 — Cross-source TS/PHP parity verification (parity-cases.json fixture-driven test results;
+        15+ cases; byte-identical output between Vitest runner.test.ts and PHPUnit
+        RunnerTest::test_fixture_case_parity).
+
+      D5 — Phase 7.5 sub-phase cascade audit (Phase 7.5 was carved out from Phase 7 review's
+        manual-test findings MT-1..MT-5; verify the cascade was captured faithfully in
+        tasks/index.yaml meta.phases AND in spec.md if the spec was amended; verify the
+        deviation-budget impact is recorded; verify all five MT findings landed and are closed).
+
+      D6 — Deviation budget reconciliation (24 budget-counted deviations across 8 tasks; expected
+        rate 3-per-10; 32 total tasks → expected ~9.6; actual 24 → 2.5× expected; characterise
+        whether the cluster represents healthy discovery-first exploration or systematic
+        under-scoping at task-creation time; the discovery-first-scope-expansion lesson frames
+        the former, but a 2.5× rate is the upper bound the project-memory tolerates).
+
+      D7 — Free/premium boundary verification (FR-attestation: AC-12 requires
+        `npm run build:free` symbol audit to confirm no mass-migration code leaks into the free
+        bundle; verify the build:free bundle is clean of WCEPro\Migrations namespace and React
+        premium-island symbols; verify the free PHP plugin has zero `use WCEPro\` imports;
+        verify the premium plugin's `use WCE\` imports are the only cross-plugin direction).
+
+      D8 — Live regression fixture verification (per the live-user-reproductions-belong-to-
+        agent-browser-not-playwright lesson Phase 7.5 codified, named posts 222 and 224 on the
+        premium docker site were the original surface for MT-4; if reachable at review time,
+        agent-browser must confirm the symptom is fixed; if docker unreachable, defer to
+        ifm-7.5-e2e-1 Playwright spec outcome).
+
+      Each appendix dimension's findings route into Section 1/2/3 by severity — the appendix is
+      analysis space, the spine is routing destination.
+
+      The three-section spine (Section 1 Code Findings / Section 2 Lesson Recommendations /
+      Section 3 Template Catalogue Recommendations) is preserved verbatim per the template's
+      non-negotiable contract. Within Section 1, the seven base-template holistic subsections
+      (End-to-End Data Flow / Cross-Phase Consistency / Completeness / Component Boundary /
+      Previous Review Integration / Spec Fidelity / Process Observations) appear after the
+      severity buckets.
+
+      Dual-write discipline: the review report writes to BOTH
+      `.context/praxis/specs/inactive-fields-and-migrations/reviews/full-spec-review.md` (canonical)
+      AND `tasks/ifm-review-full/handoffs/review-result-1.md` (per-task handoff). Codified by
+      e2e-7.6-review and applied since.
+
+  - section: human-decision
+    notes: |
+      Adapted templates/review/human-decision.md near-verbatim. The three-gate structure
+      (Decision 1 Code Findings; Decision 2 Lessons; Decision 3 Template Catalogue) is preserved
+      exactly. Closure-phase-specific surfacing is added: each gate's intro lists the appendix
+      verdicts (D1–D8) that contextualise the decision. Decision options (APPROVE /
+      REQUEST_CHANGES / BLOCK for D1; Approve / Modify / Skip for D2 and D3) are unchanged.
+
+      For D2 surfacing, the orchestrator anticipates the review subagent is likely to recommend
+      "No new lessons — Phase 7.5 review e2e-8-1-equivalent lesson-capture has already saturated
+      the corpus for this spec" plus possible weight promotions for cross-source-schema-parity,
+      section-callsites-must-mirror-reconciliations-recursive-descent (already at weight 5; sustain),
+      and live-user-reproductions-belong-to-agent-browser-not-playwright (consider 3 → 4 promotion
+      after two consecutive applications across spec lifecycles).
+
+      For D3 surfacing, the orchestrator anticipates the review subagent is likely to recommend
+      the cross-source-schema-parity-by-fixture template (codify from ifm-5-1/5-2 + ifm-6-1
+      pattern); the wp-cross-plugin-hook-contract sub-pattern for constructor-injection (cited
+      by ifm-6-1 review); and possibly an evaluator-prompt extension naming canonical Playwright
+      project names against playwright.config.ts (cited by ifm-7.5-e2e-1 review).
+
+  - section: review-fix
+    notes: |
+      Adapted templates/review/review-fix.md lightly. The template is already generic; closure-
+      phase-specific notes are added for two patterns the closure phase may surface:
+
+      (a) Spec amendment authoring — if D1's verdict surfaces spec.md drift (e.g., FR-15 the
+          recursive-descent contract added at Phase 7.5 not yet documented in spec.md; A5
+          status drift between documentation step and review-fix), the review-fix step authors
+          the amendment with exact line targets quoted from the review report.
+
+      (b) Follow-up.md authoring — if the review surfaces work the spec did not ship but the
+          successor spec should pick up (e.g., docker-exec-container-name-hardcoding cleanup
+          carry-forward; manually-edit UX usage signal collection), the review-fix step writes
+          .context/praxis/specs/inactive-fields-and-migrations/follow-up.md capturing each
+          deferred item with title, source (spec line / phase review / session number),
+          priority, and rough scope. The stub is a placeholder for a future create-spec
+          invocation, not a full plan.
+
+      Semantic drift between the template (which assumes review-fix scopes itself) and the
+      actual pipeline (where human-decision handles scoping separately) is explicitly noted; the
+      review-fix subagent must honour the human-decision handoff over the template's "ask again"
+      prose. The orchestrator should ALSO pass the human-decision handoff to review-fix at
+      dispatch time as additional dynamic context.
+
+      The review-fix step is conditional — skipped on APPROVE, run on REQUEST_CHANGES.
+
+  - section: documentation
+    notes: |
+      Adapted templates/documentation/review.md (the review-pipeline-specific variant) for
+      closure-phase bookkeeping. The task_status_intent routing (APPROVE → passed;
+      REQUEST_CHANGES after review-fix → passed; REQUEST_CHANGES unresolved → failed; BLOCK →
+      failed) is captured per the template.
+
+      Closure-phase-specific captures:
+      - Appendix verdicts D1–D8 in the progress session
+      - Deviation budget reconciliation outcome (D6)
+      - Assumption Validation Log final-status table (D2 outcome) — record each A1–A7 row's
+        final closure state
+      - Phase 7.5 cascade audit outcome (D5)
+      - Live regression fixture verification outcome (D8) if performed
+      - current_phase stays at 999 (already there from ifm-7.5-review's documentation step);
+        next_task advances from ifm-review-full to ifm-final on PASS, stays at ifm-review-full
+        on FAIL
+
+      Step 3a Assumption Validation Log audit is the documentation step's primary closure
+      bookkeeping responsibility (alongside status writes). The audit walks every A1–A7 row as
+      an explicit checklist; any row remaining in non-final state at closure is a Critical
+      post-fix gap and forces failed status.
+
+      Diagram evaluation: the spec's diagrams (architecture/reconciliation-flow,
+      architecture/crud-operations, architecture/overall-architecture) may need updates for the
+      mass-migration write path, the inactive-fields panel mount points, or the recursive-
+      descent walker shape. Documentation step runs the conditional diagram evaluation per the
+      template's Step 5.
+
+context_files: []
+
+predecessor_tasks:
+  - ifm-1-review
+  - ifm-2-review
+  - ifm-3-review
+  - ifm-4-review
+  - ifm-5-review
+  - ifm-6-review
+  - ifm-7-review
+  - ifm-7.5-review
+
+scope_boundaries:
+  - "MUST produce the full-spec review report at reviews/full-spec-review.md AND the per-task handoff at tasks/ifm-review-full/handoffs/review-result-1.md (dual-write discipline)"
+  - "MUST preserve the three-section spine (Section 1 / Section 2 / Section 3) verbatim; do not collapse to a flat severity report"
+  - "MUST walk all eight phase reviews + every changed file via git diff range; do not skip on the basis of phase reviews having covered them"
+  - "MUST produce a substantive verdict on each appendix dimension D1–D8, not defer"
+  - "MUST NOT modify spec.md, project-plan.md, or any task index file from the review step; proposed amendments go into the report and are applied by review-fix on human approval"
+  - "MUST NOT write follow-up.md from the review step; proposed content goes into the report appendix and is written by review-fix on human approval"
+  - "MUST NOT autonomously invoke create-spec for a successor spec; if a successor is warranted, flag to the human in the Recommendation"

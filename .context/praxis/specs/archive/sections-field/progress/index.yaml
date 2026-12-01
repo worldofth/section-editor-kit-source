@@ -1,0 +1,348 @@
+spec: sections-field
+total_sessions: 43
+last_session: 43
+
+sessions:
+  - number: 1
+    timestamp: 2026-03-12T12:00:00Z
+    task_id: sf-1-1
+    task_title: Add sections field type to the type system
+    status: passed
+    type: deviation
+    file: session-001.md
+
+  - number: 2
+    timestamp: 2026-03-12T12:00:00Z
+    task_id: sf-1-2
+    task_title: Config loading validation — reject sections inside children
+    status: passed
+    type: implementation
+    file: session-002.md
+
+  - number: 3
+    timestamp: 2026-03-12T12:00:00Z
+    task_id: sf-1-3
+    task_title: Update config lookup functions for fields-based root
+    status: passed
+    type: implementation
+    file: session-003.md
+
+  - number: 4
+    timestamp: 2026-03-12T18:00:00Z
+    task_id: sf-2-1
+    task_title: Create top-level reconcileValues function
+    status: passed
+    type: standard
+    file: session-004.md
+
+  - number: 5
+    timestamp: 2026-03-12T20:00:00Z
+    task_id: sf-2-2
+    task_title: Update path navigation for new root shape
+    status: passed
+    type: standard
+    file: session-005.md
+
+  - number: 6
+    timestamp: 2026-03-12T22:00:00Z
+    task_id: sf-2-3
+    task_title: Update CRUD function signatures for values record root
+    status: passed
+    type: deviation
+    file: session-006.md
+
+  - number: 7
+    timestamp: 2026-03-12T23:30:00Z
+    task_id: sf-2-4
+    task_title: Migrate sectionsDataLayer tests to new root shape
+    status: passed
+    type: standard
+    file: session-007.md
+
+  - number: 8
+    timestamp: 2026-03-12T23:59:00Z
+    task_id: sf-3-1
+    task_title: EditorStateContext root state change to values record
+    status: passed
+    type: standard
+    file: session-008.md
+
+  - number: 9
+    timestamp: 2026-03-12T14:22:00Z
+    task_id: sf-3-2
+    task_title: HistoryContext adaptations for new patch structure
+    status: passed
+    type: deviation
+    file: session-009.md
+
+  - number: 10
+    timestamp: 2026-03-12T14:22:00Z
+    task_id: sf-3-3
+    task_title: HiddenInput and DevApp state sync updates
+    status: passed
+    type: standard
+    file: session-010.md
+
+  - number: 11
+    timestamp: 2026-03-12T15:30:00Z
+    task_id: sf-4-1
+    task_title: Create SectionsField component
+    status: passed
+    type: standard
+    file: session-011.md
+
+  - number: 12
+    timestamp: 2026-03-12T16:00:00Z
+    task_id: sf-4-2
+    task_title: Register SectionsField in the field component system
+    status: passed
+    type: deviation
+    file: session-012.md
+
+  - number: 13
+    timestamp: 2026-03-12T17:00:00Z
+    task_id: sf-5-1
+    task_title: Replace RootComponentList with top-level field rendering
+    status: passed
+    type: standard
+    file: session-013.md
+
+  - number: 14
+    timestamp: 2026-03-12T18:00:00Z
+    task_id: sf-5-2
+    task_title: Update App provider props and entry points
+    status: passed
+    type: standard
+    file: session-014.md
+
+  - number: 15
+    timestamp: 2026-03-12T19:15:00Z
+    task_id: sf-5-3
+    task_title: Remove sections from PageTypeConfig and make fields required
+    status: passed
+    type: deviation
+    file: session-015.md
+
+  - number: 16
+    timestamp: 2026-03-12T19:15:00Z
+    task_id: sf-5-4
+    task_title: Remove legacy single-Section detection from sectionsDataLayer
+    status: passed
+    type: deviation
+    file: session-016.md
+
+  - number: 17
+    timestamp: 2026-03-12T20:30:00Z
+    task_id: sf-6-1
+    task_title: Update validation for new root shape
+    status: passed
+    type: standard
+    file: session-017.md
+
+  - number: 18
+    timestamp: 2026-03-12T21:15:00Z
+    task_id: sf-6-2
+    task_title: Update useFieldVisibility for top-level showWhen
+    status: passed
+    type: standard
+    file: session-018.md
+
+  - number: 19
+    timestamp: 2026-03-12T22:00:00Z
+    task_id: sf-7-1
+    task_title: Add __FEATURE_LIVE_PREVIEW__ feature flag
+    status: passed
+    type: deviation
+    file: session-019.md
+
+  - number: 20
+    timestamp: 2026-03-12T23:30:00Z
+    task_id: sf-7-2
+    task_title: Update preview dirty tracking for multiple sections fields
+    status: passed
+    type: deviation
+    file: session-020.md
+
+  - number: 21
+    timestamp: 2026-03-12T23:59:00Z
+    task_id: sf-7-3
+    task_title: Implement triggersPreviewRefresh handling
+    status: passed
+    type: standard
+    file: session-021.md
+
+  - number: 22
+    timestamp: 2026-03-13T10:00:00Z
+    task_id: sf-8-1
+    task_title: Update ConfigLoader for new YAML structure
+    status: passed
+    type: standard
+    file: session-022.md
+
+  - number: 23
+    timestamp: 2026-03-13T11:00:00Z
+    task_id: sf-8-2
+    task_title: Update PostMeta and MetaBox for new data format
+    status: passed
+    type: deviation
+    file: session-023.md
+
+  - number: 24
+    timestamp: 2026-03-13T12:00:00Z
+    task_id: sf-8-3
+    task_title: Update SectionRenderer and PreviewController for new data structure
+    status: passed
+    type: deviation
+    file: session-024.md
+
+  - number: 25
+    timestamp: 2026-03-13T10:10:00Z
+    task_id: sf-9-1
+    task_title: Update dev harness YAML configs, loadConfigs, and sample data
+    status: passed
+    type: standard
+    file: session-025.md
+
+  - number: 26
+    timestamp: 2026-03-13T10:10:00Z
+    task_id: sf-9-2
+    task_title: Update WordPress theme YAML configs
+    status: passed
+    type: deviation
+    file: session-026.md
+
+  - number: 27
+    timestamp: 2026-03-13T10:10:00Z
+    task_id: sf-9-4
+    task_title: Migrate remaining test files to new root shape
+    status: passed
+    type: deviation
+    file: session-027.md
+
+  - number: 28
+    timestamp: 2026-03-13T13:30:00Z
+    task_id: sf-9-3
+    task_title: Regenerate JSON schemas and validate all configs
+    status: passed
+    type: standard
+    file: session-028.md
+
+  - number: 29
+    timestamp: 2026-03-13T14:00:00Z
+    task_id: sf-9-5
+    task_title: Browser testing — full editing flow
+    status: passed
+    type: standard
+    file: session-029.md
+
+  - number: 30
+    timestamp: 2026-03-13T15:00:00Z
+    task_id: sf-10-1
+    task_title: Fix extractSectionConfigs to recurse into tabs fields
+    status: passed
+    type: standard
+    file: session-030.md
+
+  - number: 31
+    timestamp: 2026-03-13T15:00:00Z
+    task_id: sf-10-2
+    task_title: Fix findSectionConfigByPath and addSectionRecipe for root-level tabs
+    status: passed
+    type: deviation
+    file: session-031.md
+
+  - number: 32
+    timestamp: 2026-03-13T16:00:00Z
+    task_id: sf-10-3
+    task_title: WordPress browser testing — sections CRUD inside tabs
+    status: passed
+    type: standard
+    file: session-032.md
+
+  - number: 33
+    timestamp: 2026-03-13T17:00:00Z
+    task_id: sf-10-4
+    task_title: WordPress browser testing — bg_color live preview full reload
+    status: passed
+    type: standard
+    file: session-033.md
+
+  - number: 34
+    timestamp: 2026-03-13T18:00:00Z
+    task_id: sf-11-1
+    task_title: Replace SectionRenderer extraction methods with getData()
+    status: passed
+    type: deviation
+    file: session-034.md
+
+  - number: 35
+    timestamp: 2026-03-13T19:00:00Z
+    task_id: sf-11-2
+    task_title: Update Blade templates for manual data navigation
+    status: passed
+    type: standard
+    file: session-035.md
+
+  - number: 36
+    timestamp: 2026-03-13T20:00:00Z
+    task_id: sf-11-3
+    task_title: Audit and remove backward compatibility code from spec
+    status: passed
+    type: standard
+    file: session-036.md
+
+  - number: 37
+    timestamp: 2026-03-13T21:00:00Z
+    task_id: sf-11-4
+    task_title: Browser test — front-end rendering and live preview with tabs
+    status: passed
+    type: standard
+    file: session-037.md
+
+  - number: 38
+    timestamp: 2026-03-13T22:00:00Z
+    task_id: sf-12-1
+    task_title: Fix affectedPaths to identify sections field handle within nested paths
+    status: passed
+    type: standard
+    file: session-038.md
+
+  - number: 39
+    timestamp: 2026-03-13T22:00:00Z
+    task_id: sf-12-4
+    task_title: Fix PreviewPanel full-page reload to send values record
+    status: passed
+    type: standard
+    file: session-039.md
+
+  - number: 40
+    timestamp: 2026-03-13T22:30:00Z
+    task_id: sf-12-2
+    task_title: Fix usePreview section discovery to recurse into compound values
+    status: passed
+    type: standard
+    file: session-040.md
+
+  - number: 41
+    timestamp: 2026-03-13T22:30:00Z
+    task_id: sf-12-3
+    task_title: Fix refreshFieldHandles to find nested triggersPreviewRefresh fields
+    status: passed
+    type: deviation
+    file: session-041.md
+
+  - number: 42
+    timestamp: 2026-03-13T23:00:00Z
+    task_id: sf-12-5
+    task_title: Fix loading pulse that never stops after preview update
+    status: passed
+    type: standard
+    file: session-042.md
+
+  - number: 43
+    timestamp: 2026-03-13T23:30:00Z
+    task_id: sf-12-6
+    task_title: Browser test — live preview with tabs (fragments + full reload)
+    status: passed
+    type: deviation
+    file: session-043.md

@@ -1,0 +1,62 @@
+total_questions: 7
+weight_scale: "1-5 (1=emerging, 2=repeated, 3=established, 4=core, 5=fundamental)"
+
+framework_id: empathy-map
+framework_category: audience
+coverage_lenses:
+  - think-feel
+  - see
+  - hear
+  - say-and-do
+  - pains
+  - gains
+
+questions:
+  - id: what-is-the-customer-really-thinking-that-they-rarely-say
+    weight: 3
+    lens: think-feel
+    status: active
+    summary: "Probes the internal, often unspoken thoughts and feelings the customer holds — the layer beneath observable behaviour"
+    file: what-is-the-customer-really-thinking-that-they-rarely-say.md
+
+  - id: what-does-the-customer-see-in-their-daily-environment
+    weight: 3
+    lens: see
+    status: active
+    summary: "Surfaces what the customer observes around them — the market, peers, alternatives, and environment that shape their worldview"
+    file: what-does-the-customer-see-in-their-daily-environment.md
+
+  - id: who-does-the-customer-listen-to-and-what-do-they-hear
+    weight: 3
+    lens: hear
+    status: active
+    summary: "Identifies the voices and messages that reach the customer — colleagues, media, experts, peers — and what those voices are saying"
+    file: who-does-the-customer-listen-to-and-what-do-they-hear.md
+
+  - id: what-does-the-customer-say-in-public-and-what-do-they-actually-do
+    weight: 3
+    lens: say-and-do
+    status: active
+    summary: "Surfaces the customer's observable behaviour and public statements — and the gap between them and the think-feel layer"
+    file: what-does-the-customer-say-in-public-and-what-do-they-actually-do.md
+
+  - id: what-frustrates-or-blocks-the-customer
+    weight: 3
+    lens: pains
+    status: active
+    summary: "Identifies the obstacles, fears, and frustrations the customer experiences — the pains quadrant of the empathy-map canvas"
+    file: what-frustrates-or-blocks-the-customer.md
+
+  - id: what-does-the-customer-hope-for-or-want-to-achieve
+    weight: 3
+    lens: gains
+    status: active
+    summary: "Surfaces the benefits, aspirations, and measures of success the customer is oriented toward — the gains quadrant"
+    file: what-does-the-customer-hope-for-or-want-to-achieve.md
+
+  - id: where-do-the-six-quadrants-pull-in-different-directions
+    weight: 4
+    lens: think-feel
+    status: active
+    summary: "Integrative question — surfaces the tensions between quadrants (e.g., thinks one thing, says another) that are often the richest discovery signal"
+    file: where-do-the-six-quadrants-pull-in-different-directions.md

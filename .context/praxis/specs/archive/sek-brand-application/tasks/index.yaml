@@ -1,0 +1,645 @@
+spec: sek-brand-application
+created: 2026-07-09T00:00:00Z
+current_phase: 999
+next_task: null
+
+meta:
+  total_tasks: 28
+  phases:
+    - phase: 1
+      title: Rename ledger
+    - phase: 2
+      title: Rename execution
+    - phase: 3
+      title: Strings extraction
+    - phase: 4
+      title: Token pipeline
+    - phase: 5
+      title: Core editor retheme
+    - phase: 6
+      title: Admin islands and PHP admin
+    - phase: 7
+      title: Voice pass
+    - phase: 8
+      title: Brand verification and write-back
+    - phase: 999
+      title: Spec closure
+  rules:
+    - Avoid deleting or editing tests without understanding their purpose
+    - Do not mark passes without actually running validation
+    - Update status immediately after completing task
+    - When reality pushes back, explore before correcting
+    - Tasks can be restructured if learning reveals better approach
+  deviation_tracking:
+    expected_per_10_tasks: 3
+    current_count: 6
+    tasks_with_deviations: [sba-2-1, sba-2-2, sba-2-3, sba-7-1, sba-7-2]
+
+tasks:
+  - id: sba-1-1
+    title: "Author the rename ledger (target-name mapping table, live-grep verified)"
+    phase: 1
+    folder: tasks/sba-1-1/
+    status: passed
+    default_model: sonnet
+    complexity: 2hr
+    dependencies: []
+    validations: []
+    advisory_template: generator/audit.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [spec-assumption-verification]
+    deviations: []
+
+  - id: sba-2-1
+    title: "Runtime identity rename: plugins, sek-core package, namespaces, constants, handshake, hooks, meta keys, REST, tables, nonces, .sek.yml, mount class, JS globals, schema rename, Vitest updates"
+    phase: 2
+    folder: tasks/sba-2-1/
+    status: passed
+    default_model: sonnet
+    complexity: 8hr
+    dependencies: [sba-1-1]
+    validations: [type-check, lint, test, build:free, build:premium, php-test, lint-config, lint-config-field-types]
+    advisory_template: generator/refactor.md
+    requires_human_review: true
+    failure_count: 2
+    last_failure_reason: ""
+    diagrams:
+      - architecture/overall-architecture.md
+      - architecture/crud-operations.md
+      - architecture/reconciliation-flow.md
+      - architecture/recursive-nesting.md
+      - architecture/wordpress-integration-bridge.md
+      - architecture/field-type-addition-surface.md
+      - architecture/field-type-coverage.md
+      - preview/initial-load-sequence.md
+      - preview/live-update-cycle.md
+    lessons: [refactors-replace, wp-cross-plugin-hook-contract, cross-source-schema-parity, schema-generation-invariant, test-failures-never-out-of-scope]
+    deviations:
+      - type: implementation_approach
+        pre_approved: true
+        budget_counted: false
+        description: "Makefile plugin-directory path split (pre-approved at task-creation): fixed only the plugin-directory path segments inside test/test-setup/test-install targets (wp-component-editor → section-editor-kit and the pro tests reference); CONTAINER_PREFIX, WP_TESTS_LOAD_WPCE_PRO, and every other Makefile row remain untouched for sba-2-2."
+
+  - id: sba-2-2
+    title: "Infrastructure rename: docker containers + dev domains (sek.dev.tom-hopkins.com), Makefile, worktree scripts, env vars across all three layers, Playwright config/fixtures/specs, mu-plugins, CLI identity, commands.json; fresh WordPress installs on both sites"
+    phase: 2
+    folder: tasks/sba-2-2/
+    status: passed
+    default_model: sonnet
+    complexity: 8hr
+    dependencies: [sba-2-1]
+    validations: [type-check, lint, test, php-test, browser]
+    advisory_template: generator/refactor.md
+    requires_human_review: true
+    failure_count: 2
+    last_failure_reason: ""
+    diagrams:
+      - architecture/recursive-nesting.md
+    lessons: [refactors-replace, docker-runner-env-var-propagation-is-three-layers, host-vs-container-path-discipline, docker-exec-container-name-hardcoding-coupling, test-failures-never-out-of-scope, out-of-scope-validation, handoff-runtime-read]
+    deviations:
+      - description: "TLS-ignore application in playwright.config.ts (human-authorized, not unilateral scope decision). Iteration 1–2 both failed at Playwright dispatch: Traefik ACME DNS-01 challenge fails for new sek.* subdomains (Cloudflare nameserver REFUSED for _acme-challenge TXT lookup), so Traefik serves self-signed TRAEFIK DEFAULT CERT, and Playwright's apiRequestContext rejects it. This is an outside-repo host-infra blocker requiring Cloudflare zone-scope fix. Iterations 1–2 correctly flagged it to human. Iteration 3's retry brief explicitly authorized applying ignoreHTTPSErrors: true to playwright.config.ts as a load-bearing in-repo fix pending external DNS/zone remediation. Generator verified the setting reaches the internal @wordpress/e2e-test-utils-playwright RequestUtils.setup() call via Playwright's instrumented singleton; no .setup.ts file edits required. Both spot-check projects passed end-to-end on iteration 3."
+        type: validation_failure
+        pre_approved: true
+        budget_counted: false
+        rationale: "The Traefik ACME DNS-01 failure is a genuine outside-repo blocker the prior iterations correctly identified. The iteration 3 fix is not a silent scope expansion — it is the human's explicit direction after the blocker was flagged, implementing the workflow that out-of-scope-validation prescribes (flag → human decision → implement). The config-level setting is the narrowest available fix (no library internals duplicated, single-line functional change)."
+      - description: "Retry-brief Step 2 not followed literally: no .setup.ts files edited despite instruction to find and pass ignoreHTTPSErrors: true to every request.newContext() site. Generator verified zero repo-owned creation sites exist — the only one is inside @wordpress/e2e-test-utils-playwright's RequestUtils.setup() in node_modules, which does not forward extra options. The config-level use.ignoreHTTPSErrors already reaches that internal call via the instrumented Playwright request singleton (verified via code read of playwright/lib/index.js's runBeforeCreateRequestContext hook and confirmed via isolated before-after dispatch). The retry-brief's Step 2 assumed library calls were unreachable; verification showed config-level setting propagates to them."
+        type: implementation_approach
+        pre_approved: false
+        budget_counted: false
+        rationale: "budget_counted: false despite pre_approved: false because this is a verified-correct interpretation of the retry brief, not a genuine scope deviation: the generator confirmed via source read (playwright/lib/index.js runBeforeCreateRequestContext) and an isolated before/after dispatch that the config-level use.ignoreHTTPSErrors already propagates to @wordpress/e2e-test-utils-playwright's internal request.newContext() call, so the literal .setup.ts edits the brief prescribed were unnecessary rather than skipped. The end state matches the brief's intent with no behavioural difference, so it does not consume the deviation budget (M1/L1 review-fix, sba-2-review)."
+
+  - id: sba-2-3
+    title: "Docs prose sweep (README, ARCHITECTURE, features-summary, docker README, e2e notes, console prefixes) and zero-grep closure with sweep table"
+    phase: 2
+    folder: tasks/sba-2-3/
+    status: passed
+    default_model: sonnet
+    complexity: 2hr
+    dependencies: [sba-2-2]
+    validations: [lint, test]
+    advisory_template: generator/refactor.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [cross-source-schema-parity, sweep-table-in-handoff, enumerate-then-reconcile-for-completeness-contracts, handoff-runtime-read]
+    deviations:
+      - type: implementation_approach
+        pre_approved: true
+        budget_counted: true
+        description: "Two new ledger rows discovered and executed during duty 2 zero-grep closure (row-less stragglers not covered by phase 2's original 121 ledger rows). (1) The `'WP Component Editor: '` PHP error-message-prefix convention across ConfigLoader.php, ConfigFileManager.php, AssetLoader.php, helpers.php (4+3+1 occurrences) plus 3 PHPUnit assertions — sba-2-1 evaluator Finding F2, explicitly flagged as an ungoverned ledger-authoring gap; live-grep verified and fixed, flipped done. (2) The `Plugin URI` header value (`https://github.com/tom-hopkins/wp-component-editor`) in both plugin main files — sba-2-2 evaluator qualitative-feedback finding, outside the existing plugin-header row's narrower scope; live-grep verified and fixed, flipped done. Both rows authorized by the task prompt's 'row-less straggler gets a new row' discipline, not scope deviation."
+
+  - id: sba-3-1
+    title: "React editor strings stores: src/strings/ editor-core + fields modules, validation-message layer refactor, byte-identical strings, tests in lockstep"
+    phase: 3
+    folder: tasks/sba-3-1/
+    status: passed
+    default_model: sonnet
+    complexity: 4hr
+    dependencies: [sba-2-3]
+    validations: [type-check, lint, test]
+    advisory_template: generator/refactor.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams:
+      - architecture/validation-flow.md
+    lessons: [refactors-replace]
+    deviations: []
+
+  - id: sba-3-2
+    title: "Admin-app strings stores: per-bundle modules for mass-migration, global-sections-list, section-usage-list, sections-list"
+    phase: 3
+    folder: tasks/sba-3-2/
+    status: passed
+    default_model: sonnet
+    complexity: 2hr
+    dependencies: [sba-3-1]
+    validations: [type-check, lint, test, build:premium]
+    advisory_template: generator/refactor.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [refactors-replace, cross-category-schema-parity-via-predecessor-read]
+    deviations:
+      - description: "Fourth admin island inclusion (src/admin/sections-list/ beyond the plan's three islands). The live tree contained a fourth island added post-plan-snapshot at pa-9.5; per the task prompt's 'Reality Correction' section, this fourth island is pre-approved in scope, not a deviation."
+        pre_approved: true
+        budget_counted: false
+
+  - id: sba-3-3
+    title: "PHP strings consolidation (both plugins, consistent text domains) and CLI strings module"
+    phase: 3
+    folder: tasks/sba-3-3/
+    status: passed
+    default_model: sonnet
+    complexity: 2hr
+    dependencies: [sba-3-1, sba-3-2]
+    validations: [lint, php-test]
+    advisory_template: generator/refactor.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [refactors-replace, cross-category-schema-parity-via-predecessor-read]
+    deviations:
+      - description: "\"Bootstrap's version-guard notice\" file-location correction: live-reading includes/Bootstrap.php revealed the version-compat notice lives in the root plugin file section-editor-kit-pro.php, not Bootstrap.php. Both notices (global.yaml guard from Bootstrap.php and version-compat guard from root file) extracted into pro Strings class — this is a scope-boundary clarification via live verification, not scope expansion, since the root file defines SEK_PRO_REQUIRES_SEK_VERSION that Bootstrap.php consumes."
+        pre_approved: true
+        budget_counted: false
+      - description: "Self-caught authoring slip in configFileDuplicatedSuccessfully(): initially mis-copied the .sek.yml created successfully text, caught and corrected before call-site wiring. No runtime surface at risk; fix landed before AdminPages.php edit."
+        pre_approved: true
+        budget_counted: false
+
+  - id: sba-4-1
+    title: "Token pipeline: generate:tokens script (CAM16 regeneration, AA-by-construction + hex contrast gate), tokens.json write-back with provenance, tokens.generated.css, freshness test; PAUSE for maker sign-off on the value diff"
+    phase: 4
+    folder: tasks/sba-4-1/
+    status: passed
+    default_model: sonnet
+    complexity: 4hr
+    dependencies: [sba-2-3]
+    validations: [type-check, lint, test]
+    advisory_template: generator/general.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [schema-generation-invariant]
+    deviations: []
+
+  - id: sba-5-1
+    title: "Theme foundation: @theme inline onto generated tokens, cream field, Google Fonts (Manrope/Roboto Mono), 15px editor body, radius-band cleanup, dark-mode strip, App.css deletion"
+    phase: 5
+    folder: tasks/sba-5-1/
+    status: passed
+    default_model: sonnet
+    complexity: 4hr
+    dependencies: [sba-3-1, sba-4-1]
+    validations: [type-check, lint, test, build:free, build:premium, php-test, browser]
+    advisory_template: generator/refactor.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [refactors-replace, portal-container-radix, bundle-rebuild-precondition-for-typescript-regressions, live-user-reproductions-belong-to-agent-browser-not-playwright]
+    deviations:
+      - description: "Cream field background fix: .sek-editor mount root never set background-color before (pre-existing gap), WP-admin white showed through. Added bg-background class to render cream (#F4F0E9) as required by the theme deliverable."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The .sek-editor rule never carried a background-color declaration prior to this task. The old @theme's --color-background was defined but never applied to the root, so the WP-admin .postbox { background: #fff } ancestor showed through as the visible field colour. This gap directly prevented the deliverable (cream field) from rendering correctly. Per test-failures-never-out-of-scope, fixing a pre-existing gap that breaks the named outcome is in-scope, not deferred. Verified in compiled CSS: .sek-editor { background-color: var(--sek-color-surface); ... }."
+
+  - id: sba-5-2
+    title: "Component-level remap: lavender focus/selection/ring, pill primary + one-primary audit, destructive discipline, hardcoded-colour cleanup (Inline badge, slider thumb, gallery, ColorField chrome), lavender info toasts"
+    phase: 5
+    folder: tasks/sba-5-2/
+    status: passed
+    default_model: sonnet
+    complexity: 4hr
+    dependencies: [sba-5-1]
+    validations: [type-check, lint, test, browser]
+    advisory_template: generator/react-component.md
+    requires_human_review: false
+    failure_count: 1
+    last_failure_reason:
+    diagrams: []
+    lessons: [portal-container-radix, bundle-rebuild-precondition-for-typescript-regressions]
+    deviations: []
+
+  - id: sba-5-3
+    title: "Motion ladder: sek ease vars, global default-transition-timing swap, tw-animate retunes (accordion to workhorse/250ms), PreviewPanel curve fix, reduced-motion 1ms floor with loop exemptions, arrival stagger; dnd-kit untouched"
+    phase: 5
+    folder: tasks/sba-5-3/
+    status: passed
+    default_model: sonnet
+    complexity: 2hr
+    dependencies: [sba-5-2]
+    validations: [type-check, lint, test, build:premium, browser]
+    advisory_template: generator/react-component.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [handoff-runtime-read, refactors-replace, test-failures-never-out-of-scope, bundle-rebuild-precondition-for-typescript-regressions, schema-generation-invariant]
+    deviations:
+      - description: "PreviewPanel: named `--animate-preview-progress` theme var instead of arbitrary-value fix (both compile cleanly); the reduced-motion loop-exemption block needs a stable `:not()` selector, so the named var decouples selector from animation definition for future edits."
+        type: implementation_approach
+        pre_approved: true
+        budget_counted: false
+        rationale: "The prompt explicitly said 'pick the mechanism that compiles, document which.' Both mechanisms compile; the named var is chosen because the downstream reduced-motion `:not()` guard needs a stable, hand-writable selector (arbitrary-value class compiles to an escaped selector fragile to hand-author in `:not()` and would silently break on future animation-string edits)."
+      - description: "Stagger guard: `useState` lazy initializer instead of ref-based pattern; the ref pattern (reading `ref.current` during render) violates the repo's `react-hooks/refs` lint rule (8 errors on first attempt). The `useState` lazy-init runs exactly once (React guarantee) and never triggers re-render (setter never called), satisfying the underlying guard requirement (first-render-only, id-keyed, no extra re-render); the id-keyed Map additionally solves correctness for 'reorder + new-item' case."
+        type: technical_constraint
+        pre_approved: true
+        budget_counted: false
+        rationale: "Falls under `test-failures-never-out-of-scope`: a lint conflict with repo-wide rule in force before this task started. The fix is in-scope (lint compliance within the touched file, not scope expansion)."
+      - description: "Reduced-motion loop exemption: `:not()` guard on existing utility-class selectors (`.animate-spin`, `.animate-pulse`, `.animate-preview-progress`) instead of a `.sek-motion-loop` marker class; all three loop surfaces are stable Tailwind primitives requiring zero consumer-file edits; `:not()` guard automatically exempts any future surface using the same primitives."
+        type: implementation_approach
+        pre_approved: true
+        budget_counted: false
+        rationale: "The prompt explicitly left this as a documented choice. Chose `:not()` guard using structural safety as tiebreaker: a marker class would require touching 7 call sites across 6 files with risk of future surfaces silently opting out; the `:not()` guard's failure mode is opposite and safer (automatic exemption for future same-primitive surfaces)."
+      - description: "Sweep-1 comment self-match (literal `ease-in-out` string in explanatory prose): first sweep surfaced 3 hits inside this task's own comments in `src/index.css` describing the eviction. Reworded comments to avoid the substring (e.g., 'symmetric-curve-default eviction'); re-ran sweep clean."
+        type: technical_constraint
+        pre_approved: true
+        budget_counted: false
+
+  - id: sba-5-4
+    title: "Field-edge treatment: cream begins inside the postbox (metabox arena), config-editor full-content field (hosted arena), non-default admin colour scheme check"
+    phase: 5
+    folder: tasks/sba-5-4/
+    status: passed
+    default_model: sonnet
+    complexity: 2hr
+    dependencies: [sba-5-1]
+    validations: [test, php-test, browser]
+    advisory_template: generator/react-component.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [bundle-rebuild-precondition-for-typescript-regressions, live-user-reproductions-belong-to-agent-browser-not-playwright]
+    deviations: []
+
+  - id: sba-6-1
+    title: "Admin-island tokenisation: .sek-admin scope wrapper for the four islands, hardcoded WP-palette hexes to tokens, mass-migration.css retheme"
+    phase: 6
+    folder: tasks/sba-6-1/
+    status: passed
+    default_model: sonnet
+    complexity: 4hr
+    dependencies: [sba-5-2]
+    validations: [type-check, lint, test, build:free, build:premium, browser]
+    advisory_template: generator/react-island-on-php.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [portal-container-radix, bundle-rebuild-precondition-for-typescript-regressions]
+    deviations:
+      - description: "Preflight CSS not extended to .sek-admin (judgement call): the hazard of stripping WP-native .button/.wp-list-table styling inside the same React subtree on mass-migration page was identified and documented as a reasoned non-extension decision."
+        pre_approved: true
+        budget_counted: false
+        rationale: "MassMigrationPage.tsx renders <button className=\"button button-primary\"> and <table className=\"wp-list-table\"> as literal DOM siblings/descendants inside the .sek-admin container. Extending preflight's reset to .sek-admin would strip this native chrome the moment it's scoped under the ancestor. .sek-editor has no interspersed WP-styled elements, so this hazard doesn't apply there. Verified live that WP button/table styling is intact on all four island pages post-change."
+      - description: "No blanket background baked into .sek-admin base block (judgement call): islands keep WP-admin's native white/grey page chrome by default. Component-level opt-in remains (e.g., MassMigrationPage badge bg-surface-1, UsageListPopup dialog bg-popover)."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The prompt named this as 'learned at the browser, not assumed' (assumption A4). Resolved by live verification: the badge's tan tone reads legibly against WP-admin off-white page background, the dialog's cream card reads correctly as a modal overlay. No blanket background needed."
+      - description: "TSX hex literals converted to Tailwind utility classNames rather than style={{ color: 'var(--sek-color-…)' }} (implementation approach choice): the prompt's own stated preference once the scope reaches these mount roots was applied."
+        pre_approved: true
+        budget_counted: false
+        rationale: "All four islands' React content is a descendant of a .sek-admin-classed ancestor, so the scope reaches them. Tailwind utilities were preferred over inline style vars. Non-colour inline styles (layout, sizing) were retained only where no utility-class equivalent existed at the same call site."
+      - description: "mass-migration.css kept as plain var()-referencing CSS rather than migrated into Tailwind utility classNames on the JSX side (static-stylesheet strategy): this is the prompt's own named alternative for this specific file."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The file is explicitly scoped to stay a static stylesheet with its own enqueue pipeline, not moved into index.css. Plain var() CSS references resolve because tokens.generated.css is :root-scoped and already loaded via the main-CSS fallback enqueue."
+      - description: "color-mix()//@supports progressive-enhancement pattern in mass-migration.css (technical necessity for native CSS outside Tailwind pipeline): required to byte-match sonner's shipped /15 and /40 opacity forms where Tailwind's compilation unavailable."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Not named explicitly in the prompt, but required to achieve the prompt's explicit instruction to 'match the live forms exactly (e.g. the border token and opacity suffixes)' — mirrors Tailwind's own compiled output for the identical utility (bg-destructive/15), verified byte-for-byte against main-pcXyH2l4.css."
+      - description: "No PHP file touched; classList.add() client-side was sufficient (PHP-edit exception not exercised): the class-attribute-only exception for AdminPages.php was available but not needed."
+        pre_approved: true
+        budget_counted: false
+        rationale: "ClassList.add() in the JS entries kept PHP fully read-only this task. If sba-6-2 wants the class present server-side (to avoid any FOUC or because PHP-rendered chrome needs the same scope), that task can pick up the PHP option; nothing here blocks it either way. Flagged for sba-6-2."
+
+  - id: sba-6-2
+    title: "PHP admin chrome: Bitter 500 page titles, Google Fonts enqueue gated to SEK screens (negative check on non-SEK pages), functional-register body touch"
+    phase: 6
+    folder: tasks/sba-6-2/
+    status: passed
+    default_model: sonnet
+    complexity: 2hr
+    dependencies: [sba-6-1]
+    validations: [php-test, browser]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations:
+      - description: "Hook-suffix live-verification for `config-editor_page_sek-config-content-types`: the Content Types list screen's hook-name prefix derives from the parent menu's `menu_title` (\"Config Editor\" → `config-editor`), not from the slug itself. Naive pattern-match would guess wrong (`sek-config_page_...` vs correct `config-editor_page_...`). Verified via throwaway PHPUnit assertion in AdminPagesTest.php copy, captured real hook-name from `get_plugin_page_hookname()` after `registerMenu()` ran, reverted assertion before submission."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The prompt's inventory instruction ('enumerate, then reconcile') combined with handoff-runtime-read's spirit (live files win) meant guessing from pattern-matching alone was not defensible — wrong hook-name would silently break the screen's chrome/fonts with no test failure to catch it. Live verification was necessary to ensure the deliverable landed correctly."
+      - description: "Distinct chrome-handle names per plugin (`sek-admin-chrome` / `sekpro-admin-chrome`) rather than a shared handle across both plugins' files."
+        pre_approved: true
+        budget_counted: false
+        rationale: "The prompt only pinned the `sek-fonts` handle as shared; chrome-handle naming was not specified. Chose distinct because the two plugins' admin-chrome screens never overlap (verified: free closure's chrome branches and premium hook-list are mutually exclusive screen IDs), so dedup benefit is zero while a shared handle across two different file URLs would be more confusing to maintain than two names."
+      - description: "Notice-accent substitution: the prompt's candidate ('notice accents off the stock blue where the notice is SEK-emitted') has no live target. SEK emits only `notice-success` and `notice-error` on these screens (confirmed via grep across both plugins' admin_notices call sites), never `notice-info`/blue. Substituted the closest applicable judgement: retint `notice-success`'s accent from WP's default green to brand green."
+        pre_approved: true
+        budget_counted: false
+        rationale: "Rather than fabricate a rule for a selector that never matches or silently do nothing about notices. Documented in the implementation details as a reasoned choice."
+      - description: "PHPUnit coverage for the post-edit-with-config chrome-absence case is code-read only, not test-exercised. The plugin bootstrap's `$configLoader`/`$configFileManager` are constructed at plugin-load time via `apply_filters('sek/theme_directory', ...)` evaluated before any test's `setUp()` filter could run; cannot redirect the instance retroactively inside a test."
+        pre_approved: true
+        budget_counted: false
+        rationale: "This is the prompt's own named escape hatch ('If the existing bootstrap genuinely cannot simulate a screen, document why and lean on the browser negative check'). The gap is covered instead by direct code read (the `if ($isConfigEditorScreen)` gate in section-editor-kit.php structurally excludes the post-edit branch from chrome enqueue) and by the evaluator's live post-edit browser checkpoint (passed)."
+      - description: "`wp_dequeue_style('sek-fonts')` etc. added to test `setUp()` in both new/touched test files to prevent cross-test enqueue-state pollution. The `WP_UnitTestCase` does not reset `$wp_styles`/`$wp_scripts` globals between tests; earlier tests enqueuing these handles leaked false-positive state into the negative assertions."
+        pre_approved: true
+        budget_counted: false
+        rationale: "A minimal, surgical fix scoped to the exact handles this task's tests assert on, not a global reset. Per test-failures-never-out-of-scope: in-scope fix for a latent bug touching this task's own verification target."
+
+  - id: sba-7-1
+    title: "Voice violation closure over the stores: component family to section vocabulary, WCE strings, Content Types to post-type vocabulary, em-dash removal; test assertions in lockstep"
+    phase: 7
+    folder: tasks/sba-7-1/
+    status: passed
+    default_model: sonnet
+    complexity: 2hr
+    dependencies: [sba-3-1, sba-3-2, sba-3-3]
+    validations: [type-check, lint, test, php-test, cli-test]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [sweep-table-in-handoff, handoff-runtime-read, test-failures-never-out-of-scope, enumerate-then-reconcile-for-completeness-contracts, refactors-replace, out-of-scope-validation]
+    deviations:
+      - description: "Key-rename collision: addComponentLabel → addSectionLabel collided with pre-existing function in same editor.ts object literal, risking silent overwrite. Renamed to addASectionLabel (indefinite article distinguishes shared default from per-item variant) to avoid the collision; both consumers updated."
+        type: implementation_approach
+        pre_approved: false
+        budget_counted: true
+        rationale: "The prompt's prescribed rename map (`addComponentLabel` → `addSectionLabel`) mapped to an existing distinct key in the same scope. A live-read strategy (handoff-runtime-read) requires catching collisions by reading the target file before edit; the collision would have silently broken production code (the per-item add-label at three call sites) with no compiler error."
+      - description: "Discovered survivor beyond the prompt's Family A inventory: MetaBox.php's noConfigFoundForPostType() ('No component editor configuration found…') surfaced by Step 1 live sweep. Fixed with minimal term swap ('component editor configuration' → 'section editor configuration', sentence structure unchanged); this triggered in-scope MetaBoxTest.php assertion update (discovered via make test, per test-failures-never-out-of-scope)."
+        type: scope_expansion
+        pre_approved: false
+        budget_counted: true
+        rationale: "In-scope by the sweep's own authority (mirrors Family C's explicit 'if sweep surfaces a survivor, fix it' clause). The live-grep strategy found what the prompt's inventory did not anticipate. No test breakage passed through; the MetaBoxTest.php fix was required and made in-diff."
+      - description: "Test-only disambiguation: InsertionPoint.test.tsx's getByText('Add a section') query collided with multiple-elements-found error after terminology unification (addASectionLabel and addSectionText both rendered identical literal). Fixed by scoping assertion to the dialog context (within(dialog).getByText()), which strengthens rather than weakens the assertion per test-failures-never-out-of-scope."
+        type: technical_constraint
+        pre_approved: false
+        budget_counted: true
+      - description: "Cosmetic doc-comment updates (GreyedOutTab.tsx CTA example, cli/lib/strings.js em-dash note, 6 PHP doc comments on Content Types methods, 4 Playwright doc/inline comments) updated to reflect fixed values, avoiding stale documentation adjacent to changed prose."
+        type: implementation_approach
+        pre_approved: false
+        budget_counted: false
+        rationale: "budget_counted: false because these are documentation-accuracy touch-ups on files already in the diff, not scope expansion. They are maintenance chores that emerge from handoff-runtime-read discipline (adjacent files in the diff are read in full, stale references updated)."
+
+  - id: sba-7-2
+    title: "Expressive-tier voice rewrite against voice.yaml + rules.json ddp pairs: toasts, lost-values panel, save validator, reconciliation copy, empty states, upsell"
+    phase: 7
+    folder: tasks/sba-7-2/
+    status: passed
+    default_model: sonnet
+    complexity: 2hr
+    dependencies: [sba-7-1]
+    validations: [type-check, lint, test]
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 3
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations:
+      - description: "Methodology deviation: recurring completeness-sweep gap pattern across three iterations, each using narrower heuristics (token-literal grepping → call-site-pattern grepping → category-level blanket exclusions) that predictably missed gaps. Iter-3 generator applied enumerate-then-reconcile-for-completeness-contracts lesson but incompletely due to HistoryPanel category blanket. Root cause is methodological: narrower search patterns are insufficient for completeness contracts; only inventory-independent per-key enumeration can certify exhaustiveness."
+        type: validation_failure
+        pre_approved: false
+        budget_counted: true
+      - description: "Voice-register inconsistency created by iter-3's fix for requestFailedWithStatus and popupFetchFailedFallback: both strings now carry 'pending change itself is unaffected' clause alongside errorFragmentBannerText, but preflightErrorMessage (iter-1 Deviation 3, left un-reassured to avoid repetition) is now the sole 1-of-4 holdout in the shared {fetchError} render slot, creating inconsistent voice-register depending on which failure branch fires."
+        type: validation_failure
+        pre_approved: false
+        budget_counted: true
+
+  - id: sba-8-1
+    title: "Live-render brand review (agent-browser screenshots): temperature-coordinate reading, amber-by-absence, field-edge verdict vs the four principles; HUMAN GATE then brand-file write-backs"
+    phase: 8
+    folder: tasks/sba-8-1/
+    status: passed
+    default_model: sonnet
+    complexity: 2hr
+    dependencies: [sba-5-3, sba-5-4, sba-6-2, sba-7-2]
+    validations: [browser]
+    advisory_template: generator/audit.md
+    requires_human_review: true
+    failure_count: 1
+    last_failure_reason:
+    diagrams: []
+    lessons: [browser-crash-fallback-via-analysis, live-user-reproductions-belong-to-agent-browser-not-playwright]
+    deviations: []
+
+  - id: sba-8-2
+    title: "Closure audit: zero-grep re-sweep, full gate set, assumption log A1-A8 final statuses"
+    phase: 8
+    folder: tasks/sba-8-2/
+    status: passed
+    default_model: sonnet
+    complexity: 1hr
+    dependencies: [sba-8-1]
+    validations: [type-check, lint, test, build:free, build:premium, php-test, lint-config, lint-config-field-types, cli-test, check-schema, check-tokens]
+    advisory_template: generator/audit.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [out-of-scope-validation, test-failures-never-out-of-scope]
+    deviations: []
+
+  - id: sba-1-review
+    title: "Phase 1 review: rename ledger"
+    phase: 1
+    folder: tasks/sba-1-review/
+    status: passed
+    default_model: opus
+    complexity: 1hr
+    dependencies: [sba-1-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: sba-2-review
+    title: "Phase 2 review: rename execution"
+    phase: 2
+    folder: tasks/sba-2-review/
+    status: passed
+    default_model: opus
+    complexity: 1hr
+    dependencies: [sba-2-1, sba-2-2, sba-2-3]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [enumerate-then-reconcile-for-completeness-contracts]
+    deviations: []
+
+  - id: sba-3-review
+    title: "Phase 3 review: strings extraction"
+    phase: 3
+    folder: tasks/sba-3-review/
+    status: passed
+    default_model: opus
+    complexity: 1hr
+    dependencies: [sba-3-1, sba-3-2, sba-3-3]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [cross-category-schema-parity-via-predecessor-read, refactors-replace]
+    deviations: []
+
+  - id: sba-4-review
+    title: "Phase 4 review: token pipeline"
+    phase: 4
+    folder: tasks/sba-4-review/
+    status: passed
+    default_model: opus
+    complexity: 1hr
+    dependencies: [sba-4-1]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: sba-5-review
+    title: "Phase 5 review: core editor retheme"
+    phase: 5
+    folder: tasks/sba-5-review/
+    status: passed
+    default_model: opus
+    complexity: 1hr
+    dependencies: [sba-5-1, sba-5-2, sba-5-3, sba-5-4]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: sba-6-review
+    title: "Phase 6 review: admin islands and PHP admin"
+    phase: 6
+    folder: tasks/sba-6-review/
+    status: passed
+    default_model: opus
+    complexity: 1hr
+    dependencies: [sba-6-1, sba-6-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: sba-7-review
+    title: "Phase 7 review: voice pass"
+    phase: 7
+    folder: tasks/sba-7-review/
+    status: passed
+    default_model: opus
+    complexity: 1hr
+    dependencies: [sba-7-1, sba-7-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: sba-8-review
+    title: "Phase 8 review: brand verification and write-back"
+    phase: 8
+    folder: tasks/sba-8-review/
+    status: passed
+    default_model: opus
+    complexity: 1hr
+    dependencies: [sba-8-1, sba-8-2]
+    validations: []
+    advisory_template: review/phase-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason: ""
+    diagrams: []
+    lessons: []
+    deviations: []
+
+  - id: sba-review-full
+    title: "Full-spec review"
+    phase: 999
+    folder: tasks/sba-review-full/
+    status: passed
+    default_model: opus
+    complexity: 2hr
+    dependencies: [sba-1-review, sba-2-review, sba-3-review, sba-4-review, sba-5-review, sba-6-review, sba-7-review, sba-8-review]
+    validations: []
+    advisory_template: review/full-spec-review.md
+    requires_human_review: true
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: [spec-trajectory-decisions-in-spec-durable-records]
+    deviations: []
+
+  - id: sba-final
+    title: "Spec completion — remove from active, add to completed"
+    phase: 999
+    folder: tasks/sba-final/
+    status: passed
+    default_model: sonnet
+    complexity: 15min
+    dependencies: [sba-review-full]
+    validations: []
+    advisory_template: generator/general.md
+    requires_human_review: false
+    failure_count: 0
+    last_failure_reason:
+    diagrams: []
+    lessons: []
+    deviations: []

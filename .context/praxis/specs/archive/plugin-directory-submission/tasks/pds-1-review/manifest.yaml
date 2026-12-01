@@ -1,0 +1,16 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md as a spine-preserving overlay: defers the three-section spine and output scaffold to the base template, adds Phase-1 focus areas (independent free-bundle Pro-mention sweep widened beyond the four task tokens, local-font browser re-proof on both sites, baseline integrity and routing, sampled sweep-correctness audit, ABSPATH-guard load-order safety, prefixing decision, full gate set) and ONE appendix after Section 3: Appendix A, Plugin Check Before/After Reconciliation with MET/UNMET verdicts under the AC Domain Rule."
+    - "Sign-off points for the human gate: AVL (no Phase-1 row; A6 dev-tree evidence noted), prefixing severity, map-residue enforcement at packaging."
+    - "human-decision.md keeps the three-gate structure; asks inline (no question-picker tool) per user preference."
+    - "review-fix.md honours the human-decision scope (no re-asking); replace-not-workaround remediation notes per finding class; theme-facing renames only via the Task Creation Path; full gate set after fixes."
+    - "documentation uses documentation/review.md; on pass advances current_phase to 2 and recomputes next_task (expected pds-2-1); sweeps and re-carries the Phase-1 coordination notes."
+    - "Models: review=opus, human-decision=(none; main thread), review-fix=opus, documentation=haiku. Validations [] (review convention)."
+    - "Post-review (R3, fix all): Appendix A classifies example.com/localhost hits (only links violate; placeholders and parse-bases do not); new Phase 3 inputs focus area; the map-residue sign-off reframed as already approved; an escalated-findings sign-off added to human-decision; the stale drift sentence removed from review-fix; lesson lists and pds-1-4 dependencies updated."
+    - "Second post-review (re-review, fix all): pds-1-4 label reflects the standard fallback; escalated-findings sign-off added to the reviewer list; documentation records all sign-off answers; teaser sweep is rg -i -w."

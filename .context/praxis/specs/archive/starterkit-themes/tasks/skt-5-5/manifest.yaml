@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts general.md for three section templates (event, faq, related-articles) in the Fieldwork theme, each with the three-part header comment. Runtime-reads skt-5-4's generator-result handoff for the running convention pattern + theme state."
+    - "sweep-table-in-handoff (weight 3) is load-bearing: faq's `detailTabs` is a `tabs` field accessed `$data['detailTabs']['process']['heading']` (inner fields nested under tab-handle keys — NEVER `$data['process']['heading']`); related-articles' `articles` is a repeater of single-`post-object` rows ({post: {id,title,type,url}|null}). The generator confirms each against the React source (TabsField, PostObjectField/TaxonomyField/UserField/MenuField) and embeds the sweep table. The four relational field types here (post-object/taxonomy/user/menu) are the ones absent from kitchen-sink — their shapes trace to the .tsx components per the vocabulary's provenance ledger, so verify against those components, not kitchen-sink."
+    - "Cluster-specific concerns: event's date/time fields (calendar/datetime/time/date-range) are opaque scalar strings — formatting is a theme choice, not a traced shape; faq renders statically with the first tab active (tab switching is a flagged, not-implemented interaction in the pinned design); related-articles' `author` (user) and `readingMenu` (menu) resolve to {id,name,avatar}/{id,name,slug,locations} or null."
+    - "Evaluator adapts prompt.md: TS checks stripped; keeps lint-config + browser (parity with Event.astro/Faq.astro/RelatedArticles.astro). Adds the stored-shape-parity dimension (special attention to tabs nesting + the four relational shapes traced from .tsx) + convention-adherence. Working directory substituted literally."
+    - "Documentation uses deviation.md — date/time formatting choices, the static-tab render, and any relational-shape correction are recordable; partial evidence to A3/A6 (stay Pending). Lessons: [sweep-table-in-handoff]."

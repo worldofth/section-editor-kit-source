@@ -1,0 +1,29 @@
+# Task Creation Result — cg-3-1
+
+## Task overview
+
+cg-3-1 is the first of two implementation tasks in Phase 3 (draft-de-AI loop) of the content-generation spec. It authors the de-AI tell checklist — a standing reference asset that catalogues the writing tells marking prose as machine-authored to the AI-skeptical Roots/Sage WordPress developer audience. In the phase, cg-3-1 is the input the co-authoring core consumes: cg-3-2's draft-de-AI loop instructs both its drafter and its blank-context read-only reviewer to check drafts against this checklist, and Phase 5's derivative generation runs a lighter version of the same check. Authoring the checklist first (a small, well-specified transcription task) de-risks cg-3-2 by settling the shared reference before the harder loop template is written. The deliverable is a single markdown reference file under `.context/praxis/templates/generator/`.
+
+## Template catalogue patterns referenced
+
+The generator prompt adapts `generator/markdown-content-authoring.md`, the template family for authoring net-new static markdown content into a documented tree. That template's load-bearing contract is normally schema-conformance against a canonical source, but a novel reference asset has no canonical schema to conform to, so the contract is retuned to self-containment plus rationale-citation: the checklist must stand alone as a usable reference, and every tell category must name why it reads as machine-authored to this specific audience, traced to `research-findings.md` Section 3 or to `voice.yaml`. This is an adapting relationship (a single template, retuned), not combining or departing. The batched-read-before-writing, minimalism, portability anti-grep, and handoff-enumeration disciplines carry through unchanged.
+
+The evaluator adapts `evaluator/prompt-markdown-only.md` with two deliberate, manifest-documented departures from its default phase set: Phase P (Pattern-Parity) is dropped because a novel reference asset with no canonical schema and no sibling has nothing to diff a pattern against, and Phase C (Source-Citation Spot-Check), which the base template gates on the `spec-assumption-verification` lesson cg-3-1 does not prescribe, is repurposed as an always-on citation check because the checklist's whole value rests on honest sourcing. It runs Structural, the repurposed Source-Citation, and Qualitative always plus a light-touch Portability phase, and skips Phases A, R, and Behavioural-S (no conversational runtime). The documentation step uses the `standard.md` variant rather than `deviation.md`, because the tell inventory already exists enumerated in the research and the generator transcribes and structures a known set with low design latitude.
+
+## Validations rationale
+
+The `validations` array is `[]`. The deliverable is a markdown reference asset with no runtime surface — no `.ts`/`.tsx`/`.php` is touched, so type-check, lint, test, and build have nothing to exercise (confirmed against `.context/praxis/config/commands.json`). The verification burden shifts entirely to the markdown-only evaluator's structural, source-citation, portability, and qualitative phases.
+
+## Prompt design choices
+
+The generator prompt is optimised for two risks. First, that the checklist invents plausible-sounding tells with no basis in the research — countered by the runtime-read discipline (read research Section 3 and build from what it says) and the evaluator's Phase C, which re-reads the research and flags invented tells. Second, that the checklist contradicts the brand voice system it is supposed to serve — countered by requiring the punctuation and lexicon sections to reconcile against `voice.yaml`'s em-dash rule and banned-terms list, verified verbatim in Phase C. The prompt also pins the developer-specific "outsourced thinking" tell for prominent treatment rather than a buried bullet, because the research frames it as the highest-signal tell for this audience, and requires the honest source caveats (heuristics vs the one peer-reviewed anchor) so the asset does not undermine its own credibility with the exact audience it serves.
+
+No static `context/` files were created. The context array is empty by design and paired with an in-prompt runtime-read list (research Section 3 + voice.yaml). Staging copies of the live corpus would go stale against the source of truth, and the point of the task is to fold the current research substance into a self-contained asset.
+
+## Decisions recorded
+
+Location and catalogue-registration (DECISION 1, confirmed with the maker at authoring time): the checklist is kept at the plan's path `.context/praxis/templates/generator/de-ai-checklist.md`, but it is a reference asset consumed at draft/review runtime — not a composable generator prompt that `create-next-tasks` selects from — so it is deliberately NOT registered in `composition-diagram.md`. This is recorded in the manifest and contrasts with cg-3-2's `draft-de-ai.md`, which IS composable and IS registered inline.
+
+## Concerns and risks
+
+The checklist straddles a reusable/arena-specific line: most of the tell inventory (punctuation, lexicon, burstiness) is audience-general, but the em-dash rule and the developer "outsourced thinking" tell are arena-specific tuning that lives legitimately in this asset. The portability phase is therefore light-touch and explicitly distinguishes naming the audience (legitimate content) from leaking this project's product name (leakage). The only real authoring judgement is how to structure the categories for checkability; the source material is fixed, which is why the documentation variant is standard rather than deviation. If the checklist proves too thin or too generic when cg-3-2's loop actually references it, that surfaces in the cg-3-review Appendix A structural check (checklist self-contained and referenced by the loop) rather than here.

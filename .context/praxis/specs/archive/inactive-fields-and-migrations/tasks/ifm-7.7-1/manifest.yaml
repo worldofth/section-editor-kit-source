@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/react-component.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Combined generator/react-component.md (Radix Select primitive, portal-container threading, Playwright accordion checklist) with generator/refactor.md's removal discipline because the task replaces both SectionHandleSelect (section scope) and the content-type free-text input with a single generalised ScopeHandleSelect, and the old component must be deleted (refactors-replace cross-task contract-shift extension)."
+    - "Added generator/refactor-discipline.md static context with an explicit sweep checklist for SectionHandleSelect orphan references (src, dist, tests, type-imports), mirroring the four-sweep pattern ifm-7-1 evaluator codified."
+    - "Evaluator prompt adapted to add the Cross-Task Contract-Shift Cleanup Audit sweep as a first-class qualitative check, plus the Portal-Container Audit (the generalised component still mounts a Radix Select)."
+    - "Three-outcome categorisation framework embedded in generator/integration-sites.md for the content-type catalogue source question (reuse existing endpoint vs extend sections-ranked vs add a new endpoint) — applies the T-rec-1 template promoted in ifm-7.6-review."

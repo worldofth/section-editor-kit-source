@@ -1,0 +1,58 @@
+framework-id: channel-plan
+framework-category: channel-plans
+coverage-lenses:
+  - channel-fit
+  - cadence-and-format
+  - race-stage-tagging
+  - capacity-cost-check
+  - time-to-results-expectation
+
+questions:
+  - id: audience-already-there
+    weight: 3
+    lens: channel-fit
+    status: active
+    summary: "Checks where the audience already spends attention before committing capacity to being there"
+    file: audience-already-there.md
+
+  - id: channel-fit-disconfirmation
+    weight: 3
+    lens: channel-fit
+    status: active
+    summary: "Names what would tell the subject this channel isn't right for this audience, and whether they'd notice"
+    file: channel-fit-disconfirmation.md
+
+  - id: cadence-and-format-commitment
+    weight: 3
+    lens: cadence-and-format
+    status: active
+    summary: "Settles the publishing rhythm and content format this channel instance commits to"
+    file: cadence-and-format-commitment.md
+
+  - id: primary-and-secondary-race-stage
+    weight: 3
+    lens: race-stage-tagging
+    status: active
+    summary: "Tags the primary RACE stage this channel serves, and a genuine secondary stage if one exists"
+    file: primary-and-secondary-race-stage.md
+
+  - id: cadence-against-envelope
+    weight: 3
+    lens: capacity-cost-check
+    status: active
+    summary: "Sums the proposed cadence's weekly cost against what's already committed in the capacity envelope"
+    file: cadence-against-envelope.md
+
+  - id: sustainable-floor-for-cadence
+    weight: 3
+    lens: capacity-cost-check
+    status: active
+    summary: "Finds the lowest frequency at which this channel is still worth doing at all"
+    file: sustainable-floor-for-cadence.md
+
+  - id: honest-time-to-results
+    weight: 3
+    lens: time-to-results-expectation
+    status: active
+    summary: "Sets an honest expectation for how many weeks or months before this channel shows anything worth reporting"
+    file: honest-time-to-results.md

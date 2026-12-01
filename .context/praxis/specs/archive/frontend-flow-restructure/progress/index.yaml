@@ -1,0 +1,271 @@
+spec: frontend-flow-restructure
+total_sessions: 32
+last_session: 32
+
+# Example session entry:
+#   - number: 1
+#     timestamp: 2026-01-01T00:00:00Z
+#     task_id: ffr-1-1
+#     task_title: "Task title"
+#     status: passed
+#     type: standard  # Valid types: standard, deviation, retry, review-fix
+#     file: session-001.md
+#     lessons_applied: [lesson-id-1]
+
+sessions:
+  - number: 1
+    timestamp: 2026-08-17T15:10:00Z
+    task_id: ffr-1-1
+    task_title: "Install Astro and scaffold the playground in build-then-serve mode; preserve token + determinism layers; prove byte-identical captures via agent-browser"
+    status: passed
+    type: deviation
+    file: session-001.md
+    lessons_applied: [bundle-rebuild-precondition-for-typescript-regressions]
+  - number: 2
+    timestamp: 2026-08-17T15:30:00Z
+    task_id: ffr-1-4
+    task_title: "Rework scripts/design-motion.mjs (URL→on-disk-file sibling-write) for built output and update design-motion.test.ts"
+    status: passed
+    type: deviation
+    file: session-002.md
+    lessons_applied: [bundle-rebuild-precondition-for-typescript-regressions, handoff-runtime-read, test-failures-never-out-of-scope, fix-all-errors, agent-git-discipline]
+  - number: 3
+    timestamp: 2026-08-17T16:00:00Z
+    task_id: ffr-1-2
+    task_title: "Rework scripts/generate-playground-nav.mjs for the built-output model and altitude nesting"
+    status: passed
+    type: deviation
+    file: session-003.md
+    lessons_applied: [bundle-rebuild-precondition-for-typescript-regressions, handoff-runtime-read, section-callsites-must-mirror-reconciliations-recursive-descent, test-failures-never-out-of-scope, out-of-scope-validation, fix-all-errors, agent-git-discipline]
+  - number: 4
+    timestamp: 2026-08-17T16:30:00Z
+    task_id: ffr-1-3
+    task_title: "Rework scripts/design-floor.mjs for built Astro pages and update design-floor.test.ts"
+    status: passed
+    type: deviation
+    file: session-004.md
+    lessons_applied: [regression-not-reproducible-is-a-valid-outcome, handoff-runtime-read, bundle-rebuild-precondition-for-typescript-regressions, test-failures-never-out-of-scope, fix-all-errors]
+  - number: 5
+    timestamp: 2026-08-17T17:00:00Z
+    task_id: ffr-1-review
+    task_title: "Phase 1 review — Astro playground foundation go/no-go gate"
+    status: passed
+    type: review-fix
+    file: session-005.md
+    lessons_applied: [migration-deleted-fixture-implicit-ordering-edge]
+  - number: 6
+    timestamp: 2026-08-18T00:00:00Z
+    task_id: ffr-2-1
+    task_title: "Author .frameworks/frontend/references/composition-model.md (page→section→element slots, altitude folders, two-tree split + link key)"
+    status: passed
+    type: deviation
+    file: session-006.md
+    lessons_applied: []
+  - number: 7
+    timestamp: 2026-08-18T00:00:00Z
+    task_id: ffr-2-2
+    task_title: "Validate the composition model live — page→section→element reference with a re-pointable slot swap and restyle-propagates-by-reference, via agent-browser"
+    status: passed
+    type: deviation
+    file: session-007.md
+    lessons_applied: []
+  - number: 8
+    timestamp: 2026-08-18T00:00:00Z
+    task_id: ffr-2-3
+    task_title: "Record the composition/altitude/two-tree architecture narrative in both governing specs' Architecture sections (reopening both)"
+    status: passed
+    type: standard
+    file: session-008.md
+    lessons_applied: []
+  - number: 9
+    timestamp: 2026-08-18T09:30:00Z
+    task_id: ffr-2-review
+    task_title: "Phase 2 review — Composition & altitude architecture (review-fix step)"
+    status: passed
+    type: review-fix
+    file: session-009.md
+    lessons_applied: [astro-underscore-prefix-excludes-pages-routing]
+  - number: 10
+    timestamp: 2026-08-18T09:45:00Z
+    task_id: ffr-2-review
+    task_title: "Phase 2 review — Composition & altitude architecture (documentation step)"
+    status: passed
+    type: review
+    file: session-010.md
+    lessons_applied: [astro-underscore-prefix-excludes-pages-routing]
+  - number: 11
+    timestamp: 2026-08-18T10:00:00Z
+    task_id: ffr-3-1
+    task_title: "Migrate the pin schema to the graph model byte-symmetric across all six parity sources; fix the five-vs-six-keys drift"
+    status: passed
+    type: deviation
+    file: session-011.md
+    lessons_applied: [cross-source-schema-parity, enumerate-then-reconcile-for-completeness-contracts]
+  - number: 12
+    timestamp: 2026-08-18T11:00:00Z
+    task_id: ffr-3-review
+    task_title: "Phase 3 review — pin-schema graph migration parity audit"
+    status: passed
+    type: review-fix
+    file: session-012.md
+    lessons_applied: []
+  - number: 13
+    timestamp: 2026-08-18T12:00:00Z
+    task_id: ffr-4-1
+    task_title: "Author the new content-hierarchy route SKILL and register it in routes.md"
+    status: passed
+    type: deviation
+    file: session-013.md
+    lessons_applied: [conversational-vs-autonomous, spec-assumption-verification]
+  - number: 14
+    timestamp: 2026-08-18T12:30:00Z
+    task_id: ffr-4-review
+    task_title: "Phase 4 review — content-hierarchy route"
+    status: passed
+    type: review
+    file: session-014.md
+    lessons_applied: []
+  - number: 15
+    timestamp: 2026-08-18T13:00:00Z
+    task_id: ffr-5-1
+    task_title: "Rewrite wireframe route SKILL to render neutral-token grayscale variants; retire page-scaffold.md"
+    status: passed
+    type: standard
+    file: session-015.md
+    lessons_applied: [conversational-skill-validation-discipline, deterministic-dispatch-vs-dynamic-execution, cross-source-schema-parity, handoff-runtime-read, spec-assumption-verification]
+  - number: 16
+    timestamp: 2026-08-18T13:30:00Z
+    task_id: ffr-5-review
+    task_title: "Phase 5 review — rendered wireframe route"
+    status: passed
+    type: review
+    file: session-016.md
+    lessons_applied: []
+  - number: 17
+    timestamp: 2026-08-18T14:00:00Z
+    task_id: ffr-6-1
+    task_title: "Rework the design route SKILL — consume wireframe ideas, apply style via the Astro composition model, pin into altitude-keyed design/ folders under the graph schema, bidirectional loop"
+    status: passed
+    type: standard
+    file: session-017.md
+    lessons_applied: [cross-source-schema-parity, deterministic-dispatch-vs-dynamic-execution, conversational-skill-validation-discipline, handoff-runtime-read, spec-assumption-verification, content-equality-dirty-tracking-neuters-force-refresh]
+  - number: 18
+    timestamp: 2026-08-18T14:30:00Z
+    task_id: ffr-6-2
+    task_title: "Update design/adversarial-pre-read.md input contract for the Astro variant primitive and built-output path shape"
+    status: passed
+    type: standard
+    file: session-018.md
+    lessons_applied: [handoff-runtime-read, spec-assumption-verification, cross-source-schema-parity, agent-git-discipline]
+  - number: 19
+    timestamp: 2026-08-18T14:45:00Z
+    task_id: ffr-6-review
+    task_title: "Phase 6 review — design route rework"
+    status: passed
+    type: review-fix
+    file: session-019.md
+    lessons_applied: []
+  - number: 20
+    timestamp: 2026-08-19T10:00:00Z
+    task_id: ffr-7-1
+    task_title: "Rework the init route SKILL — scaffold the altitude structure + Astro playground project; update the drift-guarded inline infra mirrors"
+    status: passed
+    type: deviation
+    file: session-020.md
+    lessons_applied: [inline-embedded-infra-copy-drifts-without-a-seed-directory, schema-generation-invariant, agent-git-discipline, test-failures-never-out-of-scope, out-of-scope-validation, handoff-runtime-read, cross-source-schema-parity, fix-all-errors]
+  - number: 21
+    timestamp: 2026-08-19T15:30:00Z
+    task_id: ffr-7-review
+    task_title: "Phase 7 review — init route rework"
+    status: passed
+    type: review-fix
+    file: session-021.md
+    lessons_applied: [inline-embedded-infra-copy-drifts-without-a-seed-directory]
+  - number: 22
+    timestamp: 2026-08-19T16:00:00Z
+    task_id: ffr-8-1
+    task_title: "Make the library route graph-aware (reference mechanism in v1; rich browse UI deferred and logged as deferred)"
+    status: passed
+    type: deviation
+    file: session-022.md
+    lessons_applied: [handoff-runtime-read, cross-source-schema-parity, agent-git-discipline]
+  - number: 23
+    timestamp: 2026-08-19T16:15:00Z
+    task_id: ffr-8-2
+    task_title: "Key sitemap page ids to altitude pages/{page}/ dirs"
+    status: passed
+    type: deviation
+    file: session-023.md
+    lessons_applied: [handoff-runtime-read, cross-source-schema-parity, agent-git-discipline, out-of-scope-validation]
+  - number: 24
+    timestamp: 2026-08-19T17:00:00Z
+    task_id: ffr-8-review
+    task_title: "Phase 8 review-fix — consolidate deferred Phase-9 notes (L1), reword ffr-8-1 reflection (L2), apply two deviation.md template edits"
+    status: passed
+    type: review-fix
+    file: session-024.md
+    lessons_applied: []
+  - number: 25
+    timestamp: 2026-08-19T17:30:00Z
+    task_id: ffr-8-review
+    task_title: "Phase 8 review documentation — record review verdict, human decisions, remediation scope"
+    status: passed
+    type: review
+    file: session-025.md
+    lessons_applied: []
+  - number: 26
+    timestamp: 2026-08-19T18:00:00Z
+    task_id: ffr-9-1
+    task_title: "Update both frontend flow diagrams to the three-stage/altitude/Astro shape (reopening them from implemented)"
+    status: passed
+    type: deviation
+    file: session-026.md
+    lessons_applied: [handoff-runtime-read]
+  - number: 27
+    timestamp: 2026-08-19T18:30:00Z
+    task_id: ffr-9-2
+    task_title: "Cross-spec reconciliation — restate the quality-floor↔framework relationship, reconcile acceptance across both specs, write the closure disposition"
+    status: passed
+    type: deviation
+    file: session-027.md
+    lessons_applied: [spec-trajectory-decisions-in-spec-durable-records, cross-source-schema-parity, handoff-runtime-read, spec-assumption-verification]
+  - number: 28
+    timestamp: 2026-08-19T19:00:00Z
+    task_id: ffr-9-review
+    task_title: "Phase 9 review-fix — L1 inline reconciliation hedge on frontend-framework/spec.md (Epistemic Humility + Architecture Overview); author generator/diagram-authoring.md template + composition-diagram registration"
+    status: passed
+    type: review-fix
+    file: session-028.md
+    lessons_applied: []
+  - number: 29
+    timestamp: 2026-08-19T19:30:00Z
+    task_id: ffr-9-review
+    task_title: "Phase 9 review documentation — record review verdict, human decisions, remediation scope"
+    status: passed
+    type: review
+    file: session-029.md
+    lessons_applied: []
+  - number: 30
+    timestamp: 2026-08-19T20:00:00Z
+    task_id: ffr-review-full
+    task_title: "Full-spec review-fix — L1 coordination-note back-pointers, L2 mirror-comment genericisation, L3 AVL-narrative corrections; lesson weight bump; three template-catalogue recommendations"
+    status: passed
+    type: review-fix
+    file: session-030.md
+    lessons_applied: [test-failures-never-out-of-scope, out-of-scope-validation, cross-source-schema-parity, inline-embedded-infra-copy-drifts-without-a-seed-directory, handoff-runtime-read]
+  - number: 31
+    timestamp: 2026-08-19T20:30:00Z
+    task_id: ffr-review-full
+    task_title: "Full-spec review documentation — record review verdict, human decisions, remediation scope"
+    status: passed
+    type: review
+    file: session-031.md
+    lessons_applied: [test-failures-never-out-of-scope, out-of-scope-validation, cross-source-schema-parity, inline-embedded-infra-copy-drifts-without-a-seed-directory, handoff-runtime-read]
+  - number: 32
+    timestamp: 2026-08-19T21:00:00Z
+    task_id: ffr-final
+    task_title: "Spec completion — remove from active, add to completed"
+    status: passed
+    type: standard
+    file: session-032.md
+    lessons_applied: []

@@ -1,0 +1,14 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Evaluator uses the markdown-only variant per the plan's uniform Evaluator Selection decision (2026-07-20)"
+    - "Evaluator Phase Po ACTIVE (project-portable framework deliverable); same grep set and scope rules as mf-2-1"
+    - "Evaluator Phase A ACTIVE: two-pass-acceptance-audit is prescribed in the task's lessons array (added at phase-review fix, 2026-07-20) and the 9-corpus x index-schema x lens-reconciliation contract is enumerable — both activation conditions met cleanly"
+    - "Generator is general.md reshaped as a static-content brief (bcf-2-2 / mf-2-1 archetype) — coding disciplines stripped; corpus-schema and question-authoring requirements substituted"
+    - "Lessons embedded: cross-category-schema-parity-via-predecessor-read (runtime-read of mf-2-1's handoff + all nine definition files + init SKILL Files 5-6 before drafting; File 5 wins over the brand donor's underscored/extra-key index shape), two-pass-acceptance-audit (generator's substantive Acceptance Reasoning + evaluator Phase A independent re-verification)"
+    - "Donor-vs-canonical pin recorded: brand voice-system corpus is granularity/register donor ONLY — its underscored keys and total_questions/weight_scale top-level keys must NOT be imported (File 5 has neither)"
+    - "Referral-first handshake hardened (phase-review fix, 2026-07-20): generator parses mf-2-1's named Referral-first placement key, with a mechanical rg fallback against the definitions if the key is absent or ambiguous"

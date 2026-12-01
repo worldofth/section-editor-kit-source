@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md as a phase-specific overlay: it defers the three-section spine and output-format scaffold to the base template (loaded via the 'adapts' reference) and layers Phase-3 focus areas (assembled-page design-parity vs the playground designs; the deferred Phase-2 hardening verification now run on REAL routes; the single-flag article-hide mechanism; complete external-URL threading; self-containment held) plus two appendices after Section 3 (Assembled-Page Reality-Test & Hardening; Article-Hide & URL-Threading Audit)."
+    - "This is the spec's DESIGNATED post-Phase-3 review trigger ('After Phase 3 (the site is assembled - reality-test the lift/hardening and the hidden-article approach)'), not merely a routine phase-boundary review — Appendix A is framed as the reality-test the spec calls for, run against assembled pages rather than Phase 2's throwaway probes."
+    - "review-fix.md instructs the subagent to honour the human-decision handoff's recorded scope rather than re-scoping interactively (compensating for the known template/pipeline drift), and to re-run the Appendix A/B verifications if a fix touches a11y/motion, the article-hide flag, or the URL threading."
+    - "documentation uses documentation/review.md; this is the phase-3 boundary, so it advances current_phase to 4 and next_task to ms-4-1 on pass."
+    - "Models: review=opus, human-decision=(none; runs in the main thread), review-fix=opus, documentation=haiku."

@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Regression-fix task, not a coverage carve-out. Authored mid-Phase-7.6 after the user observed that the mass-migration preview popup still does not match the live preview layout despite the c16c2634 envelope fix (review-fix, no eval step) that landed during ifm-7.5-review."
+    - "Generator static context: predecessor-output.md naming the current state of MassMigrationPreviewDialog.tsx srcdoc assembly + PreviewController.php renderFragments/renderEnvelope; regression-target.md naming the divergence symptom (styles inlined in footer, doesn't match live preview) and the original intent (use live preview's renderFullPage layout, strip preview-reload script and adjacent sections); integration-sites.md naming the live-preview reference path (PreviewController::renderFullPage and the Sage template chain) plus the agent-browser browser-gate per the live-repro-belongs-to-agent-browser lesson."
+    - "Evaluator Phase 1 keeps type-check/lint/test/build/php-test."
+    - "Evaluator Phase 2 engages the browser-gate via agent-browser against the live premium docker site (live-user-reproductions-belong-to-agent-browser-not-playwright lesson), NOT Playwright as the primary gate. A Playwright regression spec is welcome if cheap to author from the same investigation, but the agent-browser pass is the load-bearing acceptance signal."
+    - "Evaluator qualitative review focuses on: (a) iframe srcdoc now matches the live preview's rendered HTML structure, (b) styling parity is verifiable (visual inspection via screenshot, plus structural comparison if feasible), (c) preview-reload script and adjacent sections are correctly stripped from the fragment endpoint output, (d) no over-fetching (the popup should not load assets the live preview doesn't), (e) cross-plugin contract preserved."
+    - "Documentation prompt is standard-variant. requires_human_review: true on the task so the human reviewing Phase 7.6 sees this specifically called out."

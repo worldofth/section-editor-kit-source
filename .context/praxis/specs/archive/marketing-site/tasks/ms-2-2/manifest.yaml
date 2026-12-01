@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapted from general.md in its Mode-B self-contained-astro shape (empty context[] + runtime-read list). Lifts the eight simple sections and ports each component's own prefers-reduced-motion block."
+    - "Pinned vertical-rhythm decision: the is:global rhythm block currently living in playground SiteHeader.astro (the --sek-section-gap/--sek-strip-pad/--sek-header-gap system + .section/.background-strip rules) is folded into marketing-site/src/styles/global.css (already imported site-wide by BaseLayout), so this task owns site-wide rhythm and ms-2-3 lifts SiteHeader WITHOUT it. This resolves the plan's 'decided at authoring' ambiguity and the 2-2/2-3 ownership race deterministically."
+    - "Evaluator adapted to the Isolated Sub-Package profile (marketing-type-check + marketing-build; root tokens not-applicable). Qualitative review tuned to section parity + per-component reduced-motion present + rhythm block relocated to global.css. No browser (these are non-interactive sections)."
+    - "Documentation uses standard.md."

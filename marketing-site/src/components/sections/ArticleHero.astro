@@ -1,0 +1,69 @@
+---
+// F5 - hero, editorial variant (article signature). Bakes the article template's
+// editorial header: an eyebrow, a hairline rule, a 5xl Bitter display title, the
+// standfirst, a person-forward byline (avatar + name + meta - a person thinking,
+// not a brand broadcasting), and a wide material-warmth-register lead image. The
+// whole band enters on a staggered fade-up on the sek motion ladder
+// (prefers-reduced-motion honoured, collapse baked below). Extracted from the
+// article page design (article-page-01, variant C, out-of-box) so every future
+// article instance references this hero rather than re-authoring it - a restyle
+// here propagates to each page that composes it.
+//
+// Content is baked (this is the launch keystone-essay instance); a production port
+// swaps the title / standfirst / byline / lead image per article. The byline
+// identity ("Tom Hirst", the date, the reading time) is placeholder instance data.
+// Placement (section wrapper + vertical rhythm) is baked.
+//
+// Lifted from playground/src/components/sections/ArticleHero.astro verbatim -
+// same markup, classes, and this section's own prefers-reduced-motion collapse
+// (ms-2-5). The lead image stays the placeholder text-box per the playground
+// design (production-hardening backlog item: a real <img> per instance, out of
+// scope here since it is not one of this task's three product screenshots).
+---
+<section>
+  <div class="mx-auto max-w-4xl px-6 pb-16 text-center">
+    <p class="sek-in text-[length:var(--sek-font-size-sm)] font-semibold uppercase tracking-[0.18em] text-primary">The reasoning, given away</p>
+    <div class="sek-in sek-d1 mx-auto mt-6 h-px w-12 bg-primary"></div>
+    <h1 class="sek-in-slow sek-d1 mx-auto mt-8 max-w-3xl font-[family-name:var(--sek-font-family-display)] text-[length:var(--sek-font-size-5xl)] font-semibold leading-[1.05] tracking-tight">Split by section, not by technology</h1>
+    <p class="sek-in-slow sek-d2 mx-auto mt-7 max-w-xl text-[length:var(--sek-font-size-lg)] leading-relaxed text-[color:var(--sek-color-on-surface-variant)]">A discipline frontend developers already trust, brought to WordPress: keep a section's meaning in one place, and it survives every handover.</p>
+    <!-- byline: a person thinking, not a brand broadcasting (placeholder identity) -->
+    <div class="sek-in sek-d3 mt-9 flex items-center justify-center gap-3">
+      <span class="h-10 w-10 rounded-full bg-[var(--sek-color-surface-variant)] ring-1 ring-[var(--sek-color-outline-variant)]"></span>
+      <p class="text-[length:var(--sek-font-size-sm)] text-[color:var(--sek-color-on-surface-variant)]"><span class="font-semibold text-on-surface">Tom Hirst</span> &middot; August 2026 &middot; 6 min read</p>
+    </div>
+  </div>
+  <!-- lead image: material-warmth register (wood / craft / natural light), wide -->
+  <div class="mx-auto max-w-6xl px-6">
+    <div class="sek-in-slow sek-d3 flex h-96 w-full items-center justify-center overflow-hidden rounded-[4px] border border-[var(--sek-color-outline-variant)] bg-[var(--sek-color-surface-variant)] text-[length:var(--sek-font-size-xs)] text-[color:var(--sek-color-on-surface-variant)]">lead image - material-warmth register (wood, craft, natural light)</div>
+  </div>
+</section>
+<style>
+  /* Staggered hero entrance - the sek duration + stagger ladder, ease-out-expo,
+     collapsed to 1ms under prefers-reduced-motion. */
+  @keyframes sekFadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .sek-in {
+    animation-name: sekFadeUp;
+    animation-duration: var(--sek-duration-short);
+    animation-timing-function: var(--sek-ease-out-expo);
+    animation-fill-mode: both;
+  }
+  .sek-in-slow {
+    animation-name: sekFadeUp;
+    animation-duration: var(--sek-duration-mid);
+    animation-timing-function: var(--sek-ease-out-expo);
+    animation-fill-mode: both;
+  }
+  .sek-d1 { animation-delay: var(--sek-motion-stagger-sm); }
+  .sek-d2 { animation-delay: var(--sek-motion-stagger-md); }
+  .sek-d3 { animation-delay: var(--sek-motion-stagger-lg); }
+  @media (prefers-reduced-motion: reduce) {
+    .sek-in,
+    .sek-in-slow {
+      animation-duration: 1ms;
+      animation-delay: 0ms;
+    }
+  }
+</style>

@@ -1,0 +1,10 @@
+task_id: cef-7-4
+pipeline_base: base/standard-pipeline.yaml
+templates:
+  generator: generator/coordinated-fix.md
+  evaluator: evaluator/prompt.md
+  documentation: documentation/standard.md
+customisations:
+  - Generator: adapted coordinated-fix.md; scope restricted to a single file (kitchen-sink.blade.php); sweep table required across F-1, F-7, F-3 and sibling fields in the same fixture that could exhibit parallel bugs.
+  - Evaluator: stripped TypeScript/PHP checks; browser is the only validation; browser scenario verifies DOM for ksFile, ksGallery, ksRepeater.
+  - Documentation: standard variant; no predecessor deviation patterns expected for a fixture-only change.

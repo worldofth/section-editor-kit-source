@@ -1,0 +1,213 @@
+@layer theme, base, components, utilities;
+
+@import './styles/tokens.generated.css';
+@import 'tailwindcss/theme.css' layer(theme);
+@import './css/preflight.css' layer(base);
+.sek-editor, .sek-admin {
+  @tailwind utilities source(none);
+}
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Tailwind's sources are an explicit allow-list, not automatic detection.
+   Automatic detection scanned every non-ignored file under the repo root, so
+   praxis prose in .context and the docs-site and marketing-site nested repos
+   (re-included by the root .ignore) became build inputs: a .context-only
+   commit changed the shipped admin CSS and the free release ZIP's sha256
+   (plugin-directory-submission pds-review-full H1; lesson
+   build-input-set-is-what-the-toolchain-reads). The utilities directive above
+   therefore turns detection off, and each class-bearing product tree gets its
+   own source line: this tree's below, and a tree whose stylesheet imports this
+   one adds its own line in that stylesheet. Rule for adding a path: a new
+   class-bearing product tree gets its own source line; never widen the scan to
+   a parent directory. Paths resolve relative to the stylesheet that holds
+   them. The repo-root .gitignore and .ignore still filter each source walk (a
+   file they ignore is not scanned), so package:free's release-input snapshot
+   watches them too. */
+@source "../src";
+
+@theme inline {
+  /* Field + moments: shadcn's semantic slots mapped onto the generated
+     --sek-* design tokens layer imported above. Inline mode is required —
+     the utilities compile inside the nested .sek-editor scope, and a plain
+     theme block's var-references mis-resolve there. */
+  --color-background: var(--sek-color-surface);
+  --color-foreground: var(--sek-color-on-surface);
+
+  /* Judgement: cards read flat against the cream field, depth via border +
+     one-shade-darker nested children (rules.json "section-card"); pure white
+     is a banned surface. */
+  --color-card: var(--sek-color-surface);
+  --color-card-foreground: var(--sek-color-on-surface);
+  /* Judgement: popovers/dialogs match card — flat surface, definition via
+     border + shadow, legible over the cream field. */
+  --color-popover: var(--sek-color-surface);
+  --color-popover-foreground: var(--sek-color-on-surface);
+
+  --color-primary: var(--sek-color-primary);
+  --color-primary-foreground: var(--sek-color-on-primary);
+
+  /* shadcn's "secondary" slot is the subtle-neutral-button role, not the
+     brand's lavender secondary — mapped by role, not by name. */
+  --color-secondary: var(--sek-color-surface-variant);
+  --color-secondary-foreground: var(--sek-color-on-surface-variant);
+  --color-muted: var(--sek-color-surface-variant);
+  --color-muted-foreground: var(--sek-color-outline);
+  --color-accent: var(--sek-color-surface-variant);
+  --color-accent-foreground: var(--sek-color-on-surface);
+
+  --color-destructive: var(--sek-color-error);
+  --color-destructive-foreground: var(--sek-color-on-error);
+  --color-border: var(--sek-color-outline-variant);
+  --color-input: var(--sek-color-outline-variant);
+
+  /* The brand's "secondary" IS the lavender — focus, selection, and info
+     moments are its role, so it lands on the ring slot, not --color-secondary. */
+  --color-ring: var(--sek-color-secondary);
+
+  --font-sans: var(--sek-font-family-body);
+  --font-mono: var(--sek-font-family-mono);
+
+  --radius: var(--sek-radius-sm);
+
+  /* Nesting depth backgrounds — judgement: only two semantic surface steps
+     exist (surface / surface-variant); surface-2 is currently unreferenced
+     in application code (verified: zero bg-surface-2 usages), so it aliases
+     to the same second step rather than reaching for a primitive tone. */
+  --color-surface-0: var(--sek-color-surface);
+  --color-surface-1: var(--sek-color-surface-variant);
+  --color-surface-2: var(--sek-color-surface-variant);
+
+  /* Radius scale mapped onto the generated 0/2/4/pill vocabulary — rendered
+     values unchanged from the old calc-derived ramp. */
+  --radius-sm: var(--sek-radius-none);
+  --radius-md: var(--sek-radius-xs);
+  --radius-lg: var(--sek-radius-sm);
+
+  /* ADDENDUM (sba-5-2): text selection is a lavender moment, not the green
+     identity colour — sba-5-1's --color-ring mapping already carries focus,
+     but selection needs its own pair so `selection:bg-primary` (which would
+     now render GREEN) can be replaced. Sourced from the same secondary
+     (lavender) family, one step deeper — the container/on-container pairing
+     rather than the bare secondary/on-secondary — so selected text reads as
+     a soft tint, not a solid lavender fill. */
+  --color-selection: var(--sek-color-secondary-container);
+  --color-selection-foreground: var(--sek-color-on-secondary-container);
+
+  /* ADDENDUM (sba-5-3): the motion ladder. Ease vocabulary exposed as
+     `ease-sek*` utilities — the workhorse (`ease-sek`) is the brand default;
+     `ease-sek-mid`/`ease-sek-expo` are named for arbitrary-value duration
+     pairings where a steeper curve is called for. Durations are NOT exposed
+     as theme vars — Tailwind 4 has no `--duration-*` namespace — they're
+     consumed as `duration-(--sek-duration-*)` arbitrary references at call
+     sites, or inline inside the tw-animate/keyframe overrides below. */
+  --ease-sek: var(--sek-ease-out);
+  --ease-sek-mid: var(--sek-ease-out-cubic);
+  --ease-sek-expo: var(--sek-ease-out-expo);
+
+  /* The approved global symmetric-curve-default eviction (Decisions
+     Register item 7): every Tailwind `transition-*` utility that doesn't
+     name its own easing rides the brand workhorse curve instead of
+     Tailwind's stock cubic-bezier(0.4,0,0.2,1) default. */
+  --default-transition-timing-function: var(--sek-ease-out);
+
+  /* tw-animate-css retunes: theme-var overrides (never node_modules edits).
+     Structure copied verbatim from tw-animate-css's own definitions
+     (node_modules/tw-animate-css/dist/tw-animate.css) with only the
+     fallback duration/easing swapped — `duration-*`/`ease-*` utilities at
+     any call site still win via the preserved var(--tw-duration/--tw-ease,
+     ...) chain. */
+  --animate-accordion-down: accordion-down var(--tw-animation-duration, var(--tw-duration, var(--sek-duration-return))) var(--tw-ease, var(--sek-ease-out)) var(--tw-animation-delay, 0s) var(--tw-animation-iteration-count, 1) var(--tw-animation-direction, normal) var(--tw-animation-fill-mode, none);
+  --animate-accordion-up: accordion-up var(--tw-animation-duration, var(--tw-duration, var(--sek-duration-return))) var(--tw-ease, var(--sek-ease-out)) var(--tw-animation-delay, 0s) var(--tw-animation-iteration-count, 1) var(--tw-animation-direction, normal) var(--tw-animation-fill-mode, none);
+
+  /* Enter/exit (animate-in/animate-out, dialog+select+popover): easing only
+     — durations are untouched (dialog's own `duration-200` still wins via
+     the preserved --tw-duration fallback slot). */
+  --animate-in: enter var(--tw-animation-duration, var(--tw-duration, .15s)) var(--tw-ease, var(--sek-ease-out)) var(--tw-animation-delay, 0s) var(--tw-animation-iteration-count, 1) var(--tw-animation-direction, normal) var(--tw-animation-fill-mode, none);
+  --animate-out: exit var(--tw-animation-duration, var(--tw-duration, .15s)) var(--tw-ease, var(--sek-ease-out)) var(--tw-animation-delay, 0s) var(--tw-animation-iteration-count, 1) var(--tw-animation-direction, normal) var(--tw-animation-fill-mode, none);
+
+  /* Named animation for PreviewPanel's progress bar (replaces the old
+     arbitrary `animate-[preview-progress_1s_<symmetric-curve>_infinite]`
+     value) — curve fixed to ease-out, 1s duration unchanged. Named (not
+     arbitrary-value) so the reduced-motion loop exemption below can target
+     a stable, unescaped `.animate-preview-progress` class selector. */
+  --animate-preview-progress: preview-progress var(--sek-duration-mid) var(--sek-ease-out) infinite;
+}
+
+.sek-editor {
+  @apply bg-background text-foreground p-3 rounded-lg border border-input;
+  font-family: var(--sek-font-family-body);
+  font-size: var(--sek-font-size-sm);
+  line-height: 1.4em;
+  color-scheme: light;
+  box-sizing: border-box;
+}
+
+/* sba-6-1: admin-island scope. Minimal base — NOT the field-edge block above.
+   Islands mount inside wp-admin's own white/grey chrome (list-table cells,
+   portal containers on document.body); the field-edge padding/border/cream
+   background is a .sek-editor-only field-surface treatment. Only typography
+   that every island consumer needs travels here: the brand font family,
+   text colour, and light color-scheme. Background is deliberately absent —
+   whether a given island surface goes cream is a per-surface legibility
+   judgement made where each `.sek-admin` class is applied, not a blanket
+   rule baked into the scope itself. */
+.sek-admin {
+  @apply text-foreground;
+  font-family: var(--sek-font-family-body);
+  color-scheme: light;
+  box-sizing: border-box;
+}
+
+.sek-editor label + p {
+   @apply mt-0.5 mb-1.5;
+}
+
+.sek-editor label:not(:has( + p)) {
+   @apply mb-2;
+}
+
+#titlediv ~ .sek-editor {
+   margin-top: 8px;
+}
+
+.sek-editor *, .sek-admin * {
+  @apply border-border outline-ring/50;
+}
+
+@keyframes preview-progress {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(400%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @keyframes preview-progress {
+    0% { opacity: 0.4; }
+    100% { opacity: 1; }
+  }
+}
+
+/* Reduced-motion collapse (sba-5-3): durations floor to 1ms — NEVER 0, since
+   Radix Presence ties unmount to `animationend` and a 0-duration animation
+   may never fire it (dialog/select/popover close would hang). Delays zero.
+   Loop iteration counts are left alone (no clamp added anywhere below):
+   spinners (animate-spin), skeletons (animate-pulse), and the
+   preview-progress loop (animate-preview-progress, see the @theme addendum
+   above) are status information, not decoration — exempted via a `:not()`
+   guard on their known utility-class selectors rather than a new marker
+   class, so no consumer file needs editing to opt in or drift out of sync.
+   dnd-kit's inline `transition` styles are deliberately caught by this
+   block too (the `!important` beats their un-important inline style) per
+   the research file's gotcha — this is an accessibility override, not an
+   edit to any dnd-kit consumer's props. */
+@media (prefers-reduced-motion: reduce) {
+  .sek-editor *:not(.animate-spin):not(.animate-pulse):not(.animate-preview-progress),
+  .sek-admin *:not(.animate-spin):not(.animate-pulse):not(.animate-preview-progress) {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+@import './css/wp-overrides.css';

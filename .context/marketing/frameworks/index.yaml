@@ -1,0 +1,187 @@
+# Framework registry — enumerates the 17 marketing frameworks across the six
+# ordered categories following the SOSTAC-outer / RACE-inner spine. The workshop
+# skills (marketing orchestrator, marketing-framework runner) read this file to
+# discover which frameworks are in scope and to locate each framework's
+# definition file.
+#
+# Entry shape (order fixed): {id, category, status, weight, repeatable, summary, file}
+#
+# status values:
+#   active      — the framework is in the v1 set and eligible for deployment
+#   deprecated  — the framework has been retired; kept for historical traceability
+#
+# weight: 1-5 default ordering weight within category. Default is 3; the
+# project's question-corpus retrospective (category-retrospective) promotes
+# weights based on usage signal.
+#
+# repeatable: true ONLY on channel-plan and campaign-plan — the two
+# instance-parameterised frameworks that run once per channel / per campaign
+# (artefact grammar {framework-id}--{instance-id}-v{n}.md). Every other
+# framework carries repeatable: false and is singular (done-or-pending).
+#
+# file pointer: each entry names the framework's definition markdown file under
+# .context/marketing/frameworks/{file}. Coverage maps, facilitator notes,
+# consumes declarations, and primary sources live in those detail files.
+#
+# MAINTENANCE NOTE — id authority: the six category ids, the 5/4/1/4/1/2 counts,
+# the entry SHAPE, and the two repeatable flags are canonical here and are NOT
+# renegotiable downstream. The individual framework IDS below (other than the
+# spec-anchored channel-plan and campaign-plan) are a Phase 1 proposal: mf-2-1
+# (Categories 1-2 definitions) and mf-3-1 (Categories 3-6 definitions) are
+# AUTHORITATIVE for final id selection within the fixed counts. Any id those
+# tasks change MUST be backported to this registry in the same task and recorded
+# as a deviation, so the registry and the definition files never drift.
+
+total_frameworks: 17
+
+# Six categories in canonical order (SOSTAC stage in the comment):
+categories:
+  - situation-objectives   # S + O — where the subject stands; objectives + KPIs
+  - strategy               # S(trategy) — positioning + RACE-structured mandate
+  - channel-plans          # T(actics) 1/3 — always-on, stage-tagged per channel
+  - content-system         # T(actics) 2/3 — the cluster / repurposing engine
+  - campaigns              # T(actics) 3/3 — time-boxed bursts
+  - measurement            # C(ontrol) — measurement setup + reporting rhythm
+
+frameworks:
+  # Situation & Objectives (5) — SOSTAC S+O; opens the cycle
+  - id: audience-positioning-inputs
+    category: situation-objectives
+    status: active
+    weight: 3
+    repeatable: false
+    summary: "Pulls discovery foundation sections and the brand bundle into the cycle's situation picture — who the subject serves, how it is positioned, what it already says"
+    file: audience-positioning-inputs.md
+
+  - id: market-landscape-scan
+    category: situation-objectives
+    status: active
+    weight: 3
+    repeatable: false
+    summary: "Competitor and market landscape scan; the one workshop where live web research is a required facilitation move, since market conditions date fastest"
+    file: market-landscape-scan.md
+
+  - id: objective-setting
+    category: situation-objectives
+    status: active
+    weight: 3
+    repeatable: false
+    summary: "Sets the cycle's objectives; cycle-one defaults to input-based rather than outcome-based targets"
+    file: objective-setting.md
+
+  - id: capacity-envelope
+    category: situation-objectives
+    status: active
+    weight: 3
+    repeatable: false
+    summary: "Names the sustainable weekly-hours and monthly-budget ceiling as a hard constraint every later workshop checks proposed activity against"
+    file: capacity-envelope.md
+
+  - id: kpi-definition
+    category: situation-objectives
+    status: active
+    weight: 3
+    repeatable: false
+    summary: "Writes kpis.yaml — one stable stage-tagged id per objective; referenced but never redefined downstream"
+    file: kpi-definition.md
+
+  # Strategy (4) — SOSTAC S(trategy); positioning + RACE mandate
+  - id: positioning
+    category: strategy
+    status: active
+    weight: 3
+    repeatable: false
+    summary: "Settles how the subject wants to be understood relative to competitors and audience before any tactics are named"
+    file: positioning.md
+
+  - id: conversion-hub
+    category: strategy
+    status: active
+    weight: 3
+    repeatable: false
+    summary: "Works through the website's role as the always-on conversion destination — the pages and paths reach/act activity drives toward and where convert/engage actions happen — and the conversion actions each audience segment should complete there"
+    file: conversion-hub.md
+
+  - id: race-structuring
+    category: strategy
+    status: active
+    weight: 3
+    repeatable: false
+    summary: "Fixes the four-stage RACE vocabulary (reach, act, convert, engage) every Tactics category tags against"
+    file: race-structuring.md
+
+  - id: tactical-mandate
+    category: strategy
+    status: active
+    weight: 3
+    repeatable: false
+    summary: "Ties positioning and RACE-structuring into a single tactical mandate the three Tactics categories execute against"
+    file: tactical-mandate.md
+
+  # Channel Plans (1, repeatable) — SOSTAC T(actics) 1/3
+  - id: channel-plan
+    category: channel-plans
+    status: active
+    weight: 3
+    repeatable: true
+    summary: "Per-channel always-on plan: cadence, format, primary and secondary RACE stages; runs once per channel, instance-parameterised"
+    file: channel-plan.md
+
+  # Content System (4) — SOSTAC T(actics) 2/3
+  - id: pillar-cluster-architecture
+    category: content-system
+    status: active
+    weight: 3
+    repeatable: false
+    summary: "Establishes the content pillars and the cluster structure every derivative traces back to"
+    file: pillar-cluster-architecture.md
+
+  - id: repurposing-engine
+    category: content-system
+    status: active
+    weight: 3
+    repeatable: false
+    summary: "Anchor-to-derivative repurposing mechanics — one anchor piece feeding several genuinely-adapted derivatives across channels"
+    file: repurposing-engine.md
+
+  - id: production-workflow
+    category: content-system
+    status: active
+    weight: 3
+    repeatable: false
+    summary: "Turns the repurposing motion into a sustainable production cadence within the capacity envelope"
+    file: production-workflow.md
+
+  - id: editorial-calendar
+    category: content-system
+    status: active
+    weight: 3
+    repeatable: false
+    summary: "Establishes the subject's editorial-calendar operating conventions — which pillars and channels populate the calendar and the publishing rhythm per channel, and how campaign bursts and derivative pieces slot into the schedule"
+    file: editorial-calendar.md
+
+  # Campaigns (1, repeatable) — SOSTAC T(actics) 3/3
+  - id: campaign-plan
+    category: campaigns
+    status: active
+    weight: 3
+    repeatable: true
+    summary: "Per-campaign time-boxed burst: objective, timeframe, RACE stages targeted, which channels and content it borrows; runs once per campaign, instance-parameterised"
+    file: campaign-plan.md
+
+  # Measurement (2) — SOSTAC C(ontrol); closes the cycle back to Category 1
+  - id: measurement-setup
+    category: measurement
+    status: active
+    weight: 3
+    repeatable: false
+    summary: "Sets up the measurement infrastructure; reads kpis.yaml to structure reporting and never redefines a KPI id"
+    file: measurement-setup.md
+
+  - id: reporting-rhythm
+    category: measurement
+    status: active
+    weight: 3
+    repeatable: false
+    summary: "Defines how the monthly and quarterly review routes consume logs, calendar, and measurement data across the cycle"
+    file: reporting-rhythm.md

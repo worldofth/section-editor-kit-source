@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/react-component.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator prompt adapted for mixed PHP/React task — AdminPages restructuring plus React data flow wiring"
+    - "Evaluator includes browser testing scenarios for section config editing flow"
+    - "Generator prompt embeds acceptance-criteria lesson: round-trip explicitly out of scope for Phase 4, but UI field-type addition must actually work"
+    - "Predecessor Output section draws from cev2-2-1 and cev2-3-1 execution results (AdminPages.loadFieldTypes, ComponentSelectorModal multi-select)"

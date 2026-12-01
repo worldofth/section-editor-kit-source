@@ -1,0 +1,382 @@
+spec: config-editor-fixes
+total_sessions: 42
+last_session: 42
+
+sessions:
+  - number: 1
+    timestamp: 2026-04-16T14:30:00Z
+    task_id: cef-1-1
+    task_title: "Update post-object.yaml: model post_type as repeater of strings"
+    status: passed
+    type: standard
+    file: session-001.md
+    lessons_applied: [refactors-replace]
+
+  - number: 2
+    timestamp: 2026-04-16T14:45:00Z
+    task_id: cef-1-2
+    task_title: "Update ConfigTransformer.php to round-trip post_type as array"
+    status: passed
+    type: standard
+    file: session-002.md
+    lessons_applied: [reconciliation-awareness]
+
+  - number: 3
+    timestamp: 2026-04-16T16:00:00Z
+    task_id: cef-1-review
+    task_title: "Phase 1 review — Fix save crash"
+    status: passed
+    type: review-fix
+    file: session-003.md
+    lessons_applied: [reconciliation-awareness]
+
+  - number: 4
+    timestamp: 2026-04-16T17:45:00Z
+    task_id: cef-2-1
+    task_title: "Extend showcase.yaml: add children with inline sections, hidden, triggersPreviewRefresh"
+    status: passed
+    type: standard
+    file: session-004.md
+    lessons_applied: []
+
+  - number: 5
+    timestamp: 2026-04-16T18:30:00Z
+    task_id: cef-2-review
+    task_title: "Phase 2 review — Showcase fixture extension"
+    status: passed
+    type: review-fix
+    file: session-005.md
+    lessons_applied: []
+
+  - number: 6
+    timestamp: 2026-04-16T19:00:00Z
+    task_id: cef-2-2
+    task_title: "Remove dev harness (src/dev/, dev.html, dev:harness, lint-config-dev)"
+    status: passed
+    type: standard
+    file: session-006.md
+    lessons_applied: [refactors-replace, out-of-scope-validation]
+
+  - number: 7
+    timestamp: 2026-04-16T19:15:00Z
+    task_id: cef-3-1
+    task_title: "Phase 3 round-trip audit: showcase.yaml — findings"
+    status: passed
+    type: standard
+    file: session-007.md
+    lessons_applied: [out-of-scope-validation]
+
+  - number: 8
+    timestamp: 2026-04-16T19:45:00Z
+    task_id: cef-3-review
+    task_title: "Phase 3 review — Audit findings"
+    status: passed
+    type: review-fix
+    file: session-008.md
+    lessons_applied: []
+
+  - number: 9
+    timestamp: 2026-04-16T20:00:00Z
+    task_id: cef-4-1
+    task_title: "Fix children.sections + repeater nested fields preservation (DL-1 + DL-4)"
+    status: passed
+    type: standard
+    file: session-009.md
+    lessons_applied: [fix-all-errors, reconciliation-awareness]
+
+  - number: 10
+    timestamp: 2026-04-16T20:15:00Z
+    task_id: cef-4-2
+    task_title: "Fix childrenMultiple storage-key mismatch (DL-2)"
+    status: passed
+    type: standard
+    file: session-010.md
+    lessons_applied: [reconciliation-awareness]
+
+  - number: 11
+    timestamp: 2026-04-16T20:30:00Z
+    task_id: cef-4-3
+    task_title: "Create hidden.yaml field-type with config-edit value control (DL-3)"
+    status: passed
+    type: standard
+    file: session-011.md
+    lessons_applied: [reconciliation-awareness]
+
+  - number: 12
+    timestamp: 2026-04-16T21:00:00Z
+    task_id: cef-4-4
+    task_title: "Stabilise select.options key ordering (SD-1)"
+    status: passed
+    type: standard
+    file: session-012.md
+    lessons_applied: [fix-all-errors, reconciliation-awareness]
+
+  - number: 13
+    timestamp: 2026-04-16T21:15:00Z
+    task_id: cef-4-5
+    task_title: "Resolve empty-array serialisation: choose [] / omit / guard (SD-2b)"
+    status: passed
+    type: deviation
+    file: session-013.md
+    lessons_applied: [fix-all-errors]
+
+  - number: 14
+    timestamp: 2026-04-17T00:00:00Z
+    task_id: cef-4-review
+    task_title: "Phase 4 review — Drift fixes"
+    status: passed
+    type: review-fix
+    file: session-014.md
+    lessons_applied: []
+
+  - number: 15
+    timestamp: 2026-04-17T00:00:00Z
+    task_id: cef-5-1
+    task_title: "Spike: verify child-section.yaml integration approach + locate picker exclusion"
+    status: passed
+    type: standard
+    file: session-015.md
+    lessons_applied: [spec-category-assumption-verification, out-of-scope-validation]
+
+  - number: 16
+    timestamp: 2026-04-17T12:00:00Z
+    task_id: cef-5-2
+    task_title: "Create child-section.yaml, update children.yaml, exclude child-section from picker"
+    status: passed
+    type: standard
+    file: session-016.md
+    lessons_applied: [spec-category-assumption-verification]
+
+  - number: 17
+    timestamp: 2026-04-17T12:30:00Z
+    task_id: cef-5-3
+    task_title: "Build visual distinction between handle-ref and inline child sections in children-field editor"
+    status: passed
+    type: standard
+    file: session-017.md
+    lessons_applied: []
+
+  - number: 18
+    timestamp: 2026-04-17T16:45:00Z
+    task_id: cef-5-review
+    task_title: "Phase 5 review — Inline nested-section editor UI"
+    status: passed
+    type: review-documentation
+    file: session-018.md
+    lessons_applied: [schema-generation-invariant, mutation-context-wiring, spec-category-assumption-verification]
+
+  - number: 19
+    timestamp: 2026-04-17T17:15:00Z
+    task_id: cef-6-1
+    task_title: "Define COMMON_OPTION_HANDLES constant in FieldRenderer"
+    status: passed
+    type: standard
+    file: session-019.md
+    lessons_applied: []
+
+  - number: 20
+    timestamp: 2026-04-17T15:25:22Z
+    task_id: cef-6-2
+    task_title: "Wrap field editor render in implicit Content/Options tabs"
+    status: passed
+    type: deviation
+    file: session-020.md
+    lessons_applied: [portal-container-radix, premature-abstraction]
+
+  - number: 21
+    timestamp: 2026-04-17T17:50:00Z
+    task_id: cef-6-review
+    task_title: "Phase 6 review — Two-tab field editor UX"
+    status: passed
+    type: review-documentation
+    file: session-021.md
+    lessons_applied: []
+
+  - number: 22
+    timestamp: 2026-04-17T19:30:00Z
+    task_id: cef-review-full
+    task_title: "Full-spec review"
+    status: passed
+    type: review
+    file: session-022.md
+    lessons_applied: []
+
+  - number: 23
+    timestamp: 2026-04-17T20:15:00Z
+    task_id: cef-7-0
+    task_title: "Apply approved lesson + template catalogue housekeeping from cef-review-full Decisions 2 & 3"
+    status: passed
+    type: standard
+    file: session-023-cef-7-0.md
+    lessons_applied: [refactors-replace, premature-abstraction]
+
+  - number: 24
+    timestamp: 2026-04-17T20:15:00Z
+    task_id: cef-7-1
+    task_title: "Spike — field-type inventory & render-path audit (produce render-path-audit.md)"
+    status: passed
+    type: standard
+    file: session-024.md
+    lessons_applied: [out-of-scope-validation, spec-category-assumption-verification]
+
+  - number: 25
+    timestamp: 2026-04-17T21:00:00Z
+    task_id: cef-7-2
+    task_title: "Author kitchen-sink section YAML + Blade template + register under main content-type"
+    status: passed
+    type: deviation
+    file: session-025.md
+    lessons_applied: [handoff-runtime-read, spec-category-assumption-verification, config-enablement]
+
+  - number: 26
+    timestamp: 2026-04-18T09:55:00Z
+    task_id: cef-7-3
+    task_title: "Impromptu fix — validateConfig crash on mixed-handle sections (unblocks cef-7-3)"
+    status: passed
+    type: impromptu-fix
+    file: session-026.md
+    lessons_applied: []
+
+  - number: 27
+    timestamp: 2026-04-18T14:00:00Z
+    task_id: cef-7-3
+    task_title: "Browser round-trip + render validation against kitchen-sink (produce render-fidelity-findings.md)"
+    status: passed
+    type: deviation
+    file: session-027.md
+    lessons_applied: [handoff-runtime-read, reconciliation-awareness, fixture-isolation-for-round-trip-tests, out-of-scope-validation, spec-assumed-URL-verification]
+
+  - number: 28
+    timestamp: 2026-04-19T00:00:00Z
+    task_id: cef-7-4
+    task_title: "Blade fixture fixes — ksFile + ksGallery + ksRepeater array/nesting handling"
+    status: passed
+    type: standard
+    file: session-028.md
+    lessons_applied: [fix-all-errors]
+
+  - number: 29
+    timestamp: 2026-04-19T10:00:00Z
+    task_id: cef-7-5
+    task_title: "Multi-value field storage shape — fix ksSelectMultiple + ksCheckbox string/array mismatch"
+    status: passed
+    type: deviation
+    file: session-029.md
+    lessons_applied: [reconciliation-awareness, fix-all-errors, schema-generation-invariant, compound-field-storage]
+
+  - number: 30
+    timestamp: 2026-04-19T12:00:00Z
+    task_id: cef-7-6
+    task_title: "Hidden field value propagation — pre-populate stored values from YAML config on section creation (HEADLINE)"
+    status: passed
+    type: standard
+    file: session-030.md
+    lessons_applied: [reconciliation-awareness, mutation-context-wiring]
+
+  - number: 31
+    timestamp: 2026-04-19T14:00:00Z
+    task_id: cef-7-7
+    task_title: "Verification pass — re-run browser render-fidelity validation with no fixture workarounds (produce verification-pass.md)"
+    status: passed
+    type: standard
+    file: session-031.md
+    lessons_applied: [browser-crash-fallback-via-analysis, fixture-isolation-for-round-trip-tests, spec-assumed-URL-verification]
+
+  - number: 32
+    timestamp: 2026-04-19T15:00:00Z
+    task_id: cef-7-7
+    task_title: "Impromptu fix — ksSections Blade crash (RF-1, user-applied)"
+    status: passed
+    type: impromptu-fix
+    file: session-032.md
+    lessons_applied: []
+
+  - number: 33
+    timestamp: 2026-04-19T16:00:00Z
+    task_id: cef-7-8
+    task_title: "Fix live-preview XHR empty sections[] on initial add-section / add-child"
+    status: passed
+    type: standard
+    file: session-033.md
+    lessons_applied: [mutation-context-wiring, reconciliation-awareness]
+
+  - number: 34
+    timestamp: 2026-04-19T17:00:00Z
+    task_id: cef-7-9
+    task_title: "Fix oembed field preview re-rendering on unrelated field changes (memoisation / reference stability)"
+    status: passed
+    type: standard
+    file: session-034.md
+    lessons_applied: []
+
+  - number: 35
+    timestamp: 2026-04-19T18:30:00Z
+    task_id: cef-7-review
+    task_title: "Phase 7 review — End-to-end render-fidelity validation"
+    status: passed
+    type: review-fix
+    file: session-035.md
+    lessons_applied: [browser-crash-fallback-via-analysis, sweep-table-in-handoff, spec-assumed-URL-verification]
+
+  - number: 36
+    timestamp: 2026-04-19T19:30:00Z
+    task_id: cef-8-1
+    task_title: "Audit spike — config-editor field-type config-edit form inventory"
+    status: passed
+    type: standard
+    file: session-036.md
+    lessons_applied: [spec-category-assumption-verification, out-of-scope-validation]
+
+  - number: 37
+    timestamp: 2026-04-19T20:15:00Z
+    task_id: cef-8-2
+    task_title: "Pre-authoring fix batch — repair broken field-type config-edit forms"
+    status: passed
+    type: deviation
+    file: session-037.md
+    lessons_applied: [fix-all-errors, reconciliation-awareness, schema-generation-invariant]
+
+  - number: 38
+    timestamp: 2026-04-19T20:45:00Z
+    task_id: cef-8-3
+    task_title: "Author kitchen-sink-arc-b section through the config-editor UI"
+    status: passed
+    type: standard
+    file: session-038.md
+    lessons_applied: [fixture-isolation-for-round-trip-tests, browser-crash-fallback-via-analysis, spec-assumed-URL-verification, reconciliation-awareness, handoff-runtime-read]
+
+  - number: 39
+    timestamp: 2026-04-19T21:30:00Z
+    task_id: cef-8-4
+    task_title: "Full round-trip verification on config-editor-authored fixture (Arc B)"
+    status: passed
+    type: standard
+    file: session-039.md
+    lessons_applied: [browser-crash-fallback-via-analysis, fixture-isolation-for-round-trip-tests, spec-assumed-URL-verification, handoff-runtime-read]
+
+  - number: 40
+    timestamp: 2026-04-19T22:00:00Z
+    task_id: cef-8-5
+    task_title: "Fix Arc-B round-trip blockers + carry-over UX bugs (R-1, N-1, B-1, B-2)"
+    status: passed
+    type: deviation
+    file: session-040.md
+    lessons_applied: [fix-all-errors, schema-generation-invariant, reconciliation-awareness, out-of-scope-validation]
+
+  - number: 41
+    timestamp: 2026-04-21T09:00:00Z
+    task_id: cef-8-review
+    task_title: "Phase 8 review — Full end-to-end through the config editor (Arc B)"
+    status: passed
+    type: review-fix
+    file: session-041.md
+    lessons_applied: []
+
+  - number: 42
+    timestamp: 2026-04-21T09:08:36Z
+    task_id: cef-final
+    task_title: "Spec completion — remove from active, add to completed"
+    status: passed
+    type: standard
+    file: session-042.md
+    lessons_applied: []

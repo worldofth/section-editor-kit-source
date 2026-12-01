@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Added generator/predecessor-output.md naming the ifm-3-1 runner contract and the existing case 5 in parity-cases.json (source-missing → no-op, no failure)."
+    - "Added generator/existing-coverage.md naming the gap: case 5 covers the runner's behaviour, but no spec asserts the user-facing surface (no toast, no UI side-effect) when the rule's source is missing."
+    - "Evaluator Phase 1 keeps type-check/lint/test/php-test (NO browser, NO build — this is unit-level + assertion-level test work; no UI changes)."
+    - "Evaluator qualitative review focuses on cross-source parity (TS and PHP both honour silent-skip), no false-positive failures emitted in either runner, and assertion-level Playwright coverage shape (if added)."
+    - "Documentation prompt is standard-variant — the silent-skip behaviour is the existing contract; no expected deviation."

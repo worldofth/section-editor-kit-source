@@ -1,0 +1,9 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    coding: templates/coding/general.md
+    validation: templates/validation/lightweight.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Scout step skipped — 3 context files, trivial task"
+    - "Lightweight validation — only YAML files changed"

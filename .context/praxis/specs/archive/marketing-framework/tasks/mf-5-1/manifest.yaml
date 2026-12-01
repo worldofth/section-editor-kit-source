@@ -1,0 +1,14 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/skill-implementation.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator adapts skill-implementation.md on the lightweight no-phase-gates ad-hoc branch (bcf-6-2 check archetype, four-instance precedent) — NOT session-skill.md; the sub-two-minute contract forbids gate ceremony"
+    - "Four refusal branches pre-pinned mirroring the runner's settled B1-B4 order (foundation / marketing tree / subject not bootstrapped / no active cycle), each with the no-write closing-sentence contract adapted to 'No log entry was written.'"
+    - "Closed-month guard pre-pinned against init File 10's immutability comment and the orchestrator's completed:-keyed stub discrimination — the route refuses appends into a month whose monthly review carries completed:"
+    - "Donor boundary deliberately NOT transferred: brand check is user-initiated-only, but the orchestrator's overdue-log cadence tier legitimately suggests this route"
+    - "Cross-source parity table embedded in the prompt with verbatim anchors (no separate canonical-sources.md — the spec's established no-third-describing-surface reasoning)"
+    - "Evaluator Phase Po ACTIVE (project-portable deliverable, per spec convention overriding the praxis default-skip); Phase A included per spec-local precedent (mf-4-1/mf-4-2) despite two-pass-acceptance-audit not being in the lessons array"
+    - "Documentation adapts deviation.md with standard-variant fallback; Step 3a expects a 'no row closes this task' AVL disposition citing A4's structural realisation (commit-per-exchange) with closure deferred to Phase 8"

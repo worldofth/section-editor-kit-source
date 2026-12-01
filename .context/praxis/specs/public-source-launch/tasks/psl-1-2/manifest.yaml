@@ -1,0 +1,17 @@
+task_id: psl-1-2
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/php-evaluator.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapted from general.md: PHP across both plugins and packages/sek-core plus one release-checker list edit. Carries the corrected contract read (free fires sek/register_extensions at plugins_loaded priority 5 inside sek_bootstrap(); Pro adds its listener in Bootstrap::register() from a priority-10 closure, so it never runs; BootstrapTest passes only by firing the action by hand)."
+    - "The generator self-runs the gates under general.md's sanctioned 'self-run gates' exception (a release gate's allowlist and a version-guarded cross-plugin file): make test, --testdox for the new Pro test, the checker's Vitest file, release:free, and a wp plugin list before/after one admin request."
+    - "Refactor-template advisory overridden by the plan: isPremiumPluginActive() and getPremiumFieldTypesDirectory() are deleted (not retained as delegates) and both test subclasses (AdminPagesTest CrossPluginTestableAdminPages, AdminPagesFieldTypeLoaderTest) move to one new registry seam."
+    - "Validations changed at create-next-tasks (maker-approved): `test` added, giving [php-test, test, release-free, browser], because scripts/check-package.test.ts asserts TIER_B_ALLOWLIST has 5 entries and must change to 3."
+    - "Evaluator adapted from php-evaluator.md (selection rule: a PHP gate and none of type-check/lint/build): adds the Vitest suite, release:free, a contract-verification phase (no hand-fired action in the new test; the generator's mutant record; a wp eval-file read of the live registry on both sites; guards intact and both plugins active after a request; free reads no Pro path), and a browser read of each site's data-field-types payload on the config editor's section create page."
+    - "Fact correction at authoring: Pro's configs/field-types/ holds only global-section.yaml; auto-uuid is registry-only, so the browser check expects global-section on premium and its absence on free, and auto-uuid only in the registry read."
+    - "Documentation: standard.md (runtime switch kept), haiku (no register work). Diagram field-type-addition-surface.md evaluated. Notes that lesson wp-cross-plugin-hook-contract still states the old hierarchy; amending it belongs to psl-1-review."
+    - "Context delivery: Mode B (empty context[] plus an annotated runtime-read list)."
+    - "Round-1 fixes (task-creation-review-1.md): H3 the evaluator's expected Pro-path sweep hits now include tests/bootstrap.php and ConfigTransformerTest.php; H6 check-package.test.ts has two length assertions (:424, :442) and builds a synthetic tree (release:free proves the list against real source); L1 runnable commands spell full paths; L2 commit subject 71 characters."

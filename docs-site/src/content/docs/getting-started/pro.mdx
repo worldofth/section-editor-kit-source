@@ -1,0 +1,101 @@
+---
+title: "Get Section Editor Kit Pro"
+description: "Get Section Editor Kit Pro, the premium plugin: what it needs, how to install it beside the free plugin, and how to activate its licence."
+---
+
+import Premium from '../../../components/Premium.astro';
+
+Section Editor Kit Pro (Pro for short) is the premium plugin. The features
+these docs mark **Premium** ship in it: global sections, Section Usage, and
+Mass Migration among them. Pro is an add-on to the free Section Editor Kit
+(SEK) plugin, so the free plugin must be installed and active first. This page
+covers what Pro needs, where to get it, how to install it, how to activate its
+licence, and how it updates.
+
+## What Pro needs
+
+- **WordPress** 6.7 or later.
+- **PHP** 8.2 or later.
+- **The free SEK plugin**, version 1.0.0 or later, installed and active. The
+  [Download](/getting-started/download/) page covers it.
+
+WordPress checks the first two when you install Pro: below either, **Install
+Now** stops with "The package could not be installed." and says which version
+Pro needs. WordPress also checks that the free plugin is installed and active
+before it activates Pro. Pro checks the free plugin's version itself. [If the
+free plugin is missing or too old](#if-the-free-plugin-is-missing-or-too-old)
+covers both cases.
+
+## Get the plugin
+
+Pro is offered on [the compare page](https://www.sectioneditorkit.com/compare/),
+which sets the free and premium plugins side by side. It is sold through
+Freemius. After you buy it, keep the Section Editor Kit Pro ZIP from your
+purchase: the next section installs it.
+
+## Install the plugin
+
+1. Install and activate the free plugin, as in
+   [Download](/getting-started/download/).
+2. In the WordPress admin, go to **Plugins**, then **Add Plugin**.
+3. Select **Upload Plugin** and choose the Section Editor Kit Pro ZIP from your
+   purchase.
+4. Select **Install Now**.
+5. Select **Activate Plugin**.
+
+These are the labels in WordPress 7.1. WordPress shows **Upload Plugin** only
+to accounts that can upload plugins (the `upload_plugins` capability). Pro
+installs into its own folder, `section-editor-kit-pro/`, next to the free
+plugin's `section-editor-kit/`.
+
+Once both plugins are active, the premium admin pages appear under **Config
+Editor**. [The Config Editor page](/defining-sections/config-editor/#premium-admin-surfaces)
+describes them.
+
+### If the free plugin is missing or too old
+
+Pro will not run without the free plugin, and the two cases look different.
+
+- **The free plugin is not installed, or is installed but inactive.**
+  WordPress will not activate Pro. On the **Plugins** screen, **Activate**
+  appears as plain text instead of a link, and trying to activate Pro anyway
+  stops with an error that reads "Section Editor Kit Pro requires 1 plugin to
+  be installed and activated", followed by the name of the plugin it needs.
+  Install or activate the free plugin, then activate Pro.
+- **The free plugin is active but older than 1.0.0.** WordPress lets Pro
+  activate, and Pro then deactivates itself and shows this notice: "Section
+  Editor Kit Pro requires Section Editor Kit 1.0.0 or higher to be active. The
+  premium plugin has been deactivated." Update the free plugin, then activate
+  Pro again.
+
+## Activate your licence
+
+Pro adds a **Licence** page under **Config Editor** in the admin menu. It is
+there for accounts that can manage options (the `manage_options` capability).
+
+Until a licence is active, the **Licence** page shows the licence-activation
+screen. Use that screen to activate your licence. Once a licence is active, the
+page shows a **Manage your licence** link instead, and a short note that a
+licence keeps Pro up to date.
+
+Pro's features work without a licence. A licence is about updates, covered
+next.
+
+## Update the plugin
+
+A licence keeps Pro up to date. When an update is available it appears on
+WordPress's own updates screen (**Dashboard**, then **Updates**), and you
+install it as you would any plugin update. Pro stays in its
+`section-editor-kit-pro/` folder across the update, and your licence and the
+premium pages keep working.
+
+## Where to go next
+
+- [Global sections](/core-concepts/global-sections/) <Premium />: sharing one
+  section instance across many pages.
+- [Mass Migration](/schema-evolution/mass-migration/) <Premium />: rolling a
+  config change out across every existing instance of a section.
+- [The Config Editor](/defining-sections/config-editor/#premium-admin-surfaces):
+  the premium admin pages that appear under **Config Editor**.
+- [Install](/getting-started/install/): the theme side, once the plugins are
+  active.

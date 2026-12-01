@@ -1,0 +1,37 @@
+task_id: psl-3-5
+title: "Version 1.0.1 (free header, constant, readme, changelog, docs changelog), Pro minimum to 1.0.1, Tested up to checked against WordPress 7.2, .pot regenerated"
+phase: 3
+
+pipeline:
+  - step: generator
+    optional: false
+    model: sonnet
+    prompt: generator/prompt.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    optional: false
+    model: sonnet
+    prompt: evaluator/prompt.md
+    context: []
+    dynamic:
+      handoffs: from:generator
+    handoff: handoffs/evaluator-result.md
+
+  - step: documentation
+    optional: false
+    model: sonnet   # register work: closes [psl-3-4a → psl-3-5], may emit [psl-3-5 → psl-6-4] (Tested up to hand-off); two repos to stage
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

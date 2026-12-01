@@ -1,0 +1,12 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapts general.md to a small documentation-addition shape: append a new subsection to docker/README.md (anchored to the existing First-Time Database Bootstrap section) covering the composer require → composer install → make wp plugin activate flow that wpi-1-1 just landed. The deliverable is one Markdown edit to docker/README.md; no other file is touched."
+    - "Evaluator uses markdown-only variant (prompt-markdown-only.md). Phase S verifies the new subsection is present and references the correct plugin slugs and WP-CLI commands; Phase Po skipped with documented rationale (docker/README.md documents this project's two-site Docker setup; portability across projects is not a goal)."
+    - "Predecessor Output section in the generator prompt instructs runtime reads of wpi-1-1's generator-result handoff (for exact composer.json line ranges and verbatim WP-CLI command output) and the live site/composer.json (for the actual landed shape, since the plan's line numbers may have drifted after wpi-1-1's edit)."
+    - "Documentation uses standard.md; no deviation expected for a deterministic documentation addition."
+    - "Working-directory placeholder substituted with literal /data/projects/wp-component-editor/."

@@ -1,0 +1,34 @@
+---
+// DIRECTION CONTRACT — website/home — section "product-showcase" — variant A (in-box)
+// thesis: A large, unannotated product screenshot as its own beat — the full-screen SEK-in-WordPress
+//         capture (WP admin chrome + the live-preview split-pane, mid-edit), framed and click-to-
+//         enlarge. Let the product speak: no heading, no annotation, just the image at size. The full
+//         WordPress UI grounds it as "SEK running in real WordPress", not a cropped mock.
+// budget-profile:
+//   color-strategy:          restrained   (neutrals + the framed screenshot; no accent family in play)
+//   typographic-expression:  restrained   (no type — image only)
+//   depth-materiality:       considered   (4px frame, border + soft shadow; the lightbox scrim on open)
+//   motion:                  restrained   (no entrance; only the hover shadow + lightbox transition)
+//   delight:                 considered   (click-to-enlarge — a composed interactive moment)
+// variant-basis: in-box
+// Isolation render for the home product-showcase section pin (home-section-08). render-link target.
+// Static subset: plain class, real markup, no className/class:list/{expr}/client:*.
+import '../../../../../playground.css'
+import ProductShowcase from '../../../../components/sections/ProductShowcase.astro'
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <style is:inline>@import url('https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap');</style>
+    <title>home · product-showcase — variant A (in-box)</title>
+  </head>
+  <body class="bg-surface text-on-surface text-[length:var(--sek-font-size-md)]">
+    <section class="section py-24">
+      <ProductShowcase />
+    </section>
+  </body>
+</html>

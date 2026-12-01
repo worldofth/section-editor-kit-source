@@ -1,0 +1,66 @@
+task_id: psl-4-3
+title: "Public README (story-led, live-preview-lifecycle tour, links THIRD-PARTY.md), operations/publish-source.md and accounts.md Block J2; free-only Docker proof at a maker gate"
+phase: 4
+
+# Pipeline shape: templates/base/human-gate-pipeline.yaml (default gate position, after the
+# evaluator). Its header rules carry the gate semantics; task specifics only:
+# - Gate `maker-review` has two parts: README copy approval (rule (h), copy-approval variant),
+#   then the free-only Docker proof the maker runs with handoffs/free-stack.sh (rule (i)
+#   Maker-run fences: one `bash <file> > <log> 2>&1` line, never rewritten).
+# - Announce before dispatch (rule (f)): the Docker proof recreates the monorepo's sek-free
+#   containers on an export clone's tree until the script's trap restores them; the dev site is
+#   unavailable meanwhile; the script copies the two untracked env files into the clone with cp.
+# - THIRD-PARTY.md itself is psl-4-2's deliverable (maker decision 2026-11-27); the README links it.
+
+pipeline:
+  - step: generator
+    optional: false
+    model: sonnet
+    prompt: generator/prompt.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    optional: false
+    model: sonnet
+    prompt: evaluator/prompt.md
+    context: []
+    dynamic:
+      handoffs: from:generator   # after a revise round, also the latest gate result
+    handoff: handoffs/evaluator-result.md
+
+  - step: maker-review
+    optional: false
+    type: human
+    prompt: maker-review/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+    handoff: handoffs/maker-review-result.md
+    decisions:
+      approve:
+        next: documentation
+        description: The maker approves the README copy and the free-only Docker proof passed (PHPUnit and spot-check-free green, the dev site restored). Documentation records the task as passed.
+      revise:
+        next: generator
+        description: The maker names concrete changes (README copy, or an instruction the Docker proof showed wrong). The generator applies only those, the evaluator re-runs, and the gate re-opens. Not counted as a failure (rule b).
+      abort:
+        next: documentation
+        description: The maker stops the task. Documentation records it as failed with failure_count 3 and the maker's reason.
+
+  - step: documentation
+    optional: false
+    model: sonnet   # register work: closes the SITE=free and spot-check-free notes, emits notes to psl-4-4 and psl-4-review
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

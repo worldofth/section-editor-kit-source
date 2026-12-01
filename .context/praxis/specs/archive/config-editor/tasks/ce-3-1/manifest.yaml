@@ -1,0 +1,10 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/deviation.md
+  customisations:
+    - "Generator prompt authored from scratch for YAML config authoring — general.md structure adapted with task-specific type-cascade sections, showWhen constraint guidance, and schema cross-check instructions"
+    - "Evaluator stripped all mechanical checks (no php-test, type-check, lint, build) — browser-only validation with representative type coverage scenarios instead of exhaustive testing"
+    - "Documentation defaults to deviation template due to 8hr complexity and high deviation risk flagged in spec"

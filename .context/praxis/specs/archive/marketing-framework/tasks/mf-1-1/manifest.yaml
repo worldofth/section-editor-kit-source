@@ -1,0 +1,11 @@
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/skill-implementation.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Evaluator uses the markdown-only variant per the plan's uniform Evaluator Selection decision (2026-07-20) — no npm/PHP gates apply to any deliverable in this spec"
+    - "Evaluator Phase Po (portability grep) ACTIVE against .frameworks/marketing/ deliverables — this framework is explicitly project-portable; grep targets authoring-project identifiers (sek, section-editor-kit, wp-component-editor, tom-hopkins). The .claude/skills/marketing/SKILL.md dispatch skill and .frameworks/README.md registration are project-surface files and exempt"
+    - "Scope addition (human-approved at plan time): backfill the missing '### brand' registry entry in .frameworks/README.md in the same edit"
+    - "Lessons embedded: deterministic-dispatch-vs-dynamic-execution (dispatch skill is thin deterministic resolution, no inference layer), three-layered-portability-discipline (prompt directive layer + evaluator grep layer; brand donor files serve as the canonical placeholder-content layer)"

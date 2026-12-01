@@ -1,0 +1,25 @@
+page: "home"
+altitude: "section"
+variant-basis: "in-box"
+interactivity-flags:
+  - "mobile-nav-toggle: below 48rem the toggle reveals a sheet carrying the nav links AND the starter-kit CTA. This is a NON-MODAL disclosure, not a dialog — deliberately NO focus trap and NO scroll-lock (both are modal-dialog machinery: touch, the primary interaction, has no focus-trap concept, and the sheet never makes the page inert, so there is no background to contain focus against). Demoed as a pure-CSS peer-checked checkbox (the pointer affordance). Preferred downstream model (B): keep the sheet's links in the a11y tree while visually collapsed via opacity/height, NOT display:none (this grid-rows/opacity technique already does) so keyboard/SR users reach them directly; keyboard users Tab straight to the links and :focus-within on the sheet reveals it; each revealed link needs a visible focus ring; the pointer toggle carries aria-hidden + tabindex=-1 (a pointer-only convenience, since AT already reaches the links). Alternative model (A): if the links are display:none when collapsed, the toggle must instead be a real <button> with aria-expanded/aria-controls. Pick ONE model, don't mix (mixing yields an aria-expanded that lies). Optional Esc-to-close in either model."
+  - "reduced-motion-collapse: the mobile sheet's 400ms grid-rows+opacity open/close transition and the 250ms nav hover transitions must collapse to 1ms with state preserved under prefers-reduced-motion. determinism.css masks this in the playground, so the static demo does not implement the collapse — the production toggle must."
+  - "active-route-marker: the persistent primary underline under 'How it works' is a static current-route stand-in. The real active-route state is keyed downstream at production-port time; the static subset has no {expr}/props to drive it."
+provenance:
+  - ".context/brand/subjects/wp-component-editor/system/tokens.json"
+  - ".context/brand/subjects/wp-component-editor/system/voice.yaml"
+  - ".context/brand/subjects/wp-component-editor/system/rules.json"
+  - ".context/frontend/subjects/wp-component-editor/targets/website/sitemap.md"
+  - ".context/frontend/subjects/wp-component-editor/targets/website/section-families.md"
+  - ".context/frontend/subjects/wp-component-editor/design-contract.md"
+budget-profile:
+  color-strategy: "considered"
+  typographic-expression: "considered"
+  depth-materiality: "considered"
+  motion: "considered"
+  delight: "considered"
+child-references:
+  - altitude: "element"
+    id: "home-element-01"
+    variant: "on-light"
+render-link: "pages/website/sections/site-header.astro"

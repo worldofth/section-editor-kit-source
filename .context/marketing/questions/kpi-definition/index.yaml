@@ -1,0 +1,58 @@
+framework-id: kpi-definition
+framework-category: situation-objectives
+coverage-lenses:
+  - objective-to-kpi-mapping
+  - race-stage-tagging
+  - kpi-type-classification
+  - baseline-and-target
+  - source-of-truth
+
+questions:
+  - id: one-kpi-per-objective
+    weight: 3
+    lens: objective-to-kpi-mapping
+    status: active
+    summary: "Names the single number that would tell whether a specific objective is working"
+    file: one-kpi-per-objective.md
+
+  - id: kpi-stability-commitment
+    weight: 3
+    lens: objective-to-kpi-mapping
+    status: active
+    summary: "Tests willingness to keep measuring the same thing under a stable id for the whole cycle"
+    file: kpi-stability-commitment.md
+
+  - id: kpi-race-stage-fit
+    weight: 3
+    lens: race-stage-tagging
+    status: active
+    summary: "Checks whether a KPI actually measures the RACE stage its objective is really about"
+    file: kpi-race-stage-fit.md
+
+  - id: business-impact-or-engagement
+    weight: 3
+    lens: kpi-type-classification
+    status: active
+    summary: "Distinguishes a metric that shows genuine business improvement from a signal along the way"
+    file: business-impact-or-engagement.md
+
+  - id: realistic-baseline-and-target
+    weight: 3
+    lens: baseline-and-target
+    status: active
+    summary: "Sets a realistic starting value (or none) alongside a realistic target for the cycle"
+    file: realistic-baseline-and-target.md
+
+  - id: exact-source-of-truth
+    weight: 3
+    lens: source-of-truth
+    status: active
+    summary: "Names exactly where a KPI's number will be read from every month, with no ambiguity"
+    file: exact-source-of-truth.md
+
+  - id: kpi-vagueness-check
+    weight: 3
+    lens: source-of-truth
+    status: active
+    summary: "Treats an inability to name the source of truth as a signal the KPI isn't ready to track"
+    file: kpi-vagueness-check.md

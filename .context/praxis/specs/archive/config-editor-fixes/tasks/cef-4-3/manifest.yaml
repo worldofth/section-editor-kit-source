@@ -1,0 +1,47 @@
+task_id: cef-4-3
+title: "Create hidden.yaml field-type with config-edit value control (DL-3)"
+phase: 4
+
+base_pipeline: templates/base/standard-pipeline.yaml
+
+generator_template:
+  source: templates/generator/add-field-type-yaml.md
+  approach: adapting
+  customisations:
+    - "Pre-decided form-control shape (label, handle, description, value as text) per human design decision — agent does not propose alternatives"
+    - "Added explicit content-edit invisibility requirement: HiddenField React component returns null but still binds form state for save preservation"
+    - "Embedded transformer-verification-then-fix pattern (per findings.md L2 implication): create YAML and component first, test round-trip, only add transformer case 'hidden' if needed"
+    - "Picker-visibility note: hidden fields ARE pickable (no exclusion needed) — per template default rule, do not over-engineer"
+    - "Predecessor Output instruction to read cef-4-1 and cef-4-2 handoffs at runtime for current ConfigTransformer.php state"
+    - "Embedded reconciliation-awareness via the form-controls-determine-preservation framing"
+
+evaluator_template:
+  source: templates/evaluator/php-evaluator.md
+  approach: adapting
+  customisations:
+    - "Validations expanded beyond php-evaluator's default: includes type-check, lint, test, build because HiddenField is a React component"
+    - "Pre-filled PHP/WordPress qualitative review dimensions retained"
+    - "Added React-side dimensions: HiddenField component renders null, FIELD_COMPONENTS registry entry added, no barrel files added"
+    - "Browser scenario expanded — TWO scenarios: (a) config-edit shows full form for hidden field, saves correctly; (b) content-edit renders nothing visible for a hidden field but value is preserved"
+    - "Expected-drift list updated: DL-1/DL-2/DL-4/SD-2a should already be fixed; DL-3 must be fixed by this task; SD-1/SD-2b still expected"
+
+documentation_template:
+  source: templates/documentation/standard.md
+  approach: as-is
+
+context_files:
+  - generator/findings-extract-dl3.md  # DL-3 verbatim with the L2 implication
+
+validations:
+  - type-check
+  - lint
+  - test
+  - build
+  - lint-config-field-types
+  - php-test
+  - browser
+
+lessons_applied:
+  - reconciliation-awareness
+
+diagrams: []

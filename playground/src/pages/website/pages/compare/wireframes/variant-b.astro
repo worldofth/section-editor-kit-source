@@ -1,0 +1,185 @@
+---
+// Wireframe variant-b for website/compare — "Grouped cards with in-card matrix"
+// (hybrid: variant-b's per-group cards + variant-c's Free/Paid matrix and
+// boundary feel inside each card, Free column shaded).
+// GRAYSCALE LAYOUT ONLY: plain gray utilities, no --sek-* colour family in a
+// compositional role, single-weight adjacent-step type, smallest radius, flat
+// (no shadow), no motion. Static subset: plain class="...", no
+// className/class:list/{expr}/client:*.
+import '../../../../../../playground.css'
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>compare — wireframe variant-b (grouped cards with in-card matrix)</title>
+  </head>
+  <body class="bg-gray-50 text-gray-900">
+    <!-- 1. INTRO (block 1) -->
+    <section class="bg-white border-b border-gray-300">
+      <div class="mx-auto max-w-2xl px-6 py-20 text-center">
+        <h1 class="text-2xl font-semibold">Compare free and paid</h1>
+        <p class="mt-3 text-base text-gray-600">SEK's free tier is a complete, usable product, not a trial. Every feature, grouped by what it does, marked free or paid, so you can see exactly where the boundary sits and pick without a sales push. Whichever you choose, the fastest way in is the starter kit.</p>
+      </div>
+    </section>
+
+    <!-- 2. FEATURE COMPARISON (block 2): boundary bar + download header + per-group cards, each with its own Free/Paid matrix -->
+    <section class="bg-gray-100 border-b border-gray-300">
+      <div class="mx-auto max-w-4xl px-6 py-16">
+        <!-- boundary continuum bar (from variant-c) -->
+        <div class="flex items-stretch h-3 w-full rounded-sm overflow-hidden border border-gray-300">
+          <div class="w-4/5 bg-gray-700"></div>
+          <div class="w-px bg-gray-900"></div>
+          <div class="w-1/5 bg-gray-400"></div>
+        </div>
+        <div class="mt-2 flex justify-between text-xs text-gray-500">
+          <span>Free scope</span>
+          <span>the boundary</span>
+          <span>Paid extends</span>
+        </div>
+
+        <!-- download / column header row, aligned with the cards' matrix columns -->
+        <div class="mt-8 grid grid-cols-[1fr_7rem_7rem] items-end gap-x-0 px-4">
+          <div></div>
+          <div class="px-3 text-center">
+            <span class="text-sm font-semibold">Free</span>
+            <a href="#" class="mt-2 block rounded-sm bg-gray-900 px-2 py-1.5 text-xs text-white">Free plugin</a>
+            <span class="mt-1 block text-xs text-gray-500">wp.org / freemium</span>
+          </div>
+          <div class="px-3 text-center">
+            <span class="text-sm font-semibold">Paid</span>
+            <a href="#" class="mt-2 block rounded-sm border border-gray-400 px-2 py-1.5 text-xs text-gray-900">Paid tier</a>
+            <span class="mt-1 block text-xs text-gray-500">freemium</span>
+          </div>
+        </div>
+
+        <!-- grouped feature cards, each carrying its own matrix -->
+        <div class="mt-4 space-y-4">
+          <!-- Defining sections -->
+          <div class="border border-gray-300 rounded-sm bg-white overflow-hidden">
+            <div class="flex items-center justify-between border-b border-gray-200 px-4 py-3">
+              <h2 class="text-base font-semibold">Defining sections</h2>
+              <a href="#" class="text-sm text-gray-500 underline">docs &rarr;</a>
+            </div>
+            <div class="grid grid-cols-[1fr_7rem_7rem] text-sm">
+              <div class="px-4 py-3 border-b border-gray-100">Define section types in YAML config</div>
+              <div class="px-3 py-3 text-center border-b border-l border-gray-100 bg-gray-50">&#10003;</div>
+              <div class="px-3 py-3 text-center border-b border-l border-gray-100">&#10003;</div>
+              <div class="px-4 py-3 border-b border-gray-100">Field types (around thirty)</div>
+              <div class="px-3 py-3 text-center border-b border-l border-gray-100 bg-gray-50">&#10003;</div>
+              <div class="px-3 py-3 text-center border-b border-l border-gray-100">&#10003;</div>
+              <div class="px-4 py-3">Blade templates, handles, global sections</div>
+              <div class="px-3 py-3 text-center border-l border-gray-100 bg-gray-50">&#10003;</div>
+              <div class="px-3 py-3 text-center border-l border-gray-100">&#10003;</div>
+            </div>
+          </div>
+
+          <!-- Editing -->
+          <div class="border border-gray-300 rounded-sm bg-white overflow-hidden">
+            <div class="flex items-center justify-between border-b border-gray-200 px-4 py-3">
+              <h2 class="text-base font-semibold">Editing</h2>
+              <a href="#" class="text-sm text-gray-500 underline">docs &rarr;</a>
+            </div>
+            <div class="grid grid-cols-[1fr_7rem_7rem] text-sm">
+              <div class="px-4 py-3 border-b border-gray-100">Compose pages, edit values</div>
+              <div class="px-3 py-3 text-center border-b border-l border-gray-100 bg-gray-50">&#10003;</div>
+              <div class="px-3 py-3 text-center border-b border-l border-gray-100">&#10003;</div>
+              <div class="px-4 py-3 border-b border-gray-100">Live preview</div>
+              <div class="px-3 py-3 text-center border-b border-l border-gray-100 bg-gray-50">&#10003;</div>
+              <div class="px-3 py-3 text-center border-b border-l border-gray-100">&#10003;</div>
+              <div class="px-4 py-3">Inactive fields and lost values</div>
+              <div class="px-3 py-3 text-center border-l border-gray-100 bg-gray-50">&#10003;</div>
+              <div class="px-3 py-3 text-center border-l border-gray-100">&#10003;</div>
+            </div>
+          </div>
+
+          <!-- Schema evolution -->
+          <div class="border border-gray-300 rounded-sm bg-white overflow-hidden">
+            <div class="flex items-center justify-between border-b border-gray-200 px-4 py-3">
+              <h2 class="text-base font-semibold">Schema evolution</h2>
+              <a href="#" class="text-sm text-gray-500 underline">docs &rarr;</a>
+            </div>
+            <div class="grid grid-cols-[1fr_7rem_7rem] text-sm">
+              <div class="px-4 py-3 border-b border-gray-100">Reconciliation on load</div>
+              <div class="px-3 py-3 text-center border-b border-l border-gray-100 bg-gray-50">&#10003;</div>
+              <div class="px-3 py-3 text-center border-b border-l border-gray-100">&#10003;</div>
+              <div class="px-4 py-3">Migration rules, safe config changes</div>
+              <div class="px-3 py-3 text-center border-l border-gray-100 bg-gray-50">&#10003;</div>
+              <div class="px-3 py-3 text-center border-l border-gray-100">&#10003;</div>
+            </div>
+          </div>
+
+          <!-- Source of truth and portability -->
+          <div class="border border-gray-300 rounded-sm bg-white overflow-hidden">
+            <div class="flex items-center justify-between border-b border-gray-200 px-4 py-3">
+              <h2 class="text-base font-semibold">Source of truth and portability</h2>
+              <a href="#" class="text-sm text-gray-500 underline">docs &rarr;</a>
+            </div>
+            <div class="grid grid-cols-[1fr_7rem_7rem] text-sm">
+              <div class="px-4 py-3 border-b border-gray-100">Config in git, pull-request review</div>
+              <div class="px-3 py-3 text-center border-b border-l border-gray-100 bg-gray-50">&#10003;</div>
+              <div class="px-3 py-3 text-center border-b border-l border-gray-100">&#10003;</div>
+              <div class="px-4 py-3 border-b border-gray-100">Portable across sites</div>
+              <div class="px-3 py-3 text-center border-b border-l border-gray-100 bg-gray-50">&#10003;</div>
+              <div class="px-3 py-3 text-center border-b border-l border-gray-100">&#10003;</div>
+              <div class="px-4 py-3">Data and frontend separation</div>
+              <div class="px-3 py-3 text-center border-l border-gray-100 bg-gray-50">&#10003;</div>
+              <div class="px-3 py-3 text-center border-l border-gray-100">&#10003;</div>
+            </div>
+          </div>
+
+          <!-- Teams and scale (paid, provisional) -->
+          <div class="border border-gray-300 rounded-sm bg-white overflow-hidden">
+            <div class="flex items-center justify-between border-b border-gray-200 px-4 py-3">
+              <h2 class="text-base font-semibold">Teams and scale <span class="text-sm font-normal text-gray-500">(provisional)</span></h2>
+              <a href="#" class="text-sm text-gray-500 underline">docs &rarr;</a>
+            </div>
+            <div class="grid grid-cols-[1fr_7rem_7rem] text-sm">
+              <div class="px-4 py-3 border-b border-gray-100">Team and multi-site capabilities</div>
+              <div class="px-3 py-3 text-center border-b border-l border-gray-100 bg-gray-50 text-gray-400">&ndash;</div>
+              <div class="px-3 py-3 text-center border-b border-l border-gray-100">&#10003;</div>
+              <div class="px-4 py-3">Support</div>
+              <div class="px-3 py-3 text-center border-l border-gray-100 bg-gray-50 text-gray-400">&ndash;</div>
+              <div class="px-3 py-3 text-center border-l border-gray-100">&#10003;</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Prefer to try first? — the starter kit (block 3) -->
+    <section class="bg-white border-b border-gray-300">
+      <div class="mx-auto max-w-2xl px-6 py-14 text-center">
+        <h2 class="text-lg font-semibold">Prefer to try first?</h2>
+        <p class="mt-3 text-base text-gray-600">The starter kit is the fastest way to have SEK running in a real theme, and installing it installs the plugin. It stays the primary door whichever tier you land on.</p>
+        <a href="#" class="mt-4 inline-block rounded-sm border border-gray-400 px-6 py-3 text-base text-gray-900">Get the starter kit</a>
+      </div>
+    </section>
+
+    <!-- 4. Which tier fits (block 4) -->
+    <section class="bg-gray-100 border-b border-gray-300">
+      <div class="mx-auto max-w-4xl px-6 py-16 grid gap-4 md:grid-cols-2">
+        <div class="border border-gray-300 rounded-sm p-4 bg-white">
+          <p class="text-base font-semibold">Solo, or a first project</p>
+          <p class="mt-1 text-sm text-gray-600">Free is the whole product. Start there.</p>
+        </div>
+        <div class="border border-gray-300 rounded-sm p-4 bg-white">
+          <p class="text-base font-semibold">A team, or many sites</p>
+          <p class="mt-1 text-sm text-gray-600">Paid's additions are aimed at you, once they firm up.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Docs and exits (block 5) -->
+    <footer class="bg-gray-800 text-gray-100">
+      <div class="mx-auto max-w-4xl px-6 py-12 flex flex-wrap items-center justify-between gap-6">
+        <p class="text-sm">The docs cover install and defining your first section for either tier.</p>
+        <div class="flex flex-wrap gap-6 text-sm">
+          <a href="#" class="underline">Read the docs</a>
+          <a href="#" class="underline">Get the starter kit</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

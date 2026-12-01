@@ -1,0 +1,13 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md adapts phase-review.md for a single-task phase (bsh-3-1); the three-section spine and pre-spine headers are preserved verbatim, with Phase 3-specific focus (correct-catch-targeted audit, console.error-vs-documented-type-c disposition, badge/foreground catch-unchanged confirmation, over-surfacing guardrail, Vitest-exercises-real-path, bundle-rebuild + agent-browser-not-Playwright road-test verification) layered as Section 1 subsections / a Phase 3-Specific Analyses appendix after Section 3 — not as top-level peers of the spine."
+    - "KEY DIFFERENCE from bsh-2-review: Phase 3 DOES reality-test a spec assumption (A2 — H4 log signal vs noise). The A1/AVL assumption machinery that bsh-2-review deliberately DROPPED is REINTRODUCED here, mirroring bsh-1-review's A1 machinery: an A2 reality-test verdict appendix in review/prompt.md (Confirmed/Refined/Challenged), an A2-resolution note before the Decision 1 gate in human-decision.md, and an A2 AVL-advance verification in documentation/prompt.md (the doc step's edit is checked, not 'no row applies')."
+    - "review/human-decision.md keeps the three decision gates intact (mirror bsh-1-review) plus the A2-resolution note before Decision 1."
+    - "review/review-fix.md adapts review-fix.md with the human-decision-handoff-first scoping directive (the human-decision step owns scoping; review-fix honours the recorded verdicts rather than re-asking), defaulting to the inline path given Phase 3's single-file scope; lists the likely Phase 3 fix shapes (wrong catch targeted, badge/foreground catch accidentally changed, test does not exercise the real re-fetch path, missing bundle rebuild, a Playwright spec authored where agent-browser was required)."
+    - "documentation/prompt.md adapts documentation/review.md; the AVL audit ADVANCES the A2 row to Confirmed (signal) or Refined (noise) per the road-test verdict — contrast bsh-2-review's 'no row applies'. On a clean Phase 3 pass, next_task → bsh-review-full once all three phase reviews have passed."

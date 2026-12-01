@@ -1,0 +1,15 @@
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "Review prompt: preserved the three-section spine (Code Findings / Lesson Recommendations / Template Catalogue Recommendations) verbatim; added Phase-3-specific focus areas as Section 1 subsections (Makefile-recipe conformance) and as an explicit appendix after Section 3 (Assumption Validation Log audit for A5)"
+    - "Review prompt: added Phase 2 carry-forward context — the D2/D3/D4 infrastructure follow-ups (docker-compose volume mount, nginx default.conf include, free-site Traefik router) are explicitly OUT OF SCOPE for Phase 3 review; flagging them as findings in this review would be re-scoping work that the deviations table and project-plan retrospective already record"
+    - "Review prompt: validation-gate scope is `[type-check, lint]` matching the task's validations array — review prompt does NOT run test or build (they are not-applicable for a Makefile-only diff)"
+    - "Review prompt: explicit smoke-test-out-of-scope boundary — reviewer must not invoke any `make worktree…` runtime test; runtime verification is the human's responsibility post-merge per the spec's Testing Strategy"
+    - "Human-decision prompt: kept the stock three-gate structure intact; light Phase-3-specific framing in the introduction"
+    - "Review-fix prompt: minimal adaptation from the stock template (the template is already generic). The orchestrator will skip this step entirely if Decision 1 is APPROVE or BLOCK"
+    - "Documentation prompt: adapted from templates/documentation/review.md; includes Assumption Validation Log audit walking A5 specifically (the Phase 3 idiom-validation row), and the commit-message format using `chore - Mark Phase 3 review {passed|failed}`"
