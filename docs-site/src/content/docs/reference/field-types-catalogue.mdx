@@ -1,8 +1,9 @@
 ---
 title: "Field-types catalogue"
-description: "The generated catalogue of every field type and its valid config options."
+description: "The catalogue of every field type and its valid config options."
 ---
 
+import Premium from '../../../components/Premium.astro';
 import TextOptions from '../../../lib/field-reference/_generated/text.mdx';
 import EmailOptions from '../../../lib/field-reference/_generated/email.mdx';
 import PasswordOptions from '../../../lib/field-reference/_generated/password.mdx';
@@ -29,7 +30,6 @@ import RepeaterOptions from '../../../lib/field-reference/_generated/repeater.md
 import SectionsOptions from '../../../lib/field-reference/_generated/sections.mdx';
 import ChildrenOptions from '../../../lib/field-reference/_generated/children.mdx';
 import SectionPickerOptions from '../../../lib/field-reference/_generated/section-picker.mdx';
-import GlobalSectionOptions from '../../../lib/field-reference/_generated/global-section.mdx';
 import MigrationPathOptions from '../../../lib/field-reference/_generated/migration-path.mdx';
 import BlockPaddingOptions from '../../../lib/field-reference/_generated/block-padding.mdx';
 import LinkOptions from '../../../lib/field-reference/_generated/link.mdx';
@@ -47,8 +47,9 @@ import WysiwygOptions from '../../../lib/field-reference/_generated/wysiwyg.mdx'
 import OembedOptions from '../../../lib/field-reference/_generated/oembed.mdx';
 import ColorOptions from '../../../lib/field-reference/_generated/color.mdx';
 
-Every field type SEK ships, grouped for navigability, with its options
-table generated straight from `section.schema.json`. See [JSON-Schema
+Every field type SEK ships, grouped for navigability. Each options table
+is generated straight from `section.schema.json`, except `global-section`,
+which is covered in prose below. See [JSON-Schema
 notes](/reference/json-schema/) for how. **43 field types at the time of
 writing**. A table with no rows means that type accepts nothing beyond the
 shared base every field has. See [the field-types
@@ -138,7 +139,13 @@ list of the sub-sections/fields it contains:
 
 <SectionPickerOptions />
 
-<GlobalSectionOptions />
+### `global-section` <Premium />
+
+A reference picker: placed in a section's `fields:` list, it lets an editor choose
+one existing global section by id and embed it at that point in the page. It
+accepts nothing beyond the common base every field type shares, so there is no
+options table. See [Global sections
+authoring](/defining-sections/global-sections-authoring/#the-global-section-field-type).
 
 <MigrationPathOptions />
 

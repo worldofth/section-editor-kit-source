@@ -1,6 +1,6 @@
 spec: public-source-launch
-total_sessions: 31
-last_session: 31
+total_sessions: 41
+last_session: 41
 
 # Example session entry:
 #   - number: 1
@@ -261,3 +261,83 @@ sessions:
     type: deviation
     file: session-031.md
     lessons_applied: [two-pass-acceptance-audit, detector-must-not-contain-its-own-token, spec-assumption-verification, trace-docs-claims-per-execution-path]
+  - number: 32
+    timestamp: 2026-12-01T13:46:09Z
+    task_id: psl-4-4
+    task_title: "Create worldofth/section-editor-kit-source and push the first snapshot (irreversible-operation pipeline; verifier re-scans the pushed clone; flip A5)"
+    status: passed
+    type: standard
+    file: session-032.md
+    lessons_applied: [rehearse-by-identity-independent-values, agent-git-discipline, live-checks-read-served-bytes, maker-run-fences-keep-their-guards, flip-avl-row-at-validating-phase-not-closure, pipefail-early-exit-reader, runbook-corrections-follow-the-record]
+  - number: 33
+    timestamp: 2026-12-01T18:30:00Z
+    task_id: psl-4-review
+    task_title: "Phase 4 review — Public source snapshot (settles A2, A5, A6)"
+    status: passed
+    type: review-fix
+    file: session-033.md
+    lessons_applied: [secret-value-checks-run-in-process, rehearse-by-identity-independent-values, new-path-fail-closed-needs-a-baseline]
+  - number: 34
+    timestamp: 2026-12-01T15:48:42Z
+    task_id: psl-5-1
+    task_title: "Docs-site pages updated for the rename (traced to shipped code), slug-change check with redirects if needed, docs stratum of check:prefix closed"
+    status: passed
+    type: deviation
+    file: session-034.md
+    lessons_applied: [trace-docs-claims-per-execution-path, nested-repo-extraction-inheritance-breaks, detector-must-not-contain-its-own-token]
+  - number: 35
+    timestamp: 2026-12-01T15:59:28Z
+    task_id: psl-5-2
+    task_title: "Source on GitHub links on both sites, go-live L-1 (*.netlify.app 301 redirects, purge workflow actions @v5)"
+    status: passed
+    type: standard
+    file: session-035.md
+    lessons_applied: [verify-framework-specifics-against-installed-source, one-mutant-per-asserted-attribute, nested-repo-extraction-inheritance-breaks]
+  - number: 36
+    timestamp: 2026-12-02T08:56:06Z
+    task_id: psl-5-3
+    task_title: "Deploy both sites through site-deploys Blocks A-D2 (gate-only runbook plus read-only verifier of served bytes)"
+    status: passed
+    type: deviation
+    file: session-036.md
+    lessons_applied: [live-checks-read-served-bytes, deployed-html-is-the-hosts-rewrite, maker-run-fences-keep-their-guards, runbook-corrections-follow-the-record]
+  - number: 37
+    timestamp: 2026-12-02T09:53:29Z
+    task_id: psl-5-review
+    task_title: "Phase 5 review — Sites ready for launch"
+    status: passed
+    type: review-fix
+    file: session-037.md
+    lessons_applied: [schema-generation-invariant, runbook-corrections-follow-the-record]
+  - number: 38
+    timestamp: 2026-12-02T16:23:17Z
+    task_id: psl-6-1
+    task_title: "launch.md Block B: noindex off on both sites (precondition script first)"
+    status: passed
+    type: standard
+    file: session-038.md
+    lessons_applied: [live-checks-read-served-bytes, maker-run-fences-keep-their-guards, runbook-corrections-follow-the-record]
+  - number: 39
+    timestamp: 2026-12-03T12:29:04Z
+    task_id: psl-6-2
+    task_title: "launch.md Block C: Search Console Domain property and both sitemaps (acceptance routed to follow-up if pending)"
+    status: passed
+    type: deviation
+    file: session-039.md
+    lessons_applied: [live-checks-read-served-bytes, maker-run-fences-keep-their-guards, flip-avl-row-at-validating-phase-not-closure]
+  - number: 40
+    timestamp: 2026-12-03T12:58:27Z
+    task_id: psl-6-3
+    task_title: "launch.md Block D share previews re-run; Block E DMARC quarantine only if 2-4 weeks of clean reports exist (decision and dates recorded)"
+    status: passed
+    type: deviation
+    file: session-040.md
+    lessons_applied: [headless-browser-is-not-a-visitor, live-checks-read-served-bytes, maker-run-fences-keep-their-guards]
+  - number: 41
+    timestamp: 2026-12-03T13:09:59Z
+    task_id: psl-6-4
+    task_title: "Write follow-up.md: DMARC watch list with dates, A4 long-run watch, re-export rule (D15, P7), hand-offs to database-config-mode"
+    status: passed
+    type: standard
+    file: session-041.md
+    lessons_applied: [defer-to-a-successor-owner-not-the-closure-task, enumerate-then-reconcile-for-completeness-contracts, spec-trajectory-decisions-in-spec-durable-records]

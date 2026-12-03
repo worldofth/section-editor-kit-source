@@ -33,7 +33,7 @@ generated fragment.
 ## The field-type union is `oneOf`, not `anyOf`
 
 `SectionConfigField` (the discriminated union backing every entry in a
-section's `fields:` list) compiles to a JSON Schema **`oneOf`** of 43
+section's `fields:` list) compiles to a JSON Schema **`oneOf`** of 42
 variants (at the time of writing), each pinning its `type` property to a single `const` value (e.g.
 `{ "const": "text" }`) and setting `"additionalProperties": false`. A
 config value must therefore match **exactly one** arm, not merely be
@@ -42,9 +42,13 @@ discriminated union: a field entry with `type: 'text'` and a `select`-only
 `options.multiple` key should fail validation, and `oneOf` (unlike `anyOf`)
 enforces that.
 
+The premium `global-section` field type has no arm in this schema. A
+schema-aware editor therefore flags a `type: global-section` entry, even though
+SEK accepts it when the premium plugin is active.
+
 ## The catalogue is derived from this schema
 
-The [field-types catalogue](/reference/field-types-catalogue/)'s 43
+The [field-types catalogue](/reference/field-types-catalogue/)'s 42
 generated fragments (at the time of writing) are produced by walking every arm of this `oneOf`,
 subtracting the properties shared with the base field shape, and rendering
 whatever type-specific properties remain as a table (or noting there are

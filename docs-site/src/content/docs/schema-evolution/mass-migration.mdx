@@ -32,7 +32,7 @@ declared `migrations:` rules.
 
 ## Preview before you touch anything
 
-Preview is read-only: `GET /sek/v1/migrations/preview` (exactly one of a
+Preview is read-only: `GET /sekeditorp/v1/migrations/preview` (exactly one of a
 `section` or `content-type` query param: the route rejects both present or
 both absent) returns one row per `(post, rule)` pair currently affected,
 with the rule's proposed source path, current value, and whether it's a
@@ -64,7 +64,7 @@ Each pending-change row offers:
   migration's effect applied, so you can sanity-check the visual result
   before committing.
 
-Every one of these actions posts to `POST /sek/v1/migrations/apply` with the
+Every one of these actions posts to `POST /sekeditorp/v1/migrations/apply` with the
 rule, the target post, and (where a page has more than one instance of the
 same section) a `section_path` descent breadcrumb that targets exactly the
 previewed instance rather than every matching instance on that post.
@@ -79,7 +79,7 @@ premium-download feature).
 
 ## Apply All
 
-**Apply All** posts to `POST /sek/v1/migrations/apply-all` with just the
+**Apply All** posts to `POST /sekeditorp/v1/migrations/apply-all` with just the
 scope, applying every currently-pending change for that scope in one
 request and reporting a processed/failed count. Rules that can't be
 evaluated (an unresolvable destination, or a destination that turns out to

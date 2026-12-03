@@ -1,0 +1,18 @@
+entries:
+  - step: runbook
+    file: runbook-result-1.md
+    iteration: 1
+    status: complete
+    decision: done
+    timestamp: 2026-12-02T16:18:00Z
+  - step: verify
+    file: verify-result-1.md
+    iteration: 1
+    status: complete
+    next_step: documentation
+    timestamp: 2026-12-02T16:22:50Z
+  - step: documentation
+    file: documentation-result-1.md
+    iteration: 1
+    status: complete
+    timestamp: 2026-12-02T16:26:00Z

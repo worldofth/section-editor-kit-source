@@ -105,6 +105,25 @@ describe('dist/_headers', () => {
   });
 });
 
+describe('dist/_redirects', () => {
+  // The platform host redirect (go-live follow-up L-1). The redirect itself is host
+  // behaviour and is read from the live host after the deploy; this proves the rule ships.
+  // No docs page slug changed with the rename (psl-5-1), so there are no slug lines.
+  const HOST_RULE = 'https://sek-docs-site.netlify.app/* https://docs.sectioneditorkit.com/:splat 301!';
+  const ruleLines = () =>
+    readDist('_redirects')
+      .split('\n')
+      .filter((line) => line.trim() !== '' && !line.startsWith('#'));
+
+  it('carries the platform-host rule, in full, as its first rule line', () => {
+    expect(ruleLines()[0]).toBe(HOST_RULE);
+  });
+
+  it('carries no other rule line', () => {
+    expect(ruleLines()).toEqual([HOST_RULE]);
+  });
+});
+
 describe('dist/.well-known/security.txt', () => {
   const text = () => readDist('.well-known/security.txt');
 
@@ -195,6 +214,20 @@ describe('docs SEO, share image, fonts and footer links (every built page)', () 
     'https://www.sectioneditorkit.com/contact/',
     'https://www.sectioneditorkit.com/privacy/',
   ];
+  // The footer links live in the one <nav aria-label="Section Editor Kit sites"> that
+  // components/Footer.astro adds. Scoped to it, because Starlight repeats links in the
+  // sidebar and the body, and a whole-page search would pass on a copy.
+  const stripComments = (html: string) => html.replace(/<!--[\s\S]*?-->/g, '');
+  const footerNavs = (html: string) => stripComments(html).match(/<nav aria-label="Section Editor Kit sites"[\s\S]*?<\/nav>/g) ?? [];
+  const footerLinks = (html: string) =>
+    footerNavs(html).flatMap((nav) =>
+      [...nav.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].map((m) => ({
+        href: /\shref="([^"]*)"/.exec(` ${m[1]}`)?.[1] ?? '',
+        text: m[2].replace(/\s+/g, ' ').trim(),
+      })),
+    );
+  // A literal on purpose: importing SOURCE_REPO_URL would make the test mirror the code.
+  const SOURCE_URL = 'https://github.com/worldofth/section-editor-kit-source';
 
   it('walks the expected set of pages (404.html and index.html included)', () => {
     const rels = htmlPages().map((f) => f.slice(distDir.length + 1));
@@ -218,9 +251,21 @@ describe('docs SEO, share image, fonts and footer links (every built page)', () 
       expect(metaContent(html, 'property', 'og:image:width'), `${rel}: og:image:width`).toBe('1200');
       expect(metaContent(html, 'property', 'og:image:height'), `${rel}: og:image:height`).toBe('630');
       expect(metaContent(html, 'property', 'og:image:alt'), `${rel}: og:image:alt`).toBeTruthy();
+      const navHrefs = footerLinks(html).map((a) => a.href);
       for (const href of FOOTER_HREFS) {
-        expect(html.includes(`<a href="${href}"`), `${rel}: footer link ${href}`).toBe(true);
+        expect(navHrefs.includes(href), `${rel}: footer link ${href}`).toBe(true);
       }
+    }
+  });
+
+  it('has exactly one footer nav per page, holding one "Source on GitHub" link to the source repo', () => {
+    for (const page of htmlPages()) {
+      const html = readFileSync(page, 'utf8');
+      const rel = page.slice(distDir.length + 1);
+      expect(footerNavs(html), `${rel}: footer nav count`).toHaveLength(1);
+      const source = footerLinks(html).filter((a) => a.href === SOURCE_URL);
+      expect(source, `${rel}: footer source link count`).toHaveLength(1);
+      expect(source[0].text, `${rel}: footer source link text`).toBe('Source on GitHub');
     }
   });
 

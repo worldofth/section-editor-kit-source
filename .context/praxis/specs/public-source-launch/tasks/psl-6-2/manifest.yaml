@@ -1,0 +1,18 @@
+task_id: psl-6-2
+created_from:
+  base: templates/base/human-gate-pipeline.yaml
+  steps:
+    runbook: "(main-thread type: human gate, gate-only runbook variant per human-gate-pipeline.yaml rule (i); the runbook is /data/projects/wp-component-editor/operations/launch.md Block C)"
+    verify: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Rule (i) variant specified by reference (runbook -> verify -> documentation; decisions done | deviated | blocked | abort; two-line verifier routing; third counted iterate; unread Record items; chapters by repo-root path; resume numbering). Shape from psl-6-1 and psl-5-3."
+    - "Block C steps 1 to 6 with the DNS-propagation resume expected (a blocked stop at step 3 is normal); the verification TXT value is never recorded (Block C Record) and the sweep carries a self-match-proof google-site-verification pattern."
+    - "Sitemap acceptance pending at close is within Block C's Pass (submitted), recorded with status text and dates, and carried to psl-6-4 by a For line and a token (plan Phase 6 task 2; lesson flip-avl-row-at-validating-phase-not-closure, split-evidence disposition)."
+    - "Maker decision at task creation (2026-12-02): if acceptance is pending, documentation adds a dated amendment to acceptance criterion 6's sitemap clause (narrowed-bar facet), matching project-plan.md § Success Criteria; documentation records both spec open questions in What We Don't Know in every case (lesson spec-trajectory-decisions-in-spec-durable-records)."
+    - "Verifier adapted from evaluator/prompt.md: record table; apex TXT counts (google >= 1, exactly one SPF equal to before) and DMARC unchanged, values never printed; the Block C fence re-run by heading extraction (last line done); every sitemap URL 200 with no x-robots-tag or meta noindex; seven-pattern sweep (webmail shapes, verification value)."
+    - "Documentation: standard.md with the runtime switch; sonnet (spec.md edits, notes); Step 3f boundary set by the record; Block C's docs-property sentence corrected from the record; check-prefix-sweep.test.ts and check:prefix after operations/ edits."
+    - "Validations: [check-prefix] (the plan's []; the documentation step edits operations/launch.md, which the sweep reads; psl-3-review Rec 4)."
+    - "Models: verify sonnet, documentation sonnet (register work)."
+    - "Context delivery: Mode B (empty context[])."
+    - "Round-1 fixes (task-creation-review-1.md, maker: keep fixing until APPROVE, 2026-12-02): M4 the DNS state file prints the google count and the SPF and DMARC lines only, never the raw apex list; M1 zero-expected meta counts wrapped; L9 status set by the README rule; L12 home_index_status (URL Inspection) recorded as the goal's indexed evidence; the AC 6 amendment is made at documentation by the maker's conditional decision, said so rather than citing the narrowed-bar facet."

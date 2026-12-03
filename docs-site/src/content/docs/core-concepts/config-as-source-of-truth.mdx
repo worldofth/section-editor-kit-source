@@ -15,7 +15,7 @@ of almost everything else SEK does.
   `blocks/<handle>.yaml` and the post-type configs. These are files in your
   theme, under version control.
 - **Values** (the headline someone wrote, the image they picked, the order
-  they dragged sections into) are stored as JSON in the post's `_sek_data`
+  they dragged sections into) are stored as JSON in the post's `_sekeditor_data`
   meta. Just the values, keyed by field handle. No structure, no HTML.
 
 A page's rendered output is the two halves combined at request time: the config
@@ -36,7 +36,7 @@ the same pull request, and the same deploy as any other code. Your section
 definitions have a history, and you can roll them back.
 
 **Portability.** The stored values are plain, structured JSON keyed by handle,
-not serialized HTML and not tied to a particular renderer. The same `_sek_data`
+not serialized HTML and not tied to a particular renderer. The same `_sekeditor_data`
 could be rendered by a different template, or consumed by something other than
 the Blade layer, without a rewrite. Content is decoupled from presentation.
 
@@ -51,7 +51,7 @@ do not. It keeps the homeless ones instead of dropping them. That is
 theme (git)                          database (per post)
 ────────────                         ───────────────────
 blocks/hero.yaml   ── structure ──┐
-config/post-types  ── structure ──┼──▶  render  ◀── values ── _sek_data (JSON)
+config/post-types  ── structure ──┼──▶  render  ◀── values ── _sekeditor_data (JSON)
 blocks/hero.php    ── template ───┘
 ```
 

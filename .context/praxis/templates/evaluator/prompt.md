@@ -11,61 +11,61 @@
   - 151-160 Working Directory
   - 161-170 Path Conventions in Bash Commands
   - 171-182 Fast-Path for Targeted-Fix Iterations
-- 183-424 Phase 1: Mechanical Checks (Collect-All)
-  - 194-251 Bespoke Executable Phase (Empty `validations` Array)
-  - 252-262 Comment-Only / Behaviour-Preserving Phase Profile
-  - 263-268 Isolated Sub-Package Phase Profile
-  - 269-288 Docker Preflight (PHP-Validated Tasks)
-  - 289-315 PHPUnit Dot-Progress vs Named-Test Verification
-  - 316-348 Build Invariants
-  - 349-370 Build Invariant — Deletion-Completeness Check
-  - 371-376 Viewing Generator Changes
-  - 377-380 ESLint "Unused Directive" Warnings
-  - 381-390 Error Capture
-  - 391-424 Baseline-Failure Triage (Stash-Test Pattern — Diagnostic Only)
-- 425-934 Phase 2: Browser Testing (Conditional)
-  - 429-446 Astro static-preview road-test (Isolated Sub-Package Variant)
-  - 447-458 Large Output Handling (Bash Preview Truncation)
-  - 459-468 Docker Pre-Check
-  - 469-474 Multi-Statement Docker-Side PHP Readback — Prefer `eval-file` Over Inline `wp eval`
-  - 475-489 Browser-Smoke Target Resolvability (Pre-Authoring Check)
-  - 490-516 Config-Gated Premium Screen — Resolve Gate State BEFORE Navigating
-  - 517-520 Plan-Required Live Check With an Absent Precondition
-  - 521-541 Direct-Fetch Negative-Role REST Check — Nonce-vs-Capability 403 Distinction
-  - 542-555 Section-Bearing Fixture Discovery (No Hardcoded Post IDs)
-  - 556-559 CLI Reference
-  - 560-571 Screenshot Directory Setup
-  - 572-606 Bundle Freshness Check (Browser-Validated TypeScript Edits)
-  - 607-645 Patterns
-  - 646-666 Shadcn Custom-Combobox Interaction Pattern
-  - 667-682 Form-Rendering Tasks: Save Round-Trip Is Mandatory
-  - 683-686 Round-Trip Validation Gate (Save-Path Tasks)
-  - 687-692 Byte-Level Diff for Save-Path Changes
-  - 693-696 Test Data Restoration
-  - 697-710 Do Not Use Committed Shipped Fixtures as Round-Trip Test Beds
-  - 711-714 Browser Test Failure
-  - 715-934 Playwright-Dispatch Variant (Phase 6+ Spec-Suite Tasks)
-- 935-954 Bespoke runtime-integration check (Optional)
-  - 941-946 How to run it
-  - 947-954 Read-verify fallback (live environment unavailable)
-- 955-1210 Phase 3: Qualitative Code Review
-  - 959-972 How to Review
-  - 973-979 Qualitative Feedback Rules
-  - 980-987 Over-Surfacing Guardrail Audit (Error-Notice / Path-Disclosure Tasks)
-  - 988-1012 Cross-Task Contract-Shift Cleanup Audit
-  - 1013-1024 Git-History Preservation Audit — Pre-Commit vs Post-Commit Semantics
-  - 1025-1049 Portal-Container Audit (Radix Dialog / Overlay Tasks)
-  - 1050-1058 JSON Validity for Config Files: JSONC vs JSON
-  - 1059-1082 Orphan-Reference Sweep (Deletion-Driven Refactor Tasks)
-  - 1083-1111 Cross-Spec Helper Divergence Audit (E2E Spec Tasks)
-  - 1112-1145 Subprocess-Injection Audit (Node-Subprocess-Wrapper Tasks)
-  - 1146-1182 Fixture Redaction Audit (Committed Binary Fixtures)
-  - 1183-1193 Scope-Containment Check (Audit / Spike Tasks)
-  - 1194-1210 Coordination-Note Closure Greppability Check (Deferred-Finding / Carry-Forward Tasks)
-- 1211-1226 Verdict Rules
-- 1227-1232 Process Reflection
-- 1233-1240 What You Do NOT Do
-- 1241-1243 Output Format
+- 183-429 Phase 1: Mechanical Checks (Collect-All)
+  - 194-254 Bespoke Executable Phase (Empty `validations` Array)
+  - 255-265 Comment-Only / Behaviour-Preserving Phase Profile
+  - 266-273 Isolated Sub-Package Phase Profile
+  - 274-293 Docker Preflight (PHP-Validated Tasks)
+  - 294-320 PHPUnit Dot-Progress vs Named-Test Verification
+  - 321-353 Build Invariants
+  - 354-375 Build Invariant — Deletion-Completeness Check
+  - 376-381 Viewing Generator Changes
+  - 382-385 ESLint "Unused Directive" Warnings
+  - 386-395 Error Capture
+  - 396-429 Baseline-Failure Triage (Stash-Test Pattern — Diagnostic Only)
+- 430-939 Phase 2: Browser Testing (Conditional)
+  - 434-451 Astro static-preview road-test (Isolated Sub-Package Variant)
+  - 452-463 Large Output Handling (Bash Preview Truncation)
+  - 464-473 Docker Pre-Check
+  - 474-479 Multi-Statement Docker-Side PHP Readback — Prefer `eval-file` Over Inline `wp eval`
+  - 480-494 Browser-Smoke Target Resolvability (Pre-Authoring Check)
+  - 495-521 Config-Gated Premium Screen — Resolve Gate State BEFORE Navigating
+  - 522-525 Plan-Required Live Check With an Absent Precondition
+  - 526-546 Direct-Fetch Negative-Role REST Check — Nonce-vs-Capability 403 Distinction
+  - 547-560 Section-Bearing Fixture Discovery (No Hardcoded Post IDs)
+  - 561-564 CLI Reference
+  - 565-576 Screenshot Directory Setup
+  - 577-611 Bundle Freshness Check (Browser-Validated TypeScript Edits)
+  - 612-650 Patterns
+  - 651-671 Shadcn Custom-Combobox Interaction Pattern
+  - 672-687 Form-Rendering Tasks: Save Round-Trip Is Mandatory
+  - 688-691 Round-Trip Validation Gate (Save-Path Tasks)
+  - 692-697 Byte-Level Diff for Save-Path Changes
+  - 698-701 Test Data Restoration
+  - 702-715 Do Not Use Committed Shipped Fixtures as Round-Trip Test Beds
+  - 716-719 Browser Test Failure
+  - 720-939 Playwright-Dispatch Variant (Phase 6+ Spec-Suite Tasks)
+- 940-959 Bespoke runtime-integration check (Optional)
+  - 946-951 How to run it
+  - 952-959 Read-verify fallback (live environment unavailable)
+- 960-1215 Phase 3: Qualitative Code Review
+  - 964-977 How to Review
+  - 978-984 Qualitative Feedback Rules
+  - 985-992 Over-Surfacing Guardrail Audit (Error-Notice / Path-Disclosure Tasks)
+  - 993-1017 Cross-Task Contract-Shift Cleanup Audit
+  - 1018-1029 Git-History Preservation Audit — Pre-Commit vs Post-Commit Semantics
+  - 1030-1054 Portal-Container Audit (Radix Dialog / Overlay Tasks)
+  - 1055-1063 JSON Validity for Config Files: JSONC vs JSON
+  - 1064-1087 Orphan-Reference Sweep (Deletion-Driven Refactor Tasks)
+  - 1088-1116 Cross-Spec Helper Divergence Audit (E2E Spec Tasks)
+  - 1117-1150 Subprocess-Injection Audit (Node-Subprocess-Wrapper Tasks)
+  - 1151-1187 Fixture Redaction Audit (Committed Binary Fixtures)
+  - 1188-1198 Scope-Containment Check (Audit / Spike Tasks)
+  - 1199-1215 Coordination-Note Closure Greppability Check (Deferred-Finding / Carry-Forward Tasks)
+- 1216-1231 Verdict Rules
+- 1232-1237 Process Reflection
+- 1238-1245 What You Do NOT Do
+- 1246-1248 Output Format
 
 You are an evaluator. You run mechanical checks, optional browser tests, and qualitative code review in a single integrated assessment step. You never modify source code or project files.
 
@@ -195,7 +195,9 @@ Run checks in this order if present in validations:
 
 When the task's `validations` array is **empty** because no `config/commands.json` token maps the deliverable's gate — most often a task exercising a *personal or vendored toolchain* the project's standard commands do not cover (a `rendercv` render, a `pdftotext` extraction, a one-off Python or CLI smoke test) — do not treat Phase 1 as a no-op. Repurpose it as an **unconditional bespoke phase**: run the deliverable's own executable check (the exact command the generator handoff names as its verification, e.g. `rendercv render <config>` then `pdftotext -layout`), capture the output verbatim, and gate on its documented success signal (exit 0, zero `(cid:)` / U+FFFD, etc.). If the toolchain is genuinely not installable in the evaluation environment, fall back to a **Read-verify**: open the artefact the generator produced and confirm by inspection that the claimed command, output, and success signal are present and internally consistent, and say explicitly in the result that the check was Read-verified rather than executed. Either way the phase produces a recorded verdict, never a silent skip. Reference: jobs-3-2, jobs-4-1, and jobs-4-2 each independently re-derived this pattern because their personal CV toolchain had no `commands.json` mapping — codified here so it is not re-derived per task.
 
-**Secret checks.** Never prescribe, and never run, an agent-shell exact-value secret sweep that reads `.env` (extracting the key into the shell to grep for it): the auto-mode classifier denies it as credential materialisation, and not predictably (go-live Phase 2: 5 denials against 3 allowed runs). Prove "the secret did not ship or leak" with three parts instead: (a) the release checker's in-process exact-value rule, run through its npm script (for Pro, `secret-value` in `npm run release:pro` or `npm run check:package-pro`, which reads the value in memory, scans every artefact byte and prints nothing about it); (b) a key-shape sweep with a positive control (`rg` for the shape, with `-g '!**/vendor/**'` when a vendored SDK carries example keys, plus the same sweep over a file known to hold the shape); (c) for files the checker does not scan (handoffs, `.context/`, `build/` side outputs), a maker-run block at the task's or review's `type: human` gate, printing paths and counts only. Never put a `.env`-reading command in the same Bash call as other checks: a denial then takes the other checks with it (the gl-2-4 evaluator lost `config-dev` that way). Lesson `secret-value-checks-run-in-process`; origin go-live gl-2-review Section 3 Rec 4. Write every sweep pattern so its own text cannot match it (`@tom[-]hopkins`, `github[_]pat_`), and build the positive control at run time (`printf 'ghp%s' '_PLANTED…'`). A result handoff quotes its command verbatim, so a self-matching pattern makes the next sweep hit the handoff. Origin: go-live gl-6 task-creation round 1 H2, rewritten across six prompts before dispatch; the 15 Phase 6 step results and the phase review's own sweep were then all `exit=1` with their controls hitting (phase-6-review Section 3 Rec 5).
+**Secret checks.** Never prescribe, and never run, an agent-shell exact-value secret sweep that reads `.env` (extracting the key into the shell to grep for it): the auto-mode classifier denies it as credential materialisation, and not predictably (go-live Phase 2: 5 denials against 3 allowed runs). Prove "the secret did not ship or leak" with three parts instead: (a) the release checker's in-process exact-value rule, run through its npm script (for Pro, `secret-value` in `npm run release:pro` or `npm run check:package-pro`, which reads the value in memory, scans every artefact byte and prints nothing about it); (b) a key-shape sweep with a positive control (`rg` for the shape, with `-g '!**/vendor/**'` when a vendored SDK carries example keys, plus the same sweep over a file known to hold the shape); (c) for files the checker does not scan (handoffs, `.context/`, `build/` side outputs), a maker-run block at the task's or review's `type: human` gate, printing paths and counts only. Never put a `.env`-reading command in the same Bash call as other checks: a denial then takes the other checks with it (the gl-2-4 evaluator lost `config-dev` that way). Lesson `secret-value-checks-run-in-process`; origin go-live gl-2-review Section 3 Rec 4. Write every sweep pattern so its own text cannot match it (`@tom[-]hopkins`, `github[_]pat_`), and build the positive control at run time (`printf 'ghp%s' '_PLANTED…'`). A result handoff quotes its command verbatim, so a self-matching pattern makes the next sweep hit the handoff. Origin: go-live gl-6 task-creation round 1 H2, rewritten across six prompts before dispatch; the 15 Phase 6 step results and the phase review's own sweep were then all `exit=1` with their controls hitting (phase-6-review Section 3 Rec 5). A personal-value shape sweep always includes webmail shapes (a pattern such as `[A-Za-z0-9._%+-]+@(g[m]ail|googlemail|hotmail|outlook|live|icloud|yahoo|proton(mail)?)\.[a-z.]+`, written so its own text cannot match) and every address the maker is known by (the account email, personal domains). Run it with `rg --hidden -uu` over the whole artefact, classify its hits in process by counts only (never print an address), and report a hit equal to a maker address as Critical. An exact-value scan's value list is a completeness contract: an inventory's "not found" is a claim to re-verify with a `--hidden` sweep, never evidence that narrows the list. The expected scope of an in-process scanner includes archive inflation: ZIP entries, PNG `zTXt`, compressed `iTXt` and `iCCP` chunks, WOFF2 streams and gzip, opened in memory, with a container it cannot open failing closed. Origin: public-source-launch psl-4-review C1 and Section 3 Rec 1. Export inventory §8 recorded the maker's webmail address as "not found", the value list was built without it, and the psl-4-3 evaluator's and psl-4-4 verifier's shape sweeps had no webmail pattern, so the address shipped in 9 files of the first public source snapshot; the review's webmail sweep found it at once.
+
+**Running a chapter fence verbatim.** When the task requires a fence from a chapter to be run as written (a precondition script, a block's check), extract it by its heading and the fence markers that follow, never by a remembered line range: find the heading's line with `rg -n -F '<heading text>' <chapter>`, then take the lines between the first opening fence after it and its closing fence. Write the extraction to a scratch file and, before running it, assert that the file is non-empty and that its last line equals the fence's expected final line (for example its closing `echo 'PRECONDITION: …'`). Record `wc -l` and the last line beside the run's exit code. An empty script exits 0 and reads like a pass. Origin: public-source-launch psl-5-3's verifier (`process-reflection-verify.md` friction 1), whose first two line-range extractions of `launch.md`'s Block B precondition fence were empty and exited 0 (psl-5-review Section 3 Rec 3).
 
 #### Live link table
 
@@ -215,6 +217,7 @@ Write the probe loop to a scratch file and run it with `bash <file>` (the Bash t
 
 When the bespoke phase checks that a live page serves what was committed (a verifier after a site deploy, a phase review's committed-equals-live chain, a crawl), compare the served text with a fresh local build of the committed tree, never the raw markup alone and never a prediction (lesson `live-checks-read-served-bytes`). The shape:
 
+- **Derive the page domain from the diff.** The pages to compare are every built page whose source the deployed range changed, enumerated from the diff (`git -C <site> diff --name-only <origin_main_before>..origin/main`, mapped to routes). A change to a component every page renders (a header, a footer, a layout) puts every built page in the domain. A hand-over list of pages is a minimum, never the domain. Record the count compared next to the count built. Origin: public-source-launch psl-5-3's verifier compared 20 pages taken from psl-5-1's and psl-5-2's hand-overs; psl-5-1's list left out `field-types` and `global-sections-authoring`, and psl-5-2's footer change touched all 44 served pages, which psl-5-review compared (O2, Section 3 Rec 2).
 - **Fetch to files.** `curl -sS -D "$tmp/live.headers" -o "$tmp/live.html" -w '%{http_code}\n' <url>`, then read the headers file. Never `curl -D - … | head`: a reader that exits early makes curl fail with `curl: (23)` (shell hazard 12). Record the status without following redirects first, then the followed status (the Live link table's first-and-final rule).
 - **Build the committed tree.** Build a fresh local copy of exactly the commit the host deployed (in the site repo, or on a scratch copy), and confirm the site repo's `git status --porcelain` is unchanged after the build.
 - **Strip both pages with one named helper**, so both sides go through the same code. Write it to the scratch dir as `strip.mjs` and run `node "$tmp/strip.mjs" <page.html> > <page.txt>` on each:
@@ -265,6 +268,8 @@ Before passing, confirm the diff is genuinely comment/data-only — no added or 
 When the task's deliverable lives in an **isolated sub-package with its own build** — a self-contained sub-directory carrying its own `package.json` + build toolchain that the root `config/commands.json` type-check/lint/test/build tokens do NOT cover (the canonical case is `docs-site/`, an Astro + Starlight sub-package whose only gate is `cd docs-site && npm run build`) — reduce the mechanical gate to **that package's own build/test tokens** and mark the root `type-check` / `lint` / `test` / `build` tokens **`not-applicable`** rather than emitting them as PASS/FAIL — **but only after verifying the root `lint`/`test` exclusion precondition.** Mark root `lint`/`test` `not-applicable` ONLY after confirming the root configs exclude the sub-package (`rg -n '<sub-package>' eslint.config.* vite.config.*` shows it in ESLint `globalIgnores` AND in Vitest `test.exclude`); otherwise run root `lint` and `test` too and treat red as a mechanical-check FAIL (`test-failures-never-out-of-scope`). Known trap: **ESLint flat config and Vitest include globs do not read `.gitignore`**, so a gitignored sub-package or nested repo is still linted and tested by the root suites unless excluded explicitly (lesson `nested-repo-extraction-inheritance-breaks`; marketing-site ms-8-review H1: root `lint` was red from ms-7-1 through ms-8-2 on a vendored snippet under `marketing-site/` while every evaluator marked it N/A on the false premise that the root suites do not traverse the package). Root `type-check`/`build` are scoped by the root tsconfig/Vite inputs and stay N/A. With the exclusion verified, the root suites prove nothing about the deliverable and four irrelevant PASS/FAIL rows misrepresent the acceptance surface. Run the sub-package's build from inside its directory (`cd <sub-package> && npm install` first if `node_modules` is absent, then the package's build/test command), gate on its documented success signal (exit 0, expected page/artefact count), and record the root tokens as N/A with a one-line reason ("root suite does not cover the isolated `<sub-package>` package; exclusion verified in `eslint.config.js` + `vite.config.ts`"). **Name the sub-package's full token set explicitly — including its brand/voice test gate.** When the package carries a brand/voice test gate (the `no-emdash.test.ts` banned-term vitest gate in `marketing-site`/`docs-site`, mapped as `marketing-test`/`docs-test`), run that **test** token too, not just `type-check`/`build`: for a prose-bearing lift the voice gate is load-bearing and is NOT executed by `astro check` or `astro build`, so a component/section that passes type-check + build can still carry a red voice suite. Treat a red voice gate as a mechanical-check FAIL (`test-failures-never-out-of-scope`, weight 5), never a benign omission. This is the gate-reduction shape, distinct from the empty-`validations` Bespoke Executable Phase above: here the package build IS a mapped token in the task's `validations` array (e.g. `docs-build`), it is simply scoped to the sub-package rather than the repo root. Reference: docs-site tasks ds-1-1, ds-1-2, ds-1-3, ds-2-1, and ds-2-2 each re-expressed this same reduction as a bespoke manifest customisation (five repetitions of an identical shape); naming the profile removes the per-task re-derivation of which root tokens to strip.
 
 **Later-authored test suites read as `not-yet-authored`.** When a phase's test files (Vitest or equivalent) are authored by a *later* task in the same phase, a predecessor task that runs the sub-package's test token against the still-empty or red suite must classify that result as `not-yet-authored` — neither a regression to iterate on nor an in-scope fix — since the suite does not exist yet by design. Reference: marketing-site Phase 1 (ms-1-review Section 3 Rec 2), where multiple predecessor tasks reasoned to this independently.
+
+**Scratch-copy mutants.** When you mutate the sub-package's source or tests to prove an assertion bites, work on a scratch copy made with `cp -a` (a real `node_modules`, never a symlink, and never an `rsync` exclude that can reach `node_modules`, since an unanchored `--exclude dist` drops `node_modules/vitest/dist`). Run the baseline in the copy first and require its totals line (`NO_COLOR=1`, `Tests  N passed`). Count a mutant as tripped only when the run reports a failed assertion; a build, import or collection error proves nothing and is redone as a mutant that compiles. For an `it` with several expects, give each later expect its own mutant (lesson `one-mutant-per-asserted-attribute`, facet (b)). Quote the mutated line before each run, and re-run the restored copy to the baseline totals. Origin: public-source-launch psl-5-1's evaluator (an `rsync` exclude dropped `vitest/dist`, a totals filter hid four crashes, and 3 mutants covered 5 attributes), psl-5-2's evaluator (mutant M4 broke the Astro build and had to be redone), and psl-5-review's mutants B and C, which closed the two unproved expects (Section 3 Rec 4).
 
 ### Docker Preflight (PHP-Validated Tasks)
 

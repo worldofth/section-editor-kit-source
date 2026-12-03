@@ -1,0 +1,18 @@
+task_id: psl-6-1
+created_from:
+  base: templates/base/human-gate-pipeline.yaml
+  steps:
+    runbook: "(main-thread type: human gate, gate-only runbook variant per human-gate-pipeline.yaml rule (i); the runbook is /data/projects/wp-component-editor/operations/launch.md Block B with site-deploys.md Block C step 1 and Block E)"
+    verify: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Rule (i) variant specified by reference (runbook -> verify -> documentation; decisions done | deviated | blocked | abort; two-line verifier routing; third counted iterate; uncounted iterate (fix-needed); unread Record items; threshold departures; chapters by repo-root path; resume numbering). Shape from psl-5-3 (this spec's last runbook task)."
+    - "Block B in chapter order: precondition fence, step 1 (usage cadence: last reading 2026-11-20 far below 50%, so none owed), step 2 (SITE_NOINDEX off in Production, previews kept true; values before and after per context recorded), step 3 (site-deploys.md Block E per site, deploy-log line quoted verbatim, psl-5-3 verify Low 1), step 4 check fence; the precondition re-run after as the platform-host duplicate guard."
+    - "Fence extraction by heading and fence markers with a non-empty and last-line assertion, wc -l recorded (evaluator/prompt.md 'Running a chapter fence verbatim'; psl-5-review Section 3 Rec 3), in runbook and verify."
+    - "The [psl-5-review → psl-6-1] @v5 purge-workflow read is a runbook item; 'none yet' is carried to psl-6-4 (follow-up.md) by a re-addressed token."
+    - "Verifier adapted from evaluator/prompt.md: record table; both Block B fences re-run; the noindex domain enumerated from the served sitemaps (every URL plus robots, sitemaps, security.txt, one asset; x-robots-tag and quote-tolerant meta noindex), /article/ keeps its meta noindex, robots.txt open (Block A check 3), platform-host deep-path 301s, HSTS; scope (no site commit); six-pattern self-match-proof sweep with webmail shapes (psl-4-review C1)."
+    - "Documentation: standard.md with the runtime switch; sonnet; Step 3f edit boundary set by the record (launch.md, possibly site-deploys.md, README row); B leaves launch.md unrun_blocks only if run as written; check-prefix-sweep.test.ts and check:prefix after operations/ edits; the three overlapping [psl-5-3 → psl-6-1] notes close together (phase-5-review.md:322)."
+    - "Validations: [check-prefix] (the plan's []; the documentation step edits operations/, which the sweep reads; create-next-tasks Step 4 spec-level completeness gate rule, psl-3-review Rec 4)."
+    - "Models: verify sonnet, documentation sonnet (register work)."
+    - "Context delivery: Mode B (empty context[]); the chapters, the register and the predecessor records are read at runtime."
+    - "Round-1 fixes (task-creation-review-1.md, maker: keep fixing until APPROVE, 2026-12-02): H3 the step 4 check described as six paths per host plus /article/; M1 zero-expected meta counts wrapped { rg … || true; } | wc -l; L7 the Actions read worded without tool state; L8 one re-addressed token for a none-yet @v5 read; L9 status set by the README rule with the reasoning recorded; L14 last line and fence line count split into two header fields."

@@ -1,9 +1,9 @@
 ---
-title: "The sek_render_sections() template tag"
-description: "Render a post's sections from any theme template with sek_render_sections(): the return contract, the empty-string fallback, and live preview."
+title: "The sekeditor_render_sections() template tag"
+description: "Render a post's sections from any theme template with sekeditor_render_sections(): the return contract, the empty-string fallback, and live preview."
 ---
 
-`sek_render_sections()` is the one call a theme template needs to print a
+`sekeditor_render_sections()` is the one call a theme template needs to print a
 page's sections. It returns the sections as HTML, wrapped in a single
 `<div data-sek-sections>`, and it works in both [render
 modes](/defining-sections/render-pipeline/#classic-php-vs-blade) because it
@@ -12,11 +12,11 @@ renders through the same template resolution as every other render path.
 ## Signature and return value
 
 ```php
-sek_render_sections(?int $postId = null): string
+sekeditor_render_sections(?int $postId = null): string
 ```
 
 - **It returns the markup and does not print it.** Echo the result yourself:
-  `echo sek_render_sections();`.
+  `echo sekeditor_render_sections();`.
 - **`$postId`** is the post to render. Leave it out inside The Loop to render
   the current post (it defaults to `get_the_ID()`), or pass an ID to render
   another post's sections.
@@ -26,7 +26,7 @@ sek_render_sections(?int $postId = null): string
 
 ## When it returns an empty string
 
-Outside live preview, `sek_render_sections()` returns `''` when the post has
+Outside live preview, `sekeditor_render_sections()` returns `''` when the post has
 no SEK data or no section to render. It also returns `''` when the post does
 not exist, when the post type has no SEK config, and when the plugin has not
 finished loading.
@@ -35,7 +35,7 @@ Returning `''` instead of an empty wrapper lets a template fall back to the
 post's regular content. The recommended shape is:
 
 ```php
-$sections = sek_render_sections();
+$sections = sekeditor_render_sections();
 if ($sections !== '') {
     echo $sections;
 } else {
@@ -47,7 +47,7 @@ A page that was never edited in SEK, or a post type SEK does not manage, then
 renders the way it always did. The starter page template that ships with the
 plugin (`sek-starter-template.php`, written into your theme by [Install demo
 sections](/getting-started/demo-sections/)) is a complete example. It guards
-the call with `function_exists('sek_render_sections')`, so the theme keeps
+the call with `function_exists('sekeditor_render_sections')`, so the theme keeps
 working if the plugin is ever deactivated:
 
 ```php
@@ -56,9 +56,9 @@ get_header();
 while (have_posts()) :
     the_post();
 
-    $sek_starter_sections = function_exists('sek_render_sections') ? sek_render_sections() : '';
-    if ($sek_starter_sections !== '') {
-        echo $sek_starter_sections;
+    $sekeditor_starter_sections = function_exists('sekeditor_render_sections') ? sekeditor_render_sections() : '';
+    if ($sekeditor_starter_sections !== '') {
+        echo $sekeditor_starter_sections;
     } else {
         the_content();
     }

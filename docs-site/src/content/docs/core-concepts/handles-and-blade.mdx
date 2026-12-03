@@ -66,8 +66,8 @@ if (! defined('ABSPATH')) {
 }
 ?>
 <section class="hero"<?= $sekAttr ?>>
-  <h1><?= sek_text($data['headline'] ?? '') ?></h1>
-  <div><?= sek_text($data['intro'] ?? '') ?></div>
+  <h1><?= sekeditor_text($data['headline'] ?? '') ?></h1>
+  <div><?= sekeditor_text($data['intro'] ?? '') ?></div>
 </section>
 ```
 
@@ -79,8 +79,8 @@ Here is the same contract in Blade syntax, rendered in a Sage theme. Note
 
 ```blade
 <section class="hero"{!! $sekAttr !!}>
-  <h1>{!! sek_text($data['headline'] ?? '') !!}</h1>
-  <div>{!! sek_text($data['intro'] ?? '') !!}</div>
+  <h1>{!! sekeditor_text($data['headline'] ?? '') !!}</h1>
+  <div>{!! sekeditor_text($data['intro'] ?? '') !!}</div>
 </section>
 ```
 
@@ -102,19 +102,21 @@ through the same section would produce the same markup:
 Templates lean on small helpers so they read consistently and escape correctly.
 They come from two places:
 
-- **`sek_text()`**: text and WYSIWYG values. This is a **plugin-provided
+- **`sekeditor_text()`**: text and WYSIWYG values. This is a **plugin-provided
   global**: it is available wherever the plugin runs, and themes deliberately do
   not redefine it.
-- **`sek_image()`**: an image field's stored `{id, url, alt, thumbnail}` object →
-  an `<img>` (or its URL).
+- **`starterkit_classic_image()`**: an image field's stored `{id, url, alt, thumbnail}` object →
+  an `<img>`. Its sibling `starterkit_classic_image_url()` returns the URL instead.
 - **`icon()`**: an icon field's symbol name → the inline SVG glyph.
 
-  `sek_image()` and `icon()` are **theme helpers**: the starter kit defines them
-  in its `inc/helpers.php` and they delegate to the plugin for the actual
+  These are **theme helpers**: the plain-PHP `starterkit-classic` theme defines
+  them in its `inc/helpers.php`, and the Sage `starterkit` theme defines
+  `starterkit_image()`, `starterkit_image_url()` and `icon()` in its
+  `app/helpers.php`. Each delegates to the plugin for the actual
   attachment/image resolution. A theme can adjust or add to these.
 
 For plain attribute values, use WordPress's own `esc_html()` / `esc_attr()`. The
-invariant the plugin owns is the `$data` + `$sekAttr` pair (and the `sek_text()`
+invariant the plugin owns is the `$data` + `$sekAttr` pair (and the `sekeditor_text()`
 global); the image/icon rendering helpers are the theme's to shape.
 
 ## Why handles, not labels

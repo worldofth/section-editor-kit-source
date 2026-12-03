@@ -1,0 +1,20 @@
+task_id: psl-6-review
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md is a spine-preserving overlay on phase-review.md (the psl-1 to psl-5 review shape): the three-section spine, pre-spine headers, Observations and output scaffold are deferred to the base template. Phase 6 focus areas: noindex off over the served-sitemap domain; Search Console and DNS (record-only statuses, the spec bullets and any AC 6 amendment); share previews and the DMARC record against D17; follow-up.md re-derived and reconciled both ways; the closure re-export from a fresh clone (two commits, trees, changes, records, privacy re-scan, webmail guard) and today's dry run explained by commit; the chapters' corrections and frontmatter under the README rule; nothing private; AVL closure readiness; notes ending with post-spec owners; budget."
+    - "The out-of-pipeline-commit sweep covers both nested repos."
+    - "Coordination notes from the register at authoring (2026-12-02, progress/session-037.md): 13 open (four to psl-6-1, three to psl-6-5, five to psl-6-4 (follow-up.md), one maker render), plus four open only in session-023.md (:110, :124, :128, :154); the note sweep is the base step 9 whole-register sweep in bounded form, not the newest session only (round 1 M6); no expected state hard-coded; as the last phase review, every open note must end with an owner that can act after the spec."
+    - "Two appendices after Section 3 under one Phase 6-Specific Analyses header: A, closure under the AC Domain Rule (the goal; Sites and launch bullet 4 and 1-3 re-checked; AC 6, 7, 8 as written today and AC 5's README clauses on the second snapshot; Testing Strategy live checks; the two Phase 6 open questions); B, the launched state read live."
+    - "Decided scope listed (four items): D15-D17 and P7; the task-creation decisions (check-prefix in four tasks, the AC 6 amendment if pending, the address-free webmail guard with C1's accepted baseline, publish-source.md Block C as the maker's c_unrun_decision at psl-6-5's gate recorded, judged under The chapters if missing; round 1 H5); a handed-on quarantine; a pending sitemap carried to follow-up.md."
+    - "Sign-off points: Search Console acceptance; the DMARC decision; the release-pipeline.md render (run at the gate, closing [psl-4-4 → maker]); readiness for psl-review-full (a hold creates fractional phase 6.5 gating psl-review-full). A live-site fix is a change plus a deploy; a snapshot fix is a new snapshot commit."
+    - "Section 2/3 considerations seeded: sitemap-domain enumeration; a baseline file-set guard for an accepted exposure; a third-party acceptance outliving the task; rule (d) naming the source-snapshot repeat run; rule (i) naming a decision-block variant; suffix-tolerant inbound-note sweeps."
+    - "human-decision.md keeps the three-gate structure, asks inline as plain text (no question-picker tool, per user preference), states the default REQUEST_CHANGES with opt-outs, puts a Critical privacy finding first, and carries the routing rule for file-changing or task-creating sign-off answers."
+    - "documentation/prompt.md advances current_phase to 999 with next_task psl-review-full (noting it has no task folder until the next create-next-tasks run)."
+    - "Models: review=opus, human-decision=(main thread), review-fix=opus, documentation=sonnet (register work). Validations [] (review convention)."
+    - "Round-1 fixes (task-creation-review-1.md, maker: keep fixing until APPROVE, 2026-12-02): H5 Block C status no longer listed as a maker decision unless c_unrun_decision records it; M6 whole-register bounded sweep in review and documentation; H2 suffix-tolerant follow-up.md re-derivation patterns; M1 and M4 shell facts added; L7 GitHub wording."

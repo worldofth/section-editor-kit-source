@@ -1,0 +1,73 @@
+task_id: psl-5-3
+title: "Deploy both sites through site-deploys Blocks A-D2 (gate-only runbook plus read-only verifier of served bytes)"
+phase: 5
+
+# Base: templates/base/human-gate-pipeline.yaml, gate-only runbook plus read-only verifier
+# variant (header rule (i)): runbook (type: human, main thread; the runbook is
+# /data/projects/wp-component-editor/operations/site-deploys.md) -> verify (dispatched,
+# read-only) -> documentation. The runbook decisions, the verifier's two-line routing, the
+# third-iterate rule, unread Record items, maker-run fences, chapter paths by repo-root path
+# and resume numbering come from rule (i) and are not restated.
+#
+# Task specifics:
+# - Blocks A, B, C, D and D2 per site, marketing-site first, then docs-site (D2 included by
+#   maker decision at task creation, 2026-12-01: the chapter ends every Block D with D2).
+# - Already-committed changes (maker decision at task creation, 2026-12-01): every change is
+#   already committed on each repo's local main ahead of origin/main (psl-2-5, psl-2-6,
+#   psl-3-5, gl-review-full, psl-5-1, psl-5-2), so Block B step 2 runs only its guards and
+#   `git switch -c <BRANCH>` (no add, no commit). Recorded once per site as a pre-approved
+#   D{n} (pre_approved: true, budget_counted: false); documentation adds the variant to the
+#   chapter. Because any D{n} makes the decision `deviated` (handoff/runbook-result.md),
+#   every finished run is `deviated`; `done` cannot occur here.
+# - Usage: the chapter's cadence rule; the last recorded reading (2026-11-20, 373.1 MB of
+#   100GB, 3 of 300 build minutes) is far below 50%, so no reading is expected.
+# - Noindex stays on (launch.md Block B is psl-6-1's): <EXPECT_NOINDEX> = yes on both hosts.
+# - Fence files and logs in build/release-run/psl-5-3/ (gitignored; Phase 3 Rec 5).
+# - Announce before dispatch (rule (f)): an in-pipeline maker gate; Block D is irreversible
+#   (two production deploys, two production builds).
+
+pipeline:
+  - step: runbook
+    optional: false
+    type: human
+    prompt: runbook/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+    handoff: handoffs/runbook-result.md
+    decisions:
+      done:
+        next: verify
+        description: Not expected in this task. A finished run always carries the two pre-approved Block B step 2 variant D{n} lines, so it is recorded as deviated (handoff/runbook-result.md, Header lines).
+      deviated:
+        next: verify
+        description: Blocks A, B, C, D and D2 are finished for both sites with the two pre-approved Block B step 2 variants (and any other D{n}), both Block D checks exited 0, and D2 left each repo on main = origin/main. The verifier re-checks both hosts read-only; documentation follows deviation.md and corrects the chapter.
+      blocked:
+        next: stop
+        description: The maker cannot finish yet (a gate fails, a preview is wrong, Block C reports commits behind). The record is written and committed; documentation and continuation are skipped; the task stays pending.
+      abort:
+        next: documentation
+        description: The maker drops the deploy. Documentation records the task as failed with failure_count 3 and the reason; psl-5-review weighs the undeployed changes.
+
+  - step: verify
+    optional: false
+    model: sonnet
+    prompt: verify/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+    handoff: handoffs/verify-result.md
+
+  - step: documentation
+    optional: false
+    model: sonnet   # register work: applies site-deploys.md corrections and the Block B variant, emits notes to psl-5-review and psl-6-1
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

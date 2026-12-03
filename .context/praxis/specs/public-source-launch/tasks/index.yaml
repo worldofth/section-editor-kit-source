@@ -1,7 +1,7 @@
 spec: public-source-launch
 created: 2026-11-24T00:00:00Z
-current_phase: 4
-next_task: psl-4-4
+current_phase: 6
+next_task: psl-6-5
 
 meta:
   total_tasks: 44   # 36 implementation + 6 phase reviews + psl-review-full + psl-final (psl-3-4a inserted at Phase 3 task creation, 2026-11-26, maker-approved: the [psl-2-review → psl-3 task creation] Yoast bridge note; psl-4-1a inserted during psl-4-1's pipeline, 2026-12-01, maker-approved: npm ci ERESOLVE on HEAD, option 1 overrides; psl-4-2a and psl-4-2b inserted during psl-4-2's pipeline, 2026-12-01, maker-approved: decision items 3(b) agent-browser change notices and 2(b) gallery-03 replacement; psl-4-2c inserted during psl-4-2b's pipeline, 2026-12-01, under the maker's test-failures-never-out-of-scope rule: Yoast bridge test leaks its readiness poll)
@@ -37,9 +37,9 @@ meta:
     - "Nested repos: commit site changes with git -C marketing-site / git -C docs-site; search them with explicit paths (lesson nested-repo-extraction-inheritance-breaks)."
   deviation_tracking:
     expected_per_10_tasks: 3     # per 10 IMPLEMENTATION tasks (32 here since psl-3-4a -> healthy band 6-13)
-    current_count: 12            # budget_counted: true entries only
-    sanctioned_count: 9          # pre_approved: true entries (never budget-counted)
-    tasks_with_deviations: [psl-1-1, psl-1-4, psl-1-5, psl-1-6, psl-2-1, psl-2-2, psl-2-4, psl-2-5, psl-2-7, psl-3-1, psl-3-2, psl-3-4, psl-3-6, psl-4-1, psl-4-2c, psl-4-2, psl-4-3]    # every task with any recorded deviation, pre-approved or not
+    current_count: 13            # budget_counted: true entries only
+    sanctioned_count: 14         # pre_approved: true entries (never budget-counted)
+    tasks_with_deviations: [psl-1-1, psl-1-4, psl-1-5, psl-1-6, psl-2-1, psl-2-2, psl-2-4, psl-2-5, psl-2-7, psl-3-1, psl-3-2, psl-3-4, psl-3-6, psl-4-1, psl-4-2c, psl-4-2, psl-4-3, psl-5-1, psl-5-3, psl-6-2, psl-6-3]    # every task with any recorded deviation, pre-approved or not
 
 tasks:
   # ---------------- Phase 1: Source split ----------------
@@ -660,7 +660,7 @@ tasks:
     phase: 4
     default_model: sonnet
     folder: tasks/psl-4-4/
-    status: pending
+    status: passed
     complexity: 4hr
     dependencies: [psl-4-3]
     validations: [export-source]
@@ -677,7 +677,7 @@ tasks:
     phase: 4
     default_model: opus
     folder: tasks/psl-4-review/
-    status: pending
+    status: passed
     complexity: 1hr
     dependencies: [psl-4-1a, psl-4-1, psl-4-2a, psl-4-2b, psl-4-2c, psl-4-2, psl-4-3, psl-4-4]
     validations: []
@@ -686,7 +686,7 @@ tasks:
     failure_count: 0
     last_failure_reason:
     diagrams: []
-    lessons: []
+    lessons: [secret-value-checks-run-in-process, rehearse-by-identity-independent-values, new-path-fail-closed-needs-a-baseline]
     deviations: []
 
   # ---------------- Phase 5: Sites ready for launch ----------------
@@ -694,28 +694,35 @@ tasks:
     title: "Docs-site pages updated for the rename (traced to shipped code), slug-change check with redirects if needed, docs stratum of check:prefix closed"
     phase: 5
     default_model: sonnet
-    folder:
-    status: pending
+    folder: tasks/psl-5-1/
+    status: passed
     complexity: 4hr
     dependencies: [psl-4-review]
-    validations: [docs-type-check, docs-test, docs-build, check-docs-links, check-prefix]
+    validations: [docs-type-check, docs-test, docs-build, docs-check-field-reference, check-docs-links, check-prefix]
     advisory_template: "generator/product-docs-content.md"
     requires_human_review: false
     failure_count: 0
     last_failure_reason:
     diagrams: []
     lessons: [trace-docs-claims-per-execution-path, nested-repo-extraction-inheritance-breaks, detector-must-not-contain-its-own-token]
-    deviations: []
+    deviations:
+      - description: "D1: Fixed pages the prompt did not list (reference/json-schema.mdx, defining-sections/field-types.mdx, the catalogue intro sentence) because the schema refresh from 43 to 42 arms made their counts and the words generated in full false, and added one sentence to json-schema.mdx that the premium global-section type has no arm in the schema (type: requirement_change; evaluator: correct and necessary)."
+        pre_approved: false
+        budget_counted: true
+      - description: "D2: handles-and-blade.mdx names starterkit_classic_image, not the starterkit_image that the theme-sek-image mapping row note suggests, because the sentence cites inc/helpers.php, which exists only in the starterkit-classic theme (type: implementation_approach)."
+        pre_approved: true
+        budget_counted: false
+        notes: "Sanctioned by the task prompt step 2 (Theme helpers, plan P8): 'Read the surrounding example to decide which theme it is, and say so in the table row'. Tallied in meta.deviation_tracking.sanctioned_count, not current_count."
 
   - id: psl-5-2
     title: "Source on GitHub links on both sites, go-live L-1 (*.netlify.app 301 redirects, purge workflow actions @v5)"
     phase: 5
     default_model: sonnet
-    folder:
-    status: pending
+    folder: tasks/psl-5-2/
+    status: passed
     complexity: 2hr
     dependencies: [psl-5-1]
-    validations: [marketing-type-check, marketing-test, marketing-build, docs-type-check, docs-test, docs-build]
+    validations: [marketing-type-check, marketing-test, marketing-build, docs-type-check, docs-test, docs-build, check-prefix]
     advisory_template: "generator/general.md"
     requires_human_review: false
     failure_count: 0
@@ -725,28 +732,36 @@ tasks:
     deviations: []
 
   - id: psl-5-3
-    title: "Deploy both sites through site-deploys Blocks A-D (gate-only runbook plus read-only verifier of served bytes)"
+    title: "Deploy both sites through site-deploys Blocks A-D2 (gate-only runbook plus read-only verifier of served bytes)"
     phase: 5
     default_model: sonnet
-    folder:
-    status: pending
+    folder: tasks/psl-5-3/
+    status: passed
     complexity: 2hr
     dependencies: [psl-5-2]
-    validations: []
+    validations: [check-prefix]
     advisory_template: "none (human-gate-pipeline.yaml rule (i): runbook -> verify -> documentation)"
     requires_human_review: true   # maker-run production deploys
     failure_count: 0
     last_failure_reason:
     diagrams: []
     lessons: [live-checks-read-served-bytes, deployed-html-is-the-hosts-rewrite, maker-run-fences-keep-their-guards, runbook-corrections-follow-the-record]
-    deviations: []
+    deviations:
+      - description: "D1: marketing-site Block B step 2 ran in the pre-approved variant (maker decision at task creation, 2026-12-01): every change was already committed on local main ahead of origin/main, so the git add and git commit lines were replaced with git log --oneline origin/main..HEAD, keeping set -euo pipefail, the cd, site=, both guards, switch -c and log -1 --stat. Fence as run: build/release-run/psl-5-3/marketing-site-B-2.sh; exit=0."
+        pre_approved: true
+        budget_counted: false
+        notes: "Sanctioned at task creation (2026-12-01). Tallied in meta.deviation_tracking.sanctioned_count, not current_count. The variant is now a second fence in operations/site-deploys.md Block B step 2 (session-036)."
+      - description: "D2: docs-site Block B step 2 ran in the same pre-approved variant (the marketing fence with only site=docs-site). Fence as run: build/release-run/psl-5-3/docs-site-B-2.sh; exit=0."
+        pre_approved: true
+        budget_counted: false
+        notes: "Sanctioned at task creation (2026-12-01). Tallied in meta.deviation_tracking.sanctioned_count, not current_count."
 
   - id: psl-5-review
     title: "Phase 5 review — Sites ready for launch"
     phase: 5
     default_model: opus
-    folder:
-    status: pending
+    folder: tasks/psl-5-review/
+    status: passed
     complexity: 1hr
     dependencies: [psl-5-1, psl-5-2, psl-5-3]
     validations: []
@@ -755,7 +770,7 @@ tasks:
     failure_count: 0
     last_failure_reason:
     diagrams: []
-    lessons: []
+    lessons: [schema-generation-invariant, runbook-corrections-follow-the-record]
     deviations: []
 
   # ---------------- Phase 6: Launch ----------------
@@ -763,11 +778,11 @@ tasks:
     title: "launch.md Block B: noindex off on both sites (precondition script first)"
     phase: 6
     default_model: sonnet
-    folder:
-    status: pending
+    folder: tasks/psl-6-1/
+    status: passed
     complexity: 1hr
     dependencies: [psl-5-review]
-    validations: []
+    validations: [check-prefix]   # create-next-tasks Step 4: the documentation step edits operations/, which the sweep reads (psl-3-review Rec 4)
     advisory_template: "none (human-gate-pipeline.yaml rule (i))"
     requires_human_review: true   # maker-run live change
     failure_count: 0
@@ -780,42 +795,50 @@ tasks:
     title: "launch.md Block C: Search Console Domain property and both sitemaps (acceptance routed to follow-up if pending)"
     phase: 6
     default_model: sonnet
-    folder:
-    status: pending
+    folder: tasks/psl-6-2/
+    status: passed
     complexity: 1hr
     dependencies: [psl-6-1]
-    validations: []
+    validations: [check-prefix]   # create-next-tasks Step 4: the documentation step edits operations/, which the sweep reads (psl-3-review Rec 4)
     advisory_template: "none (human-gate-pipeline.yaml rule (i))"
     requires_human_review: true   # maker-run external service
     failure_count: 0
     last_failure_reason:
     diagrams: []
     lessons: [live-checks-read-served-bytes, maker-run-fences-keep-their-guards, flip-avl-row-at-validating-phase-not-closure]
-    deviations: []
+    deviations:
+      - description: "D1: Block C's steps 1, 3 and 5 label items (the Search Console add-property control, the Domain type, \"Verify\", URL inspection) stay unconfirmed, and the verify attempt count is unrecorded, because the maker did not recall them after a run interrupted by internet issues (\"don't remeber\"). The chapter keeps its \"(unconfirmed)\" wording for those three labels; step 2 is corrected from the record (Search Console's Cloudflare automation added the TXT record)."
+        pre_approved: true
+        budget_counted: false
+        notes: "Sanctioned by the Block C Record, which asks only for \"any label or menu path that differed\"; recorded by the runbook-result as pre_approved true, budget_counted false. Tallied in meta.deviation_tracking.sanctioned_count, not current_count."
 
   - id: psl-6-3
     title: "launch.md Block D share previews re-run; Block E DMARC quarantine only if 2-4 weeks of clean reports exist (decision and dates recorded)"
     phase: 6
     default_model: sonnet
-    folder:
-    status: pending
+    folder: tasks/psl-6-3/
+    status: passed
     complexity: 1hr
     dependencies: [psl-6-2]
-    validations: []
+    validations: [check-prefix]   # create-next-tasks Step 4: the documentation step edits operations/, which the sweep reads (psl-3-review Rec 4)
     advisory_template: "none (human-gate-pipeline.yaml rule (i))"
     requires_human_review: true   # maker-run DNS decision
     failure_count: 0
     last_failure_reason:
     diagrams: []
     lessons: [headless-browser-is-not-a-visitor, live-checks-read-served-bytes, maker-run-fences-keep-their-guards]
-    deviations: []
+    deviations:
+      - description: "D1: Block E step 2 and its Pass expect the test message to land in the inbox and the runbook's stop line names a spam placement; the maker's first test message (plain, little text) landed in spam with headers reading dmarc=pass, so the placement was content-based, not the DMARC change. The maker sent a second, natural-reading message, which landed in the inbox, and kept p=quarantine. Block E step 2 now says to read Authentication-Results before treating a spam placement as a stop."
+        pre_approved: true
+        budget_counted: false
+        notes: "Sanctioned by the task prompt's deviation path (a spam placement after quarantine is a stop with the maker choosing, recorded as a D{n}); recorded by the runbook-result as pre_approved true, budget_counted false. Tallied in meta.deviation_tracking.sanctioned_count, not current_count."
 
   - id: psl-6-4
     title: "Write follow-up.md: DMARC watch list with dates, A4 long-run watch, re-export rule (D15, P7), hand-offs to database-config-mode"
     phase: 6
     default_model: sonnet
-    folder:
-    status: pending
+    folder: tasks/psl-6-4/
+    status: passed
     complexity: 1hr
     dependencies: [psl-6-3]
     validations: []
@@ -831,11 +854,11 @@ tasks:
     title: "Closure re-export of the source snapshot (irreversible-operation pipeline; publish-source chapter marked proven)"
     phase: 6
     default_model: sonnet
-    folder:
+    folder: tasks/psl-6-5/
     status: pending
     complexity: 2hr
     dependencies: [psl-6-4]
-    validations: [export-source]
+    validations: [export-source, check-prefix]   # check-prefix added at task creation: the documentation step edits operations/publish-source.md
     advisory_template: "generator/node-build-script.md"   # on base/irreversible-operation-pipeline.yaml
     requires_human_review: true   # irreversible public push
     failure_count: 0
@@ -848,7 +871,7 @@ tasks:
     title: "Phase 6 review — Launch"
     phase: 6
     default_model: opus
-    folder:
+    folder: tasks/psl-6-review/
     status: pending
     complexity: 1hr
     dependencies: [psl-6-1, psl-6-2, psl-6-3, psl-6-4, psl-6-5]

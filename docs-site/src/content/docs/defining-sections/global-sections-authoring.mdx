@@ -5,7 +5,6 @@ description: "Authoring global sections for reuse across pages (Premium)."
 
 import Premium from '../../../components/Premium.astro';
 import PremiumAside from '../../../components/PremiumAside.astro';
-import GlobalSectionOptions from '../../../lib/field-reference/_generated/global-section.mdx';
 
 [Global sections](/core-concepts/global-sections/) let content shared across
 many pages be edited once, in one place. This page is the developer side of
@@ -73,8 +72,6 @@ one of those instances from a page.
 `global-section` is a reference-picker field: placed inside any section
 type's `fields:` list, it lets a content editor choose one existing global
 section by id and embed it at that point in the page.
-
-<GlobalSectionOptions />
 
 Its config is the common base every field type shares (`label`, `handle`,
 `description`, `validation`, `showWhen`, `adornment`,

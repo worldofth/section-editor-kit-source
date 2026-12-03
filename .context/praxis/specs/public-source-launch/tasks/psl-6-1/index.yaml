@@ -1,0 +1,70 @@
+task_id: psl-6-1
+title: "launch.md Block B: noindex off on both sites (precondition script first)"
+phase: 6
+
+# Base: templates/base/human-gate-pipeline.yaml, gate-only runbook plus read-only verifier
+# variant (header rule (i)): runbook (type: human, main thread; the runbook is
+# /data/projects/wp-component-editor/operations/launch.md Block B, with
+# /data/projects/wp-component-editor/operations/site-deploys.md Block E for the redeploys)
+# -> verify (dispatched, read-only) -> documentation. The runbook decisions, the verifier's
+# two-line routing, the third-iterate rule, unread Record items, maker-run fences, chapter
+# paths by repo-root path and resume numbering come from rule (i) and are not restated.
+#
+# Task specifics:
+# - Block B in order: the precondition fence (must end PRECONDITION: both platform hosts
+#   redirect), step 1 (site-deploys.md Block C step 1's usage cadence rule), step 2 (the maker
+#   deletes or sets SITE_NOINDEX in Production on both Netlify sites), step 3 (site-deploys.md
+#   Block E steps 2 and 3 per site), step 4 (the check fence, must end NOINDEX OFF: no
+#   x-robots-tag on either host).
+# - Usage: last recorded reading 2026-11-20 (373.1 MB of 100GB; 3 of 300 build minutes), far
+#   below 50%, so no reading is owed unless a newer reading says otherwise.
+# - The first @v5 purge-workflow run ([psl-5-review → psl-6-1]) is read by the maker in the
+#   Actions tab if it exists; otherwise it is carried to psl-6-4 (follow-up.md).
+# - Fence files and logs in build/release-run/psl-6-1/ (gitignored).
+# - Announce before dispatch (rule (f)): an in-pipeline maker gate; two production redeploys.
+
+pipeline:
+  - step: runbook
+    optional: false
+    type: human
+    prompt: runbook/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+    handoff: handoffs/runbook-result.md
+    decisions:
+      done:
+        next: verify
+        description: Block B ran as written on both sites (precondition, steps 1 to 4), both deploy logs carried the "not applied" line, and the check fence ended NOINDEX OFF. The verifier re-checks both hosts read-only.
+      deviated:
+        next: verify
+        description: Block B finished with one or more D{n} (a departure the maker stated, or an unread Record item). The verifier re-checks; documentation follows deviation.md and corrects the chapter.
+      blocked:
+        next: stop
+        description: The maker cannot finish yet (the precondition fails, a redeploy fails, the check fence fails after one re-read). The record is written and committed; documentation and continuation are skipped; the task stays pending.
+      abort:
+        next: documentation
+        description: The maker drops the change. Documentation records the task as failed with failure_count 3 and the reason; psl-6-review weighs it.
+
+  - step: verify
+    optional: false
+    model: sonnet
+    prompt: verify/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+    handoff: handoffs/verify-result.md
+
+  - step: documentation
+    optional: false
+    model: sonnet   # register work: applies launch.md/site-deploys.md corrections, closes four inbound notes, emits notes to psl-6-2 and psl-6-4
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

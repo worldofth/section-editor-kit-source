@@ -1,0 +1,3 @@
+# Send the platform host to the custom domain, so the site has one indexable copy
+# once the noindex header is off. The first matching rule wins, so this rule stays first.
+https://sek-docs-site.netlify.app/* https://docs.sectioneditorkit.com/:splat 301!

@@ -95,8 +95,8 @@ if (! defined('ABSPATH')) {
 ?>
 <section class="promo"<?= $sekAttr ?>>
   <div class="mx-auto max-w-[72rem] px-8 py-16">
-    <h2><?= sek_text($data['headline'] ?? '') ?></h2>
-    <div><?= sek_text($data['intro'] ?? '') ?></div>
+    <h2><?= sekeditor_text($data['headline'] ?? '') ?></h2>
+    <div><?= sekeditor_text($data['intro'] ?? '') ?></div>
   </div>
 </section>
 ```
@@ -105,28 +105,29 @@ if (! defined('ABSPATH')) {
 <TabItem label="Blade">
 
 The same template in a Sage theme, using Blade's unescaped `{!! !!}` because
-`$sekAttr` and `sek_text()` output are pre-escaped attribute/markup strings:
+`$sekAttr` and `sekeditor_text()` output are pre-escaped attribute/markup strings:
 
 ```blade
 <section class="promo"{!! $sekAttr !!}>
   <div class="mx-auto max-w-[72rem] px-8 py-16">
-    <h2>{!! sek_text($data['headline'] ?? '') !!}</h2>
-    <div>{!! sek_text($data['intro'] ?? '') !!}</div>
+    <h2>{!! sekeditor_text($data['headline'] ?? '') !!}</h2>
+    <div>{!! sekeditor_text($data['intro'] ?? '') !!}</div>
   </div>
 </section>
 ```
 
 SEK renders Blade templates only when the theme opts in with
-`add_filter('sek/render_mode', fn () => 'sage');` (usually in
+`add_filter('sekeditor/render_mode', fn () => 'sage');` (usually in
 `app/filters.php`); the default is plain PHP. See
 [Classic PHP vs Blade](/defining-sections/render-pipeline/#classic-php-vs-blade).
 
 </TabItem>
 </Tabs>
 
-`sek_text()` is a plugin-provided global helper, used for text and WYSIWYG
-values; the starter kit's theme also ships `sek_image()` for image field
-values and `icon()` for icon symbol names. The `if (! defined('ABSPATH'))` guard
+`sekeditor_text()` is a plugin-provided global helper, used for text and WYSIWYG
+values; the starter kit's themes also ship an image helper for image field
+values (`starterkit_classic_image()` in `starterkit-classic`,
+`starterkit_image()` in the Sage `starterkit` theme) and `icon()` for icon symbol names. The `if (! defined('ABSPATH'))` guard
 in the PHP form is the standard WordPress direct-access guard (a Blade view is
 not directly web-accessible the way a raw `.php` include is, so the Blade form
 omits it). See
@@ -184,7 +185,7 @@ empty state (nothing added yet, just the affordance to add a first section):
 3. Enter a headline and an intro paragraph.
 4. **Update** the page to save.
 
-The values are stored as JSON in the page's `_sek_data` meta: not in a
+The values are stored as JSON in the page's `_sekeditor_data` meta: not in a
 separate table, and not as HTML. Only the **values** live in the database; the
 **structure** stays in your `promo.yaml`. That split is
 [config as source of truth](/core-concepts/config-as-source-of-truth/), SEK's

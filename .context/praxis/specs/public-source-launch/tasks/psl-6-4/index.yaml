@@ -1,0 +1,44 @@
+task_id: psl-6-4
+title: "Write follow-up.md: DMARC watch list with dates, A4 long-run watch, re-export rule (D15, P7), hand-offs to database-config-mode"
+phase: 6
+
+# Base: templates/base/standard-pipeline.yaml (generator -> evaluator -> documentation).
+# Generator: templates/generator/markdown-content-authoring.md (adapted: the canonical shape is
+# the go-live follow-up.md; the completeness contract is an inventory-independent enumeration of
+# every item owed to follow-up.md). Evaluator: templates/evaluator/prompt-markdown-only.md
+# (validations [] — a markdown file under .context/, which no commands.json gate reads).
+# The file ships in the public source snapshot at psl-6-5, so it carries no private value.
+
+pipeline:
+  - step: generator
+    optional: false
+    model: sonnet
+    prompt: generator/prompt.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    optional: false
+    model: sonnet
+    prompt: evaluator/prompt.md
+    context: []
+    dynamic:
+      handoffs: from:generator
+    handoff: handoffs/evaluator-result.md
+
+  - step: documentation
+    optional: false
+    model: sonnet   # register work: closes every note addressed to psl-6-4 (follow-up.md) with a per-item re-read, re-carries the rest
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

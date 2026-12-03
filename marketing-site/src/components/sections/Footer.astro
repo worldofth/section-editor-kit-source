@@ -33,8 +33,10 @@
 // Lifted from playground/src/components/sections/Footer.astro verbatim - same
 // markup, classes, and slots (ms-2-2). Button's href is now threaded to the
 // in-site /starter-kit route (ms-3-3, the site-wide URL-threading pass) -
-// there is no external URL in this section to route through src/config/urls.ts.
+// the one external URL in this section, the "Source on GitHub" link in the
+// bottom row, reads sourceRepoUrl from src/config/urls.ts (psl-5-2).
 import Button from '../elements/Button.astro'
+import { sourceRepoUrl } from '../../config/urls'
 ---
 <footer class="bg-[var(--sek-color-brand-anchor)] text-[color:var(--sek-color-surface)]">
   <div class="mx-auto flex max-w-6xl flex-col gap-10 px-6 py-14">
@@ -50,6 +52,7 @@ import Button from '../elements/Button.astro'
       <div class="flex flex-wrap gap-6">
         <a href="/privacy/" class="underline decoration-[var(--sek-color-outline)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:decoration-[var(--sek-color-surface)]">Privacy</a>
         <a href="/terms/" class="underline decoration-[var(--sek-color-outline)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:decoration-[var(--sek-color-surface)]">Terms</a>
+        <a href={sourceRepoUrl} class="underline decoration-[var(--sek-color-outline)] underline-offset-4 transition-colors duration-[250ms] ease-[var(--sek-ease-out)] hover:decoration-[var(--sek-color-surface)]">Source on GitHub</a>
       </div>
     </div>
   </div>

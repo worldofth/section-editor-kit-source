@@ -1,0 +1,92 @@
+task_id: psl-6-5
+title: "Closure re-export of the source snapshot (irreversible-operation pipeline; publish-source chapter marked proven)"
+phase: 6
+
+# Pipeline shape: templates/base/irreversible-operation-pipeline.yaml. Its header rules
+# (a)-(j) carry the rehearsal fence, the self-including-snapshot rule, the narrow pre-gate
+# commit, the execute gate's decisions, the verifier's routing and the resume numbering, so
+# they are not restated here.
+#
+# Task specifics:
+# - Runbook (rule (b)): /data/projects/wp-component-editor/operations/publish-source.md
+#   Blocks A to F, as they stand, with Block C's existing-working-copy branch
+#   (/data/projects/section-editor-kit-source, at origin/main = b0365395 at authoring).
+#   Irreversible block: E (the push). Block D's signed commit is local until E.
+# - Second run on an existing target (rule (d) repeat-release checks): the rehearsal clones the
+#   published repo into scratch, asserts its start tree equals the first snapshot's
+#   (a1efd7630436733c7617ae040e092fc11f6536bd, 18442 files), and asserts
+#   start files + added - removed = tracked, wc_removed = removed, two commits after.
+# - Self-including snapshot (rule (a)): values hold only for the evaluator's e_head; no commit
+#   lands before Block D (pre_gate_commit: none); every added, removed and changed path is
+#   explained commit by commit since monorepo 4b7104c3 (the first snapshot's export head).
+# - Maker decision at task creation (2026-12-02), the [psl-4-review → psl-6-5] C1 guard: an
+#   address-free webmail-shape file-set comparison. The rehearsal lists, by path only, the
+#   files holding any webmail-shaped address in the published clone and in the new snapshot;
+#   a file in the new list that is not in the published list stops the run until the maker
+#   has read it. The maker's address is never read, written or added to EXPORT_PRIVACY_VALUES.
+# - A reproducibility failure caused by a changed free build input stops the task for the
+#   maker (release 1.0.2 first, or record the miss); the gate is never bypassed (plan).
+# - Announce before dispatch (rule (i)): an in-pipeline execute/abort gate; Block E (the push)
+#   is irreversible and may need per-command approval in auto mode; the maker runs C, D and E.
+
+pipeline:
+  - step: generator
+    optional: false
+    model: sonnet
+    prompt: generator/prompt.md
+    context: []
+    dynamic:
+      lessons: path
+      progress: path
+    handoff: handoffs/generator-result.md
+
+  - step: evaluator
+    optional: false
+    model: sonnet
+    prompt: evaluator/prompt.md
+    context: []
+    dynamic:
+      handoffs: from:generator
+    handoff: handoffs/evaluator-result.md
+
+  - step: execute
+    optional: false
+    type: human
+    prompt: execute/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+    handoff: handoffs/execute-result.md
+    decisions:
+      execute:
+        next: verify
+        description: The maker approves. The orchestrator works through publish-source.md Blocks A to F with the maker, compares the rehearsal values after Blocks B and D and the webmail-file guard before Block E, and records every block's output verbatim.
+      blocked:
+        next: stop
+        description: The run stops before it finishes (a rehearsal mismatch, a gate failure, an unread added path or webmail file, the maker not ready). The record names whether Block E ran; it is committed alone; the resumed step re-rehearses at the new HEAD.
+      abort:
+        next: documentation
+        description: The maker stops the re-export. Documentation records the task as failed with failure_count 3 and the maker's reason, naming whether Block E already ran.
+
+  - step: verify
+    optional: false
+    model: sonnet
+    prompt: verify/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+    handoff: handoffs/verify-result.md
+
+  - step: documentation
+    optional: false
+    model: sonnet   # register work: marks publish-source.md proven with its corrections, closes three notes, re-carries the rest
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

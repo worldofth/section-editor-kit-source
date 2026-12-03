@@ -3,10 +3,14 @@ title: "Release Pipeline: free (package:free → check:package → Plugin Check)
 type: flowchart
 status: implemented
 created: 2026-10-05
-updated: 2026-11-27
+updated: 2026-12-01
 spec: plugin-directory-submission
-tasks: [pds-3-1, pds-3-2, pds-3-review, pds-4-3, pds-4-review, pds-5-1, pds-5-2, pds-5-review, pds-998-1, pds-998-review, gl-1-2, gl-2-3, gl-2-4, gl-2-review, gl-5-2a, gl-7-2, gl-7-review, psl-1-5, psl-2-6, psl-3-1, psl-3-2, psl-3-4, psl-3-6]
+tasks: [pds-3-1, pds-3-2, pds-3-review, pds-4-3, pds-4-review, pds-5-1, pds-5-2, pds-5-review, pds-998-1, pds-998-review, gl-1-2, gl-2-3, gl-2-4, gl-2-review, gl-5-2a, gl-7-2, gl-7-review, psl-1-5, psl-2-6, psl-3-1, psl-3-2, psl-3-4, psl-3-6, psl-4-4, psl-4-review]
 changelog:
+  - date: 2026-12-01
+    reason: "psl-4-review review-fix (finding L5): the SRC_PRIVACY label says the ten value sources are read from the root .env and site/.env (it said the environment). One label inside the srcexp fence; no node, edge or class changed. The render of this fence is still owed to the maker (main thread), as the review and the human decision record."
+  - date: 2026-12-01
+    reason: "psl-4-4 documentation step (route applied by hand: mermaid-diagram is not listed in a dispatched step): added the source-export branch the plan's Diagram Impact names. Fence: a new srcexp subgraph (SRC_TRACKED, SRC_CLASSIFY, SRC_STAGE, SRC_PRIVACY, SRC_PARITY, SRC_REPRO, SRC_SYNC, SRC_COMMIT, SRC_REPO) drawn as one chain, one dashed edge from M_PUBLISH to SRC_REPRO (the 1.0.1 asset is the reproducibility reference), four class lines, and a Key Point. Render left to the main thread."
   - date: 2026-11-27
     reason: "psl-3-review review-fix (finding L4): the key point 'The GitHub release is a solid stage' names build/github/section-editor-kit/ as the assembler's input (the 1.0.0 figures stay as dated history, with the pre-channel path named for them). Prose outside the fence only; no render is owed."
   - date: 2026-11-27
@@ -174,6 +178,20 @@ flowchart TD
         UPDATER["includes/Updater/GitHubUpdater.php<br/><em>the Update URI header names the repo, so core asks this updater.<br/>It reads releases/latest/download/update.json, caches a failure for about an hour<br/>and fails soft. Sandbox check on the published 1.0.1: no_update 1.0.1,<br/>View details shows Description and Changelog</em>"]
     end
 
+    subgraph srcexp ["Public source snapshot (psl-4-1 to psl-4-4, npm run export:source, operations/publish-source.md Blocks A to F)"]
+        direction TB
+        SRC_TRACKED["tracked sets (git ls-files)<br/><em>the monorepo plus the two nested site repos,<br/>docs-site and marketing-site</em>"]
+        SRC_CLASSIFY["manifest classification (scripts/export-source.manifest.yaml)<br/><em>every tracked path is include, exclude or derived;<br/>unclassified above 0 fails closed. First run: 18442 files</em>"]
+        SRC_STAGE["index-only stage and transforms<br/><em>built from the index, never the working tree;<br/>derived files (README, LICENSE, THIRD-PARTY.md, .gitignore) written in</em>"]
+        SRC_PRIVACY["gate 1: privacy scan (in process)<br/><em>ten value sources read from the root .env and site/.env,<br/>every one must read 0 hits; only key names and counts are printed</em>"]
+        SRC_PARITY["gate 2: ignore-rule parity<br/><em>26 probes, and the stage committed in place<br/>must leave no ignored file (tracked equals files)</em>"]
+        SRC_REPRO["gate 3: reproducibility<br/><em>a fresh clone of the stage runs npm ci and build:free;<br/>dist/ must equal the 1.0.1 release asset byte for byte (36 files)</em>"]
+        SRC_SYNC["publish-mode sync into the source working copy (Block D)<br/><em>wc_tree must equal the dry run's tree;<br/>the git tree id is the identity-independent check</em>"]
+        SRC_COMMIT["maker's signed commit and push (Blocks D and E)<br/><em>one snapshot commit, SSH-signed with the noreply identity,<br/>main-protect blocks force pushes; the push is irreversible</em>"]
+        SRC_REPO["worldofth/section-editor-kit-source (public)<br/><em>first snapshot b0365395 pushed 2026-12-01, Verified;<br/>Block F re-reads the public clone and re-runs the privacy scan</em>"]
+        SRC_TRACKED --> SRC_CLASSIFY --> SRC_STAGE --> SRC_PRIVACY --> SRC_PARITY --> SRC_REPRO --> SRC_SYNC --> SRC_COMMIT --> SRC_REPO
+    end
+
     subgraph planned ["Planned"]
         direction TB
         FSDEPLOY["Freemius public release of Pro<br/><em>planned: Pro release chapter gl-5-2</em>"]
@@ -195,6 +213,7 @@ flowchart TD
     ZIP -->|"github ZIP attached unchanged, same sha256"| M_DRAFT
     UPDJSON -->|"attached unchanged, same sha256"| M_DRAFT
     M_UPDURL -->|"read by the updater"| UPDATER
+    M_PUBLISH -.->|"the 1.0.1 asset, sha256 pinned in the manifest, is the reproducibility reference"| SRC_REPRO
     COMPOSER -.->|"exported helper, unchanged default: resolveContainerRunner(), assertVendor(), checkClassmap(), lintPhp(), writeZip()"| P_COMPOSER
     RULES -.->|"exported helper, unchanged default: ruleNoSourceMaps(), ruleNoDevCruft(), ruleNoSymlinks(), rulePlaceholderUrls(), ruleVendorNoDev(), collectFiles(), compareFileSets()"| P_RULES
     P_TREE -->|"artifact dir (optional positional arg)"| P_INSPECT
@@ -226,6 +245,10 @@ flowchart TD
     class P_RULES,P_CLIRULES gate
     class FSSANDBOX build
     class P_INSPECT,P_EXIT pure
+    class SRC_TRACKED artifact
+    class SRC_CLASSIFY,SRC_STAGE build
+    class SRC_PRIVACY,SRC_PARITY,SRC_REPRO gate
+    class SRC_SYNC,SRC_COMMIT,SRC_REPO publish
 ```
 
 ### Key Points
@@ -252,6 +275,7 @@ flowchart TD
 - **The GitHub release is a solid stage, drawn after the gate (gl-7-2).** `npm run mirror:free -- <working copy>` turns `build/github/section-editor-kit/` (the github channel build since psl-3-1; 1.0.0 shipped from the pre-channel `build/section-editor-kit/`) into the public repo's file set: an absolute path outside the monorepo, `.git/` kept, `.github/` replaced by `release-mirror/.github/`, everything else equal to the artifact. Its tree hash is the SHA-256 of the sorted `<mode> <sha256> <path>` lines, independent of git and timestamps, so a rehearsal in a throwaway repo could be compared with the real run before the first push: for 1.0.0 the release sha256 `3831e91d…d545`, 416 files, tree hash `9ead25d7…31ba56` and git tree `db6e9119…49b9` all matched. The commit, the tag and the publish are the three irreversible steps, and each is the first step of its own block.
 - **Immutability: a defect after publishing means a new version.** A published GitHub release locks its assets and its tag name, and deleting the release does not free the name, so the pipeline never re-cuts a version. Free 1.0.0 was published on 2026-11-19 with `immutable: true`, and a read-only check then downloaded the stable URL, matched the sha256 and installed it into a throwaway WordPress as `section-editor-kit/`. Free 1.0.1 went through the same stage on 2026-11-27 (mirror commit `3261f0af`, tag `1.0.1`, two assets, `immutable: true`), and a later defect is fixed the same way, by the next version.
 - **Two channels and an `update.json` (psl-3-1, psl-3-3, psl-3-4, psl-3-6).** `release:free` builds `build/github/` (the Update URI header and `includes/Updater/`, the GitHub release asset and the mirror's source) and `build/wporg/` (neither, the build Plugin Check judges and the wp.org SVN release ships). `update.json` is generated from the github build, so it and the ZIP are the two release assets, and the installed plugin's updater reads `releases/latest/download/update.json`. The run proved the chain end to end on the published release: the two stable URLs answered 302, 302, 200 with the recorded digests, and a throwaway WordPress that installed the stable ZIP URL filed the plugin as `no_update 1.0.1`. That is one fetch on one day, so behaviour at update-check frequency over weeks is deferred (AVL A4, follow-up.md).
+- **The source snapshot is a separate branch with three gates (psl-4-1 to psl-4-4).** `npm run export:source` classifies every tracked path of the monorepo and both nested site repos against a manifest, stages the include set from the index, and refuses to continue unless the privacy scan, the ignore-rule parity check and the reproducibility check all pass. The publish mode then makes the maker's working copy equal the stage, and the maker commits (signed) and pushes. Identity-independent values (file count, tree hash, git tree id, tracked and executable counts) were rehearsed first and compared after Block B and after Block D; the first snapshot b0365395 (18442 files, git tree a1efd763) was verified by a fresh public clone with the same tree. A defect after the push is fixed by a new snapshot commit, never a force push.
 - **Dashed means planned.** The Freemius sandbox proof is solid: gl-2-4 uploaded the Pro ZIP as 1.0.0 and a 1.0.1 test build to the Freemius sandbox, diffed the processed build, activated a licence and proved the update with the folder unchanged. Pro's first public release (the Freemius release) and the SVN ritual are dashed, and the Pro release chapter is gl-5-2's. The GitHub release of the free plugin ran for 1.0.0 (gl-7-2) and is solid. The SVN ritual does not exist yet; it belongs to the future wp.org-submission spec (the earlier plan for it in the plugin-directory-submission spec was superseded), and its salvaged handbook chapter is `operations/release-wporg-svn.md` (go-live gl-5-2a). pds-5-2 drove `make plugin-check` over the packaged artifact to zero `plugin_repo` errors (pds-5-review confirmed it on an independent re-run). Since gl-1-2, `check:package` passes without the flag and `npm run release:free` chains the packager and the checker as the release entry point.
 
 ### Related

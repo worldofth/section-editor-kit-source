@@ -83,7 +83,7 @@ export default defineConfig({
             { label: 'Config & YAML reference', slug: 'defining-sections/config-and-yaml' },
             { label: 'Field-types reference', slug: 'defining-sections/field-types' },
             { label: 'Blade templating & the render pipeline', slug: 'defining-sections/render-pipeline' },
-            { label: 'The sek_render_sections() template tag', slug: 'defining-sections/render-sections-template-tag' },
+            { label: 'The sekeditor_render_sections() template tag', slug: 'defining-sections/render-sections-template-tag' },
             { label: 'The .sek.yml theme opt-in', slug: 'defining-sections/sek-yml' },
             {
               label: 'Global sections authoring',

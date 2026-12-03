@@ -1,0 +1,19 @@
+task_id: psl-5-2
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/general.md
+    evaluator: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "self-contained-astro-subpackage sub-profile (generator/general.md), applied to two nested repos (marketing-site and docs-site), with its rebuild-first built-output test rules (a), (b), (d), (e) and (h)."
+    - "Source link: a sourceRepoUrl constant in each site's config and a 'Source on GitHub' link in each footer's own row (marketing: beside Privacy and Terms in Footer.astro, since the links slot is filled per page; docs: a fourth link in the sek-site-links nav). The repo URL, not the snapshot commit, so the link survives psl-6-5's re-export. No Starlight header social link (already-emitted facet of verify-framework-specifics-against-installed-source)."
+    - "Analytics and privacy (maker decision at task creation, 2026-12-01, option 2 of the proposal): no analytics or privacy-copy change; a source-link click fires outbound_plugin_click (the github.com breadth accepted at go-live gl-4-1) and the privacy sentence stays literally true; the generator writes a For psl-5-review line so the review judges the wording."
+    - "L-1: public/_redirects in each site with launch.md Block B's rule line verbatim, proven in dist/ by cmp; the 301 itself is host behaviour proven only by psl-5-3's verifier on the live hosts (behaviour premise recorded as a future state, not claimed); the host rule inserted above psl-5-1's lines in docs-site/public/_redirects if psl-5-1 created it for a changed slug; actions/checkout and actions/setup-node to @v5 with the published v5 action.yml inputs read by curl from raw.githubusercontent.com (gh is not installed)."
+    - "Tests: the footer link asserted inside the footer region on every built page with the URL as a literal (the suite's convention; one-mutant-per-asserted-attribute: href in the component and in the constant, label, moved out of the footer); the existing marketing plugin-link guard (pluginAnchors) excludes exactly the source URL by whole-href equality and a plugin-repo mutant proves it still trips; the docs FOOTER_HREFS check narrowed to the nav, the dist/_redirects line asserted (status and host mutants). The evaluator re-runs its own mutants on scratch copies."
+    - "Evaluator adapts evaluator/prompt.md (selection rule: no PHP gate): Isolated Sub-Package Phase Profile over both sites with the root exclusion check, Build Invariants committed-artefact freshness for the kit ZIP (by content via KIT_ZIP_OUT_DIR), root check:prefix --include-docs; browser phase stripped."
+    - "Validations widened from the plan's six site tokens by check-prefix (Phase 3 Rec 4: the task edits docs-site text, so the docs stratum psl-5-1 closes must stay closed)."
+    - "Documentation: standard.md with the runtime switch; sonnet (register work: closes [psl-4-4 → psl-5-2], emits the analytics For-line); three commits (two site repos with the noreply author, monorepo records); a For psl-5-3 hand-over."
+    - "Models: generator sonnet, evaluator sonnet, documentation sonnet."
+    - "Context delivery: Mode B (empty context[], annotated runtime-read list)."
+    - "Round-1 fixes (task-creation-review-1.md, maker: keep fixing until APPROVE, 2026-12-01): H5 the existing marketing plugin-link test named, exact exclusion, plugin-repo mutant; H6 gh replaced by curl of the raw v5 action.yml; M3 literal URL in tests, mutants on component and constant; M4 the host rule inserted above psl-5-1's docs _redirects lines if present, evaluator allows its slug lines; M7 mkt_head_before and docs_head_before recorded and handed to psl-5-3; L2 rules (e) and (h) cited; L3 moot; L10 the _headers sentence clarified."

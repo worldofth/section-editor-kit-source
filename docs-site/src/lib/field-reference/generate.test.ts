@@ -124,6 +124,21 @@ describe('computeFragments: options-bearing type (select)', () => {
   });
 });
 
+describe('computeFragments: premium tier label', () => {
+  it('labels an allowlisted arm and no other', () => {
+    const fragments = computeFragments(fixtureSchema(), { premiumAllowlist: ['text'] });
+    expect(fragments['text']).toContain('**Premium**');
+    expect(fragments['select']).not.toContain('**Premium**');
+    expect(fragments['children']).not.toContain('**Premium**');
+  });
+
+  it('labels nothing when the allowlist is empty', () => {
+    for (const fragment of Object.values(computeFragments(fixtureSchema(), { premiumAllowlist: [] }))) {
+      expect(fragment).not.toContain('**Premium**');
+    }
+  });
+});
+
 describe('computeFragments: optionless type (text)', () => {
   const frag = computeFragments(fixtureSchema())['text'];
 
@@ -190,8 +205,15 @@ describe('computeFragments: real committed schema', () => {
     expect(types).not.toContain('null');
   });
 
-  it('marks the premium arm (global-section) with a tier label', () => {
-    expect(fragments['global-section']).toContain('**Premium**');
+  it('emits no fragment for global-section: the committed schema is the free plugin\'s and has no such arm', () => {
+    expect(types).not.toContain('global-section');
+    expect(fragments['global-section']).toBeUndefined();
+  });
+
+  it('carries no tier label in any real fragment while the premium allowlist is empty', () => {
+    for (const fragment of Object.values(fragments)) {
+      expect(fragment).not.toContain('**Premium**');
+    }
   });
 
   it('includes the arm-level description only where the schema carries one (tab)', () => {

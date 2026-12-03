@@ -7,7 +7,7 @@ Because [config is the source of truth](/core-concepts/config-as-source-of-truth
 a page's saved values and its section config can fall out of step: you add a
 field to `hero.yaml`, and pages saved before that edit have no value for it.
 **Reconciliation** is how SEK resolves that gap. Every time the editor mounts, it
-walks the current config and the stored `_sek_data` together and produces a
+walks the current config and the stored `_sekeditor_data` together and produces a
 consistent working state, without you running a migration.
 
 ## What happens on mount
@@ -56,7 +56,7 @@ that the editor then works with, and any user-visible consequences (a field
 reappearing, a value surfacing in the Inactive Fields panel) are drained to the
 UI after the editor has mounted. You do not trigger it and there is no
 reconcile button: it is simply the state the editor is always in. Saving writes
-the reconciled values back to `_sek_data`, so the page's stored content
+the reconciled values back to `_sekeditor_data`, so the page's stored content
 converges on the current config as a natural side effect of being edited.
 
 For the deeper mechanics (the dotted-path scheme, explicit migration rules, and

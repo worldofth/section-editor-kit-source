@@ -1,0 +1,20 @@
+task_id: psl-6-4
+created_from:
+  base: templates/base/standard-pipeline.yaml
+  steps:
+    generator: templates/generator/markdown-content-authoring.md
+    evaluator: templates/evaluator/prompt-markdown-only.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Generator adapts markdown-content-authoring.md: the canonical schema is the archived go-live follow-up.md spine (H1, owner sections, ### items with Source/Priority/Scope/Rationale, Process Notes) plus one **Owner** line per item (the plan asks each item to name its owner); portability and runbook-chapter self-checks dropped (a spec record, not a portable tree or a chapter)."
+    - "Completeness contract (lesson enumerate-then-reconcile-for-completeness-contracts): five inventory-independent source sweeps (open notes to psl-6-4 in the newest register, For psl-6-4 lines, the spec's last acceptance bullet split by clause, the plan's Phase 6 task 4 items, spec.md deferral mentions), reconciled both ways in the handoff; discharged inherited items (go-live L-1, L-2, W-4) go to Process Notes."
+    - "The inbound-note pattern ends [^]]*\\] because the tags read '→ psl-6-4 (follow-up.md)]'; the bare template form misses them. Applied in generator, evaluator (with the bare form as a control) and documentation."
+    - "Owners must be supported by the owner's own text: database-config-mode items cite a line of its spec (D14, D19, D20, Phase 9); the submission itself goes to a not-yet-created wp.org submission spec; no item to psl-final or any task of this spec (lesson defer-to-a-successor-owner-not-the-closure-task)."
+    - "Dates and statuses taken from the psl-6-1 to psl-6-3 records (quarantine_earliest, reject_earliest, acceptance_pending, mkt_purge_workflow_v5_run), never from the prompt."
+    - "The file ships in the public snapshot at psl-6-5: generator and evaluator sweep it with self-match-proof patterns including webmail shapes and the verification value, with a run-time control; only the project's role addresses may appear."
+    - "Evaluator adapts prompt-markdown-only.md: Phases S, P (shape parity), E (independent re-derivation), A (acceptance-clause mapping), C (citations, dates, owners), Q, plus a privacy phase; Po and Rb skipped with reasons."
+    - "Documentation: standard.md; sonnet (closes every note to psl-6-4 with a per-item re-read of follow-up.md); A4's row confirmed, edited only if its target text is wrong."
+    - "Validations: [] (follow-up.md is under .context/, which check-prefix excludes and no other commands.json gate reads)."
+    - "Models: generator sonnet, evaluator sonnet, documentation sonnet."
+    - "Context delivery: Mode B (empty context[])."
+    - "Round-1 fixes (task-creation-review-1.md, maker: keep fixing until APPROVE, 2026-12-02): H1 open notes swept across all of progress/ (four open only in session-023.md), grouped by origin and body; H2 carry-forward lines matched with ^(\\s*[-*]\\s*)?For psl-6-4\\b; M5 address count against an allow-list, never printed; L3 ID prefixes unused by both archived follow-ups; L4 five-line privacy control; L15 the successor split quoted from active.yaml."

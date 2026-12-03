@@ -96,9 +96,9 @@ and a post-type config) by hand.
 
    SEK renders plain-PHP templates by default. A Sage/Acorn theme with Blade
    templates also opts in to Blade rendering with one filter,
-   `add_filter('sek/render_mode', fn () => 'sage');`, usually in
+   `add_filter('sekeditor/render_mode', fn () => 'sage');`, usually in
    `app/filters.php`. Without it, every section the plugin renders (in live
-   preview and through `sek_render_sections()`) comes out as an error box. See
+   preview and through `sekeditor_render_sections()`) comes out as an error box. See
    [Classic PHP vs Blade](/defining-sections/render-pipeline/#classic-php-vs-blade).
 
 5. **Configure a post type.** Add a config file under your `postTypes` directory

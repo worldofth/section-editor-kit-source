@@ -1,0 +1,18 @@
+task_id: psl-6-3
+created_from:
+  base: templates/base/human-gate-pipeline.yaml
+  steps:
+    runbook: "(main-thread type: human gate, gate-only runbook variant per human-gate-pipeline.yaml rule (i); the runbook is /data/projects/wp-component-editor/operations/launch.md Blocks D and E)"
+    verify: templates/evaluator/prompt.md
+    documentation: templates/documentation/standard.md
+  customisations:
+    - "Rule (i) variant specified by reference (runbook -> verify -> documentation; decisions done | deviated | blocked | abort; two-line verifier routing; third counted iterate; unread Record items; threshold departures; chapters by repo-root path; resume numbering). Shape from psl-6-1 and psl-6-2."
+    - "Block D re-run after noindex off: the debugger is the maker's own-browser read (lesson headless-browser-is-not-a-visitor), the image fence is extracted by heading and run as a file."
+    - "Block E as a recorded decision (spec D17): the maker's DMARC report read in counts only, a verbatim decision reply, quarantine (steps 1 to 3, <DMARC_POLICY> substituted in every occurrence and asserted gone) or handed on; quarantine_earliest and reject_earliest (+14 days, Block E's handbook choice) always recorded and carried to psl-6-4. Handing on is not a D{n}."
+    - "On quarantine, the accounts.md Reference: DNS records _dmarc row (p=none) is recorded as a chapter correction; Block E stays in launch.md unrun_blocks because its reject half has not run."
+    - "Verifier adapted from evaluator/prompt.md: record table with a D17 check (weeks since 2026-11-18, clean reports); Block D fence and, on quarantine, Block E fence re-run; per-page og tags (quote-tolerant) and image pixels read from bytes equal to og:image:width/height; pages indexable; _dmarc policy matches the decision with rua kept, SPF and google records unchanged; seven-pattern sweep (webmail shapes, verification value)."
+    - "Documentation: standard.md with the runtime switch; sonnet; Step 3f boundary set by the record (launch.md, accounts.md reference row, README); the spec's DMARC open question answered in What We Don't Know (lesson spec-trajectory-decisions-in-spec-durable-records, widened at authoring); one DMARC token to psl-6-4 always."
+    - "Validations: [check-prefix] (the plan's []; the documentation step edits operations/; psl-3-review Rec 4)."
+    - "Models: verify sonnet, documentation sonnet (register work)."
+    - "Context delivery: Mode B (empty context[])."
+    - "Round-1 fixes (task-creation-review-1.md, maker: keep fixing until APPROVE, 2026-12-02): H7 the og-tag source lines corrected in the task-creation record; M4 the DNS state file prints counts and the SPF and DMARC lines only; L2 property-anchored og counts; L9 status set by the README rule; L14 last line and fence line count split."

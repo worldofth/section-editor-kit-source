@@ -41,8 +41,59 @@ active, [Install](/getting-started/install/) covers the theme side.
 
 ## Update the plugin
 
-Updates are manual for now. Download the new release's `section-editor-kit.zip`
-and upload it the same way.
+How you update depends on the version you have installed. A copy at version
+1.0.1 or later that you installed from the GitHub download finds later releases
+through WordPress. A 1.0.0 copy has no update check, so it needs one manual
+update first. The version is shown in the plugin's row on **Plugins**.
+
+### Update from WordPress (1.0.1 or later)
+
+WordPress shows an available update for SEK in the same places it shows any
+plugin update:
+
+- On **Plugins**, a notice under Section Editor Kit says "There is a new version
+  of Section Editor Kit available", with a **View version details** link and,
+  for accounts that can update plugins, an **update now** link.
+- On **Dashboard**, then **Updates**, the plugin is listed under the plugins
+  that have new versions. Check it and select **Update Plugins**.
+
+**View version details** opens a window that shows the new version, the
+WordPress and PHP versions it needs, and the release's description and
+changelog. Selecting **update now** or **Update Plugins** makes WordPress
+download the release's `section-editor-kit.zip` from GitHub and install it in
+place of the existing copy.
+
+The check itself is split between WordPress and the plugin. WordPress decides
+when to look for plugin updates, and opening **Plugins** or **Updates** can
+trigger a look. When it looks, SEK answers by asking GitHub for the
+`update.json` file attached to the latest release. Your server makes that
+request, not your browser. The plugin reuses what it fetched for 12 hours before
+it asks GitHub again, so a newly published release may not show until then. If
+a request fails, the plugin remembers the failure for 1 hour and does not ask
+again in that time. When WordPress asks during **Check again** on the
+**Updates** screen, the plugin fetches fresh instead of using what it kept.
+
+If the plugin cannot read the release information, because GitHub is
+unreachable or the information does not pass the plugin's own checks, it
+reports no update and shows no error. An empty **Updates** screen therefore does
+not prove you have the latest release. In that case, update by uploading the
+ZIP as described below.
+
+If the new release needs a newer PHP than your server runs, WordPress shows a
+notice that the new version does not work with your version of PHP, with no
+**update now** link.
+
+This check applies to copies installed from the `section-editor-kit.zip` on
+the GitHub release. Before you update from 1.0.0, read the 1.0.1 entry in the
+[changelog](/changelog/): that release renames the plugin's PHP functions,
+hooks and other names with no compatibility layer, and anything saved under the
+old names is not carried over.
+
+### Update by uploading the ZIP
+
+A 1.0.0 copy has to be updated this way once, and the same steps work for any
+version when you prefer to update by hand. Download the new release's
+`section-editor-kit.zip` and upload it the same way you installed it.
 
 Because the `section-editor-kit/` folder already exists, WordPress does not
 install the upload straight away. It shows **This plugin is already
@@ -60,10 +111,6 @@ then shows two buttons:
 If your server's PHP version or WordPress version is below what the uploaded
 plugin requires, WordPress lists the reason under "The plugin cannot be updated
 due to the following" and offers only **Cancel and go back**.
-
-Listing SEK on WordPress.org is planned. This page does not date it, and it
-does not promise that copies installed from GitHub will then update
-themselves. Until that is settled, update by uploading the new ZIP.
 
 ## Check the download
 

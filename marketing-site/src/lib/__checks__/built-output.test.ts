@@ -93,6 +93,50 @@ describe('dist/_headers', () => {
   });
 });
 
+describe('dist/_redirects', () => {
+  // The platform host redirect (go-live follow-up L-1). The redirect itself is host
+  // behaviour and is read from the live host after the deploy; this proves the rule ships.
+  const HOST_RULE = 'https://sek-marketing-site.netlify.app/* https://www.sectioneditorkit.com/:splat 301!';
+  const ruleLines = () =>
+    readDist('_redirects')
+      .split('\n')
+      .filter((line) => line.trim() !== '' && !line.startsWith('#'));
+
+  it('carries the platform-host rule, in full, as its first rule line', () => {
+    expect(ruleLines()[0]).toBe(HOST_RULE);
+  });
+
+  it('carries no other rule line', () => {
+    expect(ruleLines()).toEqual([HOST_RULE]);
+  });
+});
+
+describe('every built page links the source repository from the footer', () => {
+  // The expected URL is a literal on purpose: importing sourceRepoUrl would mirror the code.
+  const SOURCE_URL = 'https://github.com/worldofth/section-editor-kit-source';
+  const pageFiles = () => walk(distDir).filter((f) => f.endsWith('.html'));
+  const relOf = (file: string) => file.slice(distDir.length + 1).replace(/\\/g, '/');
+  const stripComments = (html: string) => html.replace(/<!--[\s\S]*?-->/g, '');
+  const footerOf = (html: string) => stripComments(html).match(/<footer\b[\s\S]*?<\/footer>/g) ?? [];
+
+  it('has exactly one footer element per page', () => {
+    for (const file of pageFiles()) {
+      expect(footerOf(readFileSync(file, 'utf8')), relOf(file)).toHaveLength(1);
+    }
+  });
+
+  it('has one anchor in the footer whose href is the source repo URL and whose text is "Source on GitHub"', () => {
+    for (const file of pageFiles()) {
+      const footer = footerOf(readFileSync(file, 'utf8'))[0] ?? '';
+      const anchors = [...footer.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].filter(
+        (m) => /\shref="([^"]*)"/.exec(` ${m[1]}`)?.[1] === SOURCE_URL,
+      );
+      expect(anchors, `${relOf(file)}: footer source link count`).toHaveLength(1);
+      expect(anchors[0][2].replace(/\s+/g, ' ').trim(), `${relOf(file)}: footer source link text`).toBe('Source on GitHub');
+    }
+  });
+});
+
 describe('dist/.well-known/security.txt', () => {
   const text = () => readDist('.well-known/security.txt');
 
@@ -166,6 +210,8 @@ describe('placeholder hosts in dist/', () => {
 // pluginDownloadUrl would make these tests mirror the code instead of checking it.
 describe('product state in the built pages (PLUGIN_SOURCE github, PRO_AVAILABLE false)', () => {
   const PLUGIN_URL = 'https://github.com/worldofth/section-editor-kit/releases/latest/download/section-editor-kit.zip';
+  // Written as a literal for the same reason as PLUGIN_URL: importing sourceRepoUrl would mirror the code.
+  const SOURCE_REPO_URL = 'https://github.com/worldofth/section-editor-kit-source';
   const pageFiles = () => walk(distDir).filter((f) => f.endsWith('.html'));
   const relOf = (file: string) => file.slice(distDir.length + 1).replace(/\\/g, '/');
   const stripComments = (html: string) => html.replace(/<!--[\s\S]*?-->/g, '');
@@ -177,7 +223,11 @@ describe('product state in the built pages (PLUGIN_SOURCE github, PRO_AVAILABLE 
   const pluginAnchors = (html: string) =>
     [...stripComments(html).matchAll(/<a\b[^>]*\shref="([^"]*)"[^>]*>/g)]
       .map((m) => m[1])
-      .filter((href) => /github\.com|wordpress\.org|wordpress-org|section-editor-kit|freemium/i.test(href));
+      .filter((href) => /github\.com|wordpress\.org|wordpress-org|section-editor-kit|freemium/i.test(href))
+      // The footer's "Source on GitHub" link points at the source repo, not the plugin
+      // download. Excluded by whole-href equality, so a link to the plugin repo
+      // (section-editor-kit, no -source) or any other lookalike still has to be the asset URL.
+      .filter((href) => href !== SOURCE_REPO_URL);
 
   it('carries no outbound_wporg_click and no data-wporg-host on any page', () => {
     for (const file of pageFiles()) {

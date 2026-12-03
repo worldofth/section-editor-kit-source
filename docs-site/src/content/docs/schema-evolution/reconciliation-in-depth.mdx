@@ -120,7 +120,7 @@ outcome (a lost value showing up in the Inactive Fields panel, for
 example) only becomes visible once the editor has mounted and that UI
 subscriber exists to receive it; the computation itself is already
 finished by then. Saving simply writes the reconciled `values` /
-`lostValues` back to `_sek_data`, so a page's stored content converges on
+`lostValues` back to `_sekeditor_data`, so a page's stored content converges on
 its current config as an ordinary side effect of being opened and saved,
 never as a distinct migration you have to remember to run.
 

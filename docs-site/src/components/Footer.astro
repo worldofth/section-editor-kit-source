@@ -4,12 +4,14 @@
 // marketing one). Both targets exist on the marketing site (contact page: gl-4-2).
 // <Default /> stays first so edit links, last-updated and pagination still render.
 import Default from '@astrojs/starlight/components/Footer.astro';
+import { SOURCE_REPO_URL } from '../config/urls';
 ---
 <Default />
 <nav aria-label="Section Editor Kit sites" class="sek-site-links">
   <a href="https://www.sectioneditorkit.com/">sectioneditorkit.com</a>
   <a href="https://www.sectioneditorkit.com/contact/">Contact</a>
   <a href="https://www.sectioneditorkit.com/privacy/">Privacy</a>
+  <a href={SOURCE_REPO_URL}>Source on GitHub</a>
 </nav>
 
 <style>

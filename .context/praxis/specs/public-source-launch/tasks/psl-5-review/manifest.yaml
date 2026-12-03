@@ -1,0 +1,19 @@
+task_id: psl-5-review
+created_from:
+  base: templates/base/review-pipeline.yaml
+  steps:
+    review: templates/review/phase-review.md
+    human-decision: templates/review/human-decision.md
+    review-fix: templates/review/review-fix.md
+    documentation: templates/documentation/review.md
+  customisations:
+    - "review/prompt.md is a spine-preserving overlay on phase-review.md (the psl-1/2/3/4-review shape): the three-section spine, pre-spine headers, Observations and output scaffold are deferred to the base template. Phase 5 focus areas: every gate re-run in both sites and at the root; the docs rename re-traced independently per documented plugin; the schema copy and the field-reference consumers; the slug answer re-derived; launch.md Block B's precondition script run verbatim against the live hosts; footer links and committed-equals-live on both hosts; the kit ZIP digest; the analytics breadth; the chapter against psl-5-3's record; repo state and authorship; nothing private; AVL, notes and budget."
+    - "The out-of-pipeline-commit sweep covers both nested repos (Phase 5 commits there)."
+    - "Coordination notes from the register at authoring (2026-12-01, progress/session-033.md): five to psl-5-1, one to psl-5-2, others to psl-6-4, psl-6-5 and the maker; possible Phase 5 notes to psl-5-review and psl-6-1 named as candidates; no expected state hard-coded."
+    - "Two appendices after Section 3 under one Phase 5-Specific Analyses header: A, Phase 5 closure under the AC Domain Rule (the goal; Sites and launch bullets 1 to 3; acceptance criterion 3 with docs-site and the Phase 5 clauses of criterion 6; Testing Strategy items; the slug open question); B, every live fact Phase 5 changed with today's probe."
+    - "Decided scope listed (four items), including the task-creation decisions recorded in the Phase 5 manifests (psl-5-1's widened schema-consumer scope; psl-5-2's repo URL, no header link, no analytics or privacy change; check-prefix in psl-5-2 and psl-5-3; psl-5-3's D2 and the Block B already-committed variant)."
+    - "Sign-off points: the analytics breadth and privacy wording; screenshots with pre-rename names; the purge workflow's first @v5 run; readiness for Phase 6 (a hold creates fractional phase 5.5 gating psl-6-1). A live-site fix is a change plus a deploy (rule (i)'s <id>a/<id>b pair), never a host edit."
+    - "Section 2/3 considerations seeded: a regenerated artefact's removed output breaking its consumers; a deploy runbook for already-committed changes; an analytics host match outgrowing its event name; a rename-pass shape for product-docs-content.md; create-next-tasks probing nested repos' unpushed commits."
+    - "human-decision.md keeps the three-gate structure, asks inline as plain text (no question-picker tool, per user preference), states the default REQUEST_CHANGES with opt-outs, puts a Critical privacy finding first, and carries the routing rule for file-changing or task-creating sign-off answers."
+    - "Models: review=opus, human-decision=(main thread), review-fix=opus, documentation=sonnet (register work). Validations [] (review convention)."
+    - "Round-1 fixes (task-creation-review-1.md, maker: keep fixing until APPROVE, 2026-12-01): H6 no gh and no agent read of the private site repos' Actions runs (the purge workflow's run comes from psl-5-3's record or the maker at the gate); M7 the noreply audit uses --no-merges over psl-5-3's origin_main_before range, the [psl-5-<n>] prefix is checked only on Phase 5's own commits, and the pre-phase docs commit is psl-5-1's docs_head_before; the name extraction reuses psl-5-1's evaluator regex and the per-identifier facet (a) rule; L9 the spec open question is recorded in spec.md by review-fix (a Low the review writes), with a psl-final note if it is not."

@@ -1,0 +1,70 @@
+task_id: psl-6-3
+title: "launch.md Block D share previews re-run; Block E DMARC quarantine only if 2-4 weeks of clean reports exist (decision and dates recorded)"
+phase: 6
+
+# Base: templates/base/human-gate-pipeline.yaml, gate-only runbook plus read-only verifier
+# variant (header rule (i)): runbook (type: human, main thread; the runbook is
+# /data/projects/wp-component-editor/operations/launch.md Blocks D and E) -> verify
+# (dispatched, read-only) -> documentation. Decisions, verifier routing, the third-iterate
+# rule, unread Record items, maker-run fences, chapter paths and resume numbering come from
+# rule (i).
+#
+# Task specifics:
+# - Block D re-run after noindex is off: the maker reads all four addresses in an Open Graph
+#   debugger in their own browser (lesson headless-browser-is-not-a-visitor), and the image
+#   check fence must end SHARE IMAGES: all four pages have a reachable og:image.
+# - Block E decision (spec D17): the maker reads the "DMARC reports" folder (counts only:
+#   reports, date range, sources, any non-Fastmail sender failing alignment). p=none went
+#   live 2026-11-18, so 2026-12-02 is the earliest two-week date. quarantine runs (steps 1 to
+#   3, <DMARC_POLICY>=quarantine) only if the maker calls the reports clean; otherwise the
+#   decision and the earliest dates are recorded and handed to psl-6-4. reject is always
+#   handed on. Not running Block E is the plan's sanctioned path, not a departure.
+# - Fence files and logs in build/release-run/psl-6-3/ (gitignored).
+# - Announce before dispatch (rule (f)): an in-pipeline maker gate; a possible DNS policy
+#   change (reversible by editing the record back).
+
+pipeline:
+  - step: runbook
+    optional: false
+    type: human
+    prompt: runbook/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+    handoff: handoffs/runbook-result.md
+    decisions:
+      done:
+        next: verify
+        description: Block D ran as written (debugger read and image check passed), and Block E either ran as written to quarantine or was not run with the decision and dates recorded. The verifier re-checks the four pages and DNS.
+      deviated:
+        next: verify
+        description: Blocks D and E finished with one or more D{n}. The verifier re-checks; documentation follows deviation.md and corrects the chapter.
+      blocked:
+        next: stop
+        description: The maker cannot finish yet (a preview is wrong, the image check fails, the DMARC record change misbehaves). The record is written and committed; the next work-next resumes at the first unfinished step.
+      abort:
+        next: documentation
+        description: The maker drops the task. Documentation records it as failed with failure_count 3 and the reason; psl-6-review weighs it.
+
+  - step: verify
+    optional: false
+    model: sonnet
+    prompt: verify/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+    handoff: handoffs/verify-result.md
+
+  - step: documentation
+    optional: false
+    model: sonnet   # register work: edits spec.md's DMARC open question, applies launch.md/accounts.md corrections, emits DMARC dates to psl-6-4
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

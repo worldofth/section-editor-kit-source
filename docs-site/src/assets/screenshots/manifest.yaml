@@ -548,7 +548,7 @@ captures:
       # Same seeded scenario and crop technique as premium-mass-migration-scope-and-preview,
       # captured immediately after clicking Apply All on the single pending row. Confirmed
       # against the live database that the underlying migration actually ran: the seeded
-      # post's _sek_data `heading` key was gone and `title` held the migrated value.
+      # post's _sekeditor_data `heading` key was gone and `title` held the migrated value.
       selector: "#sek-mass-migration-admin"
       reducedMotion: true
     path: docs-site/src/assets/screenshots/premium-mass-migration-apply-all-result.png

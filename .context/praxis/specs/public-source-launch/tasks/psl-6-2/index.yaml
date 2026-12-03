@@ -1,0 +1,72 @@
+task_id: psl-6-2
+title: "launch.md Block C: Search Console Domain property and both sitemaps (acceptance routed to follow-up if pending)"
+phase: 6
+
+# Base: templates/base/human-gate-pipeline.yaml, gate-only runbook plus read-only verifier
+# variant (header rule (i)): runbook (type: human, main thread; the runbook is
+# /data/projects/wp-component-editor/operations/launch.md Block C) -> verify (dispatched,
+# read-only) -> documentation. Decisions, verifier routing, the third-iterate rule, unread
+# Record items, maker-run fences, chapter paths and resume numbering come from rule (i).
+#
+# Task specifics:
+# - Block C steps 1 to 6 after psl-6-1's noindex-off check passed: the Domain property for
+#   sectioneditorkit.com, a NEW apex TXT record in Cloudflare (the SPF record untouched),
+#   Verify (DNS may need a retry: a blocked stop and resume is expected, not a failure), both
+#   sitemaps submitted, home-page indexing requested, Bing recorded as done or not, then the
+#   check fence.
+# - Sitemap acceptance: Block C's Pass needs both sitemaps SUBMITTED. A sitemap Search
+#   Console still shows as pending is recorded with its status text and date and routed to
+#   psl-6-4 (follow-up.md); it is not a departure (plan Phase 6 task 2; lesson
+#   flip-avl-row-at-validating-phase-not-closure, split-evidence disposition).
+# - Maker decision at task creation (2026-12-02): if acceptance is pending at close, the
+#   documentation step adds a dated amendment to spec acceptance criterion 6's sitemap clause
+#   ("or the acceptance routed to follow-up.md with dates", as project-plan.md § Success
+#   Criteria already says), and records both spec open questions in What We Don't Know.
+# - Fence files and logs in build/release-run/psl-6-2/ (gitignored).
+# - Announce before dispatch (rule (f)): an in-pipeline maker gate; a DNS record is added.
+
+pipeline:
+  - step: runbook
+    optional: false
+    type: human
+    prompt: runbook/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+    handoff: handoffs/runbook-result.md
+    decisions:
+      done:
+        next: verify
+        description: Block C ran as written; the property is verified, both sitemaps are submitted (accepted or pending, each status recorded with its date), and the check fence exited 0. The verifier re-checks DNS and both sitemaps read-only.
+      deviated:
+        next: verify
+        description: Block C finished with one or more D{n}. The verifier re-checks; documentation follows deviation.md and corrects the chapter.
+      blocked:
+        next: stop
+        description: The maker cannot finish yet (verification waits on DNS, a sitemap cannot be submitted, the check fence fails). The record is written and committed; the next work-next resumes at the first unfinished step.
+      abort:
+        next: documentation
+        description: The maker drops Search Console. Documentation records the task as failed with failure_count 3 and the reason; psl-6-review weighs it.
+
+  - step: verify
+    optional: false
+    model: sonnet
+    prompt: verify/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+    handoff: handoffs/verify-result.md
+
+  - step: documentation
+    optional: false
+    model: sonnet   # register work: edits spec.md (open questions, possible AC amendment), applies launch.md corrections, emits notes to psl-6-4
+    prompt: documentation/prompt.md
+    context: []
+    dynamic:
+      handoffs: all
+      progress: path
+    handoff: handoffs/documentation-result.md
+
+handoffs:
+  index: handoffs/index.yaml
+  directory: handoffs/

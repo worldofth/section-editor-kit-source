@@ -40,11 +40,13 @@ const SCHEMA_LABEL = 'site/web/app/plugins/section-editor-kit/schemas/section.sc
 // leading underscore is belt-and-suspenders against Astro pages routing.
 export const OUT_DIR = resolve(import.meta.dirname, '_generated');
 
-// Product-tier label allowlist. `global-section` is already an arm in the
-// committed schema (generated from the full premium FieldType union upstream);
-// this is a one-entry tier LABEL only: it adds no build-flag / feature-flag /
-// licensing exposition to the fragment.
-export const PREMIUM_ALLOWLIST = ['global-section'];
+// Product-tier label allowlist: field types whose fragment gets a `**Premium**`
+// label. It is empty because the committed schema is the free plugin's, and
+// `global-section` (the only premium field type) is no longer an arm in it
+// (public-source-launch psl-1-5 D1). That type is documented in prose on the
+// catalogue page instead. A type named here gets a one-line tier LABEL only: it
+// adds no build-flag / feature-flag / licensing exposition to the fragment.
+export const PREMIUM_ALLOWLIST = [];
 
 const GENERATOR_LABEL = 'docs-site/src/lib/field-reference/generate.mjs';
 const REGENERATE_CMD = 'cd docs-site && npm run generate:field-reference';

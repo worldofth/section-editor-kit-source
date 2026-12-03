@@ -161,9 +161,9 @@ stale session carrying state from the previous stack.
 ## Seeding premium Section-Usage / Mass-Migration data for a capture
 
 A populated Section-Usage list (and, downstream, Mass-Migration usage targeting) is backed
-by the `wp_sek_section_usage` table. Rows populate automatically on post save (the `save_post`
-hook → `SEKPro\UsageIndexer`) and can be (re)built for historical posts via the admin
-**Rebuild index** button (`POST /sek/v1/usage/rebuild`). To seed a populated-usage capture,
+by the `wp_sekeditorp_section_usage` table. Rows populate automatically on post save (the `save_post`
+hook → `SEKEditorPro\UsageIndexer`) and can be (re)built for historical posts via the admin
+**Rebuild index** button (`POST /sekeditorp/v1/usage/rebuild`). To seed a populated-usage capture,
 publish/save the posts whose sections you want ranked, or click **Rebuild index** once.
 
 **Preflight: confirm the ACTIVE theme first.** Before registering any throwaway section
@@ -175,7 +175,7 @@ picker. Seed against the active theme.
 
 **History (don't re-diagnose this):** ds-10-5 found the live **Rebuild index** button returned
 success but inserted **zero rows**, because `UsageIndexer::extractSections()` required a
-top-level `__kind` key that real editor-saved `_sek_data` does not carry: the tabs container
+top-level `__kind` key that real editor-saved `_sekeditor_data` does not carry: the tabs container
 persists as `{ page_tabs: { content_tab: { content: [...] } } }` with no top-level `__kind`.
 That defect (ds-10-review **M1**) is **fixed**: `extractSections()` now mirrors the authoritative
 React traversal (`src/lib/valuesRecord.ts` `walkSectionArrays`) and is `__kind`-agnostic, so

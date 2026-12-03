@@ -51,7 +51,7 @@ The install writes these files into the theme:
 | `sections/sek-hero.yaml` and `sections/sek-hero.php` | A hero section: eyebrow, headline, intro, backdrop image, and one primary button. |
 | `sections/sek-feature-highlights.yaml` and `sections/sek-feature-highlights.php` | A feature-highlights section: eyebrow, heading, and a list of features. |
 | `post-types/page.yaml` | The post-type config that lets the `page` post type use both sections. |
-| `sek-starter-template.php` | A page template named **SEK Starter**. It prints the page's sections through [`sek_render_sections()`](/defining-sections/render-sections-template-tag/) and falls back to `the_content()`. |
+| `sek-starter-template.php` | A page template named **SEK Starter**. It prints the page's sections through [`sekeditor_render_sections()`](/defining-sections/render-sections-template-tag/) and falls back to `the_content()`. |
 
 The files are written into the theme that is named on the screen. That is the
 active theme's own directory, except under a child theme, where the files go
@@ -78,7 +78,7 @@ that prints the page's SEK sections and falls back to `the_content()` when a
 page has none:
 
 ```php
-if (function_exists('sek_render_sections') && ($sek_out = sek_render_sections()) !== '') { echo $sek_out; } else { the_content(); }
+if (function_exists('sekeditor_render_sections') && ($sekeditor_out = sekeditor_render_sections()) !== '') { echo $sekeditor_out; } else { the_content(); }
 ```
 
 The edit is offered only when it can be made safely:
@@ -166,7 +166,7 @@ one was made, and the demo page and its image. **Confirm and remove** runs it.
 
 Open the demo page from **View demo page**, or edit it from **Pages**. It
 renders on the front end through the SEK Starter page template, which prints
-the page's sections with `sek_render_sections()`. In the editor the page's
+the page's sections with `sekeditor_render_sections()`. In the editor the page's
 sections compose and edit like any other, and the preview updates live because
 the preview renders the page's assigned template, which calls the same tag
 (see [Live preview](/defining-sections/render-sections-template-tag/#live-preview)).

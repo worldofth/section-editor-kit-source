@@ -24,7 +24,7 @@ public entry points:
   post's resolved config tree and its stored (or in-flight) values together,
   recursively, and returns the concatenated HTML for every section instance
   on the page (no theme wrap, no `<html>` envelope). This backs the
-  `POST /sek/v1/render-content/{postId}` REST route and any other consumer
+  `POST /sekeditor/v1/render-content/{postId}` REST route and any other consumer
   that wants raw sections-body HTML (an SEO plugin reading rendered content,
   for instance).
 
@@ -32,10 +32,10 @@ Both funnel through the same inner dispatch, so a section renders identically
 whichever entry point reaches it.
 
 A theme template that wants the page's sections as a single piece of markup calls
-the `sek_render_sections()` template tag, which is built on a third,
+the `sekeditor_render_sections()` template tag, which is built on a third,
 page-level method, `renderPage()`. It wraps every top-level section in
 `<div data-sek-sections>`, the wrapper live preview looks for. See
-[The `sek_render_sections()` template tag](/defining-sections/render-sections-template-tag/).
+[The `sekeditor_render_sections()` template tag](/defining-sections/render-sections-template-tag/).
 
 ## The recursive descent
 
@@ -63,13 +63,13 @@ and rendering continues for the rest of the page.
 
 A theme's templates can be plain PHP `include`s (as in `starterkit-classic`)
 or Blade views rendered through Sage/Acorn's `view()`. This is a per-install
-choice, made once through the `sek/render_mode` filter. The default is
+choice, made once through the `sekeditor/render_mode` filter. The default is
 `'classic'`, so a theme with plain-PHP templates needs no code at all. A
 Sage/Acorn theme opts in to Blade by registering the filter, usually in
 `app/filters.php`:
 
 ```php
-add_filter('sek/render_mode', fn () => 'sage');
+add_filter('sekeditor/render_mode', fn () => 'sage');
 ```
 
 Only the literal `'sage'` selects Blade; any other return value falls back to
@@ -79,7 +79,7 @@ file at the dotted path under the theme directory (`blocks.hero` becomes
 views. Without the filter that lookup finds nothing, so every section the
 plugin renders comes out as the inline `sek-preview-error` div in place of its
 markup, with a "Template render failed" message. That holds for the editor's
-live preview updates, for `sek_render_sections()`, and for the
+live preview updates, for `sekeditor_render_sections()`, and for the
 `render-content` REST route. On the two server-rendered paths (the template
 tag and the REST route) the message also names the unresolvable template
 path; a live preview update shows the bare "Template render failed".
@@ -109,29 +109,29 @@ on the premium showcase:
 Two globals come from the **plugin** and are available wherever it runs,
 without a theme needing to define them:
 
-- **`sek()`**: the plugin's `SectionRenderer` instance. Its `imageTag()`
+- **`sekeditor()`**: the plugin's `SectionRenderer` instance. Its `imageTag()`
   and `imageUrl()` methods resolve an attachment id to an `<img>` tag or its
   URL, handling an empty/missing id gracefully (returning `''`).
-- **`sek_text($value)`**: renders a text/textarea/WYSIWYG/shortcode value
+- **`sekeditor_text($value)`**: renders a text/textarea/WYSIWYG/shortcode value
   through WordPress's `do_shortcode()`, then through an
-  `apply_filters('sek_text_value', ...)` hook a theme can use to layer its
+  `apply_filters('sekeditor_text_value', ...)` hook a theme can use to layer its
   own sanitisation. This mirrors core's `the_content` filter chain: shortcode
   expansion happens at render time, with no additional escaping. Save-time
   sanitisation (`wp_filter_post_kses`, only for users without
   `unfiltered_html`) is a separate, earlier step.
 
   A `shortcode` field's stored value is a compound shape,
-  `{ tag, atts, content? }`; `sek_text()` composes that into a real
+  `{ tag, atts, content? }`; `sekeditor_text()` composes that into a real
   `[tag attr="value"]content[/tag]` string (attribute keys/values escaped via
   `sanitize_key()`/`esc_attr()`) before expanding it, so a `shortcode` field
-  and a plain string both pass straight through `sek_text()` the same way.
+  and a plain string both pass straight through `sekeditor_text()` the same way.
 
-A theme typically wraps `sek()`'s methods in its own convenience helpers:
-`starterkit-classic` ships `sek_image()`/`sek_image_url()` (thin wrappers
-around `sek()->imageTag()`/`imageUrl()`) and its own theme-owned `icon()` for
+A theme typically wraps `sekeditor()`'s methods in its own convenience helpers:
+`starterkit-classic` ships `starterkit_classic_image()`/`starterkit_classic_image_url()` (thin wrappers
+around `sekeditor()->imageTag()`/`imageUrl()`) and its own theme-owned `icon()` for
 resolving an icon field's symbol name to inline SVG. Those wrappers are
 theme code, not part of the plugin's contract; a theme is free to shape them
-differently or skip them and call `sek()` directly.
+differently or skip them and call `sekeditor()` directly.
 
 ## Live preview: the fidelity contract
 
@@ -171,7 +171,7 @@ preview looks like from the content-editor's side, see
 
 ## Where to go next
 
-- [The `sek_render_sections()` template tag](/defining-sections/render-sections-template-tag/):
+- [The `sekeditor_render_sections()` template tag](/defining-sections/render-sections-template-tag/):
   render a page's sections from any theme template.
 - [The `.sek.yml` theme opt-in](/defining-sections/sek-yml/): how a theme
   registers the sections directory this pipeline reads templates from.

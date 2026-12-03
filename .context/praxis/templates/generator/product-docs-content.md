@@ -22,6 +22,20 @@ When this template is repurposed for a **construction-aware line-edit of already
 
 Optionally, when disclosing the conversions in the handoff, classify them with the content-domain deviation types `content_voice_adjustment` (a voice/terminology swap) and `construction_aware_conversion` (a punctuation-construction change chosen per surrounding context — sentence split, colon, comma, parenthetical) so the deviation record stays greppable. Reference: docs-voice-remediation Phase 3 (dvr-3-1 … dvr-3-7) applied this identical keep/drop adaptation across all seven content-remediation tasks.
 
+### Rename-pass adaptation
+
+When this template is repurposed for a **rename pass over already-shipped pages** (the product renamed its identifiers, and the docs must follow), the line-edit adaptation's pin ("never change an identifier") is the opposite of the job. Use this shape instead, and name it in the manifest:
+
+- **The sweep is the work list.** The rename gate's own hit list (for this codebase, `npm run check:prefix -- --include-docs`) is the set of edits. Reproduce its baseline count in process before any edit, so the later zero is trustworthy.
+- **Apply Discipline 3's per-path clause per identifier** (lesson `trace-docs-claims-per-execution-path`, facet (a)). The mapping row decides each name's prefix, never the page's tier: a Pro page may name a free-owned name (a meta key, a hook), and a REST route must be registered by the plugin the page documents. A theme helper takes the theme the sentence names. Cite each new name's defining `file:line` in the handoff.
+- **Copy quoted constants from the live source.** A constant the page quotes (a PHP replacement string, a generated snippet) is copied from the code and compared byte for byte (`cmp`, after un-escaping any MDX escapes).
+- **Prove slugs by building twice.** Build the site before and after the pass and `diff` the two route lists. Any changed route gets a `301` line in `public/_redirects`; an unchanged list (`diff` exit 0) is the evidence that none is needed.
+- **Sweep for count and completeness prose.** When a regenerated artefact changes size (a fragment removed, a schema arm dropped), sweep the pages for the old count and for phrases such as "generated in full", as well as for the removed output's importers, anchors and pinning tests (lesson `schema-generation-invariant`, removed-output facet).
+- **A deleted file still indexed by git.** When the gate enumerates through `git ls-files` and the pass deletes a tracked file, the gate exits 2 until the commit lands; prove the stratum in process (the gate's own enumeration minus the deleted path, with a planted control) and leave the full gate's exit 0 to the step after the commit.
+- **Disciplines.** Keep Disciplines 3, 4 and 5. Reduce Discipline 2 to text-only edits (a renamed name in a manifest caption or recipe, never a moved `id`, `path` or `consumedBy`).
+
+Reference: public-source-launch psl-5-1, whose manifest customisations 1, 3 and 5 re-derived this shape as a departure from the line-edit adaptation, and whose D1 found three count sentences ("43 variants", "43 generated fragments", "generated in full") the prompt had not named (psl-5-review Section 3 Rec 1).
+
 ### wp.org `readme.txt` adaptation (a plugin listing, not a docs page)
 
 When this template authors a WordPress.org plugin `readme.txt`, keep the truthfulness pin, Discipline 3 (with its per-path and data-flow clauses) and Discipline 5, and adapt the rest:

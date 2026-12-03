@@ -23,7 +23,8 @@
 # (f) the orchestrator's labelled confirmation as evidence. Amended at
 # public-source-launch psl-3-review (Section 3 Recs 5 and 6): rule (f) block
 # files in a repo-local gitignored directory, never `/tmp`; rule (d) the
-# repeat-release checks.
+# repeat-release checks. Amended at public-source-launch psl-4-review (Section
+# 3 Rec 3): rule (a) the self-including-snapshot case.
 #
 # Use it when ALL of these hold:
 #   - the core step cannot be undone by re-running anything (a pushed public
@@ -58,7 +59,16 @@
 #       rehearse-by-identity-independent-values; go-live gl-7-2, where one
 #       README edit moved both the tree hash and the tree id, and its
 #       evaluator had to warn that the values held only for the uncommitted
-#       state; phase-7-review Section 3 Rec 2).
+#       state; phase-7-review Section 3 Rec 2). Self-including snapshot: when
+#       the artefact includes the task's own records (a source snapshot that
+#       exports the praxis tree), every record commit moves it. So pin the
+#       input head the rehearsal is taken at (`e_head`), let no commit land
+#       before the execute gate (`pre_gate_commit: none`; if one must land,
+#       re-rehearse at the new head), and have the next run explain its
+#       differences from the published artefact commit by commit
+#       (public-source-launch psl-4-4, whose published tree equalled its
+#       rehearsal; psl-4-review Section 3 Rec 3, whose 18 differing paths a
+#       day later were all in record commit c5afd82d).
 #   (b) The runbook is the handbook chapter where one exists. When the project
 #       has an operations handbook, the generator does NOT write a fresh
 #       lettered runbook: the runbook is the chapter's lettered blocks, cited

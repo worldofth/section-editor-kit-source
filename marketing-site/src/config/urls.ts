@@ -40,6 +40,9 @@ export const wpOrgUrl: string =
 /** The public plugin repository (the free plugin's GitHub home). */
 export const pluginRepoUrl = 'https://github.com/worldofth/section-editor-kit';
 
+/** The public source snapshot (the repository the footer's "Source on GitHub" link opens). */
+export const sourceRepoUrl = 'https://github.com/worldofth/section-editor-kit-source';
+
 /**
  * Where every "download the plugin" link on this site points. Derived from
  * `PLUGIN_SOURCE` (src/config/features.ts): the stable latest-release asset
